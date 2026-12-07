@@ -9,20 +9,11 @@
 use std::sync::Arc;
 
 use fs_components_fields::Say;
-use fs_components_mf2::{Mf2Texts, Source, check_pairs};
+use fs_components_mf2::{Mf2Texts, Source, check_pairs, language_files};
 use fs_components_words::{Args, Locale, TextId, Words};
 
 /// The two language files; `fs_components_mf2::check_pairs(TEXTS)` must be empty (a test asserts it).
-pub const TEXTS: &[Source] = &[
-    Source {
-        language: "en",
-        text: include_str!("texts/en.mf2"),
-    },
-    Source {
-        language: "de",
-        text: include_str!("texts/de.mf2"),
-    },
-];
+pub const TEXTS: &[Source] = language_files!("texts/en.mf2", "texts/de.mf2");
 
 /// The ids the grid asks for (a test holds them equal to the catalog).
 pub const KEYS: &[&str] = &[

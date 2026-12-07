@@ -3,20 +3,11 @@
 //! Pattern: Factory method (`Localized::for_locale`) over embedded files. The program's own sentences (reasons, questions, titles)
 //! are its data and do not come from here.
 
-use fs_components_mf2::{Mf2Texts, Source};
+use fs_components_mf2::{Mf2Texts, Source, language_files};
 use fs_components_words::{Args, Locale, Localized, TextId, Words};
 
 /// The two language files; `fs_components_mf2::check_pairs(TEXTS)` must be empty (a test asserts it).
-pub const TEXTS: &[Source] = &[
-    Source {
-        language: "en",
-        text: include_str!("texts/board-en.mf2"),
-    },
-    Source {
-        language: "de",
-        text: include_str!("texts/board-de.mf2"),
-    },
-];
+pub const TEXTS: &[Source] = language_files!("texts/board-en.mf2", "texts/board-de.mf2");
 
 /// The words of the board.
 #[non_exhaustive]

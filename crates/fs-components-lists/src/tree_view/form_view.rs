@@ -13,14 +13,9 @@ use super::{TreeNode, TreeView};
 /// The widget this view is (`widget` of the block `tree`).
 pub const WIDGET: &str = "TreeView";
 
-/// The view of the block `tree`.
-#[derive(Clone, Copy, Debug, Default)]
-pub struct View;
-
-impl FormView for View {
-    fn widget(&self) -> &'static str {
-        WIDGET
-    }
+unit_view! {
+    /// The view of the block `tree`.
+    View => WIDGET
 }
 
 impl BlincFormView for View {

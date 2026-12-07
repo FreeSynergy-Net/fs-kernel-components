@@ -23,14 +23,9 @@ use crate::row_commands::{FireRow, RowCommands};
 /// The widget this view is (`widget` of the block `task-row`).
 pub const WIDGET: &str = "TaskRow";
 
-/// The view of the block `task-row`.
-#[derive(Clone, Copy, Debug, Default)]
-pub struct View;
-
-impl FormView for View {
-    fn widget(&self) -> &'static str {
-        WIDGET
-    }
+unit_view! {
+    /// The view of the block `task-row`.
+    View => WIDGET
 }
 
 impl BlincFormView for View {

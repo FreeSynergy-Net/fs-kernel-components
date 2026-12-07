@@ -31,14 +31,9 @@ pub const MIN_H: f32 = 380.0;
 /// The widget this view is (`widget` of the block `board`).
 pub const WIDGET: &str = "fs-components-kanban";
 
-/// The view of the block `board`.
-#[derive(Clone, Copy, Debug, Default)]
-pub struct View;
-
-impl FormView for View {
-    fn widget(&self) -> &'static str {
-        WIDGET
-    }
+unit_view! {
+    /// The view of the block `board`.
+    View => WIDGET
 }
 
 impl BlincFormView for View {

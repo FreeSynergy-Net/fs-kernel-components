@@ -28,14 +28,9 @@ pub const WIDGET: &str = "PeopleWidget";
 /// The least height of the workbench, in pixels.
 const MIN_H: f32 = 380.0;
 
-/// The view of the block `contact-row`.
-#[derive(Clone, Copy, Debug, Default)]
-pub struct View;
-
-impl FormView for View {
-    fn widget(&self) -> &'static str {
-        WIDGET
-    }
+unit_view! {
+    /// The view of the block `contact-row`.
+    View => WIDGET
 }
 
 impl BlincFormView for View {

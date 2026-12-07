@@ -14,14 +14,9 @@ use crate::rows_form::{column_width, columns_and_cells};
 /// The widget this view is (`widget` of the block `table`).
 pub const WIDGET: &str = "Table";
 
-/// The view of the block `table`.
-#[derive(Clone, Copy, Debug, Default)]
-pub struct View;
-
-impl FormView for View {
-    fn widget(&self) -> &'static str {
-        WIDGET
-    }
+unit_view! {
+    /// The view of the block `table`.
+    View => WIDGET
 }
 
 impl BlincFormView for View {

@@ -5,10 +5,11 @@
 //! Pattern: Extension Interface (neutral root + Blinc extension) over an Abstract Factory; this file only re-exports and names the prelude.
 
 pub use fs_components_form::form_view::{DrawCtx, FormView, Mounted, PlaceInfo, said_or};
+pub use fs_components_form::unit_view;
 
 pub use crate::form_view_blinc::{BlincFormView, BlincMounted};
 
 /// The names a component that draws a form imports: `use fs_components_core::form_view::prelude::*;`.
 pub mod prelude {
-    pub use super::{BlincFormView, BlincMounted, DrawCtx, FormView, Mounted, said_or};
+    pub use super::{BlincFormView, BlincMounted, DrawCtx, FormView, Mounted, said_or, unit_view};
 }

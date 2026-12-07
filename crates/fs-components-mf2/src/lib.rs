@@ -25,6 +25,8 @@ mod date_names;
 mod date_names_load;
 mod date_names_neutral;
 mod icu_dates;
+#[cfg(feature = "compile")]
+mod language_files;
 mod packed;
 #[cfg(feature = "compile")]
 mod source;

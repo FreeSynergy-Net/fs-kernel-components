@@ -25,14 +25,9 @@ pub const OPEN: &str = "open";
 /// The value of the channel `state` that marks the chosen row.
 pub const CURRENT: &str = "current";
 
-/// The view of the block `tablist`.
-#[derive(Clone, Copy, Debug, Default)]
-pub struct View;
-
-impl FormView for View {
-    fn widget(&self) -> &'static str {
-        WIDGET
-    }
+unit_view! {
+    /// The view of the block `tablist`.
+    View => WIDGET
 }
 
 impl BlincFormView for View {

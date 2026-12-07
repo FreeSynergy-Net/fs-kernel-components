@@ -15,14 +15,9 @@ use super::FieldCard;
 /// The widget this view is (`widget` of the block `field-card`).
 pub const WIDGET: &str = "FieldCard";
 
-/// The view of the block `field-card`.
-#[derive(Clone, Copy, Debug, Default)]
-pub struct View;
-
-impl FormView for View {
-    fn widget(&self) -> &'static str {
-        WIDGET
-    }
+unit_view! {
+    /// The view of the block `field-card`.
+    View => WIDGET
 }
 
 impl BlincFormView for View {

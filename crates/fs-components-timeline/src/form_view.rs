@@ -26,14 +26,9 @@ pub const WIDGET: &str = "Timeline";
 /// The height the partial notice takes from the timeline (one line and its padding).
 const NOTICE_HEIGHT: f32 = 48.0;
 
-/// The view of the block `timeline`.
-#[derive(Clone, Copy, Debug, Default)]
-pub struct View;
-
-impl FormView for View {
-    fn widget(&self) -> &'static str {
-        WIDGET
-    }
+unit_view! {
+    /// The view of the block `timeline`.
+    View => WIDGET
 }
 
 impl BlincFormView for View {

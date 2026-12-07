@@ -83,14 +83,9 @@ pub fn sheet(input: &FormInput, row: &FormRow, say: &dyn Fn(&str) -> String) -> 
     sheet
 }
 
-/// The view of the block `detail-page`.
-#[derive(Clone, Copy, Debug, Default)]
-pub struct View;
-
-impl FormView for View {
-    fn widget(&self) -> &'static str {
-        WIDGET
-    }
+unit_view! {
+    /// The view of the block `detail-page`.
+    View => WIDGET
 }
 
 impl BlincFormView for View {
