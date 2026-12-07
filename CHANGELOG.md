@@ -4,6 +4,11 @@ Version = tag.
 
 ## Unreleased
 
+## 0.2.5
+
+- **0.2.5 (version commit), additive, no breaking change:** `AskSource::token` (ask-token, below); block contract unchanged (0.12.0).
+- Auf Deutsch (0.2.5): Feld `AskSource::token`; Block-Vertrag unveraendert. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5).
+
 - **ask-token (branch `unreviewed/ask-token`), `fs-components-form`, additive:** NEW field `AskSource::token` (`Option<String>`, builder `with_token`): the caller's token, opaque to the dialog and handed back unread to the `ChoiceSource`. No block contract change. Written with AI help (Claude Sonnet 5.5, worker).
 - Auf Deutsch (ask-token): NEU Feld `AskSource::token` (`with_token`): Merkzeichen des Aufrufers, der Dialog liest es nicht und gibt es unveraendert zurueck; rein additiv. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 
