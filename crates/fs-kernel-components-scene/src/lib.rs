@@ -1,12 +1,12 @@
 //! `fs-kernel-components-scene`: the block `scene` (form `scene@1.0.0`), the picture of a 3D engine inside a Blinc interface.
 //!
 //! The program writes a description ([`SceneDescription`]); its host gives the engine ([`Engine`]: frame source and stage in
-//! one object) and the link to the modules (`Dispatch`). [`SceneHost`] is the one place where the pieces meet, [`SceneView`]
-//! is what Blinc draws, [`BlincFrameSink`] takes the pictures over. Menus and head-up display are ordinary components laid
+//! one object) and the link to the modules (`Dispatch`). [`SceneHost`] is the one place where the pieces meet, [`SceneMount`]
+//! drives it from the paint of its view and takes the raw input, [`SceneView`] is what Blinc draws, [`BlincFrameSink`] takes
+//! the pictures over. Menus and head-up display are ordinary components laid
 //! over the view; this crate draws none and holds no rules, no storage and no engine.
 //!
-//! Not here yet: raw input from Blinc events (S6; [`SceneHost::step`] already carries it), transports that share GPU memory,
-//! the frame tick of the window shell.
+//! Not here yet: transports that share GPU memory, pinch and rotate gestures (the contract's raw input has none).
 //!
 //! Pattern: Bridge (host side) – this file only declares the modules and re-exports; each module names its own pattern.
 
@@ -20,6 +20,8 @@ mod description;
 mod engine;
 mod host;
 mod import;
+mod input;
+mod mount;
 mod objects;
 mod picture;
 mod sink;
@@ -29,6 +31,7 @@ pub use board::{Board, Label, State};
 pub use description::{DescriptionError, SceneDescription};
 pub use engine::Engine;
 pub use host::SceneHost;
+pub use mount::SceneMount;
 pub use picture::Picture;
 pub use sink::BlincFrameSink;
 pub use view::{STYLES, SceneView, SceneWords};

@@ -84,6 +84,11 @@ impl<'d> SceneHost<'d> {
         self.problem.as_deref()
     }
 
+    /// The display scale the block was opened with, in thousandths.
+    pub fn scale_milli(&self) -> u32 {
+        self.scale_milli
+    }
+
     /// The block has another size now.
     pub fn resize(&mut self, size: FrameSize) {
         let wanted = (size != self.size).then_some((size, Duration::ZERO));
@@ -155,7 +160,7 @@ impl<'d> SceneHost<'d> {
         self.problem = Some(why);
     }
 
-    #[allow(clippy::result_large_err)] // `Refusal` is the contract's error value
+    #[allow(clippy::result_large_err)] // the closure inside returns the contract's `Refusal`
     fn take_answers(&mut self) {
         let mut applied = Vec::new();
         let mut refused = None;
