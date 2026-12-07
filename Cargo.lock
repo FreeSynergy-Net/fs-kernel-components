@@ -2133,6 +2133,7 @@ dependencies = [
  "fs-components-kanban",
  "fs-components-styles",
  "fs-components-widgets",
+ "fs-components-words",
  "serde_json",
  "webdriver",
 ]
