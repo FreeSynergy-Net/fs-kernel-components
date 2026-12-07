@@ -26,6 +26,8 @@ pub(super) struct Entry {
     pub reasons: Reasons,
     /// What the source of the field was asked and what is shown for it.
     pub loaded: Mutex<Loaded>,
+    /// `Some` while the field is shown as a day (`AskField::date_while`): the time held back until the flag is off again.
+    pub held: Mutex<Option<String>>,
 }
 
 /// A node of the tree.
@@ -120,6 +122,7 @@ impl Entry {
             refusal: Mutex::new(None),
             reasons: Reasons::default(),
             loaded: Mutex::default(),
+            held: Mutex::default(),
             id,
         }
     }

@@ -165,6 +165,21 @@ impl ValueInput {
         }
     }
 
+    /// A date or date-time input (`kind`) that starts with `parts` as they were typed.
+    pub fn timed(kind: Kind, parts: Vec<String>, label: &str, id: &str, ctx: &Ctx) -> Self {
+        let (changed, own) = (ctx.changed.clone(), ctx.clone());
+        let input = FieldInput::new(kind, ctx.look, quiet(&ctx.say, label, &ctx.words))
+            .typed(parts)
+            .name(id)
+            .on_change(move |_| changed.notify(&own));
+        Self {
+            body: Body::Field(input),
+            parse: Parse::Time,
+            bounds: (None, None),
+            id: id.to_owned(),
+        }
+    }
+
     /// The text typed or chosen now (the stored form of the kind).
     pub fn text(&self) -> String {
         match &self.body {
@@ -173,6 +188,14 @@ impl ValueInput {
             Body::Swatch(s) => s.chosen().unwrap_or_default(),
             Body::Plain(p) => p.text(),
             Body::Person(p) => p.text(),
+        }
+    }
+
+    /// The parts as typed now; a plain line, a choice, a swatch or a person has one.
+    pub fn parts(&self) -> Vec<String> {
+        match &self.body {
+            Body::Field(f) => f.parts(),
+            _ => vec![self.text()],
         }
     }
 

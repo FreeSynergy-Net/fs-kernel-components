@@ -6,6 +6,7 @@
 
 mod adapt;
 mod env;
+mod follow;
 mod form_view;
 mod groups;
 mod input;

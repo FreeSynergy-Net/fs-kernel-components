@@ -108,6 +108,13 @@ impl FieldInput {
     #[must_use]
     pub fn value(self, text: &str) -> Self {
         let parts = self.inner.kind.field().split(text);
+        self.typed(parts)
+    }
+
+    /// Start with these parts as they were typed (see [`FieldInput::parts`]): nothing is read, composed or converted, so a value
+    /// that is not complete yet comes back as the person left it.
+    #[must_use]
+    pub fn typed(self, parts: Vec<String>) -> Self {
         if let (Entry::Switch, Some(part)) = (self.inner.kind.field().entry(), parts.first()) {
             self.inner.set_part(0, part);
         }

@@ -96,6 +96,12 @@ pub struct AskField {
     pub hidden: bool,
     /// Where the options come from (see [`AskSource`]); `None` = the field is as declared.
     pub source: Option<AskSource>,
+    /// A [`AskKind::DateTime`] field only: the name of a [`AskKind::Flag`] field of the same dialog ("All day"). While that flag
+    /// is on, the field is entered and sent as a day (`full-date`, `2026-12-15`), else as a day with a time. The time that was there
+    /// is held while the flag is on and comes back unchanged, offset included, when it is switched off; a day without a time gets
+    /// none (never midnight, never a zone conversion). `kind` stays `DateTime` also when the flag starts on. `None`, another kind, a
+    /// name no field has, or a repeating field: the field never changes.
+    pub date_while: Option<String>,
 }
 
 impl AskField {
@@ -117,6 +123,7 @@ impl AskField {
             context: None,
             hidden: false,
             source: None,
+            date_while: None,
         }
     }
 }

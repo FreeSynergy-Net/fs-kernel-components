@@ -15,6 +15,7 @@ use fs_components_form::ask::{AskItem, AskRefused};
 use fs_components_form::form_write::WriteArg;
 
 use super::env::Env;
+use super::follow::follow;
 use super::input::Ctx;
 use super::layout::{estimate, row_widths};
 use super::shown::shown;
@@ -40,12 +41,14 @@ impl FieldGroups {
         // a change of a value asks again for the fields that depend on it (a weak hold: the nodes own the inputs that own the hook)
         let weak = Arc::downgrade(&nodes);
         env.ctx.changed.set(Arc::new(move |ctx: &Ctx| {
-            if let Some(nodes) = weak.upgrade()
-                && reload(&entries(&nodes), ctx)
-            {
-                ctx.live.refresh_now();
+            if let Some(nodes) = weak.upgrade() {
+                let all = entries(&nodes);
+                if follow(&all, ctx) | reload(&all, ctx) {
+                    ctx.live.refresh_now();
+                }
             }
         }));
+        follow(&entries(&nodes), &env.ctx);
         reload(&entries(&nodes), &env.ctx);
         Self {
             nodes,
