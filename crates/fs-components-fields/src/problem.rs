@@ -54,46 +54,58 @@ pub enum Problem {
     UnknownZone,
 }
 
-impl Problem {
-    /// The translation key of the sentence, stable.
-    pub const fn key(self) -> &'static str {
-        match self {
-            Problem::Contact(ValueProblem::MissingAt) => "problem.email.missing-at",
-            Problem::Contact(ValueProblem::ManyAt) => "problem.email.many-at",
-            Problem::Contact(ValueProblem::EmptyLocal) => "problem.email.empty-local",
-            Problem::Contact(ValueProblem::EmptyDomain) => "problem.email.empty-domain",
-            Problem::Contact(ValueProblem::LocalCharacter) => "problem.email.local-character",
-            Problem::Contact(ValueProblem::LocalTooLong) => "problem.email.local-too-long",
-            Problem::Contact(ValueProblem::BadDomain) => "problem.email.bad-domain",
-            Problem::Contact(ValueProblem::DomainWithoutDot) => "problem.email.domain-without-dot",
-            Problem::Contact(ValueProblem::AddressTooLong) => "problem.email.too-long",
-            Problem::Contact(ValueProblem::NoCountryCode) => "problem.phone.no-country-code",
-            Problem::Contact(ValueProblem::PhoneCharacter) => "problem.phone.character",
-            Problem::Contact(ValueProblem::PhoneLength) => "problem.phone.length",
-            Problem::Contact(ValueProblem::Empty) => "problem.empty",
-            // `ValueProblem` is `non_exhaustive` (fs-types 0.0.7): a rule added later says "unknown value" until it gets its own sentence.
-            Problem::Contact(_) => "problem.value.unknown",
-            Problem::NoName => "problem.name.none",
-            Problem::Incomplete => "problem.incomplete",
-            Problem::NotANumber => "problem.not-a-number",
-            Problem::NoSuchDate => "problem.date.no-such-date",
-            Problem::NotInList => "problem.choice.not-in-list",
-            Problem::BadKeyword => "problem.keywords.bad-word",
-            Problem::TooMany => "problem.keywords.too-many",
-            Problem::NotAbsolute => "problem.reference.not-absolute",
-            Problem::BadReference => "problem.reference.bad",
-            Problem::LinkCharacter => "problem.link.character",
-            Problem::LinkNoScheme => "problem.link.no-scheme",
-            Problem::LinkScheme => "problem.link.scheme",
-            Problem::LinkNoHost => "problem.link.no-host",
-            Problem::OutOfRange => "problem.number.out-of-range",
-            Problem::NotYesNo => "problem.flag.bad",
-            Problem::ControlCharacter => "problem.multiline.control-character",
-            Problem::BadTime => "problem.date-time.bad-time",
-            Problem::BadOffset => "problem.date-time.bad-offset",
-            Problem::WeeksAlone => "problem.duration.weeks-alone",
-            Problem::BadDuration => "problem.duration.bad",
-            Problem::UnknownZone => "problem.zone.unknown",
+/// `Problem::key` and `Problem::KEYS` from the same lines: a problem that gets a key is in the list.
+macro_rules! problem_keys {
+    ($($(#[$note:meta])* $problem:pat => $key:literal,)*) => {
+        impl Problem {
+            /// The translation key of the sentence, stable.
+            pub const fn key(self) -> &'static str {
+                match self {
+                    $($(#[$note])* $problem => $key,)*
+                }
+            }
+
+            /// Every key [`Problem::key`] can give.
+            pub const KEYS: &'static [&'static str] = &[$($key),*];
         }
-    }
+    };
+}
+
+problem_keys! {
+    Problem::Contact(ValueProblem::MissingAt) => "problem.email.missing-at",
+    Problem::Contact(ValueProblem::ManyAt) => "problem.email.many-at",
+    Problem::Contact(ValueProblem::EmptyLocal) => "problem.email.empty-local",
+    Problem::Contact(ValueProblem::EmptyDomain) => "problem.email.empty-domain",
+    Problem::Contact(ValueProblem::LocalCharacter) => "problem.email.local-character",
+    Problem::Contact(ValueProblem::LocalTooLong) => "problem.email.local-too-long",
+    Problem::Contact(ValueProblem::BadDomain) => "problem.email.bad-domain",
+    Problem::Contact(ValueProblem::DomainWithoutDot) => "problem.email.domain-without-dot",
+    Problem::Contact(ValueProblem::AddressTooLong) => "problem.email.too-long",
+    Problem::Contact(ValueProblem::NoCountryCode) => "problem.phone.no-country-code",
+    Problem::Contact(ValueProblem::PhoneCharacter) => "problem.phone.character",
+    Problem::Contact(ValueProblem::PhoneLength) => "problem.phone.length",
+    Problem::Contact(ValueProblem::Empty) => "problem.empty",
+    // `ValueProblem` is `non_exhaustive` (fs-types 0.0.7): a rule added later says "unknown value" until it gets its own sentence.
+    Problem::Contact(_) => "problem.value.unknown",
+    Problem::NoName => "problem.name.none",
+    Problem::Incomplete => "problem.incomplete",
+    Problem::NotANumber => "problem.not-a-number",
+    Problem::NoSuchDate => "problem.date.no-such-date",
+    Problem::NotInList => "problem.choice.not-in-list",
+    Problem::BadKeyword => "problem.keywords.bad-word",
+    Problem::TooMany => "problem.keywords.too-many",
+    Problem::NotAbsolute => "problem.reference.not-absolute",
+    Problem::BadReference => "problem.reference.bad",
+    Problem::LinkCharacter => "problem.link.character",
+    Problem::LinkNoScheme => "problem.link.no-scheme",
+    Problem::LinkScheme => "problem.link.scheme",
+    Problem::LinkNoHost => "problem.link.no-host",
+    Problem::OutOfRange => "problem.number.out-of-range",
+    Problem::NotYesNo => "problem.flag.bad",
+    Problem::ControlCharacter => "problem.multiline.control-character",
+    Problem::BadTime => "problem.date-time.bad-time",
+    Problem::BadOffset => "problem.date-time.bad-offset",
+    Problem::WeeksAlone => "problem.duration.weeks-alone",
+    Problem::BadDuration => "problem.duration.bad",
+    Problem::UnknownZone => "problem.zone.unknown",
 }

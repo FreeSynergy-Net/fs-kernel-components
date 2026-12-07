@@ -1,4 +1,4 @@
-//! The words of a component come from the program, never from here (ADR 0057).
+//! The words of a component come from the program first (ADR 0057); what it does not say, `crate::words` answers.
 //!
 //! Pattern: Strategy behind the trait [`Say`] — a key goes in, a sentence in the reader's language
 //! comes out. The keys are `field.<type>`, `label.<type>.<part>`, `hint.<type>.<part>` and the
