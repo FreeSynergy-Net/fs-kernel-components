@@ -4,6 +4,8 @@ Version = tag.
 
 ## Unreleased
 
+- **wrapper-combobox-suggestion (branch `unreviewed/wrapper-combobox-suggestion`), `fs-components-widgets`:** inside the `select` block only: several choices are Blinc's `combobox_multi` (chips, a list that stays open and narrows by typing) instead of check boxes, so `filter` with `multiple` is no longer `unsupported`; the field of `suggest` shows Blinc's inline suggestion (the first name that goes on from what is typed, with case; Tab, right arrow, End take it). Same builder, ids `<id>-option-<iri>` / `<id>-create` / `<id>-field`; the rows exist only while the list is open. Written with AI help (Claude Sonnet 5.5, worker).
+- Auf Deutsch (wrapper-combobox-suggestion): nur das Innere des Blocks `select`: mehrere Auswahlen sind Blincs `combobox_multi` statt Checkboxen (`filter` mit `multiple` geht damit); das Feld von `suggest` zeigt Blincs grauen Vorschlag. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 - **blinc-3.4 (branch `unreviewed/blinc-3.4`):** Blinc `fs-blinc-3.3` -> `fs-blinc-3.4` (unmodified upstream b734e54d, 25 commits); `russl` 0.3.2 -> 0.4.0 in the lock. No API break, no code change besides a comment; `umgehungen.toml` re-checked (`key-events-numpad` closed). Written with AI help (Claude Sonnet 5.5, worker).
 - Auf Deutsch (blinc-3.4): Blinc `fs-blinc-3.3` -> `fs-blinc-3.4` (unveraenderter upstream-Stand b734e54d, 25 commits); kein API-Bruch; `umgehungen.toml` neu geprueft. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 

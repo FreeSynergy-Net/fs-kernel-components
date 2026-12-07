@@ -1,11 +1,16 @@
 //! The inner part of a select: what is drawn for each mode. The ONLY file of the block that uses Blinc for the control.
 //!
-//! Pattern: Strategy — [`Inner`] draws the control from the pure state; [`Plain`] is what Blinc has today (a dropdown for one
-//! choice, check boxes for several, a text field for a typed name). A combobox with filter and several choices replaces it
-//! here, nowhere else.
+//! Pattern: Strategy — [`Inner`] draws the control from the pure state; [`Plain`] is what Blinc has (a dropdown for one
+//! choice, `cn::combobox_multi` (built with a key of its own) for several, a text field with Blinc's inline suggestion for a typed name). Another control
+//! replaces it here, nowhere else.
+//!
+//! Limits of Blinc's controls: the list of several choices has no row of its own for "New ..." (the offer stays a button under
+//! it) and says "No results found" in English only; the inline suggestion matches with case.
 
 use std::sync::{Arc, PoisonError};
 
+use blinc_cn::components::combobox::{ComboboxBuilder, ComboboxOption};
+use blinc_core::BlincContextState;
 use blinc_layout::div::{Div, div};
 use blinc_layout::prelude::text;
 use blinc_layout::selector::InputRef;
@@ -13,11 +18,15 @@ use blinc_layout::widgets::text_input::{SharedTextInputData, text_input};
 use fs_components_primitives::FieldData;
 
 use super::labels::Labels;
-use super::model::{Mode, State, Wait};
+use super::model::{Entry, Mode, State, Wait};
+use super::slot::Slot;
 use crate::disabled::{Disabled, Labels as DisabledLabels, Why};
 use crate::dropdown::dropdown;
 
 type Call = Arc<dyn Fn(&str) + Send + Sync>;
+
+/// The width of the list controls (the trigger of the style sheet is as wide).
+const WIDTH: f32 = 260.0;
 
 /// What the person's hands do: the control reports, the view decides.
 #[derive(Clone)]
@@ -38,11 +47,12 @@ pub trait Inner: Send + Sync {
     fn draw(&self, id: &str, state: &State, labels: &Labels, act: &Act) -> Div;
 }
 
-/// The control Blinc has today.
+/// The controls Blinc has.
 pub struct Plain {
     data: SharedTextInputData,
     line: InputRef,
     _keep: FieldData,
+    slot: Slot,
 }
 
 impl Plain {
@@ -53,6 +63,7 @@ impl Plain {
             data: keep.text_input(),
             line: InputRef::new(),
             _keep: keep,
+            slot: Slot::default(),
         }
     }
 }
@@ -61,10 +72,6 @@ impl Default for Plain {
     fn default() -> Self {
         Self::new()
     }
-}
-
-fn mark(on: bool) -> &'static str {
-    if on { "\u{2611}" } else { "\u{2610}" }
 }
 
 fn button(id: String, label: &str, class: &'static str, press: Arc<dyn Fn() + Send + Sync>) -> Div {
@@ -121,7 +128,7 @@ impl Plain {
                 .child(text(value.clone()).class(class))
                 .child(text("\u{25BE}").class("fs-select-icon"))
         };
-        let mut menu = dropdown(trigger).width(260.0);
+        let mut menu = dropdown(trigger).width(WIDTH);
         for e in state.entries() {
             let (pick, iri) = (Arc::clone(&act.pick), e.iri.clone());
             let label = if state.is_chosen(&e.iri) {
@@ -138,35 +145,31 @@ impl Plain {
         div().id(format!("{id}-control")).child(menu.into_element())
     }
 
-    fn several(id: &str, state: &State, labels: &Labels, act: &Act) -> Div {
-        let mut list = div()
-            .id(format!("{id}-list"))
-            .flex_col()
-            .attr("role", "group");
-        for e in state.entries() {
-            let on = state.is_chosen(&e.iri);
-            let (tick, iri) = (Arc::clone(&act.tick), e.iri.clone());
-            list = list.child(
-                div()
-                    .id(format!("{id}-option-{}", e.iri))
-                    .class("fs-select-option")
-                    .attr("role", "checkbox")
-                    .attr("aria-checked", if on { "true" } else { "false" })
-                    .attr("aria-label", &e.label)
-                    .on_click(move |_| tick(&iri))
-                    .child(text(mark(on)).class("fs-select-mark"))
-                    .child(text(e.label.clone()).class("fs-select-label")),
-            );
+    fn several(&self, id: &str, state: &State, labels: &Labels, act: &Act) -> Div {
+        let key = self.slot.key();
+        let values = BlincContextState::get().use_signal_keyed(&format!("{key}_values"), Vec::new);
+        let chosen = state.chosen();
+        if values.try_get().as_ref() != Some(&chosen) {
+            values.set(chosen);
         }
+        let options = state.entries().iter().map(|e| option(id, state, e));
+        let tick = Arc::clone(&act.tick);
+        let combobox = ComboboxBuilder::with_key_multi(key, values)
+            .options(options)
+            .placeholder(labels.suggest.clone()) // Blinc shows it in the search field too
+            .w(WIDTH)
+            .on_change(move |iri| tick(iri));
+        let mut root = div().id(format!("{id}-control")).flex_col();
+        root = root.child(combobox);
         if let Some(create) = &act.create {
-            list = list.child(button(
+            root = root.child(button(
                 format!("{id}-create"),
                 &labels.create,
                 "fs-select-option",
                 Arc::clone(create),
             ));
         }
-        list
+        root
     }
 
     fn field(&self, id: &str, state: &State, labels: &Labels, act: &Act) -> Div {
@@ -174,17 +177,55 @@ impl Plain {
             let mut data = self.data.lock().unwrap_or_else(PoisonError::into_inner);
             if data.value != state.typed() {
                 state.typed().clone_into(&mut data.value);
+                data.cursor = data.value.chars().count();
             }
         }
-        let typed = Arc::clone(&act.typed);
+        let names: Vec<String> = state.entries().iter().map(|e| e.label.clone()).collect();
+        let proposed = proposal(&names, state.typed());
+        let (typed, data) = (Arc::clone(&act.typed), Arc::clone(&self.data));
         let line = fs_components_primitives::with_field_font(text_input(&self.data))
             .bind(&self.line)
             .id(&format!("{id}-field"))
             .placeholder(&labels.suggest)
+            .suggestion(proposed)
             .w_full()
-            .on_change(move |now: &str| typed(now));
+            .on_change(move |now: &str| {
+                // Blinc calls this with the data unlocked and draws the field after it
+                data.lock()
+                    .unwrap_or_else(PoisonError::into_inner)
+                    .suggestion = proposal(&names, now);
+                typed(now);
+            });
         div().class("fs-select-field").child(line)
     }
+}
+
+/// One row of the list of several choices: Blinc's row, our id, role and name inside it.
+fn option(id: &str, state: &State, entry: &Entry) -> ComboboxOption {
+    let on = if state.is_chosen(&entry.iri) {
+        "true"
+    } else {
+        "false"
+    };
+    let (id, label) = (format!("{id}-option-{}", entry.iri), entry.label.clone());
+    ComboboxOption::new(&entry.iri, &entry.label).content(move || {
+        div()
+            .id(id.clone())
+            .w_full()
+            .attr("role", "checkbox")
+            .attr("aria-checked", on)
+            .attr("aria-label", &label)
+            .child(text(label.clone()).size(14.0).no_cursor())
+    })
+}
+
+/// The name Blinc is to propose for what is typed: the first one that goes on from it (empty: none).
+fn proposal(names: &[String], typed: &str) -> String {
+    names
+        .iter()
+        .find(|n| n.len() > typed.len() && n.starts_with(typed))
+        .cloned()
+        .unwrap_or_default()
 }
 
 impl Inner for Plain {
@@ -212,8 +253,12 @@ impl Inner for Plain {
                 ),
             },
             Mode::Single => Self::single(id, state, labels, act),
-            Mode::Multiple => Self::several(id, state, labels, act),
+            Mode::Multiple => self.several(id, state, labels, act),
             Mode::Suggest => self.field(id, state, labels, act),
         }
     }
 }
+
+#[cfg(test)]
+#[path = "inner_tests.rs"]
+mod tests;

@@ -14,7 +14,6 @@ pub const STYLES: &str = r"
 .fs-select-empty .fs-select-trigger { border-color: var(--border-focus); }
 .fs-select-option { display: flex; flex-direction: row; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-2); border-radius: var(--radius-default); border-width: 2px; border-color: transparent; cursor: pointer; }
 .fs-select-option:hover { background: var(--accent-subtle); }
-.fs-select-mark { color: var(--text-primary); font-size: var(--text-base); }
 .fs-select-label { color: var(--text-primary); font-size: var(--text-sm); }
 .fs-select-field { width: 260px; padding: var(--space-1) var(--space-2); border-radius: var(--radius-default); border-width: 1px; border-color: var(--border); background: var(--surface); }
 ";
