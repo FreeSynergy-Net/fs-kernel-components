@@ -5,6 +5,8 @@
 use std::sync::Arc;
 
 use super::after_removal::{AfterRemoval, First};
+use super::at_start::{AtStart, Start};
+pub use super::props::Props;
 
 /// One option: a record of the source.
 #[non_exhaustive]
@@ -23,41 +25,6 @@ impl Entry {
             iri: iri.into(),
             label: label.into(),
         }
-    }
-}
-
-/// The properties of the contract.
-#[non_exhaustive]
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub struct Props {
-    /// Several records can be chosen.
-    pub multiple: bool,
-    /// Typing narrows the list (several choices can; one choice cannot yet: state `unsupported`).
-    pub filter: bool,
-    /// The person types a name (a text field).
-    pub suggest: bool,
-}
-
-impl Props {
-    /// Several records can be chosen.
-    #[must_use]
-    pub fn multiple(mut self, on: bool) -> Self {
-        self.multiple = on;
-        self
-    }
-
-    /// Typing narrows the list (state `unsupported` for one choice).
-    #[must_use]
-    pub fn filter(mut self, on: bool) -> Self {
-        self.filter = on;
-        self
-    }
-
-    /// A typed name with suggestions.
-    #[must_use]
-    pub fn suggest(mut self, on: bool) -> Self {
-        self.suggest = on;
-        self
     }
 }
 
@@ -97,6 +64,7 @@ pub struct State {
     typed: String,
     wait: Wait,
     after: Arc<dyn AfterRemoval>,
+    start: Start,
 }
 
 impl Default for State {
@@ -115,6 +83,7 @@ impl State {
             typed: String::new(),
             wait: Wait::Ready,
             after: Arc::new(First),
+            start: Start::default(),
         };
         me.settle();
         me
@@ -123,6 +92,32 @@ impl State {
     /// What is chosen when the chosen option is gone (the attribute `after-removal`; default [`First`]).
     pub fn set_after_removal(&mut self, after: Arc<dyn AfterRemoval>) {
         self.after = after;
+    }
+
+    /// What is chosen at the start (the attribute `at-start`; default: nothing).
+    pub fn set_at_start(&mut self, way: Arc<dyn AtStart>) {
+        self.start.set_way(way);
+    }
+
+    /// The start, once, at the first ready reading that has options (not with `multiple`); `held` is what the page scope says.
+    pub(super) fn begin(&mut self, held: Option<&str>) {
+        if self.props.multiple || self.wait != Wait::Ready || self.entries.is_empty() {
+            return;
+        }
+        let has_choice = !self.chosen.is_empty();
+        if let Some(iri) = self.start.take(has_choice, held, &self.entries) {
+            self.choose(&iri);
+        }
+    }
+
+    /// Was the start already made.
+    pub(super) fn started(&self) -> bool {
+        self.start.done()
+    }
+
+    /// The start was made by the select this one replaces.
+    pub(super) fn mark_started(&mut self) {
+        self.start.mark_done();
     }
 
     /// Is there an option with this IRI.
