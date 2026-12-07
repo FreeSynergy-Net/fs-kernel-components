@@ -56,6 +56,7 @@ mod pace;
 mod place;
 mod profile;
 mod profile_name;
+mod profiles;
 mod resolve;
 mod settings;
 mod settings_profiles;
@@ -87,6 +88,11 @@ pub use pace::Pace;
 pub use place::CatalogPlace;
 pub use profile::ProfileSet;
 pub use profile_name::{ProfileCode, ProfileName, ProfileRef};
+pub use profiles::{
+    KIND as PROFILE_KIND, LockProfiles, MemoryRecords, NoProfileLocks, NoShipped, Offered,
+    ProfileRecords, ProfileReport, ProfileStore, ReportCause, RunSubject, SettingsSubject,
+    ShippedProfiles,
+};
 pub use resolve::{Effective, Sources, resolve};
 pub use settings::{Change, OnChange, Settings};
 pub use standard::{
