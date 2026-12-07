@@ -28,6 +28,8 @@
 "fs-at-summary" = "agent-tree.summary"
 "fs-at-toggle" = "agent-tree.toggle"
 "fs-avatars" = "avatar-group.root"
+"fs-scene" = "scene.root"
+"fs-scene-label" = "scene.label"
 "fs-face" = "person-face.root"
 "fs-head-bar" = "head-bar.root"
 "fs-head-bar-left" = "head-bar.left"

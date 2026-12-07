@@ -1,0 +1,34 @@
+//! `fs-kernel-components-scene`: the block `scene` (form `scene@1.0.0`), the picture of a 3D engine inside a Blinc interface.
+//!
+//! The program writes a description ([`SceneDescription`]); its host gives the engine ([`Engine`]: frame source and stage in
+//! one object) and the link to the modules (`Dispatch`). [`SceneHost`] is the one place where the pieces meet, [`SceneView`]
+//! is what Blinc draws, [`BlincFrameSink`] takes the pictures over. Menus and head-up display are ordinary components laid
+//! over the view; this crate draws none and holds no rules, no storage and no engine.
+//!
+//! Not here yet: raw input from Blinc events (S6; [`SceneHost::step`] already carries it), transports that share GPU memory,
+//! the frame tick of the window shell.
+//!
+//! Pattern: Bridge (host side) – this file only declares the modules and re-exports; each module names its own pattern.
+
+#![deny(missing_docs)]
+#![warn(clippy::pedantic)]
+#![allow(clippy::must_use_candidate, clippy::module_name_repetitions)]
+
+mod asked;
+mod board;
+mod description;
+mod engine;
+mod host;
+mod import;
+mod objects;
+mod picture;
+mod sink;
+mod view;
+
+pub use board::{Board, Label, State};
+pub use description::{DescriptionError, SceneDescription};
+pub use engine::Engine;
+pub use host::SceneHost;
+pub use picture::Picture;
+pub use sink::BlincFrameSink;
+pub use view::{STYLES, SceneView, SceneWords};
