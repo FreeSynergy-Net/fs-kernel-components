@@ -64,8 +64,8 @@ impl Select {
 
     /// The scope of the page: a choice is written to it; a choice already there is taken (when it is one of the options); an
     /// option that is chosen only because it is the only one is written to it. A choice there that is no option (any more)
-    /// is taken back (the scope is told `None`, or the option the way after removal chose). Set [`Self::after_removal`] first.
-    /// The scope's listener keeps this select in step.
+    /// is taken back (the scope is told `None`, or the option the way after removal chose). Then the start ([`Self::at_start`]).
+    /// Set [`Self::after_removal`] and [`Self::at_start`] first. The scope's listener keeps this select in step.
     #[must_use]
     pub fn scope(mut self, scope: Arc<dyn PageScope>) -> Self {
         let (name, state, live) = (
@@ -81,14 +81,16 @@ impl Select {
             }
         }))));
         self.scope = scope;
+        let held = self.scope.chosen(&self.scope_name);
         let (mine, settled) = {
             let mut s = self.slot();
-            if let Some(iri) = self.scope.chosen(&self.scope_name)
+            if let Some(iri) = held.as_deref()
                 && !s.props().multiple
-                && !s.choose(&iri)
+                && !s.choose(iri)
             {
-                s.lost(&iri); // a scope on a record that is no option (any more): the way after removal
+                s.lost(iri); // a scope on a record that is no option (any more): the way after removal
             }
+            s.begin(held.as_deref());
             (
                 s.chosen_one(),
                 !s.props().multiple && *s.wait() == Wait::Ready,
@@ -136,7 +138,7 @@ impl Select {
         self
     }
 
-    fn slot(&self) -> MutexGuard<'_, State> {
+    pub(super) fn slot(&self) -> MutexGuard<'_, State> {
         self.state.lock().unwrap_or_else(PoisonError::into_inner)
     }
 
@@ -152,10 +154,12 @@ impl Select {
 
     /// New options after the source changed (for instance a record was created: it is chosen with [`Self::choose`]).
     pub fn set_entries(&self, entries: Vec<Entry>) {
+        let held = self.scope.chosen(&self.scope_name);
         {
             let mut s = self.slot();
             s.set_wait(Wait::Ready);
             s.set_entries(entries);
+            s.begin(held.as_deref());
         }
         self.report();
         self.live.refresh_now();

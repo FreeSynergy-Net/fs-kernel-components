@@ -3,7 +3,8 @@
 //! dialog of the host.
 //!
 //! The place sets the rest by name (`options`, one mechanism for every block): `scope` is the name of the scope (`boards`,
-//! `calendars`), `what` the word of the kind of record, `multiple`, `filter` and `suggest` the properties of the contract.
+//! `calendars`), `what` the word of the kind of record, `multiple`, `filter` and `suggest` the properties of the contract,
+//! `after-removal` and `at-start` which record is chosen when the chosen one is gone and when the page starts.
 //!
 //! Pattern: Adapter (rows in, [`Select`] out, the choice out through the [`PageScope`], `create` out through the write port). The page
 //! scope is given to the view by the host ([`View::with_scope`]); without one the view is [`NoScope`] (chooses nothing, remembers nothing).
@@ -17,7 +18,8 @@ use fs_components_core::page_scope::{NoScope, PageScope};
 use fs_components_core::states::Load;
 
 use super::form_create::{can_create, entries_of, open};
-use super::{AFTER_REMOVAL_DEFAULT, Labels, Props, Select, Wait, after_removal_named};
+use super::{AFTER_REMOVAL_DEFAULT, AT_START_DEFAULT, Labels, Props, Select, Wait};
+use super::{after_removal_named, at_start_named};
 
 /// The widget this view is (`widget` of the block `select`).
 pub const WIDGET: &str = "Select";
@@ -68,7 +70,13 @@ struct Held {
 }
 
 impl Held {
-    fn make(input: &FormInput, ctx: &DrawCtx, scope: &Arc<dyn PageScope>) -> (Select, bool) {
+    /// `started`: the select this one replaces already made its start (`at-start` is asked once).
+    fn make(
+        input: &FormInput,
+        ctx: &DrawCtx,
+        scope: &Arc<dyn PageScope>,
+        started: bool,
+    ) -> (Select, bool) {
         let name = ctx.place.options.get("scope").map_or("all", String::as_str);
         let what = said_or((ctx.say)("select.what"), "select.what", "record");
         let props = Props::default()
@@ -77,16 +85,25 @@ impl Held {
             .suggest(on(ctx, "suggest"));
         let labels = Labels::named(&ctx.locale, &what);
         let offers = can_create(ctx);
-        let way = ctx
-            .place
-            .options
-            .get("after-removal")
-            .map_or(AFTER_REMOVAL_DEFAULT, String::as_str);
+        let word = |name: &str, default: &'static str| {
+            ctx.place
+                .options
+                .get(name)
+                .map_or(default, String::as_str)
+                .to_owned()
+        };
         let mut select = Select::new(name, &labels, entries_of(input), props)
             .id("select")
-            .after_removal(after_removal_named(way))
-            .waiting(wait_of(input))
-            .scope(Arc::clone(scope));
+            .after_removal(after_removal_named(&word(
+                "after-removal",
+                AFTER_REMOVAL_DEFAULT,
+            )))
+            .at_start(at_start_named(&word("at-start", AT_START_DEFAULT)))
+            .waiting(wait_of(input));
+        if started {
+            select.slot().mark_started();
+        }
+        select = select.scope(Arc::clone(scope));
         if offers {
             let (ctx, scope) = (ctx.clone(), Arc::clone(scope));
             select = select.on_create_with(move |me| open(&ctx, &scope, me, "select-trigger"));
@@ -100,7 +117,7 @@ struct MountedSelect(Mutex<Held>);
 
 impl MountedSelect {
     fn new(input: &FormInput, ctx: DrawCtx, scope: &Arc<dyn PageScope>) -> Self {
-        let (select, offers_create) = Held::make(input, &ctx, scope);
+        let (select, offers_create) = Held::make(input, &ctx, scope, false);
         Self(Mutex::new(Held {
             ctx,
             scope: Arc::clone(scope),
@@ -143,7 +160,8 @@ impl Mounted for MountedSelect {
                 wait => select.set_wait(wait),
             }
         } else {
-            let (select, offers) = Held::make(&input, &ctx, &scope);
+            let started = select.slot().started();
+            let (select, offers) = Held::make(&input, &ctx, &scope, started);
             let old = {
                 let mut held = self.held();
                 held.offers_create = offers;

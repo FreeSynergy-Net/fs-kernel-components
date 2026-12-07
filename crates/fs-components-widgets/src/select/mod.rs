@@ -6,16 +6,19 @@
 //! Open UI `select`, WAI-ARIA APG (combobox, select-only). Properties of the contract (`contract/blocks/general.toml`): `multiple`
 //! (several choices, the list narrows by typing), `suggest` (a text field), `filter` (state `unsupported` for one choice). The value is
 //! the IRI of the record.
+//! `after-removal` and `at-start` are Strategies (`after_removal.rs`, `at_start.rs`).
 //! One option is chosen at once; no option is the state `empty` with the offer to create (trigger `create`), or the reason when
 //! nothing can be created. Limits: with `multiple` the choice is not written to the page scope (it is no single scope); the
 //! keyboard is that of the dropdown and of Blinc's combobox.
 
 mod after_removal;
+mod at_start;
 mod form_create;
 pub mod form_view;
 mod inner;
 mod labels;
 mod model;
+mod props;
 mod slot;
 mod styles;
 mod view;
@@ -23,6 +26,7 @@ mod view;
 pub use after_removal::{
     AfterRemoval, DEFAULT as AFTER_REMOVAL_DEFAULT, First, Nothing, after_removal_named,
 };
+pub use at_start::{AtStart, DEFAULT as AT_START_DEFAULT, FirstRecord, Unchosen, at_start_named};
 pub use labels::{Labels, TEXTS};
 pub use model::{Entry, Mode, Props, State, Wait};
 pub use styles::STYLES;
