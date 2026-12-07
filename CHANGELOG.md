@@ -4,8 +4,8 @@ Version = tag.
 
 ## Unreleased
 
-- **scene (branch `unreviewed/scene-block-s4`), new crates + contract 0.12.0, additive:** NEW crate `fs-kernel-components-scene` with the block `scene` (form `scene@1.0.0`): `BlincFrameSink` (importing half of transport `cpu-shared`), the host loop `SceneHost` (module tree to engine, pictures, labels, signals to commands, loss and retry, resize), `SceneView`, `SceneDescription`. The engine's sRGB bytes reach the picture unchanged. NEW crate `fs-scene-transport-shm` (not published): ticket names and shared-memory block of `cpu-shared`, for both halves. No engine dependency. Written with AI help (Claude Sonnet 5.5, worker).
-- Auf Deutsch (scene): NEUE crate `fs-kernel-components-scene` mit dem Block `scene` (Form `scene@1.0.0`): das Bild einer 3D-Engine in einer Blinc-Oberfläche, Farben unverändert; NEUE crate `fs-scene-transport-shm` (nicht veröffentlicht) für den geteilten Speicher. Keine Engine-Abhängigkeit. Vertrag 0.12.0, additiv. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
+- **scene (branch `unreviewed/scene-block-s4`), new crates + contract 0.12.0, additive:** NEW crate `fs-kernel-components-scene` with the block `scene` (form `scene@1.0.0`): `BlincFrameSink` (importing half of transport `cpu-shared`), the host loop `SceneHost` (module tree to engine, pictures, labels, signals to commands, loss and retry, resize), `SceneView`, `SceneDescription`. The engine's sRGB bytes reach the picture unchanged. The ticket names and the shared-memory block of `cpu-shared` come from the crate `fs-scene-transport-shm` (repository of its own), used by both halves. A swap set that names one handle number twice is refused. No engine dependency. Written with AI help (Claude Sonnet 5.5, worker).
+- Auf Deutsch (scene): NEUE crate `fs-kernel-components-scene` mit dem Block `scene` (Form `scene@1.0.0`): das Bild einer 3D-Engine in einer Blinc-Oberfläche, Farben unverändert; der geteilte Speicher kommt aus der crate `fs-scene-transport-shm` (eigenes repo); eine doppelte Handle-Nummer wird abgelehnt. Keine Engine-Abhängigkeit. Vertrag 0.12.0, additiv. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 
 ## 0.2.3
 

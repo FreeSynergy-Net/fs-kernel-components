@@ -13,7 +13,7 @@ pub(crate) fn asked() -> Disclosure {
         field::RECIPE,
         field::FORM,
         field::SIZE,
-        field::COLOUR,
+        field::COLOR,
         field::PLACE,
         field::LABEL,
         field::BODY,
