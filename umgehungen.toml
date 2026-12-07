@@ -109,3 +109,13 @@ upstream_commit = "9f359c92 (2026-11-19, register element semantics and add desk
 weg_sobald = "remove the comments and connect the bridge when the host delivers the attributes to accesskit (card K4); whether the region roles of landmark.rs exist now was not checked; checked at fs-blinc-3.4: only the mobile accessibility changed against d47854e6"
 eingetragen = "2026-11-30"
 status = "behoben-upstream"
+
+[[umgehung]]
+id = "secondary-window"
+ort = "no workaround code; crates/fs-components-app/src/window/more.rs: open_more (doc says what is missing)"
+grund = "Blinc gives a secondary window no stylesheet (windowed/event_loop.rs:436 builds the tree without set_stylesheet), so CSS classes do not draw. From code only, not run: it gets only mouse move/down/up (no keys, no scroll) and is rebuilt only at the first frame and at a resize."
+upstream_issue = "none known; the issue text for the maintainer is prepared (.scratch/upstream/blinc), upstream HEAD not checked"
+upstream_commit = ""
+weg_sobald = "remove when Blinc gives secondary windows the stylesheet, keys and scroll; check at every upstream step"
+eingetragen = "2026-12-07"
+status = "offen"
