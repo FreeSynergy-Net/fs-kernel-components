@@ -18,9 +18,10 @@ impl BoardBench {
             .clone()
     }
 
-    /// Open the quick entry at the foot of `column`.
+    /// Open the quick entry at the foot of `column`; it takes the keyboard, so the next letter is the first of the title.
     pub fn open_quick(&self, column: &str) {
         self.lock().set_quick(Some(column));
+        self.entry(column).focus();
         self.refresh();
     }
 

@@ -3,6 +3,7 @@
 //! Pattern: Adapter over Blinc's `text_input` (the same field, the same font rule, as the search field); the
 //! one thing new is `on_submit`. The text a host receives is trimmed and never empty; a line of blanks is kept as it
 //! is. The host keeps one `Entry` per place and builds it again on every drawing, so what is typed survives.
+//! A line that opens because the reader asked for it (a button, a key) takes the keyboard: the host calls [`Entry::focus`].
 //! The host can put text back into the line ([`Entry::set`], for a create that failed, so nothing typed is lost) and say why
 //! in a notice place under it ([`Entry::set_notice`]); the notice goes away at the next submit.
 
@@ -10,7 +11,9 @@ use std::sync::{Arc, Mutex, PoisonError};
 
 use blinc_layout::div::{Div, div};
 use blinc_layout::prelude::text;
-use blinc_layout::widgets::text_input::{SharedTextInputData, text_input};
+use blinc_layout::widgets::text_input::{
+    SharedTextInputData, focus_text_input_deferred, text_input,
+};
 use fs_components_primitives::{FieldData, with_field_font};
 
 use super::events::{Events, redraw};
@@ -41,6 +44,11 @@ impl Entry {
             _keep: keep,
             notice: Arc::default(),
         }
+    }
+
+    /// Give the keyboard to the line on the next frame (after it is in the tree). Call it when the line is opened on request.
+    pub fn focus(&self) {
+        focus_text_input_deferred(&self.data);
     }
 
     /// Put `text` into the line, the cursor at its end (a create that failed gives back what was typed).
