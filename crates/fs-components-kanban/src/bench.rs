@@ -232,10 +232,7 @@ impl BoardBench {
             Action::Move(request, undo) => {
                 self.move_to(&request, Some(&undo));
             }
-            Action::QuickOpen(column) => {
-                self.lock().set_quick(Some(&column));
-                self.refresh();
-            }
+            Action::QuickOpen(column) => self.open_quick(&column),
             Action::Undo => self.undo(),
         }
     }
