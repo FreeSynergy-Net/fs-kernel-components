@@ -4,7 +4,7 @@
 
 ```sh
 # 1. build the packer (fs-release, branch unreviewed/pack-texts, head add2d220a714b9a0010299d06cb3fcf4dad73689)
-git clone https://github.com/FreeSynergy-Net/fs-release && cd fs-release
+git clone https://github.com/FreeSynergy-Net/fs-tool-release && cd fs-tool-release
 git checkout add2d220a714b9a0010299d06cb3fcf4dad73689
 bash /srv/FreeSynergy/.scratch/build-slot.sh cargo build --release -p fs-release --locked
 # 2. pack (from this directory); the same call runs in the CI
