@@ -4,6 +4,9 @@ Version = tag.
 
 ## Unreleased
 
+- **blinc-3.4 (branch `unreviewed/blinc-3.4`):** Blinc `fs-blinc-3.3` -> `fs-blinc-3.4` (unmodified upstream b734e54d, 25 commits); `russl` 0.3.2 -> 0.4.0 in the lock. No API break, no code change besides a comment; `umgehungen.toml` re-checked (`key-events-numpad` closed). Written with AI help (Claude Sonnet 5.5, worker).
+- Auf Deutsch (blinc-3.4): Blinc `fs-blinc-3.3` -> `fs-blinc-3.4` (unveraenderter upstream-Stand b734e54d, 25 commits); kein API-Bruch; `umgehungen.toml` neu geprueft. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
+
 ## 0.2.3
 
 - **0.2.3 (version commit), additive, no breaking change:** `select` takes back a scope on a record that is no option and has the attribute `after-removal`; block contract 0.11.0 (select-scope, below).

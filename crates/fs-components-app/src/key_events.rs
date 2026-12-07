@@ -1,10 +1,9 @@
 //! A Blinc key event as a [`KeyPress`]: the one place that knows Blinc's key codes for shortcuts.
 //!
 //! Pattern: Adapter (Blinc `KEY_DOWN` code and modifiers to the neutral press of `fs-components-commands`). The codes are the
-//! ones the window delivers (`blinc_app` `keyboard.rs`, pin `fs-blinc-3.2`): letters 65-90, digits 48-57, punctuation as the DOM
-//! `keyCode`, F1-F12 = 112-123, Insert = 45, the menu key = 93. Up to the pin `fs-blinc-3.1` F1-F9, F11, F12 and Insert had code 0 and
-//! no `KEY_DOWN` (Blinc ticket 5aa38f7, fixed upstream in cd3e196e, #83 and #84); the numpad digits equal the digit row (winit
-//! reports them as characters).
+//! ones the window delivers (`blinc_app` `keyboard.rs`, pin `fs-blinc-3.4`): letters 65-90, digits 48-57, punctuation as the DOM
+//! `keyCode`, F1-F12 = 112-123, Insert = 45, the menu key = 93. The numpad digits equal the digit row
+//! (winit reports them as characters).
 
 use fs_components_commands::{Area, KeyPress, Modifiers, Trigger};
 
