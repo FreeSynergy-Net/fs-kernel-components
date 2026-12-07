@@ -7,7 +7,6 @@ use std::sync::Arc;
 use fs_components_fields::controls::SWATCH_PALETTE;
 use fs_components_fields::{ChoiceInput, Say};
 
-use super::field_words::said;
 use super::input::{Ctx, Hook};
 use super::words::Words;
 
@@ -34,7 +33,7 @@ pub(super) fn quiet(base: &Arc<dyn Say>, label: &str, words: &Words) -> Arc<dyn 
             // the switch of a yes/no field says the word of the field (the host has no sentence for the key of the kind)
             label.clone()
         } else {
-            said(&*base, &words, key)
+            words.fields.said(&*base, key)
         }
     })
 }
@@ -50,14 +49,14 @@ pub(super) fn choice(
 ) -> ChoiceInput {
     let words: Vec<(String, String)> = options.to_vec();
     let (base, caption) = (Arc::clone(&ctx.say), label.to_owned());
-    let own = ctx.words.clone();
+    let own = ctx.words.fields.clone();
     let say: Arc<dyn Say> = Arc::new(move |key: &str| {
         if key == "field.choice" {
             return caption.clone();
         }
         key.strip_prefix("choice.")
             .and_then(|k| words.iter().find(|(v, _)| v == k))
-            .map_or_else(|| said(&*base, &own, key), |(_, word)| word.clone())
+            .map_or_else(|| own.said(&*base, key), |(_, word)| word.clone())
     });
     let keys = options.iter().map(|(v, _)| v.clone()).collect();
     ChoiceInput::new(ctx.look, say, "choice", keys)

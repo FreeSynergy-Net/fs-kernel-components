@@ -18,7 +18,6 @@ use fs_components_widgets::disabled::Labels;
 use fs_components_widgets::live::Live;
 use fs_components_widgets::person_picker::CandidateSource;
 
-use super::field_words::said;
 use super::input_parts::{choice, palette_of, quiet};
 use super::person::PersonInput;
 use super::sourced::Changed;
@@ -184,7 +183,7 @@ impl ValueInput {
 
     /// What is wrong with the text now, as a sentence of the reader's words.
     pub fn problem(&self, ctx: &Ctx) -> Option<String> {
-        let say = |p: fs_components_fields::Problem| said(&*ctx.say, &ctx.words, p.key());
+        let say = |p: fs_components_fields::Problem| ctx.words.fields.said(&*ctx.say, p.key());
         let bound = |n: f64| {
             self.out_of_range(n)
                 .then(|| say(fs_components_fields::Problem::OutOfRange))

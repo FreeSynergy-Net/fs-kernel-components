@@ -11,7 +11,6 @@ use fs_components_fields::Kind;
 use fs_components_form::ask::AskKind;
 use fs_components_widgets::disabled::{Disabled, Why};
 
-use super::field_words::said;
 use super::input::Ctx;
 use super::state::{Entry, lock};
 
@@ -47,7 +46,7 @@ pub(super) fn shown(entry: &Arc<Entry>, n: usize, ctx: &Ctx) -> Div {
         AskKind::Flag => Kind::Flag
             .field()
             .word(&[input.text()])
-            .map_or_else(|| input.text(), |key| said(&*ctx.say, &ctx.words, key)),
+            .map_or_else(|| input.text(), |key| ctx.words.fields.said(&*ctx.say, key)),
         _ => input.text(),
     };
     let value = div().child(

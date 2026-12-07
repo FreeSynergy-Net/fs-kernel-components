@@ -4,12 +4,9 @@
 //! `fs-components-overlays`; `Default` is English. Labels of fields and the reasons of the host are not here: they come with the
 //! `CommandAsk` (labels) and through the `Say` of the dialog (reasons, `reason.<code>`).
 
-use std::collections::BTreeMap;
-
+use fs_components_fields::FieldWords;
 use fs_components_mf2::{Mf2Texts, Source, language_files};
 use fs_components_words::{Locale, Localized};
-
-use super::field_words;
 
 /// The words of the dialog.
 #[non_exhaustive]
@@ -37,14 +34,10 @@ pub struct Words {
     pub nobody: String,
     /// The mark of a locked field (the reason follows).
     pub locked: String,
-    /// The hint in the date part of a date-time input.
-    pub date_hint: String,
-    /// The hint in the time part of a date-time input.
-    pub time_hint: String,
     /// The names of the seven colours of the default palette of a colour field (red, orange, yellow, green, blue, purple, gray).
     pub colors: [String; 7],
-    /// The sentences of the field components, by their key (`field_words`).
-    pub(super) fields: BTreeMap<&'static str, String>,
+    /// The sentences of the field components, said when the host has none for a key (they own them).
+    pub(super) fields: FieldWords,
 }
 
 /// The two language files of the dialog; `fs_components_mf2::check_pairs(TEXTS)` must be empty (a test asserts it).
@@ -66,10 +59,8 @@ impl Localized for Words {
             choose: t.plain("ask-choose"),
             nobody: t.plain("ask-nobody"),
             locked: t.plain("ask-locked"),
-            date_hint: t.plain("ask-date-hint"),
-            time_hint: t.plain("ask-time-hint"),
             colors: std::array::from_fn(|i| t.plain(&format!("ask-color-{i}"))),
-            fields: field_words::read(&t),
+            fields: FieldWords::for_locale(locale),
         }
     }
 }
