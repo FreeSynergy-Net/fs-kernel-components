@@ -3,6 +3,8 @@
 //! The ticket, the checks and the read-only mapping are those of the shared crate of the transport (`fs-scene-transport-shm`).
 //! Colour: the bytes are sRGB-encoded and are passed on as they are; nothing is decoded or encoded here.
 
+use std::collections::HashSet;
+
 use fs_interfaces::object::Keyed;
 use fs_kernel_scene_frame::{
     BufferIndex, BufferTicket, FrameError, FrameSpec, FrameTransport, PixelFormat, Reach, SwapSet,
@@ -58,8 +60,21 @@ fn rows(spec: &FrameSpec, ticket: &BufferTicket) -> Result<Rows, FrameError> {
     })
 }
 
+/// One number in two places would give one handle two owners, and the second close could hit a handle that was reused in
+/// the meantime. Such a set is refused untouched: nothing of it is taken over, so nothing of it is closed.
+fn distinct(set: &SwapSet) -> Result<(), FrameError> {
+    let mut seen = HashSet::new();
+    let mut numbers = set.buffers.iter().flat_map(|ticket| &ticket.handles);
+    if numbers.all(|handle| seen.insert(handle.0)) {
+        Ok(())
+    } else {
+        Err(refuse("a handle number is named twice"))
+    }
+}
+
 impl Import for CpuShared {
     fn open(&self, set: SwapSet) -> Result<Box<dyn Inlet>, FrameError> {
+        distinct(&set)?;
         // Own every handle first: from here on each error closes them all.
         let owned: Vec<Vec<Option<Handle>>> = set
             .buffers
