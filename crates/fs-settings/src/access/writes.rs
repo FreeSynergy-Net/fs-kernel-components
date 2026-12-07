@@ -1,12 +1,11 @@
 //! The writes of a [`Surface`]: values and named profiles, for the person only.
 //!
-//! Pattern: Proxy - each method asks `refuse_profile_write` with the context of the connection before [`crate::Settings`]
-//! is touched; a view built without a context writes only for [`Actor::Person`].
+//! Pattern: Proxy - each method asks the view's right to write, fixed by its constructor, before [`crate::Settings`] is
+//! touched: [`Surface::own`] writes, [`Surface::of`] writes where `refuse_profile_write` allows, [`Surface::new`] never.
 
-use fs_interfaces::object::refuse_profile_write;
 use fs_types::coded::Coded;
 
-use super::{Actor, Surface};
+use super::Surface;
 use crate::codes::{SettingCode, keys};
 use crate::layer::Target;
 use crate::names::SettingKey;
@@ -14,10 +13,9 @@ use crate::settings::Change;
 use crate::value::Value;
 
 impl Surface<'_> {
-    /// A person outside a run; `what` names the thing in the refusal.
+    /// `what` names the thing in the refusal.
     fn may_write(&self, what: &str) -> Result<(), Coded<SettingCode>> {
-        let connection = self.who.as_ref().map(refuse_profile_write);
-        if self.actor != Actor::Person || connection.is_some_and(|r| r.is_err()) {
+        if !self.writes {
             return Err(Coded::new(SettingCode::NoRight).with_text(keys::KEY, what));
         }
         Ok(())
@@ -26,7 +24,7 @@ impl Surface<'_> {
     /// [`Settings::save`] for the actor.
     ///
     /// # Errors
-    /// As [`Settings::save`]; `not-declared` for a human-only key and a bot; `no-right` for every bot and every run:
+    /// As [`Settings::save`]; `not-declared` for a human-only key and a bot; `no-right` for every bot, every run and every claimed actor:
     /// nothing is written then.
     pub fn save(
         &self,

@@ -83,7 +83,7 @@ fn the_declaration_says_only_a_person() {
 #[test]
 fn a_person_sees_and_changes_it_in_every_way() {
     let w = world();
-    let me = Surface::new(&w.settings, Actor::Person);
+    let me = Surface::own(&w.settings);
     assert!(ids(&me.list()).contains(&"fs.mcp.enabled".to_owned()));
     assert_eq!(me.search("mcp").len(), 1);
     assert_eq!(me.get(&mcp()).unwrap().value, Value::Flag(false));
@@ -104,7 +104,7 @@ fn a_person_sees_and_changes_it_in_every_way() {
 #[test]
 fn a_bot_finds_nothing_of_it_in_any_way() {
     let w = world();
-    let me = Surface::new(&w.settings, Actor::Person);
+    let me = Surface::own(&w.settings);
     me.save(&mcp(), Some(&Value::Flag(true)), Target::ThisProgram)
         .unwrap();
     w.admin

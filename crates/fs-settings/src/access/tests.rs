@@ -88,7 +88,7 @@ fn every_actor_but_a_person_is_restricted() {
             "{actor:?}: history"
         );
     }
-    let me = Surface::new(&settings, Actor::Person);
+    let me = Surface::own(&settings);
     assert!(me.sees(&secret));
     assert_eq!(me.history(&admin, None, 10).len(), 1);
 }
