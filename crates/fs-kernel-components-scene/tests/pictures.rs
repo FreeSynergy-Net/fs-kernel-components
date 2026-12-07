@@ -14,7 +14,7 @@ mod modules;
 
 use engine::{FakeEngine, Painter};
 use fs_kernel_scene_frame::PixelFormat;
-use menu::{SIZE, draw};
+use menu::{SIZE, draw, draw_unstepped};
 
 const PATCHES: [[u8; 3]; 3] = [[188, 188, 188], [255, 0, 0], [0, 0, 255]];
 
@@ -54,4 +54,14 @@ fn the_menu_lies_above_the_picture() {
     };
     let under_the_menu = picture.get_pixel(60, 60).0;
     assert_ne!(&under_the_menu[..3], PATCHES[0]);
+}
+
+#[test]
+fn drawing_the_view_is_what_steps_the_block() {
+    let engine = FakeEngine::new(PixelFormat::Rgba8UnormSrgb, patches(false));
+    let script = engine.script.clone();
+    if draw_unstepped(Box::new(engine)).is_none() {
+        return;
+    }
+    assert!(script.borrow().log.iter().any(|l| l.starts_with("open ")));
 }
