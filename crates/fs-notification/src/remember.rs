@@ -103,26 +103,33 @@ impl Remembers for NoRemember {
 }
 
 /// Adapter on [`Settings`]: the answer becomes the value of the setting, through the same door a bot would use ([`Surface`]), so a
-/// human-only key is closed to a bot and a lock holds.
+/// human-only key is closed to a bot and a lock holds. Only the person's own program remembers anything.
 pub struct SettingsRemember {
     settings: Arc<Settings>,
-    actor: Actor,
+    /// `None` = the person's own program; `Some` = an actor somebody claims, which never writes.
+    claimed: Option<Actor>,
     words: Option<Arc<dyn Words>>,
 }
 
 impl SettingsRemember {
-    /// For the person at the keyboard.
+    /// For the person at the keyboard of the host that holds `settings` (there is no connection and so no context here):
+    /// the answer is the person's click in their own program ([`Surface::own`]). Never for a process that answers for
+    /// somebody over a connection.
     #[must_use]
     pub fn new(settings: Arc<Settings>) -> Self {
-        Self::acting_as(settings, Actor::Person)
+        Self {
+            settings,
+            claimed: None,
+            words: None,
+        }
     }
 
-    /// For answers that come from this actor (a bot over MCP is never a person).
+    /// For answers that come from this actor (a bot over MCP is never a person). A claimed actor remembers nothing.
     #[must_use]
     pub fn acting_as(settings: Arc<Settings>, actor: Actor) -> Self {
         Self {
             settings,
-            actor,
+            claimed: Some(actor),
             words: None,
         }
     }
@@ -136,12 +143,21 @@ impl SettingsRemember {
     }
 }
 
+impl SettingsRemember {
+    fn view(&self) -> Surface<'_> {
+        match self.claimed {
+            None => Surface::own(&self.settings),
+            Some(actor) => Surface::new(&self.settings, actor),
+        }
+    }
+}
+
 impl Remembers for SettingsRemember {
     fn offers(&self, key: &SettingKey) -> Offer {
         let Some(d) = self.settings.catalog().get(key) else {
             return Offer::Invalid;
         };
-        if !Surface::new(&self.settings, self.actor).sees(key) {
+        if !self.view().sees(key) {
             return Offer::HumanOnly;
         }
         if let Some(lock) = self.settings.get(key).and_then(|e| e.lock) {
@@ -175,8 +191,6 @@ impl Remembers for SettingsRemember {
         target: Target,
     ) -> Result<(), Coded<SettingCode>> {
         let v = Value::Choice(value.to_owned());
-        Surface::new(&self.settings, self.actor)
-            .save(key, Some(&v), target)
-            .map(|_| ())
+        self.view().save(key, Some(&v), target).map(|_| ())
     }
 }

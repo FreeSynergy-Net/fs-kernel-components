@@ -7,8 +7,8 @@
 use std::sync::Arc;
 
 use fs_settings::{
-    MemoryStore, NoSystem, ProgramName, STYLE, Settings, SettingsStore, ShellSettings, Surface,
-    Target, Value,
+    Actor, MemoryStore, NoSystem, ProgramName, STYLE, SettingCode, Settings, SettingsStore,
+    ShellSettings, Surface, Target, Value,
 };
 
 #[path = "support/profiles.rs"]
@@ -43,5 +43,24 @@ fn security_a_run_or_a_bot_changes_no_value_and_no_profile() {
         assert!(view.delete_profile("talk").is_err(), "{sender}");
         assert_eq!(store.stamp(), before, "{sender}");
     }
+    // a claimed actor, the person's name included, writes nothing
+    for actor in [Actor::Person, Actor::Bot] {
+        let view = Surface::new(&settings, actor);
+        let before = store.stamp();
+        let refused = [
+            view.save(&style, Some(&calm), Target::AllPrograms),
+            view.create_profile("more"),
+            view.switch_profile(Some("talk")),
+            view.rename_profile("talk", "x"),
+            view.delete_profile("talk"),
+        ];
+        for result in refused {
+            let code = result.unwrap_err().code();
+            assert_eq!(code, SettingCode::NoRight, "{actor:?}");
+        }
+        assert_eq!(store.stamp(), before, "{actor:?}");
+    }
     mine.save(&style, Some(&calm), Target::AllPrograms).unwrap();
+    let own = Surface::own(&settings);
+    own.save(&style, None, Target::AllPrograms).unwrap();
 }

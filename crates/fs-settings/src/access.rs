@@ -16,11 +16,13 @@
 //!
 //! WRITING is writing a profile (the person's base or a named one): every write here goes through
 //! `refuse_profile_write` first, so no bot and no run changes a value or a profile. A service builds the view with
-//! [`Surface::of`] from the context of the connection.
+//! [`Surface::of`] from the context of the connection; the person's own program uses [`Surface::own`]. A view with a
+//! CLAIMED actor ([`Surface::new`]) only reads.
 //!
 //! Pattern: Proxy (`Surface` has the methods of [`Settings`] and [`Admin::log`] and filters for the actor).
 
 use fs_interfaces::module::{Actor as Connected, Context};
+use fs_interfaces::object::refuse_profile_write;
 use fs_types::coded::{Coded, Param};
 
 use crate::admin::Admin;
@@ -55,18 +57,30 @@ pub enum Actor {
 pub struct Surface<'a> {
     settings: &'a Settings,
     actor: Actor,
-    /// The context of the connection ([`Surface::of`]); `None` = built in the person's own program ([`Surface::new`]).
-    who: Option<Context>,
+    /// Fixed by the constructor: whether this view may write at all.
+    writes: bool,
 }
 
 impl<'a> Surface<'a> {
-    /// The view of `settings` for `actor`.
+    /// The view of `settings` for a CLAIMED `actor`: it filters what is read and NEVER writes (every write is
+    /// `no-right`), whatever the actor says.
     #[must_use]
     pub fn new(settings: &'a Settings, actor: Actor) -> Self {
         Self {
             settings,
             actor,
-            who: None,
+            writes: false,
+        }
+    }
+
+    /// The view of the person's OWN program: the person at the keyboard of the process that holds `settings`. The only
+    /// view without a context that writes. Never for anything that serves a connection (that is [`Surface::of`]).
+    #[must_use]
+    pub fn own(settings: &'a Settings) -> Self {
+        Self {
+            settings,
+            actor: Actor::Person,
+            writes: true,
         }
     }
 
@@ -77,7 +91,7 @@ impl<'a> Surface<'a> {
         Self {
             settings,
             actor: if person { Actor::Person } else { Actor::Bot },
-            who: Some(who.clone()),
+            writes: refuse_profile_write(who).is_ok(),
         }
     }
 
