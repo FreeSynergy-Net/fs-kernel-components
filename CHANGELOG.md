@@ -4,6 +4,8 @@ Version = tag.
 
 ## Unreleased
 
+- **blinc-second-window, docs only:** `open_more` no longer claims the same styles as `launch` (Blinc gives a further window no stylesheet); entry `secondary-window` in `umgehungen.toml`. Written with AI help (Claude Sonnet 5.5).
+
 - **allday-follows-flag (branch `unreviewed/allday-follows-flag`), `fs-components-form` + `fs-components-app` + `fs-components-fields`, additive:** NEW field `AskField::date_while` (`Option<String>`, the name of a yes/no field of the same dialog): while that flag is on, a date-time field is entered and sent as a day; the time is held and comes back unchanged (offset included) when the flag is off, and a day without a time gets none. NEW `FieldInput::typed(parts)`. Written with AI help (Claude Sonnet 5.5, worker).
 - Auf Deutsch (allday-follows-flag): Mit "Ganztaegig" werden Beginn und Ende zu reinen Datumsfeldern; die Uhrzeit bleibt gemerkt und kommt beim Zurueckschalten unveraendert wieder. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 - **cal-dialog-controls (branch `unreviewed/cal-dialog-controls`), `fs-components-app` + `fs-components-fields`:** the shell installs the sheet of the fields (the switch of a yes/no field had no size and was not seen); `fs-components-fields` has its own en/de sentences for its `problem.*`, `hint.*`, `notice.*` and `value.*` keys (NEW `FieldWords`, `Problem::KEYS`), which the command dialog asks when the host has no sentence (`Words::date_hint` and `Words::time_hint` are gone: they are the keys `hint.dateTime.*`); NEW `BasicField::aside` (default: nothing): the offset of a date-time stands under the fields as `UTC+01:00` instead of inside the time field, and stays in the value. Written with AI help (Claude Sonnet 5.5, worker).

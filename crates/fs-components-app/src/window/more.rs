@@ -41,7 +41,8 @@ struct Owned<T> {
 ///
 /// Call it after [`launch`] has started the event loop (from a command or an event handler of the program), never before: Blinc
 /// then has no loop to queue the window on, logs a warning, and nothing opens (`on_closed` does not run).
-/// The window shows `app` with the same styles as [`launch`]. When the person closes the window (or `app.quit()` is called,
+/// The window shows `app`, but NOT like [`launch`] does: Blinc gives a further window no stylesheet (CSS classes do not draw)
+/// and, by its code, no keys and no scroll (umgehungen.toml, `secondary-window`). When the person closes the window (or `app.quit()` is called,
 /// which `open_more` wires to this window when it is first built), Blinc drops the builder: first `app` and with it everything
 /// it holds, then `on_closed` runs, once, on the thread of the event loop. Keep `on_closed` short.
 ///
