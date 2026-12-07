@@ -8,6 +8,11 @@
 //! language, one without shows them neutrally and the message stays (see `date_data.rs`).
 
 use fs_components_words::{Args, Said, TextId, Value, Words};
+// The host `mf2` runs on: `Cargo.toml` asks for one per target, and this is the one place in the code that names it.
+#[cfg(not(all(target_arch = "wasm32", target_os = "unknown")))]
+use mf2::host_std as host;
+#[cfg(all(target_arch = "wasm32", target_os = "unknown"))]
+use mf2::host_web as host;
 use mf2::{Arg, BidiStrategy, DateTime, FormatContext, Formatter, MsgId, Registry};
 use mf2_catalog::Catalog;
 
@@ -19,7 +24,7 @@ use crate::date_data::registry_for;
 /// only show as boxes in a font that lacks them. Right to left is not supported yet (DESIGN); a language that needs it
 /// switches this on.
 static CONTEXT: FormatContext = {
-    let mut cx = FormatContext::new(&mf2::host_std::HOST);
+    let mut cx = FormatContext::new(&host::HOST);
     cx.bidi = BidiStrategy::None;
     cx
 };

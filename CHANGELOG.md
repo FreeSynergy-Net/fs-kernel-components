@@ -4,6 +4,9 @@ Version = tag.
 
 ## Unreleased
 
+- **wasm32-mf2-gpu (branch `unreviewed/wasm32-mf2-gpu`), `fs-components-mf2` + `fs-components-pictures`, no behaviour change on native targets:** `mf2` is asked for per target (native host and its ICU4X dates; on `wasm32-unknown-unknown` the web host and `host-web-datetime-icu`), and `texts.rs` names the host in one place. `gpu::force_software` answers "cannot tell" on wasm32 instead of not compiling. This is a compile step only: nothing was run in a browser, and other crates still fail on wasm32 further down.
+- Auf Deutsch (wasm32-mf2-gpu): `mf2` wird je Zielplattform angefordert; die Software-GPU-Pruefung sagt auf wasm32 ehrlich, dass sie es nicht feststellen kann. Auf nativen Zielen unveraendert. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
+
 ## 0.3.0
 
 - **PR-3 profile store (branch `unreviewed/pr3-profile-store`), `fs-settings`, SECURITY; behaviour change:** NEW `ProfileStore`, the one store of the kind `Profile` (port `ProfileRecords`, `MemoryRecords`), subjects `SettingsSubject` and `RunSubject` in a registry, `ShippedProfiles` (read-only), instance lock `LockProfiles`; it implements `Permits`. Every write asks `refuse_profile_write` first. NEW `Surface::of(settings, &Context)`, `Surface::own(settings)` (the person's own program) and guarded profile writes on `Surface`. BREAKING behaviour: `Surface::new(settings, actor)` only reads now, every write is `no-right`. CHANGED: `Surface::save` refuses every bot and every run (`no-right`), also for keys a bot can see. NEW dependency `fs-interfaces` 0.5.4 (registry `freesynergy`). Written with AI help (Claude Sonnet 5.5, worker).

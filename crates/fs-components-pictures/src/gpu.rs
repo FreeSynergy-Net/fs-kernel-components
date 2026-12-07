@@ -33,30 +33,32 @@ pub fn icd_file() -> Option<PathBuf> {
 }
 
 /// Make Vulkan see only lavapipe and wgpu use only Vulkan. Call it before the first picture of the process; it
-/// does the work once. `Ok(name)` is the adapter that will be used, `Err` says why software drawing is not there.
+/// does the work once. `Ok(name)` is the adapter that will be used, `Err` says why software drawing is not there
+/// or why nobody can tell.
 ///
 /// # Errors
-/// No lavapipe ICD file is installed (`mesa-vulkan-drivers`), or the adapter that answers is not a software one.
+/// No lavapipe ICD file is installed (`mesa-vulkan-drivers`), or the adapter that answers is not a software one. On
+/// wasm32 always: it cannot be told which adapter draws.
 pub fn force_software() -> Result<&'static str, String> {
     static DONE: OnceLock<Result<String, String>> = OnceLock::new();
-    DONE.get_or_init(|| {
-        let icd = icd_file()
-            .ok_or("lavapipe is not installed (no lvp_icd*.json; package mesa-vulkan-drivers)")?;
-        // SAFETY: runs once, from the first picture of the process, before any adapter exists; the tests of this
-        // crate draw only through `Group`, which calls this first, and no other thread reads these variables.
-        unsafe {
-            std::env::set_var("VK_ICD_FILENAMES", &icd);
-            std::env::set_var("VK_DRIVER_FILES", &icd);
-            std::env::set_var("WGPU_BACKEND", "vulkan");
-        }
-        adapter_name()
-    })
-    .as_ref()
-    .map(String::as_str)
-    .map_err(Clone::clone)
+    DONE.get_or_init(software_adapter)
+        .as_ref()
+        .map(String::as_str)
+        .map_err(Clone::clone)
 }
 
-fn adapter_name() -> Result<String, String> {
+/// The software check of this target: the one place where the targets differ.
+#[cfg(not(target_arch = "wasm32"))]
+fn software_adapter() -> Result<String, String> {
+    let icd = icd_file()
+        .ok_or("lavapipe is not installed (no lvp_icd*.json; package mesa-vulkan-drivers)")?;
+    // SAFETY: runs once, from the first picture of the process, before any adapter exists; the tests of this
+    // crate draw only through `Group`, which calls this first, and no other thread reads these variables.
+    unsafe {
+        std::env::set_var("VK_ICD_FILENAMES", &icd);
+        std::env::set_var("VK_DRIVER_FILES", &icd);
+        std::env::set_var("WGPU_BACKEND", "vulkan");
+    }
     let instance = wgpu::Instance::new(&wgpu::InstanceDescriptor {
         backends: wgpu::Backends::VULKAN,
         ..Default::default()
@@ -76,4 +78,13 @@ fn adapter_name() -> Result<String, String> {
             adapters.len()
         ))
     }
+}
+
+/// In a browser there is no Vulkan to force and wgpu lists no adapters, so the answer is open, not "no".
+#[cfg(target_arch = "wasm32")]
+fn software_adapter() -> Result<String, String> {
+    Err(
+        "cannot tell on wasm32 whether a software adapter draws (wgpu lists no adapters there)"
+            .to_owned(),
+    )
 }
