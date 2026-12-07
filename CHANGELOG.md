@@ -4,6 +4,9 @@ Version = tag.
 
 ## Unreleased
 
+- **cal-dialog-controls (branch `unreviewed/cal-dialog-controls`), `fs-components-app` + `fs-components-fields`:** the shell installs the sheet of the fields (the switch of a yes/no field had no size and was not seen); the command dialog says the `problem.*`, `hint.*` and `notice.*` keys of the fields itself when the host has no sentence; NEW `BasicField::aside` (default: nothing): the offset of a date-time stands under the fields as `UTC+01:00` instead of inside the time field, and stays in the value. Written with AI help (Claude Sonnet 5.5, worker).
+- Auf Deutsch (cal-dialog-controls): Der Schalter eines Ja/Nein-Felds ist wieder zu sehen; statt Textschluesseln stehen Saetze da; die Zeitverschiebung steht unter dem Zeitfeld statt darin und bleibt im Wert. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
+
 - **wasm32-mf2-gpu (branch `unreviewed/wasm32-mf2-gpu`), `fs-components-mf2` + `fs-components-pictures`, no behaviour change on native targets:** `mf2` is asked for per target (native host and its ICU4X dates; on `wasm32-unknown-unknown` the web host and `host-web-datetime-icu`), and `texts.rs` names the host in one place. `gpu::force_software` answers "cannot tell" on wasm32 instead of not compiling. This is a compile step only: nothing was run in a browser, and other crates still fail on wasm32 further down.
 - Auf Deutsch (wasm32-mf2-gpu): `mf2` wird je Zielplattform angefordert; die Software-GPU-Pruefung sagt auf wasm32 ehrlich, dass sie es nicht feststellen kann. Auf nativen Zielen unveraendert. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 

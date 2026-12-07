@@ -95,11 +95,13 @@ impl AppWidget {
     /// The style sheet of the shell and all its surfaces; a sheet used by several comes once.
     pub fn styles(&self) -> String {
         let surfaces = self.with_shell(Shell::surfaces);
-        // The look of a locked line of a menu (`fs-disabled`) and of the command dialog are part of the shell.
+        // The look of a locked line of a menu (`fs-disabled`), of the command dialog and of its fields are part of the shell.
         let mut sheets: Vec<String> = vec![
             STYLES.to_owned(),
             fs_components_widgets::disabled::STYLES.to_owned(),
             crate::command_dialog::STYLES.to_owned(),
+            // the controls and text areas of the fields of that dialog: without them a switch has no size and is not seen
+            fs_components_fields::field_styles(),
             fs_components_widgets::head_bar::STYLES.to_owned(),
             fs_components_widgets::tooltip::STYLES.to_owned(),
         ];
