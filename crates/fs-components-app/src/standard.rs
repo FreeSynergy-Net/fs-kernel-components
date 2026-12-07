@@ -3,7 +3,7 @@
 //! Pattern: Builder (`StandardMenus` is what a program says; `build` makes the `Menu`s from it) + Facade (`AppWidget` keeps the
 //! state, so a program only calls `set_standard_menus` once and `set_frontends` when its frontends change). The shell's own
 //! words come from `texts/{en,de}.mf2` in the language of the program (`StandardMenus::locale`), so a bar is never half German.
-//! Menu structure, with the ids the program never sees (the shell answers them): Program = Settings (`fs.settings`, goes to
+//! Menu structure, with the ids the program never sees (the shell answers them): Program = Settings (`app.settings`, goes to
 //! the program), Language > System language, one line per language (`fs.language.*`), Quit (`fs.quit`, the shell closes the
 //! window); View = the program's own views, then Frontends > one line per frontend, the active one checked (`fs.frontend.*`);
 //! Help = Help, About (`fs.help`, `fs.about`, go to the program). Views (tiles, list) and frontends are two different things:
@@ -12,6 +12,7 @@
 
 use std::sync::{Arc, Mutex};
 
+use fs_components_commands::standard::SETTINGS;
 use fs_components_mf2::Mf2Texts;
 use fs_components_words::{Args, Locale, TextId, Words};
 
@@ -20,7 +21,6 @@ use crate::language::{LanguageChoice, LanguageControl, Scope};
 use crate::menu::{Menu, MenuEntry};
 use crate::texts::{language_name, shell_texts};
 
-const SETTINGS: &str = "fs.settings";
 pub(crate) const QUIT: &str = "fs.quit";
 const HELP: &str = "fs.help";
 const ABOUT: &str = "fs.about";
@@ -90,7 +90,7 @@ pub struct StandardMenus {
     pub locale: Locale,
     /// The program's own views (tiles, list ...) at the top of the menu View; their ids must not start with `fs.`.
     pub views: Vec<MenuEntry>,
-    /// Settings in the menu Program (the program opens its settings when it gets `fs.settings`).
+    /// Settings in the menu Program (the program opens its settings when it gets `app.settings`).
     pub settings: bool,
     /// The frontends the program has loaded, in the order of the menu.
     pub frontends: Vec<FrontendItem>,
@@ -143,7 +143,7 @@ pub struct StandardCallbacks {
 }
 
 impl StandardCallbacks {
-    /// `on_entry` gets the id of a line of the program: its own views, `fs.settings`, `fs.help`, `fs.about`.
+    /// `on_entry` gets the id of a line of the program: its own views, `app.settings`, `fs.help`, `fs.about`.
     pub fn new(on_entry: impl Fn(&str) + Send + Sync + 'static) -> Self {
         Self {
             entry: Arc::new(move |id: &str| on_entry(id)),
