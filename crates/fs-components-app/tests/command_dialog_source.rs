@@ -19,6 +19,7 @@ const SIZE: (f32, f32) = (700.0, 600.0);
 #[derive(Default)]
 struct Columns {
     asked: Mutex<Vec<String>>,
+    tokens: Mutex<Vec<Option<String>>>,
 }
 
 impl ChoiceSource for Columns {
@@ -35,6 +36,7 @@ impl ChoiceSource for Columns {
             .lock()
             .unwrap()
             .push(source.scope.replace("{board}", board));
+        self.tokens.lock().unwrap().push(source.token.clone());
         let pair = |k: &str, w: &str| (k.to_owned(), w.to_owned());
         match board {
             "b1" => Ok(Some(vec![
@@ -145,4 +147,22 @@ fn a_value_the_list_does_not_know_stays_as_one_more_option_at_first() {
     column.values = vec![WriteValue::Text("review".to_owned())];
     let r = rig_choices(ask, SIZE, Arc::new(Columns::default()));
     assert!(r.h.has("ask-f-column-0-review") && r.h.has("ask-f-column-0-todo"));
+}
+
+#[test]
+fn the_token_of_the_caller_comes_back_unchanged_every_time_the_source_is_asked() {
+    let token = "any \u{1f} text: {board}";
+    let mut ask = create_task("b1", false);
+    let AskItem::Field(column) = &mut ask.items[1] else {
+        unreachable!()
+    };
+    column.source = column.source.take().map(|s| s.with_token(token));
+    let source = Arc::new(Columns::default());
+    let mut r = rig_choices(ask, SIZE, source.clone());
+    r.h.click("ask-f-board-0");
+    r.press(8);
+    r.type_into("ask-f-board-0", "b2");
+    let tokens = source.tokens.lock().unwrap();
+    assert!(tokens.len() > 1, "asked again for the other board");
+    assert!(tokens.iter().all(|t| t.as_deref() == Some(token)));
 }

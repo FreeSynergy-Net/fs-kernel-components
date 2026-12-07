@@ -226,6 +226,8 @@ pub struct AskSource {
     pub scope: String,
     /// The names of the fields whose values the scope needs; when one changes, the options are asked again.
     pub needs: Vec<String>,
+    /// The caller's token: opaque to the dialog, handed back unread to the `ChoiceSource` with the rest of the source.
+    pub token: Option<String>,
 }
 
 impl AskSource {
@@ -236,6 +238,14 @@ impl AskSource {
             form: form.to_owned(),
             scope: scope.to_owned(),
             needs: needs.iter().map(|n| (*n).to_owned()).collect(),
+            token: None,
         }
+    }
+
+    /// The same source with the caller's `token` (see [`AskSource::token`]).
+    #[must_use]
+    pub fn with_token(mut self, token: &str) -> Self {
+        self.token = Some(token.to_owned());
+        self
     }
 }

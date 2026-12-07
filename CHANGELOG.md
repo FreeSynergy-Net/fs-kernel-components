@@ -4,6 +4,9 @@ Version = tag.
 
 ## Unreleased
 
+- **ask-token (branch `unreviewed/ask-token`), `fs-components-form`, additive:** NEW field `AskSource::token` (`Option<String>`, builder `with_token`): the caller's token, opaque to the dialog and handed back unread to the `ChoiceSource`. No block contract change. Written with AI help (Claude Sonnet 5.5, worker).
+- Auf Deutsch (ask-token): NEU Feld `AskSource::token` (`with_token`): Merkzeichen des Aufrufers, der Dialog liest es nicht und gibt es unveraendert zurueck; rein additiv. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
+
 ## 0.2.4
 
 - **0.2.4 (version commit), additive, no breaking change:** `select` has the attribute `at-start` (block contract 0.12.0), several choices are Blinc's `combobox_multi`, a typed name gets Blinc's inline suggestion; Blinc `fs-blinc-3.4` (a consumer that names `blinc_*` itself takes the same tag).
