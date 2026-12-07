@@ -2,7 +2,7 @@
 
 Erzeugt aus `contract/blocks/*.toml` mit `contract/render`. Nicht von Hand ändern.
 
-Vertragsversion: **0.12.0**
+Vertragsversion: **0.13.0**
 
 ## Allgemeine Bausteine (69)
 
@@ -78,7 +78,7 @@ Vertragsversion: **0.12.0**
 | `treegrid` | aria `treegrid` | `root`, `mark` | `expanded`, `collapsed` | keine | Ein Raster, dessen Zeilen auf- und zuklappen; Zeilen und Zellen sind die des Rasters, eine Elternzeile trägt ein Dreieck. |
 | `workbench` | eigener Name | `root`, `toolbar`, `side`, `work`, `main`, `body`, `status`, `preview`, `tree`, `panel`, `band`, `empty`, `partial` | `busy`, `empty`, `invalid` | keine | Die Arbeitsfläche eines Programms: Werkzeugleiste, Seite, Hauptfläche mit Inhalt, Status. |
 
-## Baustein-spezifische Bausteine (ein Widget oder Crate) (48)
+## Baustein-spezifische Bausteine (ein Widget oder Crate) (49)
 
 | Baustein | Name nach | Teile | Zustände | Varianten | Kurzbeschreibung |
 |---|---|---|---|---|---|
@@ -120,6 +120,7 @@ Vertragsversion: **0.12.0**
 | `participant` | eigener Name | `root`, `text` | `default` | `person`, `software`, `ai`, `unknown` | Ein Chip, der einen Teilnehmenden nennt: Person, Software, KI oder unbekannt. |
 | `person-face` | eigener Name | `root` | `default` | keine | Das runde Bild einer Person oder ein Kreis mit den Initialen, wenn es keins gibt. |
 | `person-picker` | eigener Name | `root`, `head`, `title`, `list`, `row`, `mark`, `pick`, `who`, `name`, `meta`, `note`, `notice`, `buttons`, `foot` | `cursor`, `selected`, `checked` | keine | Der Dialog, der eine Personenquelle durchsucht und Verweise auf die Gewaehlten zurueckgibt. |
+| `scene` | eigener Name | `root`, `label` | `default`, `busy`, `invalid` | keine | Eine 3D-Szene aus Modul-Objekten: das Bild der Engine mit Schildern an den Objekten; Menüs legt das Formular darüber. |
 | `share-dialog` | eigener Name | `root`, `title`, `who`, `list`, `row`, `mark`, `name`, `meta`, `note`, `perms`, `pick`, `buttons`, `foot`, `unknown` | `cursor`, `selected`, `checked` | keine | Der Dialog, der zeigt, wer etwas sehen darf, und die Auswahl erlaubt. |
 | `sortable-list` | eigener Name | `root`, `lane`, `row`, `title`, `note` | `cursor`, `grabbed`, `locked` | keine | Eine Liste, deren Zeilen per Tasten oder Ziehen verschoben werden. |
 | `swatch` | eigener Name | `root`, `mark`, `label` | `default`, `selected`, `hover`, `focus`, `disabled` | `color-0`, `color-1`, `color-2`, `color-3`, `color-4`, `color-5`, `color-6` | Ein Farbfeld einer Palette: die Farbe, eine Markierung wenn gewählt, optional eine Beschriftung. Das Feld ist die Variante color-0 bis color-6; den Sinn trägt der Name der Farbe (die Beschriftung), nie die Farbe allein. |
