@@ -20,7 +20,7 @@ fn every_defined_key_has_a_sentence_in_both_language_files() {
             );
         }
     }
-    assert!(fs_components_mf2::check_pairs(TEXTS).is_empty());
+    assert_eq!(fs_components_mf2::check_pairs(TEXTS), Vec::<String>::new());
 }
 
 /// A key written out in a view or a kind is part of the list.
