@@ -4,6 +4,11 @@ Version = tag.
 
 ## Unreleased
 
+## 0.2.4
+
+- **0.2.4 (version commit), additive, no breaking change:** `select` has the attribute `at-start` (block contract 0.12.0), several choices are Blinc's `combobox_multi`, a typed name gets Blinc's inline suggestion; Blinc `fs-blinc-3.4` (a consumer that names `blinc_*` itself takes the same tag).
+- Auf Deutsch (0.2.4): `select` hat das Attribut `at-start` (Block-Vertrag 0.12.0), Mehrfachauswahl und Vorschlag kommen von Blinc, Blinc `fs-blinc-3.4`. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5).
+
 - **select-at-start (branch `unreviewed/select-at-start`), `fs-components-widgets` + contract 0.12.0, additive:** NEW attribute `at-start` of the block `select` (`"none"` by default = as before, or `"first"`): with nothing chosen, `first` chooses the first record at the first ready reading with records and writes it to the page scope; asked once (a later removal is `after-removal`), a choice the scope already holds is taken instead, `multiple` is not touched. Strategy objects behind ONE trait `AtStart` (`Unchosen`, `FirstRecord`, `at_start_named`); `Select::at_start`, `State::set_at_start`. `Props` moved to its own file (same path). Tests: `select_at_start`. Written with AI help (Claude Sonnet 5.5, worker).
 - Auf Deutsch (select-at-start): NEU Attribut `at-start` des Blocks `select` (Vorgabe `none` = wie bisher, oder `first`: beim Start wird der erste Datensatz gewählt und in den Seiten-Scope geschrieben; einmal, nicht bei `multiple`; Vertrag 0.12.0, additiv). Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 - **wrapper-combobox-suggestion (branch `unreviewed/wrapper-combobox-suggestion`), `fs-components-widgets`:** inside the `select` block only: several choices are Blinc's `combobox_multi` (chips, a list that stays open and narrows by typing) instead of check boxes, so `filter` with `multiple` is no longer `unsupported`; the field of `suggest` shows Blinc's inline suggestion (the first name that goes on from what is typed, with case; Tab, right arrow, End take it). Same builder, ids `<id>-option-<iri>` / `<id>-create` / `<id>-field`; the rows exist only while the list is open. Written with AI help (Claude Sonnet 5.5, worker).
