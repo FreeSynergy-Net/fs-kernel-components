@@ -24,6 +24,20 @@ pub(super) fn hint(on: &Arc<Inner>) -> Div {
     let problem = field
         .problem(&parts)
         .filter(|_| on.touched.load(Ordering::Relaxed));
+    for (j, part) in parts.iter().enumerate() {
+        let (typed, _) = field.aside(j, part);
+        let aside = on.aside_of(j, &typed);
+        if aside.is_empty() {
+            continue;
+        }
+        // the offset the value carries: said under the fields, `Z` is UTC itself
+        let said = format!("UTC{}", aside.trim_start_matches(['Z', 'z']));
+        let mut line = on.look.text(said, s.text.caption, pal.text_weak);
+        if let Some(name) = &on.name {
+            line = line.id(format!("{name}-aside"));
+        }
+        column = column.child(line);
+    }
     if let Some(problem) = problem {
         let mut line = on
             .look

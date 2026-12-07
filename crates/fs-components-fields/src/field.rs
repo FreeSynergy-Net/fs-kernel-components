@@ -92,6 +92,12 @@ pub trait BasicField: Send + Sync {
         parts.to_vec()
     }
 
+    /// What of part `i` is shown beside the input instead of inside it: `(typed, aside)`. The aside stays part of the value (the
+    /// offset of a date-time: `("14:30", "+01:00")`).
+    fn aside(&self, _i: usize, part: &str) -> (String, String) {
+        (part.to_owned(), String::new())
+    }
+
     /// What is wrong with these parts; `None` if they are fine or all empty (empty means no value).
     fn problem(&self, parts: &[String]) -> Option<Problem>;
 

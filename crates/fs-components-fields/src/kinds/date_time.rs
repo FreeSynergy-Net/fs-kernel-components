@@ -107,6 +107,16 @@ impl BasicField for DateTime {
         parts
     }
 
+    /// The offset of the time stands beside the field: inside it the clock would be pushed out of view.
+    fn aside(&self, i: usize, part: &str) -> (String, String) {
+        let (clock, offset) = clock_and_offset(part);
+        if i == 1 && !clock.is_empty() {
+            (clock.to_owned(), offset.to_owned())
+        } else {
+            (part.to_owned(), String::new())
+        }
+    }
+
     fn problem(&self, parts: &[String]) -> Option<Problem> {
         let parts = padded(parts, 2);
         if is_blank(&parts) {

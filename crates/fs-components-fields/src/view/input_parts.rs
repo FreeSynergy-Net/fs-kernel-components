@@ -29,8 +29,35 @@ impl Inner {
         }
         match self.area_refs.get(j) {
             Some(area) => area.set_value(text),
-            None => self.refs[j].set_value(text),
+            None => self.refs[j].set_value(self.keep_aside(j, text)),
         }
+    }
+
+    /// Keep the aside of `part` for part `j`; gives what goes into the field.
+    pub(super) fn keep_aside(&self, j: usize, part: &str) -> String {
+        let (typed, aside) = self.kind.field().aside(j, part);
+        if let Some(slot) = self
+            .asides
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .get_mut(j)
+        {
+            *slot = aside;
+        }
+        typed
+    }
+
+    /// What belongs to part `j` besides `typed`: nothing when nothing is typed or the person typed their own.
+    pub(super) fn aside_of(&self, j: usize, typed: &str) -> String {
+        if typed.trim().is_empty() || !self.kind.field().aside(j, typed).1.is_empty() {
+            return String::new();
+        }
+        self.asides
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .get(j)
+            .cloned()
+            .unwrap_or_default()
     }
 
     /// The keyboard to part `j`.
@@ -66,11 +93,15 @@ impl Inner {
         }
         self.data
             .iter()
-            .map(|d| {
-                d.lock()
+            .enumerate()
+            .map(|(j, d)| {
+                let typed = d
+                    .lock()
                     .unwrap_or_else(std::sync::PoisonError::into_inner)
                     .value
-                    .clone()
+                    .clone();
+                let aside = self.aside_of(j, &typed);
+                typed + &aside
             })
             .collect()
     }

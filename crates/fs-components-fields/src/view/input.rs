@@ -43,6 +43,8 @@ pub(super) struct Inner {
     pub(super) area_refs: Vec<TextareaRef>,
     /// The answer of a yes/no type (`true`, `false`, empty: not answered): it has no text field.
     pub(super) flag: Mutex<String>,
+    /// Per part, what is shown beside its field and still belongs to it (`BasicField::aside`).
+    pub(super) asides: Mutex<Vec<String>>,
     pub(super) live: Live,
     pub(super) suggest: Option<Arc<dyn Suggest>>,
     pub(super) touched: AtomicBool,
@@ -82,6 +84,7 @@ impl FieldInput {
                     .map(|_| TextareaRef::new())
                     .collect(),
                 flag: Mutex::new(String::new()),
+                asides: Mutex::new(vec![String::new(); n]),
                 live: Live::new(),
                 suggest: None,
                 touched: AtomicBool::new(false),
@@ -113,7 +116,8 @@ impl FieldInput {
                 .unwrap_or_else(std::sync::PoisonError::into_inner)
                 .set_value(part);
         }
-        for (data, part) in self.inner.data.iter().zip(parts) {
+        for (i, (data, part)) in self.inner.data.iter().zip(parts).enumerate() {
+            let part = self.inner.keep_aside(i, &part);
             let mut d = data
                 .lock()
                 .unwrap_or_else(std::sync::PoisonError::into_inner);
