@@ -13,6 +13,7 @@
 "fs-lightbox" = "id of a widget handle (`id: ..`), not a class"
 "fs-map-tile" = "name of a worker thread (`.name(..)`)"
 "fs-map-watchdog" = "name of a worker thread (`.name(..)`)"
+"fs-scene-frame" = "name of a shared-memory block (`memfd_create`), not an element"
 "fs-share" = "id of a widget handle (`id: ..`), not a class"
 "fs-filepicker" = "name of a worker thread (`.name(..)`)"
 "fs-pick" = "id of a widget handle (`id: ..`), not a class"

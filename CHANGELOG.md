@@ -4,6 +4,9 @@ Version = tag.
 
 ## Unreleased
 
+- **scene (branch `unreviewed/scene-block-s4`), new crates + contract 0.13.0, additive:** NEW crate `fs-kernel-components-scene` with the block `scene` (form `scene@1.0.0`): `BlincFrameSink` (importing half of transport `cpu-shared`), the host loop `SceneHost` (module tree to engine, pictures, labels, signals to commands, loss and retry, resize), `SceneView`, `SceneDescription`. The engine's sRGB bytes reach the picture unchanged. NEW crate `fs-scene-transport-shm` (not published): ticket names and shared-memory block of `cpu-shared`, for both halves. No engine dependency. Written with AI help (Claude Sonnet 5.5, worker).
+- Auf Deutsch (scene): NEUE crate `fs-kernel-components-scene` mit dem Block `scene` (Form `scene@1.0.0`): das Bild einer 3D-Engine in einer Blinc-Oberfläche, Farben unverändert; NEUE crate `fs-scene-transport-shm` (nicht veröffentlicht) für den geteilten Speicher. Keine Engine-Abhängigkeit. Vertrag 0.13.0, additiv. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
+
 ## 0.3.0
 
 - **PR-3 profile store (branch `unreviewed/pr3-profile-store`), `fs-settings`, SECURITY; behaviour change:** NEW `ProfileStore`, the one store of the kind `Profile` (port `ProfileRecords`, `MemoryRecords`), subjects `SettingsSubject` and `RunSubject` in a registry, `ShippedProfiles` (read-only), instance lock `LockProfiles`; it implements `Permits`. Every write asks `refuse_profile_write` first. NEW `Surface::of(settings, &Context)`, `Surface::own(settings)` (the person's own program) and guarded profile writes on `Surface`. BREAKING behaviour: `Surface::new(settings, actor)` only reads now, every write is `no-right`. CHANGED: `Surface::save` refuses every bot and every run (`no-right`), also for keys a bot can see. NEW dependency `fs-interfaces` 0.5.4 (registry `freesynergy`). Written with AI help (Claude Sonnet 5.5, worker).
