@@ -129,7 +129,7 @@ impl Select {
         self
     }
 
-    /// Swap the inner part (a combobox when Blinc has one with several choices).
+    /// Swap the inner part (another control for the same state).
     #[must_use]
     pub fn inner(mut self, inner: Arc<dyn Inner>) -> Self {
         self.inner = inner;

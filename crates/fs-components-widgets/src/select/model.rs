@@ -32,7 +32,7 @@ impl Entry {
 pub struct Props {
     /// Several records can be chosen.
     pub multiple: bool,
-    /// Typing narrows the list (the inner part cannot yet: state `unsupported`).
+    /// Typing narrows the list (several choices can; one choice cannot yet: state `unsupported`).
     pub filter: bool,
     /// The person types a name (a text field).
     pub suggest: bool,
@@ -46,7 +46,7 @@ impl Props {
         self
     }
 
-    /// Typing narrows the list (state `unsupported` for now).
+    /// Typing narrows the list (state `unsupported` for one choice).
     #[must_use]
     pub fn filter(mut self, on: bool) -> Self {
         self.filter = on;
@@ -82,7 +82,7 @@ pub enum Mode {
     Empty,
     /// One choice from a list (a dropdown).
     Single,
-    /// Several choices (check boxes).
+    /// Several choices (a list that stays open).
     Multiple,
     /// A text field for a typed name.
     Suggest,
@@ -190,9 +190,10 @@ impl State {
         self.wait = wait;
     }
 
-    /// True when the person asked for `filter` and there is something to filter: the state `unsupported`.
+    /// True when the person asked for `filter`, there is something to filter and the control cannot (one choice; the list of
+    /// several choices narrows by typing): the state `unsupported`.
     pub fn unsupported(&self) -> bool {
-        self.props.filter && !self.entries.is_empty()
+        self.props.filter && !self.props.multiple && !self.entries.is_empty()
     }
 
     /// The chosen IRIs, in the order of the options.

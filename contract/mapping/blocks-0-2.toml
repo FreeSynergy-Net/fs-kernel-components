@@ -267,7 +267,6 @@
 "fs-select-none" = "select.value"
 "fs-select-icon" = "select.icon"
 "fs-select-option" = "select.option"
-"fs-select-mark" = "select.mark"
 "fs-select-label" = "select.label"
 "fs-select-field" = "select.trigger"
 "fs-select-empty" = "select:empty"

@@ -4,7 +4,7 @@ Generated from `contract/mapping/*.toml` by `contract/render`. Do not edit. Stat
 
 | Origin | mapped | provisional | remove |
 |---|---|---|---|
-| here | 610 | 311 | 62 |
+| here | 610 | 311 | 61 |
 | coming | 0 | 0 | 0 |
 | external | 0 | 45 | 45 |
 
@@ -724,7 +724,6 @@ Test-only names (outside the contract): 58. Exceptions: 22.
 | `fs-seg-disabled` | `segmented:disabled` | general | mapped |
 | `fs-select-icon` | `select.icon` | general | remove |
 | `fs-select-label` | `select.label` | general | remove |
-| `fs-select-mark` | `select.mark` | general | remove |
 | `fs-select-option` | `select.option` | general | remove |
 | `fs-select` | `select.root` | general | remove |
 | `fs-select-field` | `select.trigger` | general | remove |

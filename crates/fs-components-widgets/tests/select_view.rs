@@ -1,18 +1,17 @@
-//! `select` as an element: the ids and roles, the offer to create (or the reason there is none), the check boxes, the state
+//! `select` as an element: the ids and roles, the offer to create (or the reason there is none), the state
 //! `unsupported`, the choice going to the page scope and coming back from it.
 //!
-//! Tests: attribute reads on the built element, an in-process pointer, `frame` after a press.
+//! Tests: attribute reads on the built element, an in-process pointer. The list of several choices and the typed name are in
+//! `select_inner.rs`.
 
 mod common;
 
 use std::sync::{Arc, Mutex};
 
 use blinc_layout::prelude::RenderTree;
-use common::{Input, attr, frame, layout_with, serial};
+use common::{Input, attr, layout_with, serial};
 use fs_components_core::page_scope::{MemoryScope, PageScope};
 use fs_components_widgets::select::{Entry, Labels, Props, STYLES, Select};
-
-type Log = Arc<Mutex<Vec<String>>>;
 
 fn three() -> Vec<Entry> {
     vec![
@@ -57,34 +56,6 @@ fn an_empty_select_without_a_way_to_create_says_why() {
         attr(&tree, "s-trigger", "aria-disabled").as_deref(),
         Some("true")
     );
-}
-
-#[test]
-fn several_options_are_check_boxes_that_tell_the_ticks() {
-    let _g = serial();
-    let log = Log::default();
-    let l = Arc::clone(&log);
-    let s = Select::new("boards", &Labels::default(), three(), multiple())
-        .id("s")
-        .on_change(move |now| l.lock().unwrap().push(now.join(",")));
-    let mut tree = show(&s);
-    assert_eq!(
-        attr(&tree, "s-option-urn:b:2", "role").as_deref(),
-        Some("checkbox")
-    );
-    assert_eq!(
-        attr(&tree, "s-option-urn:b:2", "aria-checked").as_deref(),
-        Some("false")
-    );
-    let mut input = Input::new();
-    input.click(&mut tree, "s-option-urn:b:3");
-    input.click(&mut tree, "s-option-urn:b:1");
-    frame(&mut tree, 500.0, 300.0);
-    assert_eq!(
-        attr(&tree, "s-option-urn:b:3", "aria-checked").as_deref(),
-        Some("true")
-    );
-    assert_eq!(*log.lock().unwrap(), vec!["urn:b:3", "urn:b:1,urn:b:3"]);
 }
 
 #[test]
