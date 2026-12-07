@@ -25,7 +25,7 @@ use semver::Version;
 pub const CONTRACT_VERSION: &str = "0.13.0";
 
 /// The same version as a `semver::Version`; `CONTRACT_VERSION` is its text (a test holds them together).
-const WANT: Version = Version::new(0, 12, 0);
+const WANT: Version = Version::new(0, 13, 0);
 
 /// One block and the slots it accepts (`[]` for a frame without data).
 #[derive(Clone, Debug, PartialEq, Eq)]
