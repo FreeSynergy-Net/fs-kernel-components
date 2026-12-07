@@ -14,23 +14,27 @@
 //! Duty of the service in front (fs-settings-rpc, K6-b): it MUST lead every bot way through [`Surface`]. [`Settings`] and
 //! [`Admin`] are never handed to a bot directly: they give a human-only key unfiltered.
 //!
+//! WRITING is writing a profile (the person's base or a named one): every write here goes through
+//! `refuse_profile_write` first, so no bot and no run changes a value or a profile. A service builds the view with
+//! [`Surface::of`] from the context of the connection.
+//!
 //! Pattern: Proxy (`Surface` has the methods of [`Settings`] and [`Admin::log`] and filters for the actor).
 
+use fs_interfaces::module::{Actor as Connected, Context};
 use fs_types::coded::{Coded, Param};
 
 use crate::admin::Admin;
 use crate::codes::{SettingCode, keys};
 use crate::declare::Declaration;
-use crate::layer::Target;
 use crate::names::SettingKey;
 use crate::resolve::Effective;
-use crate::settings::{Change, Settings};
-use crate::value::Value;
+use crate::settings::Settings;
 use fs_types::ObjectId;
 
 mod history;
 #[cfg(test)]
 mod tests;
+mod writes;
 
 pub use history::{HistoryPage, MAX_LINES_READ, RESTRICTED_PAGE_MAX};
 
@@ -51,13 +55,30 @@ pub enum Actor {
 pub struct Surface<'a> {
     settings: &'a Settings,
     actor: Actor,
+    /// The context of the connection ([`Surface::of`]); `None` = built in the person's own program ([`Surface::new`]).
+    who: Option<Context>,
 }
 
 impl<'a> Surface<'a> {
     /// The view of `settings` for `actor`.
     #[must_use]
     pub fn new(settings: &'a Settings, actor: Actor) -> Self {
-        Self { settings, actor }
+        Self {
+            settings,
+            actor,
+            who: None,
+        }
+    }
+
+    /// The view for the CONNECTION `who` (what a service uses): a run is restricted like a bot, whoever started it.
+    #[must_use]
+    pub fn of(settings: &'a Settings, who: &Context) -> Self {
+        let person = who.run.is_none() && who.actor == Connected::Person;
+        Self {
+            settings,
+            actor: if person { Actor::Person } else { Actor::Bot },
+            who: Some(who.clone()),
+        }
     }
 
     /// Whether `key` exists for this actor: declared, and not human-only for a bot.
@@ -128,25 +149,6 @@ impl<'a> Surface<'a> {
             .into_iter()
             .filter_map(|d| Some((d.key.clone(), self.settings.get(&d.key)?)))
             .collect()
-    }
-
-    /// [`Settings::save`] for the actor.
-    ///
-    /// # Errors
-    /// As [`Settings::save`]; `not-declared` for a human-only key and a bot: nothing is written then. The changes the
-    /// answer lists are those of keys the actor can see.
-    pub fn save(
-        &self,
-        key: &SettingKey,
-        value: Option<&Value>,
-        target: Target,
-    ) -> Result<Vec<Change>, Coded<SettingCode>> {
-        if !self.sees(key) {
-            return Err(Self::not_found(key));
-        }
-        let mut changes = self.settings.save(key, value, target)?;
-        changes.retain(|c| self.sees(&c.key));
-        Ok(changes)
     }
 
     /// What went wrong at the last read, without the problems that name a key the actor cannot see. A restricted actor

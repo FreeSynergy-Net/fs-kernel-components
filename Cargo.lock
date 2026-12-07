@@ -2261,6 +2261,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "fs-interfaces"
+version = "0.5.4"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=1c6e5d828db10a24584a5bcf63715bfbdd5d597b#1c6e5d828db10a24584a5bcf63715bfbdd5d597b"
+dependencies = [
+ "capnp",
+ "fs-kernel-registry",
+ "fs-types",
+ "semver",
+]
+
+[[package]]
+name = "fs-kernel-registry"
+version = "0.5.4"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=1c6e5d828db10a24584a5bcf63715bfbdd5d597b#1c6e5d828db10a24584a5bcf63715bfbdd5d597b"
+
+[[package]]
 name = "fs-notification"
 version = "0.2.3"
 dependencies = [
@@ -2288,6 +2304,7 @@ dependencies = [
  "fs-components-mf2",
  "fs-components-words",
  "fs-conformance",
+ "fs-interfaces",
  "fs-types",
  "jsonschema",
  "serde",

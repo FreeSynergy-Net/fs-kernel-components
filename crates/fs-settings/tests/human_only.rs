@@ -177,7 +177,7 @@ fn problems_and_changes_of_the_key_are_not_told_to_a_bot() {
     };
     assert!(named(&Surface::new(&w.settings, Actor::Person)));
     assert!(!named(&Surface::new(&w.settings, Actor::Bot)));
-    // another process changes the key; the bot's own save of a visible key does not report that change
+    // another process changes the key; a bot cannot save, not even a key it sees (a value is part of a profile)
     w.store
         .write(
             &Scope::General,
@@ -188,11 +188,12 @@ fn problems_and_changes_of_the_key_are_not_told_to_a_bot() {
         )
         .unwrap();
     let bot = Surface::new(&w.settings, Actor::Bot);
-    let changes = bot
+    let before = w.store.stamp();
+    let refused = bot
         .save(&key(STYLE), Some(&choice("calm")), Target::ThisProgram)
-        .unwrap();
-    assert!(changes.iter().any(|c| c.key == key(STYLE)));
-    assert!(changes.iter().all(|c| c.key != mcp()), "{changes:?}");
+        .unwrap_err();
+    assert_eq!(name(&refused), "no-right");
+    assert_eq!(w.store.stamp(), before, "nothing written");
 }
 
 fn line(file: &str, id: &str) -> String {

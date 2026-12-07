@@ -131,6 +131,18 @@ impl Kind {
         }
     }
 
+    /// The primitive form of `text` for this kind (a profile record holds text). `None`: the text is no such primitive.
+    /// Whether it then fits the limits says [`Kind::read`].
+    pub(crate) fn raw_of_text(&self, text: &str) -> Option<Raw> {
+        match self {
+            Self::Flag => text.parse().ok().map(Raw::Bool),
+            Self::Whole { .. } => text.parse().ok().map(Raw::Int),
+            Self::Choice { .. } | Self::Language | Self::Zone | Self::Text { .. } => {
+                Some(Raw::Str(text.to_owned()))
+            }
+        }
+    }
+
     /// Whether `value` fits this kind (the same rules as [`Kind::read`] of its raw form).
     #[must_use]
     pub fn fits(&self, key: &SettingKey, value: &Value) -> bool {
