@@ -16,8 +16,8 @@ xdg-files = []
 
 [dependencies]
 fs-types.workspace = true
-# the contract of the kind `Profile` (ProfileSubject, Permit, refuse_profile_write). By git rev until it is in the registry.
-fs-interfaces = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "1c6e5d828db10a24584a5bcf63715bfbdd5d597b", version = "0.5.4" }
+# the contract of the kind `Profile` (ProfileSubject, Permit, refuse_profile_write)
+fs-interfaces = { version = "0.5.4", registry = "freesynergy" }
 # the choices of `fs.shell.week-start` are the list of the words crate (one truth with `with_week_start`)
 fs-components-words = { path = "../fs-components-words", version = "0.2.5", registry = "freesynergy" }
 # the package file is read with serde, `deny_unknown_fields`

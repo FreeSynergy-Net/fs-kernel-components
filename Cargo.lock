@@ -2263,7 +2263,8 @@ dependencies = [
 [[package]]
 name = "fs-interfaces"
 version = "0.5.4"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=1c6e5d828db10a24584a5bcf63715bfbdd5d597b#1c6e5d828db10a24584a5bcf63715bfbdd5d597b"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "751bf1133ad3e673364ff2dc5e04a32c3e8395730c95c231520ec4a7e19d2dea"
 dependencies = [
  "capnp",
  "fs-kernel-registry",
@@ -2274,7 +2275,8 @@ dependencies = [
 [[package]]
 name = "fs-kernel-registry"
 version = "0.5.4"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=1c6e5d828db10a24584a5bcf63715bfbdd5d597b#1c6e5d828db10a24584a5bcf63715bfbdd5d597b"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "938718e308210aa71c94f1c630864c625b761629f07020b832d8b1d62f47a4c0"
 
 [[package]]
 name = "fs-notification"
