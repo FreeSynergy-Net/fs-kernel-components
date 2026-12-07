@@ -10,7 +10,7 @@ use fs_interfaces::module::Refusal;
 use fs_interfaces::object::Node;
 use fs_kernel_scene_frame::{
     BufferIndex, BufferTicket, FrameError, FrameReady, FrameSeq, FrameSource, FrameSpec,
-    PixelFormat, RawOsHandle, Reach, SwapSet, Tick, TransportId, TransportOffer,
+    PixelFormat, RawOsHandle, Reach, SceneInput, SwapSet, Tick, TransportId, TransportOffer,
 };
 use fs_kernel_scene_stage::{Anchor, SceneChange, Signal, Stage};
 use fs_scene_transport_shm::Block;
@@ -23,6 +23,7 @@ pub struct Script {
     pub changes: Vec<SceneChange>,
     pub signals: Vec<Signal>,
     pub anchors: Vec<Anchor>,
+    pub inputs: Vec<SceneInput>,
     pub lost: bool,
 }
 
@@ -87,7 +88,11 @@ impl FrameSource for FakeEngine {
         })
     }
 
-    fn frame(&mut self, _: &Tick) -> Result<FrameReady, FrameError> {
+    fn frame(&mut self, tick: &Tick) -> Result<FrameReady, FrameError> {
+        self.script
+            .borrow_mut()
+            .inputs
+            .extend_from_slice(&tick.input);
         if self.script.borrow().lost {
             return Err(FrameError::Lost("scripted".into()));
         }

@@ -6,7 +6,7 @@ use blinc_layout::div::div;
 use blinc_layout::text::text;
 use fs_components_render::{Canvas, RenderError, draw_to_png};
 use fs_kernel_components_scene::{
-    Engine, STYLES, SceneDescription, SceneHost, SceneView, SceneWords,
+    Engine, STYLES, SceneDescription, SceneHost, SceneMount, SceneView, SceneWords,
 };
 use fs_kernel_scene_frame::FrameSize;
 use image::RgbaImage;
@@ -18,18 +18,33 @@ const DESCRIPTION: &str = include_str!("../data/cube.toml");
 
 /// `None` where there is no graphics adapter.
 pub fn draw(engine: Box<dyn Engine>, menu: bool, keep: Option<&Path>) -> Option<RgbaImage> {
-    let modules = FakeModules::default();
+    paint(&mounted(engine, 40), menu, keep)
+}
+
+/// A block nobody stepped: only the paint of its view can open it.
+pub fn draw_unstepped(engine: Box<dyn Engine>) -> Option<RgbaImage> {
+    paint(&mounted(engine, 0), false, None)
+}
+
+/// The block after `steps` host frames.
+pub fn mounted(engine: Box<dyn Engine>, steps: u32) -> SceneMount {
+    // The program host owns one `Dispatch` for the whole process.
+    let modules: &'static FakeModules = Box::leak(Box::default());
     let description = SceneDescription::read(DESCRIPTION).expect("reads");
     let size = FrameSize {
         width: SIZE.0,
         height: SIZE.1,
     };
-    let mut host = SceneHost::open(description, &modules, engine, size, 1000);
-    for _ in 0..40 {
+    let mut host = SceneHost::open(description, modules, engine, size, 1000);
+    for _ in 0..steps {
         host.step(std::time::Duration::from_millis(16), Vec::new());
     }
     assert_eq!(host.problem(), None);
-    let view = SceneView::new("scene", host.board(), SceneWords::default());
+    SceneMount::new(host)
+}
+
+pub fn paint(mount: &SceneMount, menu: bool, keep: Option<&Path>) -> Option<RgbaImage> {
+    let view = SceneView::new("scene", mount.clone(), SceneWords::default());
     let table: toml::Table = DESCRIPTION.parse().expect("toml");
     let name = format!("fs-scene-{}-{menu}.png", std::process::id());
     let scratch = std::path::PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join(name);
