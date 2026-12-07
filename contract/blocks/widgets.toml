@@ -390,3 +390,15 @@ summary_de = "Quelltext (Markdown, TOML, Code) mit Zeilennummern, Farben je Spra
 parts = ["root", "gutter", "line-number", "fold", "text", "active-line", "selection", "caret", "guide", "diagnostic", "find", "minimap", "minimap-slider", "bar", "preview", "language"]
 states = ["default", "focus", "readonly", "editing", "busy", "invalid", "disabled"]
 variants = ["plain", "split"]
+
+[block.scene]
+accepts = []
+forms = ["scene@^1.0.0"]
+naming = "own"
+reason = "Our own widget (crate fs-kernel-components-scene); neither ARIA nor Open UI has a component of this shape (the picture of a 3D engine with labels at its objects)."
+scope = "block"
+widget = "SceneView"
+summary = "A 3D scene of module objects: the engine's picture with labels at the objects; menus are laid over it by the form."
+summary_de = "Eine 3D-Szene aus Modul-Objekten: das Bild der Engine mit Schildern an den Objekten; Menüs legt das Formular darüber."
+parts = ["root", "label"]
+states = ["default", "busy", "invalid"]

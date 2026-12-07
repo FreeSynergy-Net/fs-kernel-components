@@ -2261,6 +2261,52 @@ dependencies = [
 ]
 
 [[package]]
+name = "fs-interfaces"
+version = "0.5.3"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=b4f7333e308bab04787112a84585fd9c67c71b56#b4f7333e308bab04787112a84585fd9c67c71b56"
+dependencies = [
+ "capnp",
+ "fs-types",
+ "semver",
+]
+
+[[package]]
+name = "fs-kernel-components-scene"
+version = "0.2.3"
+dependencies = [
+ "blinc_app",
+ "blinc_cn",
+ "blinc_core",
+ "blinc_layout",
+ "fs-components-catalog",
+ "fs-components-core",
+ "fs-components-render",
+ "fs-interfaces",
+ "fs-kernel-scene-frame",
+ "fs-kernel-scene-stage",
+ "fs-scene-transport-shm",
+ "image",
+ "serde",
+ "toml",
+]
+
+[[package]]
+name = "fs-kernel-scene-frame"
+version = "0.5.3"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=b4f7333e308bab04787112a84585fd9c67c71b56#b4f7333e308bab04787112a84585fd9c67c71b56"
+dependencies = [
+ "fs-interfaces",
+]
+
+[[package]]
+name = "fs-kernel-scene-stage"
+version = "0.5.3"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=b4f7333e308bab04787112a84585fd9c67c71b56#b4f7333e308bab04787112a84585fd9c67c71b56"
+dependencies = [
+ "fs-interfaces",
+]
+
+[[package]]
 name = "fs-notification"
 version = "0.2.3"
 dependencies = [
@@ -2278,6 +2324,15 @@ source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
 checksum = "dc13fcfc9da8e017b248c90798c4cc031092f260b4c61eab4f28c81b129fe68e"
 dependencies = [
  "fs-types",
+]
+
+[[package]]
+name = "fs-scene-transport-shm"
+version = "0.2.3"
+dependencies = [
+ "memmap2",
+ "rustix 1.1.6",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]

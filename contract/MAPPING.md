@@ -4,11 +4,11 @@ Generated from `contract/mapping/*.toml` by `contract/render`. Do not edit. Stat
 
 | Origin | mapped | provisional | remove |
 |---|---|---|---|
-| here | 610 | 311 | 62 |
+| here | 612 | 311 | 62 |
 | coming | 0 | 0 | 0 |
 | external | 0 | 45 | 45 |
 
-Test-only names (outside the contract): 58. Exceptions: 22.
+Test-only names (outside the contract): 58. Exceptions: 23.
 
 ## here
 
@@ -230,6 +230,8 @@ Test-only names (outside the contract): 58. Exceptions: 22.
 | `fs-pp-row-on` | `person-picker.row:selected` | block | mapped |
 | `fs-pp-title` | `person-picker.title` | block | mapped |
 | `fs-pp-who` | `person-picker.who` | block | mapped |
+| `fs-scene-label` | `scene.label` | block | mapped |
+| `fs-scene` | `scene.root` | block | mapped |
 | `fs-sd-buttons` | `share-dialog.buttons` | block | mapped |
 | `fs-sd-foot` | `share-dialog.foot` | block | mapped |
 | `fs-sd-list` | `share-dialog.list` | block | mapped |
@@ -1114,6 +1116,7 @@ Test-only names (outside the contract): 58. Exceptions: 22.
 | `fs-map-tile` | name of a worker thread (`.name(..)`) |
 | `fs-map-watchdog` | name of a worker thread (`.name(..)`) |
 | `fs-pick` | id of a widget handle (`id: ..`), not a class |
+| `fs-scene-frame` | name of a shared-memory block (`memfd_create`), not an element |
 | `fs-share` | id of a widget handle (`id: ..`), not a class |
 | `fs-sortable` | id of a widget handle (`id: ..`), not a class |
 | `fs-toolcall` | id of a widget handle (`id: ..`), not a class |
