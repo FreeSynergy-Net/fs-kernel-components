@@ -33,14 +33,9 @@ const NOTICE_HEIGHT: f32 = 48.0;
 /// What each further line of a notice adds.
 const LINE_HEIGHT: f32 = 20.0;
 
-/// The view of the block `calendar-grid`.
-#[derive(Clone, Copy, Debug, Default)]
-pub struct View;
-
-impl FormView for View {
-    fn widget(&self) -> &'static str {
-        WIDGET
-    }
+unit_view! {
+    /// The view of the block `calendar-grid`.
+    View => WIDGET
 }
 
 impl BlincFormView for View {

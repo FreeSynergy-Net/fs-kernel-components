@@ -20,14 +20,9 @@ use super::groups::FieldGroups;
 /// The widget this view is (`widget` of the block `field-groups`).
 pub const WIDGET: &str = "FieldGroups";
 
-/// The view of the block `field-groups`.
-#[derive(Clone, Copy, Debug, Default)]
-pub struct View;
-
-impl FormView for View {
-    fn widget(&self) -> &'static str {
-        WIDGET
-    }
+unit_view! {
+    /// The view of the block `field-groups`.
+    View => WIDGET
 }
 
 impl BlincFormView for View {

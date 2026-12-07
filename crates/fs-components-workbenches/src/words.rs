@@ -4,23 +4,14 @@
 //! the block menu; `Default` is English. A program may still fill the fields with its own words (the wiki does, from its own
 //! files); the point of these files is that a frontend shown in German is German everywhere, also without a program's words.
 
-use fs_components_mf2::{Mf2Texts, Source, check_pairs};
+use fs_components_mf2::{Mf2Texts, Source, check_pairs, language_files};
 use fs_components_widgets::{SlashLabels, TitleLabels};
 use fs_components_words::{Args, Locale, Localized, TextId, Words};
 
 use crate::{Labels, WikiLabels};
 
 /// The two language files; `check_pairs(TEXTS)` must be empty (a test asserts it).
-pub const TEXTS: &[Source] = &[
-    Source {
-        language: "en",
-        text: include_str!("texts/en.mf2"),
-    },
-    Source {
-        language: "de",
-        text: include_str!("texts/de.mf2"),
-    },
-];
+pub const TEXTS: &[Source] = language_files!("texts/en.mf2", "texts/de.mf2");
 
 /// The problems of the two files (empty is sound).
 pub fn check() -> Vec<String> {

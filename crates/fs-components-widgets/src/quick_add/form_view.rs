@@ -26,14 +26,9 @@ const YES: &str = "quick-add-yes";
 const NO: &str = "quick-add-no";
 const ENTRY: &str = "quick-add-entry";
 
-/// The view of the block `quick-add`.
-#[derive(Clone, Copy, Debug, Default)]
-pub struct View;
-
-impl FormView for View {
-    fn widget(&self) -> &'static str {
-        WIDGET
-    }
+unit_view! {
+    /// The view of the block `quick-add`.
+    View => WIDGET
 }
 
 impl BlincFormView for View {

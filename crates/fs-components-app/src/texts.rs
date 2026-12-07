@@ -4,20 +4,11 @@
 //! own because ADR 0065 fixes its menus (Program, View, Help, Settings, Quit, About), so no program types them again and a
 //! menu bar can never mix two languages. A language without a file comes in English.
 
-use fs_components_mf2::{Mf2Texts, Source};
+use fs_components_mf2::{Mf2Texts, Source, language_files};
 use fs_components_words::Locale;
 
 /// The two language files of the shell; `fs_components_mf2::check_pairs(TEXTS)` must be empty (a test asserts it).
-pub const TEXTS: &[Source] = &[
-    Source {
-        language: "en",
-        text: include_str!("texts/en.mf2"),
-    },
-    Source {
-        language: "de",
-        text: include_str!("texts/de.mf2"),
-    },
-];
+pub const TEXTS: &[Source] = language_files!("texts/en.mf2", "texts/de.mf2");
 
 /// The shell's words in `locale`.
 pub(crate) fn shell_texts(locale: &Locale) -> Mf2Texts {

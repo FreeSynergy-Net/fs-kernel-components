@@ -14,14 +14,9 @@ use super::wiring::Wiring;
 /// The widget this view is (`widget` of the block `code-editor`).
 pub const WIDGET: &str = "CodeEditor";
 
-/// The view of the block `code-editor`.
-#[derive(Clone, Copy, Debug, Default)]
-pub struct View;
-
-impl FormView for View {
-    fn widget(&self) -> &'static str {
-        WIDGET
-    }
+unit_view! {
+    /// The view of the block `code-editor`.
+    View => WIDGET
 }
 
 impl BlincFormView for View {

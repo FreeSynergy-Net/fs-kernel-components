@@ -3,7 +3,7 @@
 //! Pattern: Factory method (`Localized::for_locale`) over embedded `MessageFormat` 2 files (ADR 0057); `Default` is English.
 //! An error is said by code and parameter: the sentence of the code, then the code itself, so a report can name it.
 
-use fs_components_mf2::{Mf2Texts, Source};
+use fs_components_mf2::{Mf2Texts, Source, language_files};
 use fs_components_words::{Args, Locale, Localized, TextId, Words};
 
 use super::model::{ErrorCode, PickerError};
@@ -42,16 +42,7 @@ pub struct Labels {
 }
 
 /// The two language files of the picker; `fs_components_mf2::check_pairs(TEXTS)` must be empty (a test asserts it).
-pub const TEXTS: &[Source] = &[
-    Source {
-        language: "en",
-        text: include_str!("texts/en.mf2"),
-    },
-    Source {
-        language: "de",
-        text: include_str!("texts/de.mf2"),
-    },
-];
+pub const TEXTS: &[Source] = language_files!("texts/en.mf2", "texts/de.mf2");
 
 impl Localized for Labels {
     /// The picker's words in `locale`.

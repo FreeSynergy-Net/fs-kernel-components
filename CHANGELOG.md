@@ -4,6 +4,9 @@ Version = tag.
 
 ## Unreleased
 
+- **r1-r2 (branch `unreviewed/r1-r2`), refactoring, no behaviour change, additive:** NEW macro `fs_components_mf2::language_files!(en, de)` (feature `compile`) makes the `TEXTS` constant in 27 places; NEW macro `fs_components_form::unit_view!` (also in `fs_components_core::form_view::prelude`) declares the field-less `View` and its `FormView` in 15 places (`select` keeps its own, it holds a page scope). Written with AI help (Claude Sonnet 5.5, worker).
+- Auf Deutsch (r1-r2): Umbau ohne Verhaltensaenderung: zwei neue Makros `language_files!` (die `TEXTS`-Konstante, 27 Stellen) und `unit_view!` (die `View` ohne eigenen Zustand, 15 Stellen). Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
+
 ## 0.2.5
 
 - **0.2.5 (version commit), additive, no breaking change:** `AskSource::token` (ask-token, below); block contract unchanged (0.12.0).

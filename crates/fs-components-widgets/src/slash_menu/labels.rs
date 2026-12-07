@@ -2,7 +2,7 @@
 //!
 //! Pattern: Factory method (`Localized::for_locale`) over embedded `MessageFormat` 2 files (ADR 0057); `Default` is English.
 
-use fs_components_mf2::{Mf2Texts, Source};
+use fs_components_mf2::{Mf2Texts, Source, language_files};
 use fs_components_words::{Locale, Localized};
 
 /// The names of the block types in the menu, in the order the menu shows them, and the empty-result line.
@@ -30,16 +30,7 @@ pub struct SlashLabels {
 }
 
 /// The two language files; `fs_components_mf2::check_pairs(TEXTS)` must be empty (a test asserts it).
-pub const TEXTS: &[Source] = &[
-    Source {
-        language: "en",
-        text: include_str!("texts/en.mf2"),
-    },
-    Source {
-        language: "de",
-        text: include_str!("texts/de.mf2"),
-    },
-];
+pub const TEXTS: &[Source] = language_files!("texts/en.mf2", "texts/de.mf2");
 
 impl Localized for SlashLabels {
     /// The words in `locale`.

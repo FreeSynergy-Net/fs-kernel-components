@@ -71,14 +71,9 @@ pub fn tiles(input: &FormInput, say: &dyn Fn(&str) -> String) -> Vec<Tile> {
         .collect()
 }
 
-/// The view of the block `tile-grid`.
-#[derive(Clone, Copy, Debug, Default)]
-pub struct View;
-
-impl FormView for View {
-    fn widget(&self) -> &'static str {
-        WIDGET
-    }
+unit_view! {
+    /// The view of the block `tile-grid`.
+    View => WIDGET
 }
 
 impl BlincFormView for View {

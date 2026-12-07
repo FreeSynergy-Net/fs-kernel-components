@@ -4,7 +4,7 @@
 //! `fs-components-overlays`; `Default` is English. Labels of fields and the reasons of the host are not here: they come with the
 //! `CommandAsk` (labels) and through the `Say` of the dialog (reasons, `reason.<code>`).
 
-use fs_components_mf2::{Mf2Texts, Source};
+use fs_components_mf2::{Mf2Texts, Source, language_files};
 use fs_components_words::{Locale, Localized};
 
 /// The words of the dialog.
@@ -42,16 +42,7 @@ pub struct Words {
 }
 
 /// The two language files of the dialog; `fs_components_mf2::check_pairs(TEXTS)` must be empty (a test asserts it).
-pub const TEXTS: &[Source] = &[
-    Source {
-        language: "en",
-        text: include_str!("texts/en.mf2"),
-    },
-    Source {
-        language: "de",
-        text: include_str!("texts/de.mf2"),
-    },
-];
+pub const TEXTS: &[Source] = language_files!("texts/en.mf2", "texts/de.mf2");
 
 impl Localized for Words {
     /// The dialog's words in `locale`.
