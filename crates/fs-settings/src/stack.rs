@@ -10,10 +10,16 @@ use crate::declare::Declaration;
 use crate::program_rules::ProgramRules;
 use crate::resolve::{Effective, Sources};
 
-/// Pattern: Value Object – what went wrong on the way, each with `key` and `layer`.
+/// Pattern: Value Object – what went wrong on the way, each with `key` and `layer`. Filled only by [`Stack`].
 #[derive(Clone, Debug, Default)]
-#[expect(dead_code, reason = "SN-1 signatures: filled from SN-4 on")]
 pub struct Problems(Vec<Coded<SettingCode>>);
+
+impl Problems {
+    /// Each problem, in the order met.
+    pub fn iter(&self) -> impl Iterator<Item = &Coded<SettingCode>> {
+        self.0.iter()
+    }
+}
 
 /// Pattern: Value Object that owns its walk – the layer stack of one key. A program value under global-only stays
 /// stored and is skipped, like a lock.
@@ -30,7 +36,8 @@ impl<'a> Stack<'a> {
         Self { sources, rules }
     }
 
-    /// The effective value of `d`, and the problems met on the way.
+    /// The effective value of `d`, and the problems met on the way. A program value is skipped by the answer of
+    /// [`ProgramRules::for_declaration`], the same one [`crate::ProgramMayOverride`] refuses by.
     ///
     /// Not implemented yet (SN-4): calling it panics; nothing calls it.
     #[must_use]

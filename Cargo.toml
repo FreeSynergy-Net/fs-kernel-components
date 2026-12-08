@@ -27,7 +27,7 @@ fs-types = { version = "0.1.5", registry = "freesynergy" }
 # The ONE registry type of variants (std only), the same version fs-interfaces brings.
 fs-kernel-registry = { version = "0.6.0", registry = "freesynergy" }
 # The decision standard (`Decide`, `Ruling`). Not released yet: see `[patch.freesynergy]` below.
-fs-kernel-decision = { version = "0.6.2", registry = "freesynergy" }
+fs-kernel-decision = { version = "0.6.3", registry = "freesynergy" }
 # fs-records and fs-conformance are crates of the fs-types repository: the same version of the same registry, so the lock holds ONE source.
 fs-records = { version = "0.1.0", registry = "freesynergy" }
 fs-conformance = { version = "0.1.0", registry = "freesynergy" }
@@ -45,11 +45,11 @@ two-face = { version = "0.5.2", default-features = false, features = ["syntect-f
 [profile.dev.package."*"]
 opt-level = 2
 
-# UNTIL fs-interfaces releases `fs-kernel-decision` (CLAUDE.md section 4b): the head of fs-kernel-interfaces main. The
-# registry crate comes from the same head so the tree holds ONE `Keyed`. Remove both lines with the release; never tag with them.
+# UNTIL fs-interfaces releases `fs-kernel-decision` 0.6.3 (CLAUDE.md section 4b): that head of fs-kernel-interfaces. The
+# registry crate comes from the same head so the tree holds ONE `Keyed`. Remove both lines with the 0.6.3 release; never tag with them.
 [patch.freesynergy]
-fs-kernel-decision = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "e3a242798b4a629bb9aa39a66e071c1fd6456238" }
-fs-kernel-registry = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "e3a242798b4a629bb9aa39a66e071c1fd6456238" }
+fs-kernel-decision = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "2a8aeab2f0bc730ed54f762c6f96f72fccaa2abb" }
+fs-kernel-registry = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "2a8aeab2f0bc730ed54f762c6f96f72fccaa2abb" }
 
 # Quick test builds (`--cargo-profile fast`): like dev, but without debug info (smaller, faster to link).
 [profile.fast]

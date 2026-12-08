@@ -55,11 +55,13 @@ mod names;
 mod owner_kind_of;
 mod pace;
 mod place;
+mod preset_rule;
 mod profile;
 mod profile_name;
 mod profiles;
 mod program_rules;
 mod resolve;
+mod setting_why;
 mod settings;
 mod settings_profiles;
 mod stack;
@@ -68,6 +70,7 @@ mod store;
 mod texts;
 mod value;
 mod view;
+mod writable;
 mod write_ask;
 mod write_rules;
 
@@ -89,9 +92,10 @@ pub use layer::{Layer, Scope, Target};
 pub use lock::{GrantedLockRights, Lock, LockGrant, LockRights, LockView, NoLockRights, lock_view};
 pub use memory::MemoryStore;
 pub use names::{GroupId, Owner, OwnerKind, ProgramName, SettingKey};
-pub use owner_kind_of::{InstalledRoot, KeyPrefix, OwnerKindOf};
+pub use owner_kind_of::{InstalledRoot, KeyPrefix, OwnerKindOf, ShippedOwnerKind};
 pub use pace::Pace;
 pub use place::CatalogPlace;
+pub use preset_rule::{PresetAsk, Shipped, ShippedReadOnly, SubjectKey};
 pub use profile::ProfileSet;
 pub use profile_name::{ProfileCode, ProfileName, ProfileRef};
 pub use profiles::{
@@ -101,6 +105,7 @@ pub use profiles::{
 };
 pub use program_rules::{ProgramRule, ProgramRules};
 pub use resolve::{Effective, Sources, resolve};
+pub use setting_why::{NoRight, SettingWhy};
 pub use settings::{Change, OnChange, Settings};
 pub use stack::{Problems, Stack};
 pub use standard::{
@@ -112,8 +117,8 @@ pub use store::{
 pub use texts::{TEXT_DE, TEXT_EN};
 pub use value::{Kind, Raw, Value};
 pub use view::{ChoiceView, EntryKind, EntryView, GroupView, SettingsView};
-pub use write_ask::{WriteAsk, WriteScope};
+pub use writable::Writable;
+pub use write_ask::{NewValue, WriteAsk, WriteScope};
 pub use write_rules::{
-    DoesNotFit, FitsKind, GlobalOnly, LockHolds, LockReason, Locked, ProgramMayOverride,
-    SettingWhy, SettingsProgram, ShippedReadOnly,
+    DoesNotFit, Fit, FitsKind, GlobalOnly, LockHolds, Locked, ProgramMayOverride,
 };
