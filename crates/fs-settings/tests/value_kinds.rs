@@ -65,7 +65,7 @@ fn by_nature_sets_the_floor() {
             .unwrap()
             .declarations()
             .unwrap()[0]
-            .floor
+            .floor()
     };
     assert_eq!(floor(""), ProgramRule::May);
     assert_eq!(floor("by-nature = \"global\""), ProgramRule::GlobalOnly);
@@ -100,5 +100,5 @@ fn the_frontend_comes_from_the_data_file() {
             keys: vec!["one".to_owned(), "two".to_owned()]
         }
     );
-    assert_eq!(d.floor, ProgramRule::May);
+    assert_eq!(d.floor(), ProgramRule::May);
 }

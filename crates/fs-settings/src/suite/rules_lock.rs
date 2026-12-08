@@ -77,6 +77,42 @@ rule!(
 );
 
 rule!(
+    /// A key that is global only by its nature: a program value that is there does not count, no program writes one,
+    /// the write for all programs works. A catalog without such a key has nothing to check.
+    GlobalOnly,
+    "settings.global-only",
+    |f| {
+        let found = f
+            .program()
+            .catalog()
+            .iter()
+            .find(|d| d.floor() == crate::ProgramRule::GlobalOnly)
+            .map(|d| (d.key.clone(), d.default.clone()));
+        let Some((key, default)) = found else {
+            return Ok(());
+        };
+        let Some((a, b)) = two_others(f.program(), &key) else {
+            return Ok(());
+        };
+        let own = crate::Scope::Program(f.program().program().clone());
+        f.put(&own, &key, a.to_raw());
+        f.program().refresh();
+        expect(f.program(), &key, &default, Layer::Default, false, 1)?;
+        refused(
+            f.program().save(&key, Some(&b), Target::ThisProgram),
+            &key,
+            2,
+        )?;
+        ok(
+            f.program().save(&key, Some(&b), Target::AllPrograms),
+            &key,
+            3,
+        )?;
+        expect(f.program(), &key, &b, Layer::Person, false, 4)
+    }
+);
+
+rule!(
     /// The lock button exists only with the right; the locked state is shown to everyone.
     LockButton,
     "settings.lock-button",

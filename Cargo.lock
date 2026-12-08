@@ -2272,9 +2272,9 @@ dependencies = [
 
 [[package]]
 name = "fs-conformance"
-version = "0.1.0"
+version = "0.1.5"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "5e0dcaad0af757018ecade79c8d7aeb43f1d8c6acd1e93f941fd6680e65f0201"
+checksum = "f45d38bece67aa74792776db2aaf913c39524a15c3362f7f2ee0cb6d55dd7738"
 dependencies = [
  "async-trait",
  "fs-types",
@@ -2318,6 +2318,8 @@ name = "fs-kernel-decision"
 version = "0.6.3"
 source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=2a8aeab2f0bc730ed54f762c6f96f72fccaa2abb#2a8aeab2f0bc730ed54f762c6f96f72fccaa2abb"
 dependencies = [
+ "async-trait",
+ "fs-conformance",
  "fs-kernel-registry",
  "fs-types",
 ]

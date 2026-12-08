@@ -43,6 +43,8 @@ mod catalog_file;
 mod catalog_schema;
 mod choice_source;
 mod codes;
+#[cfg(test)]
+mod decision_kit_tests;
 mod declare;
 mod declared_kind;
 #[cfg(feature = "xdg-files")]
@@ -58,6 +60,7 @@ mod log_id;
 mod memory;
 mod memory_instance;
 mod names;
+mod old_save;
 mod owner_kind_of;
 mod pace;
 mod place;
