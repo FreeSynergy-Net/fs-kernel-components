@@ -20,7 +20,10 @@ mod view_state;
 pub use base::{Component, Family, Mounted, MountedValue, Serves};
 pub use choose::{ChooseComponent, ComponentChoice};
 pub use item_key::ItemKey;
-pub use kit::{KitFault, check_capabilities, check_states, check_switch};
+pub use kit::{
+    CapabilityName, KitFault, check_capabilities, check_renew, check_states, check_switch,
+    check_withheld,
+};
 pub(crate) use names::word_name;
 pub use names::{BodyWord, CommandSlot, ComponentName, ComponentRole, ModeName, PlaceName};
 pub use room::Room;
