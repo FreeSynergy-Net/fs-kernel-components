@@ -5,7 +5,7 @@
 use fs_types::TypeProblem;
 use fs_types::contract_name::CheckedName;
 
-/// One name object: the shape is the same for all, only the checked form differs.
+/// One name object: the shape is the same for all, and so is the word rule (the one of `KindKey`).
 macro_rules! word_name {
     ($(#[$doc:meta])* $name:ident) => {
         $(#[$doc])*
@@ -14,7 +14,8 @@ macro_rules! word_name {
 
         impl CheckedName for $name {
             fn parse(text: &str) -> Result<Self, TypeProblem> {
-                todo!("CV-3 body, after the trait review: {text}")
+                let key = <fs_types::contract_name::KindKey as CheckedName>::parse(text)?;
+                Ok(Self(key.as_str().to_owned()))
             }
 
             fn as_str(&self) -> &str {
@@ -44,14 +45,14 @@ word_name!(
     CommandSlot
 );
 word_name!(
-    /// The identity of one item: the IRI of its record.
-    ItemKey
-);
-word_name!(
     /// A place of a container: one of the `places` of its block.
     PlaceName
 );
 word_name!(
     /// A mode of CUT-modes (`read`, `edit`).
     ModeName
+);
+word_name!(
+    /// The word of `scene.body` in the scene vocabulary.
+    BodyWord
 );

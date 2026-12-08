@@ -10,15 +10,19 @@
 
 mod base;
 mod choose;
+mod item_key;
 mod kit;
 mod names;
 mod room;
 mod shown;
+mod view_state;
 
-pub use base::{Component, Family, Mounted, Serves};
-pub use choose::{Choice, ChooseComponent};
-pub use kit::{KitFault, check_states, check_switch};
+pub use base::{Component, Family, Mounted, MountedValue, Serves};
+pub use choose::{ChooseComponent, ComponentChoice};
+pub use item_key::ItemKey;
+pub use kit::{KitFault, check_capabilities, check_states, check_switch};
 pub(crate) use names::word_name;
-pub use names::{CommandSlot, ComponentName, ComponentRole, ItemKey, ModeName, PlaceName};
+pub use names::{BodyWord, CommandSlot, ComponentName, ComponentRole, ModeName, PlaceName};
 pub use room::Room;
 pub use shown::{Content, ShownPart, ShownValue};
+pub use view_state::{ViewKey, ViewState};

@@ -2,7 +2,8 @@
 //!
 //! Pattern: Template Method – the kit fixes the steps, the implementor gives the element.
 
-use crate::capability::ShowsMany;
+use super::Mounted;
+use crate::capability::Capabilities;
 use crate::state::{HasState, StateName};
 
 /// Pattern: Value Object – what a kit row found. A closed set.
@@ -14,6 +15,8 @@ pub enum KitFault {
     ReasonLost(StateName),
     /// A switch of component changed the shared view state (A2.5).
     ViewChanged,
+    /// What the element reports is not what it implements.
+    CapabilitiesWrong,
 }
 
 /// A3.4: every state of the block's `listed` is told through its ruling and read back with its reason; `Nothing` on `Use`
@@ -21,7 +24,7 @@ pub enum KitFault {
 #[must_use]
 pub fn check_states(element: &dyn HasState, listed: &[StateName]) -> Vec<KitFault> {
     todo!(
-        "CV-3e body, after the trait review: {} {listed:?}",
+        "CV-3e body: {} {listed:?}",
         element.states().decided().len()
     )
 }
@@ -29,15 +32,22 @@ pub fn check_states(element: &dyn HasState, listed: &[StateName]) -> Vec<KitFaul
 /// A2.5: `first` has a set view state; after handing it to `other` and on to `back` (the first component again) it is the
 /// same at every step.
 #[must_use]
-pub fn check_switch(
-    first: &dyn ShowsMany,
-    other: &dyn ShowsMany,
-    back: &dyn ShowsMany,
-) -> Vec<KitFault> {
+pub fn check_switch(first: &dyn Mounted, other: &dyn Mounted, back: &dyn Mounted) -> Vec<KitFault> {
     todo!(
-        "CV-3d body, after the trait review: {:?} {:?} {:?}",
-        first.many().selected(),
-        other.many().selected(),
-        back.many().selected()
+        "CV-3d body: {:?} {:?} {:?}",
+        first.parked(),
+        other.parked(),
+        back.parked()
+    )
+}
+
+/// Every capability trait the element implements is reported by it, nothing else: `implemented` is filled by the test with
+/// one entry per trait the type implements, and its own states.
+#[must_use]
+pub fn check_capabilities(element: &dyn Mounted, implemented: &Capabilities<'_>) -> Vec<KitFault> {
+    todo!(
+        "CV-3d body: {} {}",
+        element.capabilities().states.decided().len(),
+        implemented.states.decided().len()
     )
 }

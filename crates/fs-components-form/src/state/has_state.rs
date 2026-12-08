@@ -12,7 +12,7 @@ use crate::component::Mounted;
 /// Pattern: Mixin over a State object – the states of an element, the same in both families.
 pub trait HasState: Mounted {
     /// The ONE accessor a component writes.
-    fn states(&self) -> &dyn States;
+    fn states(&self) -> &States;
 
     /// Tell, don't ask: the decider's answer about one aspect.
     fn tell(&self, aspect: Aspect, ruling: Ruling<Allowed, Reason>) -> Told {
