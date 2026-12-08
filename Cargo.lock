@@ -1884,6 +1884,7 @@ dependencies = [
  "blinc_core",
  "blinc_layout",
  "blinc_theme",
+ "fs-kernel-registry",
  "image",
  "semver",
  "serde_json",

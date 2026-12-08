@@ -8,6 +8,8 @@ rust-version.workspace = true
 
 [dependencies]
 serde_json = "1"
+# The one registry type: every family of variants (mark, aggregate, channel) lives in one.
+fs-kernel-registry = { version = "0.5.4", registry = "freesynergy" }
 semver.workspace = true
 blinc_core.workspace = true
 blinc_layout.workspace = true

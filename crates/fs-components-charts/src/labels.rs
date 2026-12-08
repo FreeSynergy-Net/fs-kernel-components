@@ -4,6 +4,8 @@
 //! a language: number marks, month names, time patterns and the sentences of the notes and of the
 //! text alternative come from here. `Default` is English, the language of the code (ADR 0011).
 
+use std::collections::BTreeMap;
+
 /// Patterns for time axis labels (a small `strftime`: `%Y %m %d %H %I %M %S %L %p %a %b %B %%`).
 #[non_exhaustive]
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -112,6 +114,8 @@ pub struct Labels {
     pub alt_more: String,
     /// Header of the count column of an aggregated table.
     pub alt_series: String,
+    /// Words by text key (`chart.mark.<word>`, `chart.aggregate.<word>`) for variants that have no field of their own above.
+    pub words: BTreeMap<String, String>,
 }
 
 impl Default for Labels {
@@ -166,11 +170,30 @@ impl Default for Labels {
             kinds: ["Bar", "Line", "Area", "Point", "Pie or donut"].map(s),
             alt_more: s("{count} more rows are not listed."),
             alt_series: s("Series"),
+            words: BTreeMap::new(),
         }
     }
 }
 
 impl Labels {
+    /// The words of a text key: the one place that maps the keys to the fields above; any other key is looked up in
+    /// `words` and stands for itself when it is not there.
+    pub(crate) fn text<'l>(&'l self, key: &'l str) -> &'l str {
+        match key {
+            "chart.aggregate.count" => &self.count_title,
+            "chart.aggregate.sum" => &self.sum_title,
+            "chart.aggregate.mean" => &self.mean_title,
+            "chart.aggregate.min" => &self.min_title,
+            "chart.aggregate.max" => &self.max_title,
+            "chart.mark.bar" => &self.kinds[0],
+            "chart.mark.line" => &self.kinds[1],
+            "chart.mark.area" => &self.kinds[2],
+            "chart.mark.point" => &self.kinds[3],
+            "chart.mark.arc" => &self.kinds[4],
+            _ => self.words.get(key).map_or(key, String::as_str),
+        }
+    }
+
     /// Replace each `{name}` in `template` by the given value; unknown names stay as they are.
     pub fn fill(template: &str, values: &[(&str, &str)]) -> String {
         let mut out = template.to_string();
