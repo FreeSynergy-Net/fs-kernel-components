@@ -26,6 +26,7 @@ mod mutants;
 mod records_bench;
 mod records_check;
 mod records_faults;
+mod records_faults_edges;
 mod records_fixture;
 mod records_group;
 mod records_mutants;

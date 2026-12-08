@@ -86,7 +86,7 @@ pub(crate) fn tree(name: &str) -> Node {
         role.clone_into(&mut node.role);
         node.values = vec![
             Value::new("z", id),
-            Value::new("a", "2"),
+            Value::new("a", "Zürich\n\"2\""),
             Value::new("z", "3"),
         ];
         node.children = children;

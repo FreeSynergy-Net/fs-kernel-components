@@ -2,18 +2,31 @@
 //!
 //! Pattern: Command (one object per rule, made by the macro `records_rule!`).
 
+use fs_interfaces::module::{HiddenField, HiddenReason};
+
 use super::codes::SuiteCode;
-use super::records_check::{flat, is, records_rule, tree, went};
+use super::records_check::{flat, is, records_rule, refused_with, tree, went};
 
 const S: &str = "settings";
 
 records_rule!(
-    /// A tree of depth 2 comes back equal: ids, kinds, roles, order of children and values.
+    /// A tree of depth 2 comes back equal: ids, kinds, roles, order of children and values. A node with `hidden` or
+    /// `more` is either kept as it is or refused, and then nothing changed.
     TreeComesBack,
     "records-tree",
     |r| {
         went(r.put(S, tree("Arbeit")), 1)?;
-        is(r.list(S), &vec![tree("Arbeit")], SuiteCode::WrongValue, 2)
+        is(r.list(S), &vec![tree("Arbeit")], SuiteCode::WrongValue, 2)?;
+        let mut part = tree("Arbeit");
+        part.hidden = vec![HiddenField::new("a", HiddenReason::NoRight)];
+        "next".clone_into(&mut part.more);
+        let (now, before) = match r.put(S, part.clone()) {
+            Ok(()) => (part, Some(tree("Arbeit"))),
+            Err(_) => (tree("Arbeit"), None),
+        };
+        is(r.list(S), &vec![now], SuiteCode::WrongValue, 3)?;
+        is(r.earlier(S, "Arbeit"), &before, SuiteCode::WrongValue, 4)?;
+        is(r.lock_of(S, "Arbeit"), &None, SuiteCode::LockWrong, 5)
     }
 );
 
@@ -93,7 +106,8 @@ records_rule!(
 );
 
 records_rule!(
-    /// A removed record is gone and readable as earlier content; removing an absent name changes nothing.
+    /// A removed record is gone and readable as earlier content; removing an absent name changes nothing, and a `put`
+    /// of a removed name keeps the removed content as earlier.
     RemoveKept,
     "records-remove",
     |r| {
@@ -117,12 +131,19 @@ records_rule!(
             SuiteCode::WrongValue,
             10,
         )?;
-        is(r.earlier(S, "never"), &None, SuiteCode::WrongValue, 11)
+        is(r.earlier(S, "never"), &None, SuiteCode::WrongValue, 11)?;
+        went(r.put(S, flat("A", "3")), 12)?;
+        is(
+            r.earlier(S, "A"),
+            &Some(flat("A", "2")),
+            SuiteCode::WrongValue,
+            13,
+        )
     }
 );
 
 records_rule!(
-    /// A lock keeps its reason as written, outlives `remove` and is lifted by `None`.
+    /// A lock keeps its reason as written, outlives `remove` and is lifted by `None`; a blank reason is refused.
     LockKept,
     "records-lock",
     |r| {
@@ -137,6 +158,15 @@ records_rule!(
             SuiteCode::LockWrong,
             5,
         )?;
+        for blank in ["", "   ", "\n", "\t", " \r\n\t "] {
+            refused_with(r.set_lock(S, "A", Some(blank)), &[400], 10)?;
+            is(
+                r.lock_of(S, "A"),
+                &Some(why.to_owned()),
+                SuiteCode::LockWrong,
+                11,
+            )?;
+        }
         went(r.remove(S, "A"), 6)?;
         is(
             r.lock_of(S, "A"),
