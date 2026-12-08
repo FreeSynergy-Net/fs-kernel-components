@@ -21,6 +21,7 @@ use super::RowEvents;
 use super::flow::Flow;
 use crate::answer::Reason;
 use crate::form_view::DrawCtx;
+use crate::menu::{Asks, MenuLine};
 use crate::overlays::Overlays;
 
 type Say = Arc<dyn Fn(&str) -> String + Send + Sync>;
@@ -94,9 +95,23 @@ impl FireRow {
     /// the gesture fires at once and the host answers.
     pub fn run_entry(&self, key: &str, origin: &str, entry: &str) {
         if let Some(flow) = self.flow() {
-            flow.run(key, origin, Some(entry), false);
+            flow.run(Some(key), origin, Some(entry), false);
         } else if let Err(reason) = self.choose(key, entry) {
             self.refused(key, &reason);
+        }
+    }
+
+    /// The line `line` of the place itself was pressed (a button of a toolbar, about no record): the host's question first, then the
+    /// gesture, and "Undo" when the line says so. A locked line does nothing.
+    pub fn run_page_line(&self, origin: &str, line: &MenuLine) {
+        if line.locked.is_some() {
+            return;
+        }
+        if let Some(flow) = self.flow() {
+            let undoable = line.asks == Asks::Undoable;
+            flow.run(None, origin, Some(&line.entry), undoable);
+        } else if let Err(refused) = self.write.fire(Gesture::menu_entry(&line.entry), None, &[]) {
+            self.refused("", &self.reason(&refused));
         }
     }
 
@@ -136,7 +151,7 @@ impl RowEvents for FireRow {
 
     fn activate_from(&self, key: &str, origin: &str) -> Result<(), Reason> {
         if let Some(flow) = self.flow() {
-            flow.run(key, origin, None, false);
+            flow.run(Some(key), origin, None, false);
             return Ok(());
         }
         self.result(

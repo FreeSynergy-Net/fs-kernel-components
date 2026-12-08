@@ -3,6 +3,7 @@
 //!
 //! Pattern: Value Object – plain data the host fills and a toolkit draws; a locked line is drawn, never hidden.
 
+use crate::form_view::said_or;
 use crate::form_write::WriteRefused;
 
 /// What choosing a line asks of the reader before the command runs.
@@ -52,6 +53,25 @@ impl MenuLine {
     pub fn locked(mut self, reason: WriteRefused) -> Self {
         self.locked = Some(reason);
         self
+    }
+
+    /// The word as a control shows it: a closing "..." where choosing it asks for fields.
+    #[must_use]
+    pub fn shown_label(&self) -> String {
+        if self.asks == Asks::Fields {
+            format!("{}\u{2026}", self.label)
+        } else {
+            self.label.clone()
+        }
+    }
+
+    /// Why the line is locked, as the sentence for the reader (`menu.refused.<code>`, else the code); `None` = not locked.
+    #[must_use]
+    pub fn reason(&self, say: &dyn Fn(&str) -> String) -> Option<String> {
+        self.locked.as_ref().map(|refused| {
+            let key = format!("menu.refused.{}", refused.code);
+            said_or(say(&key), &key, &refused.code)
+        })
     }
 
     /// The same line with `asks`.

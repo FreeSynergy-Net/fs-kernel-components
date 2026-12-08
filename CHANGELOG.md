@@ -6,6 +6,8 @@ Version = tag.
 
 - **contract 0.18.0, additive (people blockers 1):** the channel `mark` of `rows` and `single-record` carries the key of an actor kind (`core.ai`); `grid`, `table` and `detail-page` show it beside the name as a symbol and a word (new block `actor-mark`, new glyph `Computer`). One object per kind (`fs_components_core::actor_mark`). `Sheet::marks` holds `Mark`s, `detail_page::form_view::sheet` takes the `DrawCtx`. Written with AI help (Claude Sonnet 5.5, worker).
 - Auf Deutsch: Ein KI-Konto ist in der Liste und auf seiner Seite neben dem Namen gekennzeichnet, sobald das module den Kanal `mark` fuellt. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
+- **contract 0.18.0, additive (people blockers 2, CR-3):** the block `toolbar` has its view: one button per `[[action]]` of its place at the new slot `menu` (word, "..." where it asks for fields, a locked one disabled with its reason), pressed the way of a menu line (question, command, "Undo"), about no record (`FireRow::run_page_line`). It draws `rows` and `single-record`. Word and reason of a line live in `MenuLine`. Written with AI help (Claude Sonnet 5.5, worker).
+- Auf Deutsch: Eine Leiste mit sichtbaren Knoepfen (anlegen, bearbeiten) ist da; das Programm zeigt sie, sobald Forms sie stellt. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 
 ## 0.4.0
 

@@ -63,10 +63,15 @@ fn nineteen_blocks_name_their_form_and_the_rest_none() {
     // contract 0.8: the choice list reads rows like the table and the tablist
     assert_eq!(forms_of(&c, "select"), ["rows@^1.0.0"]);
     assert_eq!(forms_of(&c, "scene"), ["scene@^1.0.0"]);
+    // contract 0.18: the bar of buttons acts on the records of a list or of one page
+    assert_eq!(
+        forms_of(&c, "toolbar"),
+        ["rows@^1.0.0", "single-record@^1.0.0"]
+    );
     let named = c.iter().filter(|b| !b.forms.is_empty()).count();
     assert_eq!(
-        named, 24,
-        "only these blocks name a form (SQ-2, timeline, A2, the two blocks of the views, the code editor, the tablist, the calendar block, the task row, the quick add, the select, the field groups, the scene and the lightbox)"
+        named, 25,
+        "only these blocks name a form (SQ-2, timeline, A2, the two blocks of the views, the code editor, the tablist, the calendar block, the task row, the quick add, the select, the field groups, the scene, the lightbox and the toolbar)"
     );
 }
 

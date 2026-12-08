@@ -11,12 +11,14 @@ use std::sync::Arc;
 
 use fs_components_core::form_read::{ChannelInfo, FieldInfo, FormInput, FormRow};
 use fs_components_core::form_view::prelude::*;
-use fs_components_core::form_write::NoWrite;
+use fs_components_core::form_write::{FormWrite, WriteArg, WriteDone, WriteRefused};
+use fs_components_core::menu::{Asks, MenuLine};
 use fs_components_core::states::Load;
 use fs_components_render::{Canvas, RenderError, draw_to_png};
 use fs_components_styles::StyleId;
 use fs_components_widgets::detail_page::form_view::{FIELDS, View as PageView};
 use fs_components_widgets::grid::form_view::View as ListView;
+use fs_components_widgets::toolbar::form_view::View as BarView;
 use fs_components_words::Locale;
 
 const SIZE: (u32, u32) = (900, 520);
@@ -79,6 +81,31 @@ fn page(mark: bool) -> FormInput {
     )
 }
 
+/// A host with the two buttons of a manager: add, and edit locked while nothing is chosen.
+struct Buttons;
+
+impl FormWrite for Buttons {
+    fn can(&self, _: &str, _: Option<&str>) -> bool {
+        false
+    }
+
+    fn send(&self, _: &str, _: Option<&str>, _: &[WriteArg]) -> Result<WriteDone, WriteRefused> {
+        Err(WriteRefused::new("locked"))
+    }
+
+    fn menu_lines(&self, _: Option<&str>) -> Vec<MenuLine> {
+        let line = |entry: &str, label: &str| {
+            let mut line = MenuLine::plain(entry.to_owned()).asking(Asks::Fields);
+            label.clone_into(&mut line.label);
+            line
+        };
+        vec![
+            line("person.create", "Add person"),
+            line("person.update", "Edit").locked(WriteRefused::new("nothing-chosen")),
+        ]
+    }
+}
+
 fn ctx(data: FormInput) -> DrawCtx {
     DrawCtx::new(
         fs_components_core::form_view::PlaceInfo::default(),
@@ -89,7 +116,7 @@ fn ctx(data: FormInput) -> DrawCtx {
             other => other.to_owned(),
         }),
         Locale::english(),
-        Arc::new(NoWrite),
+        Arc::new(Buttons),
         Arc::new(move || data.clone()),
     )
 }
@@ -102,6 +129,7 @@ fn draw_scene(scene: &str, path: &std::path::Path) -> Result<(), RenderError> {
         &canvas,
         move |w, h| {
             let (left, right) = (list(mark), page(mark));
+            let bar = BarView.mount(left.clone(), ctx(left.clone()));
             let rows = ListView.mount(left.clone(), ctx(left));
             let sheet = PageView.mount(right.clone(), ctx(right));
             blinc_layout::div::div()
@@ -109,7 +137,13 @@ fn draw_scene(scene: &str, path: &std::path::Path) -> Result<(), RenderError> {
                 .h(h)
                 .flex_row()
                 .bg(blinc_theme::ThemeState::get().color(blinc_theme::ColorToken::Background))
-                .child(rows.build(w * 0.5, h))
+                .child(
+                    blinc_layout::div::div()
+                        .w(w * 0.5)
+                        .flex_col()
+                        .child(bar.build(w * 0.5, h))
+                        .child(rows.build(w * 0.5, h)),
+                )
                 .child(sheet.build(w * 0.5, h))
         },
         || {},

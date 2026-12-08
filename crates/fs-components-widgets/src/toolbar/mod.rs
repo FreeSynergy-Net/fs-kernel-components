@@ -7,6 +7,7 @@
 //! control is skipped by the keys, unless it has a reason (`disabled_because`): then the cursor reaches it (APG: a locked control stays reachable so its reason can be read; the tooltip is on the item, which has no tab stop of its own) and Enter does nothing. Limits: one tab stop like `segmented` — the keyboard stays on the bar and the cursor is the
 //! `fs-tool-current` mark; the head bar (`head-bar`) keeps one tab stop per button.
 
+pub mod form_view;
 mod model;
 mod styles;
 mod view;

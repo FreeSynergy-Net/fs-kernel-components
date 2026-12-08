@@ -96,7 +96,7 @@ impl Flow {
             lines,
             on_choose: Arc::new(move |entry| {
                 flow.run(
-                    &row,
+                    Some(&row),
                     &from,
                     Some(entry),
                     undoable.iter().any(|u| u == entry),
@@ -105,23 +105,35 @@ impl Flow {
         });
     }
 
-    /// Run the gesture of `entry` (`None` = the trigger `activate`) on `key`: ask first when the host says so, else fire at once.
-    pub(super) fn run(&self, key: &str, origin: &str, entry: Option<&str>, undoable: bool) {
+    /// Run the gesture of `entry` (`None` = the trigger `activate`) on `record` (`None` = a command of the place, about no record):
+    /// ask first when the host says so, else fire at once.
+    pub(super) fn run(
+        &self,
+        record: Option<&str>,
+        origin: &str,
+        entry: Option<&str>,
+        undoable: bool,
+    ) {
         let gesture = gesture_of(entry);
-        match self.write.ask_of(gesture, Some(key)) {
+        let key = record.unwrap_or_default();
+        match self.write.ask_of(gesture, record) {
             Err(refused) => self.say_reason(key, &refused),
-            Ok(None) => match self.write.fire(gesture, Some(key), &[]) {
+            Ok(None) => match self.write.fire(gesture, record, &[]) {
                 Ok(_) => self.after(entry.unwrap_or(ACTIVATE), undoable),
                 Err(refused) => self.say_reason(key, &refused),
             },
             Ok(Some(ask)) => {
-                let (flow, row, name) = (self.clone(), key.to_owned(), entry.map(str::to_owned));
+                let (flow, row, name) = (
+                    self.clone(),
+                    record.map(str::to_owned),
+                    entry.map(str::to_owned),
+                );
                 self.overlays.ask(AskRequest {
                     origin: origin.to_owned(),
                     ask,
                     on_submit: Arc::new(move |args| {
                         let answered = gesture_of(name.as_deref()).answered();
-                        match flow.write.fire(answered, Some(&row), &args) {
+                        match flow.write.fire(answered, row.as_deref(), &args) {
                             Ok(_) => {
                                 flow.after(name.as_deref().unwrap_or(ACTIVATE), undoable);
                                 Ok(())

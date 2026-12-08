@@ -5,6 +5,8 @@
 use crate::disabled::Why;
 use crate::keys::Key;
 use crate::roving::{Axis, next};
+use fs_components_core::form_write::UNSUPPORTED;
+use fs_components_core::menu::MenuLine;
 
 /// What an item is.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -62,6 +64,18 @@ impl Item {
         Self {
             kind: Kind::Separator,
             ..Self::button("", "")
+        }
+    }
+
+    /// The button of one command line of a host: its word, and when it is locked its reason (never left out).
+    pub fn of(line: &MenuLine, say: &dyn Fn(&str) -> String) -> Self {
+        let item = Self::button(line.entry.clone(), line.shown_label());
+        match (&line.locked, line.reason(say)) {
+            (Some(refused), _) if refused.code == UNSUPPORTED => {
+                item.disabled_because(Why::Unsupported)
+            }
+            (_, Some(reason)) => item.disabled_because(Why::Now(reason)),
+            _ => item,
         }
     }
 

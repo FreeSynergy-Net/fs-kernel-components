@@ -18,7 +18,7 @@ use blinc_layout::selector::query;
 use blinc_layout::widgets::overlay::Corner;
 use blinc_layout::widgets::overlay_stack::{OverlayBuilder, OverlayHandle};
 use fs_components_form::form_view::said_or;
-use fs_components_form::menu::{Asks, MenuLine};
+use fs_components_form::menu::MenuLine;
 use fs_components_form::overlays::{AskRequest, MenuRequest, Overlays};
 use fs_components_widgets::dropdown::place_at_point;
 use fs_components_widgets::states::Severity;
@@ -138,19 +138,11 @@ impl BlincOverlays {
         }
     }
 
-    /// The line as a menu entry: "..." after the word where the line asks for fields, locked with the said reason.
+    /// The line as a menu entry: its word and its reason are the line's own.
     fn entry(&self, line: &MenuLine) -> MenuEntry {
-        let label = if line.asks == Asks::Fields {
-            format!("{}\u{2026}", line.label)
-        } else {
-            line.label.clone()
-        };
-        let entry = MenuEntry::new(line.entry.as_str(), label);
-        match &line.locked {
-            Some(refused) => {
-                let key = format!("menu.refused.{}", refused.code);
-                entry.disabled_because(said_or((self.say)(&key), &key, &refused.code))
-            }
+        let entry = MenuEntry::new(line.entry.as_str(), line.shown_label());
+        match line.reason(&*self.say) {
+            Some(reason) => entry.disabled_because(reason),
             None => entry,
         }
     }

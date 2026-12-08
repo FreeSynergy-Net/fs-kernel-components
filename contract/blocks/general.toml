@@ -152,9 +152,14 @@ sets = ["width", "min-width", "max-width", "order", "opacity", "hidden"]
 defaults = {}
 
 [block.toolbar]
+# The view draws one button per `[[action]]` of the place at the slot `menu` (the one slot whose lines carry their own name, so eight
+# buttons stay eight commands); `activate` stays for a host that draws the bar itself.
 accepts = [
   { slot = "activate", kind = "command", repeat = 8 },
+  { slot = "menu", kind = "command", repeat = 8 },
 ]
+forms = ["rows@^1.0.0", "single-record@^1.0.0"]
+widget = "Toolbar"
 naming = "aria"
 ref = "toolbar"
 scope = "general"
