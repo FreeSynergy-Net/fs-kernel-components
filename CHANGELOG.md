@@ -12,6 +12,8 @@ Version = tag.
 - Auf Deutsch (TF-C1): Der Rahmen `tabs` hat den Platz `names` und die Einstellungen `from`, `position`, `look`; Vertrag 0.14.0. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 - **tabs-frame TF-C2, `fs-components-form` + `fs-components-widgets`, additive:** NEW `named_children`: `Named` and the trait `NamedChildren` (neutral), and in the widgets the looks (`NamedChildrenLook`, `MountedLook`) in a `Registry` by the word of `look`, `TabsLook` over the existing `Tabs`, the `Edge` table (`top`, `bottom`, `left`, `right`). An unknown `look` word is drawn as tabs and handed back (`Resolved::unknown`) for the host to say. NEW dependency `fs-kernel-registry` 0.5.4. Written with AI help (Claude Sonnet 5.5, worker).
 - Auf Deutsch (TF-C2): Eine Menge benannter Kinder wird als Reiter gezeigt, oben, unten, links oder rechts; weitere Darstellungen sind je ein neues Objekt. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
+- **tabs-frame TF-C3, `fs-components-widgets`, additive, no behaviour change of `select`:** the choice of a select (options, page scope, `at-start`, `after-removal`) is separate from its dropdown; NEW `select::RecordNames` shows the records of a source as the names of a frame over the same choice, with the lock code `frame-records-one-child`. Written with AI help (Claude Sonnet 5.5, worker).
+- Auf Deutsch (TF-C3): Die Auswahl und ihre Zeichnung sind getrennt; Eintraege einer Quelle koennen als Reiter dienen, die Wahl ist dieselbe wie bei `select`. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 
 ## 0.3.0
 
