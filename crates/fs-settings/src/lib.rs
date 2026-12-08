@@ -96,7 +96,7 @@ pub use layer::{Layer, Scope, Target};
 pub use lock::{GrantedLockRights, Lock, LockGrant, LockRights, LockView, NoLockRights, lock_view};
 pub use memory::MemoryStore;
 pub use names::{GroupId, Owner, OwnerKind, ProgramName, SettingKey};
-pub use owner_kind_of::{InstalledRoot, KeyPrefix, OwnerKindOf, ShippedOwnerKind};
+pub use owner_kind_of::{InstalledRoot, KeyPrefix, OwnerKindOf, ShippedOwnerKind, owner_kinds};
 pub use pace::Pace;
 pub use place::CatalogPlace;
 pub use preset_rule::{PresetAsk, Shipped, ShippedReadOnly, SubjectKey};

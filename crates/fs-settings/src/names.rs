@@ -3,61 +3,82 @@
 //! Pattern: Value objects (checked on creation, never changed). One form for all of them: lower-case ASCII words of
 //! `a-z`, `0-9`, `-`, joined by `.` where allowed; never `..`, `/`, upper case or an empty part.
 
+use std::cmp::Ordering;
+
+use fs_kernel_registry::Keyed;
 use fs_types::coded::Coded;
+use fs_types::contract_name::CheckedName;
 
 use crate::codes::{SettingCode, keys};
+use crate::owner_kind_of::{OwnerKindOf, ShippedOwnerKind, owner_kinds};
 
-/// The kinds of building blocks that declare settings (user's word: general/framework, module, theme, app). `Frontend`
-/// is a PROPOSAL of the draft (ADR 0094: a frontend package may bring its own settings); `Motion` and `SoundTheme`
-/// (ADR 0074) were added by the b7 decision on draft O13.
-#[non_exhaustive]
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
-pub enum OwnerKind {
-    /// A framework crate of every program (shell, look, session ...). Prefix `fs`.
-    Framework,
-    /// A module (ADR 0097 decision 3). Prefix `module`.
-    Module,
-    /// A theme package (ADR 0074). Prefix `theme`.
-    Theme,
-    /// A program. Prefix `program`.
-    Program,
-    /// A frontend package (proposal). Prefix `frontend`.
-    Frontend,
-    /// The motion settings (reduced motion, animation speed; ADR 0074; b7 decision O13). Prefix `motion`.
-    Motion,
-    /// A sound theme (ADR 0074; b7 decision O13). Prefix `sound`.
-    SoundTheme,
-}
+/// Pattern: Value Object – the name of one shipped kind of owner (user's word: general/framework, module, theme, app).
+/// What the kind says (key prefix, installed root, order) is data: [`crate::owner_kinds`]. Only the names below exist;
+/// nothing outside can make another.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct OwnerKind(&'static str);
 
+#[allow(non_upper_case_globals)] // the names the callers already use
 impl OwnerKind {
-    /// Every kind, in the order of the enum.
-    pub const ALL: &'static [Self] = &[
-        Self::Framework,
-        Self::Module,
-        Self::Theme,
-        Self::Program,
-        Self::Frontend,
-        Self::Motion,
-        Self::SoundTheme,
-    ];
+    /// A framework crate of every program (shell, look, session ...).
+    pub const Framework: Self = Self("framework");
+    /// A module.
+    pub const Module: Self = Self("module");
+    /// A theme package.
+    pub const Theme: Self = Self("theme");
+    /// A program.
+    pub const Program: Self = Self("program");
+    /// A frontend package.
+    pub const Frontend: Self = Self("frontend");
+    /// The motion settings.
+    pub const Motion: Self = Self("motion");
+    /// A sound theme.
+    pub const SoundTheme: Self = Self("sound-theme");
+
+    /// Every kind, in the order of the data.
+    #[must_use]
+    pub fn all() -> Vec<Self> {
+        let mut all: Vec<Self> = owner_kinds().iter().map(|k| Self(k.key())).collect();
+        all.sort();
+        all
+    }
+
+    /// The kind whose keys begin with `prefix`.
+    pub(crate) fn of_prefix(prefix: &str) -> Option<Self> {
+        owner_kinds()
+            .iter()
+            .find(|k| k.prefix().as_str() == prefix)
+            .map(|k| Self(k.key()))
+    }
+
+    /// What the data says about this kind.
+    pub(crate) fn data(self) -> &'static ShippedOwnerKind {
+        owner_kinds()
+            .get(self.0)
+            .expect("every named kind is in the data (a test compares both)")
+    }
 
     /// The first part of every key of this kind.
     #[must_use]
     pub fn prefix(self) -> &'static str {
-        match self {
-            Self::Framework => "fs",
-            Self::Module => "module",
-            Self::Theme => "theme",
-            Self::Program => "program",
-            Self::Frontend => "frontend",
-            Self::Motion => "motion",
-            Self::SoundTheme => "sound",
-        }
+        self.data().prefix().as_str()
+    }
+}
+
+impl Ord for OwnerKind {
+    fn cmp(&self, other: &Self) -> Ordering {
+        self.data().rank().cmp(&other.data().rank())
+    }
+}
+
+impl PartialOrd for OwnerKind {
+    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
+        Some(self.cmp(other))
     }
 }
 
 /// One word: 1 to 32 bytes of `a-z`, `0-9`, `-`; starts and ends with a letter or digit; no `--`.
-fn word_ok(w: &str) -> bool {
+pub(crate) fn word_ok(w: &str) -> bool {
     let b = w.as_bytes();
     !b.is_empty()
         && b.len() <= 32
@@ -127,7 +148,7 @@ impl SettingKey {
         Ok(Self(full))
     }
 
-    /// A key read back from a store: same form, the prefix must be one of [`OwnerKind`].
+    /// A key read back from a store: same form, the prefix must be one of a shipped kind.
     ///
     /// # Errors
     /// `key-invalid` when the text is no key.
@@ -137,11 +158,7 @@ impl SettingKey {
         else {
             return Err(invalid(text));
         };
-        let kind = OwnerKind::ALL
-            .iter()
-            .copied()
-            .find(|k| k.prefix() == prefix)
-            .ok_or_else(|| invalid(text))?;
+        let kind = OwnerKind::of_prefix(prefix).ok_or_else(|| invalid(text))?;
         Self::new(&Owner::new(kind, owner).map_err(|_| invalid(text))?, local)
     }
 

@@ -200,11 +200,7 @@ pub(crate) fn owns_key(owner: &Owner, key: &str) -> bool {
 /// `fs.open` as an [`Owner`]; anything that is no `<prefix>.<name>` of the closed list is `None`.
 fn read_owner(text: &str) -> Option<Owner> {
     let (prefix, name) = text.split_once('.')?;
-    let kind = OwnerKind::ALL
-        .iter()
-        .copied()
-        .find(|k| k.prefix() == prefix)?;
-    Owner::new(kind, name).ok()
+    Owner::new(OwnerKind::of_prefix(prefix)?, name).ok()
 }
 
 impl Declares for CatalogFile {

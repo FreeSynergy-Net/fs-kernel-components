@@ -66,7 +66,7 @@ fn k26_setting_codes() {
             _ => 7,
         };
     }
-    let _ = OwnerKind::ALL;
+    let _ = OwnerKind::all();
 }
 
 /// A4: the conformance frame is no normal dependency of the library.
