@@ -11,6 +11,12 @@ use blinc_layout::text;
 use blinc_theme::{ColorToken, ThemeState};
 
 use crate::avatar_group::initials;
+use fs_components_core::form_read::FormInput;
+
+/// The channel of a form that carries the picture of a record.
+const PREVIEW: &str = "preview";
+/// The block of the contract that draws such a picture as a face.
+const FACE_BLOCK: &str = "person-face";
 
 /// The style sheet of the face (the colours come from the theme at build time).
 pub const STYLES: &str = ".fs-face { flex-shrink: 0; overflow: hidden; }\n";
@@ -34,6 +40,18 @@ impl PersonFace {
             image: None,
             px: 40.0,
         }
+    }
+
+    /// Whether the records of `input` are shown with a face: the module maps a picture to them (the channel `preview`) and the
+    /// block of its type is the face or none (the catalog has no block for an image). A module that maps none (a program, a
+    /// source) has records that are nobody: initials in a circle would call them a person.
+    #[must_use]
+    pub fn belongs_to(input: &FormInput) -> bool {
+        input.channel(PREVIEW).is_some_and(|c| {
+            c.fields
+                .first()
+                .is_none_or(|f| f.block.is_empty() || f.block == FACE_BLOCK)
+        })
     }
 
     /// With a picture (a `data:` URI, a local file or a URL).

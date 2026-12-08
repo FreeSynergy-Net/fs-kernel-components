@@ -87,9 +87,9 @@ impl Grid {
                 .w(self.width_of(c));
             cell = match self.view.head(&col.key) {
                 Some(own) => cell.child(own),
-                None => {
-                    cell.child(text(self.shown_in(c, &col.label)).class("fs-grid-headcell-text"))
-                }
+                None => cell.child(
+                    text(self.shown_in(c, &col.label, false)).class("fs-grid-headcell-text"),
+                ),
             };
             head = head.child(cell);
         }
@@ -139,7 +139,6 @@ impl Grid {
         let col = &snap.cols[c].key;
         let key = &row.key;
         let current = snap.cursor == (index, c) && (snap.focused || snap.inside);
-        let words = self.shown_in(c, row.cells.get(c).map_or("", String::as_str));
         let mut cell = div()
             .id(self.cell_id(key, col))
             .class("fs-grid-cell")
@@ -161,7 +160,9 @@ impl Grid {
             }
         }
         let at = CellAt::new(key, col, row.expanded == Some(true), current && snap.inside);
-        let own = self.view.cell(&at);
+        let raw = row.cells.get(c).map_or("", String::as_str);
+        let words = self.shown_in(c, raw, self.view.beside_words(&at));
+        let own = self.view.cell(&at.showing(&words));
         let (this, node_key, col_key) = (self.clone(), key.clone(), col.clone());
         let cell = if snap.tree && c == 0 {
             cell.child(Self::lead(row, own, words))

@@ -1,14 +1,18 @@
 //! How wide the columns of `table` and `grid` are, so that no word is broken in the middle.
 //!
 //! Pattern: Value Object (made once from the words of the table, then asked per column). The arithmetic is the automatic table layout
-//! of CSS 2.1 §17.5.2.2: a column needs its longest word and would like its longest line. Where even the words do not all fit, the
-//! narrow columns stay whole, the wide ones share what is left and their words end in an ellipsis (`fit_text`).
+//! of CSS 2.1 §17.5.2.2: a column needs its longest word and would like its longest line; room beyond the needs goes where the most
+//! text is. The words of the records come before the words of the head: where not all fit, a head is cut first. Where even the words of
+//! the records do not all fit, the narrow columns stay whole, the wide ones share what is left. A cut word ends in an ellipsis.
+
+use blinc_theme::{SpacingToken, SpacingTokens, ThemeState};
 
 use crate::list_view::{FONT_SIZE, fit_weighted, width_of};
 
-/// What a cell takes beside its words, as the style sheets of `table` and `grid` say it (padding left and right, the edge of the
-/// cursor) and a little air.
-const CELL_EDGES: f32 = 30.0;
+/// The edge of the cursor of a grid cell (both sides, as its style sheet says it) and a little air.
+const EDGE_AND_AIR: f32 = 6.0;
+/// A column that is exactly as wide as its word must not cut it by the rounding of the sums.
+const ROUNDING: f32 = 0.5;
 /// The words are measured as the chosen row draws them (the heaviest of the body cells), so choosing a row breaks no word.
 const WEIGHT: u16 = 600;
 
@@ -17,6 +21,7 @@ const WEIGHT: u16 = 600;
 pub(crate) struct Columns {
     widths: Vec<f32>,
     lead: f32,
+    edges: f32,
 }
 
 impl Columns {
@@ -28,24 +33,22 @@ impl Columns {
         lead: f32,
         room: f32,
     ) -> Self {
-        let (needs, wishes): (Vec<f32>, Vec<f32>) = heads
+        let edges = cell_edges();
+        let asks: Vec<Ask> = heads
             .enumerate()
             .map(|(c, head)| {
+                let aside = edges + if c == 0 { lead } else { 0.0 };
                 let cells = rows.iter().filter_map(|r| r.get(c)).map(String::as_str);
-                let lines = std::iter::once(head).chain(cells).flat_map(str::lines);
-                let aside = if c == 0 { lead } else { 0.0 };
-                lines.fold((0.0_f32, 0.0_f32), |(need, wish), line| {
-                    let word = line.split_whitespace().map(wide).fold(0.0, f32::max);
-                    (
-                        need.max(word + CELL_EDGES + aside),
-                        wish.max(wide(line) + CELL_EDGES + aside),
-                    )
-                })
+                Ask::of(head, cells).beside(aside)
             })
-            .unzip();
+            .collect();
+        let floors: Vec<f32> = asks.iter().map(|a| a.floor).collect();
+        let needs: Vec<f32> = asks.iter().map(|a| a.need).collect();
+        let wishes: Vec<f32> = asks.iter().map(|a| a.wish).collect();
         Self {
-            widths: share(&needs, &wishes, room),
+            widths: share(&floors, &needs, &wishes, room),
             lead,
+            edges,
         }
     }
 
@@ -61,43 +64,108 @@ impl Columns {
         words
             .split('\n')
             .map(|line| {
-                line.split(' ')
-                    .map(|word| fit_weighted(word, room - CELL_EDGES, FONT_SIZE, WEIGHT))
-                    .collect::<Vec<_>>()
-                    .join(" ")
+                line.split_inclusive(breaks)
+                    .map(|piece| {
+                        let word = piece.trim_end_matches(breaks);
+                        let cut =
+                            fit_weighted(word, room - self.edges + ROUNDING, FONT_SIZE, WEIGHT);
+                        cut + &piece[word.len()..]
+                    })
+                    .collect::<String>()
             })
             .collect::<Vec<_>>()
             .join("\n")
     }
 }
 
+/// What a cell takes beside its words: its padding left and right (`--space-3` in the style sheets of `table` and `grid`, from the
+/// theme that is on) and the edge.
+fn cell_edges() -> f32 {
+    let token = SpacingToken::Space3;
+    let padding = ThemeState::try_get().map_or_else(
+        || SpacingTokens::default().get(token),
+        |theme| theme.spacing_value(token),
+    );
+    2.0 * padding + EDGE_AND_AIR
+}
+
+/// Where a line may be broken: white space, but not the spaces that forbid it (Unicode line breaking, class GL). The ONE rule of
+/// what a word is, for measuring and for cutting.
+fn breaks(c: char) -> bool {
+    c.is_whitespace() && !matches!(c, '\u{a0}' | '\u{2007}' | '\u{202f}')
+}
+
+/// What one column asks for: `floor` keeps the words of the records whole, `need` those of the head too, `wish` every line.
+#[derive(Clone, Copy, Debug, Default)]
+struct Ask {
+    floor: f32,
+    need: f32,
+    wish: f32,
+}
+
+impl Ask {
+    fn of<'a>(head: &str, cells: impl Iterator<Item = &'a str>) -> Self {
+        let mut ask = Self::default();
+        for line in cells.flat_map(str::lines) {
+            ask.floor = ask.floor.max(longest_word(line));
+            ask.wish = ask.wish.max(wide(line));
+        }
+        ask.need = ask.floor.max(longest_word(head));
+        ask.wish = ask.wish.max(wide(head)).max(ask.need);
+        ask
+    }
+
+    /// The same with `aside` pixels beside the words.
+    fn beside(self, aside: f32) -> Self {
+        Self {
+            floor: self.floor + aside,
+            need: self.need + aside,
+            wish: self.wish + aside,
+        }
+    }
+}
+
+fn longest_word(line: &str) -> f32 {
+    line.split(breaks).map(wide).fold(0.0, f32::max)
+}
+
 fn wide(text: &str) -> f32 {
     width_of(text, FONT_SIZE, WEIGHT)
 }
 
-/// `room` shared among columns that need `needs` and would like `wishes` (one of each per column, a wish is never below its need).
-pub(crate) fn share(needs: &[f32], wishes: &[f32], room: f32) -> Vec<f32> {
-    let (need, wish): (f32, f32) = (needs.iter().sum(), wishes.iter().sum());
-    #[allow(clippy::cast_precision_loss)]
-    let count = needs.len() as f32;
+/// `room` shared among columns with these floors, needs and wishes (one of each per column; floor <= need <= wish).
+pub(crate) fn share(floors: &[f32], needs: &[f32], wishes: &[f32], room: f32) -> Vec<f32> {
+    let [floor, need, wish]: [f32; 3] = [floors, needs, wishes].map(|w| w.iter().sum());
     if wish <= room {
-        return wishes.iter().map(|w| w + (room - wish) / count).collect();
+        // what is left over goes where the most text is
+        return wishes.iter().map(|w| w * room / wish.max(1.0)).collect();
     }
     if need <= room {
-        // wish > room >= need, so the divisor is above zero
-        let part = (room - need) / (wish - need);
-        return needs
-            .iter()
-            .zip(wishes)
-            .map(|(n, w)| n + (w - n) * part)
-            .collect();
+        return between(needs, wishes, (room - need) / (wish - need));
     }
-    let mut order: Vec<usize> = (0..needs.len()).collect();
-    order.sort_by(|&a, &b| needs[a].total_cmp(&needs[b]));
-    let mut widths = vec![0.0; needs.len()];
-    let (mut left, mut open) = (room, count);
+    if floor <= room {
+        return between(floors, needs, (room - floor) / (need - floor));
+    }
+    narrow_whole(floors, room)
+}
+
+/// The widths `part` (0 to 1) of the way from `low` to `high`.
+fn between(low: &[f32], high: &[f32], part: f32) -> Vec<f32> {
+    low.iter()
+        .zip(high)
+        .map(|(l, h)| l + (h - l) * part)
+        .collect()
+}
+
+/// Not even the floors fit: the narrow columns stay whole, the wide ones share what is left.
+fn narrow_whole(floors: &[f32], room: f32) -> Vec<f32> {
+    let mut order: Vec<usize> = (0..floors.len()).collect();
+    order.sort_by(|&a, &b| floors[a].total_cmp(&floors[b]));
+    let mut widths = vec![0.0; floors.len()];
+    #[allow(clippy::cast_precision_loss)]
+    let (mut left, mut open) = (room, floors.len() as f32);
     for c in order {
-        widths[c] = needs[c].min(left / open);
+        widths[c] = floors[c].min(left / open);
         left -= widths[c];
         open -= 1.0;
     }

@@ -4,6 +4,12 @@ Version = tag.
 
 ## Unreleased
 
+## 0.5.6
+
+- **table and grid:** room beyond the longest words goes where the most text is; a head is cut before a word of a record; the padding of a cell comes from the theme, so a head such as "Kurzbeschreibung" no longer breaks in the middle; a marked label of a grid is cut like every other cell (`CellView::beside_words`, `CellAt::shown`); measuring and cutting use one rule of what a word is.
+- **detail page:** the lines under the title wrap. A face (picture or initials) is shown only where the module maps a picture to its records (channel `preview`), on the page and on tiles (`PersonFace::belongs_to`, `Sheet::without_face`): a program or a source is no person. Written with AI help, Claude Sonnet 5.5.
+- Auf Deutsch: Tabellen geben den Platz der Spalte mit dem meisten Text, lange Zeilen unter dem Titel brechen um, und Programme und Quellen bekommen keinen Buchstaben-Kreis wie Personen. Mit KI-Hilfe geschrieben, Claude Sonnet 5.5.
+
 ## 0.5.5
 
 - **the shared words (cut text objects, TX-3a), additive:** `fs-components-words` ships `texts/common.as2.json` (37 meanings, English and German, `summary` says what each means) and `common_texts()`; `read_texts` reads such a file with the strategy `Patterns` (`Templates`, or `Mf2Patterns` of `fs-components-mf2`, feature `compile`, with `Mf2Texts::message` for one single message). An unknown name keeps the near names (`Said::unknown`, `Said::nearest`). New dependencies of `fs-components-words`: `serde`, `serde_json`; of `fs-components-mf2`: `fs-types`. No screen asks for them yet. Written with AI help, Claude Sonnet 5.5.

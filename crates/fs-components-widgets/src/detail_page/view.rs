@@ -6,6 +6,7 @@
 
 use blinc_layout::div::{Div, div};
 use blinc_layout::text;
+use blinc_layout::text::Text;
 use fs_components_core::actor_mark::element;
 
 use super::{Field, Section, Sheet};
@@ -60,28 +61,40 @@ pub fn page(
 }
 
 fn head(sheet: &Sheet) -> Div {
-    let face = PersonFace::new(&sheet.title)
-        .image(sheet.image.clone())
-        .size(FACE)
-        .build();
     let mut head = div()
         .class("fs-detail-head")
         .flex_col()
         .items_center()
-        .child(div().class("fs-detail-face").child(face))
-        .child(div().child(text(&sheet.title).class("fs-detail-title-text")));
-    for (class, line) in [
+        .w_full();
+    if !sheet.faceless {
+        let face = PersonFace::new(&sheet.title)
+            .image(sheet.image.clone())
+            .size(FACE)
+            .build();
+        head = head.child(div().class("fs-detail-face").child(face));
+    }
+    head = head.child(line(
+        text(&sheet.title)
+            .class("fs-detail-title-text")
+            .text_center(),
+    ));
+    for (class, words) in [
         ("fs-detail-summary", &sheet.summary),
         ("fs-detail-state", &sheet.state),
     ] {
-        if !line.trim().is_empty() {
-            head = head.child(div().class(class).child(text(line)));
+        if !words.trim().is_empty() {
+            head = head.child(line(text(words).text_center()).class(class));
         }
     }
     for mark in &sheet.marks {
         head = head.child(div().class("fs-detail-mark").child(element(mark)));
     }
     head
+}
+
+/// A line of the head: as wide as the page lets it, so a long text wraps inside it, each line centred.
+fn line(words: Text) -> Div {
+    div().flex_col().w_full().child(words)
 }
 
 fn section_element(

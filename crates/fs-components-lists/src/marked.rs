@@ -51,6 +51,10 @@ impl Marked {
 impl CellView for Marked {
     fn cell(&self, at: &CellAt<'_>) -> Option<Div> {
         let (label, mark) = self.0.get(at.row).filter(|_| at.col == LABEL)?;
-        Some(beside(label, "fs-grid-cell-text", mark))
+        Some(beside(at.shown.unwrap_or(label), "fs-grid-cell-text", mark))
+    }
+
+    fn beside_words(&self, at: &CellAt<'_>) -> bool {
+        at.col == LABEL && self.0.contains_key(at.row)
     }
 }

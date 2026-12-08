@@ -51,17 +51,25 @@ fn input(emails: &[&str]) -> FormInput {
     FormInput {
         form: "single-record@1.2.0".to_owned(),
         rows: vec![row],
-        channels: vec![ChannelInfo {
-            name: FIELDS.to_owned(),
-            fields: vec![
-                // `organizations` has no value: no card, nothing slides into its place
-                field("organizations", "field-text", "person.organizations"),
-                field("emails", "field-email", "person.emails"),
-                field("phones", "field-phone", "person.phones"),
-                field("birthday", "field-date", "person.birthday"),
-            ],
-            choices: Vec::new(),
-        }],
+        channels: vec![
+            ChannelInfo {
+                name: FIELDS.to_owned(),
+                fields: vec![
+                    // `organizations` has no value: no card, nothing slides into its place
+                    field("organizations", "field-text", "person.organizations"),
+                    field("emails", "field-email", "person.emails"),
+                    field("phones", "field-phone", "person.phones"),
+                    field("birthday", "field-date", "person.birthday"),
+                ],
+                choices: Vec::new(),
+            },
+            ChannelInfo {
+                // a person: the module maps a picture to its records, so the page has a face
+                name: "preview".to_owned(),
+                fields: vec![field("media", "", "")],
+                choices: Vec::new(),
+            },
+        ],
         may: Vec::new(),
         load: Load::Ready,
         heads: None,

@@ -157,6 +157,13 @@ fn the_face_follows_the_block_of_the_preview() {
 }
 
 #[test]
+fn records_of_a_module_that_maps_no_picture_are_nobody() {
+    let mut i = input("tiles@1.1.0", "", vec![row("a", &[])]);
+    i.channels.retain(|c| c.name != "preview");
+    assert!(!tiles(&i, &say)[0].face);
+}
+
+#[test]
 fn a_tile_without_a_preview_is_a_face_without_a_picture() {
     let t = tiles(
         &input("tiles@1.1.0", "person-face", vec![row("Amara", &[])]),

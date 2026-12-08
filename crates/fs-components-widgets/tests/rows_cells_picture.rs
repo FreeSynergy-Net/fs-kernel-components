@@ -110,8 +110,8 @@ fn the_table_of_people_has_the_values_under_their_heads_in_both_schemes() {
         assert!(ink(&img, (0, 0, 900, 200), bg) > 1500, "dark={dark}");
         // Amara has no organization: its cell is empty and her e-mails did not slide into it
         assert_eq!(
-            ink(&img, (235, 34, 190, 32), bg),
-            ink(&img, (235, 120, 190, 32), bg),
+            ink(&img, (235, 34, 180, 32), bg),
+            ink(&img, (235, 120, 180, 32), bg),
             "the empty cell looks like the empty ground below the rows, dark={dark}"
         );
         // her two e-mails stand in the cell under their head, Tariq's organization under its own
