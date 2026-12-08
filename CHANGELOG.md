@@ -4,6 +4,11 @@ Version = tag.
 
 ## Unreleased
 
+## 0.5.4
+
+- **looks, additive:** a style is chosen by the name of any installed theme (`ChosenStyle`, `DrawCtx::style`, `Look::of`, `use_style_of`, `use_color_scheme`), and sound themes are listed behind `ThemeRegistry` (`fs-components-sound` now depends on `fs-components-styles`). A chosen style now changes the window theme too, so blocks and controls match. Written with AI help, Claude Sonnet 5.5.
+- Auf Deutsch: Ein Aussehen kann mit dem Namen jedes installierten Themes gewaehlt werden; Fenster und Bedienelemente passen dann zusammen. Mit KI-Hilfe geschrieben, Claude Sonnet 5.5.
+
 ## 0.5.3
 
 - **`table` and `grid` of the form `rows`:** a column is as wide as its words ask for (automatic table layout of CSS 2.1 §17.5.2.2) instead of the same share for all. No word is broken in the middle any more; where even the longest words do not all fit, the wide columns end their word in an ellipsis. No API change. Written with AI help, Claude Sonnet 5.5.
