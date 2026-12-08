@@ -6,7 +6,7 @@ use std::sync::Arc;
 
 use blinc_layout::div::Div;
 use fs_components_form::capability::Told;
-use fs_components_form::component::{ChooseComponent, Component, Room, ShownValue};
+use fs_components_form::component::{ChooseComponent, Component, MountedValue, Room, ShownValue};
 use fs_components_form::form_view::DrawCtx;
 use fs_components_form::key::KeyEvent;
 use fs_components_form::state::HasState;
@@ -17,13 +17,17 @@ pub struct FlatCtx {
     /// What every component of today gets.
     pub draw: DrawCtx,
     /// Who draws the values inside (the catalog).
-    pub components: Arc<dyn ChooseComponent<dyn FlatComponent>>,
+    pub components: Arc<dyn ChooseComponent<dyn ValueOnFlat>>,
 }
 
-/// Pattern: Composite (root of the 2D family) – told a value, it makes the handle that draws it.
-pub trait FlatComponent: Component {
+/// Pattern: Composite (root of the 2D family) – anything of the catalog that draws elements; how it is mounted is said by
+/// its grain.
+pub trait FlatComponent: Component {}
+
+/// Pattern: Composite – a flat component that draws ONE value (a leaf or a whole).
+pub trait ValueOnFlat: FlatComponent {
     /// Mount over `value`.
-    fn mount_flat(&self, value: ShownValue, ctx: FlatCtx) -> Box<dyn MountedFlat>;
+    fn mount_value(&self, value: ShownValue, ctx: FlatCtx) -> Box<dyn MountedFlatValue>;
 }
 
 /// Pattern: Composite (instance) – the handle of the 2D family; every one has states.
@@ -36,3 +40,8 @@ pub trait MountedFlat: HasState {
         Told::Nothing
     }
 }
+
+/// Pattern: Composite (instance) – a flat handle that shows one value; implemented by itself for whatever is both.
+pub trait MountedFlatValue: MountedFlat + MountedValue {}
+
+impl<T: MountedFlat + MountedValue + ?Sized> MountedFlatValue for T {}

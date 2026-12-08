@@ -3,6 +3,7 @@
 //! Pattern: Adapter – the ONLY place that knows forms; thin and outside the component.
 
 use fs_components_catalog::FormRef;
+use fs_components_form::capability::Told;
 use fs_components_form::component::ComponentName;
 use fs_components_form::form_read::FormInput;
 use fs_components_form::state::Reason;
@@ -25,5 +26,14 @@ pub trait FormBinding: Send + Sync {
     ///
     /// # Errors
     /// The form lacks what the model needs.
-    fn mount(&self, form: FormInput, ctx: FlatCtx) -> Result<Box<dyn MountedFlat>, BindRefused>;
+    fn mount(&self, form: FormInput, ctx: FlatCtx) -> Result<Box<dyn MountedForm>, BindRefused>;
+}
+
+/// Pattern: Adapter (instance) – the handle of a bound widget: it takes the form again after it was re-read.
+pub trait MountedForm: MountedFlat {
+    /// The form after a change.
+    ///
+    /// # Errors
+    /// The form lacks what the model needs.
+    fn refresh_form(&self, form: FormInput) -> Result<Told, BindRefused>;
 }

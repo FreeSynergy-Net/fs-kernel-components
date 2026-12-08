@@ -8,6 +8,6 @@ mod binding;
 mod component;
 mod grains;
 
-pub use binding::{BindRefused, FormBinding};
-pub use component::{FlatComponent, FlatCtx, MountedFlat};
+pub use binding::{BindRefused, FormBinding, MountedForm};
+pub use component::{FlatComponent, FlatCtx, MountedFlat, MountedFlatValue, ValueOnFlat};
 pub use grains::{Frame, MountedModel, Placed, Primitive, Widget, Workbench};

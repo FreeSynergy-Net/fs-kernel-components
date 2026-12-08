@@ -5,7 +5,8 @@
 
 use fs_types::value_kind::ValueKindName;
 
-use super::{CommandSlot, ComponentName, ComponentRole, ShownValue};
+use super::{CommandSlot, ComponentName, ComponentRole, ShownValue, ViewState};
+use crate::capability::{Capabilities, Told};
 
 /// Pattern: Value Object – a family. A closed set of two, read in ONE place (the catalog).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -44,9 +45,27 @@ pub trait Component: Send + Sync {
 /// Pattern: Template Method – the lifecycle of one shown instance, the same for both families: the handle over a rebuild.
 /// States and capabilities hang here, not on [`Component`]: two places showing the same component share nothing.
 pub trait Mounted: Send + Sync {
-    /// The module's value, told again after a change.
-    fn refresh(&self, value: ShownValue);
-
     /// Leave: give back what it holds.
     fn retire(&self) {}
+
+    /// What it can do (Extension Object).
+    fn capabilities(&self) -> Capabilities<'_> {
+        Capabilities::NONE
+    }
+
+    /// View state only this component has (column widths, the zoom of one look).
+    fn parked(&self) -> ViewState {
+        ViewState::EMPTY
+    }
+
+    /// Take back what [`parked`](Mounted::parked) gave.
+    fn unpark(&self, _view: &ViewState) -> Told {
+        Told::Nothing
+    }
+}
+
+/// Pattern: Template Method – a mounted component that shows ONE value and can be told it again.
+pub trait MountedValue: Mounted {
+    /// The module's value, told again after a change.
+    fn refresh(&self, value: ShownValue) -> Told;
 }

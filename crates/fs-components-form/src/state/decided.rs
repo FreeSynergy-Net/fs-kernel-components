@@ -1,7 +1,7 @@
 //! What a ruling makes of an aspect.
 //!
 //! Pattern: Value Object – there is no variant of a locked look without its reason, so one cannot be built.
-//! The table of Addendum 3 §A3.3 stands ONLY in [`Decided::of`].
+//! The table of Addendum 5 §A5.4 stands ONLY in [`Decided::of`].
 
 use fs_kernel_decision::{Pending, Ruling};
 
