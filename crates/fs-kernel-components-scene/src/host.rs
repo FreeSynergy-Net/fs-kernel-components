@@ -41,6 +41,8 @@ pub struct SceneHost<'d> {
     scale_milli: u32,
     resized: Option<(FrameSize, Duration)>,
     problem: Option<String>,
+    /// Why the last full read is not all there is; kept apart so that it never hides a refusal.
+    cut: Option<String>,
 }
 
 impl<'d> SceneHost<'d> {
@@ -68,6 +70,7 @@ impl<'d> SceneHost<'d> {
             scale_milli,
             resized: None,
             problem: None,
+            cut: None,
         };
         host.reopen();
         host
@@ -78,9 +81,10 @@ impl<'d> SceneHost<'d> {
         self.board.clone()
     }
 
-    /// Why the block is unavailable or a change was refused, for the log (never shown to the person).
+    /// Why the block is unavailable or a change was refused, else why the picture is cut; for the log (never shown to
+    /// the person).
     pub fn problem(&self) -> Option<&str> {
-        self.problem.as_deref()
+        self.problem.as_deref().or(self.cut.as_deref())
     }
 
     /// The display scale the block was opened with, in thousandths.
@@ -131,6 +135,7 @@ impl<'d> SceneHost<'d> {
         self.sink.detach();
         self.board.clear(State::Loading);
         self.problem = None;
+        self.cut = None;
         self.commands.clear();
         self.trees = vec![self.source.all(self.dispatch)];
     }
@@ -173,8 +178,8 @@ impl<'d> SceneHost<'d> {
             let parent = self.trees.remove(0).parent;
             let done = answer
                 .and_then(|answer| {
-                    if answer.cut.is_some() {
-                        self.problem = answer.cut;
+                    if parent.is_none() {
+                        self.cut = answer.cut;
                     }
                     Scene3d.render(&answer.tree)
                 })

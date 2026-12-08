@@ -8,8 +8,13 @@ use crate::Subject;
 use crate::asked::asked;
 use crate::objects::Seen;
 
-/// A set is read page by page, at most this many. What lies behind is left out and said in the host's `problem`.
+/// A set is read page by page, at most this many pages. What lies behind is left out and said in the host's `problem`.
 const MAX_PAGES: usize = 20;
+/// The records asked per page.
+const PAGE_SIZE: u32 = 100;
+/// The most records one scene takes, also from a module that gives more than was asked. This crate's own number: the
+/// maximum of the `tree` door is the module's and is not part of the contract.
+const MAX_RECORDS: usize = 2000;
 
 /// One answer: the object tree, and why it is not all there is (for the log).
 pub(crate) struct Answer {
@@ -111,24 +116,30 @@ impl Source for FromScope {
         let reply = Box::pin(async move {
             let mut records = Vec::new();
             let mut cursor = String::new();
+            let mut over = false;
             for _ in 0..MAX_PAGES {
                 let mut query = PageQuery::default();
                 FORM.clone_into(&mut query.form);
                 query.scope.clone_from(&scope);
                 query.cursor = cursor;
+                query.limit = PAGE_SIZE;
                 let page = dispatch.page(&record_kind, query).await?;
+                let room = MAX_RECORDS - records.len();
+                over = page.records.len() > room;
                 records.extend(
                     page.records
                         .iter()
+                        .take(room)
                         .map(|record| Node::of_record(&record_kind, record)),
                 );
                 cursor = page.next;
-                if cursor.is_empty() {
+                if cursor.is_empty() || records.len() == MAX_RECORDS {
                     break;
                 }
             }
-            let cut =
-                (!cursor.is_empty()).then(|| format!("the set is cut after {MAX_PAGES} pages"));
+            let cut = (over || !cursor.is_empty()).then(|| {
+                format!("the set is cut: at most {MAX_RECORDS} records and {MAX_PAGES} pages")
+            });
             let mut tree = Node::grouping(kind::GROUP, records);
             // Said as a scene field too: without it the renderer takes the grouping for an object and shows a marker.
             tree.values.push(Value::new(field::KIND, kind::GROUP));
