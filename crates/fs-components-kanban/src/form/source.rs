@@ -56,6 +56,11 @@ impl FormSource {
         f(&self.input.lock().unwrap_or_else(PoisonError::into_inner))
     }
 
+    /// The write port of the host.
+    pub(super) fn write(&self) -> &dyn FormWrite {
+        self.write.as_ref()
+    }
+
     /// The column with this key, as it is now.
     pub fn column(&self, key: &str) -> Option<Column> {
         self.columns().into_iter().find(|c| c.key == key)
