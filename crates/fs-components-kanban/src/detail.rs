@@ -1,9 +1,11 @@
 //! The frame at the side that shows one card: where it is, its title, its properties, one main action.
 //!
 //! Pattern: Template method (the frame is the workbench's) + Strategy (`DetailContent`: what stands in it is the program's).
-//! The frame is not modal: the board stays usable beside it. An empty value is drawn as the grey word "set" (a way to fill it),
-//! never as a blank. Besides the plain `properties` (name and text) the frame takes `elements`: a field value for the slot
+//! The frame is not modal: the board stays usable beside it. An empty value is drawn as the button "set" when the program says how
+//! the line is filled ([`DetailContent::fill`]), else as the same button disabled ("not finished yet"), never as a blank. Besides the plain `properties` (name and text) the frame takes `elements`: a field value for the slot
 //! `properties` of the block `board-detail`, drawn by the display component of the block the catalog chose.
+
+use std::sync::Arc;
 
 use crate::{FieldSlot, Limit};
 
@@ -110,6 +112,9 @@ impl DetailFrame {
     }
 }
 
+/// Pattern: Command - what the button "set" of one empty line does; it gets the id of the button (where the focus goes back to).
+pub type Fill = Arc<dyn Fn(&str) + Send + Sync>;
+
 /// Pattern: Strategy - the program decides what the frame of a card shows; the board only places it.
 ///
 /// The program's content of the frame.
@@ -119,4 +124,10 @@ pub trait DetailContent: Send + Sync {
 
     /// The main button was pressed.
     fn primary(&self, _card: &str, _id: &str) {}
+
+    /// How the empty line called `name` (as the frame shows it) of `card` is filled. `None` = nothing writes it: the board draws
+    /// "set" disabled. Default: `None`.
+    fn fill(&self, _card: &str, _name: &str) -> Option<Fill> {
+        None
+    }
 }

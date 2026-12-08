@@ -10,6 +10,7 @@ use blinc_cn::cn;
 use blinc_cn::components::button::ButtonVariant;
 use blinc_layout::div::{Div, div};
 use blinc_layout::prelude::text;
+use fs_components_widgets::disabled::{Disabled, Why};
 use std::sync::Arc;
 impl BoardBench {
     pub(crate) fn line(&self, state: &BoardState) -> Option<Div> {
@@ -124,11 +125,11 @@ impl BoardBench {
                     ),
             )
             .child(text(frame.title.clone()).class("fs-board-detail-title"));
-        for (name, value) in &frame.properties {
+        for (i, (name, value)) in frame.properties.iter().enumerate() {
             let value_text = if value.is_empty() {
-                text(self.labels.detail_set.clone()).class("fs-board-detail-unset")
+                self.unset(card, name, &format!("{id}-detail-set-{i}"))
             } else {
-                text(value.clone()).class("fs-board-detail-value")
+                div().child(text(value.clone()).class("fs-board-detail-value"))
             };
             d = d.child(
                 div()
@@ -142,13 +143,15 @@ impl BoardBench {
             let line = slot.line();
             let value_text = if slot.reason().is_some() {
                 // the plan said why there is no value: the reason is drawn as it came, never the grey "set" invitation
-                text(line)
-                    .id(format!("{id}-detail-element-{i}-reason"))
-                    .class("fs-board-detail-reason")
+                div().child(
+                    text(line)
+                        .id(format!("{id}-detail-element-{i}-reason"))
+                        .class("fs-board-detail-reason"),
+                )
             } else if line.is_empty() {
-                text(self.labels.detail_set.clone()).class("fs-board-detail-unset")
+                self.unset(card, name, &format!("{id}-detail-element-{i}-set"))
             } else {
-                text(line).class("fs-board-detail-value")
+                div().child(text(line).class("fs-board-detail-value"))
             };
             d = d.child(
                 div()
@@ -183,6 +186,23 @@ impl BoardBench {
             );
         }
         d
+    }
+
+    /// The button "set" of an empty line `name`: runs what the content says fills it; nothing does: the same button disabled
+    /// ("not finished yet" in its tooltip), the press runs nothing.
+    fn unset(&self, card: &str, name: &str, id: &str) -> Div {
+        let fill = self.detail.as_ref().and_then(|c| c.fill(card, name));
+        let mut inner = cn::button(self.labels.detail_set.clone()).variant(ButtonVariant::Ghost);
+        let live = fill.is_some();
+        if let Some(fill) = fill {
+            let origin = id.to_owned();
+            inner = inner.on_click(move |_| fill(&origin));
+        }
+        let button = div().id(id).w_fit().child(inner);
+        if live {
+            return button;
+        }
+        Disabled::new(id, Why::Unsupported, &self.labels.why).wrap(button)
     }
 
     /// What a column's short menu offers, as actions the program can do: rename, set the limit, fold, edit the columns.
