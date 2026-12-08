@@ -2194,6 +2194,7 @@ dependencies = [
  "dirs",
  "fs-components-catalog",
  "fs-components-words",
+ "toml",
 ]
 
 [[package]]
