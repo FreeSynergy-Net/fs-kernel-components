@@ -2,7 +2,7 @@
 
 Version = tag.
 
-## Unreleased
+## 0.3.2
 
 - **profile-records (branch `unreviewed/profile-records-suite`), `fs-settings`, additive, behind the feature `conformance`:** NEW conformance suite `profile-records` for every `ProfileRecords` (7 rules of plain keeping, 3 rules that a shipped profile is never written, always wins and is never brought back through a `ProfileStore`): `suite::ProfileRecordsSuite`, fixture `suite::ProfileRecordsFixture`, reference provider `suite::RecordsBench` over `MemoryRecords`, `suite::records_bench_mutants`. Written with AI help (Claude Sonnet 5.5, worker).
 - Auf Deutsch (profile-records): Neue Pruefsuite fuer jede Ablage der Profile; sie prueft das Behalten und dass mitgelieferte Profile unveraenderlich bleiben. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
