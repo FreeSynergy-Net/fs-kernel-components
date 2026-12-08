@@ -14,6 +14,7 @@ use blinc_layout::div::{Div, div};
 use fs_components_core::actor_mark::Mark;
 use fs_components_core::form_read::{FormInput, FormRow};
 use fs_components_core::form_view::prelude::*;
+use fs_components_core::referent::ShownText;
 
 use fs_components_core::keys::Key;
 
@@ -64,19 +65,34 @@ pub fn heads(input: &FormInput, channel: &str, say: &dyn Fn(&str) -> String) -> 
     })
 }
 
-/// The one section (no title) of a record: every head with its values from `channel`, in the order of the module; a head without a
-/// value gives no field. Until the type catalog gives groups there is exactly one section.
+/// [`section_said`] for a caller without sentences.
 pub fn section(row: &FormRow, channel: &str, heads: &[Head]) -> Section {
+    section_said(row, channel, heads, &str::to_owned)
+}
+
+/// The one section (no title) of a record: every head with what its values from `channel` show, in the order of the module; a head
+/// without a value gives no field. A reference is plain text, whatever the type of the head. Until the type catalog gives groups
+/// there is exactly one section.
+pub fn section_said(
+    row: &FormRow,
+    channel: &str,
+    heads: &[Head],
+    say: &dyn Fn(&str) -> String,
+) -> Section {
     let fields = heads
         .iter()
         .filter_map(|h| {
-            let values: Vec<String> = row
-                .field(channel, &h.path)
-                .into_iter()
-                .filter(|v| !v.trim().is_empty())
-                .map(str::to_owned)
+            let held: Vec<_> = row
+                .field_values(channel, &h.path)
+                .filter(|v| !v.key().trim().is_empty())
                 .collect();
-            (!values.is_empty()).then(|| Field::many(&h.shown, values).kind(h.kind))
+            let kind = if held.iter().all(|v| v.plain().is_some()) {
+                h.kind
+            } else {
+                FieldKind::Text
+            };
+            let values: Vec<String> = held.iter().map(|v| v.shown(say).into_string()).collect();
+            (!values.is_empty()).then(|| Field::many(&h.shown, values).kind(kind))
         })
         .collect();
     Section::new("", fields)
@@ -84,15 +100,19 @@ pub fn section(row: &FormRow, channel: &str, heads: &[Head]) -> Section {
 
 /// The sheet of one record of a `single-record` form.
 pub fn sheet(input: &FormInput, row: &FormRow, ctx: &DrawCtx) -> Sheet {
-    let text = |channel: &str| row.get(channel).unwrap_or_default().to_owned();
+    let text = |channel: &str| {
+        let shown = row.first_shown(channel, &*ctx.say);
+        shown.map_or_else(String::new, ShownText::into_string)
+    };
+    let heads = heads(input, FIELDS, &*ctx.say);
     let mut sheet = Sheet::new(
-        row.get("label").unwrap_or(&row.key),
-        vec![section(row, FIELDS, &heads(input, FIELDS, &*ctx.say))],
+        row.label_in("label", &*ctx.say),
+        vec![section_said(row, FIELDS, &heads, &*ctx.say)],
     )
     .with_summary(text("summary"))
     .with_state(text("state"))
     .with_mark(Mark::of(row, ctx));
-    if let Some(image) = row.get("preview") {
+    if let Some(image) = row.plain("preview") {
         sheet = sheet.with_image(image);
     }
     sheet

@@ -8,7 +8,9 @@
 use std::sync::{Arc, Mutex, PoisonError};
 
 use blinc_layout::div::{Div, div};
-use fs_components_calendar_grid::calendar_core::{Day, partial_notice, read_bars, today};
+use fs_components_calendar_grid::calendar_core::{
+    BarsRead, Day, partial_notice, read_bars_said, today,
+};
 use fs_components_core::form_read::FormInput;
 use fs_components_core::form_view::prelude::*;
 use fs_components_core::keys::Key;
@@ -42,10 +44,8 @@ impl View {
     /// [`FormView::mount`] with the day of the today line; `mount` takes `ctx.clock` (UTC; the context knows no zone yet).
     #[must_use]
     pub fn mount_on(&self, input: &FormInput, ctx: DrawCtx, today: Day) -> Box<dyn BlincMounted> {
-        let read = read_bars(input);
-        let source = Arc::new(Latest::new(
-            read.entries.iter().map(BarRecord::from_entry).collect(),
-        ));
+        let read = read_bars_said(input, &*ctx.say);
+        let source = Arc::new(Latest::new(named(input, &*ctx.say, &read)));
         let say = Arc::clone(&ctx.say);
         let say: Arc<dyn Say> = Arc::new(move |key: &str| say(key));
         let timeline = Timeline::new(
@@ -71,16 +71,23 @@ impl View {
 struct Latest(Mutex<BarsSource>);
 
 impl Latest {
-    fn new(records: Vec<BarRecord>) -> Self {
-        Self(Mutex::new(BarsSource::new(records)))
+    fn new(records: BarsSource) -> Self {
+        Self(Mutex::new(records))
     }
 
-    fn set(&self, records: Vec<BarRecord>) {
-        *self.0.lock().unwrap_or_else(PoisonError::into_inner) = BarsSource::new(records);
+    fn set(&self, records: BarsSource) {
+        *self.0.lock().unwrap_or_else(PoisonError::into_inner) = records;
     }
 }
 
 impl TimelineSource for Latest {
+    fn lane_name(&self, lane: &str) -> String {
+        self.0
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .lane_name(lane)
+    }
+
     fn items(&self) -> Vec<Item> {
         self.0
             .lock()
@@ -94,6 +101,17 @@ impl TimelineSource for Latest {
             .unwrap_or_else(PoisonError::into_inner)
             .dependencies()
     }
+}
+
+/// The source over what was read, each lane named by what its value shows (the lane itself stays the key).
+fn named(input: &FormInput, say: &dyn Fn(&str) -> String, read: &BarsRead) -> BarsSource {
+    let names = input
+        .rows
+        .iter()
+        .filter_map(|row| row.values_of("lane").first())
+        .map(|v| (v.key().to_owned(), v.shown(say).into_string()))
+        .collect();
+    BarsSource::new(read.entries.iter().map(BarRecord::from_entry).collect()).with_lane_names(names)
 }
 
 /// The context and what could not be read.
@@ -126,9 +144,16 @@ impl BlincMounted for MountedTimeline {
 
 impl Mounted for MountedTimeline {
     fn refresh(&self, input: FormInput) {
-        let read = read_bars(&input);
-        self.source
-            .set(read.entries.iter().map(BarRecord::from_entry).collect());
+        let say = Arc::clone(
+            &self
+                .held
+                .lock()
+                .unwrap_or_else(PoisonError::into_inner)
+                .ctx
+                .say,
+        );
+        let read = read_bars_said(&input, &*say);
+        self.source.set(named(&input, &*say, &read));
         {
             let mut held = self.held.lock().unwrap_or_else(PoisonError::into_inner);
             held.invalid = read.invalid;

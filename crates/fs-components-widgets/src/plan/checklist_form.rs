@@ -6,6 +6,7 @@
 
 use fs_components_core::form_read::{FormInput, FormRow};
 use fs_components_core::form_view::prelude::*;
+use fs_components_core::referent::ShownText;
 
 use super::chip::{Chip, Tone};
 use super::line::{TaskLine, Tick};
@@ -56,25 +57,29 @@ pub fn read_rows(
     let mut groups: Vec<Option<String>> = Vec::new();
     for row in rows {
         let done = row.get("done") == Some("true");
-        let mut line = TaskLine::new(&row.key, row.get("label").unwrap_or(&row.key));
-        line.sub = row.get("sub").map(str::to_owned);
+        let mut line = TaskLine::new(&row.key, &row.label_in("label", say));
+        line.sub = row.first_shown("sub", say).map(ShownText::into_string);
         line.checked = done;
         if !can_toggle(&row.key) {
             line.tick = Tick::Locked;
         }
         line.facts = row
-            .all("facts")
+            .shown("facts", say)
             .iter()
-            .map(|v| Chip::new(v.trim(), Tone::Neutral))
+            .map(|v| Chip::new(v.as_str().trim(), Tone::Neutral))
             .collect();
         let group = row.get("group").map(str::to_owned);
         let at = groups.iter().position(|g| *g == group).unwrap_or_else(|| {
-            let title = group.as_deref().map_or_else(String::new, |g| {
-                said_or(
-                    say(&format!("task.group.{g}")),
-                    &format!("task.group.{g}"),
-                    g,
-                )
+            let title = group.as_deref().map_or_else(String::new, |_| {
+                // a plain group is a word of the host; a reference group is named by what it shows
+                match row.plain("group") {
+                    Some(g) => said_or(
+                        say(&format!("task.group.{g}")),
+                        &format!("task.group.{g}"),
+                        g,
+                    ),
+                    None => row.label_in("group", say),
+                }
             });
             groups.push(group.clone());
             out.sections

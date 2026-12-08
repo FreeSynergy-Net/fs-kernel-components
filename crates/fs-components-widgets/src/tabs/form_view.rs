@@ -43,7 +43,7 @@ pub(crate) fn make(input: &FormInput, ctx: &DrawCtx) -> Tabs {
         .rows
         .iter()
         .map(|r| {
-            let tab = Tab::new(r.key.as_str(), r.get("label").unwrap_or(&r.key));
+            let tab = Tab::new(r.key.as_str(), r.label_in("label", &*ctx.say));
             if ctx.write.can(OPEN, Some(&r.key)) {
                 tab
             } else {
@@ -56,7 +56,11 @@ pub(crate) fn make(input: &FormInput, ctx: &DrawCtx) -> Tabs {
         // a refusal changes nothing here: the module's next answer says which tab is current
         let _ = write.send(OPEN, Some(key), &[]);
     });
-    if let Some(current) = input.rows.iter().find(|r| r.get("state") == Some(CURRENT)) {
+    if let Some(current) = input
+        .rows
+        .iter()
+        .find(|r| r.plain("state") == Some(CURRENT))
+    {
         row.choose(&current.key);
     }
     row

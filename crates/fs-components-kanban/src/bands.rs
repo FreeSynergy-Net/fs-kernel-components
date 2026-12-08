@@ -26,6 +26,12 @@ pub(crate) fn bands(
         .map(|card| LaneCard::of_card(card, grouping))
         .collect();
     let mut lanes = lanes_of(heads, &cards, grouping);
+    // a lane only the cards name is called what those cards draw for it, never by its key
+    for lane in lanes.iter_mut().filter(|l| !l.headed) {
+        if let Some(card) = lane.cards.first().and_then(|key| state.card(key)) {
+            lane.label = card.drawn_assignee(&lane.key).1;
+        }
+    }
     let loose: Vec<String> = cards
         .iter()
         .filter(|c| lanes.iter().all(|l| !l.cards.contains(&c.key)))

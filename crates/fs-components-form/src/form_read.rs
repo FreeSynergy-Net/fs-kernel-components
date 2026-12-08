@@ -9,28 +9,12 @@
 //! the state of the load); `FormRow::from_values` is the one Adapter from the wire values to a row.
 
 use crate::load_state::Load;
+use crate::referent::{Referent, ShownText};
 
-/// One value of a record with the path of the field it belongs to (RFC 9553 / RFC 6350: a field may repeat, `emails` has one entry
-/// per address).
-#[derive(Clone, Debug, PartialEq, Eq)]
-#[non_exhaustive]
-pub struct FieldValue {
-    /// The path of the field of the module (`emails`).
-    pub path: String,
-    /// The text of the value (may be empty).
-    pub text: String,
-}
+mod row_shown;
+mod value;
 
-impl FieldValue {
-    /// A value of the field `path`.
-    #[must_use]
-    pub fn new(path: &str, text: &str) -> Self {
-        Self {
-            path: path.to_owned(),
-            text: text.to_owned(),
-        }
-    }
-}
+pub use value::FieldValue;
 
 /// One record: a key and its values by channel (a channel may have several values; a record may leave a channel out).
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -110,7 +94,7 @@ impl FormRow {
         self
     }
 
-    /// The texts of the values of `channel`, in order (none when the record leaves it out).
+    /// The KEYS (texts) of the values of `channel`, in order (none when the record leaves it out). To draw: [`FormRow::shown`].
     #[must_use]
     pub fn all(&self, channel: &str) -> Vec<&str> {
         self.values
@@ -121,8 +105,8 @@ impl FormRow {
             })
     }
 
-    /// The texts of the values of the field `path` in `channel`, in the order of the module (none when the record has none: the
-    /// cell of the field is then empty; never the value of another field).
+    /// The KEYS (texts) of the values of the field `path` in `channel`, in the order of the module (none when the record has none: the
+    /// cell of the field is then empty; never the value of another field). To draw: [`FormRow::field_shown`].
     #[must_use]
     pub fn field(&self, channel: &str, path: &str) -> Vec<&str> {
         self.values
@@ -134,7 +118,7 @@ impl FormRow {
             .collect()
     }
 
-    /// The first value of `channel`; empty values count as none.
+    /// The first KEY of `channel`; empty values count as none. To draw: [`FormRow::first_shown`].
     #[must_use]
     pub fn get(&self, channel: &str) -> Option<&str> {
         self.all(channel).first().copied().filter(|v| !v.is_empty())
@@ -208,6 +192,8 @@ pub struct HeadRow {
     pub key: String,
     /// The name shown (empty = show the key).
     pub label: String,
+    /// What may be drawn when the lanes follow a reference: then neither `key` nor `label` is drawn.
+    pub refers: Option<Referent>,
 }
 
 impl HeadRow {
@@ -217,6 +203,24 @@ impl HeadRow {
         Self {
             key: key.into(),
             label: label.into(),
+            refers: None,
+        }
+    }
+
+    /// The same head of a reference lane.
+    #[must_use]
+    pub fn referring(mut self, referent: Referent) -> Self {
+        self.refers = Some(referent);
+        self
+    }
+
+    /// The name of the lane to draw.
+    #[must_use]
+    pub fn shown(&self, say: &dyn Fn(&str) -> String) -> ShownText {
+        match &self.refers {
+            Some(r) => r.shown(say),
+            None if self.label.is_empty() => ShownText::new(&*self.key),
+            None => ShownText::new(&*self.label),
         }
     }
 }

@@ -8,7 +8,7 @@
 //! Dependencies: a record that `depends` on another is drawn with an arrow from the end of the other to its own start (finish to
 //! start, RFC 9253 `FINISHTOSTART`, the arrow of the crate). The other kinds (`STARTTOSTART` ...) are no channel of the form.
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
 use fs_components_calendar_grid::calendar_core::BarEntry;
 
@@ -161,16 +161,32 @@ impl BarRecord {
 #[derive(Clone, Debug, Default)]
 pub struct BarsSource {
     records: Vec<BarRecord>,
+    lane_names: HashMap<String, String>,
 }
 
 impl BarsSource {
     /// A source over `records`.
     pub fn new(records: Vec<BarRecord>) -> Self {
-        Self { records }
+        Self {
+            records,
+            lane_names: HashMap::new(),
+        }
+    }
+
+    /// The same source with the names of the lanes by their key (a lane not named shows its key).
+    #[must_use]
+    pub fn with_lane_names(mut self, names: HashMap<String, String>) -> Self {
+        self.lane_names = names;
+        self
     }
 }
 
 impl TimelineSource for BarsSource {
+    fn lane_name(&self, lane: &str) -> String {
+        let named = self.lane_names.get(lane);
+        named.map_or_else(|| lane.to_owned(), String::clone)
+    }
+
     fn items(&self) -> Vec<Item> {
         let mut lanes: Vec<&Option<String>> = Vec::new();
         for r in &self.records {

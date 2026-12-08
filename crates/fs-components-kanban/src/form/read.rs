@@ -10,6 +10,7 @@ use std::cmp::Ordering;
 use std::collections::HashMap;
 
 use fs_components_core::form_read::{FieldInfo, FormInput, FormRow, percent};
+use fs_components_core::referent::ShownText;
 use fs_components_fields::{FieldSlot, Kind};
 
 use crate::model::{Card, Column};
@@ -17,15 +18,22 @@ use crate::model::{Card, Column};
 /// A channel of its own (`priority`, `estimated`) as one more fact of the card, labelled `fact.<channel>` and drawn by the block of `kind`;
 /// no value in the row = no fact (nothing empty is added). A field of the channel `facts` with the same name wins: the module already
 /// maps it there, so the fact is not drawn twice under the same label.
-fn own_fact(card: Card, row: &FormRow, mapped: &[FieldInfo], channel: &str, kind: Kind) -> Card {
+fn own_fact(
+    card: Card,
+    row: &FormRow,
+    say: &dyn Fn(&str) -> String,
+    mapped: &[FieldInfo],
+    (channel, kind): (&str, Kind),
+) -> Card {
     if mapped.iter().any(|f| f.name == channel) {
         return card;
     }
-    match row.get(channel).map(str::trim).filter(|v| !v.is_empty()) {
+    let value = row.values_of(channel).first();
+    match value.filter(|v| !v.key().trim().is_empty()) {
         Some(value) => card.fact_or_more(FieldSlot::new(
-            kind.block(),
+            value.drawing_block(kind.block()),
             &format!("fact.{channel}"),
-            value,
+            value.shown(say).as_str().trim(),
         )),
         None => card,
     }
@@ -36,22 +44,31 @@ fn own_fact(card: Card, row: &FormRow, mapped: &[FieldInfo], channel: &str, kind
 /// an unset slot (kept, not drawn). A field the module maps ALSO to the channel `assignee` is not drawn here (it shows as the initials
 /// of the card, once); a field only in `facts` stays a fact, whatever its name. The label is the word id of the field (`FieldInfo.label`);
 /// a module that names none keeps the label `fact.<name>`.
-fn facts_of(card: Card, row: &FormRow, fields: &[FieldInfo], in_assignee: &[&str]) -> Card {
+fn facts_of(
+    card: Card,
+    row: &FormRow,
+    say: &dyn Fn(&str) -> String,
+    fields: &[FieldInfo],
+    in_assignee: &[&str],
+) -> Card {
     fields
         .iter()
         .filter(|f| !in_assignee.contains(&f.name.as_str()))
         .fold(card, |c, field| {
             let label = fact_label(field);
-            let values: Vec<&str> = row
-                .field("facts", &field.name)
-                .into_iter()
-                .filter(|v| !v.is_empty())
+            let values: Vec<_> = row
+                .field_values("facts", &field.name)
+                .filter(|v| !v.key().is_empty())
                 .collect();
             if values.is_empty() {
                 return c.fact_or_more(FieldSlot::unset(&field.block, &label));
             }
             values.into_iter().fold(c, |c, v| {
-                c.fact_or_more(FieldSlot::new(&field.block, &label, v))
+                c.fact_or_more(FieldSlot::new(
+                    v.drawing_block(&field.block),
+                    &label,
+                    v.shown(say).as_str(),
+                ))
             })
         })
 }
@@ -65,29 +82,24 @@ pub(super) fn fact_label(field: &FieldInfo) -> String {
     }
 }
 
-/// The assignees of a row: every non-empty value of the channel `assignee` (the channel repeats, one value per person), in order.
-fn assignees_of(row: &FormRow) -> Vec<String> {
-    row.all("assignee")
-        .iter()
-        .map(|v| v.trim())
-        .filter(|v| !v.is_empty())
-        .map(str::to_owned)
-        .collect()
-}
-
-/// The card of a row: title, bar, the assignees and the facts in the order of the fields of the channel `facts`.
-fn card_of(input: &FormInput, row: &FormRow, title: &str) -> Card {
-    let mut card = Card::new(&row.key, title);
+/// The card of a row: title, bar, the assignees (every value of the channel `assignee`, which repeats, one per person) and the
+/// facts in the order of the fields of the channel `facts`.
+fn card_of(input: &FormInput, row: &FormRow, say: &dyn Fn(&str) -> String) -> Card {
+    let title = row.first_shown("title", say);
+    let mut card = Card::new(&row.key, title.as_ref().map_or("", ShownText::as_str));
     card.progress = row.get("progress").and_then(percent);
-    card.assignees = assignees_of(row);
+    card = row
+        .values_of("assignee")
+        .iter()
+        .fold(card, |c, v| c.assigned(v, say));
     let fields = input.channel("facts").map_or(&[][..], |c| &c.fields[..]);
     // The channels of their own come FIRST: behind a full `facts` channel (limit `DEFAULT_FACTS`) they would land only in "+ N more".
-    card = own_fact(card, row, fields, "priority", Kind::Integer);
-    card = own_fact(card, row, fields, "estimated", Kind::Duration);
+    card = own_fact(card, row, say, fields, ("priority", Kind::Integer));
+    card = own_fact(card, row, say, fields, ("estimated", Kind::Duration));
     let in_assignee: Vec<&str> = input.channel("assignee").map_or_else(Vec::new, |c| {
         c.fields.iter().map(|f| f.name.as_str()).collect()
     });
-    facts_of(card, row, fields, &in_assignee)
+    facts_of(card, row, say, fields, &in_assignee)
 }
 
 /// The WIP limit in the channel `column-limit` of a row: a whole number (anything else: none).
@@ -120,10 +132,17 @@ fn sort_by_order(columns: &mut [Column], rows: &[FormRow]) {
     }
 }
 
-/// The columns of the board with their cards: the columns the module names (also empty ones), then the others in order of
-/// appearance. The key of a column is the value of the channel `column` unchanged; its name is `column-label` or the key.
+/// [`columns_said`] for a caller without sentences: the reason of a withheld reference stays its word id.
 #[must_use]
 pub fn columns_of(input: &FormInput) -> Vec<Column> {
+    columns_said(input, &str::to_owned)
+}
+
+/// The columns of the board with their cards: the columns the module names (also empty ones), then the others in order of
+/// appearance. The key of a column is the value of the channel `column` unchanged; its name is what `column-label` shows, else what
+/// the column value shows. `say` words the references that have no name.
+#[must_use]
+pub fn columns_said(input: &FormInput, say: &dyn Fn(&str) -> String) -> Vec<Column> {
     let named = input.channel("column").map_or(&[][..], |c| &c.choices[..]);
     let mut out: Vec<Column> = named
         .iter()
@@ -131,14 +150,15 @@ pub fn columns_of(input: &FormInput) -> Vec<Column> {
         .collect();
     let mut mixed: Vec<usize> = Vec::new(); // columns whose cards name more than one lane
     for row in &input.rows {
-        let (Some(title), Some(column)) = (row.get("title"), row.get("column")) else {
+        let (Some(_), Some(column)) = (row.get("title"), row.get("column")) else {
             continue; // required channels: a row without them cannot be placed
         };
         let at = out.iter().position(|c| c.key == column).unwrap_or_else(|| {
-            out.push(Column::new(
-                column,
-                row.get("column-label").unwrap_or(column),
-            ));
+            let name = row
+                .first_shown("column-label", say)
+                .or_else(|| row.first_shown("column", say))
+                .unwrap_or_else(|| ShownText::new(""));
+            out.push(Column::new(column, name.as_str()));
             out.len() - 1
         });
         if let Some(lane) = row.get("lane").filter(|l| !l.is_empty()) {
@@ -155,7 +175,7 @@ pub fn columns_of(input: &FormInput) -> Vec<Column> {
         if out[at].limit.is_none() {
             out[at].limit = limit_of(row);
         }
-        out[at].cards.push(card_of(input, row, title));
+        out[at].cards.push(card_of(input, row, say));
     }
     sort_by_order(&mut out, &input.rows);
     out

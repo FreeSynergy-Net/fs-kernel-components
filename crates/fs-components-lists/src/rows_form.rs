@@ -9,6 +9,7 @@
 
 use fs_components_core::form_read::{FieldInfo, FormInput};
 use fs_components_core::form_view::prelude::*;
+use fs_components_core::referent::ShownText;
 
 use crate::grid::Column;
 
@@ -41,14 +42,15 @@ pub(crate) fn columns_and_cells(
         .rows
         .iter()
         .map(|r| {
-            let mut cells = vec![r.get("label").unwrap_or(&r.key).to_owned()];
-            cells.extend(
-                fields
-                    .iter()
-                    .map(|f| r.field("columns", &f.name).join("\n")),
-            );
+            let mut cells = vec![r.label_in("label", &*ctx.say)];
+            cells.extend(fields.iter().map(|f| {
+                let shown = r.field_shown("columns", &f.name, &*ctx.say);
+                let lines: Vec<&str> = shown.iter().map(ShownText::as_str).collect();
+                lines.join("\n")
+            }));
             if state.is_some() {
-                cells.push(r.get("state").unwrap_or_default().to_owned());
+                let state = r.first_shown("state", &*ctx.say);
+                cells.push(state.map(ShownText::into_string).unwrap_or_default());
             }
             (r.key.clone(), cells)
         })

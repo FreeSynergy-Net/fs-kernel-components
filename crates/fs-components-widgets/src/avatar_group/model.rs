@@ -143,26 +143,9 @@ impl AvatarGroup {
     }
 }
 
-/// The letters shown for `name`: the first letter of the first and of the last word that has a
-/// letter or digit, in capitals; one letter for one word; `?` when there is none. Invisible
-/// characters (zero width, direction marks), symbols and emoji are skipped, because they draw as
-/// nothing or as half a sign; a letter keeps the marks that belong to it (accents).
+/// The letters shown for `name`: [`Monogram::of_name`] of the form contract, the one rule of every round mark.
 pub fn initials(name: &str) -> String {
-    let mut words = name.split_whitespace().filter_map(first_letter);
-    let first = words.next();
-    let last = words.next_back();
-    match (first, last) {
-        (Some(a), Some(b)) => format!("{a}{b}"),
-        (Some(a), None) => a,
-        _ => "?".to_string(),
-    }
-}
-
-/// The first letter or digit of `word` with the combining marks after it, in capitals.
-fn first_letter(word: &str) -> Option<String> {
-    let mut chars = word.chars().skip_while(|c| !c.is_alphanumeric());
-    let head = chars.next()?;
-    let mut out: String = head.to_uppercase().collect();
-    out.extend(chars.take_while(|c| matches!(c, '\u{300}'..='\u{36F}')));
-    Some(out)
+    fs_components_core::referent::Monogram::of_name(name)
+        .as_str()
+        .to_owned()
 }

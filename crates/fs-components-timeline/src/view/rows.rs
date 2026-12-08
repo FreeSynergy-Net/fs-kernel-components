@@ -188,7 +188,7 @@ pub fn lane(t: &Timeline, name: &str, row: usize, width: f32, g: Rows, top: f32)
     .items_center()
     .padding_x_px(s.spacing.xs)
     .pointer_events_none()
-    .child(look.text(name, s.text.caption, pal.text_weak))
+    .child(look.text(t.source.lane_name(name), s.text.caption, pal.text_weak))
 }
 
 /// The title of a bar that does not fit in it, right of the bar (`tl-title-<key>`), behind the first stretch of its

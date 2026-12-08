@@ -186,3 +186,21 @@ fn a_choice_carries_its_options_with_their_words() {
     assert_eq!(options.len(), 2);
     assert_eq!(options[1], ("dark".to_owned(), "dark".to_owned()));
 }
+
+/// Mutant: the reference stays an open input with its id as value -> this test fails.
+#[test]
+fn a_reference_value_is_read_by_its_name_and_cannot_be_typed_over() {
+    let referred = row(
+        "owner",
+        &[("basic", "reference"), ("value", "id-must-not-show")],
+    )
+    .referring(
+        "value",
+        &fs_components_form::referent::Referent::named("Ada"),
+    );
+    let out = items(&input(vec![referred], true), &say, &Can(true));
+    let field = fields(&out)[0];
+    assert_eq!(field.values, [WriteValue::Text("Ada".to_owned())]);
+    assert!(matches!(field.kind, AskKind::Text));
+    assert!(field.locked.is_some());
+}

@@ -67,7 +67,8 @@ pub use detail::{DetailContent, DetailFrame, Fill};
 #[cfg(feature = "form")]
 pub use form::{
     COLUMN_CREATE, COLUMN_LIMIT, COLUMN_RENAME, FormDetail, FormEvents, FormSource, LANE, LIMIT,
-    NAME, REFUSED_CODES, View, WORD_KEYS, WORD_TEXTS, carried_channels, columns_of, word_id,
+    NAME, REFUSED_CODES, View, WORD_KEYS, WORD_TEXTS, carried_channels, columns_of, columns_said,
+    word_id,
 };
 pub use fs_components_fields::{FieldSlot, Limit, SlotReason, SlotState};
 pub use labels::{Labels, TEXTS};

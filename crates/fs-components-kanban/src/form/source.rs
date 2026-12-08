@@ -1,4 +1,4 @@
-//! The board's data from the form: the rows of `cards-in-columns` as columns ([`columns_of`]), and what the host lets be done
+//! The board's data from the form: the rows of `cards-in-columns` as columns ([`columns_said`]), and what the host lets be done
 //! (`can` of the write port) as what the board supports.
 //!
 //! Pattern: Ports and Adapters (the adapter side of the port `BoardSource`): the board is the core and owns the port; this
@@ -13,7 +13,7 @@ use fs_components_core::form_write::{FormWrite, Gesture};
 use fs_components_fields::Say;
 
 use super::events::{COLUMN_CREATE, COLUMN_LIMIT, COLUMN_RENAME};
-use super::read::columns_of;
+use super::read::columns_said;
 use crate::model::{Column, Operation};
 use crate::swimlanes::{LaneHead, LanePlan};
 use crate::{BoardSource, Reason};
@@ -69,7 +69,10 @@ impl FormSource {
 
 impl BoardSource for FormSource {
     fn columns(&self) -> Vec<Column> {
-        columns_of(&self.input.lock().unwrap_or_else(PoisonError::into_inner))
+        columns_said(
+            &self.input.lock().unwrap_or_else(PoisonError::into_inner),
+            &|key| self.say.say(key),
+        )
     }
 
     fn locked(&self, card: &str) -> Option<Reason> {
@@ -104,9 +107,7 @@ impl BoardSource for FormSource {
                 grouping: LANE_GROUPING.into(),
                 heads: rows
                     .iter()
-                    .map(|r| {
-                        LaneHead::new(&r.key, if r.label.is_empty() { &r.key } else { &r.label })
-                    })
+                    .map(|r| LaneHead::new(&r.key, r.shown(&|k| self.say.say(k)).as_str()))
                     .collect(),
             },
         }

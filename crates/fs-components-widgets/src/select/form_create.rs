@@ -24,7 +24,7 @@ pub(super) fn entries_of(input: &FormInput, ctx: &DrawCtx) -> Vec<Entry> {
         .rows
         .iter()
         .map(|r| {
-            let name = r.get("label").unwrap_or(&r.key);
+            let name = r.label_in("label", &*ctx.say);
             Entry::new(r.key.as_str(), name).with_mark(Mark::of(r, ctx))
         })
         .collect()

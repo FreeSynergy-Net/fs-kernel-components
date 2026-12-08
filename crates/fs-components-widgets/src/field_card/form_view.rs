@@ -9,6 +9,7 @@ use blinc_layout::div::{Div, div};
 use fs_components_core::form_read::FormInput;
 use fs_components_core::form_view::prelude::*;
 use fs_components_core::icon::Glyph;
+use fs_components_core::referent::ShownText;
 
 use super::FieldCard;
 
@@ -21,12 +22,12 @@ unit_view! {
 }
 
 impl BlincFormView for View {
-    fn mount(&self, input: FormInput, _ctx: DrawCtx) -> Box<dyn BlincMounted> {
-        Box::new(MountedCards(Mutex::new(input)))
+    fn mount(&self, input: FormInput, ctx: DrawCtx) -> Box<dyn BlincMounted> {
+        Box::new(MountedCards(Mutex::new(input), ctx))
     }
 }
 
-struct MountedCards(Mutex<FormInput>);
+struct MountedCards(Mutex<FormInput>, DrawCtx);
 
 impl BlincMounted for MountedCards {
     fn build(&self, width: f32, _height: f32) -> Div {
@@ -37,9 +38,14 @@ impl BlincMounted for MountedCards {
             let label = input
                 .channel("columns")
                 .and_then(|c| c.fields.first())
-                .and_then(|f| row.field("columns", &f.name).first().copied())
-                .unwrap_or("");
-            let card = FieldCard::new(Glyph::Person, label, row.get("label").unwrap_or(&row.key));
+                .and_then(|f| {
+                    row.field_shown("columns", &f.name, &*self.1.say)
+                        .into_iter()
+                        .next()
+                })
+                .map_or_else(String::new, ShownText::into_string);
+            let name = row.label_in("label", &*self.1.say);
+            let card = FieldCard::new(Glyph::Person, &label, &name);
             out = out.child(card.build(&format!("field-card-{n}")));
         }
         out

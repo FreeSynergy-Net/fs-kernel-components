@@ -24,4 +24,5 @@ pub mod named_children;
 pub mod overlays;
 pub mod page_scope;
 pub mod place_info;
+pub mod referent;
 mod unit_view;

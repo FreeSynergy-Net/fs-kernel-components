@@ -4,6 +4,8 @@
 //! already in the reader's language (they are the host's data, not component words).
 
 use fs_components_fields::{FieldSlot, Limit, SlotState};
+use fs_components_form::form_read::FieldValue;
+use fs_components_form::referent::Monogram;
 
 use crate::limits::DEFAULT_FACTS;
 
@@ -43,9 +45,12 @@ pub struct Card {
     /// How far the work is, in percent (0 to 100, more is cut to 100): the optional channel `progress` of the form `cards-in-columns`
     /// (1.1.0), a channel of its own and no fact. `None` = no bar.
     pub progress: Option<u8>,
-    /// Names of the assignees (the channel `assignee` of the form, repeatable); the card shows initials, at most
-    /// [`MAX_ASSIGNEES`], then "+N" (never cut silently). Empty = nobody.
+    /// The KEYS of the assignees (the channel `assignee` of the form, repeatable): a name where the module gives names, an id where
+    /// it gives references (lanes match it). The card shows initials, at most [`MAX_ASSIGNEES`], then "+N" (never cut silently),
+    /// and what it draws for a key is [`Card::drawn_assignee`]. Empty = nobody.
     pub assignees: Vec<String>,
+    /// `(key, sign, name)` of the assignees added by [`Card::assigned`]: what is drawn instead of the key.
+    drawn: Vec<(String, String, String)>,
     /// The facts line: field values, each drawn by the compact component of the block the catalog chose (slot `card-facts` of
     /// the block `board`). Empty = no line. Private: only [`Card::fact`] adds, and it checks the limit of the card.
     facts: Vec<FieldSlot>,
@@ -61,10 +66,34 @@ pub struct Card {
 pub const MAX_ASSIGNEES: usize = 3;
 
 impl Card {
-    /// The first assignee (the single-assignee view of the card), if any.
+    /// The key of the first assignee (the single-assignee view of the card), if any.
     #[must_use]
     pub fn assignee(&self) -> Option<&str> {
         self.assignees.first().map(String::as_str)
+    }
+
+    /// With one more assignee, as the value of the form gives it: its key is kept, what is drawn is [`FieldValue::shown`] and
+    /// [`FieldValue::mark`]. An empty value is nobody.
+    #[must_use]
+    pub fn assigned(mut self, value: &FieldValue, say: &dyn Fn(&str) -> String) -> Self {
+        let key = value.key().trim();
+        if key.is_empty() {
+            return self;
+        }
+        let name = value.shown(say).as_str().trim().to_owned();
+        let sign = value.mark(say).as_str().to_owned();
+        self.assignees.push(key.to_owned());
+        self.drawn.push((key.to_owned(), sign, name));
+        self
+    }
+
+    /// `(sign, name)` drawn for the assignee `key`; a key put straight into [`Card::assignees`] is a plain name.
+    #[must_use]
+    pub fn drawn_assignee(&self, key: &str) -> (String, String) {
+        self.drawn.iter().find(|(k, _, _)| k == key).map_or_else(
+            || (Monogram::of_name(key).as_str().to_owned(), key.to_owned()),
+            |(_, sign, name)| (sign.clone(), name.clone()),
+        )
     }
 
     /// A card with a title and nothing else.
@@ -82,6 +111,7 @@ impl Card {
             due: None,
             progress: None,
             assignees: Vec::new(),
+            drawn: Vec::new(),
             facts: Vec::new(),
             max_facts,
             more_facts: 0,

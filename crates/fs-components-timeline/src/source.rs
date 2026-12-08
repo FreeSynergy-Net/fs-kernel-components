@@ -11,6 +11,10 @@ pub trait TimelineSource: Send + Sync {
     fn items(&self) -> Vec<Item>;
     /// The dependencies between them (keys not in `items` are left out when drawing).
     fn dependencies(&self) -> Vec<Dependency>;
+    /// The name drawn in the heading of the lane `lane` ([`Item::lane`] is its key). Default: the key is the name.
+    fn lane_name(&self, lane: &str) -> String {
+        lane.to_owned()
+    }
 }
 
 /// A fixed list.

@@ -9,6 +9,7 @@ use fs_components_core::form_read::{FormInput, FormRow};
 use fs_components_core::form_view::DrawCtx;
 use fs_components_core::form_write::{FormWrite, WriteArg};
 use fs_components_core::live::Live;
+use fs_components_core::referent::ShownText;
 
 use super::draft::Draft;
 
@@ -45,9 +46,9 @@ fn first(input: &FormInput) -> Option<&FormRow> {
 
 fn parts(input: &FormInput) -> (String, String) {
     let row = first(input);
-    let get = |channel: &str| row.and_then(|r| r.get(channel)).map(str::to_owned);
+    let get = |channel: &str| row.and_then(|r| r.plain(channel)).map(str::to_owned);
     (
-        row.and_then(|r| r.all(CONTENT).first().map(|s| (*s).to_owned()))
+        row.and_then(|r| r.values_of(CONTENT).first()?.plain().map(str::to_owned))
             .unwrap_or_default(),
         get(MEDIA_TYPE).unwrap_or_else(|| PLAIN.to_owned()),
     )
@@ -120,10 +121,8 @@ impl Wiring {
 
     /// The title of the record (`label`).
     pub(super) fn label(&self) -> String {
-        first(&self.input())
-            .and_then(|r| r.get("label"))
-            .unwrap_or_default()
-            .to_owned()
+        let shown = first(&self.input()).and_then(|r| r.first_shown("label", &|k| self.say(k)));
+        shown.map_or_else(String::new, ShownText::into_string)
     }
 
     /// The media type of the text, which picks the colours.
@@ -142,7 +141,7 @@ impl Wiring {
         let (key, state) = {
             let input = self.input();
             let row = first(&input)?;
-            (row.key.clone(), row.get("state").map(str::to_owned))
+            (row.key.clone(), row.plain("state").map(str::to_owned))
         };
         if self.write.can(EDIT, Some(&key)) {
             return None;

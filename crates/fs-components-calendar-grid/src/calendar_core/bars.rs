@@ -105,7 +105,7 @@ fn flag(row: &FormRow) -> Option<bool> {
     }
 }
 
-fn entry(row: &FormRow) -> Option<BarEntry> {
+fn entry(row: &FormRow, say: &dyn Fn(&str) -> String) -> Option<BarEntry> {
     let start = stamp(row.get("start")?)?;
     let end = match row.get("end") {
         Some(text) => stamp(text)?,
@@ -134,24 +134,31 @@ fn entry(row: &FormRow) -> Option<BarEntry> {
     let progress = row.get("progress").and_then(percent);
     Some(BarEntry {
         key: row.key.clone(),
-        label: row.get("label").unwrap_or(&row.key).to_owned(),
+        label: row.label_in("label", say),
         start,
         end,
         all_day,
         lane: row.get("lane").map(str::to_owned),
-        state: row.get("state").map(str::to_owned),
+        state: row.plain("state").map(str::to_owned),
         depends: row.all("depends").into_iter().map(str::to_owned).collect(),
         progress,
         color: row.get("color").and_then(Rgba::from_css),
     })
 }
 
-/// The rows of `input` as entries; the keys of rows that cannot be read are collected in [`BarsRead::invalid`].
+/// [`read_bars_said`] for a caller without sentences.
 #[must_use]
 pub fn read_bars(input: &FormInput) -> BarsRead {
+    read_bars_said(input, &str::to_owned)
+}
+
+/// The rows of `input` as entries (`say` words the references that have no name); the keys of rows that cannot be read are collected
+/// in [`BarsRead::invalid`]. `lane` stays the KEY of the lane: its name is the drawing component's to ask the row for.
+#[must_use]
+pub fn read_bars_said(input: &FormInput, say: &dyn Fn(&str) -> String) -> BarsRead {
     let mut read = BarsRead::default();
     for row in &input.rows {
-        match entry(row) {
+        match entry(row, say) {
             Some(e) => {
                 if row.get("color").is_some() && e.color.is_none() {
                     read.invalid_color.push(e.key.clone());

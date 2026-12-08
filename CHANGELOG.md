@@ -2,6 +2,11 @@
 
 Version = tag.
 
+## Unreleased
+
+- **additive (RN-3b-c):** a value that refers to another record is drawn by its name, never by its id. `FieldValue` and `HeadRow` carry `refers: Option<Referent>` (`fs-components-form::referent`: a name, "not there yet", or the word id of why there is none; the sentences of those reasons are the host's); `FieldValue::shown`, `mark` and `key`, `FormRow::shown` / `first_shown` / `field_shown`. Every view draws through them (board card, lanes and side frame, table, grid, tree, sheet, tiles, people list, task list, calendar, timeline, select, tabs); a setting that is a reference is read-only until there is a picker. New beside the old functions: `columns_said`, `section_said`, `slides_said`, `read_bars_said`, `TimelineSource::lane_name`. The initials rule lives once (`referent::Monogram`), so a card mark of a name without a letter is `?` instead of nothing. Written with AI help (Claude Sonnet 5.5, worker).
+- Auf Deutsch: Wo ein Eintrag auf eine Person oder einen anderen Eintrag zeigt, steht der Name, "..." oder der Grund, nie die Kennung. Sichtbar wird das erst, wenn Forms die Namen liefert. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
+
 ## 0.5.0
 
 Released 2026-12-08.

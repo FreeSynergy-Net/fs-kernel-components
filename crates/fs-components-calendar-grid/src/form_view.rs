@@ -9,7 +9,7 @@
 use std::sync::{Arc, Mutex, PoisonError};
 
 pub use crate::calendar_core::partial_notice;
-use crate::calendar_core::{BarEntry, BarsRead, Day, read_bars, today};
+use crate::calendar_core::{BarEntry, BarsRead, Day, read_bars_said, today};
 use blinc_layout::div::{Div, div};
 use fs_components_core::form_read::FormInput;
 use fs_components_core::form_view::prelude::*;
@@ -50,7 +50,7 @@ impl View {
     /// clock and no zone yet, `DrawCtx` C2-V1).
     #[must_use]
     pub fn mount_on(&self, input: &FormInput, ctx: DrawCtx, today: Day) -> Box<dyn BlincMounted> {
-        let read = read_bars(input);
+        let read = read_bars_said(input, &*ctx.say);
         let mut state = GridState::new(mode_of(&ctx.place), today);
         state.today = Some(today);
         state.week_numbers = week_numbers_of(&ctx.place);
@@ -166,7 +166,8 @@ impl BlincMounted for MountedCalendar {
 
 impl Mounted for MountedCalendar {
     fn refresh(&self, input: FormInput) {
-        let read = read_bars(&input);
+        let say = Arc::clone(&self.held().ctx.say);
+        let read = read_bars_said(&input, &*say);
         let mut held = self.held();
         let grid = make(&read, &held.ctx, held.grid.snapshot(), Some(&held.grid));
         held.grid = grid;

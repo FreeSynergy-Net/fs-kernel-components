@@ -18,11 +18,12 @@ use fs_components_core::actor_mark::Mark;
 use fs_components_core::form_read::{FormInput, FormRow};
 use fs_components_core::form_view::prelude::*;
 use fs_components_core::keys::{Key, KeyEvent};
+use fs_components_core::referent::ShownText;
 use fs_components_lists::grid::Grid;
 
 use super::{Tile, TileGrid};
 use crate::detail_page::Field;
-use crate::detail_page::form_view::{heads, section};
+use crate::detail_page::form_view::{heads, section_said};
 use crate::row_commands::ChoosingRows;
 
 /// The widget this view is (`widget` of the block `tile-grid`).
@@ -48,23 +49,24 @@ pub fn tiles(input: &FormInput, say: &dyn Fn(&str) -> String) -> Vec<Tile> {
         .iter()
         .enumerate()
         .map(|(i, row)| {
-            let mut facts = section(row, FACTS, &heads).fields;
+            let mut facts = section_said(row, FACTS, &heads, say).fields;
             // tiles@1.0.0: a kind and a time stand as plain lines
             facts.extend(
                 ["kind", "time"]
                     .iter()
-                    .filter_map(|c| row.get(c))
-                    .map(|v| Field::new("", v)),
+                    .filter_map(|c| row.first_shown(c, say))
+                    .map(|v| Field::new("", v.as_str())),
             );
             let number = row
-                .get("order")
-                .map_or_else(|| format!("{:02}", i + 1), str::to_owned);
-            let mut tile = Tile::new(&row.key, row.get("label").unwrap_or(&row.key))
+                .first_shown("order", say)
+                .map_or_else(|| format!("{:02}", i + 1), ShownText::into_string);
+            let state = row.first_shown("state", say);
+            let mut tile = Tile::new(&row.key, row.label_in("label", say))
                 .numbered(number)
                 .with_facts(facts)
-                .with_state(row.get("state").unwrap_or_default());
+                .with_state(state.as_ref().map_or("", |t| t.as_str()));
             if face {
-                if let Some(image) = row.get(PREVIEW) {
+                if let Some(image) = row.plain(PREVIEW) {
                     tile = tile.with_image(image);
                 }
             } else {

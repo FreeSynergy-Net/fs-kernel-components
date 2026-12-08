@@ -12,6 +12,9 @@ use super::kinds::ask_kind;
 /// The channel that writes a value; a form whose module does not fill it cannot change anything yet.
 const CHANGE: &str = "change";
 
+/// A group being gathered: its key, its title and its fields with their order.
+type Group = (String, String, Vec<(f64, AskField)>);
+
 /// The groups and fields of `input`: fields without a group first (no title), then the groups in the order of their first field;
 /// inside a group by `order` (a field without one keeps the order of the module).
 pub(super) fn items(
@@ -21,24 +24,25 @@ pub(super) fn items(
 ) -> Vec<AskItem> {
     let can_change = input.channel(CHANGE).is_some();
     let mut loose: Vec<(f64, AskField)> = Vec::new();
-    let mut groups: Vec<(String, Vec<(f64, AskField)>)> = Vec::new();
+    let mut groups: Vec<Group> = Vec::new();
     for row in &input.rows {
         let field = (order(row), field(row, say, can_change, write));
         match row.get("group") {
             None => loose.push(field),
             Some(group) => {
-                if let Some((_, fields)) = groups.iter_mut().find(|(g, _)| g == group) {
+                if let Some((_, _, fields)) = groups.iter_mut().find(|(g, ..)| g == group) {
                     fields.push(field);
                 } else {
-                    groups.push((group.to_owned(), vec![field]));
+                    let title = worded(row, "group", say).unwrap_or_default();
+                    groups.push((group.to_owned(), title, vec![field]));
                 }
             }
         }
     }
     let mut out: Vec<AskItem> = sorted(loose).into_iter().map(AskItem::Field).collect();
-    out.extend(groups.into_iter().map(|(title, fields)| {
+    out.extend(groups.into_iter().map(|(_, title, fields)| {
         AskItem::Group(AskGroup {
-            title: say(&title),
+            title,
             hint: None,
             items: sorted(fields).into_iter().map(AskItem::Field).collect(),
         })
@@ -82,14 +86,14 @@ fn field(
     write: &dyn FormWrite,
 ) -> AskField {
     let options = row
-        .all("choices")
-        .into_iter()
-        .map(|o| (o.to_owned(), say(o)))
+        .values_of("choices")
+        .iter()
+        .map(|o| (o.key().to_owned(), o.worded(say).into_string()))
         .collect();
     let kind = ask_kind(row.get("basic").unwrap_or_default(), options);
-    let label = row.get("label").unwrap_or(&row.key);
-    let mut field = AskField::new(&row.key, kind, &say(label));
-    field.hint = row.get("hint").map(say);
+    let label = worded(row, "label", say).unwrap_or_else(|| say(&row.key));
+    let mut field = AskField::new(&row.key, kind, &label);
+    field.hint = worded(row, "hint", say);
     field.values = row
         .get("value")
         .iter()
@@ -103,7 +107,31 @@ fn field(
     field.min = number(row, "min");
     field.max = number(row, "max");
     field.locked = lock(row, can_change, write);
+    // a reference is read by its name until there is a picker for it: never an input that holds the id
+    if let Some(name) = refers_to(row, say) {
+        field.kind = AskKind::Text;
+        field.values = vec![WriteValue::Text(name)];
+        field.default = Vec::new();
+        field
+            .locked
+            .get_or_insert_with(|| WriteRefused::new("locked"));
+    }
     field
+}
+
+/// The word of the first value of `channel` ([`FieldValue::worded`]).
+fn worded(row: &FormRow, channel: &str, say: &dyn Fn(&str) -> String) -> Option<String> {
+    let first = row.values_of(channel).first()?;
+    (!first.key().is_empty()).then(|| first.worded(say).into_string())
+}
+
+/// What the value or the default shows, when either is a reference.
+fn refers_to(row: &FormRow, say: &dyn Fn(&str) -> String) -> Option<String> {
+    ["value", "default"]
+        .iter()
+        .filter_map(|c| row.values_of(c).first())
+        .find(|v| v.plain().is_none())
+        .map(|v| v.shown(say).into_string())
 }
 
 /// Why the field cannot be written, if it cannot: the module locked it (its own reason), or it has no `change` yet (`unsupported`),
@@ -111,7 +139,7 @@ fn field(
 fn lock(row: &FormRow, can_change: bool, write: &dyn FormWrite) -> Option<WriteRefused> {
     if row.get("locked") == Some("true") {
         return Some(WriteRefused::new(
-            row.get("lock-reason").unwrap_or("locked"),
+            row.plain("lock-reason").unwrap_or("locked"),
         ));
     }
     if !can_change {

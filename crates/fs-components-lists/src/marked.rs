@@ -25,7 +25,7 @@ impl Marked {
                 .rows
                 .iter()
                 .filter_map(|r| {
-                    let label = r.get(LABEL).unwrap_or(&r.key).to_owned();
+                    let label = r.label_in(LABEL, &*ctx.say);
                     Mark::of(r, ctx).map(|mark| (r.key.clone(), (label, mark)))
                 })
                 .collect(),

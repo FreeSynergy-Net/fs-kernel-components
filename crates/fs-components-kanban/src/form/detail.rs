@@ -107,11 +107,11 @@ fn named(say: &dyn Say, key: &str, name: &str) -> String {
     said_or(say.say(key), key, name)
 }
 
-/// The values of a channel of a row as one text (the channel may repeat): non-empty values joined by a comma.
-fn joined(row: &FormRow, channel: &str) -> String {
-    row.all(channel)
+/// What a channel of a row shows as one text (the channel may repeat): non-empty values joined by a comma.
+fn joined(row: &FormRow, channel: &str, say: &dyn Say) -> String {
+    row.shown(channel, &|k| say.say(k))
         .iter()
-        .map(|v| v.trim())
+        .map(|v| v.as_str().trim())
         .filter(|v| !v.is_empty())
         .collect::<Vec<_>>()
         .join(", ")
@@ -129,11 +129,14 @@ fn fact_lines(input: &FormInput, row: &FormRow, say: &dyn Say) -> Vec<Line> {
         .filter(|f| !in_assignee.contains(&f.name.as_str()))
         .flat_map(|f| {
             let name = named(say, &fact_label(f), &f.name);
-            let values = row.field("facts", &f.name);
+            let values = row.field_shown("facts", &f.name, &|k| say.say(k));
             let lines: Vec<String> = if values.is_empty() {
                 vec![String::new()]
             } else {
-                values.into_iter().map(|v| v.trim().to_owned()).collect()
+                values
+                    .iter()
+                    .map(|v| v.as_str().trim().to_owned())
+                    .collect()
             };
             lines.into_iter().map(move |value| Line {
                 name: name.clone(),
@@ -147,9 +150,11 @@ fn fact_lines(input: &FormInput, row: &FormRow, say: &dyn Say) -> Vec<Line> {
 /// The frame of the card `card`, or `None` when no row has this key.
 fn frame_of(input: &FormInput, say: &dyn Say, card: &str) -> Option<DetailFrame> {
     let row = input.rows.iter().find(|r| r.key == card)?;
-    let column = row.get("column").unwrap_or_default();
-    let mut frame = DetailFrame::new(row.get("title").unwrap_or(card))
-        .path(row.get("column-label").unwrap_or(column));
+    let words = |k: &str| say.say(k);
+    let shown = |channel: &str| row.first_shown(channel, &words);
+    let path = shown("column-label").or_else(|| shown("column"));
+    let mut frame = DetailFrame::new(row.label_in("title", &words))
+        .path(path.as_ref().map_or("", |p| p.as_str()));
     for line in lines_of(input, row, say) {
         frame = frame.property(line.name, line.value);
     }
@@ -165,7 +170,7 @@ fn lines_of(input: &FormInput, row: &FormRow, say: &dyn Say) -> Vec<Line> {
             .is_some_and(|c| c.fields.iter().any(|f| f.name == name))
     };
     for channel in OWN {
-        let value = joined(row, channel);
+        let value = joined(row, channel, say);
         // a field of `facts` with the same name wins (no double); no module field and no value: no line
         if mapped(channel) || (value.is_empty() && input.channel(channel).is_none()) {
             continue;

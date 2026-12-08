@@ -24,14 +24,19 @@ pub const WIDGET: &str = "Lightbox";
 /// The height of the box where the place gives none, in pixels.
 const HEIGHT: f32 = 360.0;
 
-/// The slides of `input`, one per record, in order.
+/// [`slides_said`] for a caller without sentences.
 pub fn slides(input: &FormInput) -> Vec<Media> {
+    slides_said(input, &str::to_owned)
+}
+
+/// The slides of `input`, one per record, in order; `say` words the references that have no name.
+pub fn slides_said(input: &FormInput, say: &dyn Fn(&str) -> String) -> Vec<Media> {
     input
         .rows
         .iter()
         .map(|row| {
-            let caption = row.get("label").unwrap_or(&row.key);
-            match row.get("preview") {
+            let caption = &row.label_in("label", say);
+            match row.plain("preview") {
                 Some(source) => Media::picture(&row.key, source, caption),
                 None => Media::other(&row.key, caption),
             }
@@ -60,7 +65,7 @@ impl BlincFormView for View {
     fn mount(&self, input: FormInput, ctx: DrawCtx) -> Box<dyn BlincMounted> {
         let rows: Arc<dyn RowEvents> = Arc::new(ChoosingRows::in_window(&ctx));
         let heard = Arc::clone(&rows);
-        let shown = LightBox::new(slides(&input))
+        let shown = LightBox::new(slides_said(&input, &*ctx.say))
             .labels(labels(&ctx))
             .keys(Bindings::default())
             .embedded()
@@ -104,7 +109,7 @@ impl BlincMounted for MountedSlides {
 
 impl Mounted for MountedSlides {
     fn refresh(&self, input: FormInput) {
-        self.shown.set_items(slides(&input));
+        self.shown.set_items(slides_said(&input, &*self.ctx.say));
         let before = {
             let mut rows = self.rows.lock().unwrap_or_else(PoisonError::into_inner);
             std::mem::replace(&mut *rows, input.rows.clone())

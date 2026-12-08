@@ -17,34 +17,23 @@ pub fn card_lead(card: &Card) -> Vec<String> {
     card.subtitle.iter().cloned().collect()
 }
 
-/// The initials of a name: the first letter of its first and last word, upper case ("Ada Lovelace" is "AL", "Ada" is "A").
-fn initials(name: &str) -> String {
-    let mut words = name.split_whitespace();
-    let first = words.next().and_then(|w| w.chars().next());
-    let last = words.next_back().and_then(|w| w.chars().next());
-    first
-        .into_iter()
-        .chain(last)
-        .flat_map(char::to_uppercase)
-        .collect()
-}
-
-/// The assignees as marks (short, full): the initials of the first [`MAX_ASSIGNEES`] with the whole name, then "+N" with the names of
-/// the rest (the number is never dropped). The view draws the short text and shows the full one as a tooltip.
+/// The assignees as marks (short, full): the sign of the first [`MAX_ASSIGNEES`] with the whole name, then "+N" with the names of
+/// the rest (the number is never dropped). The view draws the short text and shows the full one as a tooltip. Both come from
+/// [`Card::drawn_assignee`], never from the key.
 pub(crate) fn assignee_marks(card: &Card) -> Vec<(String, String)> {
     let mut marks: Vec<(String, String)> = card
         .assignees
         .iter()
         .take(MAX_ASSIGNEES)
-        .map(|n| (initials(n), n.clone()))
-        .filter(|(i, _)| !i.is_empty())
+        .map(|key| card.drawn_assignee(key))
         .collect();
     let over = card.assignees.len().saturating_sub(MAX_ASSIGNEES);
     if over > 0 {
-        marks.push((
-            format!("+{over}"),
-            card.assignees[MAX_ASSIGNEES..].join(", "),
-        ));
+        let rest: Vec<String> = card.assignees[MAX_ASSIGNEES..]
+            .iter()
+            .map(|key| card.drawn_assignee(key).1)
+            .collect();
+        marks.push((format!("+{over}"), rest.join(", ")));
     }
     marks
 }
