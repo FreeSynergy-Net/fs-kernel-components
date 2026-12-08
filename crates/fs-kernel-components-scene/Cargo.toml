@@ -11,6 +11,9 @@ rust-version.workspace = true
 blinc_core.workspace = true
 blinc_layout.workspace = true
 fs-components-core = { path = "../fs-components-core", version = "0.6.2" }
+# The common base of the 3D family (CV-3c).
+fs-components-form = { path = "../fs-components-form", version = "0.6.2" }
+fs-types.workspace = true
 # The scene contracts (S1), used as they are. Released versions of registry `freesynergy`.
 fs-kernel-scene-frame = { version = "0.6.0", registry = "freesynergy" }
 fs-kernel-scene-stage = { version = "0.6.0", registry = "freesynergy" }

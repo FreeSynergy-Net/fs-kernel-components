@@ -18,6 +18,7 @@ mod asked;
 mod board;
 mod description;
 mod engine;
+pub mod family;
 mod host;
 mod import;
 mod input;
