@@ -8,6 +8,8 @@ Version = tag.
 
 - **text objects in `fs-components-words` (cut text objects, TX-2), additive:** the trait `Readable` (`read` answers the sentence and how its language was chosen, `said` is never blank), `Message` (extends `fs_types::TextObject` with `Pattern`s and a note for translators), `Sentence`, `Pattern`, and the shared set `CommonTexts` with `Common` and `Extends`. `Locale::language` and `Chosen::languages` lead to the basic types `Language` and `LanguageChain`; `Locale` and `resolve` stay as they are. `Fallback` is deprecated: it hid the language it used. New dependency of the crate: `fs-types` (needs 0.1.7). No screen shows other words yet. Written with AI help, Claude Sonnet 5.5.
 - Auf Deutsch: Ein Text ist jetzt EIN Objekt mit allen Sprachen darin und sagt, welche Sprache er genommen hat. Noch ist davon nichts auf dem Bildschirm. Mit KI-Hilfe geschrieben, Claude Sonnet 5.5.
+- **the shared words (cut text objects, TX-3a), additive:** `fs-components-words` ships `texts/common.as2.json` (37 meanings, English and German, `summary` says what each means) and `common_texts()`; `read_texts` reads such a file with the strategy `Patterns` (`Templates`, or `Mf2Patterns` of `fs-components-mf2`, feature `compile`, with `Mf2Texts::message` for one single message). An unknown name keeps the near names (`Said::unknown`, `Said::nearest`). New dependencies of `fs-components-words`: `serde`, `serde_json`; of `fs-components-mf2`: `fs-types`. No screen asks for them yet. Written with AI help, Claude Sonnet 5.5.
+- Auf Deutsch: Die gemeinsamen Woerter (OK, Abbrechen, Name ...) stehen jetzt einmal da, deutsch und englisch. Noch benutzt sie kein Bildschirm. Mit KI-Hilfe geschrieben, Claude Sonnet 5.5.
 
 ## 0.5.4
 

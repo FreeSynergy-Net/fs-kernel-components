@@ -2,7 +2,7 @@
 //!
 //! A program asks a [`Words`] for a sentence: a [`TextId`] plus named values ([`Args`], each with
 //! its kind). The template of the language decides word order, plural form and formatting. No UI
-//! framework (std and the basic types of `fs-types`), so apps and components can both use it.
+//! framework (std, the basic types of `fs-types` and JSON for the shared words), so apps and components can both use it.
 //!
 //! A text a person reads is one object with all its languages inside: [`Readable`] over the base
 //! `fs_types::Variants` ([`Message`], [`Sentence`], [`CommonTexts`], [`Common`], [`Extends`]).
@@ -16,6 +16,7 @@
 
 mod args;
 mod catalog;
+mod common;
 mod date_names;
 mod english;
 mod fallback;
@@ -36,6 +37,7 @@ mod words;
 
 pub use args::{Args, Value};
 pub use catalog::{Catalog, CatalogError};
+pub use common::{Patterns, Templates, TextsError, common_texts, read_texts};
 pub use date_names::{DateNames, Weekday, Width};
 pub use english::English;
 #[allow(deprecated)] // the old item stays until its last caller is gone

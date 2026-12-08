@@ -121,6 +121,15 @@ impl Readable for Common {
             Lookup::Unknown { .. } => Shown::missing(),
         }
     }
+
+    /// As [`Readable::said`], and the mark of an unknown name keeps the near names ([`Said::nearest`]): a `Shown`
+    /// without a value cannot carry them.
+    fn said(&self, around: &Surroundings) -> Said {
+        match self.find(around) {
+            Lookup::Found(message) => message.said(around),
+            Lookup::Unknown { nearest, .. } => Said::unknown(&Readable::id(self), nearest),
+        }
+    }
 }
 
 impl Readable for Extends {
