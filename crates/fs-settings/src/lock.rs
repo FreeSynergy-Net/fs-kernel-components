@@ -12,14 +12,17 @@
 //!
 //! Pattern: Strategy (`LockRights`, supplied by fs-access later) + Value objects. The admin's handle is in `admin.rs`.
 
+use fs_kernel_decision::Ruling;
 use fs_types::Utc;
 
 use fs_types::coded::Coded;
 
-use crate::codes::{SettingCode, keys};
+use crate::codes::SettingCode;
 use crate::names::SettingKey;
 use crate::resolve::Effective;
+use crate::setting_why::Refusing;
 use crate::store::Instance;
+use crate::write_rules::LockHolds;
 
 /// A lock on an instance value.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -99,11 +102,8 @@ pub(crate) fn refuse_locked(
     instance: &Instance,
     key: &SettingKey,
 ) -> Result<(), Coded<SettingCode>> {
-    match instance.locks.get(key) {
-        Some(l) => Err(Coded::new(SettingCode::Locked)
-            .with_text(keys::KEY, key.as_str())
-            .with_text(keys::REASON, l.reason.clone())
-            .with_text(keys::BY, l.locked_by.clone())),
-        None => Ok(()),
+    match LockHolds::new(instance).on(key) {
+        Ruling::No(locked) => Err(locked.refusal(key)),
+        _ => Ok(()),
     }
 }

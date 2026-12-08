@@ -1,9 +1,10 @@
 //! Layers, profile scopes, locks and the two save targets.
 //!
-//! Pattern: Value objects. The ORDER of the layers is the order of [`Layer`] (derived `Ord`, lowest first); [`crate::resolve`]
-//! is the only place that walks it.
+//! Pattern: Value objects. The ORDER of the layers is the order of [`Layer`] (derived `Ord`, lowest first); [`crate::Stack`]
+//! is the only object that walks it.
 
 use crate::names::ProgramName;
+use crate::write_ask::WriteScope;
 
 /// Where an effective value came from, lowest first.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -59,4 +60,14 @@ pub enum Target {
     /// The person's general profile; this program then follows it (its own override of that key is removed, draft O5).
     /// Other programs' overrides are never touched.
     AllPrograms,
+}
+
+impl Target {
+    /// The scope this button of the program `program` stands for.
+    pub(crate) fn scope(self, program: &ProgramName) -> WriteScope {
+        match self {
+            Self::ThisProgram => WriteScope::Program(program.clone()),
+            Self::AllPrograms => WriteScope::Global,
+        }
+    }
 }

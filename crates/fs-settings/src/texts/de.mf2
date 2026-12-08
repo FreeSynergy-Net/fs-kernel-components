@@ -50,3 +50,4 @@ setting-error-import-conflict = Der Wert von {$key} wurde nicht importiert ({$ca
 setting-error-export-failed = Der Export nach {$file} ist fehlgeschlagen ({$kind}).
 setting-error-catalog-invalid = Die Einstellungsdatei {$file} passt nicht ({$cause}).
 setting-error-catalog-clash = Die Einstellung {$key} wird von zwei Paketen deklariert: {$first} und {$second}. Nichts wurde übernommen.
+setting-error-global-only = {$key} lässt sich nur für alle Programme ändern.

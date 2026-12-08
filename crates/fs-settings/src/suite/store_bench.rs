@@ -106,6 +106,10 @@ impl SettingsStore for BenchStore {
         }
     }
 
+    fn program_rules(&self) -> crate::program_rules::ProgramRules {
+        self.inner.program_rules()
+    }
+
     fn instance(&self) -> Instance {
         self.inner.instance()
     }
