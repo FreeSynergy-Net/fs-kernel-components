@@ -45,3 +45,10 @@ opt-level = 2
 [profile.fast]
 inherits = "dev"
 debug = 0
+
+# TEMPORARY (CLAUDE.md section 4b, package TS-4): never on main. TS-1 (`Node::of_record`, `Node::grouping`) is on the main of
+# fs-kernel-interfaces but not released. Remove this table and raise `fs-interfaces` to the release that has TS-1.
+[patch.freesynergy]
+fs-interfaces = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git", rev = "3f44f5ef4bc610a1f9ac2fd63b370d8bef2dfcc8" }
+fs-kernel-registry = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git", rev = "3f44f5ef4bc610a1f9ac2fd63b370d8bef2dfcc8" }
+fs-kernel-formats = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git", rev = "3f44f5ef4bc610a1f9ac2fd63b370d8bef2dfcc8" }

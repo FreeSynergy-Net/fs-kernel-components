@@ -2,6 +2,11 @@
 
 Version = tag.
 
+## Unreleased
+
+- **TS-4 (branch `unreviewed/scene-ts4`), `fs-kernel-components-scene`, BREAKING:** a `scene` block with `root` asks `tree`; NEW: a block with `scope` and no `root` asks `page` (all pages, at most 20) and shows the records under a grouping node. `SceneDescription` has `subject` (`Subject::Tree` or `Subject::Set`) instead of `root` and `depth`. Needs the unreleased `fs-interfaces` with TS-1. Written with AI help (Claude Sonnet 5.5, worker).
+- Auf Deutsch (TS-4): Ein `scene`-Block mit `root` fragt `tree`; NEU: einer mit `scope` ohne `root` fragt `page` und zeigt die Datensaetze nebeneinander. `SceneDescription` hat `subject` statt `root` und `depth`. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
+
 ## 0.3.0
 
 - **blinc-second-window, docs only:** `open_more` no longer claims the same styles as `launch` (Blinc gives a further window no stylesheet); entry `secondary-window` in `umgehungen.toml`. Written with AI help (Claude Sonnet 5.5).
