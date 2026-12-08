@@ -28,6 +28,25 @@ pub fn use_style(id: Option<StyleId>) {
     }
 }
 
+/// [`use_style`] for any style, a theme read from a file included: window and pictures made afterwards draw with it.
+pub fn use_style_of(s: &'static Style) {
+    use_style(Some(s.id));
+    fs_components_styles::set_current_look(s);
+}
+
+static SCHEME: RwLock<Option<ColorScheme>> = RwLock::new(None);
+
+/// Chooses light or dark for the window and the pictures of this process, ahead of the environment and the desktop;
+/// `None` leaves it to them.
+pub fn use_color_scheme(scheme: Option<ColorScheme>) {
+    *SCHEME.write().unwrap_or_else(PoisonError::into_inner) = scheme;
+}
+
+/// The scheme chosen with [`use_color_scheme`].
+pub fn chosen_color_scheme() -> Option<ColorScheme> {
+    *SCHEME.read().unwrap_or_else(PoisonError::into_inner)
+}
+
 /// Change the style of a RUNNING window: the style is chosen ([`use_style`]), and the Blinc theme is replaced by the bundle of the
 /// style (`ThemeState::init` swaps the tokens and asks the window for a redraw, so the sheets are read again with the new
 /// variables). What was built already keeps the colours it took when it was built (an icon takes its colour at its building): the

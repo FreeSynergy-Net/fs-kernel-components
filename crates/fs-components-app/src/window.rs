@@ -80,6 +80,10 @@ pub fn launch(options: WindowOptions, app: AppWidget) -> Result<(), AppError> {
 /// name says nothing: it is left to the system, so a leftover `kdeglobals` cannot turn a dark desktop
 /// light.)
 fn color_scheme() -> blinc_theme::ColorScheme {
+    // what the program was told (`--color-scheme`) goes ahead of everything
+    if let Some(chosen) = fs_components_render::chosen_color_scheme() {
+        return chosen;
+    }
     let kde_desktop = std::env::var("XDG_CURRENT_DESKTOP")
         .is_ok_and(|d| d.to_ascii_uppercase().split(':').any(|part| part == "KDE"));
     scheme_from(

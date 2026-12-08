@@ -7,7 +7,7 @@
 use std::sync::Arc;
 
 use fs_components_mf2::NeutralDateNames;
-use fs_components_styles::StyleId;
+use fs_components_styles::{Style, StyleId};
 use fs_components_words::{DateNames, Locale};
 
 use crate::clock::{Clock, SystemClock};
@@ -27,6 +27,9 @@ pub struct DrawCtx {
     pub place: PlaceInfo,
     /// The style and whether it is dark (asked by the host at every drawing; nothing else about the look is passed).
     pub look: (StyleId, bool),
+    /// The style to draw with. For a built-in style it is the one of `look.0`; a theme read from a file keeps `look.0` as the
+    /// built-in it is derived from. A view takes its colours and measures from here ([`DrawCtx::with_style`]).
+    pub style: &'static Style,
     /// A translation key in, the sentence out; a missing key comes back as itself.
     pub say: Arc<dyn Fn(&str) -> String + Send + Sync>,
     /// The language of the reader (for the words a component brings itself, like the buttons of a dialog).
@@ -67,6 +70,7 @@ impl DrawCtx {
         Self {
             place,
             look,
+            style: fs_components_styles::style(look.0),
             say,
             locale,
             write,
@@ -76,6 +80,14 @@ impl DrawCtx {
             overlays: Arc::new(NoOverlays),
             scope: Arc::new(NoScope),
         }
+    }
+
+    /// The same context drawn with `style` (a theme read from a file, or a built-in one); `look.0` follows it.
+    #[must_use]
+    pub fn with_style(mut self, style: &'static Style) -> Self {
+        self.look.0 = style.id;
+        self.style = style;
+        self
     }
 
     /// The same context with the date names of the language (Dependency Injection: the host passes them in).

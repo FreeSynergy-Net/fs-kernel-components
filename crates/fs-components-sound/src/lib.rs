@@ -17,6 +17,7 @@ mod player;
 mod port;
 #[cfg(feature = "rodio")]
 mod rodio_player;
+mod themes;
 
 pub use events::SoundEvents;
 pub use folder::{Base, FolderSource};

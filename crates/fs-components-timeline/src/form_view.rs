@@ -52,7 +52,7 @@ impl View {
             TimelineState::new(Some(today)),
             source.clone(),
             say,
-            Look::new(ctx.look.0, ctx.look.1),
+            Look::of(ctx.style, ctx.look.1),
         )
         .localised(&ctx.locale, Arc::clone(&ctx.dates));
         Box::new(MountedTimeline {

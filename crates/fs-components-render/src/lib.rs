@@ -22,5 +22,6 @@ pub use offscreen::{Canvas, draw_to_png, picture_scheme};
 pub use setup::{bundle, register_fonts};
 pub use style_follows::StyleFollows;
 pub use style_theme::{
-    StyleTheme, chosen_style, set_style, style_bundle, style_bundle_of, use_style,
+    StyleTheme, chosen_color_scheme, chosen_style, set_style, style_bundle, style_bundle_of,
+    use_color_scheme, use_style, use_style_of,
 };
