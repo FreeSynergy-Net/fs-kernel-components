@@ -111,6 +111,13 @@ fn world() -> World {
         graph.insert(name.clone(), edges(&read(&manifest)));
         dirs.insert(name);
     }
+    // The one crate outside `crates/`: it is rooted in `contract/`, where its files are.
+    let contract = "fs-components-contract".to_string();
+    graph.insert(
+        contract.clone(),
+        edges(&read(&root.join("contract/Cargo.toml"))),
+    );
+    dirs.insert(contract);
     World {
         layers,
         graph,
