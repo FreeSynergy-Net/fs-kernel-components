@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   check:
-    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/check.yml@3edc6622d55c8b6ba44cd95e925483ac9a51d944
+    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/check.yml@e531a4a1dd9f326770daa608e24b5f6a33c22b3e
     with:
       # Software Vulkan (lavapipe) and the fonts the width tests measure with (input of the shared check workflow, fs-release v0.0.4)
       software-gpu: true
