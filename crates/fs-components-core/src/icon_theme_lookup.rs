@@ -1,7 +1,7 @@
 //! An icon theme folder answers for an icon name.
 //!
-//! Pattern: Adapter — the existing lookup of the Icon Theme Specification ([`IconTheme::lookup`], a path) behind the port
-//! [`Icons`] (a picture or a gap).
+//! Pattern: Adapter — the existing search of the Icon Theme Specification (a name to a path) behind the port [`Icons`] (a picture
+//! or a gap). Which shorter names may answer is the name's own rule ([`IconName::shorter`]).
 
 use std::path::Path;
 
@@ -22,11 +22,9 @@ fn read(path: &Path) -> Option<IconPicture> {
 
 impl Icons for IconTheme {
     fn icon(&self, name: IconName, size: IconSize) -> IconLookup {
-        self.lookup(name.as_str(), size.get())
-            .and_then(|path| {
-                let answered = IconName::parse(path.file_stem()?.to_str()?).ok()?;
-                Some(FoundIcon::new(name, answered, read(&path)?))
-            })
+        std::iter::successors(Some(name), |wider| wider.shorter())
+            .find_map(|candidate| Some((candidate, self.find(candidate.as_str(), size.get())?)))
+            .and_then(|(answered, path)| Some(FoundIcon::new(name, answered, read(&path)?)))
             .map_or_else(
                 || IconLookup::Missing(MissingIcon::new(name)),
                 IconLookup::Found,

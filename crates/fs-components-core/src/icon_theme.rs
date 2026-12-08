@@ -188,7 +188,8 @@ impl IconTheme {
         }
     }
 
-    fn find(&self, name: &str, size: u32) -> Option<PathBuf> {
+    /// The file of exactly `name`, without the fallback to a shorter one.
+    pub(crate) fn find(&self, name: &str, size: u32) -> Option<PathBuf> {
         for theme in &self.chain {
             let existing = |dir: &Dir| {
                 self.bases.iter().find_map(|b| {

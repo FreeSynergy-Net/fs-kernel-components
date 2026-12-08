@@ -5,7 +5,7 @@ use std::path::PathBuf;
 use fs_components_core::icon_theme::IconTheme;
 use fs_components_styles::{IconLookup, IconName, IconPicture, IconSize, Icons, icons_kit};
 
-/// A theme with one SVG, one file that only pretends to be one, and one PNG signature.
+/// A theme with an SVG and a longer form of its name, one file that only pretends to be one, and one PNG signature.
 fn theme(tag: &str) -> (PathBuf, IconTheme) {
     let base = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join(format!("icon-lookup-{tag}"));
     let dir = base.join("t/scalable");
@@ -16,6 +16,7 @@ fn theme(tag: &str) -> (PathBuf, IconTheme) {
     )
     .unwrap();
     std::fs::write(dir.join("edit-copy.svg"), "<svg fill=\"currentColor\"/>").unwrap();
+    std::fs::write(dir.join("edit-copy-rtl.svg"), "<svg/>").unwrap();
     std::fs::write(dir.join("broken.svg"), "no picture").unwrap();
     std::fs::write(dir.join("photo.png"), b"\x89PNG\r\n\x1a\n").unwrap();
     let theme = IconTheme::open(std::slice::from_ref(&base), "t").unwrap();
@@ -28,6 +29,7 @@ fn the_theme_folder_conforms() {
     let breaches = icons_kit::check(
         &theme,
         IconName::new("edit-copy"),
+        IconName::new("edit-copy-rtl"),
         IconName::new("nothing-here"),
     );
     assert_eq!(breaches, []);

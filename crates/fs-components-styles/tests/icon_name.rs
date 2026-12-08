@@ -39,3 +39,13 @@ fn what_is_no_name_is_told_why_and_can_never_leave_the_set() {
     assert!(IconName::parse(&"a".repeat(96)).is_ok());
     assert_eq!(IconName::from_catalog("document-save"), Err(NotAnIcon));
 }
+
+#[test]
+fn the_shorter_name_is_the_part_before_the_last_dash() {
+    let walk: Vec<&str> =
+        std::iter::successors(Some(IconName::new("edit-copy-symbolic")), |n| n.shorter())
+            .map(IconName::as_str)
+            .collect();
+    assert_eq!(walk, ["edit-copy-symbolic", "edit-copy", "edit"]);
+    assert_eq!(IconName::new("net.freesynergy.Starter").shorter(), None);
+}
