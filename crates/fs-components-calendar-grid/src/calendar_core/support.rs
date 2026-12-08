@@ -8,7 +8,7 @@ use fs_components_core::states::{Labels, PartialNotice};
 
 use fs_components_words::Localized;
 
-use super::day::Day;
+use super::Day;
 
 /// The notice "N of M could not be shown" with the keys of the rows that could not be read as names.
 #[must_use]

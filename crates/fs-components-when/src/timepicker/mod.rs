@@ -13,5 +13,7 @@ pub mod port;
 mod view;
 
 pub use handle::TimePicker;
-pub use model::{ENTRIES, STEP, Typed, entry, format, nearest, read_typed, step_from};
+pub use model::{
+    ENTRIES, STEP, Typed, entry, format, nearest, parse_minute, read_typed, step_from,
+};
 pub use port::TimeSink;

@@ -10,6 +10,7 @@ use std::sync::Arc;
 
 use fs_components_fields::Say;
 use fs_components_mf2::{Mf2Texts, Source, check_pairs, language_files};
+use fs_components_when::{DayWords, WhenTexts};
 use fs_components_words::{Args, Locale, TextId, Words};
 
 /// The two language files; `fs_components_mf2::check_pairs(TEXTS)` must be empty (a test asserts it).
@@ -31,11 +32,6 @@ pub const KEYS: &[&str] = &[
     "calendar-colour-unreadable",
     "calendar-colour-faint",
     "calendar-drag-unsupported",
-    "datepicker-open",
-    "timepicker-open",
-    "timepicker-hint",
-    "timepicker-list",
-    "datepicker-shown",
 ];
 
 /// The id of the button or title of a mode: `calendar-view-<name>`.
@@ -49,12 +45,12 @@ pub fn pairs_missing() -> Vec<String> {
 }
 
 /// The words of the calendar components in one language; a language without a file comes in English.
-pub struct CalendarTexts(Mf2Texts);
+pub struct CalendarTexts(Mf2Texts, WhenTexts);
 
 impl CalendarTexts {
     /// The words in `locale`.
     pub fn new(locale: &Locale) -> Self {
-        Self(Mf2Texts::new(TEXTS, locale))
+        Self(Mf2Texts::new(TEXTS, locale), WhenTexts::new(locale))
     }
 
     /// The sentence `id` with the number `n` in it.
@@ -63,15 +59,9 @@ impl CalendarTexts {
         self.0.say(&TextId::new(id), &args).text().to_owned()
     }
 
-    /// The sentence `datepicker-shown`: the day's title and its year in the order of the language (`Tuesday, 10 November 2026`).
+    /// The day's title and its year in the order of the language (the words of the date input, `fs-components-when`).
     pub fn shown(&self, title: &str, year: i32) -> String {
-        let args = Args::new()
-            .text("title", title)
-            .text("year", year.to_string());
-        self.0
-            .say(&TextId::new("datepicker-shown"), &args)
-            .text()
-            .to_owned()
+        DayWords::shown(&self.1, title, year)
     }
 
     /// The mark of `n` more items than the cell shows (`+3`).
@@ -82,7 +72,9 @@ impl CalendarTexts {
 
 impl Say for CalendarTexts {
     fn say(&self, key: &str) -> String {
-        self.0.plain(key)
+        let own = self.0.plain(key);
+        // the words of the date and time inputs moved to `fs-components-when`; they still answer here
+        if own == key { self.1.say(key) } else { own }
     }
 }
 
@@ -119,6 +111,12 @@ impl Chain {
     /// The mark `+n` (the catalog's: a number needs no sentence of the host).
     pub fn more(&self, n: usize) -> String {
         self.catalog.more(n)
+    }
+}
+
+impl DayWords for Chain {
+    fn shown(&self, title: &str, year: i32) -> String {
+        Chain::shown(self, title, year)
     }
 }
 

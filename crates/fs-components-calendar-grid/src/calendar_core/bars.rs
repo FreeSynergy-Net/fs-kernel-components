@@ -14,7 +14,7 @@ use chrono::{DateTime, Datelike, NaiveDateTime, Timelike};
 use fs_components_core::form_read::{FormInput, FormRow, percent};
 use fs_components_styles::Rgba;
 
-use super::day::{Day, Moment};
+use super::{Day, Moment};
 
 /// One row of `bars-in-time`, read. `end` is exclusive; for an all-day entry it is the start of the day after the last one.
 #[derive(Clone, Debug, PartialEq, Eq)]

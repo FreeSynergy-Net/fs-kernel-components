@@ -15,12 +15,3 @@ calendar-more = +{$n}
 calendar-colour-unreadable = Items with a colour that could not be read (shown without colour): {$n}
 calendar-colour-faint = Items with a colour that is hard to see in this style (with an outline): {$n}
 calendar-drag-unsupported = That does not work here.
-
-# The date picker: the trigger names the popover, `datepicker-shown` is the day title with its year in the order of the language.
-datepicker-open = Choose a date
-datepicker-shown = {$title} {$year}
-
-# The time picker: the trigger names the popover, the hint stands in the empty field, the list is named for the screen reader.
-timepicker-open = Choose a time
-timepicker-hint = HH:MM
-timepicker-list = Times

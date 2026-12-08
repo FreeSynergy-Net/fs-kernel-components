@@ -1,15 +1,31 @@
-//! The date picker: a field for the date with a small month in a popover under it (step 1: the date only; the time picker comes later).
+//! The date picker of the calendar: the one of `fs-components-when`, with the compact month of this crate in its popover.
+//! The old paths stay; new code asks `fs-components-when` (deprecation as this note only).
 //!
-//! Pattern: Composite + Adapter — three parts that already exist (the `date` field of `fs-components-fields`, the `compact` month of
-//! this crate, the popover of `fs-components-overlays`) are put together; the small month's choices come in through an adapter
-//! ([`port::Pick`]) and leave through the port [`DateSink`] as the stored text of the date, the RFC 8984 `LocalDate` (`YYYY-MM-DD`).
-//! Nothing here is bound to `blinc_cn` signals or its date picker (the engine stays exchangeable).
+//! Pattern: none — this file only declares modules and re-exports the public API.
 
-pub(crate) mod core;
-pub mod handle;
-pub mod model;
-pub mod port;
+use crate::CalendarGrid;
 
-pub use handle::DatePicker;
-pub use model::{Typed, read_typed, shown};
-pub use port::DateSink;
+/// A date picker with the compact month of this crate. Cheap to clone; clones share the date.
+pub type DatePicker = fs_components_when::DatePicker<CalendarGrid>;
+
+pub use fs_components_when::datepicker::{DateSink, Typed, read_typed, shown};
+
+/// The old path of the handle.
+pub mod handle {
+    pub use super::DatePicker;
+}
+
+/// The old path of the sink.
+pub mod port {
+    pub use fs_components_when::datepicker::DateSink;
+}
+
+/// The old path of the pure part, with the state of the compact month.
+pub mod model {
+    pub use fs_components_when::datepicker::{Typed, read_typed, shown};
+
+    pub use super::state::{follow, seed};
+}
+
+mod month;
+mod state;

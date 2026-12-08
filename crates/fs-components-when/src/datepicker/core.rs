@@ -10,17 +10,17 @@ use fs_components_widgets::focus::FocusTo;
 use fs_components_widgets::live::Live;
 use fs_components_widgets::popover::Popover;
 
-use super::model::follow;
 use super::port::DateSink;
-use crate::{CalendarGrid, Day};
+use crate::Day;
+use crate::month::SmallMonth;
 
 /// What the picker and the small month's events share.
-pub(crate) struct Core {
+pub(crate) struct Core<M> {
     pub(super) value: Mutex<Option<Day>>,
     pub(super) sink: Option<Arc<dyn DateSink>>,
     pub(super) field: Live,
     pub(super) popover: Popover,
-    pub(super) grid: OnceLock<CalendarGrid>,
+    pub(super) grid: OnceLock<M>,
     /// The field now drawn: it owns the text of its parts, so it lives as long as it is on screen (the next draw replaces it).
     pub(super) input: Mutex<Option<FieldInput>>,
     /// How the host gives the keyboard to an element by id (a widget cannot); unset: nothing is asked, the picker works with the mouse.
@@ -29,7 +29,7 @@ pub(crate) struct Core {
     pub(super) field_id: String,
 }
 
-impl Core {
+impl<M: SmallMonth> Core<M> {
     pub(super) fn set(&self, value: Option<Day>) {
         *self.value.lock().unwrap_or_else(PoisonError::into_inner) = value;
         if let Some(sink) = &self.sink {
@@ -37,14 +37,14 @@ impl Core {
         }
     }
 
-    pub(super) fn grid(&self) -> Option<CalendarGrid> {
+    pub(super) fn grid(&self) -> Option<M> {
         self.grid.get().cloned()
     }
 
     /// The shown month moved to `anchor`: the cursor (not the chosen date) goes there.
     pub(crate) fn follow_cursor(&self, anchor: Day) {
         if let Some(grid) = self.grid() {
-            follow(&mut grid.lock(), anchor);
+            grid.go_to(anchor);
         }
     }
 

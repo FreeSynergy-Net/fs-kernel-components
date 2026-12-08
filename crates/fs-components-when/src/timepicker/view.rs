@@ -15,7 +15,7 @@ use fs_components_fields::Look;
 
 use super::core::{Core, LIST, ROW};
 use super::model::{ENTRIES, entry, format};
-use crate::view::bind_keys;
+use crate::keys::bind_keys;
 
 /// The field: the text of the picker, drawn again from it (so the keyboard is never taken by a redraw while typing, only by a choice).
 pub(super) fn field(core: &Arc<Core>, look: Look, hint: &str, width: f32) -> Div {

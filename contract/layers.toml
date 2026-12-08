@@ -38,7 +38,9 @@ fs-components-fields = 50
 fs-components-app = 55
 fs-components-map = 50
 fs-components-kanban = 60
-fs-components-calendar-grid = 60
+fs-components-when = 52
+# below the shell: the dialog of `app` opens its compact month (the date input of `fs-components-when`)
+fs-components-calendar-grid = 53
 fs-components-timeline = 70
 fs-components-workbenches = 80
 fs-admin-frontend = 80
