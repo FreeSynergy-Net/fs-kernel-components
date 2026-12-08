@@ -19,11 +19,11 @@ use fs_components_form::component::{
     Room, Serves, ShownValue,
 };
 use fs_components_form::state::{HasState, States};
+use fs_types::TypeProblem;
 use fs_types::contract_name::CheckedName;
 use fs_types::value_kind::{
     BasicKind, Canonical, Part, StandardName, ValueKind, ValueKindName, Written,
 };
-use fs_types::{BasicType, TypeProblem};
 
 use crate::input::{WhenFace, WhenSetup};
 use crate::kinds;
@@ -117,6 +117,29 @@ impl ValueKind for LeafKind {
     }
 }
 
+/// Pattern: Null Object – a kind this input does not serve: no text is a value of it.
+#[derive(Debug)]
+struct NotOfTime(ValueKindName);
+
+impl ValueKind for NotOfTime {
+    fn name(&self) -> &ValueKindName {
+        &self.0
+    }
+
+    fn standard(&self) -> &StandardName {
+        static NONE: OnceLock<StandardName> = OnceLock::new();
+        NONE.get_or_init(|| StandardName::parse("none").expect("a constant name"))
+    }
+
+    fn parts(&self) -> &[Part] {
+        &[]
+    }
+
+    fn check(&self, _written: &Written) -> Result<Canonical, TypeProblem> {
+        Err(TypeProblem::NotALeaf)
+    }
+}
+
 /// Pattern: Composite (instance) – one mounted time input: its face, its draft, its states.
 struct MountedWhen<M: SmallMonth> {
     setup: WhenSetup,
@@ -129,14 +152,21 @@ struct MountedWhen<M: SmallMonth> {
 impl<M: SmallMonth + 'static> MountedWhen<M> {
     /// Mount over `value`: the face of its kind, with every change typed into the draft.
     fn mount(setup: WhenSetup, value: &ShownValue, ctx: &FlatCtx) -> Self {
-        // The catalog chooses this component only for the leaf kinds of time it serves; anything else is checked as text.
+        // The catalog chooses this component only for the leaf kinds of time it serves; any other kind is refused, never
+        // checked as something else.
+        let served = kinds::registry::<M>()
+            .iter()
+            .filter_map(kinds::WhenKind::name)
+            .any(|kind| kind == value.kind);
         let leaf = value
             .kind
             .as_basic()
-            .and_then(BasicKind::of)
-            .or_else(|| BasicKind::of(BasicType::Text))
-            .expect("fs-types has a leaf for text");
-        let kind: Arc<dyn ValueKind> = Arc::new(LeafKind(leaf));
+            .filter(|_| served)
+            .and_then(BasicKind::of);
+        let kind: Arc<dyn ValueKind> = match leaf {
+            Some(leaf) => Arc::new(LeafKind(leaf)),
+            None => Arc::new(NotOfTime(value.kind.clone())),
+        };
         let mounted = Self {
             setup,
             shown: Mutex::new(None),

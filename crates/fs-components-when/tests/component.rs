@@ -138,3 +138,17 @@ fn mounted_reports_edits_and_types_into_the_draft() {
         "a refresh drops the draft"
     );
 }
+
+#[test]
+fn a_kind_that_is_not_time_is_never_checked_as_text() {
+    let kind = BasicKind::of(BasicType::Text).expect("a leaf for text");
+    let value = ShownValue {
+        kind: kind.name().clone(),
+        content: Content::Missing,
+    };
+    let mounted = component().mount_value(value, ctx());
+    let edits = mounted.capabilities().edits.expect("edits reported");
+    let at = DraftAt::default();
+    let _ = edits.type_in(&at, &Written::new("any words"));
+    assert!(edits.draft().problem(&at).is_some());
+}

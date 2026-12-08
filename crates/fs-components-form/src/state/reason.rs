@@ -6,6 +6,9 @@
 use fs_components_commands::TextKey;
 use fs_kernel_decision::{ProblemKind, ReasonCode, Status, Why};
 use fs_kernel_registry::Keyed;
+use fs_types::contract_name::CheckedName;
+
+use crate::form_write::{GESTURE_UNBOUND, UNSUPPORTED, WriteRefused};
 
 /// Pattern: Value Object – the yes of a decider about an aspect; it carries nothing.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -25,6 +28,45 @@ impl ProblemKind for NoSay {
         Status::fixed(403)
     }
 }
+
+/// Pattern: Value Object – the problem kind of a refusal a state object says itself.
+struct Refusal {
+    key: &'static str,
+    status: u16,
+}
+
+impl Keyed for Refusal {
+    fn key(&self) -> &'static str {
+        self.key
+    }
+}
+
+impl ProblemKind for Refusal {
+    fn status(&self) -> Status {
+        Status::fixed(self.status)
+    }
+}
+
+/// A right said no.
+static FORBIDDEN: Refusal = Refusal {
+    key: "forbidden",
+    status: 403,
+};
+/// It is not there.
+static NOT_FOUND: Refusal = Refusal {
+    key: "not-found",
+    status: 404,
+};
+/// It does not fit how things stand.
+static CONFLICT: Refusal = Refusal {
+    key: "conflict",
+    status: 409,
+};
+/// Nothing does that here.
+static NOT_SUPPORTED: Refusal = Refusal {
+    key: "not-supported",
+    status: 501,
+};
 
 /// Pattern: Value Object – a no with its words: what the tooltip, the notice and the screen reader say.
 #[derive(Clone)]
@@ -54,6 +96,27 @@ impl Reason {
             code: ReasonCode::fixed("no-say"),
             text: TextKey::new("state.no-say"),
         }
+    }
+
+    /// The reason with this status (403, 404, 409 or 501) and `code`; its words are the text `state.refused.<code>`.
+    pub(crate) fn refused(status: u16, code: &str) -> Self {
+        let kind: &'static Refusal = match status {
+            403 => &FORBIDDEN,
+            404 => &NOT_FOUND,
+            501 => &NOT_SUPPORTED,
+            _ => &CONFLICT,
+        };
+        Self {
+            kind,
+            code: ReasonCode::parse(code).unwrap_or_else(|_| ReasonCode::fixed("refused")),
+            text: TextKey::new(format!("state.refused.{code}")),
+        }
+    }
+
+    /// The reason of a write port that did not do it.
+    pub(crate) fn of_write(refused: &WriteRefused) -> Self {
+        let unsupported = [UNSUPPORTED, GESTURE_UNBOUND].contains(&refused.code.as_str());
+        Self::refused(if unsupported { 501 } else { 409 }, &refused.code)
     }
 
     /// The name of the words.

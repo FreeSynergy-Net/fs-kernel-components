@@ -3,10 +3,11 @@
 //! Pattern: Composite – a leaf carries the canonical text of its kind, a whole carries its parts as shown values again.
 //! Whether it may be written is not part of the value: that is a state, told through `HasState`.
 
+use fs_types::BasicType;
 use fs_types::value_kind::{Canonical, PartName, ValueKindName};
 
 use super::ItemKey;
-use crate::capability::{Listing, Told};
+use crate::capability::{Listing, Picked, Told, both};
 use crate::state::{HasState, Reason};
 
 /// Pattern: Value Object – one value of one kind, checked at the edge by `ValueKind::check`.
@@ -49,12 +50,34 @@ impl ShownValue {
     /// place that reads a value as a set (A6.1).
     #[must_use]
     pub fn listing(&self) -> Listing {
-        todo!("CV-3d body: {}", self.kind)
+        let of_choice = self.kind.as_basic() == Some(BasicType::Choice);
+        let mut items = Vec::new();
+        let mut chosen = Vec::new();
+        let values = match &self.content {
+            Content::Many(values) => values.as_slice(),
+            one => std::slice::from_ref(one),
+        };
+        for content in values {
+            match content {
+                Content::Referred(item) => items.push(item.clone()),
+                Content::Leaf(value) if of_choice => {
+                    chosen.extend(ItemKey::word(value.as_str()));
+                }
+                _ => {}
+            }
+        }
+        // a value of a choice always says what is chosen, also "nothing"
+        if of_choice {
+            Listing::new(items).picked(Picked(chosen))
+        } else {
+            Listing::new(items)
+        }
     }
 
     /// Tell `to` this value: its states take the withheld mark (`States::shown`), its capabilities the listing; the
     /// answers joined. The host calls it after `mount_value` and after every `refresh` (A6.3).
     pub fn tell(&self, to: &dyn HasState) -> Told {
-        todo!("CV-3d/3e body: {}", to.states().decided().len())
+        let states = to.states().shown(self);
+        both(states, self.listing().tell(to))
     }
 }
