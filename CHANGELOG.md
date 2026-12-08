@@ -2,7 +2,10 @@
 
 Version = tag.
 
-## Unreleased
+## 0.3.1
+
+The package index does not take v0.3.0 (its test run for the tag needed a second attempt, and the release was published before that run had passed): use 0.3.1.
+Der Paketindex nimmt v0.3.0 nicht (der Testlauf des tag brauchte einen zweiten Anlauf, und die Veroeffentlichung erschien, bevor er bestanden war): 0.3.1 nehmen.
 
 - **select-width-theme (branch `unreviewed/select-width-theme`), `fs-components-widgets`:** the widest a select grows is a value of its style sheet again (`--select-width`, 260 px when not set), no longer a constant in the code; a place that gives less still makes it narrower. The open list of a single choice keeps 260 px. `Inner::draw` takes the room of the place as `Option<f32>`. Written with AI help (Claude Sonnet 5.5, worker).
 - Auf Deutsch (select-width-theme): Wie breit eine Auswahl hoechstens wird, laesst sich per Stil aendern (`--select-width`, sonst 260 px). Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
