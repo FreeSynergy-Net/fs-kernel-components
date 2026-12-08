@@ -2343,7 +2343,8 @@ dependencies = [
 [[package]]
 name = "fs-kernel-decision"
 version = "0.6.3"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=2a8aeab2f0bc730ed54f762c6f96f72fccaa2abb#2a8aeab2f0bc730ed54f762c6f96f72fccaa2abb"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "efa68448a8ccc83a9ff5079b4db27a61866a9b5664c13b8fbac180d316edebd1"
 dependencies = [
  "async-trait",
  "fs-conformance",
@@ -2363,7 +2364,8 @@ dependencies = [
 [[package]]
 name = "fs-kernel-registry"
 version = "0.6.3"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=2a8aeab2f0bc730ed54f762c6f96f72fccaa2abb#2a8aeab2f0bc730ed54f762c6f96f72fccaa2abb"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "6e88e8318791ed3eb3cd814422318f1861f53be085e435c81c5be91aa07b9546"
 
 [[package]]
 name = "fs-kernel-scene-frame"
