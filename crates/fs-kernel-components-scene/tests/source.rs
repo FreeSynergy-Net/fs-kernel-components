@@ -89,6 +89,28 @@ fn an_endless_set_is_cut_and_said() {
 }
 
 #[test]
+fn a_page_larger_than_the_cap_is_cut_and_said_until_it_fits() {
+    let modules = FakeModules {
+        persons: vec!["ada"],
+        crowd: 2500.into(),
+        ..FakeModules::default()
+    };
+    let engine = engine();
+    let script = engine.script.clone();
+    let mut host = SceneHost::open(persons(), &modules, Box::new(engine), SIZE, 1000);
+    host.step(STEP, Vec::new());
+    assert_eq!(modules.paged.borrow()[0].1.limit, 100);
+    let shown = script.borrow().shown.clone().expect("shown");
+    assert_eq!(shown.children.len(), 2000);
+    assert!(host.problem().expect("said").contains("cut"));
+
+    modules.crowd.set(0);
+    host.changed("person-ada");
+    host.step(STEP, Vec::new());
+    assert_eq!(host.problem(), None, "a full read takes the note back");
+}
+
+#[test]
 fn a_block_names_a_root_or_a_scope() {
     for table in [
         "kind = \"Person\"",

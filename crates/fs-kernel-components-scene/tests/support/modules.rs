@@ -1,7 +1,7 @@
 //! Pattern: Test Double (Fake) – a module link that answers at once and records what it was asked: one board with one piece,
 //! and a set of persons given one per page.
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 
 use fs_interfaces::module::{Applied, Page, PageQuery, RecordView, Value};
 use fs_interfaces::object::{Command, Dispatch, Node, Reply, TreeAsk};
@@ -15,6 +15,8 @@ pub struct FakeModules {
     pub persons: Vec<&'static str>,
     /// The set never ends: every page names a next one.
     pub endless: bool,
+    /// More records on every page, whatever limit was asked.
+    pub crowd: Cell<usize>,
 }
 
 fn piece() -> Node {
@@ -40,6 +42,11 @@ impl Dispatch for FakeModules {
             let mut record = RecordView::default();
             record.id = format!("person-{name}");
             record.values.push(Value::new("name", name));
+            page.records.push(record);
+        }
+        for number in 0..self.crowd.get() {
+            let mut record = RecordView::default();
+            record.id = format!("crowd-{number}");
             page.records.push(record);
         }
         if self.endless || at + 1 < self.persons.len() {
