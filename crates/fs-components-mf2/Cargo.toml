@@ -15,7 +15,9 @@ default = ["compile"]
 compile = ["mf2/compile"]
 
 [dependencies]
-fs-components-words = { path = "../fs-components-words", version = "0.5.4", registry = "freesynergy" }
+fs-components-words = { path = "../fs-components-words", version = "0.5.5", registry = "freesynergy" }
+# `Language`, the tag of one single message.
+fs-types = { workspace = true }
 # The reader of packed catalogs and manifests (no writer) and the date table of a language (`with_server_data`, no axum).
 mf2-catalog = { version = "=3.0.0", features = ["manifest", "server-data"] }
 # The calendar names (weekday, month, titles, week start) of a language: ICU4X formatters over the packed `names.blob`.
@@ -52,4 +54,8 @@ name = "dates"
 required-features = ["compile"]
 [[test]]
 name = "texts"
+required-features = ["compile"]
+
+[[test]]
+name = "single"
 required-features = ["compile"]

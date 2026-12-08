@@ -6,6 +6,8 @@
 
 use std::fmt;
 
+use fs_types::ObjectName;
+
 use crate::TextId;
 
 /// A sentence, or the visible mark that it could not be made.
@@ -13,6 +15,7 @@ use crate::TextId;
 pub struct Said {
     found: bool,
     text: String,
+    nearest: Vec<ObjectName>,
 }
 
 impl Said {
@@ -23,7 +26,11 @@ impl Said {
         if text.trim().is_empty() {
             Self::missing(id)
         } else {
-            Self { found: true, text }
+            Self {
+                found: true,
+                text,
+                nearest: Vec::new(),
+            }
         }
     }
 
@@ -35,7 +42,24 @@ impl Said {
         } else {
             id.as_str().to_owned()
         };
-        Self { found: false, text }
+        Self {
+            found: false,
+            text,
+            nearest: Vec::new(),
+        }
+    }
+
+    /// The missing mark of a name that does not exist, with the names that do and are close to it.
+    pub fn unknown(id: &TextId, nearest: Vec<ObjectName>) -> Self {
+        Self {
+            nearest,
+            ..Self::missing(id)
+        }
+    }
+
+    /// "Did you mean": the close names of an unknown name; empty otherwise.
+    pub fn nearest(&self) -> &[ObjectName] {
+        &self.nearest
     }
 
     /// What to show the reader: the sentence, or the identifier. Never blank.

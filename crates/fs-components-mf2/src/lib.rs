@@ -31,6 +31,8 @@ mod language_files;
 mod package_files;
 mod packed;
 #[cfg(feature = "compile")]
+mod single;
+#[cfg(feature = "compile")]
 mod source;
 #[cfg(feature = "compile")]
 mod sources;
@@ -44,6 +46,8 @@ pub use date_names_load::date_names;
 pub use date_names_neutral::NeutralDateNames;
 pub use package_files::{PackageDir, PackageFiles, PackedBytes};
 pub use packed::LoadError;
+#[cfg(feature = "compile")]
+pub use single::Mf2Patterns;
 #[cfg(feature = "compile")]
 pub use source::Source;
 pub use texts::Mf2Texts;
