@@ -17,7 +17,7 @@ xdg-files = []
 [dependencies]
 fs-types.workspace = true
 # the contract of the kind `Profile` (ProfileSubject, Permit, refuse_profile_write)
-fs-interfaces = { version = "0.5.5", registry = "freesynergy" }
+fs-interfaces = { version = "0.6.0", registry = "freesynergy" }
 # the choices of `fs.shell.week-start` are the list of the words crate (one truth with `with_week_start`)
 fs-components-words = { path = "../fs-components-words", version = "0.3.1", registry = "freesynergy" }
 # the package file is read with serde, `deny_unknown_fields`
