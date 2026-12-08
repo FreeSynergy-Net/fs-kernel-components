@@ -2230,9 +2230,12 @@ name = "fs-components-when"
 version = "0.6.2"
 dependencies = [
  "blinc_layout",
+ "fs-components-core",
  "fs-components-fields",
+ "fs-components-form",
  "fs-components-mf2",
  "fs-components-primitives",
+ "fs-components-styles",
  "fs-components-widgets",
  "fs-components-words",
  "fs-kernel-registry",
