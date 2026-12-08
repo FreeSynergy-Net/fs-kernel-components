@@ -4,9 +4,14 @@
 //! drawn by us for this project; none is taken from another icon set (ADR 0066, item 6). What a
 //! style changes is the line: width, ends, corners and the default size. A style with entirely
 //! different shapes would add a second path table; that is not built (Unsupported).
+//!
+//! Deprecated path: icons come from a set outside the code. Until that set has these names, [`IconSet`] answers the port
+//! [`Icons`] with the drawings it has (Adapter), so a caller asks by name already today.
 
 use crate::color::Rgba;
 use crate::glyph::Glyph;
+use crate::icon_lookup::{FoundIcon, IconLookup, IconPicture, IconSize, Icons, MissingIcon, Svg};
+use crate::icon_name::IconName;
 
 /// How the end of a line is drawn.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -44,7 +49,11 @@ pub struct IconSet {
 impl IconSet {
     /// A complete SVG document of `glyph` in `color`, `size` pixels wide (None = the set's size).
     pub fn svg(&self, glyph: Glyph, color: Rgba, size: Option<f32>) -> String {
-        let size = size.unwrap_or(self.size);
+        self.document(glyph, &color.css(), size.unwrap_or(self.size))
+    }
+
+    /// The document of `glyph` with the line of this set, `stroke` being a CSS colour value.
+    fn document(&self, glyph: Glyph, stroke: &str, size: f32) -> String {
         let cap = match self.cap {
             Cap::Butt => "butt",
             Cap::Round => "round",
@@ -57,9 +66,31 @@ impl IconSet {
         format!(
             "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"{size}\" height=\"{size}\" viewBox=\"0 0 24 24\"><path d=\"{}\" fill=\"none\" stroke=\"{}\" stroke-width=\"{}\" stroke-linecap=\"{cap}\" stroke-linejoin=\"{join}\"/></svg>",
             glyph.path(),
-            color.css(),
+            stroke,
             self.stroke
         )
+    }
+}
+
+/// Pattern: Adapter — our drawn glyphs behind the port [`Icons`], in the line of the style and the colour of the text.
+impl Icons for IconSet {
+    // An icon size is a few hundred pixels at most; `f32` holds it exactly.
+    #[allow(clippy::cast_precision_loss)]
+    fn icon(&self, name: IconName, size: IconSize) -> IconLookup {
+        std::iter::successors(Some(name), |wider| wider.shorter())
+            .find_map(|candidate| {
+                let glyph = Glyph::from_icon_name(candidate.as_str())?;
+                let picture = Svg::new(&self.document(glyph, "currentColor", size.get() as f32))?;
+                Some(FoundIcon::new(
+                    name,
+                    candidate,
+                    IconPicture::Vector(picture),
+                ))
+            })
+            .map_or_else(
+                || IconLookup::Missing(MissingIcon::new(name)),
+                IconLookup::Found,
+            )
     }
 }
 
