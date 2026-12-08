@@ -10,12 +10,15 @@ use fs_components_words::WEEK_START_CHOICES;
 use fs_types::coded::Coded;
 use fs_types::{BasicValue, Language, TimeZoneName};
 
+use crate::catalog_file::CatalogFile;
 use crate::codes::{SettingCode, keys};
 use crate::declare::{Declaration, Declares};
+use crate::declared_kind::DeclaredKind;
 use crate::layer::Layer;
 use crate::names::{GroupId, Owner, OwnerKind, SettingKey};
 use crate::pace::Pace;
 use crate::resolve::Effective;
+use crate::setting_kinds::ListedKind;
 use crate::value::{Kind, Value};
 
 /// `fs.shell.language`: the language of the program's words (BCP 47). Default `en` (end of the ADR 0057 chain); the
@@ -42,6 +45,9 @@ pub const REFRESH: (&str, &str) = ("shell", "refresh-ms");
 /// `fs.shell.week-start`: the first day of the week, `auto` (CLDR of the region) or `mon` … `sun`. The host hangs it on the locale as
 /// `-u-fw-<day>` (`fs_components_words::with_week_start`) before it asks for the date names. Default `auto`.
 pub const WEEK_START: (&str, &str) = ("shell", "week-start");
+
+/// The settings of the shell that are data (`catalog/settings.toml`).
+const DATA: &str = include_str!("../catalog/settings.toml");
 
 /// The shell's declarations.
 #[derive(Clone, Debug)]
@@ -76,6 +82,25 @@ impl ShellSettings {
     /// `key-invalid` (never for the constants; a K-test proves it).
     pub fn key(which: (&str, &str)) -> Result<SettingKey, Coded<SettingCode>> {
         SettingKey::new(&Owner::new(OwnerKind::Framework, which.0)?, which.1)
+    }
+
+    /// `fs.shell.frontend` as the data file declares it, with what only the running program knows: the installed
+    /// frontends and its default.
+    fn frontend(&self) -> Result<Declaration, Coded<SettingCode>> {
+        let key = Self::key(FRONTEND)?;
+        let file = CatalogFile::parse(DATA, "fs-settings")?;
+        let mut d = file
+            .list
+            .into_iter()
+            .find(|d| d.key == key)
+            .ok_or_else(|| {
+                Coded::new(SettingCode::NotDeclared).with_text(keys::KEY, key.as_str())
+            })?;
+        d.kind = DeclaredKind::of(ListedKind {
+            keys: self.frontends.clone(),
+        });
+        d.default = Value::Choice(self.default_frontend.clone());
+        Ok(d)
     }
 }
 
@@ -116,14 +141,7 @@ impl Declares for ShellSettings {
                 Value::Choice("light".to_owned()),
                 GroupId::new("look")?,
             ),
-            Declaration::new(
-                Self::key(FRONTEND)?,
-                Kind::Choice {
-                    keys: self.frontends.clone(),
-                },
-                Value::Choice(self.default_frontend.clone()),
-                GroupId::new("look")?,
-            ),
+            self.frontend()?,
             Declaration::new(
                 Self::key(REFRESH)?,
                 Kind::Whole {

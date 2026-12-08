@@ -36,9 +36,11 @@ mod access;
 mod admin;
 mod answer;
 mod catalog_file;
+mod catalog_schema;
 mod choice_source;
 mod codes;
 mod declare;
+mod declared_kind;
 #[cfg(feature = "xdg-files")]
 mod files;
 #[cfg(feature = "xdg-files")]
@@ -61,6 +63,7 @@ mod profile_name;
 mod profiles;
 mod program_rules;
 mod resolve;
+mod setting_kinds;
 mod setting_why;
 mod settings;
 mod settings_profiles;
@@ -84,6 +87,7 @@ pub use catalog_file::CatalogFile;
 pub use choice_source::ChoiceSource;
 pub use codes::{SettingCode, keys};
 pub use declare::{Catalog, Declaration, Declares, Place};
+pub use declared_kind::DeclaredKind;
 #[cfg(feature = "xdg-files")]
 pub use files::XdgFiles;
 pub use fs_types::coded::Coded;

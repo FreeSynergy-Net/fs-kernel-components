@@ -42,7 +42,7 @@ impl ProgramRules {
         todo!("SN-3")
     }
 
-    /// The declaration's floor (the field comes with SN-2), made stricter by [`Self::rule`]. Used by
+    /// The declaration's floor ([`Declaration::floor`]), made stricter by [`Self::rule`]. Used by
     /// [`crate::ProgramMayOverride`] AND by [`crate::Stack`], so both always agree.
     ///
     /// Not implemented yet (SN-3): calling it panics; nothing calls it.

@@ -9,6 +9,7 @@ Version = tag.
 - **a view is not a frontend (cut views are not frontends, VC-1), additive:** `fs_components_form::view_choice` (`ViewName`, `ViewChoice`, `ViewRefused`; also under `fs_components_core::view_choice`), `DrawCtx::with_view_choice`. The block key `views` and `BlockSpec::views` say which views a block draws (`calendar-grid`: month, week, day, agenda). The calendar grid follows the window's choice unless the place fixes a view, and its own buttons tell that choice (`CalendarGrid::following`); without a choice from the host it behaves as before. Written with AI help, Claude Sonnet 5.5.
 - Fixed before release: in a window with a view choice a place that fixes a view offers no switch of its own (new, additive: `DrawCtx::has_view_choice`), and a listener that shows another view no longer leaves later listeners with the old one. Written with AI help, Claude Sonnet 5.5.
 - Auf Deutsch: Monat, Woche, Tag und Agenda sind Ansichten eines Fensters: Menue und Knoepfe des Kalenders teilen sich eine Wahl. Mit KI-Hilfe geschrieben, Claude Sonnet 5.5.
+- **fs-settings: a setting's kind is a value kind (SN-2, branch `unreviewed/sn-2-value-kinds`; breaking):** `Declaration.kind` is `DeclaredKind`, a fs-types `ValueKind` with the limits of the declaration (one object per kind); `Kind`/`Value` stay as a facade with `From` both ways. New `Declaration.floor` and the file field `by-nature = "global"`; any other value is refused. `fs.shell.frontend` is declared in `crates/fs-settings/catalog/settings.toml`. Written with the help of Claude (Anthropic).
 
 ## 0.5.6
 
