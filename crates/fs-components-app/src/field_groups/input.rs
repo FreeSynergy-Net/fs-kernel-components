@@ -1,5 +1,5 @@
-//! One input of one value of a field: the component of `fs-components-fields` for the kind, the colour chips, a plain line where the registry has
-//! none (text, time), the choice, or the person picker.
+//! One input of one value of a field: the component of `fs-components-fields` for the kind, the colour chips, the block `when-input` for the kinds of time, a plain line where the registry has
+//! none (text), the choice, or the person picker.
 //!
 //! Pattern: Adapter (one `ValueInput` over the several input types) + Strategy by `AskKind` (the mapping to `fields::Kind` stands
 //! here ONCE, as the neutral `AskKind` promised). The input keeps its text itself, outside anything that is drawn again, so a redraw
@@ -14,13 +14,16 @@ use fs_components_form::ask::{AskField, AskKind};
 use fs_components_form::choice_source::ChoiceSource;
 use fs_components_form::form_write::WriteValue;
 use fs_components_primitives::{FieldSize, SearchField};
+use fs_components_when::WhenFace;
 use fs_components_widgets::disabled::Labels;
 use fs_components_widgets::live::Live;
 use fs_components_widgets::person_picker::CandidateSource;
+use fs_components_words::DateNames;
 
 use super::input_parts::{choice, palette_of, quiet};
 use super::person::PersonInput;
 use super::sourced::Changed;
+use super::timed;
 use super::words::Words;
 
 /// What every input of one dialog shares.
@@ -29,6 +32,8 @@ pub(crate) struct Ctx {
     pub look: Look,
     pub say: Arc<dyn Say>,
     pub words: Words,
+    /// The names of weekdays and months of the date inputs.
+    pub dates: Arc<dyn DateNames>,
     /// The words of a field that cannot be changed yet (the tooltip over its value).
     pub labels: Labels,
     pub people: Option<Arc<dyn CandidateSource>>,
@@ -60,6 +65,8 @@ enum Body {
     Swatch(Segmented),
     Plain(SearchField),
     Person(Box<PersonInput>),
+    /// A kind of time: the block `when-input`.
+    When(Arc<dyn WhenFace>),
 }
 
 /// The input of one value.
@@ -125,9 +132,14 @@ impl ValueInput {
             line.set_text(&text);
             (Body::Plain(line.on_change(Arc::clone(&hook))), parse)
         };
+        let timed_face = timed::value_kind(kind)
+            .and_then(|k| timed::input(&k, |s| s.value(&text), label, id, ctx, Arc::clone(&hook)));
         let (body, parse) = match kind {
+            _ if timed_face.is_some() => (
+                timed_face.map_or_else(|| plain(Parse::Time).0, Body::When),
+                Parse::Time,
+            ),
             AskKind::Text => plain(Parse::Text),
-            AskKind::Time => plain(Parse::Time),
             AskKind::Number => wired(
                 FieldInput::number(ctx.look, said()).steps(bounds),
                 Parse::Number,
@@ -138,8 +150,6 @@ impl ValueInput {
                 Parse::Whole,
             ),
             AskKind::Flag => field(Kind::Flag, Parse::Flag),
-            AskKind::Date => field(Kind::Date, Parse::Time),
-            AskKind::DateTime => field(Kind::DateTime, Parse::Time),
             AskKind::Duration => field(Kind::Duration, Parse::Text),
             AskKind::Email => field(Kind::Email, Parse::Text),
             AskKind::Phone => field(Kind::Phone, Parse::Text),
@@ -177,14 +187,13 @@ impl ValueInput {
     }
 
     /// A date or date-time input (`kind`) that starts with `parts` as they were typed.
-    pub fn timed(kind: Kind, parts: Vec<String>, label: &str, id: &str, ctx: &Ctx) -> Self {
+    pub fn timed(kind: &AskKind, parts: Vec<String>, label: &str, id: &str, ctx: &Ctx) -> Self {
         let (changed, own) = (ctx.changed.clone(), ctx.clone());
-        let input = FieldInput::new(kind, ctx.look, quiet(&ctx.say, label, &ctx.words))
-            .typed(parts)
-            .name(id)
-            .on_change(move |_| changed.notify(&own));
+        let hook: Hook = Arc::new(move |_: &str| changed.notify(&own));
+        let face = timed::value_kind(kind)
+            .and_then(|k| timed::input(&k, |s| s.typed(parts), label, id, ctx, hook));
         Self {
-            body: Body::Field(input),
+            body: face.map_or_else(|| Body::Plain(SearchField::new("")), Body::When),
             parse: Parse::Time,
             bounds: Steps::default(),
             id: id.to_owned(),
@@ -199,6 +208,7 @@ impl ValueInput {
             Body::Swatch(s) => s.chosen().unwrap_or_default(),
             Body::Plain(p) => p.text(),
             Body::Person(p) => p.text(),
+            Body::When(w) => w.text(),
         }
     }
 
@@ -206,6 +216,7 @@ impl ValueInput {
     pub fn parts(&self) -> Vec<String> {
         match &self.body {
             Body::Field(f) => f.parts(),
+            Body::When(w) => w.parts(),
             _ => vec![self.text()],
         }
     }
@@ -236,6 +247,7 @@ impl ValueInput {
             }),
             (Body::Field(f), _) => f.problem().map(say),
             (Body::Choice(c), _) => c.problem().map(say),
+            (Body::When(w), _) => w.problem().map(say),
             (Body::Plain(_), Parse::Text) if !self.is_blank() => bound(count(self.text().trim())),
             _ => None,
         }
@@ -264,6 +276,7 @@ impl ValueInput {
             Body::Swatch(s) => div().w_full().child(s.build()),
             Body::Plain(p) => div().id(&self.id).w_full().child(p.build()),
             Body::Person(p) => div().w_full().child(p.build()),
+            Body::When(w) => div().w_full().child(w.build()),
         }
     }
 }

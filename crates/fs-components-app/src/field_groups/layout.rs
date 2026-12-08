@@ -43,6 +43,8 @@ pub(super) fn estimate(nodes: &[Node], control: f32) -> f32 {
                 let tall = match e.field.kind {
                     AskKind::Multiline => 4.0 * control,
                     AskKind::Person => 2.0 * control,
+                    // the field and, under it, the triggers of its month and list
+                    AskKind::Date | AskKind::DateTime => control + 40.0,
                     _ => control,
                 };
                 let add = if e.field.repeats { control } else { 0.0 };

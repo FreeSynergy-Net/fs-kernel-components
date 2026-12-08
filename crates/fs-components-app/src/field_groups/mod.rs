@@ -17,6 +17,7 @@ mod person;
 mod shown;
 mod sourced;
 mod state;
+mod timed;
 mod words;
 
 #[cfg(test)]
