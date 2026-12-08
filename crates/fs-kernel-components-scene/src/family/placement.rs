@@ -2,6 +2,7 @@
 //!
 //! Pattern: Value Object – wraps `scene.place` and `scene.body`, parsed once.
 
+use fs_components_form::component::BodyWord;
 use fs_types::TypeProblem;
 use fs_types::value_kind::Written;
 
@@ -9,7 +10,7 @@ use fs_types::value_kind::Written;
 #[derive(Clone, Debug, PartialEq)]
 pub struct Placement {
     place: [f32; 10],
-    body: Written,
+    body: BodyWord,
 }
 
 impl Placement {
@@ -29,7 +30,7 @@ impl Placement {
 
     /// The body word, for the stage (the outer edge).
     #[must_use]
-    pub fn body(&self) -> &Written {
+    pub fn body(&self) -> &BodyWord {
         &self.body
     }
 }

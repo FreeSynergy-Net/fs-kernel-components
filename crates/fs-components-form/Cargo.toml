@@ -15,3 +15,5 @@ fs-components-mf2 = { path = "../fs-components-mf2", version = "0.4.0" }
 fs-components-commands = { path = "../fs-components-commands", version = "0.4.0" }
 fs-types.workspace = true
 fs-kernel-decision.workspace = true
+# `Keyed`, the key trait every problem kind has (the `no-say` kind of `Reason::no_say`).
+fs-kernel-registry.workspace = true
