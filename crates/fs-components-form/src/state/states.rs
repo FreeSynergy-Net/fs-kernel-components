@@ -2,13 +2,15 @@
 //!
 //! Pattern: State – the one object that keeps what holds and why; the component only draws it.
 
+use std::sync::Mutex;
+
 use fs_kernel_decision::{Pending, Ruling};
 use fs_types::TypeProblem;
 use fs_types::contract_name::CheckedName;
 
 use super::{Allowed, Aspect, Decided, Reason};
 use crate::capability::Told;
-use crate::component::word_name;
+use crate::component::{ViewState, word_name};
 
 word_name!(
     /// A word of the contract's state vocabulary (data).
@@ -65,24 +67,85 @@ pub enum Holding {
     Decided(Decided),
 }
 
-/// Pattern: State – keeps the states of one element.
-pub trait States: Send + Sync {
+/// What [`States`] keeps: the own states and what the parent passed down, side by side (both reasons stay).
+#[expect(dead_code, reason = "read by the bodies (CV-3e)")]
+struct Layers {
+    own: Vec<(Aspect, Decided)>,
+    inherited: Vec<Decided>,
+    sensed: Vec<Interaction>,
+}
+
+/// Pattern: State – keeps the states of one element, written once for every component; the component only draws them.
+#[expect(dead_code, reason = "read by the bodies (CV-3e)")]
+pub struct States {
+    /// `None` = the Null Object of [`crate::capability::Capabilities::NONE`]: it keeps nothing.
+    layers: Option<Mutex<Layers>>,
+}
+
+impl States {
+    /// The states that keep nothing (Null Object).
+    pub(crate) const NONE: Self = Self { layers: None };
+
+    /// No state holds yet.
+    #[must_use]
+    pub fn new() -> Self {
+        Self {
+            layers: Some(Mutex::new(Layers {
+                own: Vec::new(),
+                inherited: Vec::new(),
+                sensed: Vec::new(),
+            })),
+        }
+    }
+
     /// A decider's answer about one aspect.
-    fn tell(&self, aspect: Aspect, ruling: Ruling<Allowed, Reason>) -> Told;
+    #[expect(
+        clippy::needless_pass_by_value,
+        reason = "the body consumes the ruling"
+    )]
+    pub fn tell(&self, aspect: Aspect, ruling: Ruling<Allowed, Reason>) -> Told {
+        todo!("CV-3e body: {aspect:?} {ruling:?}")
+    }
 
     /// The input or the value reports a state that needs no reason.
-    fn sense(&self, state: Interaction, presence: Presence) -> Told;
+    pub fn sense(&self, state: Interaction, presence: Presence) -> Told {
+        todo!("CV-3e body: {state:?} {presence:?}")
+    }
 
-    /// Whether `state` holds.
-    fn holds(&self, state: &StateName) -> Holding;
+    /// Whether `state` holds: the own one if it does, else the inherited one.
+    pub fn holds(&self, state: &StateName) -> Holding {
+        todo!("CV-3e body: {state}")
+    }
 
     /// Every decided state, the own ones first, then the inherited ones.
-    fn decided(&self) -> Vec<Decided>;
+    pub fn decided(&self) -> Vec<Decided> {
+        todo!("CV-3e body")
+    }
 
     /// What a wait is about, if busy.
-    fn waiting(&self) -> Option<Pending>;
+    pub fn waiting(&self) -> Option<Pending> {
+        todo!("CV-3e body")
+    }
 
-    /// Take over what `parent` holds down to its children (Addendum 4): hidden, disabled and busy with the parent's reason;
-    /// the own reason stays beside it.
-    fn inherit(&self, parent: &dyn States) -> Told;
+    /// Replace the inherited layer by what `parent` passes down: hidden, disabled, unsupported, locked, readonly and busy;
+    /// never invalid, never an [`Interaction`] word. The host calls it after every `tell` on a container.
+    pub fn inherit(&self, parent: &States) -> Told {
+        todo!("CV-3e body: {}", parent.decided().len())
+    }
+
+    /// The view state, to be handed to another component.
+    pub fn keep(&self) -> ViewState {
+        todo!("CV-3e body")
+    }
+
+    /// Take over the view state another component kept.
+    pub fn take_over(&self, view: &ViewState) -> Told {
+        todo!("CV-3e body: {view:?}")
+    }
+}
+
+impl Default for States {
+    fn default() -> Self {
+        Self::new()
+    }
 }
