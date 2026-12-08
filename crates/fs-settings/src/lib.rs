@@ -47,6 +47,7 @@ mod codes;
 mod decision_kit_tests;
 mod declare;
 mod declared_kind;
+mod declared_texts;
 #[cfg(feature = "xdg-files")]
 mod files;
 #[cfg(feature = "xdg-files")]
@@ -95,6 +96,7 @@ pub use choice_source::ChoiceSource;
 pub use codes::{SettingCode, keys};
 pub use declare::{Catalog, Declaration, Declares, Place};
 pub use declared_kind::DeclaredKind;
+pub use declared_texts::SettingText;
 #[cfg(feature = "xdg-files")]
 pub use files::XdgFiles;
 pub use fs_types::coded::Coded;
@@ -125,7 +127,7 @@ pub use standard::{
 pub use store::{
     Health, IndexFn, Instance, NoSystem, SettingsStore, Snapshot, Stamp, SystemSource,
 };
-pub use texts::{TEXT_DE, TEXT_EN};
+pub use texts::{TEXT_DE, TEXT_EN, add_setting_texts};
 pub use value::{Kind, Raw, Value};
 pub use view::{ChoiceView, EntryKind, EntryView, GroupView, SettingsView};
 pub use writable::Writable;

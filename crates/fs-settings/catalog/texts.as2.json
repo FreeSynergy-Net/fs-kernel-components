@@ -1,0 +1,29 @@
+{
+  "@context": ["https://www.w3.org/ns/activitystreams", { "fs": "https://freesynergy.net/ns#" }],
+  "type": "Collection",
+  "items": [
+    {"type": "fs:Text", "id": "setting.language", "summary": "Name of the setting fs-shell-language", "contentMap": {"en": "Language", "de": "Sprache"}},
+    {"type": "fs:Text", "id": "setting.language.about", "summary": "What the setting fs-shell-language does", "contentMap": {"en": "The language of the program's words.", "de": "Die Sprache der Wörter des Programms."}},
+    {"type": "fs:Text", "id": "setting.style", "summary": "Name of the setting fs-look-style", "contentMap": {"en": "Style", "de": "Stil"}},
+    {"type": "fs:Text", "id": "setting.style.about", "summary": "What the setting fs-look-style does", "contentMap": {"en": "The look of the program (its style).", "de": "Das Aussehen des Programms (sein Stil)."}},
+    {"type": "fs:Text", "id": "setting.scheme", "summary": "Name of the setting fs-look-scheme", "contentMap": {"en": "Light or dark", "de": "Hell oder dunkel"}},
+    {"type": "fs:Text", "id": "setting.scheme.about", "summary": "What the setting fs-look-scheme does", "contentMap": {"en": "Light or dark colours; without a choice the system decides.", "de": "Helle oder dunkle Farben; ohne Auswahl entscheidet das System."}},
+    {"type": "fs:Text", "id": "setting.frontend", "summary": "Name of the setting fs-shell-frontend", "contentMap": {"en": "Program frontend", "de": "Frontend des Programms"}},
+    {"type": "fs:Text", "id": "setting.frontend.about", "summary": "What the setting fs-shell-frontend does", "contentMap": {"en": "The frontend the program opens. Without a choice the program's own default is used.", "de": "Das Frontend, das das Programm öffnet. Ohne Auswahl gilt die eigene Voreinstellung des Programms."}},
+    {"type": "fs:Text", "id": "setting.refresh", "summary": "Name of the setting fs-shell-refresh-ms", "contentMap": {"en": "Check for changes every (ms)", "de": "Änderungen prüfen alle (ms)"}},
+    {"type": "fs:Text", "id": "setting.refresh.about", "summary": "What the setting fs-shell-refresh-ms does", "contentMap": {"en": "How often the program looks for changed settings while a window is open.", "de": "Wie oft das Programm bei offenem Fenster nach geänderten Einstellungen sieht."}},
+    {"type": "fs:Text", "id": "setting.week-start", "summary": "Name of the setting fs-shell-week-start", "contentMap": {"en": "First day of the week", "de": "Erster Tag der Woche"}},
+    {"type": "fs:Text", "id": "setting.week-start.about", "summary": "What the setting fs-shell-week-start does", "contentMap": {"en": "Auto follows the region of the language; or choose the day the week starts on.", "de": "Auto folgt der Region der Sprache; oder wähle den Tag, mit dem die Woche beginnt."}},
+    {"type": "fs:Text", "id": "setting.scheme.light", "summary": "Choice: light colours", "contentMap": {"en": "Light", "de": "Hell"}},
+    {"type": "fs:Text", "id": "setting.scheme.dark", "summary": "Choice: dark colours", "contentMap": {"en": "Dark", "de": "Dunkel"}},
+    {"type": "fs:Text", "id": "setting.frontend.standard", "summary": "Choice: the program's standard frontend", "contentMap": {"en": "Standard", "de": "Standard"}},
+    {"type": "fs:Text", "id": "setting.week-start.auto", "summary": "Choice: the region decides the first day of the week", "contentMap": {"en": "Automatic", "de": "Automatisch"}},
+    {"type": "fs:Text", "id": "setting.week-start.mon", "summary": "Choice: the week starts on Monday", "contentMap": {"en": "Monday", "de": "Montag"}},
+    {"type": "fs:Text", "id": "setting.week-start.tue", "summary": "Choice: the week starts on Tuesday", "contentMap": {"en": "Tuesday", "de": "Dienstag"}},
+    {"type": "fs:Text", "id": "setting.week-start.wed", "summary": "Choice: the week starts on Wednesday", "contentMap": {"en": "Wednesday", "de": "Mittwoch"}},
+    {"type": "fs:Text", "id": "setting.week-start.thu", "summary": "Choice: the week starts on Thursday", "contentMap": {"en": "Thursday", "de": "Donnerstag"}},
+    {"type": "fs:Text", "id": "setting.week-start.fri", "summary": "Choice: the week starts on Friday", "contentMap": {"en": "Friday", "de": "Freitag"}},
+    {"type": "fs:Text", "id": "setting.week-start.sat", "summary": "Choice: the week starts on Saturday", "contentMap": {"en": "Saturday", "de": "Samstag"}},
+    {"type": "fs:Text", "id": "setting.week-start.sun", "summary": "Choice: the week starts on Sunday", "contentMap": {"en": "Sunday", "de": "Sonntag"}}
+  ]
+}
