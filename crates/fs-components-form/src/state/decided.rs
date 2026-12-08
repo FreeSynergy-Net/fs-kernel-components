@@ -3,7 +3,7 @@
 //! Pattern: Value Object – there is no variant of a locked look without its reason, so one cannot be built.
 //! The table of Addendum 5 §A5.4 stands ONLY in [`Decided::of`].
 
-use fs_kernel_decision::{Pending, Ruling};
+use fs_kernel_decision::{Pending, Ruling, Why};
 
 use super::{Allowed, Reason};
 
@@ -42,13 +42,68 @@ pub enum Decided {
 }
 
 impl Decided {
+    /// The word of the contract, with the place in the drawing order when several hold (A5.5, A6.3).
+    pub(crate) fn word(&self) -> (u8, &'static str) {
+        match self {
+            Self::Hidden => (0, "hidden"),
+            Self::Withheld(_) => (1, "withheld"),
+            Self::Locked(_) => (2, "locked"),
+            Self::Unsupported(_) => (2, "unsupported"),
+            Self::Disabled(_) => (2, "disabled"),
+            Self::ReadOnly(_) => (3, "readonly"),
+            Self::Busy(_) => (4, "busy"),
+            Self::Invalid(_) => (5, "invalid"),
+        }
+    }
+
+    /// The reason, where the state has one.
+    pub(crate) fn reason(&self) -> Option<&Reason> {
+        match self {
+            Self::Hidden | Self::Busy(_) => None,
+            Self::Disabled(r)
+            | Self::Unsupported(r)
+            | Self::Locked(r)
+            | Self::ReadOnly(r)
+            | Self::Invalid(r)
+            | Self::Withheld(r) => Some(r),
+        }
+    }
+
+    /// Same state, same reason, same wait.
+    pub(crate) fn same(&self, other: &Self) -> bool {
+        let waits = match (self, other) {
+            (Self::Busy(a), Self::Busy(b)) => a == b,
+            _ => true,
+        };
+        waits && self.word() == other.word() && self.reason() == other.reason()
+    }
+
+    /// Whether a container passes it down: not what is about its own value.
+    pub(crate) fn passes_down(&self) -> bool {
+        !matches!(self, Self::Invalid(_) | Self::Withheld(_))
+    }
+
     /// The state `ruling` makes of `aspect`; `None` = nothing to mark.
     #[must_use]
-    #[expect(
-        clippy::needless_pass_by_value,
-        reason = "the body consumes the ruling"
-    )]
     pub fn of(aspect: Aspect, ruling: Ruling<Allowed, Reason>) -> Option<Self> {
-        todo!("CV-3e body, after the trait review: {aspect:?} {ruling:?}")
+        match ruling {
+            Ruling::Yes(Allowed) => None,
+            Ruling::No(reason) => Some(match aspect {
+                Aspect::Show => Self::Hidden,
+                Aspect::Use => match reason.kind().status().code() {
+                    403 => Self::Locked(reason),
+                    501 => Self::Unsupported(reason),
+                    _ => Self::Disabled(reason),
+                },
+                Aspect::Write => Self::ReadOnly(reason),
+                Aspect::Value => Self::Invalid(reason),
+            }),
+            Ruling::Nothing => match aspect {
+                Aspect::Show | Aspect::Use => Some(Self::Hidden),
+                Aspect::Write => Some(Self::ReadOnly(Reason::no_say())),
+                Aspect::Value => None,
+            },
+            Ruling::NotYet(pending) => Some(Self::Busy(pending)),
+        }
     }
 }

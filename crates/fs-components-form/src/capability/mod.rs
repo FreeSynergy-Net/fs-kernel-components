@@ -30,3 +30,4 @@ pub use orders::{Destination, Order, Orders};
 pub use pages::{PageSource, Pages, Paging, Total};
 pub use shows_many::{Picked, Report, ScopeName, Selection, ShowsMany};
 pub use told::{Done, Told};
+pub(crate) use told::{both, done, lock};
