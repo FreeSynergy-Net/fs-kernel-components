@@ -131,19 +131,10 @@ pub fn ticks(zoom: Zoom, first: Day, last: Day) -> Vec<Tick> {
     let mut out = Vec::new();
     let mut d = first;
     while d <= last {
-        let (y, m, n) = (d.year(), d.month(), d.day());
-        let (label, days) = match zoom {
-            Zoom::Day => (Some(TickLabel::Day(n)), 1),
-            Zoom::Week => ((d.weekday() == 0).then_some(TickLabel::Day(n)), 7),
-            Zoom::Month => (
-                (n == 1 || d == first).then_some(TickLabel::Month(m, y)),
-                i64::from(d.days_in_month() - n + 1),
-            ),
-        };
-        if let Some(label) = label {
+        if let Some((label, days)) = zoom.object().tick(d, first) {
             out.push(Tick {
                 day: d,
-                days: u16::try_from(days).unwrap_or(1),
+                days,
                 label,
             });
         }

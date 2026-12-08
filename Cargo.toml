@@ -28,6 +28,9 @@ fs-types = { version = "0.1.0", registry = "freesynergy" }
 fs-records = { version = "0.1.0", registry = "freesynergy" }
 fs-conformance = { version = "0.1.0", registry = "freesynergy" }
 
+# The one registry type (a leaf, std only): families of variants (marks, aggregates, channels, calendar views, zoom steps).
+fs-kernel-registry = { version = "0.5.4", registry = "freesynergy" }
+
 # semver reads every version and need of the catalog (one rule, V-3): same crate and version as fs-types.
 semver = "1.0.28"
 

@@ -2,7 +2,7 @@
 //!
 //! Pattern: none — declares the modules and re-exports.
 
-mod agenda;
+pub(crate) mod agenda;
 mod bars;
 mod body;
 mod grid;
@@ -10,11 +10,11 @@ mod head;
 mod item_drag;
 mod keys;
 mod marks;
-mod month;
+pub(crate) mod month;
 mod painter;
 pub(crate) mod parts;
 pub(crate) mod preview;
-mod timed;
+pub(crate) mod timed;
 mod toolbar;
 mod week_numbers;
 

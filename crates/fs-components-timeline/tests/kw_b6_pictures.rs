@@ -55,7 +55,7 @@ fn shot(tag: &str, zoom: Zoom, dark: bool) -> Vec<String> {
 #[test]
 fn every_zoom_is_drawn_in_both_languages_light_and_dark_with_no_key_on_it() {
     for tag in ["de", "en-US"] {
-        for zoom in Zoom::ALL {
+        for &zoom in Zoom::all() {
             for dark in [false, true] {
                 let words = shot(tag, zoom, dark);
                 assert!(!words.is_empty(), "{tag} {zoom:?}");
