@@ -107,6 +107,16 @@ pub enum Toggle {
     },
 }
 
+/// Who may run a command.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum RunBy {
+    /// Menu, key, palette and a workflow.
+    #[default]
+    Any,
+    /// A person only, from a menu or a key: never a block of a workflow ([`crate::export_blocks`] leaves it out).
+    Person,
+}
+
 /// What a program publishes: one thing it can do.
 #[non_exhaustive]
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -127,6 +137,8 @@ pub struct Command {
     pub params: Vec<Param>,
     /// What it gives back (M3).
     pub result: ResultType,
+    /// Who may run it.
+    pub run_by: RunBy,
 }
 
 impl Command {
@@ -141,7 +153,15 @@ impl Command {
             toggle: Toggle::None,
             params: Vec::new(),
             result: ResultType::Nothing,
+            run_by: RunBy::Any,
         }
+    }
+
+    /// Only a person runs it ([`RunBy::Person`]).
+    #[must_use]
+    pub fn person_only(mut self) -> Self {
+        self.run_by = RunBy::Person;
+        self
     }
 
     /// With one more parameter.

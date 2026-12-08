@@ -1895,6 +1895,9 @@ dependencies = [
 [[package]]
 name = "fs-components-commands"
 version = "0.3.1"
+dependencies = [
+ "fs-types",
+]
 
 [[package]]
 name = "fs-components-core"

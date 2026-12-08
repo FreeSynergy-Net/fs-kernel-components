@@ -4,6 +4,9 @@ Version = tag.
 
 ## Unreleased
 
+- **CR-5 (branch `unreviewed/cr-5-clipboard`), `fs-components-commands` + `fs-components-app`:** `app.cut`, `app.copy`, `app.paste`, `app.select-all` with the ports `ClipSurface` and `Clipboard`, `NoClipboard`, and `SystemClipboard` (text only, the toolkit's own `arboard` calls). New `Command::run_by` (`RunBy::Person`): such a command is never a workflow block. No window offers the four yet (the host's Edit menu and a surface come next). Written with AI help (Claude Sonnet 5.5).
+- Auf Deutsch (CR-5): Ausschneiden, Kopieren, Einfuegen und Alles auswaehlen sind einmal fuer alle Programme beschrieben; noch zeigt kein Fenster die Eintraege. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5).
+
 - **profile-records, gate fix, `fs-settings` (feature `conformance`):** the suite builds no connection context any more; `ProfileRecordsFixture::person` supplies it and `RecordsBench::new` takes it (the gate `doors` lets only a connection owner build one). Written with AI help (Claude Sonnet 5.5, worker).
 - Auf Deutsch (profile-records, gate fix): Die Pruefsuite baut den Kontext der Person nicht mehr selbst; der Pruefling liefert ihn. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 - **profile-records, review fix, `fs-settings`:** `ProfileRecords::set_lock` refuses a blank reason with `bad-arguments` (400), and `MemoryRecords` does so too (before, it kept it; `ProfileStore::lock` refused it already). The suite also checks that a `put` after a `remove` keeps the removed content as earlier, and that a node with `hidden`/`more` is kept whole or refused without a change. Written with AI help (Claude Sonnet 5.5, worker).

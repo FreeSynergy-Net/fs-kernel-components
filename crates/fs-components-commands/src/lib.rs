@@ -19,6 +19,7 @@
 
 mod arrangement;
 mod blocks;
+mod clipboard;
 mod command;
 mod commands;
 mod conflicts;
@@ -39,7 +40,11 @@ mod validate;
 
 pub use arrangement::{Arrangement, MenuItem};
 pub use blocks::{Block, export_blocks};
-pub use command::{Command, CommandId, State, TextKey, Toggle};
+pub use clipboard::{
+    COPY, CUT, Clip, ClipRefused, ClipSurface, Clipboard, EditCommand, NoClipboard, PASTE,
+    SELECT_ALL, clipboard_commands,
+};
+pub use command::{Command, CommandId, RunBy, State, TextKey, Toggle};
 pub use commands::Commands;
 pub use conflicts::{Conflict, conflicts};
 pub use context::{Area, MORE_KEY, Point, Stage, Stages, Target, Trigger, stages, target_for};

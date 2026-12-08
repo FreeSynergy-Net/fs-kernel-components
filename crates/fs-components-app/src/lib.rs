@@ -41,6 +41,7 @@ mod standard_widget;
 mod status_panel;
 mod styles;
 mod surface;
+mod system_clipboard;
 mod texts;
 mod view;
 mod widget;
@@ -75,6 +76,7 @@ pub use shell::{Shell, Status};
 pub use standard::{FrontendItem, StandardCallbacks, StandardMenus};
 pub use styles::{MIN_WINDOW, min_surface};
 pub use surface::{Screen, Surface};
+pub use system_clipboard::SystemClipboard;
 pub use texts::TEXTS;
 pub use widget::AppWidget;
 #[allow(deprecated)]

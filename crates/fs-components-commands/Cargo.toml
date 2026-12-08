@@ -7,3 +7,5 @@ license.workspace = true
 rust-version.workspace = true
 
 [dependencies]
+# `MediaType`: the one type of a media type (the clipboard carries it).
+fs-types.workspace = true
