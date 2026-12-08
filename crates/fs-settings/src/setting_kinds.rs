@@ -43,6 +43,11 @@ pub(crate) trait SettingKind: std::fmt::Debug + Send + Sync {
     /// The value of a stored primitive, within the limits of this kind.
     fn narrow(&self, raw: &Raw) -> Result<Value, Misfit>;
 
+    /// The words one of which the value must be; `None` for a kind that is no list.
+    fn choices(&self) -> Option<&[String]> {
+        None
+    }
+
     /// The old shape (facade until the callers of [`Kind`] are gone).
     fn facade(&self) -> Kind;
 }
@@ -132,6 +137,10 @@ impl SettingKind for ListedKind {
             )),
             _ => Err(Misfit::wrong_type()),
         }
+    }
+
+    fn choices(&self) -> Option<&[String]> {
+        Some(&self.keys)
     }
 
     fn facade(&self) -> Kind {
