@@ -58,7 +58,7 @@ pub(crate) fn columns_and_cells(
     (cols, rows)
 }
 
-/// The width of one column when `width` is shared by `count` columns (not below 80).
-pub(crate) fn column_width(width: f32, count: usize) -> f32 {
-    (width / f32::from(u8::try_from(count).unwrap_or(u8::MAX))).max(80.0)
+/// The room the `count` columns share in `width`: the whole width, but never below 80 per column.
+pub(crate) fn rows_room(width: f32, count: usize) -> f32 {
+    width.max(80.0 * f32::from(u8::try_from(count).unwrap_or(u8::MAX)))
 }

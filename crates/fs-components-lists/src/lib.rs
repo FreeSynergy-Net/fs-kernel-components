@@ -14,6 +14,9 @@ use fs_components_core::{Element, icon, keys, live, roving};
 
 pub mod chip;
 pub mod feed;
+pub(crate) mod fit;
+#[cfg(test)]
+mod fit_tests;
 pub mod grid;
 pub mod list_view;
 pub mod listbox;

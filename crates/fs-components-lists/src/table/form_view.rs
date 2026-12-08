@@ -13,7 +13,7 @@ use fs_components_core::row_commands::ChoosingRows;
 use super::Table;
 use crate::live::Live;
 use crate::marked::Marked;
-use crate::rows_form::{column_width, columns_and_cells};
+use crate::rows_form::{columns_and_cells, rows_room};
 
 /// The widget this view is (`widget` of the block `table`).
 pub const WIDGET: &str = "Table";
@@ -45,15 +45,15 @@ impl BlincMounted for MountedTable {
         self.live.view("table", move || {
             let input = held.lock().unwrap_or_else(PoisonError::into_inner).clone();
             let (cols, rows) = columns_and_cells(&input, &ctx);
-            let column_w = column_width(width, cols.len());
+            let room = rows_room(width, cols.len());
             let marks = Marked::of(&input, &ctx);
             let (keys, cells): (Vec<String>, Vec<Vec<String>>) = rows.into_iter().unzip();
             let marks = keys.iter().map(|k| marks.mark(k).cloned()).collect();
             let table = Table::new(cols, cells)
                 .marked(marks)
                 .id("rows")
-                .column_width(column_w)
-                .rows_of(keys, Arc::new(ChoosingRows::in_window(&ctx)), live);
+                .rows_of(keys, Arc::new(ChoosingRows::in_window(&ctx)), live)
+                .fitted_to(room);
             div().w(width).child(table.build())
         })
     }

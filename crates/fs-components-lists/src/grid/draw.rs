@@ -84,10 +84,12 @@ impl Grid {
                 .class("fs-grid-headcell")
                 .attr("role", "columnheader")
                 .attr("aria-colindex", (c + 1).to_string())
-                .w(self.width);
+                .w(self.width_of(c));
             cell = match self.view.head(&col.key) {
                 Some(own) => cell.child(own),
-                None => cell.child(text(col.label.clone()).class("fs-grid-headcell-text")),
+                None => {
+                    cell.child(text(self.shown_in(c, &col.label)).class("fs-grid-headcell-text"))
+                }
             };
             head = head.child(cell);
         }
@@ -137,21 +139,20 @@ impl Grid {
         let col = &snap.cols[c].key;
         let key = &row.key;
         let current = snap.cursor == (index, c) && (snap.focused || snap.inside);
-        let words = row.cells.get(c).cloned().unwrap_or_default();
+        let words = self.shown_in(c, row.cells.get(c).map_or("", String::as_str));
         let mut cell = div()
             .id(self.cell_id(key, col))
             .class("fs-grid-cell")
             .attr("role", if row.spans { "rowheader" } else { "gridcell" })
             .attr("aria-colindex", (c + 1).to_string());
         if row.spans {
-            #[allow(clippy::cast_precision_loss)]
-            let all = snap.cols.len() as f32;
+            let all: f32 = (0..snap.cols.len()).map(|c| self.width_of(c)).sum();
             cell = cell
                 .class("fs-grid-rowhead")
                 .attr("aria-colspan", snap.cols.len().to_string())
-                .w(self.width * all);
+                .w(all);
         } else {
-            cell = cell.w(self.width);
+            cell = cell.w(self.width_of(c));
         }
         if current {
             cell = cell.class("fs-grid-cell-current");

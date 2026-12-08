@@ -11,6 +11,7 @@ use fs_components_core::row_commands::RowEvents;
 use super::cell::{CellView, TextCells};
 use super::model::{Column, Outcome, Row, State};
 use crate::Element;
+use crate::fit::Columns;
 use crate::keys::{Handled, KeyEvent, bind_keys};
 use crate::live::Live;
 
@@ -26,6 +27,8 @@ pub struct Grid {
     pub(super) id: String,
     name: Option<String>,
     pub(super) width: f32,
+    lead: f32,
+    fitted: Option<Columns>,
     pub(super) headless: bool,
     state: Arc<Mutex<State>>,
     pub(super) live: Live,
@@ -53,6 +56,8 @@ impl Grid {
             id: "grid".to_owned(),
             name: None,
             width: COLUMN_WIDTH,
+            lead: 0.0,
+            fitted: None,
             headless: false,
             state: Arc::new(Mutex::new(state)),
             live: Live::new(),
@@ -84,6 +89,37 @@ impl Grid {
     pub fn column_width(mut self, width: f32) -> Self {
         self.width = width;
         self
+    }
+
+    /// What the first column keeps free beside its words (a [`CellView`] that draws something there).
+    pub(crate) fn lead_room(mut self, lead: f32) -> Self {
+        self.lead = lead;
+        self
+    }
+
+    /// Columns as wide as their words ask for, together `room` pixels (instead of one width for all).
+    pub(crate) fn fitted_to(mut self, room: f32) -> Self {
+        let columns = {
+            let state = self.slot();
+            let shown = state.shown();
+            let rows: Vec<&[String]> = shown.iter().map(|s| state.cells_of(s.node)).collect();
+            let heads = state.cols().iter().map(|c| c.label.as_str());
+            Columns::of(heads, &rows, self.lead, room)
+        };
+        self.fitted = Some(columns);
+        self
+    }
+
+    /// How wide column `c` is.
+    pub(super) fn width_of(&self, c: usize) -> f32 {
+        self.fitted.as_ref().map_or(self.width, |f| f.width(c))
+    }
+
+    /// `words` as column `c` shows them.
+    pub(super) fn shown_in(&self, c: usize, words: &str) -> String {
+        self.fitted
+            .as_ref()
+            .map_or_else(|| words.to_owned(), |f| f.words(c, words, false))
     }
 
     /// The variant `headless`: no head row (the cells say themselves what they are, as the tiles of a tile grid do).

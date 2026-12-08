@@ -14,7 +14,7 @@ use fs_components_core::row_commands::ChoosingRows;
 
 use super::{Grid, Row};
 use crate::marked::Marked;
-use crate::rows_form::{column_width, columns_and_cells};
+use crate::rows_form::{columns_and_cells, rows_room};
 
 /// The widget this view is (`widget` of the block `grid`).
 pub const WIDGET: &str = "Grid";
@@ -35,9 +35,11 @@ impl BlincFormView for View {
 fn make(input: &FormInput, ctx: &DrawCtx) -> Grid {
     let (cols, rows) = columns_and_cells(input, ctx);
     let rows: Vec<Row> = rows.into_iter().map(|(k, c)| Row::new(k, c)).collect();
+    let marks = Marked::of(input, ctx);
     Grid::new(cols, &rows)
         .id("rows")
-        .cells(Arc::new(Marked::of(input, ctx)))
+        .lead_room(marks.lead())
+        .cells(Arc::new(marks))
         .rows_of(Arc::new(ChoosingRows::in_window(ctx)))
 }
 
@@ -64,7 +66,7 @@ impl BlincMounted for MountedGrid {
         let count = grid.column_count();
         div()
             .w(width)
-            .child(grid.column_width(column_width(width, count)).build())
+            .child(grid.fitted_to(rows_room(width, count)).build())
     }
 }
 

@@ -10,6 +10,7 @@ use fs_components_core::form_read::FormInput;
 use fs_components_core::form_view::prelude::*;
 
 use crate::grid::{CellAt, CellView};
+use crate::list_view::FIRST_CELL_MARK_ROOM;
 
 /// The key of the column of the channel `label`.
 pub(crate) const LABEL: &str = "label";
@@ -30,6 +31,15 @@ impl Marked {
                 })
                 .collect(),
         )
+    }
+
+    /// What the label column keeps free for the marks (`0` where no record has one).
+    pub(crate) fn lead(&self) -> f32 {
+        if self.0.is_empty() {
+            0.0
+        } else {
+            FIRST_CELL_MARK_ROOM
+        }
     }
 
     /// The mark of the record `row`.

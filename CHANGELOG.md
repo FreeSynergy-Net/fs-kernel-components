@@ -4,6 +4,11 @@ Version = tag.
 
 ## Unreleased
 
+## 0.5.3
+
+- **`table` and `grid` of the form `rows`:** a column is as wide as its words ask for (automatic table layout of CSS 2.1 §17.5.2.2) instead of the same share for all. No word is broken in the middle any more; where even the longest words do not all fit, the wide columns end their word in an ellipsis. No API change. Written with AI help, Claude Sonnet 5.5.
+- Auf Deutsch: In Tabellen werden Woerter nicht mehr mitten durchgebrochen; breite Spalten bekommen mehr Platz, was gar nicht passt, endet mit "...". Mit KI-Hilfe geschrieben, Claude Sonnet 5.5.
+
 ## 0.5.2
 
 - **icon names and icon sets, additive (CUT-icons-styles-data IC-1, contract only):** `fs-components-styles` has the name object `IconName` (parsed once, catalog form `icon.document-save`), the port `Icons` with the answers `IconLookup::Found`/`Missing`, and the kit `icons_kit` (feature `conformance`). The theme folder (`fs_components_core::icon_theme::IconTheme`) implements it. `fs_components_core::icon_named::IconName` stays as the same path; `IconName::new` now refuses a text that is no icon name (compile error in a `const`). Nothing draws through the port yet; no enum or drawing is moved. Written with AI help, Claude Sonnet 5.5. `IconName::shorter` gives the next shorter name of a fallback; the kit is `check(set, held, narrower, absent)`.

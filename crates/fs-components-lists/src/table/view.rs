@@ -8,7 +8,9 @@ use blinc_layout::div::{Div, div};
 use blinc_layout::prelude::text;
 
 use crate::Element;
+use crate::fit::Columns;
 use crate::grid::Column;
+use crate::list_view::FIRST_CELL_MARK_ROOM;
 use crate::live::Live;
 use fs_components_core::actor_mark::Mark;
 use fs_components_core::actor_mark::beside;
@@ -38,6 +40,7 @@ pub struct Table {
     width: f32,
     records: Option<Records>,
     marks: Vec<Option<Mark>>,
+    fitted: Option<Columns>,
 }
 
 impl Table {
@@ -54,6 +57,7 @@ impl Table {
             width: COLUMN_WIDTH,
             records: None,
             marks: Vec::new(),
+            fitted: None,
         }
     }
 
@@ -105,6 +109,23 @@ impl Table {
     pub fn marked(mut self, marks: Vec<Option<Mark>>) -> Self {
         self.marks = marks;
         self
+    }
+
+    /// Columns as wide as their words ask for, together `room` pixels (instead of one width for all).
+    pub(crate) fn fitted_to(mut self, room: f32) -> Self {
+        let marked = self.marks.iter().any(Option::is_some);
+        let lead = if marked { FIRST_CELL_MARK_ROOM } else { 0.0 };
+        let heads = self.cols.iter().map(|c| c.label.as_str());
+        let rows: Vec<&[String]> = self.rows.iter().map(Vec::as_slice).collect();
+        self.fitted = Some(Columns::of(heads, &rows, lead, room));
+        self
+    }
+
+    /// `words` as column `c` shows them.
+    fn shown(&self, c: usize, words: &str, marked: bool) -> String {
+        self.fitted
+            .as_ref()
+            .map_or_else(|| words.to_owned(), |f| f.words(c, words, marked))
     }
 
     /// Row `row` as a record, when the table was given records.
@@ -190,7 +211,10 @@ impl Table {
                     .and_then(Option::as_ref)
                     .filter(|_| c == 0);
                 row = row.child(match mark {
-                    Some(mark) => self.frame(id, role, c).child(beside(words, class, mark)),
+                    Some(mark) => {
+                        let words = self.shown(c, words, true);
+                        self.frame(id, role, c).child(beside(&words, class, mark))
+                    }
                     None => self.cell(id, words, role, class, c),
                 });
             }
@@ -201,7 +225,7 @@ impl Table {
 
     fn cell(&self, id: String, words: &str, role: &str, text_class: &str, c: usize) -> Div {
         self.frame(id, role, c)
-            .child(text(words.to_owned()).class(text_class))
+            .child(text(self.shown(c, words, false)).class(text_class))
     }
 
     /// The empty cell `c`.
@@ -210,7 +234,7 @@ impl Table {
             .id(id)
             .class("fs-table-cell")
             .attr("role", role)
-            .w(self.width);
+            .w(self.fitted.as_ref().map_or(self.width, |f| f.width(c)));
         if self.of.is_some() {
             cell = cell.attr("aria-colindex", (c + 1).to_string());
         }
