@@ -2,7 +2,7 @@
 
 Erzeugt aus `contract/blocks/*.toml` mit `contract/render`. Nicht von Hand ändern.
 
-Vertragsversion: **0.13.0**
+Vertragsversion: **0.14.0**
 
 ## Allgemeine Bausteine (69)
 
@@ -67,7 +67,7 @@ Vertragsversion: **0.13.0**
 | `tab` | aria `tab` | `root`, `label`, `close` | `selected`, `hover`, `focus`, `current`, `disabled` | keine | Ein Reiter einer Reiterleiste (Datei-Reiter, Ansichtswechsel, Filter, der umschaltet). |
 | `table` | aria `table` | `root`, `caption`, `head`, `row`, `cell`, `rowhead` | `hover`, `selected` | keine | Feste Zeilen und Spalten zum Lesen (Tabelle im Text, Tabelle von Paketen). |
 | `tablist` | aria `tablist` | `root`, `row`, `panel` | `default`, `busy`, `focus` | `vertical` | Die Reihe der Reiter samt Zubehör (das Panel zeigt das Frontend). |
-| `tabs` | eigener Name | `root`, `list`, `tab`, `panel` | `default`, `focus` | keine | Ein Rahmen, der von mehreren Reitern jeweils einen zeigt; der aktive Reiter ist eine Einstellung, die Person darf die Reiter umordnen. |
+| `tabs` | eigener Name | `root`, `list`, `tab`, `panel`, `names` | `default`, `focus` | keine | Ein Rahmen, der von mehreren benannten Kindern jeweils eines zeigt (als Reiter, wenn nichts anderes gesagt ist). Die Namen kommen von den Kindern selbst oder von den Einträgen des Kinds `names`; wo die Namen stehen und welche Darstellung sie zeichnet, sind Einstellungen; die Person darf die Reiter umordnen. |
 | `tag` | open-ui `tag` | `root`, `label`, `close` | `default`, `selected`, `hover`, `disabled` | `neutral`, `accent`, `success`, `warning`, `danger` | Eine kleine beschriftete Pille: Filter, Aufgaben-Label, Markierung. Der Ton ist die Variante. |
 | `text` | open-ui `text` | `run` | `default` | `caps`, `caps-dim`, `mono`, `sub`, `quiet`, `ok`, `warning`, `info`, `error`, `title`, `strong` | Schriftstile für Fließtext und Beschriftungen (Versalien, Mono, gedimmt); die Variante ist der Stil. |
 | `textbox` | aria `textbox` | `root`, `label`, `input`, `display`, `hint`, `error`, `suggestion` | `focus`, `disabled`, `readonly`, `invalid`, `required` | `compact`, `multiline` | Eine Zeile oder Fläche für Text mit Beschriftung, Hinweis und Vorschlägen (Open UI: Text Input). |

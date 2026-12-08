@@ -8,6 +8,8 @@ Version = tag.
 - Auf Deutsch (drag-opaque): Die gezogene Karte ist deckend; Spalte und Text darunter scheinen nicht mehr durch. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 - **drag-opaque, `fs-components-widgets`, additive:** NEW `Select::fit(room)`; a select takes the width of its place (the form view hands it on), 260 px at most, instead of a fixed 260 px that was cut in a narrow side column. The width left the style sheet of the block. Written with AI help (Claude Sonnet 5.5, worker).
 - Auf Deutsch (select-Breite): Die Auswahl ist so breit wie ihr Platz (hoechstens 260 px) und wird in der schmalen linken Spalte nicht mehr abgeschnitten. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
+- **tabs-frame TF-C1 (branch `unreviewed/tabs-frame`), contract 0.14.0, additive:** the frame `tabs` gets the place `names` (0..1, a form) and the attributes `from`, `position`, `look` (all three words of the vocabulary). Nothing is drawn by this step. Written with AI help (Claude Sonnet 5.5, worker).
+- Auf Deutsch (TF-C1): Der Rahmen `tabs` hat den Platz `names` und die Einstellungen `from`, `position`, `look`; Vertrag 0.14.0. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 
 ## 0.3.0
 
