@@ -4,6 +4,14 @@ Version = tag.
 
 ## Unreleased
 
+## 0.6.1
+
+- **fs-settings: setting declarations name text objects (SN-7), additive:** `catalog/settings.toml` takes `label`, `about`, `choice-texts` and `choice-prefix`; `Declaration::named`, `label_text`, `about_text` and `choice_texts` give a `SettingText`, which reads the text object and falls back to the derived key in the words of the declaring package; `SettingsAnswer::catalog`. The names, descriptions and choices of the `fs.shell.*` and `fs.look.*` settings are text objects (`catalog/texts.as2.json`, English and German, `add_setting_texts`); `TEXT_EN`/`TEXT_DE` still answer the derived keys, written from those objects by `build.rs`. `fs.look.scheme` is declared in the data file. `fs.time.zone`, `fs.mcp.enabled`, the error sentences and the group names are as before.
+- **fs-components-words, additive:** `add_texts` adds a text file to a set, so the one shared set holds the shared words and what packages bring.
+- **fs-components-styles, additive:** each built-in style folder has `texts.as2.json` with the `style.<name>` its descriptor names; `add_style_texts`.
+- Written with AI help, Claude Sonnet 5.5.
+- Auf Deutsch: Die Namen der Einstellungen, ihrer Auswahlen und der fünf Stile stehen jetzt als Textobjekte da, deutsch und englisch. Noch zeigt sie kein Bildschirm. Mit KI-Hilfe geschrieben, Claude Sonnet 5.5.
+
 ## 0.6.0
 
 - `table` of the form `rows` no longer keeps a closed panel alive: the redraw closure holds the context and the records weakly (found by the forms tests; written with AI help).

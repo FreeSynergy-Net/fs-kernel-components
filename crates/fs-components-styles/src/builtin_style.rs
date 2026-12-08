@@ -5,6 +5,8 @@
 
 use std::sync::OnceLock;
 
+use fs_components_words::{CommonTexts, Templates, TextsError, add_texts};
+
 use crate::style::{Style, StyleId};
 use crate::styles;
 
@@ -13,6 +15,8 @@ pub(crate) struct BuiltinStyle {
     pub(crate) id: StyleId,
     /// The text of its `theme.toml`.
     descriptor: &'static str,
+    /// The text object its descriptor names (`texts.as2.json` beside it).
+    texts: &'static str,
     build: fn() -> Style,
 }
 
@@ -24,26 +28,31 @@ pub(crate) const BUILTINS: [BuiltinStyle; COUNT] = [
     BuiltinStyle {
         id: StyleId::Admin,
         descriptor: include_str!("../themes/styles/admin/theme.toml"),
+        texts: include_str!("../themes/styles/admin/texts.as2.json"),
         build: admin,
     },
     BuiltinStyle {
         id: StyleId::Simple,
         descriptor: include_str!("../themes/styles/simple/theme.toml"),
+        texts: include_str!("../themes/styles/simple/texts.as2.json"),
         build: styles::simple::build,
     },
     BuiltinStyle {
         id: StyleId::Apple,
         descriptor: include_str!("../themes/styles/apple/theme.toml"),
+        texts: include_str!("../themes/styles/apple/texts.as2.json"),
         build: styles::apple::build,
     },
     BuiltinStyle {
         id: StyleId::Windows,
         descriptor: include_str!("../themes/styles/windows/theme.toml"),
+        texts: include_str!("../themes/styles/windows/texts.as2.json"),
         build: styles::windows::build,
     },
     BuiltinStyle {
         id: StyleId::Craft,
         descriptor: include_str!("../themes/styles/craft/theme.toml"),
+        texts: include_str!("../themes/styles/craft/texts.as2.json"),
         build: styles::craft::build,
     },
 ];
@@ -76,6 +85,16 @@ pub(crate) fn name(id: StyleId) -> &'static str {
         })
     });
     &names[at(id)]
+}
+
+/// Puts the names of the built-in styles (`style.<name>`, the `text` of their descriptors) into `set`.
+///
+/// # Errors
+/// [`TextsError`]: a name is in `set` already.
+pub fn add_style_texts(set: &mut CommonTexts) -> Result<(), TextsError> {
+    BUILTINS
+        .iter()
+        .try_for_each(|b| add_texts(set, b.texts, &Templates))
 }
 
 /// The built style.

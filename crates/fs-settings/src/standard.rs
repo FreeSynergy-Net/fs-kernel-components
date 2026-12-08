@@ -3,7 +3,7 @@
 //! More (contrast, font, motion, sound; ADR 0074, ADR 0097 decision 2 "Darstellung") follow as further declarations of
 //! their own blocks, not here (draft §9).
 //!
-//! The settings are data (`catalog/settings.toml`); only `fs.look.scheme` and `fs.time.zone` are still written here.
+//! The settings are data (`catalog/settings.toml`); only `fs.time.zone` is still written here.
 //!
 //! Pattern: Strategy ([`Declares`], [`ChoiceSource`]) with the lists passed in: the shell knows which styles are installed
 //! (fs-components-styles `StyleName::all` over its `ThemeRegistry`), this crate does not.
@@ -161,14 +161,7 @@ impl Declares for ShellSettings {
         Ok(vec![
             take(LANGUAGE)?,
             take(STYLE)?,
-            Declaration::new(
-                Self::key(SCHEME)?,
-                Kind::Choice {
-                    keys: vec!["light".to_owned(), "dark".to_owned()],
-                },
-                Value::Choice("light".to_owned()),
-                GroupId::new("look")?,
-            ),
+            take(SCHEME)?,
             take(FRONTEND)?,
             take(REFRESH)?,
             take(WEEK_START)?,

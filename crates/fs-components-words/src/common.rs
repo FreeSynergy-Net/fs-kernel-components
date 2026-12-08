@@ -111,16 +111,29 @@ impl Entry {
 /// # Errors
 /// [`TextsError`]: not such a file, an entry that breaks a rule, or a name given twice.
 pub fn read_texts(file: &str, patterns: &dyn Patterns) -> Result<CommonTexts, TextsError> {
+    let mut texts = CommonTexts::default();
+    add_texts(&mut texts, file, patterns)?;
+    Ok(texts)
+}
+
+/// Adds the text objects of such a file to `texts`: the one shared set holds the shared words and what packages bring.
+///
+/// # Errors
+/// As [`read_texts`]; the entries before the refused one are in `texts` already.
+pub fn add_texts(
+    texts: &mut CommonTexts,
+    file: &str,
+    patterns: &dyn Patterns,
+) -> Result<(), TextsError> {
     let collection: Collection =
         serde_json::from_str(file).map_err(|e| TextsError::at("file", e))?;
-    let mut texts = CommonTexts::default();
     for entry in collection.items {
         let message = entry.message(patterns)?;
         texts
             .add(message)
             .map_err(|taken| TextsError::at(taken.0.as_str(), "given twice"))?;
     }
-    Ok(texts)
+    Ok(())
 }
 
 /// The shared words of FreeSynergy. A host puts them into its surroundings once:
