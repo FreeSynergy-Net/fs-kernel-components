@@ -15,11 +15,10 @@ use blinc_layout::div::{Div, div};
 use fs_components_core::form_read::FormInput;
 use fs_components_core::form_view::prelude::*;
 use fs_components_core::page_scope::{NoScope, PageScope};
-use fs_components_core::states::Load;
 
 use super::form_create::{can_create, entries_of, open};
-use super::{AFTER_REMOVAL_DEFAULT, AT_START_DEFAULT, Labels, Props, Select, Wait};
-use super::{after_removal_named, at_start_named};
+use super::from_rows::{choice_of, wait_of};
+use super::{Labels, Props, Select, Wait};
 
 /// The widget this view is (`widget` of the block `select`).
 pub const WIDGET: &str = "Select";
@@ -77,7 +76,6 @@ impl Held {
         scope: &Arc<dyn PageScope>,
         started: bool,
     ) -> (Select, bool) {
-        let name = ctx.place.options.get("scope").map_or("all", String::as_str);
         let what = said_or((ctx.say)("select.what"), "select.what", "record");
         let props = Props::default()
             .multiple(on(ctx, "multiple"))
@@ -85,25 +83,8 @@ impl Held {
             .suggest(on(ctx, "suggest"));
         let labels = Labels::named(&ctx.locale, &what);
         let offers = can_create(ctx);
-        let word = |name: &str, default: &'static str| {
-            ctx.place
-                .options
-                .get(name)
-                .map_or(default, String::as_str)
-                .to_owned()
-        };
-        let mut select = Select::new(name, &labels, entries_of(input), props)
-            .id("select")
-            .after_removal(after_removal_named(&word(
-                "after-removal",
-                AFTER_REMOVAL_DEFAULT,
-            )))
-            .at_start(at_start_named(&word("at-start", AT_START_DEFAULT)))
-            .waiting(wait_of(input));
-        if started {
-            select.slot().mark_started();
-        }
-        select = select.scope(Arc::clone(scope));
+        let choice = choice_of(input, ctx, scope, props, started);
+        let mut select = Select::over(choice, &labels).id("select");
         if offers {
             let (ctx, scope) = (ctx.clone(), Arc::clone(scope));
             select = select.on_create_with(move |me| open(&ctx, &scope, me, "select-trigger"));
@@ -169,14 +150,5 @@ impl Mounted for MountedSelect {
             };
             drop(old); // signs the old select off from the scope, outside the lock
         }
-    }
-}
-
-/// `input.load` as the select knows it: only Loading and Failed hold the choice; Empty, Partial and Ready are answers.
-fn wait_of(input: &FormInput) -> Wait {
-    match &input.load {
-        Load::Loading => Wait::Loading,
-        Load::Failed(why) => Wait::Failed(why.clone()),
-        _ => Wait::Ready,
     }
 }

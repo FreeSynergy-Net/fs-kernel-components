@@ -1,42 +1,32 @@
 //! The select as an element and its handle.
 //!
-//! Pattern: Observer + Facade — a clonable handle over the pure `State`; the choice goes to the `PageScope` (under the name of the
-//! scope of the source), the listeners are told, `Live` draws the control again. A choice made from outside (the scope changed)
-//! comes back through the listener of the scope.
+//! Pattern: Facade — the dropdown over the choice (`choice.rs`: state, page scope, listeners); this file only draws it.
 
-use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
+use std::sync::{Arc, MutexGuard};
 
 use blinc_layout::div::div;
-use fs_components_core::page_scope::{NoScope, PageScope, Subscription};
+use fs_components_core::page_scope::PageScope;
 
 use super::after_removal::AfterRemoval;
+use super::choice::Choice;
 use super::inner::{Act, Inner, Plain};
 use super::labels::Labels;
 use super::model::{Entry, Props, State, Wait};
 use crate::Element;
-use crate::live::Live;
 use crate::tooltip::Tooltip;
 
-type OnChange = Arc<dyn Fn(&[String]) + Send + Sync>;
 type OnCreate = Arc<dyn Fn(&Select) + Send + Sync>;
 
 /// A select. Clones share the state, the scope and the callbacks.
 #[derive(Clone)]
 pub struct Select {
     id: String,
-    scope_name: String,
     labels: Labels,
-    state: Arc<Mutex<State>>,
-    scope: Arc<dyn PageScope>,
+    choice: Choice,
     inner: Arc<dyn Inner>,
     /// The pixels the place gives; `None`: the place did not say.
     room: Option<f32>,
-    live: Live,
-    on_change: Option<OnChange>,
     on_create: Option<OnCreate>,
-    /// Signs this select off from the scope when the last clone is gone (the listener holds only a weak reference).
-    #[allow(dead_code, reason = "held for its Drop: it signs the listener off")]
-    hearing: Option<Arc<Subscription>>,
 }
 
 impl Select {
@@ -45,16 +35,23 @@ impl Select {
     pub fn new(scope_name: &str, labels: &Labels, entries: Vec<Entry>, props: Props) -> Self {
         Self {
             id: "select".to_owned(),
-            scope_name: scope_name.to_owned(),
             labels: labels.clone(),
-            state: Arc::new(Mutex::new(State::new(entries, props))),
-            scope: Arc::new(NoScope),
+            choice: Choice::new(scope_name, entries, props),
             inner: Arc::new(Plain::new()),
             room: None,
-            live: Live::new(),
-            on_change: None,
             on_create: None,
-            hearing: None,
+        }
+    }
+
+    /// A select over a choice that is already made (and tied to its scope).
+    pub(super) fn over(choice: Choice, labels: &Labels) -> Self {
+        Self {
+            id: "select".to_owned(),
+            labels: labels.clone(),
+            choice,
+            inner: Arc::new(Plain::new()),
+            room: None,
+            on_create: None,
         }
     }
 
@@ -71,37 +68,7 @@ impl Select {
     /// Set [`Self::after_removal`] and [`Self::at_start`] first. The scope's listener keeps this select in step.
     #[must_use]
     pub fn scope(mut self, scope: Arc<dyn PageScope>) -> Self {
-        let (name, state, live) = (
-            self.scope_name.clone(),
-            Arc::downgrade(&self.state),
-            self.live,
-        );
-        self.hearing = Some(Arc::new(scope.listen(Arc::new(move |changed, iri| {
-            if changed == name
-                && let Some(state) = state.upgrade()
-            {
-                follow(&state, live, iri);
-            }
-        }))));
-        self.scope = scope;
-        let held = self.scope.chosen(&self.scope_name);
-        let (mine, settled) = {
-            let mut s = self.slot();
-            if let Some(iri) = held.as_deref()
-                && !s.props().multiple
-                && !s.choose(iri)
-            {
-                s.lost(iri); // a scope on a record that is no option (any more): the way after removal
-            }
-            s.begin(held.as_deref());
-            (
-                s.chosen_one(),
-                !s.props().multiple && *s.wait() == Wait::Ready,
-            )
-        };
-        if settled && mine != self.scope.chosen(&self.scope_name) {
-            self.report();
-        }
+        self.choice.attach(scope);
         self
     }
 
@@ -130,7 +97,7 @@ impl Select {
     /// Call `handler` with the chosen IRIs after every change by the person.
     #[must_use]
     pub fn on_change(mut self, handler: impl Fn(&[String]) + Send + Sync + 'static) -> Self {
-        self.on_change = Some(Arc::new(handler));
+        self.choice.set_on_change(Arc::new(handler));
         self
     }
 
@@ -150,7 +117,7 @@ impl Select {
     }
 
     pub(super) fn slot(&self) -> MutexGuard<'_, State> {
-        self.state.lock().unwrap_or_else(PoisonError::into_inner)
+        self.choice.slot()
     }
 
     /// The chosen IRIs now.
@@ -165,31 +132,18 @@ impl Select {
 
     /// New options after the source changed (for instance a record was created: it is chosen with [`Self::choose`]).
     pub fn set_entries(&self, entries: Vec<Entry>) {
-        let held = self.scope.chosen(&self.scope_name);
-        {
-            let mut s = self.slot();
-            s.set_wait(Wait::Ready);
-            s.set_entries(entries);
-            s.begin(held.as_deref());
-        }
-        self.report();
-        self.live.refresh_now();
+        self.choice.set_entries(entries);
     }
 
     /// Choose a record from the program (also the one just created); false when it is no option.
     pub fn choose(&self, iri: &str) -> bool {
-        let done = self.slot().choose(iri);
-        if done {
-            self.changed();
-        }
-        done
+        self.choice.choose(iri)
     }
 
     /// How far the reading of the source is (`input.load`). While it is on its way or failed, the options and the choice stay as
     /// they are and the scope is not told; with no option yet nothing is offered to create. Ready again: [`Self::set_entries`].
     pub fn set_wait(&self, wait: Wait) {
-        self.slot().set_wait(wait);
-        self.live.refresh_now();
+        self.choice.set_wait(wait);
     }
 
     /// Like [`Self::set_wait`], for a select that is built waiting.
@@ -199,44 +153,18 @@ impl Select {
         self
     }
 
-    fn report(&self) {
-        let s = self.slot();
-        if !s.props().multiple {
-            let one = s.chosen_one();
-            drop(s);
-            self.scope.choose(&self.scope_name, one.as_deref());
-        }
-    }
-
-    fn changed(&self) {
-        self.report();
-        self.live.refresh_now();
-        if let Some(handler) = &self.on_change {
-            handler(&self.chosen());
-        }
-    }
-
     fn act(&self) -> Act {
-        let (pick, tick, typed) = (self.clone(), self.clone(), self.clone());
+        let (pick, tick, typed) = (
+            self.choice.clone(),
+            self.choice.clone(),
+            self.choice.clone(),
+        );
         Act {
             pick: Arc::new(move |iri| {
                 pick.choose(iri);
             }),
-            tick: Arc::new(move |iri| {
-                let done = tick.slot().toggle(iri);
-                if done {
-                    tick.changed();
-                }
-            }),
-            typed: Arc::new(move |now| {
-                let hit = typed.slot().type_text(now);
-                if hit.is_some() {
-                    typed.report();
-                    if let Some(handler) = &typed.on_change {
-                        handler(&typed.chosen());
-                    }
-                }
-            }),
+            tick: Arc::new(move |iri| tick.toggle(iri)),
+            typed: Arc::new(move |now| typed.type_text(now)),
             create: self.on_create.clone().map(|handler| {
                 let me = self.clone();
                 Arc::new(move || handler(&me)) as Arc<dyn Fn() + Send + Sync>
@@ -276,24 +204,6 @@ impl Select {
     /// The control, to place in a layout.
     pub fn build(&self) -> impl Element + use<> {
         let me = self.clone();
-        self.live.region("select", move || me.control())
-    }
-}
-
-/// The scope changed from outside: take the choice over (not with `multiple`), draw again when it changed.
-fn follow(state: &Mutex<State>, live: Live, iri: Option<&str>) {
-    let done = {
-        let mut s = state.lock().unwrap_or_else(PoisonError::into_inner);
-        if s.props().multiple {
-            false
-        } else {
-            match iri {
-                Some(iri) => s.choose(iri),
-                None => s.clear(),
-            }
-        }
-    };
-    if done {
-        live.refresh_now();
+        self.choice.live().region("select", move || me.control())
     }
 }
