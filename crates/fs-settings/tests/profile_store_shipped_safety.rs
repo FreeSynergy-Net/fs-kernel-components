@@ -106,10 +106,10 @@ async fn security_shipped_wins_over_an_older_stored_record() {
     let offered = w.store.offered("run").await.unwrap();
     assert_eq!(offered.stored.len(), 0);
     assert_eq!(offered.reports[0].cause, ReportCause::Shadowed);
-    for n in ["sealed", "Sealed"] {
-        let permit = w.store.permit(&name(n)).await.unwrap();
-        assert!(permit.lists("capture.read") && !permit.lists("task.delete"));
-    }
+    assert!(ProfileRef::named("Sealed").is_err());
+    let permit = w.store.permit(&name("sealed")).await.unwrap();
+    assert!(permit.lists("capture.read") && !permit.lists("task.delete"));
+    assert_eq!(w.store.profile("run", "Sealed").await.unwrap(), sealed());
     w.store
         .rename(&person(), "run", "Sealed", "kept")
         .await
@@ -186,6 +186,7 @@ async fn security_the_run_subject_refuses_what_it_does_not_understand() {
         run(" padded", &[]),
         run(&"x".repeat(65), &[]),
         run("line\nbreak", &[]),
+        run("Mine", &[]),
     ];
     for node in bad {
         let refused = w.store.create(&person(), "run", node.clone()).await;
