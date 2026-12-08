@@ -4,6 +4,9 @@ Version = tag.
 
 ## Unreleased
 
+- **number-steps (branch `unreviewed/number-steps`), `fs-components-fields` + `fs-components-form` + `fs-components-app` + `fs-components-styles`:** a number field has up and down arrows beside it, and Up and Down in the field count too, inside the declared range. NEW trait `Counting` (one object per kind of number), `Steps` (min, max, step), `FieldInput::steps`, `FieldInput::number` (a number that may have a fraction), `AskField::step`, `Glyph::ChevronUp`. CHANGED: an `AskKind::Number` field of a dialog is this number field instead of a plain line; `field_groups::Words::not_number` is gone (the fields say it themselves). Written with AI help (Claude Sonnet 5.5, worker).
+- Auf Deutsch (number-steps): Zahlenfelder haben Pfeile hoch und runter, auch die Pfeiltasten zaehlen, innerhalb von Minimum und Maximum; Tippen bleibt moeglich und wird geprueft. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
+
 - **drag-opaque (branch `unreviewed/drag-opaque`), `fs-components-widgets`:** the carried card (`card::layer::ghost`) is opaque: no `opacity` on `.fs-card-ghost`, and a layer of its own so that text under it is not drawn over it. Written with AI help (Claude Sonnet 5.5, worker).
 - Auf Deutsch (drag-opaque): Die gezogene Karte ist deckend; Spalte und Text darunter scheinen nicht mehr durch. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 - **drag-opaque, `fs-components-widgets`, additive:** NEW `Select::fit(room)`; a select takes the width of its place (the form view hands it on), 260 px at most, instead of a fixed 260 px that was cut in a narrow side column. The width left the style sheet of the block. Written with AI help (Claude Sonnet 5.5, worker).

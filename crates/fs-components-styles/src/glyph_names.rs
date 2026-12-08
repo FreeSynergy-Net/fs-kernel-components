@@ -132,6 +132,11 @@ const NAMES: &[(Glyph, &str, IconContext)] = &[
         IconContext::Actions,
     ),
     (
+        Glyph::ChevronUp,
+        "freesynergy-chevron-up",
+        IconContext::Actions,
+    ),
+    (
         Glyph::Settings,
         "preferences-system",
         IconContext::Categories,

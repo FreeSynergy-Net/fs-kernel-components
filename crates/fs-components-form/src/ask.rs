@@ -87,6 +87,9 @@ pub struct AskField {
     pub min: Option<f64>,
     /// The greatest value or the greatest length; `None` = no bound.
     pub max: Option<f64>,
+    /// How far one step of a number field goes (its arrows and arrow keys); `None` = 1. JSON Schema `multipleOf` is NOT meant: a
+    /// typed value between two steps is allowed.
+    pub step: Option<f64>,
     /// `Some` = drawn but not writable, the reason is said (JSON Schema `readOnly`).
     pub locked: Option<WriteRefused>,
     /// `context-bound`: the name of the scope (`boards`, `calendars`) whose chosen record is this parameter's value; `None` = a
@@ -119,6 +122,7 @@ impl AskField {
             default: Vec::new(),
             min: None,
             max: None,
+            step: None,
             locked: None,
             context: None,
             hidden: false,

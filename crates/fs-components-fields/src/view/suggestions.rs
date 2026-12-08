@@ -18,7 +18,7 @@ const LIMIT: usize = 5;
 pub(super) fn hint(on: &Arc<Inner>) -> Div {
     let s = on.look.style;
     let pal = on.look.palette();
-    let field = on.kind.field();
+    let field = on.field;
     let parts = on.parts();
     let mut column = div().flex_col().gap_px(s.spacing.xs).w_full();
     let problem = field

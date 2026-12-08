@@ -6,12 +6,11 @@ use std::sync::atomic::Ordering;
 
 use super::input::Inner;
 use crate::field::Entry;
-use crate::kinds::stepped;
 
 impl Inner {
     /// How many parts the input has.
     pub(super) fn count(&self) -> usize {
-        if self.kind.field().entry() == Entry::Switch {
+        if self.field.entry() == Entry::Switch {
             return 1;
         }
         self.refs.len().max(self.area_refs.len())
@@ -19,7 +18,7 @@ impl Inner {
 
     /// Put `text` into part `j`, as the person would have typed it.
     pub(super) fn set_part(&self, j: usize, text: &str) {
-        if self.kind.field().entry() == Entry::Switch {
+        if self.field.entry() == Entry::Switch {
             let mut flag = self
                 .flag
                 .lock()
@@ -35,7 +34,7 @@ impl Inner {
 
     /// Keep the aside of `part` for part `j`; gives what goes into the field.
     pub(super) fn keep_aside(&self, j: usize, part: &str) -> String {
-        let (typed, aside) = self.kind.field().aside(j, part);
+        let (typed, aside) = self.field.aside(j, part);
         if let Some(slot) = self
             .asides
             .lock()
@@ -49,7 +48,7 @@ impl Inner {
 
     /// What belongs to part `j` besides `typed`: nothing when nothing is typed or the person typed their own.
     pub(super) fn aside_of(&self, j: usize, typed: &str) -> String {
-        if typed.trim().is_empty() || !self.kind.field().aside(j, typed).1.is_empty() {
+        if typed.trim().is_empty() || !self.field.aside(j, typed).1.is_empty() {
             return String::new();
         }
         self.asides
@@ -62,7 +61,7 @@ impl Inner {
 
     /// The keyboard to part `j`.
     pub(super) fn focus_part(&self, j: usize) {
-        if self.kind.field().entry() == Entry::Switch {
+        if self.field.entry() == Entry::Switch {
             return;
         }
         match self.area_refs.get(j) {
@@ -72,7 +71,7 @@ impl Inner {
     }
 
     pub(super) fn parts(&self) -> Vec<String> {
-        if self.kind.field().entry() == Entry::Switch {
+        if self.field.entry() == Entry::Switch {
             return vec![
                 self.flag
                     .lock()
@@ -109,7 +108,7 @@ impl Inner {
     /// Part `i` changed: spread a whole that was typed into it, remember it, ask the question
     /// again, tell the owner.
     pub(super) fn changed(&self, i: usize) {
-        let field = self.kind.field();
+        let field = self.field;
         let typed = self.parts();
         let settled = field.settle(&typed);
         for (j, part) in settled.iter().enumerate().take(self.count()) {
@@ -135,10 +134,13 @@ impl Inner {
         }
     }
 
-    /// The person moved the number in part `i` by `delta` steps (the arrow keys): the typed text is the start, nothing typed
-    /// starts at 0; text that is not a number is left as it is.
-    pub(super) fn step(&self, i: usize, signed: bool, delta: i32) {
-        if let Some(next) = stepped(signed, &self.parts()[i], delta) {
+    /// The person moved the number in part `i` by `delta` steps (the arrow keys, the arrows): the typed text is the start,
+    /// nothing typed starts at 0; text that is not a number is left as it is.
+    pub(super) fn step(&self, i: usize, delta: i32) {
+        let Some(counting) = self.field.counting() else {
+            return;
+        };
+        if let Some(next) = counting.stepped(&self.parts()[i], delta, &self.steps) {
             self.set_part(i, &next);
             self.changed(i);
         }

@@ -60,6 +60,7 @@ hint.name.given2 = Further given names
 hint.name.surname = Surname
 hint.name.generation = Suffix
 hint.integer.number = Number
+hint.number.number = Number
 hint.whole.number = Number
 hint.phone.country = +Code
 hint.phone.number = Number

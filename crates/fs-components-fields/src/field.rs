@@ -8,6 +8,7 @@
 
 use fs_components_styles::Glyph;
 
+use crate::count::Counting;
 use crate::problem::Problem;
 
 /// One part of a value (the local part of an address, the day of a date).
@@ -56,6 +57,11 @@ pub trait BasicField: Send + Sync {
         } else {
             Entry::Text
         }
+    }
+
+    /// How the type is counted in steps (a number); `None`: it is not.
+    fn counting(&self) -> Option<&'static dyn Counting> {
+        None
     }
 
     /// The translation key of the words that say the value (`value.flag.true`), if it is a word and not text; `None`: show

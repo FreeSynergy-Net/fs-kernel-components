@@ -22,8 +22,6 @@ pub struct Words {
     pub cancel: String,
     /// A required field is empty.
     pub required: String,
-    /// A number field holds no number.
-    pub not_number: String,
     /// Button: one more value of a field that repeats.
     pub add: String,
     /// Button: take one value of a repeating field away.
@@ -53,7 +51,6 @@ impl Localized for Words {
             delete: t.plain("ask-delete"),
             cancel: t.plain("ask-cancel"),
             required: t.plain("ask-required"),
-            not_number: t.plain("ask-not-number"),
             add: t.plain("ask-add"),
             remove: t.plain("ask-remove"),
             choose: t.plain("ask-choose"),

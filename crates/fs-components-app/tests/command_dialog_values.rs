@@ -127,7 +127,7 @@ fn a_number_that_is_no_number_is_refused_at_its_field() {
         confirm: None,
     };
     let mut r = rig(ask, StyleId::Admin, false, SIZE);
-    r.type_into("ask-f-size-0", "abc");
+    r.type_into("ask-f-size-0-number", "abc");
     r.h.click("ask-ok");
     assert!(r.submitted().is_empty() && r.h.has("ask-f-size-problem"));
 }

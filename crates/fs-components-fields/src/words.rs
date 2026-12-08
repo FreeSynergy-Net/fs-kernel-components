@@ -8,7 +8,8 @@ use std::collections::BTreeMap;
 use fs_components_mf2::{Mf2Texts, Source, language_files};
 use fs_components_words::{Locale, Localized};
 
-use crate::{Entry, Kind, Problem, Say};
+use crate::kinds::Decimal;
+use crate::{BasicField, Entry, Kind, Problem, Say};
 
 /// The two language files of the fields; every key of [`FieldWords::keys`] is in both (`tests/own_words.rs`).
 pub const TEXTS: &[Source] = language_files!("texts/en.mf2", "texts/de.mf2");
@@ -27,11 +28,12 @@ pub struct FieldWords(BTreeMap<String, String>);
 
 impl FieldWords {
     /// Every key the field components ask [`Say`] for and answer themselves: the problems ([`Problem::KEYS`]), the hint of every
-    /// part of every kind that is typed, the notices and the words of a value.
+    /// part of every kind that is typed (and of [`Decimal`], which has no kind), the notices and the words of a value.
     pub fn keys() -> Vec<String> {
         let hints = Kind::ALL
             .into_iter()
             .map(Kind::field)
+            .chain([&Decimal as &dyn BasicField])
             .filter(|field| field.entry() != Entry::Switch)
             .flat_map(|field| {
                 field
