@@ -1,14 +1,15 @@
 //! The gate every write of a profile goes through.
 //!
 //! Pattern: Template Method - (1) who, on the TARGET (`refuse_profile_write`), before anything is read; (2) the subject's
-//! shipped profiles must be readable; (3) one writer at a time; (4) not a shipped name, not locked, a valid name.
+//! shipped profiles must be readable; (3) one writer at a time; (4) not a shipped name, not locked; (5) what is kept is checked,
+//! its key included (`keep`), so a record with an older name can still be renamed away and deleted.
 
 use std::sync::{MutexGuard, PoisonError};
 
 use fs_interfaces::module::{Context, Refusal};
 use fs_interfaces::object::{Node, refuse_profile_write};
 
-use super::name::{checked, forbidden, same};
+use super::name::{forbidden, same};
 use super::store::{Known, ProfileStore};
 
 /// The right to change the subject now; held until the write is done.
@@ -43,9 +44,8 @@ impl Writing<'_> {
         Ok(all.into_iter().find(|n| same(&n.id, name)))
     }
 
-    /// Whether `name` may be written at all: a name, not a shipped one, not locked by the instance.
+    /// Whether `name` may be written at all: not a shipped one, not locked by the instance.
     pub(super) fn open(&self, name: &str) -> Result<(), Refusal> {
-        checked(name)?;
         if self.known.ships(name) {
             return Err(forbidden(
                 "a shipped profile is read-only: copy it under a new name",
