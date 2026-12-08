@@ -4,6 +4,12 @@ Version = tag.
 
 ## Unreleased
 
+## 0.6.2
+
+- **fs-components-core `Live`: a closed panel is dropped.** Blinc keeps the redraw closure of a live area for the whole process, so every view that held its context or records strongly kept each closed panel alive. `Live::view` and `Live::region` now give Blinc only a weak proxy; the returned element (and its nodes in the window) owns the view. No signature changes; every user of `Live` is fixed at once, and the weak handles of the `table` view are gone. Keep the returned element in the tree: one that is thrown away takes its view with it. Not covered: a node that Blinc patches in place with an element without handlers keeps the old view until the node goes; widgets that call Blinc's `stateful` themselves.
+- **fs-components-widgets `select` of several choices:** now that a closed select is really dropped, its list number is used again; it starts closed with an empty search (before, an open list would come back).
+- Written with AI help, Claude Sonnet 5.5.
+
 ## 0.6.1
 
 - **fs-settings: setting declarations name text objects (SN-7), additive:** `catalog/settings.toml` takes `label`, `about`, `choice-texts` and `choice-prefix`; `Declaration::named`, `label_text`, `about_text` and `choice_texts` give a `SettingText`, which reads the text object and falls back to the derived key in the words of the declaring package; `SettingsAnswer::catalog`. The names, descriptions and choices of the `fs.shell.*` and `fs.look.*` settings are text objects (`catalog/texts.as2.json`, English and German, `add_setting_texts`); `TEXT_EN`/`TEXT_DE` still answer the derived keys, written from those objects by `build.rs`. `fs.look.scheme` is declared in the data file. `fs.time.zone`, `fs.mcp.enabled`, the error sentences and the group names are as before.
