@@ -4,6 +4,13 @@ Version = tag.
 
 ## Unreleased
 
+## 0.5.6
+
+- **real date and time inputs (cut calendar date inputs, release R1):** new crate `fs-components-when`, block `when-input`: the input of the value kinds `date`, `dateTime`, `localDateTime` and `time`. The segments of the field stay as they were; beside them a small month and a list of times. The command dialog and `field-groups` draw `AskKind::Date`, `DateTime` and `Time` with it. New, optional: `Env::dates` (names of weekdays and months; without it ISO forms). A time field now says when its text is no time.
+- **moved, not copied:** the date picker, the time picker, `Day`, `Moment`, `parse_minute`, `bind_keys` and the words of the pickers are in `fs-components-when`. The old paths of `fs-components-calendar-grid` re-export them (use the new crate in new code); `DatePicker` is there an alias with the compact month (`SmallMonth`). `fs-components-app` now depends on `fs-components-calendar-grid` (layers: grid below the shell).
+- Written with AI help, Claude Sonnet 5.5.
+- Auf Deutsch: Datum und Uhrzeit kann man jetzt waehlen (kleiner Monat, Zeitenliste), nicht nur tippen. Mit KI-Hilfe geschrieben, Claude Sonnet 5.5.
+
 ## 0.5.5
 
 - **text objects in `fs-components-words` (cut text objects, TX-2), additive:** the trait `Readable` (`read` answers the sentence and how its language was chosen, `said` is never blank), `Message` (extends `fs_types::TextObject` with `Pattern`s and a note for translators), `Sentence`, `Pattern`, and the shared set `CommonTexts` with `Common` and `Extends`. `Locale::language` and `Chosen::languages` lead to the basic types `Language` and `LanguageChain`; `Locale` and `resolve` stay as they are. `Fallback` is deprecated: it hid the language it used. New dependency of the crate: `fs-types` (needs 0.1.7). No screen shows other words yet. Written with AI help, Claude Sonnet 5.5.
