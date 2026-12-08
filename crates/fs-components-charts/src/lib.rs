@@ -29,6 +29,7 @@ pub mod pointer;
 pub mod scale;
 pub mod scene;
 pub mod spec;
+mod variants;
 pub mod view;
 
 pub use alt::{Table, TextAlternative};

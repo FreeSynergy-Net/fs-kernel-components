@@ -6,22 +6,15 @@
 use crate::data::{Cell, Datum, time::Zone};
 use crate::labels::Labels;
 use crate::scale::format::{iso, plain};
-use crate::spec::{Aggregate, Channel, ChannelDef, FieldType, Spec};
-
-const ORDER: [Channel; 4] = [Channel::X, Channel::Y, Channel::Theta, Channel::Color];
+use crate::spec::{Channel, ChannelDef, FieldType, Spec};
 
 /// The header of the column a channel makes.
 pub fn heading(def: &ChannelDef, l: &Labels) -> String {
     let f = def.field.clone().unwrap_or_default();
-    let t = match def.aggregate {
-        None => return f,
-        Some(Aggregate::Count) => return l.count_title.clone(),
-        Some(Aggregate::Sum) => &l.sum_title,
-        Some(Aggregate::Mean) => &l.mean_title,
-        Some(Aggregate::Min) => &l.min_title,
-        Some(Aggregate::Max) => &l.max_title,
-    };
-    Labels::fill(t, &[("field", &f)])
+    match def.aggregate {
+        None => f,
+        Some(a) => a.object().title(&f, l),
+    }
 }
 
 /// The value of one cell as text.
@@ -39,7 +32,7 @@ pub fn value(cell: &Cell, def: &ChannelDef, zone: Zone, l: &Labels) -> String {
 
 /// `(heading, value)` for each channel the spec uses.
 pub fn pairs(spec: &Spec, d: &Datum, zones: &[Zone; 4], l: &Labels) -> Vec<(String, String)> {
-    ORDER
+    Channel::reading()
         .iter()
         .filter_map(|&c| {
             let def = spec.encoding.get(c)?;

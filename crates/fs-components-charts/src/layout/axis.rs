@@ -11,7 +11,7 @@ use crate::labels::Labels;
 use crate::scale::format::{number, tick_label};
 use crate::scale::timeticks::{pick, ticks as time_ticks};
 use crate::scale::{Band, DomainRule, Linear};
-use crate::spec::{Aggregate, Channel, ChannelDef, FieldType, MarkKind, Title};
+use crate::spec::{Channel, ChannelDef, FieldType, MarkKind, Title};
 
 /// The scale of an axis.
 #[non_exhaustive]
@@ -241,16 +241,7 @@ fn title(def: &ChannelDef, l: &Labels) -> Option<String> {
             let f = def.field.clone().unwrap_or_default();
             Some(match def.aggregate {
                 None => f,
-                Some(Aggregate::Count) => l.count_title.clone(),
-                Some(a) => {
-                    let t = match a {
-                        Aggregate::Sum => &l.sum_title,
-                        Aggregate::Mean => &l.mean_title,
-                        Aggregate::Min => &l.min_title,
-                        _ => &l.max_title,
-                    };
-                    Labels::fill(t, &[("field", &f)])
-                }
+                Some(a) => a.object().title(&f, l),
             })
         }
     }
