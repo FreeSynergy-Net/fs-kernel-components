@@ -13,6 +13,7 @@ use crate::form_write::{FormWrite, Gesture, trigger};
 use crate::key::{Key, KeyEvent};
 use crate::page_scope::{NoScope, PageScope};
 use crate::place_info::PlaceInfo;
+use crate::roving;
 use crate::state::Reason;
 
 word_name!(
@@ -198,12 +199,10 @@ impl Selection {
         let at = current
             .as_ref()
             .and_then(|current| items.iter().position(|item| item == current));
-        let last = items.len().checked_sub(1);
         let to = match key.key {
-            Key::Up | Key::Left => at.map_or(last, |at| at.checked_sub(1)),
-            Key::Down | Key::Right => Some(at.map_or(0, |at| at + 1)),
-            Key::Home => Some(0),
-            Key::End => last,
+            Key::Up | Key::Down | Key::Left | Key::Right | Key::Home | Key::End => {
+                roving::along(items.len(), at, key.key)
+            }
             Key::Enter | Key::Activate => {
                 return current.map_or(Told::Nothing, |item| self.activate(&item));
             }

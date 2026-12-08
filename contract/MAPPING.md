@@ -4,7 +4,7 @@ Generated from `contract/mapping/*.toml` by `contract/render`. Do not edit. Stat
 
 | Origin | mapped | provisional | remove |
 |---|---|---|---|
-| here | 617 | 373 | 65 |
+| here | 619 | 373 | 65 |
 | coming | 0 | 0 | 0 |
 | external | 0 | 45 | 45 |
 
@@ -352,6 +352,8 @@ Test-only names (outside the contract): 58. Exceptions: 28.
 | `fs-tl` | `transfer-list.root` | block | mapped |
 | `fs-tl-row` | `transfer-list.row` | block | mapped |
 | `fs-tl-row-failed` | `transfer-list.row:failed` | block | mapped |
+| `fs-when-readonly` | `when-input.root:readonly` | block | mapped |
+| `fs-when-withheld` | `when-input.root:withheld` | block | mapped |
 | `fs-disc-heading` | `accordion.heading` | general | mapped |
 | `fs-accordion` | `accordion.root` | general | mapped |
 | `fs-actor-mark` | `actor-mark.root` | general | mapped |
