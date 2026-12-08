@@ -9,7 +9,7 @@ use super::painter::{Frame, painter_for};
 use super::preview::{self, PreviewGeo};
 use super::week_numbers;
 use crate::handle::CalendarGrid;
-use crate::layout::{Rect, month_row_height};
+use crate::layout::Rect;
 use crate::model::GridItem;
 use crate::names::weekday_short;
 use crate::state::GridState;
@@ -45,7 +45,7 @@ fn weeks(
     }
     let painter = painter_for(state);
     let head = painter.head_height(&grid.look);
-    let row_h = month_row_height(height, head, painter.min_row(&grid.look));
+    let row_h = painter.row_height(&grid.look, height);
     let col_w = week_numbers::column_width(grid, state);
     let numbers = week_numbers::column(grid, state, col_w, head, row_h);
     div().flex_row().w(width).child(numbers).child(cells(
@@ -67,7 +67,7 @@ fn cells(
     let days = state.days();
     let painter = painter_for(state);
     let head = painter.head_height(&grid.look);
-    let ch = month_row_height(height, head, painter.min_row(&grid.look));
+    let ch = painter.row_height(&grid.look, height);
     let f = Frame {
         grid,
         state,

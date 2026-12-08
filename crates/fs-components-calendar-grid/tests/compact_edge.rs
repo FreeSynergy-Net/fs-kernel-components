@@ -175,3 +175,25 @@ fn today_in_the_last_row_keeps_its_circle_and_its_mark_inside_the_window() {
         );
     }
 }
+
+#[test]
+fn in_a_tall_side_bar_the_small_month_keeps_the_height_of_its_rows() {
+    let _g = serial();
+    for numbers in [false, true] {
+        let bounds = |tree: &blinc_layout::prelude::RenderTree, id: &str| {
+            tree.get_absolute_bounds(tree.query_by_id(id).unwrap())
+                .unwrap()
+        };
+        let low = tree_of(mini(numbers), 200.0, 220.0);
+        let tall = tree_of(mini(numbers), 200.0, 690.0);
+        let (want, got) = (bounds(&low, "cal-cell-35"), bounds(&tall, "cal-cell-35"));
+        assert!(
+            (got.height - want.height).abs() < 0.5 && (got.y - want.y).abs() < 0.5,
+            "the last row stays where it is: {got:?} / {want:?}"
+        );
+        if numbers {
+            let (cell, week) = (bounds(&tall, "cal-cell-35"), bounds(&tall, "cal-week-5"));
+            assert!((week.y - cell.y).abs() < 0.5, "{week:?} / {cell:?}");
+        }
+    }
+}
