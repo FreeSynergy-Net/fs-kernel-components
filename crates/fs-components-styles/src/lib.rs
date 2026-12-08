@@ -49,6 +49,7 @@ pub mod theme_tokens;
 mod theme_values;
 pub mod tokens;
 
+pub use builtin_style::add_style_texts;
 pub use chosen::{ChosenStyle, Found, StyleName};
 pub use color::Rgba;
 pub use content_colour::ContentLook;
