@@ -32,6 +32,13 @@ jobs:
       - name: Texts gate (warning)
         continue-on-error: true
         run: python3 -I contract/texts-check . --warn
+      # TF-K2: the theme contract (every class/id mapped, nothing stale, generated documents current). Static, about 1 s; it sits in this job because
+      # the job is checked out already. Fix: edit contract/mapping or contract/blocks, then run contract/render.
+      - name: Theme contract (hard)
+        run: python3 -I contract/check
+      # Every check can still fail (about 10 s). The fixed-value report is written fresh first (it holds line numbers and is not gated here).
+      - name: Self test of the theme contract (hard)
+        run: python3 -I contract/hardcoded && python3 -I contract/selftest
 
   # K4: the core of the board builds without the forms adapter (feature `form` off): no channel name, no direct dependency on fs-components-core (transitively it still arrives).
   kanban-core:

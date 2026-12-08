@@ -4,11 +4,11 @@ Generated from `contract/mapping/*.toml` by `contract/render`. Do not edit. Stat
 
 | Origin | mapped | provisional | remove |
 |---|---|---|---|
-| here | 615 | 311 | 61 |
+| here | 612 | 373 | 65 |
 | coming | 0 | 0 | 0 |
 | external | 0 | 45 | 45 |
 
-Test-only names (outside the contract): 58. Exceptions: 23.
+Test-only names (outside the contract): 58. Exceptions: 26.
 
 ## here
 
@@ -31,33 +31,26 @@ Test-only names (outside the contract): 58. Exceptions: 23.
 | `fs-at-question` | `agent-tree:question` | block | mapped |
 | `fs-avatars` | `avatar-group.root` | block | mapped |
 | `fs-tasks-board-bar` | `board.bar` | block | provisional |
-| `kb-bar` | `board.bar` | block | mapped |
-| `fs-board-columns` | `board.columns` | block | provisional |
+| `fs-board-grid` | `board.columns` | block | provisional |
 | `fs-plan-columns` | `board.columns` | block | provisional |
 | `fs-board-content` | `board.content` | block | provisional |
 | `fs-board-drag` | `board.drag` | block | provisional |
-| `fs-board-drop-line` | `board.drop-line` | block | provisional |
-| `fs-board-ghost` | `board.ghost` | block | provisional |
-| `fs-board-ghost-reason` | `board.ghost-reason` | block | provisional |
 | `fs-board-line` | `board.line` | block | provisional |
 | `fs-board-line-text` | `board.line-text` | block | provisional |
 | `fs-board-main` | `board.main` | block | provisional |
-| `kb-notice` | `board.notice` | block | mapped |
+| `fs-board-lanes-missing` | `board.notice` | block | provisional |
 | `fs-board-root` | `board.root` | block | provisional |
-| `kb-root` | `board.root` | block | mapped |
 | `fs-board-row` | `board.row` | block | provisional |
 | `fs-board-title` | `board.title` | block | provisional |
 | `fs-board-title-row` | `board.title-row` | block | provisional |
-| `fs-board-drop-blocked` | `board:blocked` | block | provisional |
-| `fs-board-ghost-blocked` | `board:blocked` | block | provisional |
 | `fs-board-line-refused` | `board:refused` | block | provisional |
+| `fs-board-card-line` | `board-card.meta` | block | provisional |
 | `fs-board-card-meta` | `board-card.meta` | block | provisional |
+| `fs-board-card-more` | `board-card.meta` | block | provisional |
 | `fs-board-card` | `board-card.root` | block | provisional |
 | `fs-board-card-title` | `board-card.title` | block | provisional |
-| `fs-board-card-carried` | `board-card:carried` | block | provisional |
 | `fs-board-card-cursor` | `board-card:cursor` | block | provisional |
 | `fs-board-card-held` | `board-card:held` | block | provisional |
-| `fs-board-card-locked` | `board-card:locked` | block | provisional |
 | `fs-board-add` | `board-column.add` | block | provisional |
 | `fs-plan-create` | `board-column.add` | block | provisional |
 | `fs-board-add-text` | `board-column.add-text` | block | provisional |
@@ -75,30 +68,40 @@ Test-only names (outside the contract): 58. Exceptions: 23.
 | `fs-board-hidden` | `board-column.hidden` | block | provisional |
 | `fs-board-col-name` | `board-column.name` | block | provisional |
 | `fs-plan-column-name` | `board-column.name` | block | provisional |
-| `fs-board-column` | `board-column.root` | block | provisional |
+| `fs-board-cell` | `board-column.root` | block | provisional |
 | `fs-plan-column` | `board-column.root` | block | provisional |
 | `fs-board-wip` | `board-column.wip` | block | provisional |
 | `fs-board-wip-symbol` | `board-column.wip-symbol` | block | provisional |
 | `fs-board-wip-text` | `board-column.wip-text` | block | provisional |
 | `fs-board-wip-over` | `board-column:over-limit` | block | provisional |
 | `fs-board-detail-actions` | `board-detail.actions` | block | provisional |
+| `fs-board-detail-move` | `board-detail.actions` | block | provisional |
+| `fs-board-detail-move-row` | `board-detail.actions` | block | provisional |
 | `fs-board-detail-close` | `board-detail.close` | block | provisional |
 | `fs-board-detail-name` | `board-detail.name` | block | provisional |
 | `fs-board-detail-path` | `board-detail.path` | block | provisional |
+| `fs-board-detail-element` | `board-detail.prop` | block | provisional |
 | `fs-board-detail-prop` | `board-detail.prop` | block | provisional |
 | `fs-board-detail` | `board-detail.root` | block | provisional |
 | `fs-board-detail-title` | `board-detail.title` | block | provisional |
 | `fs-board-detail-top` | `board-detail.top` | block | provisional |
 | `fs-board-detail-unset` | `board-detail.unset` | block | provisional |
+| `fs-board-detail-reason` | `board-detail.value` | block | provisional |
 | `fs-board-detail-value` | `board-detail.value` | block | provisional |
 | `cal-agenda` | `calendar-grid.agenda` | block | mapped |
 | `cal-allday` | `calendar-grid.allday` | block | mapped |
+| `cal-drag-allday-layer` | `calendar-grid.allday` | block | provisional |
+| `cal-drag-month-layer` | `calendar-grid.month` | block | provisional |
 | `cal-month` | `calendar-grid.month` | block | mapped |
 | `cal-now` | `calendar-grid.now` | block | mapped |
 | `cal-root` | `calendar-grid.root` | block | mapped |
 | `cal-slot` | `calendar-grid.slot` | block | mapped |
+| `cal-drag-layer` | `calendar-grid.timed` | block | provisional |
+| `cal-scroll` | `calendar-grid.timed` | block | provisional |
 | `cal-timed` | `calendar-grid.timed` | block | mapped |
 | `cal-toolbar` | `calendar-grid.toolbar` | block | mapped |
+| `cal-mini-title` | `calendar-grid.toolbar/compact` | block | provisional |
+| `cal-week-numbers` | `calendar-grid.week-number` | block | provisional |
 | `fs-ct-add` | `column-table.add` | block | provisional |
 | `fs-ct-cell` | `column-table.cell` | block | provisional |
 | `fs-ct-foot` | `column-table.foot` | block | provisional |
@@ -126,6 +129,7 @@ Test-only names (outside the contract): 58. Exceptions: 23.
 | `fs-field-card-label` | `field-card.label` | block | mapped |
 | `fs-field-card` | `field-card.root` | block | mapped |
 | `fs-field-card-value` | `field-card.value` | block | mapped |
+| `fs-field-step` | `field-integer.input` | block | provisional |
 | `fs-field-link` | `field-link.link` | block | mapped |
 | `fs-fp-buttons` | `file-chooser.buttons` | block | mapped |
 | `fs-fp-problem` | `file-chooser.problem` | block | mapped |
@@ -157,6 +161,7 @@ Test-only names (outside the contract): 58. Exceptions: 23.
 | `fs-tile-plain` | `file-tile.plain` | block | mapped |
 | `fs-tile` | `file-tile.root` | block | mapped |
 | `fs-tile-selected` | `file-tile:selected` | block | mapped |
+| `fs-app-head-settings` | `head-bar.button` | block | provisional |
 | `fs-head-button` | `head-bar.button` | block | mapped |
 | `fs-head-bar-left` | `head-bar.left` | block | mapped |
 | `fs-head-bar-right` | `head-bar.right` | block | mapped |
@@ -275,14 +280,17 @@ Test-only names (outside the contract): 58. Exceptions: 23.
 | `fs-task-card-open` | `task-card:open` | block | mapped |
 | `fs-plan-card-selected` | `task-card:selected` | block | provisional |
 | `fs-tv-block` | `text-view.block` | block | mapped |
+| `fs-re-code` | `text-view.code` | block | provisional |
 | `fs-tv-code` | `text-view.code` | block | mapped |
 | `fs-tv-codelines` | `text-view.codelines` | block | provisional |
 | `fs-tv-codespan` | `text-view.codespan` | block | mapped |
 | `fs-tv-heading` | `text-view.heading` | block | mapped |
 | `fs-tv-item` | `text-view.item` | block | mapped |
 | `fs-tv-marker` | `text-view.marker` | block | mapped |
+| `fs-re-bar` | `text-view.quote` | block | provisional |
 | `fs-tv-quote` | `text-view.quote` | block | mapped |
 | `fs-tv` | `text-view.root` | block | mapped |
+| `fs-re-rule` | `text-view.rule` | block | provisional |
 | `fs-tv-rule` | `text-view.rule` | block | mapped |
 | `fs-tv-run` | `text-view.run` | block | mapped |
 | `craft-tile-body` | `tile-grid.body` | block | remove |
@@ -369,6 +377,7 @@ Test-only names (outside the contract): 58. Exceptions: 23.
 | `list-stale` | `alert/warning` | general | mapped |
 | `fs-dlg-alert` | `alertdialog.root` | general | mapped |
 | `fs-app-bar` | `app-window.bar` | general | mapped |
+| `fs-app-bar-end` | `app-window.bar` | general | provisional |
 | `fs-app-empty` | `app-window.empty` | general | mapped |
 | `fs-app-main` | `app-window.main` | general | mapped |
 | `fs-app-nav` | `app-window.nav` | general | mapped |
@@ -377,6 +386,13 @@ Test-only names (outside the contract): 58. Exceptions: 23.
 | `fs-app-title` | `app-window.title` | general | mapped |
 | `fs-app-title-box` | `app-window.title-box` | general | mapped |
 | `fs-plan-initials-text` | `avatar.initials` | general | provisional |
+| `fs-plan-ink-0` | `avatar.initials/color-0` | general | provisional |
+| `fs-plan-ink-1` | `avatar.initials/color-1` | general | provisional |
+| `fs-plan-ink-2` | `avatar.initials/color-2` | general | provisional |
+| `fs-plan-ink-3` | `avatar.initials/color-3` | general | provisional |
+| `fs-plan-ink-4` | `avatar.initials/color-4` | general | provisional |
+| `fs-plan-ink-5` | `avatar.initials/color-5` | general | provisional |
+| `fs-plan-ink-6` | `avatar.initials/color-6` | general | provisional |
 | `fs-plan-initials` | `avatar.root` | general | provisional |
 | `fs-plan-tile-0` | `avatar/color-0` | general | provisional |
 | `fs-plan-tile-1` | `avatar/color-1` | general | provisional |
@@ -406,6 +422,7 @@ Test-only names (outside the contract): 58. Exceptions: 23.
 | `fs-files-pathbox` | `breadcrumb.root` | general | provisional |
 | `fs-rd-path` | `breadcrumb.root` | general | mapped |
 | `fs-wk-a-crumbs` | `breadcrumb.root` | general | provisional |
+| `fs-wk-b-crumbs` | `breadcrumb.root` | general | provisional |
 | `fs-wk-crumbs` | `breadcrumb.root` | general | provisional |
 | `fs-crumb-gap` | `breadcrumb.separator` | general | mapped |
 | `fs-wk-crumb-sep` | `breadcrumb.separator` | general | provisional |
@@ -462,9 +479,13 @@ Test-only names (outside the contract): 58. Exceptions: 23.
 | `fs-carousel-position` | `carousel.position` | general | mapped |
 | `fs-carousel` | `carousel.root` | general | mapped |
 | `fs-carousel-slide` | `carousel.slide` | general | mapped |
+| `cn-checkbox` | `checkbox.box` | general | provisional |
 | `fs-plan-check` | `checkbox.box` | general | provisional |
+| `fs-re-box` | `checkbox.box` | general | provisional |
 | `fs-plan-check-mark` | `checkbox.mark` | general | provisional |
 | `fs-plan-check-on` | `checkbox:checked` | general | provisional |
+| `fs-re-box-on` | `checkbox:checked` | general | provisional |
+| `fs-plan-check-locked` | `checkbox:disabled` | general | provisional |
 | `fs-check-box` | `checklist.box` | general | mapped |
 | `fs-check-add-box` | `checklist.input` | general | mapped |
 | `fs-check-item` | `checklist.item` | general | mapped |
@@ -490,6 +511,7 @@ Test-only names (outside the contract): 58. Exceptions: 23.
 | `fs-ch-opt` | `choice-dialog.option` | general | mapped |
 | `fs-ch-opt-off` | `choice-dialog.option:disabled` | general | mapped |
 | `fs-ch-opt-on` | `choice-dialog.option:selected` | general | mapped |
+| `column-menu` | `choice-dialog.root` | general | provisional |
 | `fs-ch` | `choice-dialog.root` | general | mapped |
 | `fs-dlg-choice` | `choice-dialog.root` | general | mapped |
 | `fs-ask-body` | `command-dialog.body` | general | mapped |
@@ -514,11 +536,13 @@ Test-only names (outside the contract): 58. Exceptions: 23.
 | `page-actions` | `detail-page.actions` | general | mapped |
 | `fs-people-bar` | `detail-page.bar` | general | provisional |
 | `fs-tasks-bar` | `detail-page.bar` | general | provisional |
+| `detail-page` | `detail-page.body` | general | provisional |
 | `fs-detail-page` | `detail-page.body` | general | mapped |
 | `fs-people-page` | `detail-page.body` | general | provisional |
 | `fs-tasks-page` | `detail-page.body` | general | provisional |
 | `fs-detail-face` | `detail-page.face` | general | mapped |
 | `fs-wk-b-icon` | `detail-page.face` | general | provisional |
+| `fs-wk-page-icon` | `detail-page.face` | general | provisional |
 | `fs-admin-header` | `detail-page.head` | general | mapped |
 | `fs-detail-head` | `detail-page.head` | general | mapped |
 | `fs-people-head` | `detail-page.head` | general | provisional |
@@ -535,11 +559,14 @@ Test-only names (outside the contract): 58. Exceptions: 23.
 | `fs-detail-cards` | `detail-page.section` | general | mapped |
 | `fs-detail-state` | `detail-page.state` | general | mapped |
 | `fs-detail-summary` | `detail-page.summary` | general | mapped |
+| `fs-page-title` | `detail-page.title` | general | provisional |
 | `fs-plan-big-title` | `detail-page.title` | general | provisional |
 | `fs-plan-panel-title` | `detail-page.title` | general | provisional |
 | `fs-tasks-title` | `detail-page.title` | general | provisional |
 | `fs-wk-a-title` | `detail-page.title` | general | provisional |
+| `fs-wk-b-lead` | `detail-page.title` | general | provisional |
 | `fs-wk-b-title` | `detail-page.title` | general | provisional |
+| `fs-wk-b-title-field` | `detail-page.title` | general | provisional |
 | `page-title` | `detail-page.title` | general | mapped |
 | `fs-detail-title-text` | `detail-page.title-text` | general | mapped |
 | `fs-tasks-title-text` | `detail-page.title-text` | general | provisional |
@@ -548,9 +575,11 @@ Test-only names (outside the contract): 58. Exceptions: 23.
 | `fs-dlg-body` | `dialog.body` | general | mapped |
 | `fs-dlg-text` | `dialog.body` | general | mapped |
 | `fs-dlg-footer` | `dialog.footer` | general | mapped |
+| `fs-nd-buttons` | `dialog.footer` | general | provisional |
 | `fs-dlg` | `dialog.root` | general | mapped |
 | `fs-dlg-head` | `dialog.title` | general | mapped |
 | `fs-dlg-title` | `dialog.title` | general | mapped |
+| `fs-nd-title` | `dialog.title` | general | provisional |
 | `fs-dlg-busy` | `dialog:busy` | general | mapped |
 | `fs-dlg-danger` | `dialog:danger` | general | mapped |
 | `fs-disc-head` | `disclosure.header` | general | mapped |
@@ -611,6 +640,7 @@ Test-only names (outside the contract): 58. Exceptions: 23.
 | `fs-list-mark` | `grid.mark` | general | mapped |
 | `fs-grid` | `grid.root` | general | mapped |
 | `fs-list` | `grid.root` | general | mapped |
+| `rows` | `grid.root` | general | provisional |
 | `fs-grid-row` | `grid.row` | general | mapped |
 | `fs-list-row` | `grid.row` | general | mapped |
 | `fs-grid-rowhead` | `grid.row-head` | general | mapped |
@@ -627,6 +657,7 @@ Test-only names (outside the contract): 58. Exceptions: 23.
 | `fs-dlg-input-field` | `input-dialog.field` | general | mapped |
 | `fs-dlg-input` | `input-dialog.root` | general | mapped |
 | `fs-dlg-input-body` | `input-dialog.root` | general | mapped |
+| `fs-nd` | `input-dialog.root` | general | provisional |
 | `fs-dlg-input-text` | `input-dialog.text` | general | mapped |
 | `fs-landmark` | `landmark.root` | general | mapped |
 | `fs-lic-line` | `license-dialog.line` | general | mapped |
@@ -650,13 +681,18 @@ Test-only names (outside the contract): 58. Exceptions: 23.
 | `cn-menu-item` | `menu.item` | general | mapped |
 | `fs-app-menu-icon-row` | `menu.item` | general | mapped |
 | `fs-plan-move` | `menu.item` | general | provisional |
+| `fs-wk-slash-item` | `menu.item` | general | provisional |
+| `fs-wk-slash-mark` | `menu.item` | general | provisional |
 | `fs-plan-move-here` | `menu.item:current` | general | provisional |
+| `fs-wk-slash-on` | `menu.item:current` | general | provisional |
 | `cn-dropdown-menu` | `menu.root` | general | mapped |
 | `cn-menu` | `menu.root` | general | mapped |
 | `fs-app-context-panel` | `menu.root` | general | mapped |
 | `fs-app-context-sub-panel` | `menu.root` | general | mapped |
 | `fs-app-menu-sub-panel` | `menu.root` | general | mapped |
+| `fs-app-overlay-menu-panel` | `menu.root` | general | provisional |
 | `fs-plan-moves` | `menu.root` | general | provisional |
+| `fs-wk-slash` | `menu.root` | general | provisional |
 | `cn-menu-separator` | `menu.separator` | general | mapped |
 | `fs-app-menu-separator` | `menu.separator` | general | mapped |
 | `cn-menubar-item` | `menubar.item` | general | mapped |
@@ -678,12 +714,14 @@ Test-only names (outside the contract): 58. Exceptions: 23.
 | `fs-tasks-note` | `note.root` | general | provisional |
 | `fs-wk-a-meta` | `note.root` | general | provisional |
 | `fs-wk-b-meta` | `note.root` | general | provisional |
+| `quick-add-why` | `note.root` | general | provisional |
 | `fs-partial-icon` | `partial-notice.icon` | general | mapped |
 | `fs-partial-item` | `partial-notice.item` | general | mapped |
 | `fs-partial-list` | `partial-notice.list` | general | mapped |
 | `calendar-colour-notice` | `partial-notice.root` | general | mapped |
 | `calendar-partial` | `partial-notice.root` | general | mapped |
 | `fs-partial` | `partial-notice.root` | general | mapped |
+| `timeline-partial` | `partial-notice.root` | general | provisional |
 | `fs-partial-text` | `partial-notice.text` | general | mapped |
 | `fs-partial-words` | `partial-notice.text` | general | mapped |
 | `fs-popover-close` | `popover.close` | general | mapped |
@@ -691,8 +729,10 @@ Test-only names (outside the contract): 58. Exceptions: 23.
 | `fs-popover-host` | `popover.host` | general | mapped |
 | `fs-popover` | `popover.root` | general | mapped |
 | `fs-popover-open` | `popover:open` | general | mapped |
+| `fs-board-progress-fill` | `progressbar.bar` | general | provisional |
 | `fs-progress-fill` | `progressbar.bar` | general | mapped |
 | `fs-progress-text` | `progressbar.label` | general | mapped |
+| `fs-board-progress` | `progressbar.root` | general | provisional |
 | `fs-progress` | `progressbar.root` | general | mapped |
 | `craft-progress-track` | `progressbar.track` | general | remove |
 | `fs-progress-track` | `progressbar.track` | general | mapped |
@@ -701,6 +741,7 @@ Test-only names (outside the contract): 58. Exceptions: 23.
 | `fs-range` | `range.root` | general | mapped |
 | `fs-rd-hit-path` | `search-hit.path` | general | mapped |
 | `fs-rd-hit` | `search-hit.root` | general | mapped |
+| `cn-combobox-search` | `searchbox.input` | general | provisional |
 | `fs-files-search-field` | `searchbox.root` | general | provisional |
 | `fs-people-search` | `searchbox.root` | general | provisional |
 | `fs-people-search-field` | `searchbox.root` | general | provisional |
@@ -726,8 +767,13 @@ Test-only names (outside the contract): 58. Exceptions: 23.
 | `fs-seg-disabled` | `segmented:disabled` | general | mapped |
 | `fs-select-icon` | `select.icon` | general | remove |
 | `fs-select-label` | `select.label` | general | remove |
+| `cn-combobox-content` | `select.listbox` | general | provisional |
 | `fs-select-option` | `select.option` | general | remove |
 | `fs-select` | `select.root` | general | remove |
+| `fs-select-unfitted` | `select.root` | general | provisional |
+| `select` | `select.root` | general | provisional |
+| `cn-combobox` | `select.trigger` | general | provisional |
+| `cn-combobox-box` | `select.trigger` | general | provisional |
 | `fs-select-field` | `select.trigger` | general | remove |
 | `fs-select-trigger` | `select.trigger` | general | remove |
 | `fs-select-none` | `select.value` | general | remove |
@@ -818,12 +864,14 @@ Test-only names (outside the contract): 58. Exceptions: 23.
 | `craft-trow` | `table.row` | general | remove |
 | `fs-table-row` | `table.row` | general | mapped |
 | `fs-tv-row` | `table.row` | general | mapped |
+| `fs-tv-row-last` | `table.row` | general | provisional |
 | `fs-table-rowhead-text` | `table.rowhead` | general | mapped |
 | `fs-tabpanel` | `tablist.panel` | general | mapped |
 | `fs-files-tabs` | `tablist.root` | general | provisional |
 | `fs-plan-tabs` | `tablist.root` | general | provisional |
 | `fs-tabs` | `tablist.root` | general | mapped |
 | `fs-wk-langs` | `tablist.root` | general | provisional |
+| `tablist` | `tablist.root` | general | provisional |
 | `fs-files-tabs-row` | `tablist.row` | general | provisional |
 | `fs-tabs-vertical` | `tablist/vertical` | general | mapped |
 | `fs-frame-list` | `tabs.list` | general | mapped |
@@ -858,11 +906,15 @@ Test-only names (outside the contract): 58. Exceptions: 23.
 | `craft-field` | `textbox.input` | general | remove |
 | `fs-field-input` | `textbox.input` | general | mapped |
 | `fs-plan-entry-field` | `textbox.input` | general | provisional |
+| `fs-re-caret` | `textbox.input` | general | provisional |
+| `fs-title-field` | `textbox.input` | general | provisional |
 | `fs-field-suggestion` | `textbox.suggestion` | general | mapped |
 | `fs-field-compact` | `textbox/compact` | general | mapped |
 | `cn-textarea` | `textbox/multiline` | general | mapped |
 | `fs-body-field` | `textbox/multiline` | general | mapped |
 | `fs-rd-editor` | `textbox/multiline` | general | mapped |
+| `fs-re` | `textbox/multiline` | general | provisional |
+| `fs-wk-surface-area` | `textbox/multiline` | general | provisional |
 | `fs-toast-close` | `toast.close` | general | mapped |
 | `fs-toast-icon` | `toast.icon` | general | mapped |
 | `fs-toasts-more` | `toast.more` | general | mapped |
@@ -880,6 +932,7 @@ Test-only names (outside the contract): 58. Exceptions: 23.
 | `fs-tool-on` | `toolbar.action:on` | general | mapped |
 | `craft-cell` | `toolbar.cell` | general | remove |
 | `fs-wk-a-brand` | `toolbar.cell` | general | provisional |
+| `fs-wk-a-mark` | `toolbar.cell` | general | provisional |
 | `fs-files-item-bar` | `toolbar.group` | general | provisional |
 | `fs-files-picker-bar` | `toolbar.group` | general | provisional |
 | `craft-bar` | `toolbar.root` | general | remove |
@@ -888,11 +941,13 @@ Test-only names (outside the contract): 58. Exceptions: 23.
 | `fs-toolbar` | `toolbar.root` | general | mapped |
 | `fs-wk-a-top` | `toolbar.root` | general | provisional |
 | `fs-wk-b-top` | `toolbar.root` | general | provisional |
+| `fs-wk-top` | `toolbar.root` | general | provisional |
 | `fs-files-bar-row` | `toolbar.row` | general | provisional |
 | `fs-tasks-bar-row` | `toolbar.row` | general | provisional |
 | `fs-tool-separator` | `toolbar.separator` | general | mapped |
 | `fs-toolbar-vertical` | `toolbar/vertical` | general | mapped |
 | `fs-tooltip-host` | `tooltip.host` | general | mapped |
+| `fs-app-head-settings-tip` | `tooltip.root` | general | provisional |
 | `fs-tooltip` | `tooltip.root` | general | mapped |
 | `fs-tooltip-text` | `tooltip.root` | general | mapped |
 | `fs-tooltip-slot` | `tooltip.slot` | general | mapped |
@@ -934,6 +989,7 @@ Test-only names (outside the contract): 58. Exceptions: 23.
 | `fs-files-tree` | `workbench.tree` | general | provisional |
 | `fs-files-work` | `workbench.work` | general | provisional |
 | `fs-tasks-work` | `workbench.work` | general | provisional |
+| `fs-disabled` | `-` | none | remove |
 | `fs-dlg-host` | `-` | none | remove |
 | `fs-dlg-page` | `-` | none | remove |
 | `fs-field-font` | `-` | none | remove |
@@ -943,6 +999,9 @@ Test-only names (outside the contract): 58. Exceptions: 23.
 | `fs-skel-w70` | `-` | none | remove |
 | `fs-tasks-spacer` | `-` | none | remove |
 | `fs-wk-a-sep` | `-` | none | remove |
+| `fs-wk-indent` | `-` | none | remove |
+| `fs-wk-slash-place` | `-` | none | remove |
+| `fs-wk-stacked` | `-` | none | remove |
 | `fs-llm-attention` | `chat.attention` | program | provisional |
 | `fs-llm-dock` | `chat.dock` | program | provisional |
 | `fs-llm-extras` | `chat.extras` | program | provisional |
@@ -966,10 +1025,10 @@ Test-only names (outside the contract): 58. Exceptions: 23.
 | `fs-files-command-row` | `command-band.row` | program | provisional |
 | `fs-wk-blocks` | `page-block.list` | program | provisional |
 | `fs-wk-block` | `page-block.root` | program | provisional |
-| `fs-wk-block-editing` | `page-block:editing` | program | provisional |
+| `fs-wk-surface` | `page-block.root` | program | provisional |
 | `fs-wk-dot` | `page-tree-row.dot` | program | provisional |
 | `fs-wk-folder` | `page-tree-row.folder` | program | provisional |
-| `fs-wk-grip` | `page-tree-row.grip` | program | provisional |
+| `fs-wk-body` | `page-tree-row.label` | program | provisional |
 | `fs-wk-row` | `page-tree-row.root` | program | provisional |
 | `fs-wk-state` | `page-tree-row.state` | program | provisional |
 | `fs-wk-tick` | `page-tree-row.tick` | program | provisional |
@@ -988,6 +1047,9 @@ Test-only names (outside the contract): 58. Exceptions: 23.
 | `fs-files-place-off` | `place:disabled` | program | provisional |
 | `fs-plan-add-plus` | `quick-add.plus` | program | provisional |
 | `fs-plan-add` | `quick-add.root` | program | provisional |
+| `quick-add-ask` | `quick-add.root` | program | provisional |
+| `quick-add-locked` | `quick-add.root` | program | provisional |
+| `quick-add-question` | `quick-add.root` | program | provisional |
 | `fs-wk-rev-row` | `revision-row.root` | program | provisional |
 | `fs-wk-rev-current` | `revision-row:current` | program | provisional |
 | `fs-plan-code` | `task-row.code` | program | provisional |
@@ -995,6 +1057,7 @@ Test-only names (outside the contract): 58. Exceptions: 23.
 | `fs-plan-line-head` | `task-row.head` | program | provisional |
 | `fs-plan-line-body` | `task-row.main` | program | provisional |
 | `fs-plan-line-main` | `task-row.main` | program | provisional |
+| `fs-plan-line-chosen` | `task-row.main:selected` | program | provisional |
 | `fs-plan-line-more` | `task-row.more` | program | provisional |
 | `fs-plan-line-reason` | `task-row.reason` | program | provisional |
 | `fs-plan-line` | `task-row.root` | program | provisional |
@@ -1107,10 +1170,13 @@ Test-only names (outside the contract): 58. Exceptions: 23.
 | `fs-admin-reconnect` | name of a worker thread (`.name(..)`) |
 | `fs-app-context-outside` | key of a Blinc state value (outside click), not an element |
 | `fs-app-menu-outside` | key of a Blinc state value (outside click), not an element |
+| `fs-app-overlay-menu-outside` | key of a Blinc state value (outside click), not an element |
 | `fs-app-status-outside` | key of a Blinc state value (outside click), not an element |
 | `fs-board` | id of a widget handle (`id: ..`), prefix of the ids of the board workbench, not a class |
 | `fs-columns` | id of a widget handle (`id: ..`), prefix of the ids of the column table, not a class |
 | `fs-components` | crate name in a string of fs-components-render |
+| `fs-components-kanban` | name of the widget a form mounts (`WIDGET`), not an element |
+| `fs-components-render` | crate name at the start of a message of fs-components-render |
 | `fs-dropdown` | key of a widget instance (`InstanceKey::new(..)`) and prefix of ids and state keys, not a class |
 | `fs-filepicker` | name of a worker thread (`.name(..)`) |
 | `fs-files-job` | name of a worker thread (`.name(..)`) |
@@ -1118,8 +1184,8 @@ Test-only names (outside the contract): 58. Exceptions: 23.
 | `fs-map-tile` | name of a worker thread (`.name(..)`) |
 | `fs-map-watchdog` | name of a worker thread (`.name(..)`) |
 | `fs-pick` | id of a widget handle (`id: ..`), not a class |
-| `fs-scene-frame` | name of a shared-memory block (`memfd_create`), not an element |
 | `fs-share` | id of a widget handle (`id: ..`), not a class |
+| `fs-software` | name of a program in a message of fs-components-render |
 | `fs-sortable` | id of a widget handle (`id: ..`), not a class |
 | `fs-toolcall` | id of a widget handle (`id: ..`), not a class |
 | `tabindex=0` | BUG, not a class: `.class("tabindex=0")` in file_manager/view/actions.rs tries to set an attribute; to be replaced by a real focus API in step 4 |
