@@ -5,9 +5,8 @@
 //! Pattern: none — this file only declares modules and re-exports the public API.
 
 mod bars;
-mod day;
 mod support;
 
 pub use bars::{BarEntry, BarsRead, read_bars, read_bars_said};
-pub use day::{Day, MINUTES_PER_DAY, Moment};
+pub use fs_components_when::{Day, MINUTES_PER_DAY, Moment};
 pub use support::{partial_notice, today};

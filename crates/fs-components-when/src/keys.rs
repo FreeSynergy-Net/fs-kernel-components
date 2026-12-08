@@ -3,7 +3,7 @@
 //! Pattern: Adapter — Blinc key events in, [`Key`] out. Enter and Space reach a Blinc widget as a
 //! click on the focused node (the window's navigation takes them first), so the click handler
 //! reports them as `Key::Activate`, only when the keyboard, not the mouse, caused it. A copy of
-//! the private helper of `fs-components-widgets` (see DESIGN.md: to move into a shared crate).
+//! the private helper of `fs-components-widgets` (see DESIGN.md of the calendar grid: to move into a shared crate); the grid uses this one.
 
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};

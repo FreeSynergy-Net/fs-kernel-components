@@ -8,7 +8,6 @@ mod body;
 mod grid;
 mod head;
 mod item_drag;
-mod keys;
 mod marks;
 pub(crate) mod month;
 mod painter;
@@ -18,5 +17,5 @@ pub(crate) mod timed;
 mod toolbar;
 mod week_numbers;
 
+pub use fs_components_when::bind_keys;
 pub use grid::grid;
-pub use keys::bind_keys;

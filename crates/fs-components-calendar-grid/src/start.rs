@@ -14,15 +14,7 @@ pub const DAY_START_DEFAULT: u16 = 8 * 60;
 /// The air above the first thing in view, in minutes.
 const AIR: u16 = 60;
 
-/// The minute of an `HH:MM` text (`00:00` to `23:59`); anything else is `None`.
-pub fn parse_minute(text: &str) -> Option<u16> {
-    let (h, m) = text.trim().split_once(':')?;
-    if h.len() != 2 || m.len() != 2 {
-        return None;
-    }
-    let (h, m): (u16, u16) = (h.parse().ok()?, m.parse().ok()?);
-    (h < 24 && m < 60).then_some(h * 60 + m)
-}
+pub use fs_components_when::parse_minute;
 
 /// The minute the time axis starts at: the earliest of `state.day_start`, the first timed item on a shown day and now (when its
 /// day is shown), minus an hour.

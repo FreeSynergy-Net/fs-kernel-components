@@ -4,7 +4,6 @@
 //! day (`0` to `1439`), the same number the week grid uses (`Slot::minute`).
 
 use crate::MINUTES_PER_DAY;
-use crate::start::parse_minute;
 
 /// The distance of two entries of the list, in minutes.
 pub const STEP: u16 = 15;
@@ -69,4 +68,14 @@ pub fn step_from(cursor: Option<usize>, value: Option<u16>, delta: i32) -> usize
     } else {
         from.saturating_add(by).min(last)
     }
+}
+
+/// The minute of an `HH:MM` text (`00:00` to `23:59`); anything else is `None`.
+pub fn parse_minute(text: &str) -> Option<u16> {
+    let (h, m) = text.trim().split_once(':')?;
+    if h.len() != 2 || m.len() != 2 {
+        return None;
+    }
+    let (h, m): (u16, u16) = (h.parse().ok()?, m.parse().ok()?);
+    (h < 24 && m < 60).then_some(h * 60 + m)
 }

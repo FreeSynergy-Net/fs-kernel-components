@@ -42,16 +42,17 @@ pub mod spans;
 pub mod start;
 pub mod state;
 pub mod texts;
-pub mod timepicker;
 pub mod view;
 pub mod write_events;
 
 // One `Day` and one `Moment` for every calendar: the ones of the shared core.
 pub use calendar_core::{Day, MINUTES_PER_DAY, Moment};
 pub use datepicker::{DatePicker, DateSink};
+// The time picker lives in `fs-components-when`; the old paths stay (deprecation as this note only).
 pub use drag::{CreateIntent, DragIntent, DragKind, MoveIntent, ResizeIntent};
+pub use fs_components_when::timepicker;
+pub use fs_components_when::{TimePicker, TimeSink};
 pub use handle::CalendarGrid;
 pub use model::{GridItem, Mode, Nav, Slot, Tone, Variant};
 pub use source::{GridEvents, GridSource, NoEvents, VecSource};
 pub use state::{GridState, KeyOutcome};
-pub use timepicker::{TimePicker, TimeSink};

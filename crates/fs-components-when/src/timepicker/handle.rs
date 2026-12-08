@@ -19,7 +19,7 @@ use super::core::Core;
 use super::model::{self, Typed, format};
 use super::port::TimeSink;
 use super::view;
-use crate::texts::Chain;
+use crate::texts::WhenWords;
 
 /// Width of the field: five characters and the room around them.
 const FIELD_WIDTH: f32 = 120.0;
@@ -29,7 +29,7 @@ const FIELD_WIDTH: f32 = 120.0;
 pub struct TimePicker {
     core: Arc<Core>,
     look: Look,
-    words: Arc<Chain>,
+    words: Arc<WhenWords>,
 }
 
 impl TimePicker {
@@ -44,7 +44,7 @@ impl TimePicker {
         locale: &Locale,
         sink: Option<Arc<dyn TimeSink>>,
     ) -> Self {
-        let words = Arc::new(Chain::new(say, locale));
+        let words = Arc::new(WhenWords::new(say, locale));
         let focus: Arc<OnceLock<FocusTo>> = Arc::new(OnceLock::new());
         let back = Arc::clone(&focus);
         let popover = Popover::new(&Labels::for_locale(locale), &words.say("timepicker-open"))
@@ -137,13 +137,42 @@ impl TimePicker {
         model::read_typed(&self.core.text())
     }
 
-    /// The element: the field and, beside it, the trigger with the popover under it.
-    pub fn build(&self) -> Div {
-        let (core, look, hint) = (
-            Arc::clone(&self.core),
-            self.look,
-            self.words.say("timepicker-hint"),
-        );
+    /// Put `text` into the field as it is (a stored value with seconds stays as written); nothing is told.
+    #[must_use]
+    pub fn seeded(self, text: &str) -> Self {
+        {
+            let mut d = self
+                .core
+                .data
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            text.clone_into(&mut d.value);
+            d.cursor = d.value.chars().count();
+        }
+        self
+    }
+
+    /// The text of the field as it is now, whether or not it is a time.
+    pub fn raw(&self) -> String {
+        self.core.text()
+    }
+
+    /// The time shown elsewhere is `minute`: mark it in the list without telling the sink (the host's own field changed).
+    pub fn show(&self, minute: Option<u16>) {
+        *self
+            .core
+            .value
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner) = minute;
+        *self
+            .core
+            .cursor
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner) = minute.map(model::nearest);
+    }
+
+    /// Only the trigger with the popover and its list: for a host that has a field of its own.
+    pub fn popup(&self) -> Div {
         let (panel, name) = (Arc::clone(&self.core), self.words.say("timepicker-list"));
         let label = self.words.say("timepicker-open");
         let trigger = move || {
@@ -158,6 +187,18 @@ impl TimePicker {
                 .attr("aria-label", label.clone())
                 .child(icon_stroked(Glyph::History, 16.0, Tone::Normal, None))
         };
+        self.core
+            .popover
+            .build(trigger, move || view::panel(&panel, &name))
+    }
+
+    /// The element: the field and, beside it, the trigger with the popover under it.
+    pub fn build(&self) -> Div {
+        let (core, look, hint) = (
+            Arc::clone(&self.core),
+            self.look,
+            self.words.say("timepicker-hint"),
+        );
         div()
             .id(format!("{}-picker", self.core.id))
             .flex_row()
@@ -166,10 +207,6 @@ impl TimePicker {
             .child(self.core.field.view("time-field", move || {
                 view::field(&core, look, &hint, FIELD_WIDTH)
             }))
-            .child(
-                self.core
-                    .popover
-                    .build(trigger, move || view::panel(&panel, &name)),
-            )
+            .child(self.popup())
     }
 }
