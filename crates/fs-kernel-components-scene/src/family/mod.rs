@@ -7,6 +7,6 @@ mod component;
 mod grains;
 mod placement;
 
-pub use component::{MountedScene, SceneComponent, SceneCtx};
+pub use component::{MountedScene, MountedSceneValue, SceneComponent, SceneCtx};
 pub use grains::{Figure, Group, SceneChild, Space, Thing};
 pub use placement::Placement;
