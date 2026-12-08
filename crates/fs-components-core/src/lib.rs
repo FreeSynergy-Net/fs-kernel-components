@@ -24,6 +24,7 @@ pub mod icon_kind;
 pub mod icon_named;
 pub mod icon_set;
 pub mod icon_theme;
+mod icon_theme_lookup;
 pub mod index_theme;
 pub mod keys;
 pub mod landmark;
