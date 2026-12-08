@@ -1,7 +1,7 @@
 //! The conformance kit of [`Icons`] (feature `conformance`): every adapter runs it.
 //!
-//! Pattern: Template Method — the same questions in the same order for every set; the caller brings the set, one name it holds and
-//! one it does not.
+//! Pattern: Template Method — the same questions in the same order for every set; the caller brings the set, a name it holds, a
+//! longer form of it that it holds too, and one it does not hold.
 
 use crate::icon_lookup::{IconLookup, IconSize, Icons};
 use crate::icon_name::IconName;
@@ -14,6 +14,8 @@ pub enum IconBreach {
     HeldNotFound,
     /// The held name is answered by another name, or the answer forgets what was asked.
     HeldNotExact,
+    /// A held longer form is answered by the shorter name, or not found.
+    ExactNotPreferred,
     /// The absent name is found.
     AbsentFound,
     /// The missing answer carries another name than the one asked for.
@@ -28,12 +30,23 @@ pub enum IconBreach {
     AnswerChanged,
 }
 
-/// Check `set`, which holds `held` and has nothing for `absent` (not a longer form of a held name). No breach = conforming.
+/// Check `set`, which holds `held` and `narrower` (a longer form of `held`, as `held-rtl`) and has nothing for `absent` (not a
+/// longer form of a held name). No breach = conforming.
 ///
 /// # Panics
-/// When `held` is too long to be made longer for the fallback question.
+/// When `narrower` is no longer form of `held`, or `held` is too long to be made longer for the fallback question.
 #[must_use]
-pub fn check(set: &dyn Icons, held: IconName, absent: IconName) -> Vec<IconBreach> {
+pub fn check(
+    set: &dyn Icons,
+    held: IconName,
+    narrower: IconName,
+    absent: IconName,
+) -> Vec<IconBreach> {
+    assert_eq!(
+        narrower.shorter(),
+        Some(held),
+        "the narrower name is a longer form of the held one"
+    );
     let size = IconSize::pixels(24);
     let mut breaches = Vec::new();
     let first = set.icon(held, size);
@@ -44,6 +57,10 @@ pub fn check(set: &dyn Icons, held: IconName, absent: IconName) -> Vec<IconBreac
     }
     if set.icon(held, size) != first {
         breaches.push(IconBreach::AnswerChanged);
+    }
+    match set.icon(narrower, size) {
+        IconLookup::Found(found) if found.answered_as() == narrower => {}
+        _ => breaches.push(IconBreach::ExactNotPreferred),
     }
     match set.icon(absent, size) {
         IconLookup::Missing(missing) if missing.name() == absent => {}

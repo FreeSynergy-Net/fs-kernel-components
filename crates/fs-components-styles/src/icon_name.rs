@@ -25,7 +25,7 @@ pub enum IconNameProblem {
     Empty,
     /// Longer than a name may be.
     TooLong,
-    /// A name starts with a letter or a digit.
+    /// The name does not start with a letter or a digit.
     BadStart,
     /// A character no icon name has (a space, a slash, a colon, anything outside ASCII).
     BadCharacter,
@@ -101,6 +101,13 @@ impl IconName {
             .strip_prefix(CATALOG)
             .ok_or(IconNameProblem::NotAnIcon)
             .and_then(Self::parse)
+    }
+
+    /// The next more general name, the fallback of the Icon Naming Specification: the part before the last `-`
+    /// (`edit-copy-symbolic`, then `edit-copy`, then `edit`). A part of this name, so nothing new is kept and nothing can fail.
+    #[must_use]
+    pub fn shorter(self) -> Option<Self> {
+        self.0.rsplit_once('-').map(|(stem, _)| Self(stem))
     }
 
     /// The name as the specification writes it: the outer edge, where a set looks for a file.
