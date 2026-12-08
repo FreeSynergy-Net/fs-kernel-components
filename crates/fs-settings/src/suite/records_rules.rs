@@ -14,7 +14,7 @@ records_rule!(
     /// `more` is either kept as it is or refused, and then nothing changed.
     TreeComesBack,
     "records-tree",
-    |r| {
+    |r, _who| {
         went(r.put(S, tree("Arbeit")), 1)?;
         is(r.list(S), &vec![tree("Arbeit")], SuiteCode::WrongValue, 2)?;
         let mut part = tree("Arbeit");
@@ -34,7 +34,7 @@ records_rule!(
     /// A record, its earlier content and its lock of one subject are nothing under another.
     SubjectsApart,
     "records-subjects",
-    |r| {
+    |r, _who| {
         went(r.put(S, flat("A", "1")), 1)?;
         went(r.put(S, flat("A", "2")), 2)?;
         went(r.set_lock(S, "A", Some("why")), 3)?;
@@ -50,7 +50,7 @@ records_rule!(
     /// Names are keyed exactly: `Arbeit` and `arbeit` are two records, each with its own earlier content and lock.
     NamesExact,
     "records-names-exact",
-    |r| {
+    |r, _who| {
         went(r.put(S, flat("Arbeit", "big")), 1)?;
         went(r.put(S, flat("arbeit", "small")), 2)?;
         let mut all = went(r.list(S), 3)?;
@@ -74,7 +74,7 @@ records_rule!(
     /// No earlier content after the first `put`; after a second `put` it is the first content.
     EarlierAfterTwo,
     "records-earlier",
-    |r| {
+    |r, _who| {
         went(r.put(S, flat("A", "1")), 1)?;
         is(r.earlier(S, "A"), &None, SuiteCode::WrongValue, 2)?;
         went(r.put(S, flat("A", "2")), 3)?;
@@ -92,7 +92,7 @@ records_rule!(
     /// One step only: after three `put`s the earlier content is the second one.
     EarlierOneStep,
     "records-earlier-one-step",
-    |r| {
+    |r, _who| {
         went(r.put(S, flat("A", "1")), 1)?;
         went(r.put(S, flat("A", "2")), 2)?;
         went(r.put(S, flat("A", "3")), 3)?;
@@ -110,7 +110,7 @@ records_rule!(
     /// of a removed name keeps the removed content as earlier.
     RemoveKept,
     "records-remove",
-    |r| {
+    |r, _who| {
         went(r.put(S, flat("A", "1")), 1)?;
         went(r.put(S, flat("A", "2")), 2)?;
         went(r.put(S, flat("B", "b")), 3)?;
@@ -146,7 +146,7 @@ records_rule!(
     /// A lock keeps its reason as written, outlives `remove` and is lifted by `None`; a blank reason is refused.
     LockKept,
     "records-lock",
-    |r| {
+    |r, _who| {
         let why = "  Prüfung läuft:\n \"Q4\"  ";
         went(r.put(S, flat("A", "1")), 1)?;
         is(r.lock_of(S, "A"), &None, SuiteCode::LockWrong, 2)?;

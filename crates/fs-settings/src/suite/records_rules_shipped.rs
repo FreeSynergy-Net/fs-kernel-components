@@ -14,7 +14,7 @@ use fs_interfaces::object::Node;
 use super::check::Checked;
 use super::codes::SuiteCode;
 use super::records_check::{fail, is, records_rule, refused_with, went};
-use super::records_world::{RUN, person, profile, sealed, store};
+use super::records_world::{RUN, profile, sealed, store};
 use crate::profiles::{ProfileRecords, ReportCause};
 
 /// Everything the keeper holds around the names the rules touch.
@@ -37,25 +37,25 @@ records_rule!(
     /// holds the same before and after.
     ShippedNotWritten,
     "records-shipped-not-written",
-    |r| {
-        let (s, me) = (store(r.clone()), person()?);
-        went(s.create(&me, RUN, profile("mine")).await, 1)?;
-        went(s.update(&me, RUN, profile("mine")).await, 2)?;
+    |r, who| {
+        let (s, me) = (store(r.clone()), who);
+        went(s.create(me, RUN, profile("mine")).await, 1)?;
+        went(s.update(me, RUN, profile("mine")).await, 2)?;
         let before = went(held(&r), 3)?;
         for name in ["sealed", "SEALED"] {
             let writes = [
-                s.create(&me, RUN, profile(name)).await,
-                s.update(&me, RUN, profile(name)).await,
-                s.delete(&me, RUN, name).await,
-                s.set_value(&me, RUN, name, "command", &["task.done"]).await,
-                s.rename(&me, RUN, "mine", name).await,
+                s.create(me, RUN, profile(name)).await,
+                s.update(me, RUN, profile(name)).await,
+                s.delete(me, RUN, name).await,
+                s.set_value(me, RUN, name, "command", &["task.done"]).await,
+                s.rename(me, RUN, "mine", name).await,
             ];
             for (step, result) in (10..).zip(writes) {
                 refused_with(result, &[403], step)?;
             }
             // no stored record has the name, so the store may also answer "not found"
-            refused_with(s.rename(&me, RUN, name, "other").await, &[403, 404], 20)?;
-            refused_with(s.lock(&me, RUN, name, Some("why")).await, &[403, 404], 21)?;
+            refused_with(s.rename(me, RUN, name, "other").await, &[403, 404], 20)?;
+            refused_with(s.lock(me, RUN, name, Some("why")).await, &[403, 404], 21)?;
         }
         unchanged(&r, &before, 30)
     }
@@ -65,7 +65,7 @@ records_rule!(
     /// A record planted under a shipped name is reported as shadowed and never offered: the shipped one wins.
     ShippedShadows,
     "records-shipped-shadows",
-    |r| {
+    |r, _who| {
         let s = store(r.clone());
         went(r.put(RUN, profile("sealed")), 1)?;
         let offered = went(s.offered(RUN).await, 2)?;
@@ -89,8 +89,8 @@ records_rule!(
     /// Revert, restore and import that would bring a record back under a shipped name are refused; nothing changes.
     ShippedNotBroughtBack,
     "records-shipped-not-brought-back",
-    |r| {
-        let (s, me) = (store(r.clone()), person()?);
+    |r, who| {
+        let (s, me) = (store(r.clone()), who);
         let mut older = profile("sealed");
         older.values.truncate(1);
         went(r.put(RUN, older.clone()), 1)?;
@@ -103,13 +103,13 @@ records_rule!(
             3,
         )?;
         let before = went(held(&r), 4)?;
-        refused_with(s.revert(&me, RUN, "sealed").await, &[403], 5)?;
+        refused_with(s.revert(me, RUN, "sealed").await, &[403], 5)?;
         let pack = vec![profile("fine"), profile("sealed")];
-        refused_with(s.import(&me, RUN, pack).await, &[403], 6)?;
+        refused_with(s.import(me, RUN, pack).await, &[403], 6)?;
         unchanged(&r, &before, 7)?;
         went(r.remove(RUN, "sealed"), 8)?;
         let removed = went(held(&r), 9)?;
-        refused_with(s.restore(&me, RUN, "sealed").await, &[403], 10)?;
+        refused_with(s.restore(me, RUN, "sealed").await, &[403], 10)?;
         unchanged(&r, &removed, 11)
     }
 );

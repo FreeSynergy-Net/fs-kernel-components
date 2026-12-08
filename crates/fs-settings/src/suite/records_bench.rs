@@ -8,7 +8,7 @@
 
 use std::sync::Arc;
 
-use fs_interfaces::module::Refusal;
+use fs_interfaces::module::{Context, Refusal};
 use fs_interfaces::object::Node;
 
 use super::records_fixture::ProfileRecordsFixture;
@@ -89,14 +89,16 @@ impl ProfileRecords for Faulty {
 
 /// The reference run of [`super::ProfileRecordsSuite`]: [`MemoryRecords`].
 pub struct RecordsBench {
+    person: Context,
     fault: Arc<dyn RecordsFault>,
 }
 
 impl RecordsBench {
-    /// A sound bench.
+    /// A sound bench writing as `person` (see [`ProfileRecordsFixture::person`]).
     #[must_use]
-    pub fn new() -> Self {
+    pub fn new(person: Context) -> Self {
         Self {
+            person,
             fault: Arc::new(Sound),
         }
     }
@@ -106,13 +108,11 @@ impl RecordsBench {
     }
 }
 
-impl Default for RecordsBench {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
 impl ProfileRecordsFixture for RecordsBench {
+    fn person(&self) -> Context {
+        self.person.clone()
+    }
+
     fn fresh(&mut self) -> Arc<dyn ProfileRecords> {
         Arc::new(Faulty {
             kept: MemoryRecords::default(),

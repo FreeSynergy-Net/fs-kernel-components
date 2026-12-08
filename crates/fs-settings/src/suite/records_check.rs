@@ -13,9 +13,9 @@ use super::check::Checked;
 use super::codes::{SuiteCode, keys};
 use crate::profiles::KIND;
 
-/// A rule: `records_rule!(Type, "id", |keeper| { ...; Ok(()) })`; `keeper` is a fresh `Arc<dyn ProfileRecords>`.
+/// A rule: `records_rule!(Type, "id", |keeper, who| { ...; Ok(()) })`: a fresh keeper and the person of the fixture.
 macro_rules! records_rule {
-    ($(#[$doc:meta])* $t:ident, $id:literal, |$r:ident| $body:block) => {
+    ($(#[$doc:meta])* $t:ident, $id:literal, |$r:ident, $who:ident| $body:block) => {
         $(#[$doc])*
         pub(crate) struct $t;
 
@@ -28,8 +28,10 @@ macro_rules! records_rule {
             async fn check(&self, f: &mut F, _cx: &fs_conformance::Cx) -> fs_conformance::Verdict {
                 async fn body(
                     $r: std::sync::Arc<dyn $crate::profiles::ProfileRecords>,
+                    $who: &fs_interfaces::module::Context,
                 ) -> $crate::suite::check::Checked $body
-                match body(f.fresh()).await {
+                let who = f.person();
+                match body(f.fresh(), &who).await {
                     Ok(()) => fs_conformance::Verdict::Pass,
                     Err(code) => fs_conformance::Verdict::Fail(code.erase()),
                 }

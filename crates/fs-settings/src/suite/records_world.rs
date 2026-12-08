@@ -1,20 +1,16 @@
 //! The store around the keeper under test for rules 8 to 10: the subject `run` ships one profile, `sealed`; the person may
 //! lock, so a refusal never comes from a missing right.
 //!
-//! Pattern: Object Mother (the store, the person and the profiles of the rules).
+//! Pattern: Object Mother (the store and the profiles of the rules; the person comes from the fixture).
 
 // `Refusal` is the one refusal type of the contract
 #![allow(clippy::result_large_err)]
 
 use std::sync::Arc;
 
-use fs_conformance::Coded;
-use fs_interfaces::module::{Actor, Caller, Context, Refusal, Value};
+use fs_interfaces::module::{Context, Refusal, Value};
 use fs_interfaces::object::{Node, ProfileSubject, Registry};
-use fs_types::{BasicValue, PersonArt, PersonRef, Reference};
 
-use super::codes::SuiteCode;
-use super::records_check::fail;
 use crate::profiles::{
     KIND, LockProfiles, ProfileRecords, ProfileStore, RunSubject, ShippedProfiles,
 };
@@ -60,20 +56,4 @@ pub(crate) fn store(records: Arc<dyn ProfileRecords>) -> ProfileStore {
     let _first_of_an_empty_registry =
         subjects.register(Box::new(RunSubject::new(Arc::new(Sealed))));
     ProfileStore::new(subjects, records).with_locks(Arc::new(MayLock))
-}
-
-/// A person at a connection.
-pub(crate) fn person() -> Result<Context, Coded<SuiteCode>> {
-    let id = Reference::parse("https://example.org/ada")
-        .map_err(|_| fail(SuiteCode::StandardMissing, 0))?;
-    let caller = Caller::Connection {
-        system_id: "1000".into(),
-        system_name: None,
-    };
-    let person = PersonRef {
-        id,
-        art: PersonArt::Person,
-        abzug: None,
-    };
-    Ok(Context::from_connection(caller, Actor::Person, person))
 }
