@@ -4,8 +4,13 @@
 //! normalised tag (`de`, `de-AT`, `zh-Hans-CN`: language lower case, script Title case, region upper case). The parser
 //! covers the language, script, region and variant subtags and keeps extensions and private use lower case; it does not
 //! check the IANA registry (a well-formed but unregistered tag is accepted).
+//!
+//! Superseded by `fs_types::Language`, the one tag type of the text objects: new code takes that; this type stays for the
+//! callers that exist ([`Locale::language`] hands over).
 
 use std::fmt;
+
+use fs_types::{BasicValue, Language};
 
 /// A well-formed BCP 47 language tag.
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -93,6 +98,11 @@ impl Locale {
             return None;
         }
         Self::parse(&base.replace('_', "-")).ok()
+    }
+
+    /// The same tag as the basic type; `None` for the rare tag that RFC 5646 refuses and this parser let through.
+    pub fn language(&self) -> Option<Language> {
+        Language::parse(&self.0).ok()
     }
 
     /// The tag as written, normalised.

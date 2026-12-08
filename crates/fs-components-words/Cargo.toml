@@ -1,6 +1,6 @@
 [package]
 name = "fs-components-words"
-description = "FreeSynergy translatable text (ADR 0057): Words trait, Fallback, Catalog, DateNames interface; std only"
+description = "FreeSynergy translatable text (ADR 0057): Words trait, text objects (Readable, Message, the shared set), Catalog, DateNames interface"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -8,3 +8,9 @@ rust-version.workspace = true
 publish = ["freesynergy"]
 
 [dependencies]
+# The base of the text objects (`Variants`, `TextObject`, the language chain).
+fs-types = { workspace = true }
+
+[dev-dependencies]
+# The conformance check of `Variants`, run for the text kinds.
+fs-types = { workspace = true, features = ["conformance"] }

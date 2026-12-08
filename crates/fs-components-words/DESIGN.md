@@ -1,6 +1,6 @@
 # fs-components-words - Design
 
-Translatable text for FreeSynergy (ADR 0057, `conventions/coding.md` §2a). Std only: no Blinc, no engine, so apps and components can both depend on it. The existing `labels.rs` of the workbenches is not changed; it can later be filled from a `Words`.
+Translatable text for FreeSynergy (ADR 0057, `conventions/coding.md` §2a). No Blinc, no engine (std and `fs-types`), so apps and components can both depend on it. The existing `labels.rs` of the workbenches is not changed; it can later be filled from a `Words`.
 
 ## Pattern, chosen first (and why)
 
@@ -32,6 +32,10 @@ Order of work: pattern, then signatures (`TextId`, `Args`, `Value`, `Said`, `Wor
 - **Word order is the template's:** names, not positions.
 - A Fluent or MF2 adapter implements `Words::say` by mapping `TextId` to a message id and `Args` to its variables; `Said::missing(id)` is returned for a missing message or variable.
 - Code never decides by comparing text; it decides by `Said` (found or missing), `PluralCategory` and the kind of a `Value`.
+
+## Text objects (cut text objects, TX-2)
+
+A shown text is one object with all its languages. The base is `fs_types` (`Variants`, `TextObject`, `Surroundings`); this crate adds the text kinds. **Strategy** `Readable` (`read` answers `Shown<Said>`, `said` never blank), implemented by `Message`, `Sentence`, `Line`, `Common` and `Extends`. **Value object** `Message` extends `TextObject<Pattern>`. **Strategy** `Pattern`: its filler is a `Words` (the template language here, or a language's catalog via `Pattern::catalogued`). `Common`/`CommonTexts`/`Extends` are `Ref`, `CommonSet` and `Override` of the base. `Fallback` is deprecated (it hid the language it used); `Locale` is superseded by `fs_types::Language` but stays for its callers; `Chosen::languages` gives the chain. Not here: the shared words themselves (TX-3a), forms (TX-4), the host (TX-5).
 
 ## Rules of the contract
 

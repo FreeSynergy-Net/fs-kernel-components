@@ -4,6 +4,11 @@ Version = tag.
 
 ## Unreleased
 
+## 0.5.5
+
+- **text objects in `fs-components-words` (cut text objects, TX-2), additive:** the trait `Readable` (`read` answers the sentence and how its language was chosen, `said` is never blank), `Message` (extends `fs_types::TextObject` with `Pattern`s and a note for translators), `Sentence`, `Pattern`, and the shared set `CommonTexts` with `Common` and `Extends`. `Locale::language` and `Chosen::languages` lead to the basic types `Language` and `LanguageChain`; `Locale` and `resolve` stay as they are. `Fallback` is deprecated: it hid the language it used. New dependency of the crate: `fs-types` (needs 0.1.7). No screen shows other words yet. Written with AI help, Claude Sonnet 5.5.
+- Auf Deutsch: Ein Text ist jetzt EIN Objekt mit allen Sprachen darin und sagt, welche Sprache er genommen hat. Noch ist davon nichts auf dem Bildschirm. Mit KI-Hilfe geschrieben, Claude Sonnet 5.5.
+
 ## 0.5.4
 
 - **looks, additive:** a style is chosen by the name of any installed theme (`ChosenStyle`, `DrawCtx::style`, `Look::of`, `use_style_of`, `use_color_scheme`), and sound themes are listed behind `ThemeRegistry` (`fs-components-sound` now depends on `fs-components-styles`). A chosen style now changes the window theme too, so blocks and controls match. Written with AI help, Claude Sonnet 5.5.
