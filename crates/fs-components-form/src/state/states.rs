@@ -103,12 +103,19 @@ pub struct States {
 }
 
 impl States {
-    /// No state holds yet.
+    /// Nobody had a say yet, which is never a yes (A3.3/A5.4): `Show`, `Use` and `Write` start as `Nothing`, so the element
+    /// holds `hidden` and `readonly` until the host tells `Yes` per aspect.
     #[must_use]
     pub fn new() -> Self {
+        let own = [Aspect::Show, Aspect::Use, Aspect::Write]
+            .into_iter()
+            .filter_map(|aspect| {
+                Decided::of(aspect, Ruling::Nothing).map(|decided| (aspect, decided))
+            })
+            .collect();
         Self {
             layers: Mutex::new(Layers {
-                own: Vec::new(),
+                own,
                 inherited: Vec::new(),
                 sensed: Vec::new(),
                 withheld: None,
@@ -195,6 +202,24 @@ impl States {
         inherited.sort_by_key(Decided::word);
         all.extend(inherited);
         all
+    }
+
+    /// May the shown value be written? Asking changes nothing. `hidden`, `withheld`, `locked`, `unsupported`, `disabled`
+    /// and `readonly` answer `No` with the held reason (`hidden` holds none: no say), `busy` alone `NotYet`; `invalid`
+    /// forbids nothing, a wrong value is put right by writing. The door still checks every write itself.
+    pub fn writable(&self) -> Told {
+        let decided = self.decided();
+        let reason = decided
+            .iter()
+            .filter(|held| !matches!(held, Decided::Invalid(_)))
+            .find_map(Decided::reason);
+        if let Some(reason) = reason {
+            return Told::No(reason.clone());
+        }
+        if decided.iter().any(|held| matches!(held, Decided::Hidden)) {
+            return Told::No(Reason::no_say());
+        }
+        self.waiting().map_or_else(|| done(false), Told::NotYet)
     }
 
     /// What a wait is about, if busy.

@@ -1,24 +1,30 @@
 //! `when-input` on the component base (CV-3): mounted as a value, it reports `Edits`, types into the shared draft and
 //! answers the problem from the value kind.
 
-use std::sync::Arc;
+use std::sync::atomic::AtomicBool;
+use std::sync::{Arc, Mutex};
 
+use blinc_core::reactive::global_graph;
+use blinc_core::{BlincContextState, HookState};
 use blinc_layout::div::{Div, div};
+use blinc_layout::prelude::ElementBuilder;
 use fs_components_core::flat::{FlatCtx, ValueOnFlat};
 use fs_components_fields::Look;
 use fs_components_form::capability::{Done, DraftAt, Told};
 use fs_components_form::component::{
-    ChooseComponent, Component, ComponentChoice, ComponentRole, Content, ShownValue,
+    ChooseComponent, Component, ComponentChoice, ComponentRole, Content, Room, ShownValue,
 };
 use fs_components_form::form_read::FormInput;
 use fs_components_form::form_view::DrawCtx;
 use fs_components_form::form_write::NoWrite;
 use fs_components_form::load_state::Load;
 use fs_components_form::place_info::PlaceInfo;
-use fs_components_form::state::Reason;
+use fs_components_form::state::{Allowed, Aspect, HasState, Reason};
+use fs_components_primitives::FIELD_FONT_CLASS;
 use fs_components_styles::StyleId;
 use fs_components_when::{Day, MonthEvents, MonthSetup, SmallMonth, WhenComponent, WhenSetup};
 use fs_components_words::Locale;
+use fs_kernel_decision::Ruling;
 use fs_types::BasicType;
 use fs_types::contract_name::CheckedName;
 use fs_types::value_kind::{BasicKind, ValueKind, ValueKindName, Written};
@@ -151,4 +157,57 @@ fn a_kind_that_is_not_time_is_never_checked_as_text() {
     let at = DraftAt::default();
     let _ = edits.type_in(&at, &Written::new("any words"));
     assert!(edits.draft().problem(&at).is_some());
+}
+
+/// Whether an element of the built tree carries `class`.
+fn has(element: &dyn ElementBuilder, class: &str) -> bool {
+    element.element_classes().iter().any(|c| &**c == class)
+        || element
+            .children_builders()
+            .iter()
+            .any(|child| has(child.as_ref(), class))
+}
+
+fn window() {
+    blinc_theme::ThemeState::init(blinc_cn::cn_bundle(), blinc_theme::ColorScheme::Light);
+    if !BlincContextState::is_initialized() {
+        BlincContextState::init(
+            global_graph(),
+            Arc::new(Mutex::new(HookState::new())),
+            Arc::new(AtomicBool::new(false)),
+        );
+    }
+}
+
+#[test]
+fn the_input_is_drawn_only_while_the_value_may_be_written() {
+    window();
+    let room = Room {
+        width: 300.0,
+        height: 100.0,
+    };
+    let allow = |mounted: &dyn HasState, aspect| {
+        let _ = mounted.tell(aspect, Ruling::Yes(Allowed));
+    };
+    let mounted = component().mount_value(date("2026-12-09"), ctx());
+    let input = |built: &Div| has(built, FIELD_FONT_CLASS);
+
+    let untold = mounted.build(room);
+    assert!(untold.children_builders().is_empty(), "hidden: nothing");
+
+    allow(&*mounted, Aspect::Show);
+    allow(&*mounted, Aspect::Use);
+    let read = mounted.build(room);
+    assert!(has(&read, "fs-when-readonly") && !input(&read));
+
+    allow(&*mounted, Aspect::Write);
+    assert!(input(&mounted.build(room)));
+
+    let withheld = ShownValue {
+        content: Content::Withheld(Reason::no_say()),
+        ..date("2026-12-09")
+    };
+    let _ = mounted.refresh(withheld);
+    let built = mounted.build(room);
+    assert!(has(&built, "fs-when-withheld") && !input(&built));
 }
