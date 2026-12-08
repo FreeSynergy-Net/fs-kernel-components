@@ -88,11 +88,7 @@ fn a_card_has_its_bar_and_its_facts_in_the_order_of_the_map() {
         .with_values("progress", &[("progress", "250")])
         .with_values("facts", &[("due", ""), ("prio", "low")]);
     let mut i = input(vec![a, b]);
-    let field = |n: &str, b: &str| FieldInfo {
-        name: n.into(),
-        block: b.into(),
-        label: String::new(),
-    };
+    let field = |n: &str, b: &str| FieldInfo::new(n, b);
     i.channels.push(ChannelInfo {
         name: "facts".into(),
         fields: vec![field("due", "field-date-time"), field("prio", "field-text")],
@@ -181,11 +177,7 @@ fn many_cards_with_the_same_number_keep_the_delivery_the_sort_is_stable() {
 }
 
 fn facts_input(rows: Vec<FormRow>) -> FormInput {
-    let field = |n: &str| FieldInfo {
-        name: n.into(),
-        block: "field-text".into(),
-        label: String::new(),
-    };
+    let field = |n: &str| FieldInfo::new(n, "field-text");
     let mut i = input(rows);
     i.channels = vec![ChannelInfo {
         name: "facts".into(),
@@ -243,11 +235,7 @@ fn a_repeated_fact_value_stays_under_its_own_label() {
 
 fn who_input(also_in_assignee: bool) -> FormInput {
     let mut i = facts_input(Vec::new());
-    let who = FieldInfo {
-        name: "who".into(),
-        block: "field-text".into(),
-        label: String::new(),
-    };
+    let who = FieldInfo::new("who", "field-text");
     i.channels[0].fields = vec![i.channels[0].fields[0].clone(), who.clone()];
     if also_in_assignee {
         i.channels.push(ChannelInfo {

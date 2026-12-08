@@ -76,11 +76,7 @@ fn input(form: &str, look: &Referent) -> FormInput {
     for channel in DRAWN {
         row = row.referring(channel, look);
     }
-    let field = |name: &str| FieldInfo {
-        name: name.to_owned(),
-        block: "field-reference".to_owned(),
-        label: String::new(),
-    };
+    let field = |name: &str| FieldInfo::new(name, "field-reference");
     let channels = ["facts", "columns", "fields", "assignee", "state"]
         .iter()
         .map(|c| ChannelInfo {

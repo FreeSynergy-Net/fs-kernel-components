@@ -65,11 +65,7 @@ fn with_facts(names: &[&str]) -> FormInput {
         name: "facts".into(),
         fields: names
             .iter()
-            .map(|n| FieldInfo {
-                name: (*n).into(),
-                block: "field-text".into(),
-                label: String::new(),
-            })
+            .map(|n| FieldInfo::new(*n, "field-text"))
             .collect(),
         choices: Vec::new(),
     });
