@@ -37,7 +37,7 @@ mod words;
 
 pub use args::{Args, Value};
 pub use catalog::{Catalog, CatalogError};
-pub use common::{Patterns, Templates, TextsError, common_texts, read_texts};
+pub use common::{Patterns, Templates, TextsError, add_texts, common_texts, read_texts};
 pub use date_names::{DateNames, Weekday, Width};
 pub use english::English;
 #[allow(deprecated)] // the old item stays until its last caller is gone

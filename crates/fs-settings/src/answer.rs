@@ -40,6 +40,12 @@ impl SettingsAnswer {
         Ok(Self::new(CatalogFile::gather(files)?))
     }
 
+    /// The gathered catalog: a frontend asks its declaration for the words ([`Declaration::label_text`]).
+    #[must_use]
+    pub fn catalog(&self) -> &Catalog {
+        &self.catalog
+    }
+
     /// The data for `app.settings`, with the optional parameter `key` (see the module doc): every owner.
     #[must_use]
     pub fn answer(&self, key: Option<&str>) -> SettingsView {
