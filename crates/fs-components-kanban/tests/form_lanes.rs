@@ -40,10 +40,7 @@ fn row(key: &str, who: &[&str]) -> FormRow {
 }
 
 fn head(key: &str, label: &str) -> HeadRow {
-    HeadRow {
-        key: key.into(),
-        label: label.into(),
-    }
+    HeadRow::new(key, label)
 }
 
 fn input(heads: Option<Heads>) -> FormInput {

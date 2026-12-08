@@ -31,6 +31,7 @@ const WANT: Version = Version::new(0, 18, 0);
 
 /// One block and the slots it accepts (`[]` for a frame without data).
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct BlockSpec {
     /// The block name of the contract (`board`, `form-field` …).
     pub name: String,

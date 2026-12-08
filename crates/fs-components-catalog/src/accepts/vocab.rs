@@ -8,6 +8,7 @@ use toml::Table;
 
 /// The words of `[vocabulary]`.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct Vocabulary {
     /// The standard states (a block may name its own besides these).
     pub states: Vec<String>,

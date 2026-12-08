@@ -29,10 +29,8 @@ fn only_the_word_compact_makes_the_small_month() {
         (Some(""), Variant::Full),
     ];
     for (word, want) in table {
-        let place = PlaceInfo {
-            variant: word.map(str::to_owned),
-            ..PlaceInfo::default()
-        };
+        let mut place = PlaceInfo::default();
+        place.variant = word.map(str::to_owned);
         assert_eq!(variant_of(&place), want, "{word:?}");
     }
 }

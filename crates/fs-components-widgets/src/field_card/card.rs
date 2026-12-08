@@ -30,6 +30,7 @@ pub type Act = Arc<dyn Fn() + Send + Sync>;
 
 /// One action at the right of a card.
 #[derive(Clone)]
+#[non_exhaustive]
 pub struct CardAction {
     /// The symbol.
     pub glyph: Glyph,

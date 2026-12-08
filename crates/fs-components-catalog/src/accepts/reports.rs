@@ -10,6 +10,7 @@ use fs_types::coded::Coded;
 
 /// One thing a component reports to the page.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum Report {
     /// The record the reader chose, to the page scope under the name of the place.
     Choice,

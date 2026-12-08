@@ -10,6 +10,7 @@ use fs_components_core::menu::MenuLine;
 
 /// What an item is.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum Kind {
     /// Does something when pressed.
     Button,

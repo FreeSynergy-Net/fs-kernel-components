@@ -16,6 +16,7 @@ const RENDERS_KEYS: [&str; 3] = ["basic", "target", "roles"];
 
 /// One `renders` entry of a block.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct Renders {
     /// The basic type the block draws.
     pub basic: BasicType,

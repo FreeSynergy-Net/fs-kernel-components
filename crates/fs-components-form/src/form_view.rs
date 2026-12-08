@@ -20,6 +20,7 @@ pub use crate::place_info::PlaceInfo;
 
 /// What the host gives a component besides the data.
 #[derive(Clone)]
+#[non_exhaustive]
 pub struct DrawCtx {
     /// The place of the component: the view (`month|week|day|agenda`) and the variant (`compact|color-N`) the place asks for. The
     /// host reads them from the place declaration (`view=`, `variant=`); `None` = the contract default of the component, no special case.

@@ -31,6 +31,7 @@ pub enum Max {
 
 /// Who orders what a place holds.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum PlaceOrder {
     /// The layout (file order).
     Layout,
@@ -40,6 +41,7 @@ pub enum PlaceOrder {
 
 /// What the person may do with a frame or block.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum UserAct {
     /// Change its size.
     Resize,
@@ -55,6 +57,7 @@ pub enum UserAct {
 
 /// How a block gets its size.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum Sizing {
     /// It has a natural size.
     Content,
@@ -64,6 +67,7 @@ pub enum Sizing {
 
 /// What a block does when its records are none (key `empty`; a block without the key is replaced by the `empty-state` of the frame).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum Empty {
     /// The block stays (a time grid empty is where the first item is made); the `empty-state` stands beside it as a hint, as `partial` does.
     Keep,
@@ -71,6 +75,7 @@ pub enum Empty {
 
 /// One place of a frame.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct PlaceSpec {
     /// The place, one of the `parts` of the block.
     pub place: String,
@@ -86,6 +91,7 @@ pub struct PlaceSpec {
 
 /// The layout keys of one block; all empty for a block that has none.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct Layout {
     /// Places (frames only).
     pub places: Vec<PlaceSpec>,

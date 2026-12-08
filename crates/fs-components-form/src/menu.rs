@@ -25,6 +25,7 @@ pub enum Asks {
 
 /// One line of the menu.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct MenuLine {
     /// The command name; it goes back as `Gesture::menu_entry(entry)`.
     pub entry: String,

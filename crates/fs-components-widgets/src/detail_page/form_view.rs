@@ -28,6 +28,7 @@ pub const FIELDS: &str = "fields";
 
 /// What names one field of a channel: its path, the words shown for it and what it holds.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct Head {
     /// The path of the field (what its values carry).
     pub path: String,
@@ -35,6 +36,18 @@ pub struct Head {
     pub shown: String,
     /// What it holds, from the block of its type.
     pub kind: FieldKind,
+}
+
+impl Head {
+    /// A head: the path of the field, the words shown for it and what it holds.
+    #[must_use]
+    pub fn new(path: impl Into<String>, shown: impl Into<String>, kind: FieldKind) -> Self {
+        Self {
+            path: path.into(),
+            shown: shown.into(),
+            kind,
+        }
+    }
 }
 
 /// The heads of the fields behind `channel`, in the order of the module's map (none when the module does not fill it).

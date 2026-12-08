@@ -15,6 +15,7 @@ pub const MARK_CHANNEL: &str = "mark";
 
 /// What a block does with the channel `mark`.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum MarkRule {
     /// Not said: it may show a record and would drop the mark, so such a source is refused.
     #[default]
@@ -31,7 +32,9 @@ impl BlockSpec {
     /// # Errors
     /// `mark-not-drawn` (parameter `block`) when the source fills `mark` and the block neither draws it nor shows no record.
     pub fn check_mark(&self, filled: &[&str]) -> Result<(), Coded<AcceptsCode>> {
-        if self.mark == MarkRule::Refused && filled.contains(&MARK_CHANNEL) {
+        if !matches!(self.mark, MarkRule::Drawn | MarkRule::NoName)
+            && filled.contains(&MARK_CHANNEL)
+        {
             return Err(
                 Coded::new(AcceptsCode::MarkNotDrawn).with_text(keys::BLOCK, self.name.as_str())
             );

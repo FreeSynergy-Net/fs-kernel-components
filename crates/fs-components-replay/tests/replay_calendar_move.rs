@@ -115,10 +115,8 @@ fn block(view: &str, bound: bool) -> Option<(Arc<Port>, Headless)> {
         bound,
         heard: Mutex::default(),
     });
-    let place = PlaceInfo {
-        view: Some(view.to_owned()),
-        ..PlaceInfo::default()
-    };
+    let mut place = PlaceInfo::default();
+    place.view = Some(view.to_owned());
     let ctx = DrawCtx::new(
         place,
         (StyleId::Admin, false),

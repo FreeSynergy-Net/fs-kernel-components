@@ -7,6 +7,7 @@
 ///
 /// `None` means "nothing asked": the component takes the default of its contract. That is a normal case, not an exception.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct PlaceInfo {
     /// The view the place asks for, e.g. `month`, `week`, `day` or `agenda` (read by the host from `view=` of the place).
     pub view: Option<String>,

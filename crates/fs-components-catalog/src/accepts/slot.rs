@@ -7,6 +7,7 @@ use fs_types::BasicType;
 
 /// What a slot takes.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum SlotKind {
     /// The value of one field, in a [`Role`].
     Value,
@@ -24,6 +25,7 @@ pub enum SlotKind {
 
 /// The four components of a basic type (ADR 0066 §4; the same four as `fs_components_fields::Mode`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[non_exhaustive]
 pub enum Role {
     /// To type into.
     Input,
@@ -46,6 +48,7 @@ pub enum Cardinality {
 
 /// The basic types a value slot takes.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum BasicSet {
     /// Every basic type (`basic = ["any"]`): a slot that shows any field in its compact or cell component.
     Any,
@@ -67,6 +70,7 @@ impl BasicSet {
 
 /// One slot.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct Slot {
     /// Kebab-case name, unique in its block.
     pub name: String,

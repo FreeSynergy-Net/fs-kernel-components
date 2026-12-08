@@ -24,6 +24,7 @@ pub type Action = Arc<dyn Fn() + Send + Sync>;
 
 /// One line of a dropdown.
 #[derive(Clone)]
+#[non_exhaustive]
 pub enum Entry {
     /// A line the person can choose, or not (`action` is `None` when it is disabled).
     Line {

@@ -34,6 +34,7 @@ impl FieldValue {
 
 /// One record: a key and its values by channel (a channel may have several values; a record may leave a channel out).
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct FormRow {
     /// The key of the record.
     pub key: String,
@@ -201,11 +202,23 @@ pub enum Heads {
 
 /// One head: `key` is the value cards carry in the grouping channel (already matched by the host), `label` what the reader sees.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct HeadRow {
     /// The value cards carry.
     pub key: String,
     /// The name shown (empty = show the key).
     pub label: String,
+}
+
+impl HeadRow {
+    /// A head: the value cards carry and the name shown (empty = show the key).
+    #[must_use]
+    pub fn new(key: impl Into<String>, label: impl Into<String>) -> Self {
+        Self {
+            key: key.into(),
+            label: label.into(),
+        }
+    }
 }
 
 /// What a component is given to draw one form.
