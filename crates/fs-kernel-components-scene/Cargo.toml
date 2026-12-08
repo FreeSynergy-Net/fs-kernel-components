@@ -16,7 +16,7 @@ fs-kernel-scene-frame = { version = "0.5.4", registry = "freesynergy" }
 fs-kernel-scene-stage = { version = "0.5.4", registry = "freesynergy" }
 fs-interfaces = { version = "0.5.5", registry = "freesynergy" }
 # cpu-shared: the ticket names and the shared-memory block, one crate for both halves, in a repository of its own.
-fs-scene-transport-shm = { version = "0.1.0", registry = "freesynergy" }
+fs-scene-transport-shm = { version = "0.2.1", registry = "freesynergy" }
 serde = { version = "1", features = ["derive"] }
 toml = "0.8"
 

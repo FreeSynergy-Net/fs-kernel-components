@@ -123,9 +123,14 @@ impl Inlet for Views {
             .mapped
             .get(usize::from(buffer.0))
             .ok_or(FrameError::UnknownBuffer(buffer))?;
-        let mut rgba = Vec::with_capacity(rows.row * rows.height);
-        for line in view.bytes().chunks(rows.stride).take(rows.height) {
-            rgba.extend_from_slice(&line[..rows.row]);
+        // The engine's numbers passed `Rows::checked`: 0 < row <= stride and stride * height == size <= `MAX_BLOCK`, so
+        // neither product below overflows and the copy is never larger than that limit.
+        let mut rgba = vec![0; rows.row * rows.height];
+        for (y, line) in rgba.chunks_mut(rows.row).enumerate() {
+            // The engine may write at any time: the bytes are copied out, never borrowed.
+            if !view.copy_to(y * rows.stride, line) {
+                return Err(refuse(format!("row {y} lies outside the block")));
+            }
         }
         if self.order != [0, 1, 2, 3] {
             for pixel in rgba.as_chunks_mut::<4>().0 {
