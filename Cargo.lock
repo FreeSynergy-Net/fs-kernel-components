@@ -2269,11 +2269,12 @@ dependencies = [
 
 [[package]]
 name = "fs-interfaces"
-version = "0.5.4"
+version = "0.5.5"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "751bf1133ad3e673364ff2dc5e04a32c3e8395730c95c231520ec4a7e19d2dea"
+checksum = "b842ac1b07ade10487f5c7e8922bcd39ca90d898199ae6d22e51877e13bfbf19"
 dependencies = [
  "capnp",
+ "fs-kernel-formats",
  "fs-kernel-registry",
  "fs-types",
  "semver",
@@ -2300,10 +2301,19 @@ dependencies = [
 ]
 
 [[package]]
-name = "fs-kernel-registry"
-version = "0.5.4"
+name = "fs-kernel-formats"
+version = "0.5.5"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "938718e308210aa71c94f1c630864c625b761629f07020b832d8b1d62f47a4c0"
+checksum = "b9fb730af080a6c15912b4730fef611ce66f1b38f9dd7b0bb00c3fe70e63001a"
+dependencies = [
+ "fs-kernel-registry",
+]
+
+[[package]]
+name = "fs-kernel-registry"
+version = "0.5.5"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "34127cee5bd7d5d8b7d56d3a2d42f554c657091da755075878b72c4ad53569be"
 
 [[package]]
 name = "fs-kernel-scene-frame"

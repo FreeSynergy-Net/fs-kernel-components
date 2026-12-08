@@ -1,14 +1,20 @@
-//! Pattern: Test Double (Fake) – a module link that answers at once: one board with one piece.
+//! Pattern: Test Double (Fake) – a module link that answers at once and records what it was asked: one board with one piece,
+//! and a set of persons given one per page.
 
 use std::cell::RefCell;
 
-use fs_interfaces::module::{Applied, Page, PageQuery, Value};
+use fs_interfaces::module::{Applied, Page, PageQuery, RecordView, Value};
 use fs_interfaces::object::{Command, Dispatch, Node, Reply, TreeAsk};
 
 #[derive(Default)]
 pub struct FakeModules {
     pub asked: RefCell<Vec<TreeAsk>>,
     pub sent: RefCell<Vec<Command>>,
+    pub paged: RefCell<Vec<(String, PageQuery)>>,
+    /// The persons of the set.
+    pub persons: Vec<&'static str>,
+    /// The set never ends: every page names a next one.
+    pub endless: bool,
 }
 
 fn piece() -> Node {
@@ -27,8 +33,20 @@ impl Dispatch for FakeModules {
         })
     }
 
-    fn page<'a>(&'a self, _: &'a str, _: PageQuery) -> Reply<'a, Page> {
-        unreachable!("the scene block reads no pages")
+    fn page<'a>(&'a self, kind: &'a str, query: PageQuery) -> Reply<'a, Page> {
+        let at: usize = query.cursor.parse().unwrap_or(0);
+        let mut page = Page::default();
+        if let Some(name) = self.persons.get(at) {
+            let mut record = RecordView::default();
+            record.id = format!("person-{name}");
+            record.values.push(Value::new("name", name));
+            page.records.push(record);
+        }
+        if self.endless || at + 1 < self.persons.len() {
+            page.next = (at + 1).to_string();
+        }
+        self.paged.borrow_mut().push((kind.to_owned(), query));
+        Box::pin(async { Ok(page) })
     }
 
     fn tree(&self, ask: TreeAsk) -> Reply<'_, Node> {
