@@ -4,7 +4,7 @@ Generated from `contract/mapping/*.toml` by `contract/render`. Do not edit. Stat
 
 | Origin | mapped | provisional | remove |
 |---|---|---|---|
-| here | 614 | 373 | 65 |
+| here | 615 | 373 | 65 |
 | coming | 0 | 0 | 0 |
 | external | 0 | 45 | 45 |
 
@@ -306,6 +306,7 @@ Test-only names (outside the contract): 58. Exceptions: 26.
 | `craft-grid` | `tile-grid.root` | block | remove |
 | `fs-tile-grid` | `tile-grid.root` | block | mapped |
 | `craft-tile` | `tile-grid.tile` | block | remove |
+| `fs-tile-grid-selected` | `tile-grid:selected` | block | mapped |
 | `tl-arrows` | `timeline.arrows` | block | mapped |
 | `tl-axis` | `timeline.axis` | block | mapped |
 | `tl-body` | `timeline.body` | block | mapped |

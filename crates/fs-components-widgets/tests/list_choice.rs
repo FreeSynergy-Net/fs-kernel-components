@@ -1,4 +1,4 @@
-//! `grid`, `table` and `tree` over records, through their `FormView` and the real window input: a row reports the choice to the page
+//! `grid`, `table`, `tree` and `tile-grid` over records, through their `FormView` and the real window input: a row reports the choice to the page
 //! scope, sends `activate` and `menu`, is marked, and a removed record is no choice any more.
 //!
 //! Tests: the router and hit test of a window (`common::Input`), a `MemoryScope` as the page and a recording write port. Pictures
@@ -11,6 +11,10 @@
 //! - `drop_removed` is not called on `refresh`                      -> `a_removed_record_is_no_choice_any_more`
 //! - `drop_removed` ignores `before` (drops any unknown choice)     -> `a_choice_of_another_list_is_left_alone`
 //! - Space in the tree sends `activate`                             -> `the_keys_of_the_host_reach_grid_and_tree`
+//! - the tiles get `FireRow` instead of `ChoosingRows`              -> `a_click_chooses_the_record_and_sends_activate`
+//! - the chosen tile is not marked                                  -> `the_chosen_row_is_marked_and_pictured`
+//! - `TileGrid::press` leaves Enter to the grid                     -> `the_keys_of_the_host_reach_the_tiles`
+//! - the tiles do not call `drop_removed` on `refresh`              -> `a_removed_record_is_no_choice_any_more`
 
 mod common;
 
@@ -26,6 +30,7 @@ use fs_components_core::page_scope::{MemoryScope, PageScope};
 use fs_components_core::states::Load;
 use fs_components_lists::{grid, table, tree_view};
 use fs_components_styles::StyleId;
+use fs_components_widgets::tile_grid;
 use fs_components_words::Locale;
 
 type Log = Arc<Mutex<Vec<String>>>;
@@ -121,12 +126,13 @@ fn rig(view: &dyn BlincFormView, refuse: bool) -> Rig {
     }
 }
 
-/// The three lists with the id of the thing a person clicks for the record `b`.
-fn lists() -> [(&'static str, &'static dyn BlincFormView, &'static str); 3] {
+/// The four lists with the id of the thing a person clicks for the record `b`.
+fn lists() -> [(&'static str, &'static dyn BlincFormView, &'static str); 4] {
     [
         ("grid", &grid::form_view::View, "rows-cell-b-label"),
         ("table", &table::form_view::View, "rows-row-1"),
         ("tree", &tree_view::form_view::View, "rows-row-b"),
+        ("tiles", &tile_grid::form_view::View, "tiles-tile-b"),
     ]
 }
 
@@ -195,6 +201,19 @@ fn the_keys_of_the_host_reach_grid_and_tree() {
 }
 
 #[test]
+fn the_keys_of_the_host_reach_the_tiles() {
+    let _g = serial();
+    let rig = rig(lists()[3].1, false);
+    let _drawn = layout(rig.mounted.build(600.0, 400.0), 600.0, 400.0);
+    assert!(rig.mounted.key(Key::Right), "two tiles in a row");
+    assert_eq!(rig.chosen(), None, "walking chooses nothing");
+    assert!(rig.mounted.key(Key::Enter));
+    assert_eq!(rig.chosen().as_deref(), Some("b"));
+    assert!(rig.mounted.key(Key::Other(93)), "the Menu key");
+    assert_eq!(rig.logged(), ["activate b", "menu b"]);
+}
+
+#[test]
 fn a_removed_record_is_no_choice_any_more() {
     let _g = serial();
     for (name, view, _) in lists() {
@@ -231,6 +250,7 @@ fn the_chosen_row_is_marked_and_pictured() {
         let (row, mark) = match name {
             "grid" => ("rows-row-b", "true"),
             "table" => ("rows-row-1", "true"),
+            "tiles" => ("tiles-tile-b", "true"),
             _ => ("rows-item-b", "true"),
         };
         let plain = layout(rig.mounted.build(600.0, 160.0), 600.0, 160.0);

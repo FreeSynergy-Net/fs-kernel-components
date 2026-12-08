@@ -62,7 +62,13 @@ pub fn element(tile: &Tile, id: &str, rows: Option<&Rows>) -> Div {
     if let Some(Rows(events)) = rows {
         card = card.events(Arc::new(RowCard::new(id, &tile.key, Arc::clone(events))));
     }
-    card.build(parts)
+    let el = card.build(parts);
+    if rows.is_some_and(|Rows(events)| events.is_chosen(&tile.key)) {
+        el.class("fs-tile-grid-selected")
+            .attr("aria-selected", "true")
+    } else {
+        el
+    }
 }
 
 /// The facts: each under its label (once, even with several values), a fact without a value is not drawn.

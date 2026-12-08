@@ -4,6 +4,8 @@ Version = tag.
 
 ## Unreleased
 
+- **SH-3, `tile-grid`:** a tile is a record like a row of `grid`, `table` and `tree`: a click, a right click, Enter and the Menu key report the choice to the page scope (`ChoosingRows`), the chosen tile is marked, and a removed record is no choice any more. Written with AI help (Claude Sonnet 5.5, worker).
+- Auf Deutsch (SH-3): Eine Kachel meldet die Wahl an die Seite wie eine Zeile, die gewaehlte Kachel ist markiert. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 - **contract 0.15.0, additive:** the blocks `grid`, `table` and `tree` accept the commands `activate` and `menu` (MT-2); the block contract goes from 0.14.0 to 0.15.0, and `CONTRACT_VERSION` with it. Written with AI help (Claude Sonnet 5.5, worker).
 - Auf Deutsch (Vertrag 0.15.0): `grid`, `table` und `tree` nehmen die Befehle `activate` und `menu`; der Bausteinvertrag ist jetzt 0.15.0. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 - **profile-records, gate fix, `fs-settings` (feature `conformance`):** the suite builds no connection context any more; `ProfileRecordsFixture::person` supplies it and `RecordsBench::new` takes it (the gate `doors` lets only a connection owner build one). Written with AI help (Claude Sonnet 5.5, worker).

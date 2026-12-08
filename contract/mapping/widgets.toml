@@ -56,6 +56,7 @@
 "fs-tile-fact" = "tile-grid.facts"
 "fs-tile-fact-label" = "tile-grid.fact-label"
 "fs-tile-state" = "tile-grid.footer"
+"fs-tile-grid-selected" = "tile-grid:selected"
 "fs-field-card" = "field-card.root"
 "fs-field-card-action" = "field-card.action"
 "fs-field-card-actions" = "field-card.actions"
