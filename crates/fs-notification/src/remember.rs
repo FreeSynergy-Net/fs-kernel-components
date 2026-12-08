@@ -11,7 +11,7 @@
 use std::sync::Arc;
 
 use fs_components_words::{Args, TextId, Words};
-use fs_settings::{Actor, Coded, Kind, SettingCode, SettingKey, Settings, Surface, Target, Value};
+use fs_settings::{Actor, Coded, SettingCode, SettingKey, Settings, Surface, Target, Value};
 
 /// The word of the choice that means "ask": it is never offered as an action and never remembered.
 pub const ASK_WORD: &str = "ask";
@@ -165,12 +165,13 @@ impl Remembers for SettingsRemember {
                 reason: lock.reason,
             };
         }
-        match &d.kind {
-            Kind::Choice { keys } => Offer::Yes {
+        // only a list can be remembered: its words are the actions
+        match d.kind.choices() {
+            Some(keys) => Offer::Yes {
                 where_key: d.label_key(),
                 words: keys.iter().filter(|w| *w != ASK_WORD).cloned().collect(),
             },
-            _ => Offer::Invalid,
+            None => Offer::Invalid,
         }
     }
 
