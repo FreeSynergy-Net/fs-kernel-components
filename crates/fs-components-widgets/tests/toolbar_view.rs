@@ -5,9 +5,11 @@
 //! - a press fires another command, a record, or nothing          -> `a_press_fires_the_line_about_no_record`
 //! - the "..." of a line that asks for fields is dropped          -> `a_locked_line_stays_and_says_why`
 //! - the bar keeps old buttons after the host's lines changed     -> `a_press_fires_the_line_about_no_record`
+//! - the mounted bar stops listening to the choice of the page   -> `the_bar_listens_to_the_page_while_it_is_there`
 
 mod common;
 
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
 
 use fs_components_core::form_read::FormInput;
@@ -17,6 +19,7 @@ use fs_components_core::form_write::{
 };
 use fs_components_core::keys::Key;
 use fs_components_core::menu::{Asks, MenuLine};
+use fs_components_core::page_scope::{PageScope, ScopeListener, Subscription};
 use fs_components_core::states::Load;
 use fs_components_styles::StyleId;
 use fs_components_widgets::disabled::Why;
@@ -127,4 +130,43 @@ fn a_press_fires_the_line_about_no_record() {
     let fired = host.fired.lock().unwrap_or_else(PoisonError::into_inner);
     let menu = |entry: &str| (trigger::MENU.to_owned(), Some(entry.to_owned()), None);
     assert_eq!(*fired, [menu("person.create"), menu("person.update")]);
+}
+
+/// A scope that counts who listens.
+#[derive(Debug, Default)]
+struct Counted(Arc<AtomicUsize>);
+
+impl PageScope for Counted {
+    fn chosen(&self, _: &str) -> Option<String> {
+        None
+    }
+
+    fn choose(&self, _: &str, _: Option<&str>) {}
+
+    fn listen(&self, _: ScopeListener) -> Subscription {
+        let count = Arc::clone(&self.0);
+        count.fetch_add(1, Ordering::SeqCst);
+        Subscription::new(move || {
+            count.fetch_sub(1, Ordering::SeqCst);
+        })
+    }
+}
+
+#[test]
+fn the_bar_listens_to_the_page_while_it_is_there() {
+    common::init_runtime();
+    let listening = Arc::new(AtomicUsize::new(0));
+    let ctx = DrawCtx::new(
+        fs_components_core::form_view::PlaceInfo::default(),
+        (StyleId::Admin, false),
+        Arc::new(|k: &str| k.to_owned()),
+        Locale::english(),
+        Arc::new(Host::default()),
+        Arc::new(empty),
+    )
+    .with_page_scope(Arc::new(Counted(Arc::clone(&listening))));
+    let bar = View.mount(empty(), ctx);
+    assert_eq!(listening.load(Ordering::SeqCst), 1);
+    drop(bar);
+    assert_eq!(listening.load(Ordering::SeqCst), 0);
 }

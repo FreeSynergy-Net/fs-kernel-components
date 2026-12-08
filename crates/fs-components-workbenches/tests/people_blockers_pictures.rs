@@ -4,6 +4,7 @@
 //!
 //! Mutants (each must turn a test red):
 //! - the list or the page draws no mark -> `an_ai_account_is_marked_in_the_list_and_on_its_page`
+//! - the table draws no mark                                             -> `the_table_marks_the_ai_account_too`
 //! - the card draws its built-in symbol instead of asking the theme by name -> `the_phone_card_takes_the_phone_icon_of_the_theme`
 
 use std::path::PathBuf;
@@ -19,6 +20,7 @@ use fs_components_render::{Canvas, RenderError, draw_to_png};
 use fs_components_styles::StyleId;
 use fs_components_widgets::detail_page::form_view::{FIELDS, View as PageView};
 use fs_components_widgets::grid::form_view::View as ListView;
+use fs_components_widgets::table::form_view::View as TableView;
 use fs_components_widgets::toolbar::form_view::View as BarView;
 use fs_components_widgets::{IconTheme, set_icon_theme};
 use fs_components_words::Locale;
@@ -145,7 +147,8 @@ fn theme_with_its_own_phone(picture: &std::path::Path) {
 fn draw_scene(scene: &str, path: &std::path::Path) -> Result<(), RenderError> {
     let (w, h) = SIZE;
     let canvas = Canvas::new(w, h, fs_components_workbenches::styles()).with_window_styles();
-    let mark = scene != "plain";
+    let mark = !scene.ends_with("plain");
+    let table = scene.starts_with("table");
     if scene == "themed" {
         theme_with_its_own_phone(path);
     }
@@ -154,7 +157,8 @@ fn draw_scene(scene: &str, path: &std::path::Path) -> Result<(), RenderError> {
         move |w, h| {
             let (left, right) = (list(mark), page(mark));
             let bar = BarView.mount(left.clone(), ctx(left.clone()));
-            let rows = ListView.mount(left.clone(), ctx(left));
+            let list: &dyn BlincFormView = if table { &TableView } else { &ListView };
+            let rows = list.mount(left.clone(), ctx(left));
             let sheet = PageView.mount(right.clone(), ctx(right));
             blinc_layout::div::div()
                 .w(w)
@@ -247,5 +251,18 @@ fn the_phone_card_takes_the_phone_icon_of_the_theme() {
     assert!(
         differing(&themed, &built_in, half, themed.width()) > 40,
         "the theme's call-start is not on the card"
+    );
+}
+
+#[test]
+fn the_table_marks_the_ai_account_too() {
+    let Some(marked) = picture("table", "table-marked", "light") else {
+        eprintln!("skipped: no graphics");
+        return;
+    };
+    let plain = picture("table", "table-plain", "light").unwrap();
+    assert!(
+        differing(&marked, &plain, 0, marked.width() / 2) > 200,
+        "no mark in the table"
     );
 }
