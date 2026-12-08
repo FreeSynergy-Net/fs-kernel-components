@@ -180,6 +180,9 @@ fn pictures_of_the_lanes_and_the_carry() {
             let refused = bench(&b, rec.clone(), style);
             hold(&refused, "ada/a", "B-lane-ada-col-done", Spot::End);
             shoot(&refused, "carry-refused", style, dark);
+            let over = bench(&board(), rec.clone(), style);
+            hold(&over, "ada/a", "B-lane-bob-col-todo", Spot::Top);
+            shoot(&over, "carry-over-card", style, dark);
         }
     }
 }

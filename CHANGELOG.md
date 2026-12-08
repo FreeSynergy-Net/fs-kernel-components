@@ -2,6 +2,11 @@
 
 Version = tag.
 
+## Unreleased
+
+- **drag-opaque (branch `unreviewed/drag-opaque`), `fs-components-widgets`:** the carried card (`card::layer::ghost`) is opaque: no `opacity` on `.fs-card-ghost`, and a layer of its own so that text under it is not drawn over it. Written with AI help (Claude Sonnet 5.5, worker).
+- Auf Deutsch (drag-opaque): Die gezogene Karte ist deckend; Spalte und Text darunter scheinen nicht mehr durch. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
+
 ## 0.3.0
 
 - **blinc-second-window, docs only:** `open_more` no longer claims the same styles as `launch` (Blinc gives a further window no stylesheet); entry `secondary-window` in `umgehungen.toml`. Written with AI help (Claude Sonnet 5.5).

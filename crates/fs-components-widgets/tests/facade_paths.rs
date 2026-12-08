@@ -84,6 +84,6 @@ fn styles_are_byte_equal_to_the_golden() {
 }
 
 /// Measured on main (v0.0.32, 62976de) before the split; re-measured with the `input-dialog` style
-/// plus the `disabled` style of fs-components-overlays (+49 bytes), plus the grid rules of `cells-hold` (+232 bytes: P2), plus `card::STYLES` (+1699 bytes: P3), minus `calendar_view::STYLES` (-3307 bytes: B7, the widget is dropped), plus `detail_page::STYLES` replacing the page rules of the people workbench (+941 bytes net: people-B), plus `tile_grid::STYLES` and `.fs-card-shared` (+1184 bytes: people-C), plus `select::STYLES` (+1467 bytes: select-B3), plus `.fs-empty-actions` (+121 bytes: select-B8), minus `.fs-select-mark` (-77 bytes: Blinc's combobox replaced the check boxes).
-const GOLDEN_LEN: usize = 66951;
-const GOLDEN_FNV: u64 = 9_605_303_632_853_146_980;
+/// plus the `disabled` style of fs-components-overlays (+49 bytes), plus the grid rules of `cells-hold` (+232 bytes: P2), plus `card::STYLES` (+1699 bytes: P3), minus `calendar_view::STYLES` (-3307 bytes: B7, the widget is dropped), plus `detail_page::STYLES` replacing the page rules of the people workbench (+941 bytes net: people-B), plus `tile_grid::STYLES` and `.fs-card-shared` (+1184 bytes: people-C), plus `select::STYLES` (+1467 bytes: select-B3), plus `.fs-empty-actions` (+121 bytes: select-B8), minus `.fs-select-mark` (-77 bytes: Blinc's combobox replaced the check boxes), minus `opacity` of `.fs-card-ghost` (-15 bytes: the carried card is opaque).
+const GOLDEN_LEN: usize = 66936;
+const GOLDEN_FNV: u64 = 5_059_056_517_421_577_121;

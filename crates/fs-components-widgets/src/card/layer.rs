@@ -57,6 +57,8 @@ pub fn ghost(
         .left(x)
         .top(y)
         .w(size.0)
+        // a layer of its own: Blinc draws text in a pass of its own, text under the ghost would lie over its background
+        .stack_layer()
         .pointer_events_none();
     for part in parts {
         d = d.child(part);

@@ -21,7 +21,7 @@ pub const STYLES: &str = r"
 .fs-card-locked { opacity: 0.7; background: var(--surface); border-color: var(--text-secondary); }
 .fs-card-drop-line { height: 3px; border-radius: 2px; background: var(--primary); }
 .fs-card-drop-blocked { background: var(--error); }
-.fs-card-ghost { display: flex; flex-direction: column; padding: var(--space-3); border-radius: var(--radius-default); border-width: 2px; border-color: var(--primary); background: var(--surface-elevated); opacity: 0.85; }
+.fs-card-ghost { display: flex; flex-direction: column; padding: var(--space-3); border-radius: var(--radius-default); border-width: 2px; border-color: var(--primary); background: var(--surface-elevated); }
 .fs-card-ghost-blocked { border-color: var(--error); }
 .fs-card-ghost-reason { margin-top: var(--space-1); color: var(--error); font-size: var(--text-sm); font-weight: 700; }
 ";
