@@ -1,33 +1,28 @@
-//! The rules about a write as decision objects, their reasons, and the one place they are chained
-//! (new shape, signatures only: SN-1; bodies in SN-3).
+//! The rules about a write of a key as decision objects, with their reasons (new shape, signatures only: SN-1; bodies in
+//! SN-3). The one place they are chained is [`crate::Surface::writable`].
 //!
-//! Pattern: Specification (decision standard) – one rule is one [`Decide`] object; [`Surface::writable`] combines them.
+//! Pattern: Specification (decision standard) – one rule is one [`Decide`] object.
 
-use fs_kernel_decision::{Decide, ProblemKind, ReasonCode, Reasons, Ruling, Why};
+use fs_kernel_decision::{Decide, ProblemKind, ReasonCode, Ruling, Why};
+use fs_types::TypeProblem;
+use fs_types::value_kind::ValueKind;
 
-use crate::access::Surface;
 use crate::declare::Declaration;
-use crate::names::ProgramName;
-use crate::profiles::ProfileStore;
+use crate::lock::Lock;
+use crate::names::SettingKey;
 use crate::program_rules::ProgramRules;
+use crate::setting_why::{DOES_NOT_FIT, FORBIDDEN, GLOBAL_ONLY, INVALID, LOCKED};
+use crate::store::Instance;
+use crate::writable::Settled;
 use crate::write_ask::WriteAsk;
 
-/// Pattern: Value Object – why the locker locked, as written.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct LockReason(String);
-
-/// Pattern: Value Object – the reason of [`LockHolds`]: the instance locked the key.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Locked {
-    /// The locker's words.
-    pub reason: LockReason,
+/// Pattern: Specification – the instance lock wins, in every scope. No = [`Locked`].
+#[expect(dead_code, reason = "SN-1 signatures: read from SN-3 on")]
+pub struct LockHolds<'a> {
+    instance: &'a Instance,
 }
 
-/// Pattern: Specification (decision standard) – the instance lock wins. No = [`Locked`].
-#[derive(Clone, Copy, Debug)]
-pub struct LockHolds;
-
-impl Decide<WriteAsk<'_>> for LockHolds {
+impl Decide<WriteAsk<'_>> for LockHolds<'_> {
     type Yes = ();
     type No = Locked;
 
@@ -36,23 +31,36 @@ impl Decide<WriteAsk<'_>> for LockHolds {
     }
 }
 
-/// Pattern: Value Object – the program where a global-only key is set.
+/// Pattern: Value Object – the reason: the key is locked; carries the lock as it is kept (reason, by, at).
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct SettingsProgram(ProgramName);
-
-/// Pattern: Value Object – the reason of [`ProgramMayOverride`]: the key is changed globally only.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct GlobalOnly {
-    /// Where it can be changed.
-    pub set_in: SettingsProgram,
+pub struct Locked {
+    lock: Lock,
 }
 
-/// Pattern: Specification – may programs change this key? Reads the person's program rule (data) and the declaration's
-/// floor `by-nature = global` (a module's storage/sync keys); the floor can only make it stricter. No = [`GlobalOnly`].
-/// Global scope: always `Nothing` (not its case).
+impl Locked {
+    /// The lock as it is kept.
+    #[must_use]
+    pub fn lock(&self) -> &Lock {
+        &self.lock
+    }
+}
+
+impl Why for Locked {
+    fn kind(&self) -> &'static dyn ProblemKind {
+        &FORBIDDEN
+    }
+
+    fn code(&self) -> ReasonCode {
+        LOCKED
+    }
+}
+
+/// Pattern: Specification – may programs change this key? Global scope: yes (the rule restricts only program writes).
+/// Program scope: the stricter of the declaration's floor and the person's rule. No = [`GlobalOnly`].
 #[expect(dead_code, reason = "SN-1 signatures: read from SN-3 on")]
 pub struct ProgramMayOverride<'a> {
     rules: &'a ProgramRules,
+    declared: &'a Declaration,
 }
 
 impl Decide<WriteAsk<'_>> for ProgramMayOverride<'_> {
@@ -64,86 +72,71 @@ impl Decide<WriteAsk<'_>> for ProgramMayOverride<'_> {
     }
 }
 
-/// Pattern: Value Object – the reason of [`FitsKind`]: the value does not fit the declared value kind.
+/// Pattern: Value Object – the reason: changed globally only; the key is what the "open in settings" action opens.
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct DoesNotFit;
-
-/// Pattern: Specification – the value fits the declared value kind (`ValueKind::check`). No = [`DoesNotFit`].
-#[expect(dead_code, reason = "SN-1 signatures: read from SN-3 on")]
-pub struct FitsKind<'a> {
-    declared: &'a Declaration,
+pub struct GlobalOnly {
+    key: SettingKey,
 }
 
-impl Decide<WriteAsk<'_>> for FitsKind<'_> {
-    type Yes = ();
-    type No = DoesNotFit;
-
-    fn decide(&self, _given: &WriteAsk<'_>) -> Ruling<(), DoesNotFit> {
-        todo!("SN-3")
-    }
-}
-
-/// Pattern: Adapter – the existing shipped-preset rule of [`ProfileStore`] seen as a decision.
-///
-/// OPEN (trait review SN-1R): no `Decide` impl yet. The cut names the reason like the rule itself, a [`WriteAsk`] names
-/// no preset, and the store reads its shipped profiles asynchronously.
-#[expect(dead_code, reason = "SN-1 signatures: read from SN-3 on")]
-pub struct ShippedReadOnly<'a> {
-    store: &'a ProfileStore,
-}
-
-/// Pattern: Adapter – the reason of any write rule behind one type, so rules with different reasons can be chained
-/// and a new rule needs no change here.
-#[derive(Debug)]
-#[expect(dead_code, reason = "SN-1 signatures: read from SN-3 on")]
-pub struct SettingWhy(Box<dyn Why>);
-
-impl Why for Locked {
-    fn kind(&self) -> &'static dyn ProblemKind {
-        todo!("SN-3")
-    }
-
-    fn code(&self) -> ReasonCode {
-        todo!("SN-3")
+impl GlobalOnly {
+    /// The key to open in the settings.
+    #[must_use]
+    pub fn key(&self) -> &SettingKey {
+        &self.key
     }
 }
 
 impl Why for GlobalOnly {
     fn kind(&self) -> &'static dyn ProblemKind {
-        todo!("SN-3")
+        &FORBIDDEN
     }
 
     fn code(&self) -> ReasonCode {
+        GLOBAL_ONLY
+    }
+}
+
+/// Pattern: Specification – the new value fits the declared value kind. Yes = the checked value. No = [`DoesNotFit`].
+#[expect(dead_code, reason = "SN-1 signatures: read from SN-3 on")]
+pub struct FitsKind<'a> {
+    /// Resolved once by the `Surface` from the declaration via `ValueKinds`.
+    kind: &'a dyn ValueKind,
+}
+
+impl Decide<WriteAsk<'_>> for FitsKind<'_> {
+    type Yes = Fit;
+    type No = DoesNotFit;
+
+    fn decide(&self, _given: &WriteAsk<'_>) -> Ruling<Fit, DoesNotFit> {
         todo!("SN-3")
+    }
+}
+
+/// Pattern: Value Object – what the kind made of the change: set to the canonical value, reset, or nothing to check
+/// (state ask). No public constructor.
+#[expect(dead_code, reason = "SN-1 signatures: made and read from SN-3 on")]
+pub struct Fit(Option<Settled>);
+
+/// Pattern: Value Object – the reason, with the value kind's own problem (its text comes from the kind).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct DoesNotFit {
+    problem: TypeProblem,
+}
+
+impl DoesNotFit {
+    /// What the value kind found.
+    #[must_use]
+    pub fn problem(&self) -> TypeProblem {
+        self.problem
     }
 }
 
 impl Why for DoesNotFit {
     fn kind(&self) -> &'static dyn ProblemKind {
-        todo!("SN-3")
+        &INVALID
     }
 
     fn code(&self) -> ReasonCode {
-        todo!("SN-3")
-    }
-}
-
-impl Why for SettingWhy {
-    fn kind(&self) -> &'static dyn ProblemKind {
-        todo!("SN-3")
-    }
-
-    fn code(&self) -> ReasonCode {
-        todo!("SN-3")
-    }
-}
-
-impl Surface<'_> {
-    /// THE one place the chain is built: [`LockHolds`], [`ProgramMayOverride`], [`FitsKind`], all of them. Asked for the
-    /// element state (value `None`) AND before every write (value `Some`); a write runs only on `granted()`.
-    ///
-    /// Not implemented yet (SN-3): calling it panics; nothing calls it.
-    pub fn writable(&self, _ask: &WriteAsk<'_>) -> Ruling<(), Reasons<SettingWhy>> {
-        todo!("SN-3")
+        DOES_NOT_FIT
     }
 }
