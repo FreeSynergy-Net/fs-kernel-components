@@ -1,11 +1,16 @@
 //! A widget that draws again when its state changes.
 //!
 //! Pattern: Observer — a counter signal per widget instance; the view depends on it and a change
-//! of the state bumps it. Hides how Blinc keeps state across rebuilds.
+//! of the state bumps it. Hides how Blinc keeps state across rebuilds. Plus Proxy: Blinc keeps the
+//! redraw closure for the whole process, so it only gets a weak proxy of the view; the element on
+//! screen owns the view, and what a view holds goes when its element goes.
 
+use std::collections::BTreeMap;
 use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::{Arc, Mutex, PoisonError, Weak};
 
 use blinc_core::BlincContextState;
+use blinc_core::events::EventType;
 use blinc_core::reactive::Signal;
 use blinc_layout::div::Div;
 use blinc_layout::prelude::NoState;
@@ -24,8 +29,7 @@ pub fn set_min_gap_ms(ms: u64) {
     GAP.store(ms, Ordering::Relaxed);
 }
 /// Per widget: the time of its last draw and whether a trailing draw waits.
-static THROTTLE: std::sync::Mutex<std::collections::BTreeMap<u64, (u64, bool)>> =
-    std::sync::Mutex::new(std::collections::BTreeMap::new());
+static THROTTLE: Mutex<BTreeMap<u64, (u64, bool)>> = Mutex::new(BTreeMap::new());
 
 fn now_ms() -> u64 {
     static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
@@ -36,6 +40,43 @@ fn now_ms() -> u64 {
             .as_millis(),
     )
     .unwrap_or(u64::MAX)
+}
+
+/// What one live area draws: the view of the latest build. Only elements own it strongly.
+struct Area(Mutex<Arc<dyn Fn() -> Div + Send + Sync>>);
+
+/// The areas on screen by their key, so that every build of one area shares one [`Area`]: Blinc may
+/// keep the nodes (and handlers) of an earlier build, which then still own what is drawn now.
+static AREAS: Mutex<BTreeMap<String, Weak<Area>>> = Mutex::new(BTreeMap::new());
+
+/// An event nobody sends: a handler under it only carries the [`Area`] on its node, and Blinc drops
+/// it with the node.
+const HOLD: EventType = EventType::MAX;
+
+impl Area {
+    /// The area of `key` that is still held, now drawing `view`, or a new one.
+    fn of(key: &str, view: Arc<dyn Fn() -> Div + Send + Sync>) -> Arc<Self> {
+        let mut areas = AREAS.lock().unwrap_or_else(PoisonError::into_inner);
+        let Some(area) = areas.get(key).and_then(Weak::upgrade) else {
+            areas.retain(|_, area| area.strong_count() > 0);
+            let area = Arc::new(Self(Mutex::new(view)));
+            areas.insert(key.to_owned(), Arc::downgrade(&area));
+            return area;
+        };
+        drop(areas);
+        // the replaced view is dropped after the lock is free: dropping it may drop whole widgets
+        let old = std::mem::replace(
+            &mut *area.0.lock().unwrap_or_else(PoisonError::into_inner),
+            view,
+        );
+        drop(old);
+        area
+    }
+
+    fn draw(&self) -> Div {
+        let view = Arc::clone(&self.0.lock().unwrap_or_else(PoisonError::into_inner));
+        view()
+    }
 }
 
 /// The redraw handle of one widget instance (also for workbenches that join several widgets). Cheap to copy.
@@ -78,9 +119,7 @@ impl Live {
         }
         let now = now_ms();
         let spawn = {
-            let mut map = THROTTLE
-                .lock()
-                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            let mut map = THROTTLE.lock().unwrap_or_else(PoisonError::into_inner);
             let slot = map.entry(self.id).or_default();
             if now.saturating_sub(slot.0) >= self.gap.min(GAP.load(Ordering::Relaxed)) {
                 None
@@ -109,9 +148,7 @@ impl Live {
     pub fn refresh_now(self) {
         if BlincContextState::is_initialized() {
             {
-                let mut map = THROTTLE
-                    .lock()
-                    .unwrap_or_else(std::sync::PoisonError::into_inner);
+                let mut map = THROTTLE.lock().unwrap_or_else(PoisonError::into_inner);
                 *map.entry(self.id).or_default() = (now_ms(), false);
             }
             // a fresh number every time: two refreshes before one frame must not write the same value
@@ -132,11 +169,27 @@ impl Live {
     }
 
     /// Draws `view` into the live region `slot`; the building block of [`Self::region`].
+    ///
+    /// `view` may hold anything, strongly too: the returned element (and its nodes in the window)
+    /// owns it. Keep the element in the tree: one that is thrown away takes its view with it.
     pub fn view(self, slot: &str, view: impl Fn() -> Div + Send + Sync + 'static) -> Div {
-        let live = stateful_with_key::<NoState>(format!("fs-live-view-{}-{slot}", self.id))
+        let key = format!("fs-live-view-{}-{slot}", self.id);
+        let area = Area::of(&key, Arc::new(view));
+        let proxy = Arc::downgrade(&area);
+        let live = stateful_with_key::<NoState>(key)
             .deps([self.counter().id()])
-            .on_state(move |_| view());
-        blinc_layout::div::div().w_full().child(live)
+            .on_state(move |_| {
+                // gone: no element of this area is left, nothing is on screen to fill
+                proxy
+                    .upgrade()
+                    .map_or_else(blinc_layout::div::div, |area| area.draw())
+            });
+        blinc_layout::div::div()
+            .w_full()
+            .on_event(HOLD, move |_| {
+                std::hint::black_box(&area);
+            })
+            .child(live)
     }
 }
 

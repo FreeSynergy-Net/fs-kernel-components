@@ -27,7 +27,7 @@ impl BlincFormView for View {
     fn mount(&self, input: FormInput, ctx: DrawCtx) -> Box<dyn BlincMounted> {
         Box::new(MountedTable {
             held: Arc::new(Mutex::new(input)),
-            ctx: Arc::new(ctx),
+            ctx,
             live: Live::new(),
         })
     }
@@ -35,32 +35,24 @@ impl BlincFormView for View {
 
 struct MountedTable {
     held: Arc<Mutex<FormInput>>,
-    ctx: Arc<DrawCtx>,
+    ctx: DrawCtx,
     live: Live,
 }
 
 impl BlincMounted for MountedTable {
     fn build(&self, width: f32, _height: f32) -> Div {
-        let (held, ctx, live) = (
-            Arc::downgrade(&self.held),
-            Arc::downgrade(&self.ctx),
-            self.live,
-        );
+        let (held, ctx, live) = (Arc::clone(&self.held), self.ctx.clone(), self.live);
         self.live.view("table", move || {
-            let (Some(held), Some(ctx)) = (held.upgrade(), ctx.upgrade()) else {
-                return div();
-            };
-            let ctx = &*ctx;
             let input = held.lock().unwrap_or_else(PoisonError::into_inner).clone();
-            let (cols, rows) = columns_and_cells(&input, ctx);
+            let (cols, rows) = columns_and_cells(&input, &ctx);
             let room = rows_room(width, cols.len());
-            let marks = Marked::of(&input, ctx);
+            let marks = Marked::of(&input, &ctx);
             let (keys, cells): (Vec<String>, Vec<Vec<String>>) = rows.into_iter().unzip();
             let marks = keys.iter().map(|k| marks.mark(k).cloned()).collect();
             let table = Table::new(cols, cells)
                 .marked(marks)
                 .id("rows")
-                .rows_of(keys, Arc::new(ChoosingRows::in_window(ctx)), live)
+                .rows_of(keys, Arc::new(ChoosingRows::in_window(&ctx)), live)
                 .fitted_to(room);
             div().w(width).child(table.build())
         })
