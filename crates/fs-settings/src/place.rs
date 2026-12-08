@@ -1,8 +1,8 @@
 //! Where the package file of each kind of owner lives: ONE file name, ONE installed root per [`OwnerKind`] (S2a, E0-1).
 //! The collector (module `fs-module-setting`) and the packers ask here instead of each keeping its own table.
 //!
-//! Pattern: Value Object + Strategy ([`CatalogPlace`] picks the path rule by the kind of the owner; constants only, it
-//! reads and writes nothing) and Specification ([`CatalogFile::owned_by`]: "this file declares only for this owner").
+//! Pattern: Value Object + Strategy ([`CatalogPlace`] asks the kind of the owner for the path; it reads and writes
+//! nothing) and Specification ([`CatalogFile::owned_by`]: "this file declares only for this owner").
 use crate::catalog_file::CatalogFile;
 use crate::names::{Owner, OwnerKind};
 
@@ -28,34 +28,18 @@ impl CatalogPlace {
         self.0
     }
 
-    /// The installed root of the kind, without the owner's name where the kind has exactly one place. `scaffold` is one
-    /// place for all `fs.*` areas; the other kinds have one folder per owner (`<root>/<name>`).
-    ///
-    /// The roots of theme, frontend, motion and sound are provisional (S2a section 2: "later, the same rule").
+    /// The installed root of the kind, without the owner's name. The data of the kind says it
+    /// ([`crate::owner_kinds`]).
     #[must_use]
     pub fn root(self) -> &'static str {
-        match self.0 {
-            OwnerKind::Framework => "/usr/share/freesynergy/scaffold",
-            OwnerKind::Module => "/usr/libexec/freesynergy/modules",
-            OwnerKind::Program => "/usr/share/freesynergy/programs",
-            OwnerKind::Theme => "/usr/share/freesynergy/themes",
-            OwnerKind::Frontend => "/usr/share/freesynergy/frontends",
-            OwnerKind::Motion => "/usr/share/freesynergy/motion",
-            OwnerKind::SoundTheme => "/usr/share/freesynergy/sounds",
-        }
+        self.0.data().root_text()
     }
 
-    /// The folder of the package of `owner`: the root alone for the scaffold, else `<root>/<name>`. The kind of `owner`
-    /// is this place's kind; another owner has no folder here (`None`).
+    /// The folder of the package of `owner`: the root alone where the kind has one folder for all (the scaffold),
+    /// else `<root>/<name>`. The kind of `owner` is this place's kind; another owner has no folder here (`None`).
     #[must_use]
     pub fn folder(self, owner: &Owner) -> Option<String> {
-        if owner.kind() != self.0 {
-            return None;
-        }
-        Some(match self.0 {
-            OwnerKind::Framework => self.root().to_owned(),
-            _ => format!("{}/{}", self.root(), owner.name()),
-        })
+        (owner.kind() == self.0).then(|| self.0.data().folder(owner.name()))
     }
 
     /// The installed package file of `owner` (`<folder>/catalog/settings.toml`); `None` for an owner of another kind.

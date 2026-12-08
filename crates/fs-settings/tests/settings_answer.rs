@@ -83,8 +83,8 @@ fn an_unknown_key_is_an_empty_list() {
 
 fn owner(text: &str) -> Owner {
     let (prefix, name) = text.split_once('.').expect("prefix.name");
-    let kind = *OwnerKind::ALL
-        .iter()
+    let kind = OwnerKind::all()
+        .into_iter()
         .find(|k| k.prefix() == prefix)
         .expect("a kind");
     Owner::new(kind, name).expect("a name")
