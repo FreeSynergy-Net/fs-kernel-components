@@ -42,11 +42,11 @@ fn one_file_name_a_root_per_kind() {
 /// Every kind has a root, and an owner of another kind has no folder in a place.
 #[test]
 fn every_kind_has_a_root_and_foreign_owners_none() {
-    for k in OwnerKind::ALL {
-        let place = CatalogPlace::of(*k);
-        assert_eq!(place.kind(), *k);
+    for k in OwnerKind::all() {
+        let place = CatalogPlace::of(k);
+        assert_eq!(place.kind(), k);
         assert!(place.root().starts_with("/usr/"));
-        let own = owner(*k, "x");
+        let own = owner(k, "x");
         assert!(place.folder(&own).is_some());
     }
     let other = owner(OwnerKind::Module, "planning");

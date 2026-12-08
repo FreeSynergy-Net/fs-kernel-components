@@ -64,13 +64,15 @@ fn k2_program_name() {
 fn n1_owner_kinds_motion_and_sound() {
     assert_eq!(OwnerKind::Motion.prefix(), "motion");
     assert_eq!(OwnerKind::SoundTheme.prefix(), "sound");
-    assert_eq!(OwnerKind::ALL.len(), 7);
-    for kind in OwnerKind::ALL.iter().copied() {
+    assert_eq!(OwnerKind::all().len(), 7);
+    for kind in OwnerKind::all() {
         let k = SettingKey::new(&owner(kind, "x"), "y").unwrap();
         assert_eq!(k.as_str(), format!("{}.x.y", kind.prefix()));
         assert_eq!(SettingKey::parse(k.as_str()).unwrap(), k);
     }
-    let prefixes: std::collections::HashSet<_> =
-        OwnerKind::ALL.iter().map(|k| k.prefix()).collect();
+    let prefixes: std::collections::HashSet<_> = OwnerKind::all()
+        .into_iter()
+        .map(OwnerKind::prefix)
+        .collect();
     assert_eq!(prefixes.len(), 7);
 }

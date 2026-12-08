@@ -4,6 +4,7 @@ Version = tag.
 
 ## Unreleased
 
+- **fs-settings: the kinds of owners are data (SN-9, branch `unreviewed/sn-9-owner-kinds`; breaking):** prefix, installed root, order and the one shared folder of the scaffold are in `crates/fs-settings/catalog/owner-kinds.toml`, read into `owner_kinds()` (a registry of `OwnerKindOf` objects). `OwnerKind` is no enum any more but the name of a shipped kind: the constants stay, `OwnerKind::ALL` is now `OwnerKind::all()`. No kind is added; prefixes, roots, folders and order are unchanged. Written with the help of Claude (Anthropic).
 - **fs-settings: a setting's kind is a value kind (SN-2, branch `unreviewed/sn-2-value-kinds`; breaking):** `Declaration.kind` is `DeclaredKind`, a fs-types `ValueKind` with the limits of the declaration (one object per kind); `Kind`/`Value` stay as a facade with `From` both ways. New `Declaration.floor` and the file field `by-nature = "global"`; any other value is refused. `fs.shell.frontend` is declared in `crates/fs-settings/catalog/settings.toml`. Written with the help of Claude (Anthropic).
 
 ## 0.5.3
