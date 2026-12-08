@@ -25,6 +25,7 @@ pub mod color;
 pub mod data;
 pub mod labels;
 pub mod layout;
+mod marks;
 pub mod pointer;
 pub mod scale;
 pub mod scene;

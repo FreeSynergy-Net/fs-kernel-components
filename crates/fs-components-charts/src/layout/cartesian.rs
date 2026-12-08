@@ -6,22 +6,14 @@
 
 use super::axis::{Axis, Source, Use};
 use super::axis_items as ai;
-use super::bar::Bars;
 use super::build::legend_at;
 use super::cats::{Cats, Other, categories};
 use super::ctx::Ctx;
-use super::line::Lines;
 use super::measure::{Measure, Metrics};
-use super::point;
 use crate::data::{Prepared, time::Zone};
+use crate::marks::Plot;
 use crate::scene::Scene;
-use crate::spec::{Channel, ChannelDef, FieldType, MarkKind, StackMode};
-
-enum Marks {
-    Bars(Bars),
-    Lines(Lines),
-    Points,
-}
+use crate::spec::{Channel, ChannelDef, FieldType, StackMode};
 
 fn plain_range(data: &Prepared, ch: Channel) -> Option<(f64, f64)> {
     data.data
@@ -44,7 +36,7 @@ struct Cart<'a, 'b> {
     c: &'b Ctx<'a>,
     defs: [&'a ChannelDef; 2],
     cats: [Option<Cats>; 2],
-    marks: Marks,
+    marks: Box<dyn Plot>,
     size: (f32, f32),
 }
 
@@ -54,11 +46,7 @@ impl Cart<'_, '_> {
             return Source::Cats(cs.clone());
         }
         let ch = [Channel::X, Channel::Y][i];
-        let range = match &self.marks {
-            Marks::Bars(b) => Some(b.range()),
-            Marks::Lines(l) if i == 1 => l.range(),
-            _ => plain_range(self.c.data, ch),
-        };
+        let range = self.marks.range(i, plain_range(self.c.data, ch));
         Source::Range(range.filter(|_| self.defs[i].ftype != FieldType::Nominal))
     }
 
@@ -69,9 +57,8 @@ impl Cart<'_, '_> {
             let u = Use {
                 mark: kind,
                 offset: offset(self.c.data, ch),
-                percent: d.stack == Some(StackMode::Normalize)
-                    && matches!(kind, MarkKind::Bar | MarkKind::Area),
-                force_zero: kind == MarkKind::Bar,
+                percent: d.stack == Some(StackMode::Normalize) && kind.object().stacks(),
+                force_zero: kind.object().forces_zero(),
             };
             let mut axis = Axis::new(ch, d, self.source(i), len, &u, self.c.labels);
             // a rotated label may take a third of the height, a y label a third of the width
@@ -88,7 +75,7 @@ impl Cart<'_, '_> {
 }
 
 /// Lay out marks and axes; `frame` is `[pad, top, bottom room, legend width]`.
-pub(super) fn layout(
+pub(crate) fn layout(
     c: &Ctx<'_>,
     m: &dyn Measure,
     k: &Metrics,
@@ -100,7 +87,7 @@ pub(super) fn layout(
     let (Some(xd), Some(yd)) = (&c.spec.encoding.x, &c.spec.encoding.y) else {
         return;
     };
-    let stacked = matches!(c.spec.mark.kind, MarkKind::Bar | MarkKind::Area);
+    let stacked = c.spec.mark.kind.object().stacks();
     let cats = |ch: Channel, d: &ChannelDef| {
         let other = Other {
             def: if ch == Channel::X { yd } else { xd },
@@ -111,17 +98,7 @@ pub(super) fn layout(
             .then(|| categories(d, ch, &c.data.data, c.labels, Some(other)))
     };
     let cats = [cats(Channel::X, xd), cats(Channel::Y, yd)];
-    let marks = match c.spec.mark.kind {
-        MarkKind::Bar => Marks::Bars(Bars::new(
-            c,
-            cats[0]
-                .as_ref()
-                .or(cats[1].as_ref())
-                .unwrap_or(&Cats::default()),
-        )),
-        MarkKind::Line | MarkKind::Area => Marks::Lines(Lines::new(c)),
-        _ => Marks::Points,
-    };
+    let marks = c.spec.mark.kind.object().plot(c, &cats);
     let cart = Cart {
         c,
         defs: [xd, yd],
@@ -162,11 +139,7 @@ pub(super) fn layout(
     legend_at(c, plot, w, m, k, scene);
     // marks last: if the drawing surface runs out of room, axes and legend are already there
     let mut drawn = Scene::default();
-    match &cart.marks {
-        Marks::Bars(b) => b.draw(c, &x, &y, plot, &mut drawn),
-        Marks::Lines(l) => l.draw(c, &x, &y, plot, &mut drawn),
-        Marks::Points => point::draw(c, &x, &y, plot, &mut drawn),
-    }
+    cart.marks.draw(c, &x, &y, plot, &mut drawn);
     scene.marks_from = scene.items.len();
     scene.clip_marks = xd.scale.domain.is_some() || yd.scale.domain.is_some();
     scene.items.append(&mut drawn.items);

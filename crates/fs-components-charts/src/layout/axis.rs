@@ -105,7 +105,7 @@ impl Axis {
         let (scale, ticks, cats) = match src {
             Source::Cats(cats) => {
                 let rng = (0.0, f64::from(len));
-                let band = if u.mark == MarkKind::Bar {
+                let band = if u.mark.object().band_scale() {
                     Scale::Band(Band::bars(cats.len(), rng))
                 } else {
                     Scale::Point(Band::points(cats.len(), rng))
@@ -193,7 +193,7 @@ fn continuous(
     }
     // Vega-Lite: zero for x and y unless there is a domain, and never on the x of a line or
     // area (its independent axis); nice unless there is a domain
-    let independent = channel == Channel::X && matches!(u.mark, MarkKind::Line | MarkKind::Area);
+    let independent = channel == Channel::X && u.mark.is_path();
     let rule = DomainRule::new(
         def.scale
             .zero

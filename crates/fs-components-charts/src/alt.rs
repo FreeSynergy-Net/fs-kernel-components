@@ -7,7 +7,7 @@
 use crate::data::{Datum, Prepared};
 use crate::labels::Labels;
 use crate::layout::describe;
-use crate::spec::{Channel, FieldType, MarkKind, Spec};
+use crate::spec::{Channel, FieldType, Spec};
 
 /// A table of the drawn data.
 #[non_exhaustive]
@@ -107,13 +107,8 @@ fn summary(spec: &Spec, data: &Prepared, l: &Labels) -> String {
     if let Some(d) = &spec.description {
         parts.push(d.clone());
     } else {
-        let kind = &l.kinds[match spec.mark.kind {
-            MarkKind::Bar => 0,
-            MarkKind::Line => 1,
-            MarkKind::Area => 2,
-            MarkKind::Point => 3,
-            _ => 4,
-        }];
+        let key = spec.mark.kind.object().text_key();
+        let kind = l.text(&key);
         parts.push(Labels::fill(
             &l.alt_summary,
             &[("kind", kind), ("rows", &data.data.len().to_string())],
