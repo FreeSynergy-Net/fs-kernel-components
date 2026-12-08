@@ -245,7 +245,7 @@ dependencies = [
  "objc2-foundation 0.3.2",
  "parking_lot",
  "percent-encoding",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
  "x11rb",
 ]
 
@@ -1366,7 +1366,7 @@ dependencies = [
  "libc",
  "option-ext",
  "redox_users",
- "windows-sys 0.61.2",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -1524,7 +1524,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -2269,8 +2269,8 @@ dependencies = [
 
 [[package]]
 name = "fs-interfaces"
-version = "0.5.5"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git?rev=bc611524d1d323d7a2cbc0e25ae3b6408247fb9c#bc611524d1d323d7a2cbc0e25ae3b6408247fb9c"
+version = "0.6.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git?rev=1ab38290821fa266533a3044927d38efe737478e#1ab38290821fa266533a3044927d38efe737478e"
 dependencies = [
  "capnp",
  "fs-kernel-formats",
@@ -2301,29 +2301,29 @@ dependencies = [
 
 [[package]]
 name = "fs-kernel-formats"
-version = "0.5.5"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git?rev=bc611524d1d323d7a2cbc0e25ae3b6408247fb9c#bc611524d1d323d7a2cbc0e25ae3b6408247fb9c"
+version = "0.6.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git?rev=1ab38290821fa266533a3044927d38efe737478e#1ab38290821fa266533a3044927d38efe737478e"
 dependencies = [
  "fs-kernel-registry",
 ]
 
 [[package]]
 name = "fs-kernel-registry"
-version = "0.5.5"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git?rev=bc611524d1d323d7a2cbc0e25ae3b6408247fb9c#bc611524d1d323d7a2cbc0e25ae3b6408247fb9c"
+version = "0.6.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git?rev=1ab38290821fa266533a3044927d38efe737478e#1ab38290821fa266533a3044927d38efe737478e"
 
 [[package]]
 name = "fs-kernel-scene-frame"
-version = "0.5.5"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git?rev=bc611524d1d323d7a2cbc0e25ae3b6408247fb9c#bc611524d1d323d7a2cbc0e25ae3b6408247fb9c"
+version = "0.6.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git?rev=1ab38290821fa266533a3044927d38efe737478e#1ab38290821fa266533a3044927d38efe737478e"
 dependencies = [
  "fs-kernel-registry",
 ]
 
 [[package]]
 name = "fs-kernel-scene-stage"
-version = "0.5.5"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git?rev=bc611524d1d323d7a2cbc0e25ae3b6408247fb9c#bc611524d1d323d7a2cbc0e25ae3b6408247fb9c"
+version = "0.6.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git?rev=1ab38290821fa266533a3044927d38efe737478e#1ab38290821fa266533a3044927d38efe737478e"
 dependencies = [
  "fs-interfaces",
  "fs-kernel-registry",
@@ -5301,7 +5301,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys 0.12.1",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -5834,7 +5834,7 @@ dependencies = [
  "getrandom 0.4.3",
  "once_cell",
  "rustix 1.1.6",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -6717,7 +6717,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
