@@ -106,11 +106,9 @@ pub(crate) fn refused<T>(
 pub(crate) fn two_others(s: &Settings, key: &SettingKey) -> Option<(Value, Value)> {
     let d = s.catalog().get(key)?;
     let now = s.get(key)?.value;
-    let all: Vec<Value> = match &d.kind {
-        crate::value::Kind::Choice { keys } => {
-            keys.iter().map(|k| Value::Choice(k.clone())).collect()
-        }
-        crate::value::Kind::Whole { min, max } => (*min..=*max).take(8).map(Value::Whole).collect(),
+    let all: Vec<Value> = match crate::value::Kind::from(&d.kind) {
+        crate::value::Kind::Choice { keys } => keys.into_iter().map(Value::Choice).collect(),
+        crate::value::Kind::Whole { min, max } => (min..=max).take(8).map(Value::Whole).collect(),
         _ => Vec::new(),
     };
     let mut others = all.into_iter().filter(|v| *v != now);

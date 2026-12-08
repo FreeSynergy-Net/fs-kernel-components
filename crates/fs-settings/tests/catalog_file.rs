@@ -41,16 +41,13 @@ fn the_file_gives_the_declarations() {
     let by = |k: &str| list.iter().find(|d| d.key.as_str() == k).unwrap();
     let when = by("fs.open.when-open");
     assert_eq!(when.default, Value::Choice("ask".into()));
-    assert!(matches!(&when.kind, Kind::Choice { keys } if keys.len() == 4));
-    assert!(matches!(by("fs.open.ask-again").kind, Kind::Flag));
+    assert!(matches!(Kind::from(&when.kind), Kind::Choice { keys } if keys.len() == 4));
+    assert_eq!(by("fs.open.ask-again").kind, Kind::Flag);
     assert!(by("fs.open.ask-again").human_only);
     assert_eq!(by("fs.open.recent").place, Place::Device);
     assert_eq!(by("fs.open.recent").kind, Kind::Whole { min: 0, max: 50 });
-    assert!(matches!(by("fs.open.language").kind, Kind::Language));
-    assert!(matches!(
-        by("fs.open.title").kind,
-        Kind::Text { max_chars: 40 }
-    ));
+    assert_eq!(by("fs.open.language").kind, Kind::Language);
+    assert_eq!(by("fs.open.title").kind, Kind::Text { max_chars: 40 });
     assert_eq!(by("fs.open.title").group.as_str(), "open");
     assert_eq!(fs_settings::Catalog::of(list).unwrap().iter().count(), 7);
 }

@@ -1,7 +1,7 @@
 //! The settings of a package as data: `catalog/settings.toml`, read into the [`Declaration`]s of the existing [`Catalog`].
 //!
 //! Pattern: Registry + Adapter. The file is the adapter onto [`Declares`]; [`Catalog`] stays the registry. It is NOT a
-//! free plugin registry: the reader knows only the closed list of [`Kind`]s; what it does not know it refuses (serde
+//! free plugin registry: the reader knows only the closed list of value kinds of [`DeclaredKind`]; what it does not know it refuses (serde
 //! `deny_unknown_fields` on every level), it never takes it silently. The `schema` of an entry is a real subset of JSON
 //! Schema 2020-12 (`type`, `enum`, `default`, `minimum`, `maximum`, `maxLength`, plus the own `format: "bcp47"`).
 //!
@@ -10,12 +10,11 @@
 //! The words are not in the file: [`Declaration::label_key`], [`Declaration::about_key`], [`Declaration::choice_key`].
 
 use fs_types::coded::Coded;
-use fs_types::{BasicValue, Language};
 use std::collections::BTreeMap;
 
 use serde::Deserialize;
-use toml::Value as Toml;
 
+use crate::catalog_schema::{SchemaProblem, SchemaRaw, read_schema};
 use crate::codes::{SettingCode, keys};
 use crate::declare::{Catalog, Declaration, Declares};
 use crate::names::{GroupId, Owner, OwnerKind, SettingKey};
@@ -42,6 +41,15 @@ struct EntryRaw {
     human_only: bool,
     #[serde(default, rename = "enum-from")]
     enum_from: Option<String>,
+    #[serde(default, rename = "by-nature")]
+    by_nature: Option<ByNatureRaw>,
+}
+
+/// `by-nature`: the one word there is; any other is an unknown field value and refused.
+#[derive(Deserialize, Clone, Copy)]
+#[serde(rename_all = "lowercase")]
+enum ByNatureRaw {
+    Global,
 }
 
 #[derive(Deserialize, Default, Clone, Copy)]
@@ -50,21 +58,6 @@ enum PlaceRaw {
     #[default]
     Profile,
     Device,
-}
-
-#[derive(Deserialize)]
-#[serde(deny_unknown_fields)]
-struct SchemaRaw {
-    #[serde(rename = "type")]
-    ty: String,
-    #[serde(rename = "enum")]
-    choices: Option<Vec<String>>,
-    format: Option<String>,
-    minimum: Option<i64>,
-    maximum: Option<i64>,
-    #[serde(rename = "maxLength")]
-    max_length: Option<u32>,
-    default: Toml,
 }
 
 /// The declarations of one package file, checked as a [`Catalog`] is (no duplicate key, every default fits its kind).
@@ -135,6 +128,9 @@ impl CatalogFile {
             let mut d = Declaration::new(key, kind, default, GroupId::new(&e.group)?);
             if matches!(e.place, PlaceRaw::Device) {
                 d = d.per_device();
+            }
+            if let Some(ByNatureRaw::Global) = e.by_nature {
+                d = d.global_by_nature();
             }
             if let Some(from) = open {
                 pending.insert(d.key.clone(), from);
@@ -231,66 +227,6 @@ impl Declaration {
             choice.replace('.', "-")
         )
     }
-}
-
-enum SchemaProblem {
-    Schema,
-    Default,
-}
-
-/// The closed mapping of a `schema` onto a [`Kind`] and its default; any other shape is `Schema`.
-fn read_schema(s: &SchemaRaw, from_source: bool) -> Result<(Kind, Value), SchemaProblem> {
-    use SchemaProblem::{Default as BadDefault, Schema};
-    let only = |enum_: bool, format: bool, range: bool, len: bool| {
-        (s.choices.is_some(), s.format.is_some()) == (enum_, format)
-            && (s.minimum.is_some() || s.maximum.is_some()) == range
-            && s.max_length.is_some() == len
-    };
-    let (kind, default) = match s.ty.as_str() {
-        "boolean" if !from_source && only(false, false, false, false) => {
-            (Kind::Flag, s.default.as_bool().map(Value::Flag))
-        }
-        "integer" if !from_source && only(false, false, true, false) => {
-            let (Some(min), Some(max)) = (s.minimum, s.maximum) else {
-                return Err(Schema);
-            };
-            (
-                Kind::Whole { min, max },
-                s.default.as_integer().map(Value::Whole),
-            )
-        }
-        "string" if only(true, false, false, false) => {
-            let list = s.choices.clone().ok_or(Schema)?;
-            let d = s.default.as_str().map(|t| Value::Choice(t.to_owned()));
-            (Kind::Choice { keys: list }, d)
-        }
-        // `enum-from`: the list is not in the file; until `fill` it is the default alone
-        "string" if from_source && only(false, false, false, false) => {
-            let d = s.default.as_str().map(|t| Value::Choice(t.to_owned()));
-            let first = s.default.as_str().map(|t| vec![t.to_owned()]);
-            (
-                Kind::Choice {
-                    keys: first.unwrap_or_default(),
-                },
-                d,
-            )
-        }
-        "string"
-            if !from_source
-                && only(false, true, false, false)
-                && s.format.as_deref() == Some("bcp47") =>
-        {
-            let d = s.default.as_str().and_then(|t| Language::parse(t).ok());
-            (Kind::Language, d.map(Value::Language))
-        }
-        "string" if !from_source && only(false, false, false, true) => {
-            let max_chars = s.max_length.ok_or(Schema)?;
-            let d = s.default.as_str().map(|t| Value::Text(t.to_owned()));
-            (Kind::Text { max_chars }, d)
-        }
-        _ => return Err(Schema),
-    };
-    default.map(|d| (kind, d)).ok_or(BadDefault)
 }
 
 /// `enum-from` is `<source>:<name>`, both parts not empty; whether the source exists is for the [`crate::ChoiceSource`].

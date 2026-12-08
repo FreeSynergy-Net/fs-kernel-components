@@ -6,7 +6,9 @@ use fs_types::coded::Coded;
 
 use crate::catalog_file::CatalogFile;
 use crate::codes::{SettingCode, keys};
-use crate::value::{Kind, Value};
+use crate::declared_kind::DeclaredKind;
+use crate::setting_kinds::ListedKind;
+use crate::value::Value;
 
 /// Pattern: Strategy – the names of a source, handed in at run time.
 ///
@@ -37,7 +39,7 @@ impl CatalogFile {
                         all.push(n);
                     }
                 }
-                d.kind = Kind::Choice { keys: all };
+                d.kind = DeclaredKind::of(ListedKind { keys: all });
             }
         }
         Ok(self)

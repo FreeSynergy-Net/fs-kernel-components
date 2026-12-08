@@ -10,8 +10,10 @@ use std::collections::BTreeMap;
 use fs_types::coded::Coded;
 
 use crate::codes::{SettingCode, keys};
+use crate::declared_kind::DeclaredKind;
 use crate::names::{GroupId, SettingKey};
-use crate::value::{Kind, Value};
+use crate::program_rules::ProgramRule;
+use crate::value::Value;
 
 /// Where a key keeps its profile values.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
@@ -28,8 +30,8 @@ pub enum Place {
 pub struct Declaration {
     /// The key.
     pub key: SettingKey,
-    /// The kind and its limits.
-    pub kind: Kind,
+    /// The value kind with its limits (fs-types `ValueKind`).
+    pub kind: DeclaredKind,
     /// The block's default (the lowest layer). Checked against `kind` by [`Catalog::add`].
     pub default: Value,
     /// The group it is shown in.
@@ -38,20 +40,36 @@ pub struct Declaration {
     pub place: Place,
     /// Only a person sees and changes it: for a bot actor (an AI's key) it does not exist (see [`crate::Surface`]).
     pub human_only: bool,
+    /// The strictest the owner ships for "may programs change it": the person's rule can only make it stricter
+    /// ([`crate::ProgramRules::for_declaration`]).
+    pub floor: ProgramRule,
 }
 
 impl Declaration {
     /// A setting in `group`, kept in the profile. Every setting can be locked; who may, say the rights (`lock.rs`).
     #[must_use]
-    pub fn new(key: SettingKey, kind: Kind, default: Value, group: GroupId) -> Self {
+    pub fn new(
+        key: SettingKey,
+        kind: impl Into<DeclaredKind>,
+        default: Value,
+        group: GroupId,
+    ) -> Self {
         Self {
             key,
-            kind,
+            kind: kind.into(),
             default,
             group,
             place: Place::Profile,
             human_only: false,
+            floor: ProgramRule::May,
         }
+    }
+
+    /// By its nature changed globally only (a module's storage or sync keys): no program changes it for itself.
+    #[must_use]
+    pub fn global_by_nature(mut self) -> Self {
+        self.floor = ProgramRule::GlobalOnly;
+        self
     }
 
     /// Kept per device.
@@ -106,7 +124,7 @@ impl Catalog {
         if self.all.contains_key(&d.key) {
             return Err(with_key(SettingCode::DuplicateKey));
         }
-        if !d.kind.fits(&d.key, &d.default) {
+        if !d.kind.fits(&d.default) {
             return Err(with_key(SettingCode::DefaultInvalid));
         }
         self.all.insert(d.key.clone(), d);

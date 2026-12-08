@@ -4,6 +4,8 @@ Version = tag.
 
 ## Unreleased
 
+- **fs-settings: a setting's kind is a value kind (SN-2, branch `unreviewed/sn-2-value-kinds`; breaking):** `Declaration.kind` is `DeclaredKind`, a fs-types `ValueKind` with the limits of the declaration (one object per kind); `Kind`/`Value` stay as a facade with `From` both ways. New `Declaration.floor` and the file field `by-nature = "global"`; any other value is refused. `fs.shell.frontend` is declared in `crates/fs-settings/catalog/settings.toml`. Written with the help of Claude (Anthropic).
+
 ## 0.5.6
 
 - **real date and time inputs (cut calendar date inputs, release R1):** new crate `fs-components-when`, block `when-input`: the input of the value kinds `date`, `dateTime`, `localDateTime` and `time`. The segments of the field stay as they were; beside them a small month and a list of times. The command dialog and `field-groups` draw `AskKind::Date`, `DateTime` and `Time` with it. New, optional: `Env::dates` (names of weekdays and months; without it ISO forms). A time field now says when its text is no time.
