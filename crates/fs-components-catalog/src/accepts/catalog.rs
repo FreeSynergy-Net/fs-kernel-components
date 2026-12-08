@@ -1,6 +1,6 @@
 //! The catalog: every block of the contract with its slots, from `contract.toml` and the block files.
 //!
-//! Target: `fs-components-catalog` embeds the files of its own tag (`include_str!` of `contract/blocks/*.toml`), so the host
+//! The files of this tag are exported as `CONTRACT` and `BLOCK_FILES` (crate `fs-components-contract`), so the host
 //! and the contract can never disagree about the version; [`BlockCatalog::read`] takes the texts so that tests and the probe
 //! can feed their own.
 //!

@@ -18,4 +18,7 @@
 mod accepts;
 
 pub use accepts::*;
+/// The files of the block contract of this tag, as text: `contract.toml` and `(file name, text)` of every block file in file
+/// name order. `BlockCatalog::read(CONTRACT, BLOCK_FILES)` reads them; a consumer needs no path into this repository.
+pub use fs_components_contract::{BLOCK_FILES, CONTRACT};
 pub use fs_types::coded;
