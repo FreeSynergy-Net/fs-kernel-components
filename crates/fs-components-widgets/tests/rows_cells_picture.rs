@@ -63,11 +63,7 @@ fn input() -> FormInput {
             name: "columns".to_owned(),
             fields: FIELDS
                 .iter()
-                .map(|(n, _)| FieldInfo {
-                    name: (*n).to_owned(),
-                    block: "field-text".to_owned(),
-                    label: format!("person.{n}"),
-                })
+                .map(|(n, _)| FieldInfo::new(*n, "field-text").labelled(format!("person.{n}")))
                 .collect(),
             choices: Vec::new(),
         }],

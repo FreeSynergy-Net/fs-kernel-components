@@ -170,11 +170,7 @@ mod tests {
                 ],
             )
             .with_values("state", &[("level", "Owner")]);
-        let field = |n: &str| FieldInfo {
-            name: n.into(),
-            block: "field-text".into(),
-            label: String::new(),
-        };
+        let field = |n: &str| FieldInfo::new(n, "field-text");
         FormInput {
             form: "rows@1.0.0".into(),
             rows: vec![row, FormRow::of("m2", &[("label", "Jonas Brink")])],

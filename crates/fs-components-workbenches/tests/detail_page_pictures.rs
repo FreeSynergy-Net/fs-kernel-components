@@ -27,11 +27,7 @@ use fs_components_words::Locale;
 const SIZE: (u32, u32) = (640, 720);
 
 fn field(name: &str, block: &str, label: &str) -> FieldInfo {
-    FieldInfo {
-        name: name.to_owned(),
-        block: block.to_owned(),
-        label: label.to_owned(),
-    }
+    FieldInfo::new(name, block).labelled(label)
 }
 
 fn input(emails: &[&str]) -> FormInput {

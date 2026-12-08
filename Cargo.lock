@@ -1986,6 +1986,7 @@ dependencies = [
  "fs-components-mf2",
  "fs-components-styles",
  "fs-components-words",
+ "fs-interfaces",
  "fs-kernel-decision",
  "fs-kernel-registry",
  "fs-types",
