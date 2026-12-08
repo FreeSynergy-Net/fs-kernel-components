@@ -1,7 +1,7 @@
 //! The runtime way: `Mf2Texts` from catalogs the packer wrote (`fs-release pack-texts`), no `compile`.
 //!
-//! Pattern: Strategy/Provider — the directory of a texts package (the `Messages` strategy `Packed`) plus a `DateData` provider
-//! for the date tables. A package is a directory with `manifest.mf2m` and one `<tag>.<hash>.mf2b` per language; the date
+//! Pattern: Strategy/Provider — the files of a texts package (`PackageFiles`: a directory or compiled-in bytes) become the
+//! `Messages` strategy `Packed`, plus a `DateData` provider for the date tables. A package is a directory (or file set) with `manifest.mf2m` and one `<tag>.<hash>.mf2b` per language; the date
 //! tables are not in it but in the date packages (one per language, for all programs): `dates/<tag>/icu.table`.
 //! There is no list of languages: the chain of the locale (`de-AT`, `de`, then English) is looked up by file name.
 //!
@@ -15,11 +15,11 @@ use std::sync::Arc;
 use fs_components_words::Locale;
 use mf2_catalog::{Catalog, Manifest};
 
-use crate::DateData;
 use crate::backend::Packed;
 use crate::date_data::registry_for;
 use crate::icu_dates::with_table;
 use crate::texts::{Language, Mf2Texts};
+use crate::{DateData, PackageDir, PackageFiles};
 
 /// A texts package that cannot be loaded.
 #[derive(Debug)]
@@ -49,24 +49,19 @@ impl fmt::Display for LoadError {
 
 impl std::error::Error for LoadError {}
 
-/// The file `<tag>.<hash>.mf2b` of `tag` in `dir`, if there is one (the hash part has no dot, so `de` does not take `de-AT`).
-fn catalog_file(dir: &Path, tag: &Locale) -> Result<Option<std::path::PathBuf>, LoadError> {
-    let list =
-        std::fs::read_dir(dir).map_err(|e| LoadError::Read(format!("{}: {e}", dir.display())))?;
+/// The name `<tag>.<hash>.mf2b` of `tag` among `names`, if there is one (the hash part has no dot, so `de` does not take
+/// `de-AT`).
+fn catalog_name<'a>(names: &'a [String], tag: &Locale) -> Option<&'a str> {
     let prefix = format!("{}.", tag.as_str());
-    let mut found: Vec<_> = list
-        .flatten()
-        .filter(|e| {
-            let name = e.file_name();
-            let name = name.to_string_lossy();
+    names
+        .iter()
+        .filter(|name| {
             name.strip_prefix(&prefix)
                 .and_then(|rest| rest.strip_suffix(".mf2b"))
                 .is_some_and(|hash| !hash.is_empty() && !hash.contains('.'))
         })
-        .map(|e| e.path())
-        .collect();
-    found.sort();
-    Ok(found.pop())
+        .max()
+        .map(String::as_str)
 }
 
 impl Mf2Texts {
@@ -82,9 +77,19 @@ impl Mf2Texts {
         locale: &Locale,
         dates: &dyn DateData,
     ) -> Result<Self, LoadError> {
-        let path = dir.join("manifest.mf2m");
-        let bytes = std::fs::read(&path)
-            .map_err(|e| LoadError::Read(format!("{}: {e}", path.display())))?;
+        Self::from_files(&PackageDir::new(dir), locale, dates)
+    }
+
+    /// Like `from_packed`, from any source of the package files: `PackedBytes` for a package compiled into the program.
+    ///
+    /// # Errors
+    /// As `from_packed`: the same rules for every source.
+    pub fn from_files(
+        files: &dyn PackageFiles,
+        locale: &Locale,
+        dates: &dyn DateData,
+    ) -> Result<Self, LoadError> {
+        let bytes = files.read("manifest.mf2m")?;
         let manifest =
             Arc::new(Manifest::read(&bytes).map_err(|e| LoadError::Manifest(format!("{e:?}")))?);
         let mut wanted = locale.chain();
@@ -94,13 +99,14 @@ impl Mf2Texts {
             if chain.iter().any(|l| l.tag == tag.as_str()) {
                 continue;
             }
-            let Some(file) = catalog_file(dir, &tag)? else {
+            // Listed per tag, as before: a package that cannot be listed is an error here, after the manifest.
+            let names = files.names()?;
+            let Some(name) = catalog_name(&names, &tag) else {
                 continue;
             };
-            let bytes = std::fs::read(&file)
-                .map_err(|e| LoadError::Read(format!("{}: {e}", file.display())))?;
+            let bytes = files.read(name)?;
             let plain = Catalog::new(bytes.clone(), manifest.hash())
-                .map_err(|e| LoadError::Catalog(format!("{}: {e:?}", file.display())))?;
+                .map_err(|e| LoadError::Catalog(format!("{}: {e:?}", files.label(name))))?;
             let table = dates.blob(&tag);
             let with = with_table(&bytes, manifest.hash(), table.as_deref());
             chain.push(Language {
