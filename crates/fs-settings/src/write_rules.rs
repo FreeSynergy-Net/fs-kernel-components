@@ -168,6 +168,11 @@ impl Fit {
         Self(self.0.or(other.0))
     }
 
+    #[cfg(test)]
+    pub(crate) fn of(settled: Settled) -> Self {
+        Self(Some(settled))
+    }
+
     pub(crate) fn settled(self) -> Option<Settled> {
         self.0
     }
@@ -184,7 +189,7 @@ impl From<()> for Fit {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct DoesNotFit {
     problem: TypeProblem,
-    code: SettingCode,
+    pub(crate) code: SettingCode,
 }
 
 impl DoesNotFit {

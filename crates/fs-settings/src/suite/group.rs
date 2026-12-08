@@ -27,6 +27,7 @@ impl<F: super::SettingsFixture + ?Sized> Suite<F> for SettingsSuite {
             Box::new(super::rules_lock::LockWins),
             Box::new(super::rules_lock::LockHolds),
             Box::new(super::rules_lock::LockButton),
+            Box::new(super::rules_lock::GlobalOnly),
             Box::new(super::rules_lock::FrontendChoice),
             Box::new(super::rules_profiles::ProfileSwitchLive),
             Box::new(super::rules_profiles::ProfileInherits),
