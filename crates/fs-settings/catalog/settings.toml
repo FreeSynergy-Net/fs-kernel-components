@@ -9,3 +9,37 @@ key = "fs.shell.frontend"
 enum-from = "installed:frontend"
 schema = { type = "string", default = "standard" }
 group = "look"
+
+# The language of the program's words (BCP 47). `en` is the end of the ADR 0057 chain; the system layer brings the
+# desktop language.
+[[setting]]
+owner = "fs.shell"
+key = "fs.shell.language"
+schema = { type = "string", format = "bcp47", default = "en" }
+group = "language"
+
+# The style (theme). The list and the default are only known to the running program: it hands in its installed styles
+# and the standard look of its frontend, which replaces the default written here (ADR 0074).
+[[setting]]
+owner = "fs.look"
+key = "fs.look.style"
+enum-from = "installed:style"
+schema = { type = "string", default = "standard" }
+group = "look"
+
+# How often the shell asks for changes while a window is open, in milliseconds. The limits are those of `Pace`, which
+# keeps them whatever is written here (a test holds both together).
+[[setting]]
+owner = "fs.shell"
+key = "fs.shell.refresh-ms"
+schema = { type = "integer", minimum = 250, maximum = 60000, default = 1000 }
+group = "system"
+place = "device"
+
+# The first day of the week; `auto` follows the region. The days are the list of the words crate, which applies them.
+[[setting]]
+owner = "fs.shell"
+key = "fs.shell.week-start"
+enum-from = "words:week-start"
+schema = { type = "string", default = "auto" }
+group = "language"

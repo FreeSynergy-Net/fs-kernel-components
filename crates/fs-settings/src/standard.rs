@@ -3,20 +3,22 @@
 //! More (contrast, font, motion, sound; ADR 0074, ADR 0097 decision 2 "Darstellung") follow as further declarations of
 //! their own blocks, not here (draft §9).
 //!
-//! Pattern: Strategy ([`Declares`]) with the list of styles passed in: the shell knows which styles are installed
-//! (fs-components-styles `StyleCatalog`, ADR 0074), this crate does not.
+//! The settings are data (`catalog/settings.toml`); only `fs.look.scheme` and `fs.time.zone` are still written here.
+//!
+//! Pattern: Strategy ([`Declares`], [`ChoiceSource`]) with the lists passed in: the shell knows which styles are installed
+//! (fs-components-styles `StyleName::all` over its `ThemeRegistry`), this crate does not.
 
 use fs_components_words::WEEK_START_CHOICES;
 use fs_types::coded::Coded;
-use fs_types::{BasicValue, Language, TimeZoneName};
+use fs_types::{BasicValue, TimeZoneName};
 
 use crate::catalog_file::CatalogFile;
+use crate::choice_source::ChoiceSource;
 use crate::codes::{SettingCode, keys};
 use crate::declare::{Declaration, Declares};
 use crate::declared_kind::DeclaredKind;
 use crate::layer::Layer;
 use crate::names::{GroupId, Owner, OwnerKind, SettingKey};
-use crate::pace::Pace;
 use crate::resolve::Effective;
 use crate::setting_kinds::ListedKind;
 use crate::value::{Kind, Value};
@@ -84,55 +86,66 @@ impl ShellSettings {
         SettingKey::new(&Owner::new(OwnerKind::Framework, which.0)?, which.1)
     }
 
-    /// `fs.shell.frontend` as the data file declares it, with what only the running program knows: the installed
-    /// frontends and its default.
-    fn frontend(&self) -> Result<Declaration, Coded<SettingCode>> {
-        let key = Self::key(FRONTEND)?;
-        let file = CatalogFile::parse(DATA, "fs-settings")?;
-        let mut d = file
-            .list
-            .into_iter()
-            .find(|d| d.key == key)
-            .ok_or_else(|| {
-                Coded::new(SettingCode::NotDeclared).with_text(keys::KEY, key.as_str())
-            })?;
-        d.kind = DeclaredKind::of(ListedKind {
-            keys: self.frontends.clone(),
-        });
-        d.default = Value::Choice(self.default_frontend.clone());
-        Ok(d)
+    /// The program's own default for the entries of a source, where it has one; it replaces the one in the file.
+    fn own_default(&self, from: &str) -> Option<&str> {
+        match from {
+            "installed:style" => Some(&self.default_style),
+            "installed:frontend" => Some(&self.default_frontend),
+            _ => None,
+        }
+    }
+
+    /// The data file with what only the running program knows. Unlike [`CatalogFile::fill`] the list is exactly the
+    /// source's, in its order: the default of the file is no installed name.
+    fn data(&self) -> Result<Vec<Declaration>, Coded<SettingCode>> {
+        let mut file = CatalogFile::parse(DATA, "fs-settings")?;
+        for (key, from) in std::mem::take(&mut file.open) {
+            let keys = self.choices(&from).ok_or_else(|| not_declared(&key))?;
+            let d = file.list.iter_mut().find(|d| d.key == key);
+            let d = d.ok_or_else(|| not_declared(&key))?;
+            d.kind = DeclaredKind::of(ListedKind { keys });
+            if let Some(own) = self.own_default(&from) {
+                d.default = Value::Choice(own.to_owned());
+            }
+        }
+        Ok(file.list)
+    }
+}
+
+fn not_declared(key: &SettingKey) -> Coded<SettingCode> {
+    Coded::new(SettingCode::NotDeclared).with_text(keys::KEY, key.as_str())
+}
+
+/// The sources the shell's data file names.
+impl ChoiceSource for ShellSettings {
+    fn choices(&self, from: &str) -> Option<Vec<String>> {
+        match from {
+            "installed:style" => Some(self.styles.clone()),
+            "installed:frontend" => Some(self.frontends.clone()),
+            "words:week-start" => {
+                Some(WEEK_START_CHOICES.iter().map(|k| (*k).to_owned()).collect())
+            }
+            _ => None,
+        }
     }
 }
 
 impl Declares for ShellSettings {
     fn declarations(&self) -> Result<Vec<Declaration>, Coded<SettingCode>> {
-        // the beat's limits are the constants of `Pace`, nowhere else (review N5)
-        let ms = |n: u64| {
-            i64::try_from(n).map_err(|_| {
-                Coded::new(SettingCode::DefaultInvalid).with_text(keys::KEY, "fs.shell.refresh-ms")
-            })
-        };
-        let english = Language::parse("en").map_err(|_| {
-            Coded::new(SettingCode::DefaultInvalid).with_text(keys::KEY, "fs.shell.language")
-        })?;
         let utc = TimeZoneName::parse("UTC").map_err(|_| {
             Coded::new(SettingCode::DefaultInvalid).with_text(keys::KEY, "fs.time.zone")
         })?;
+        let mut data = self.data()?;
+        // the order of the settings page
+        let mut take = |which| {
+            let key = Self::key(which)?;
+            let at = data.iter().position(|d| d.key == key);
+            at.map(|at| data.remove(at))
+                .ok_or_else(|| not_declared(&key))
+        };
         Ok(vec![
-            Declaration::new(
-                Self::key(LANGUAGE)?,
-                Kind::Language,
-                Value::Language(english),
-                GroupId::new("language")?,
-            ),
-            Declaration::new(
-                Self::key(STYLE)?,
-                Kind::Choice {
-                    keys: self.styles.clone(),
-                },
-                Value::Choice(self.default_style.clone()),
-                GroupId::new("look")?,
-            ),
+            take(LANGUAGE)?,
+            take(STYLE)?,
             Declaration::new(
                 Self::key(SCHEME)?,
                 Kind::Choice {
@@ -141,25 +154,9 @@ impl Declares for ShellSettings {
                 Value::Choice("light".to_owned()),
                 GroupId::new("look")?,
             ),
-            self.frontend()?,
-            Declaration::new(
-                Self::key(REFRESH)?,
-                Kind::Whole {
-                    min: ms(Pace::MIN_MS)?,
-                    max: ms(Pace::MAX_MS)?,
-                },
-                Value::Whole(ms(Pace::DEFAULT_MS)?),
-                GroupId::new("system")?,
-            )
-            .per_device(),
-            Declaration::new(
-                Self::key(WEEK_START)?,
-                Kind::Choice {
-                    keys: WEEK_START_CHOICES.iter().map(|k| (*k).to_owned()).collect(),
-                },
-                Value::Choice("auto".to_owned()),
-                GroupId::new("language")?,
-            ),
+            take(FRONTEND)?,
+            take(REFRESH)?,
+            take(WEEK_START)?,
             Declaration::new(
                 Self::key(ZONE)?,
                 Kind::Zone,
