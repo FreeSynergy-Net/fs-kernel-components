@@ -30,11 +30,7 @@ const SIZE: (u32, u32) = (900, 520);
 fn channel(name: &str, field: &str, block: &str, label: &str) -> ChannelInfo {
     ChannelInfo {
         name: name.to_owned(),
-        fields: vec![FieldInfo {
-            name: field.to_owned(),
-            block: block.to_owned(),
-            label: label.to_owned(),
-        }],
+        fields: vec![FieldInfo::new(field, block).labelled(label)],
         choices: Vec::new(),
     }
 }

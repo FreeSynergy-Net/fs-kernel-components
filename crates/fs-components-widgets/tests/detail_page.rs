@@ -29,11 +29,7 @@ use fs_components_widgets::detail_page::{Field, FieldKind, Section, Sheet, page}
 use fs_components_words::Locale;
 
 fn field(name: &str, block: &str) -> FieldInfo {
-    FieldInfo {
-        name: name.to_owned(),
-        block: block.to_owned(),
-        label: String::new(),
-    }
+    FieldInfo::new(name, block)
 }
 
 fn input(form: &str, values: &[(&str, &str)]) -> FormInput {

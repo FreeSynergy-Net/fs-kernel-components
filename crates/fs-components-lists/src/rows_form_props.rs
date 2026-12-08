@@ -32,7 +32,7 @@ proptest! {
             rows: vec![row],
             channels: vec![ChannelInfo {
                 name: "columns".to_owned(),
-                fields: FIELDS.iter().map(|n| FieldInfo { name: (*n).to_owned(), block: "field-text".to_owned(), label: String::new() }).collect(),
+                fields: FIELDS.iter().map(|n| FieldInfo::new(*n, "field-text")).collect(),
                 choices: Vec::new(),
             }],
             may: Vec::new(),
