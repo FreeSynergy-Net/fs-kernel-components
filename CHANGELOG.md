@@ -8,6 +8,8 @@ Version = tag.
 - Auf Deutsch (drag-opaque): Die gezogene Karte ist deckend; Spalte und Text darunter scheinen nicht mehr durch. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 - **drag-opaque, `fs-components-widgets`, additive:** NEW `Select::fit(room)`; a select takes the width of its place (the form view hands it on), 260 px at most, instead of a fixed 260 px that was cut in a narrow side column. The width left the style sheet of the block. Written with AI help (Claude Sonnet 5.5, worker).
 - Auf Deutsch (select-Breite): Die Auswahl ist so breit wie ihr Platz (hoechstens 260 px) und wird in der schmalen linken Spalte nicht mehr abgeschnitten. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
+- **release gate (branch `unreviewed/release-waits-tag-check`), CI only:** a release now waits only for the check run of its own tag (full `release` test profile), no longer for any green run of the commit; missing or red = no release. Written with AI help (Claude Sonnet 5.5).
+- Auf Deutsch (release gate): Eine Veroeffentlichung wartet nur noch auf den Pruef-Lauf ihres eigenen tag (volles Testprofil `release`), nicht mehr auf irgendeinen gruenen Lauf des commit; fehlt er oder ist er rot, wird nichts veroeffentlicht. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5).
 
 ## 0.3.0
 
