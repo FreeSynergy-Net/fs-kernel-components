@@ -8,6 +8,8 @@
 //! Pattern: Strategy ([`Declares`], [`ChoiceSource`]) with the lists passed in: the shell knows which styles are installed
 //! (fs-components-styles `StyleName::all` over its `ThemeRegistry`), this crate does not.
 
+use std::collections::BTreeMap;
+
 use fs_components_words::WEEK_START_CHOICES;
 use fs_types::coded::Coded;
 use fs_types::{BasicValue, TimeZoneName};
@@ -51,18 +53,41 @@ pub const WEEK_START: (&str, &str) = ("shell", "week-start");
 /// The settings of the shell that are data (`catalog/settings.toml`).
 const DATA: &str = include_str!("../catalog/settings.toml");
 
+/// One source the shell's data file names (`enum-from`): its names and, where the program has one, its own default.
+#[derive(Clone, Debug)]
+struct Source {
+    names: Vec<String>,
+    /// Replaces the default written in the file.
+    own_default: Option<String>,
+}
+
+impl Source {
+    /// Gives `d` its default and its choices: the names as they are, the default first where they do not have it (an
+    /// empty or outdated list never refuses the catalog, see [`ChoiceSource::choices`]).
+    fn fill(&self, d: &mut Declaration) {
+        if let Some(own) = &self.own_default {
+            d.default = Value::Choice(own.clone());
+        }
+        let mut keys = self.names.clone();
+        if let Value::Choice(default) = &d.default
+            && !keys.contains(default)
+        {
+            keys.insert(0, default.clone());
+        }
+        d.kind = DeclaredKind::of(ListedKind { keys });
+    }
+}
+
 /// The shell's declarations.
 #[derive(Clone, Debug)]
 pub struct ShellSettings {
-    styles: Vec<String>,
-    default_style: String,
-    frontends: Vec<String>,
-    default_frontend: String,
+    sources: BTreeMap<&'static str, Source>,
 }
 
 impl ShellSettings {
     /// With the installed `styles` (ids) and the frontend's own default style (ADR 0074 line 98: a frontend names its
     /// standard look), the installed `frontends` (ids) and `default_frontend` (`fs:default`, else the standard one).
+    /// A default that is not in its list is offered all the same.
     #[must_use]
     pub fn new(
         styles: Vec<String>,
@@ -70,11 +95,20 @@ impl ShellSettings {
         frontends: Vec<String>,
         default_frontend: String,
     ) -> Self {
+        let installed = |names, own| Source {
+            names,
+            own_default: Some(own),
+        };
+        let days = Source {
+            names: WEEK_START_CHOICES.iter().map(|k| (*k).to_owned()).collect(),
+            own_default: None,
+        };
         Self {
-            styles,
-            default_style,
-            frontends,
-            default_frontend,
+            sources: BTreeMap::from([
+                ("installed:style", installed(styles, default_style)),
+                ("installed:frontend", installed(frontends, default_frontend)),
+                ("words:week-start", days),
+            ]),
         }
     }
 
@@ -86,27 +120,15 @@ impl ShellSettings {
         SettingKey::new(&Owner::new(OwnerKind::Framework, which.0)?, which.1)
     }
 
-    /// The program's own default for the entries of a source, where it has one; it replaces the one in the file.
-    fn own_default(&self, from: &str) -> Option<&str> {
-        match from {
-            "installed:style" => Some(&self.default_style),
-            "installed:frontend" => Some(&self.default_frontend),
-            _ => None,
-        }
-    }
-
-    /// The data file with what only the running program knows. Unlike [`CatalogFile::fill`] the list is exactly the
-    /// source's, in its order: the default of the file is no installed name.
+    /// The data file with what only the running program knows. Unlike [`CatalogFile::fill`] the list is the source's,
+    /// in its order: the default of the file is no installed name.
     fn data(&self) -> Result<Vec<Declaration>, Coded<SettingCode>> {
         let mut file = CatalogFile::parse(DATA, "fs-settings")?;
         for (key, from) in std::mem::take(&mut file.open) {
-            let keys = self.choices(&from).ok_or_else(|| not_declared(&key))?;
+            let source = self.sources.get(from.as_str());
+            let source = source.ok_or_else(|| not_declared(&key))?;
             let d = file.list.iter_mut().find(|d| d.key == key);
-            let d = d.ok_or_else(|| not_declared(&key))?;
-            d.kind = DeclaredKind::of(ListedKind { keys });
-            if let Some(own) = self.own_default(&from) {
-                d.default = Value::Choice(own.to_owned());
-            }
+            source.fill(d.ok_or_else(|| not_declared(&key))?);
         }
         Ok(file.list)
     }
@@ -119,14 +141,7 @@ fn not_declared(key: &SettingKey) -> Coded<SettingCode> {
 /// The sources the shell's data file names.
 impl ChoiceSource for ShellSettings {
     fn choices(&self, from: &str) -> Option<Vec<String>> {
-        match from {
-            "installed:style" => Some(self.styles.clone()),
-            "installed:frontend" => Some(self.frontends.clone()),
-            "words:week-start" => {
-                Some(WEEK_START_CHOICES.iter().map(|k| (*k).to_owned()).collect())
-            }
-            _ => None,
-        }
+        self.sources.get(from).map(|s| s.names.clone())
     }
 }
 
