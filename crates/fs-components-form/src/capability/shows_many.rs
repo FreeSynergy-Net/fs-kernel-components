@@ -29,6 +29,7 @@ pub struct Report {
 
 impl Report {
     /// Report into `scope` under the scope name of `place` (`PlaceInfo::scope_name`, read once here).
+    #[expect(clippy::needless_pass_by_value, reason = "the body keeps the scope")]
     pub fn new(scope: Arc<dyn PageScope>, place: &PlaceInfo) -> Self {
         todo!("CV-3d body: {scope:?} {}", place.scope_name())
     }

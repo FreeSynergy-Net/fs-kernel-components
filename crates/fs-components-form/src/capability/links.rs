@@ -54,7 +54,6 @@ impl Edges {
         todo!("CV-3d body: {}", listing.edges().len())
     }
 
-
     /// Every edge that starts or ends at `item`.
     pub fn of(&self, item: &ItemKey) -> Vec<Edge> {
         todo!("CV-3d body: {item:?}")
