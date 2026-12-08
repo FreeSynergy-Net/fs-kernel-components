@@ -51,6 +51,12 @@ impl DeclaredKind {
         })
     }
 
+    /// The words one of which the value must be, in the order declared; `None` when this kind is no list.
+    #[must_use]
+    pub fn choices(&self) -> Option<&[String]> {
+        self.0.choices()
+    }
+
     /// Whether `value` fits (the same rules as [`Self::read`] of its raw form).
     #[must_use]
     pub fn fits(&self, value: &Value) -> bool {
