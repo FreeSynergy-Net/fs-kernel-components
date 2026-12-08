@@ -2,7 +2,7 @@
 #
 # Rule: a crate may only depend (in [dependencies], [build-dependencies] and target-specific
 # dependencies) on crates of a STRICTLY LOWER layer: an edge upwards or sideways is red.
-# [dev-dependencies] are not edges of the build and are not checked. Every directory of `crates/`
+# [dev-dependencies] are not edges of the build and are not checked. Every directory of `crates/` (and `contract/`, the crate `fs-components-contract`)
 # must be listed here and every name listed must exist.
 # The numbers leave gaps on purpose: the groups cut out of fs-components-widgets
 # (overlays, measures, lists, structure, shell, rest) fit between core and the facade.
@@ -13,6 +13,7 @@ fs-components-words = 0
 fs-components-styles = 5
 fs-components-commands = 0
 fs-components-catalog = 0
+fs-components-contract = -10
 fs-components-primitives = 0
 fs-components-editor = 0
 fs-components-charts = 0
