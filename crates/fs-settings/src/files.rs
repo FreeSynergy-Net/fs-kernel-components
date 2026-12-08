@@ -30,6 +30,7 @@ use crate::layer::Scope;
 use crate::lock::Lock;
 use crate::names::{ProgramName, SettingKey};
 use crate::profile::ProfileSet;
+use crate::program_rules::ProgramRules;
 use crate::store::{Health, IndexFn, Instance, SettingsStore, Snapshot, Stamp};
 use crate::value::Raw;
 
@@ -180,6 +181,11 @@ fn lock_of(t: &toml::Table) -> Option<Lock> {
 }
 
 impl SettingsStore for XdgFiles {
+    // the old file store keeps no program rules
+    fn program_rules(&self) -> ProgramRules {
+        ProgramRules::default()
+    }
+
     fn stamp(&self) -> Stamp {
         let mut h = std::collections::hash_map::DefaultHasher::new();
         for f in self.stamp_files() {

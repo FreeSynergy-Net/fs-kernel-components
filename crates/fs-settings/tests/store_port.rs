@@ -251,6 +251,9 @@ fn a3_settings_problems_carry_the_health_codes() {
                     .with_text("cause", "header"),
             ])
         }
+        fn program_rules(&self) -> fs_settings::ProgramRules {
+            self.0.program_rules()
+        }
         fn instance(&self) -> fs_settings::Instance {
             self.0.instance()
         }
