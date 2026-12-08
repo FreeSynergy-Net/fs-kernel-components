@@ -48,6 +48,28 @@ fn show_tells_the_listeners_once_per_change_and_refuses_what_is_not_offered() {
 }
 
 #[test]
+fn a_listener_that_shows_another_view_leaves_no_later_listener_with_the_old_one() {
+    let choice = Arc::new(ViewChoice::new(
+        vec![view("month"), view("week")],
+        view("month"),
+    ));
+    let back = Arc::downgrade(&choice);
+    let _first = choice.listen(Arc::new(move |v: &ViewName| {
+        if *v == view("week") {
+            back.upgrade().unwrap().show(&view("month")).unwrap();
+        }
+    }));
+    let heard = Arc::new(Mutex::new(Vec::new()));
+    let log = Arc::clone(&heard);
+    let _later = choice.listen(Arc::new(move |v: &ViewName| {
+        log.lock().unwrap().push(v.to_string());
+    }));
+    choice.show(&view("week")).unwrap();
+    assert_eq!(choice.current(), view("month"));
+    assert_eq!(*heard.lock().unwrap(), ["month"]);
+}
+
+#[test]
 fn the_start_is_always_a_view_and_a_fixed_choice_has_only_it() {
     let choice = ViewChoice::new(vec![view("week")], view("day"));
     assert_eq!(choice.views(), [view("day"), view("week")]);

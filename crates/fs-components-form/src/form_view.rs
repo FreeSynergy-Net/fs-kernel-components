@@ -131,6 +131,12 @@ impl DrawCtx {
         self
     }
 
+    /// Whether the window has a view choice at all; without one a component may offer its own switch.
+    #[must_use]
+    pub fn has_view_choice(&self) -> bool {
+        self.window_views.is_some()
+    }
+
     /// Whether this place shows what the window chose: the host gave a choice and the place fixes no view of its own.
     #[must_use]
     pub fn follows_window_view(&self) -> bool {

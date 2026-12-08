@@ -121,12 +121,12 @@ fn the_form_view_follows_the_window_and_a_pinned_place_keeps_its_view() {
     let free = mount(PlaceInfo::default());
     let pinned = mount(PlaceInfo::default().with_view("month"));
     assert_eq!(drawn(&*free), (0, 7, false));
-    assert_eq!(drawn(&*pinned), (42, 0, true));
+    assert_eq!(drawn(&*pinned), (42, 0, false));
 
     window.show(&view("month")).unwrap();
     assert_eq!(drawn(&*free), (42, 0, false));
     free.refresh(input());
     window.show(&view("week")).unwrap();
     assert_eq!(drawn(&*free), (0, 7, false));
-    assert_eq!(drawn(&*pinned), (42, 0, true));
+    assert_eq!(drawn(&*pinned), (42, 0, false));
 }

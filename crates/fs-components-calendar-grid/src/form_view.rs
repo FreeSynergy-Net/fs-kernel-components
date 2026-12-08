@@ -3,8 +3,8 @@
 //!
 //! Pattern: Abstract Factory (`View`) + Adapter (rows by channel in, a [`CalendarGrid`] over a [`VecSource`] out). The view of the
 //! block is the one the place asks for (`ctx.place.view`: month, week, day or agenda; nothing asked = the month, the contract default);
-//! A place that names no view follows the view choice of the window; one that names it, or a host without a choice, gives the
-//! grid a choice of its own over all its views (the reader still switches).
+//! In a window with a view choice, a place that names no view follows it and one that names a view stays on it (no switch);
+//! a host without a choice gives the grid one of its own over all its views (the reader still switches).
 //! the variant is the one the place asks for (`compact`: the small month of a side bar; nothing asked = the full grid).
 //! A click on an item is `activate`, a right click on it `menu`, a click on a free day or time `quick-add` (see `write_events`); the keys only walk the cursor.
 
@@ -77,9 +77,10 @@ impl View {
     }
 }
 
-/// The view choice of the grid: the window's when the place follows it, else its own, starting at `start` (the mode of the place).
+/// The view choice of the grid: in a window with a choice what the context gives this place (the window's, or the fixed view of
+/// the place), else its own over all views, starting at `start` (the mode of the place).
 fn views_of(ctx: &DrawCtx, start: Mode) -> Arc<ViewChoice> {
-    if ctx.follows_window_view() {
+    if ctx.has_view_choice() {
         ctx.view_choice(&DEFAULT.view_name())
     } else {
         Arc::new(ViewChoice::new(Mode::view_names(), start.view_name()))

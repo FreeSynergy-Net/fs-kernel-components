@@ -62,6 +62,8 @@ pub struct ViewChoice {
 
 struct State {
     current: ViewName,
+    /// Counts the changes, so a telling that a later one overtook stops.
+    turn: u64,
     listeners: Vec<(u64, ViewListener)>,
     next: u64,
 }
@@ -78,6 +80,7 @@ impl ViewChoice {
             views,
             state: Arc::new(Mutex::new(State {
                 current: start,
+                turn: 0,
                 listeners: Vec::new(),
                 next: 0,
             })),
@@ -102,7 +105,8 @@ impl ViewChoice {
         &self.views
     }
 
-    /// Show `view`; every listener is told when it changed. A listener is told outside the lock and may call the choice again.
+    /// Show `view`; every listener is told when it changed. A listener is told outside the lock and may call the choice again;
+    /// when it shows another view, the listeners still waiting hear only that newer one.
     ///
     /// # Errors
     /// [`ViewRefused`] when `view` is not one of [`ViewChoice::views`]; nothing changes then.
@@ -110,15 +114,20 @@ impl ViewChoice {
         if !self.views.contains(view) {
             return Err(ViewRefused { view: view.clone() });
         }
-        let listeners: Vec<ViewListener> = {
+        let (turn, listeners): (u64, Vec<ViewListener>) = {
             let mut state = self.lock();
             if state.current == *view {
                 return Ok(());
             }
             state.current = view.clone();
-            state.listeners.iter().map(|(_, l)| Arc::clone(l)).collect()
+            state.turn += 1;
+            let listeners = state.listeners.iter().map(|(_, l)| Arc::clone(l)).collect();
+            (state.turn, listeners)
         };
         for listener in listeners {
+            if self.lock().turn != turn {
+                break;
+            }
             listener(view);
         }
         Ok(())
