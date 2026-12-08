@@ -1,13 +1,13 @@
 //! The commands as building blocks of a workflow (plan 4b): one command, three uses: menu, palette, block in the graph editor.
 //!
 //! Pattern: Adapter (commands to a description a workflow editor reads) as a pure function. Every registered command is exactly
-//! one block, except a command only a person runs ([`crate::RunBy::Person`]: the clipboard), which is never one; a command that cannot be described (no id, a parameter without a type, a type that cannot be filled) makes the
+//! one block, except a command only a person runs ([`crate::Command::human_only`]: the clipboard), which is never one; a command that cannot be described (no id, a parameter without a type, a type that cannot be filled) makes the
 //! whole export fail with every problem, so no block can silently be missing or half described. The id is the contract: saved
 //! workflows refer to it, so renaming one is a migration, never a silent change.
 
 use std::fmt;
 
-use crate::command::{CommandId, RunBy, TextKey};
+use crate::command::{CommandId, TextKey};
 use crate::commands::Commands;
 use crate::parameter::{Param, ResultType};
 use crate::problem::Problem;
@@ -59,7 +59,7 @@ pub fn export_blocks(commands: &Commands) -> Result<Vec<Block>, Vec<Problem>> {
     }
     Ok(commands
         .iter()
-        .filter(|c| c.run_by == RunBy::Any)
+        .filter(|c| !c.human_only)
         .map(|c| Block {
             id: c.id.clone(),
             label: c.label.clone(),

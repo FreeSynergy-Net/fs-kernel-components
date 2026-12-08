@@ -4,7 +4,7 @@ Version = tag.
 
 ## Unreleased
 
-- **CR-5 (branch `unreviewed/cr-5-clipboard`), `fs-components-commands` + `fs-components-app`:** `app.cut`, `app.copy`, `app.paste`, `app.select-all` with the ports `ClipSurface` and `Clipboard`, `NoClipboard`, and `SystemClipboard` (text only, the toolkit's own `arboard` calls). New `Command::run_by` (`RunBy::Person`): such a command is never a workflow block. No window offers the four yet (the host's Edit menu and a surface come next). Written with AI help (Claude Sonnet 5.5).
+- **CR-5 (branch `unreviewed/cr-5-clipboard`), `fs-components-commands` + `fs-components-app`:** `app.cut`, `app.copy`, `app.paste`, `app.select-all` with the ports `ClipSurface` and `Clipboard`, `NoClipboard`, and `SystemClipboard` (text only, the toolkit's own `arboard` calls). New `Command::human_only` / `Command::for_people_only()` (the words of `fs_interfaces` `CommandFacts`): such a command is never a workflow block. No window offers the four yet (the host's Edit menu and a surface come next). Written with AI help (Claude Sonnet 5.5).
 - Auf Deutsch (CR-5): Ausschneiden, Kopieren, Einfuegen und Alles auswaehlen sind einmal fuer alle Programme beschrieben; noch zeigt kein Fenster die Eintraege. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5).
 
 - **profile-records, gate fix, `fs-settings` (feature `conformance`):** the suite builds no connection context any more; `ProfileRecordsFixture::person` supplies it and `RecordsBench::new` takes it (the gate `doors` lets only a connection owner build one). Written with AI help (Claude Sonnet 5.5, worker).

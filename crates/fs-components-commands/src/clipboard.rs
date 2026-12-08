@@ -3,7 +3,7 @@
 //!
 //! What leaves the program: the selection of that surface, in its media type, and only when a PERSON runs Copy or Cut (menu line or
 //! key). Paste reads the clipboard only when a person runs Paste and the surface takes a paste at all. Nothing else reads or writes
-//! it. The four commands are [`crate::RunBy::Person`]: never a block of a workflow. A window no person works in (a picture, a played
+//! it. The four commands are [`crate::Command::human_only`]: never a block of a workflow. A window no person works in (a picture, a played
 //! input, a run, a bot) is given [`NoClipboard`].
 //!
 //! Pattern: Command (invoker [`EditCommand::run`]) over two ports: Strategy ([`ClipSurface`], the receiver; [`ClipSurface::cut`] is
@@ -232,7 +232,7 @@ pub fn clipboard_commands() -> Commands {
             Command::new(id, label)
                 .icon(icon)
                 .shortcut(Shortcut::parse(keys).expect("a constant shortcut parses"))
-                .person_only(),
+                .for_people_only(),
         )
     })
 }

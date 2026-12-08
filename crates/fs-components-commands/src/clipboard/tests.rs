@@ -126,6 +126,7 @@ fn the_four_are_commands_of_a_person_and_never_blocks() {
     assert_eq!(ids, [CUT, COPY, PASTE, SELECT_ALL]);
     assert!(commands.iter().all(|c| EditCommand::of(&c.id).is_some()));
     assert_eq!(EditCommand::of(&CommandId::new("app.undo")), None);
+    assert!(commands.iter().all(|c| c.human_only));
     assert_eq!(export_blocks(&commands).expect("valid").len(), 0);
 }
 
