@@ -2,6 +2,11 @@
 
 Version = tag.
 
+## Unreleased
+
+- **release gate (branch `unreviewed/release-waits-tag-check`), CI only:** a release now waits only for the check run of its own tag (full `release` test profile), no longer for any green run of the commit; missing or red = no release. Written with AI help (Claude Sonnet 5.5).
+- Auf Deutsch (release gate): Eine Veroeffentlichung wartet nur noch auf den Pruef-Lauf ihres eigenen tag (volles Testprofil `release`), nicht mehr auf irgendeinen gruenen Lauf des commit; fehlt er oder ist er rot, wird nichts veroeffentlicht. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5).
+
 ## 0.3.0
 
 - **blinc-second-window, docs only:** `open_more` no longer claims the same styles as `launch` (Blinc gives a further window no stylesheet); entry `secondary-window` in `umgehungen.toml`. Written with AI help (Claude Sonnet 5.5).
