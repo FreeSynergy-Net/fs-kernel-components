@@ -107,14 +107,15 @@ fn field(
     field.min = number(row, "min");
     field.max = number(row, "max");
     field.locked = lock(row, can_change, write);
-    // a reference is read by its name until there is a picker for it: never an input that holds the id
+    // a reference is read by its name until there is a picker for it: never an input that holds the id. That is "not finished yet"
+    // (`unsupported`), not a missing right; a lock the field already has keeps its reason
     if let Some(name) = refers_to(row, say) {
         field.kind = AskKind::Text;
         field.values = vec![WriteValue::Text(name)];
         field.default = Vec::new();
         field
             .locked
-            .get_or_insert_with(|| WriteRefused::new("locked"));
+            .get_or_insert_with(|| WriteRefused::new(UNSUPPORTED));
     }
     field
 }

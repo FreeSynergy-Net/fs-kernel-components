@@ -1,6 +1,8 @@
 //! A reference value is drawn by what may be drawn for it, never by its id: every view is mounted over one record whose channels are
 //! references with the key `id-must-not-show`, in each of the three looks. No drawn text holds the id, and the views that draw a
-//! channel show the look instead (so the row cannot pass by drawing nothing).
+//! channel show the look instead (so the row cannot pass by drawing nothing). No class of a node holds the id either: attributes
+//! (accessible name, tooltip text kept as attribute) are `name=value` classes. Tooltips that exist only on hover are checked per view.
+//! Left out: `aria-describedby`, which points at an element id and is not spoken itself (keys in element ids: kanban column menu).
 //!
 //! Mutants (each must turn the test red): `FieldValue::shown` gives the text of a reference; the table, the board, the sheet, the
 //! tree or a lane head reads `FormRow::get` for what it draws; a new view that draws rows reads keys.
@@ -55,6 +57,9 @@ const DRAWN: &[&str] = &[
     "value",
 ];
 
+/// The attribute whose value is the id of another element, not a text.
+const ID_REFERENCE: &str = "aria-describedby=";
+
 /// The widgets that draw no value of a record: they have no records to name.
 const NO_TEXT: &[&str] = &["QuickAdd", "Toolbar"];
 
@@ -97,8 +102,8 @@ fn input(form: &str, look: &Referent) -> FormInput {
     }
 }
 
-/// Every text of the drawn tree.
-fn drawn(view: &dyn BlincFormView, data: FormInput) -> Vec<String> {
+/// Every text of the drawn tree, and every class (attributes included) of its nodes.
+fn drawn(view: &dyn BlincFormView, data: FormInput) -> (Vec<String>, Vec<Arc<str>>) {
     let again = data.clone();
     let say = |key: &str| match key {
         "ref-gone" => GONE.to_owned(),
@@ -122,13 +127,21 @@ fn drawn(view: &dyn BlincFormView, data: FormInput) -> Vec<String> {
     let mut tree = RenderTree::from_element(&page);
     tree.compute_layout(1600.0, 900.0);
     tree.process_pending_subtree_rebuilds_routed(None);
-    tree.iter_nodes()
+    let texts = tree
+        .iter_nodes()
         .filter_map(|(_, node)| match &node.element_type {
             ElementType::Text(t) => Some(t.content.clone()),
             ElementType::StyledText(t) => Some(t.content.clone()),
             _ => None,
         })
-        .collect()
+        .collect();
+    let registry = tree.element_registry();
+    let classes = tree
+        .iter_nodes()
+        .filter_map(|(id, _)| registry.get_classes(id))
+        .flatten()
+        .collect();
+    (texts, classes)
 }
 
 #[test]
@@ -154,7 +167,13 @@ fn a_reference_is_never_drawn_by_its_id() {
         for (look, words) in &looks {
             let mut shows = false;
             for form in &forms {
-                let texts = drawn(&*view, input(&format!("{form}@1.1.0"), look));
+                let (texts, classes) = drawn(&*view, input(&format!("{form}@1.1.0"), look));
+                for class in classes.iter().filter(|c| !c.starts_with(ID_REFERENCE)) {
+                    assert!(
+                        !class.contains(ID),
+                        "{widget} ({form}, {words}): the id is in the class {class:?}"
+                    );
+                }
                 for text in &texts {
                     assert!(
                         !text.contains(ID),
