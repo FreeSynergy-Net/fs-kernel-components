@@ -88,14 +88,36 @@ fn the_shell_declares_what_it_always_declared() {
     assert_eq!(shell.declarations().unwrap(), old);
 }
 
-#[test]
-fn a_default_that_is_not_installed_is_still_refused() {
+/// The choices of style and frontend as the shell's catalog takes them, with `calm` and `narrow` as own defaults.
+fn offered(styles: &[&str], frontends: &[&str]) -> [Declaration; 2] {
     let shell = ShellSettings::new(
-        words(&["paper"]),
-        "gone".to_owned(),
-        words(&["wide"]),
-        "wide".to_owned(),
+        words(styles),
+        "calm".to_owned(),
+        words(frontends),
+        "narrow".to_owned(),
     );
     let all = shell.declarations().unwrap();
-    assert!(fs_settings::Catalog::of(all).is_err());
+    fs_settings::Catalog::of(all.clone()).unwrap();
+    ["fs.look.style", "fs.shell.frontend"].map(|key| {
+        let key = SettingKey::parse(key).unwrap();
+        all.iter().find(|d| d.key == key).unwrap().clone()
+    })
+}
+
+#[test]
+fn an_empty_installed_list_keeps_the_default_as_its_only_choice() {
+    let [style, frontend] = offered(&[], &[]);
+    assert_eq!(style.kind, choice(&["calm"]));
+    assert_eq!(style.default, word("calm"));
+    assert_eq!(frontend.kind, choice(&["narrow"]));
+    assert_eq!(frontend.default, word("narrow"));
+}
+
+#[test]
+fn a_default_that_is_not_installed_comes_first_among_the_choices() {
+    let [style, frontend] = offered(&["paper", "ink"], &["wide"]);
+    assert_eq!(style.kind, choice(&["calm", "paper", "ink"]));
+    assert_eq!(style.default, word("calm"));
+    assert_eq!(frontend.kind, choice(&["narrow", "wide"]));
+    assert_eq!(frontend.default, word("narrow"));
 }
