@@ -116,6 +116,11 @@ impl State {
         }
     }
 
+    /// No tab is chosen (the choice is kept elsewhere and there is none); the cursor stays.
+    pub(crate) fn unchoose(&mut self) {
+        self.chosen = None;
+    }
+
     /// What a key does: arrows, Home and End move the cursor (and in the automatic way the choice with it); Enter, Space
     /// (`Activate`) choose the cursor tab in the manual way.
     pub fn press(&mut self, key: Key) -> Outcome {

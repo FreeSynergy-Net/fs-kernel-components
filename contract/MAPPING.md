@@ -4,7 +4,7 @@ Generated from `contract/mapping/*.toml` by `contract/render`. Do not edit. Stat
 
 | Origin | mapped | provisional | remove |
 |---|---|---|---|
-| here | 612 | 311 | 61 |
+| here | 615 | 311 | 61 |
 | coming | 0 | 0 | 0 |
 | external | 0 | 45 | 45 |
 
@@ -826,6 +826,9 @@ Test-only names (outside the contract): 58. Exceptions: 23.
 | `fs-wk-langs` | `tablist.root` | general | provisional |
 | `fs-files-tabs-row` | `tablist.row` | general | provisional |
 | `fs-tabs-vertical` | `tablist/vertical` | general | mapped |
+| `fs-frame-list` | `tabs.list` | general | mapped |
+| `fs-frame-panel` | `tabs.panel` | general | mapped |
+| `fs-frame-tabs` | `tabs.root` | general | mapped |
 | `craft-pill-off` | `tag` | general | remove |
 | `craft-pill-text` | `tag.label` | general | remove |
 | `fs-plan-chip-text` | `tag.label` | general | provisional |

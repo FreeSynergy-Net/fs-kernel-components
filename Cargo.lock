@@ -2218,6 +2218,7 @@ dependencies = [
  "fs-components-render",
  "fs-components-styles",
  "fs-components-words",
+ "fs-kernel-registry",
  "fs-types",
  "image",
  "serde_json",

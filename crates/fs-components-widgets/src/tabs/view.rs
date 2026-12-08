@@ -91,6 +91,15 @@ impl Tabs {
         done
     }
 
+    /// Show what is chosen elsewhere (`None`, or a key that is no tab that can be chosen: no tab is chosen). Nothing is reported and
+    /// nothing is drawn again: for a caller that builds the row right after.
+    pub(crate) fn follow(&self, key: Option<&str>) {
+        let mut state = self.slot();
+        if state.chosen_key() != key && !key.is_some_and(|k| state.choose(k)) {
+            state.unchoose();
+        }
+    }
+
     /// A press of the keyboard.
     pub fn press(&self, key: Key) -> Handled {
         let (outcome, key_of) = {

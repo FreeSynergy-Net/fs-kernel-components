@@ -20,6 +20,7 @@ pub mod form_write;
 pub mod key;
 pub mod load_state;
 pub mod menu;
+pub mod named_children;
 pub mod overlays;
 pub mod page_scope;
 pub mod place_info;
