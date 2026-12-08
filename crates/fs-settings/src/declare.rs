@@ -2,8 +2,8 @@
 //!
 //! Pattern: Builder (`Declaration::new(..).per_device().human_only()`) + Registry (`Catalog`, refuses duplicates and defaults
 //! that do not fit) + Strategy (`Declares`, implemented by every block). The words (name and description, German and
-//! English) are NOT in the declaration: they are MF2 texts of the block under [`Declaration::label_key`] and
-//! [`Declaration::about_key`] (ADR 0057; the suite rule `settings.texts-both` checks both languages).
+//! English) are NOT in the declaration: it names text objects ([`Declaration::label_text`]); a block without names keeps
+//! MF2 texts under [`Declaration::label_key`] and [`Declaration::about_key`] (the suite rule `settings.texts-both`).
 
 use std::collections::BTreeMap;
 
@@ -11,6 +11,7 @@ use fs_types::coded::Coded;
 
 use crate::codes::{SettingCode, keys};
 use crate::declared_kind::DeclaredKind;
+use crate::declared_texts::DeclaredTexts;
 use crate::names::{GroupId, SettingKey};
 use crate::program_rules::ProgramRule;
 use crate::value::Value;
@@ -43,6 +44,8 @@ pub struct Declaration {
     /// The strictest the owner ships for "may programs change it": the person's rule can only make it stricter
     /// ([`crate::ProgramRules::for_declaration`]). Private: once raised it is never lowered.
     floor: ProgramRule,
+    /// The text objects its words are ([`Declaration::label_text`]); empty = the derived keys only.
+    pub(crate) texts: DeclaredTexts,
 }
 
 impl Declaration {
@@ -62,6 +65,7 @@ impl Declaration {
             place: Place::Profile,
             human_only: false,
             floor: ProgramRule::May,
+            texts: DeclaredTexts::default(),
         }
     }
 

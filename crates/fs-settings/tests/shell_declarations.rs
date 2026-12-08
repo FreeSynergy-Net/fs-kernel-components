@@ -28,6 +28,16 @@ fn word(w: &str) -> Value {
     Value::Choice(w.to_owned())
 }
 
+/// What the old code wrote of a declaration, without the text names.
+fn shape(list: &[Declaration]) -> Vec<impl PartialEq + std::fmt::Debug + '_> {
+    list.iter()
+        .map(|d| {
+            let held = (d.place, d.human_only, d.floor());
+            (&d.key, &d.kind, &d.default, &d.group, held)
+        })
+        .collect()
+}
+
 #[test]
 fn the_shell_declares_what_it_always_declared() {
     // the default is not the first name: the installed order stays, nothing is moved to the front
@@ -85,7 +95,9 @@ fn the_shell_declares_what_it_always_declared() {
             "time",
         ),
     ];
-    assert_eq!(shell.declarations().unwrap(), old);
+    // the text names are new (SN-7, `setting_texts.rs`); everything a stored value depends on is as before
+    let new = shell.declarations().unwrap();
+    assert_eq!(shape(&new), shape(&old));
 }
 
 /// The choices of style and frontend as the shell's catalog takes them, with `calm` and `narrow` as own defaults.

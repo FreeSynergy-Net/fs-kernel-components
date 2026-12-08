@@ -7,7 +7,8 @@
 //!
 //! The file can only DESCRIBE a setting. The order of the layers stays in [`crate::resolve`], and who may lock stays a
 //! right of fs-access: the file has no field for either, so a package cannot give itself one (such a field is refused).
-//! The words are not in the file: [`Declaration::label_key`], [`Declaration::about_key`], [`Declaration::choice_key`].
+//! The words are not in the file, only their names (`label`, `about`, `choice-texts`, `choice-prefix`:
+//! [`Declaration::label_text`]); without names the derived keys count ([`Declaration::label_key`] and its siblings).
 
 use fs_types::coded::Coded;
 use std::collections::BTreeMap;
@@ -17,6 +18,7 @@ use serde::Deserialize;
 use crate::catalog_schema::{SchemaProblem, SchemaRaw, read_schema};
 use crate::codes::{SettingCode, keys};
 use crate::declare::{Catalog, Declaration, Declares};
+use crate::declared_texts::DeclaredTexts;
 use crate::names::{GroupId, Owner, OwnerKind, SettingKey};
 use crate::value::{Kind, Value};
 
@@ -43,6 +45,14 @@ struct EntryRaw {
     enum_from: Option<String>,
     #[serde(default, rename = "by-nature")]
     by_nature: Option<ByNatureRaw>,
+    #[serde(default)]
+    label: Option<String>,
+    #[serde(default)]
+    about: Option<String>,
+    #[serde(default, rename = "choice-texts")]
+    choice_texts: BTreeMap<String, String>,
+    #[serde(default, rename = "choice-prefix")]
+    choice_prefix: Option<String>,
 }
 
 /// `by-nature`: the one word there is; any other is an unknown field value and refused.
@@ -82,7 +92,7 @@ impl CatalogFile {
     /// # Errors
     /// `catalog-invalid` (`file`, `cause` = `toml`: no TOML; `field`: unknown, missing or mistyped field; `owner`: an
     /// entry has no owner, or a key outside its own; `schema`: no `schema` of the closed list, or `enum` together with `enum-from`; `enum-from`: no `<source>:<name>` form; `protected`: a safety
-    /// switch that is not off, flag, human-only and `place: device`), `key-invalid`, `default-invalid`, `duplicate-key`.
+    /// switch that is not off, flag, human-only and `place: device`; `text`: a text name that is none), `key-invalid`, `default-invalid`, `duplicate-key`.
     pub fn parse(text: &str, file: &str) -> Result<Self, Coded<SettingCode>> {
         let bad = |cause: &str| {
             Coded::new(SettingCode::CatalogInvalid)
@@ -132,6 +142,13 @@ impl CatalogFile {
             if let Some(ByNatureRaw::Global) = e.by_nature {
                 d = d.global_by_nature();
             }
+            d.texts = DeclaredTexts::read(
+                e.label.as_deref(),
+                e.about.as_deref(),
+                &e.choice_texts,
+                e.choice_prefix.as_deref(),
+            )
+            .map_err(|_| bad("text").with_text(keys::KEY, d.key.as_str()))?;
             if let Some(from) = open {
                 pending.insert(d.key.clone(), from);
             }
