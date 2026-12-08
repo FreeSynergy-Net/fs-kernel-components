@@ -157,6 +157,7 @@ accepts = [
   { slot = "activate", kind = "command" },
   { slot = "menu", kind = "command", repeat = 8 },
 ]
+reports = ["choice"]
 forms = ["tiles@^1.0.0"]
 naming = "own"
 reason = "Craft look: tiles that share their lines (ArtCraft measures); no standard name for a grid of tiles with shared borders."

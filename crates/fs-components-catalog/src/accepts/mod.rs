@@ -24,6 +24,7 @@ mod parse;
 mod parse_keys;
 mod range;
 mod renders;
+mod reports;
 mod slot;
 mod vocab;
 
@@ -38,5 +39,6 @@ pub use layout::{Empty, Layout, Max, PlaceOrder, PlaceSpec, Sizing, Takes, UserA
 pub use parse::{read_blocks, read_blocks_in};
 pub use range::ContractRange;
 pub use renders::Renders;
+pub use reports::Report;
 pub use slot::{BASICS, BasicSet, Cardinality, Role, Slot, SlotKind, basic_from_key, basic_key};
 pub use vocab::Vocabulary;

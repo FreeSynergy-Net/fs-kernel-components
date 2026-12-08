@@ -103,6 +103,7 @@ accepts = [
   { slot = "activate", kind = "command" },
   { slot = "menu", kind = "command", repeat = 8 },
 ]
+reports = ["choice"]
 forms = ["tree@^1.0.0"]
 naming = "aria"
 ref = "tree"
@@ -118,6 +119,7 @@ accepts = [
   { slot = "activate", kind = "command" },
   { slot = "menu", kind = "command", repeat = 8 },
 ]
+reports = ["choice"]
 forms = ["rows@^1.0.0"]
 naming = "aria"
 ref = "grid"
@@ -134,6 +136,7 @@ accepts = [
   { slot = "activate", kind = "command" },
   { slot = "menu", kind = "command", repeat = 8 },
 ]
+reports = ["choice"]
 forms = ["rows@^1.0.0"]
 naming = "aria"
 ref = "table"
@@ -495,6 +498,7 @@ accepts = [
   { slot = "option-label", kind = "value", basic = ["text"], role = "compact", within = "options", required = true },
   { slot = "create", kind = "command" },
 ]
+reports = ["choice"]
 forms = ["rows@^1.0.0"]
 naming = "open-ui"
 ref = "select"

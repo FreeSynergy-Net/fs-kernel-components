@@ -15,6 +15,7 @@ use super::forms::FormRef;
 use super::layout::{Empty, PlaceSpec, Sizing, UserAct};
 use super::parse::read_blocks_in;
 use super::renders::Renders;
+use super::reports::Report;
 use super::slot::Slot;
 use super::vocab::Vocabulary;
 use fs_types::coded::Coded;
@@ -22,10 +23,10 @@ use semver::Version;
 
 /// The block contract version that carries `accepts` and `renders` (0.2 has neither, 0.3 only `accepts`; 0.5 names the gesture slots by the triggers, 0.6 drops the variants `color-0` to `color-5` of `calendar-grid`, 0.7 adds the place option `view.day-start` and the block key `empty = "keep"` of `calendar-grid`): three parts, read as
 /// a `semver::Version` (VERSION-EINE-QUELLE), never compared as text.
-pub const CONTRACT_VERSION: &str = "0.16.0";
+pub const CONTRACT_VERSION: &str = "0.17.0";
 
 /// The same version as a `semver::Version`; `CONTRACT_VERSION` is its text (a test holds them together).
-const WANT: Version = Version::new(0, 16, 0);
+const WANT: Version = Version::new(0, 17, 0);
 
 /// One block and the slots it accepts (`[]` for a frame without data).
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -36,6 +37,8 @@ pub struct BlockSpec {
     pub accepts: Vec<Slot>,
     /// What it draws (block contract 0.4, key `renders`); `None` for a block that is no field component.
     pub renders: Option<Renders>,
+    /// What its component tells the page (key `reports`, since 0.17); empty = nothing.
+    pub reports: Vec<Report>,
     /// The forms it draws (block contract 0.4, key `forms`); empty for a block that draws no whole form.
     pub forms: Vec<FormRef>,
     /// The widget or crate of `fs-components` that draws the block (key `widget` of the block file, e.g. `FieldCard` or
@@ -63,6 +66,12 @@ impl BlockSpec {
     #[must_use]
     pub fn slot(&self, name: &str) -> Option<&Slot> {
         self.accepts.iter().find(|s| s.name == name)
+    }
+
+    /// Whether its component reports the record the reader chose to the page scope.
+    #[must_use]
+    pub fn reports_choice(&self) -> bool {
+        self.reports.contains(&Report::Choice)
     }
 }
 

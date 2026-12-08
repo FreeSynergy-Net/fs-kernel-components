@@ -1807,8 +1807,10 @@ dependencies = [
  "fs-components-core",
  "fs-components-kanban",
  "fs-components-lists",
+ "fs-components-styles",
  "fs-components-timeline",
  "fs-components-widgets",
+ "fs-components-words",
  "fs-components-workbenches",
 ]
 
