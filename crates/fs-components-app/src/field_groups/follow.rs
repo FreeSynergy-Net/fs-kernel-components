@@ -49,20 +49,20 @@ fn follow_one(entry: &Arc<Entry>, all: &[Arc<Entry>], ctx: &Ctx) -> bool {
     let input = if on {
         *held = Some(part(1));
         let day = Kind::Date.field().split(&part(0));
-        face(entry, Kind::Date, day, ctx)
+        face(entry, &AskKind::Date, day, ctx)
     } else {
         // the three parts of a day back into the one date part, a missing end left out
         let day = [part(0), part(1), part(2)].join("-");
         let time = held.take().unwrap_or_default();
         let day = day.trim_end_matches('-').to_owned();
-        face(entry, Kind::DateTime, vec![day, time], ctx)
+        face(entry, &AskKind::DateTime, vec![day, time], ctx)
     };
     *lock(&entry.inputs) = vec![input];
     true
 }
 
 /// One of the two faces of the field, started with `parts` as typed.
-fn face(entry: &Entry, kind: Kind, parts: Vec<String>, ctx: &Ctx) -> ValueInput {
+fn face(entry: &Entry, kind: &AskKind, parts: Vec<String>, ctx: &Ctx) -> ValueInput {
     let id = format!("{}-0", entry.id);
     ValueInput::timed(kind, parts, &marked(&entry.field), &id, ctx)
 }

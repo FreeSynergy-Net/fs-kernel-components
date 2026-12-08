@@ -79,7 +79,7 @@ Vertragsversion: **0.18.0**
 | `treegrid` | aria `treegrid` | `root`, `mark` | `expanded`, `collapsed` | keine | Ein Raster, dessen Zeilen auf- und zuklappen; Zeilen und Zellen sind die des Rasters, eine Elternzeile trägt ein Dreieck. |
 | `workbench` | eigener Name | `root`, `toolbar`, `side`, `work`, `main`, `body`, `status`, `preview`, `tree`, `panel`, `band`, `empty`, `partial` | `busy`, `empty`, `invalid` | keine | Die Arbeitsfläche eines Programms: Werkzeugleiste, Seite, Hauptfläche mit Inhalt, Status. |
 
-## Baustein-spezifische Bausteine (ein Widget oder Crate) (49)
+## Baustein-spezifische Bausteine (ein Widget oder Crate) (50)
 
 | Baustein | Name nach | Teile | Zustände | Varianten | Kurzbeschreibung |
 |---|---|---|---|---|---|
@@ -132,6 +132,7 @@ Vertragsversion: **0.18.0**
 | `timeline` | eigener Name | `root`, `toolbar`, `axis`, `body`, `scroll`, `arrows`, `today`, `today-arrow`, `today-edge`, `today-row` | `default`, `busy` | keine | Einträge auf einer Zeitachse mit Heute-Linie und Abhängigkeitspfeilen. |
 | `tool-call` | eigener Name | `list`, `root`, `head`, `name`, `kind`, `state`, `risk`, `summary`, `options`, `details`, `caption`, `button`, `chip-text`, `code`, `refused` | `question`, `failed` | `kind-reads`, `kind-writes`, `kind-runs`, `kind-connected`, `kind-unknown`, `risk-ok`, `risk-changes`, `risk-high`, `risk-unknown` | Was ein Agent tun will, mit seinem Risiko, und die Knöpfe zum Erlauben oder Ablehnen. |
 | `transfer-list` | eigener Name | `root`, `row`, `main`, `name`, `meta`, `reason`, `actions`, `more`, `empty` | `queued`, `running`, `done`, `failed` | keine | Hoch- und Herunterladen mit Fortschritt und den Knöpfen je Zustand. |
+| `when-input` | eigener Name | `root`, `input`, `trigger`, `panel` | `focus`, `invalid`, `open` | keine | Die Eingabe eines Datums, eines Termins mit Uhrzeit oder einer Uhrzeit: getippt oder in einem kleinen Monat und einer Zeitenliste gewählt. |
 
 ## Programm-spezifische Bausteine (reiche Bausteine eines Programms) (12)
 

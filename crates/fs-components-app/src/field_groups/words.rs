@@ -36,6 +36,8 @@ pub struct Words {
     pub colors: [String; 7],
     /// The sentences of the field components, said when the host has none for a key (they own them).
     pub(super) fields: FieldWords,
+    /// The language of the words: the date and time inputs name months and weekdays in it.
+    pub(super) locale: Locale,
 }
 
 /// The two language files of the dialog; `fs_components_mf2::check_pairs(TEXTS)` must be empty (a test asserts it).
@@ -58,6 +60,7 @@ impl Localized for Words {
             locked: t.plain("ask-locked"),
             colors: std::array::from_fn(|i| t.plain(&format!("ask-color-{i}"))),
             fields: FieldWords::for_locale(locale),
+            locale: locale.clone(),
         }
     }
 }

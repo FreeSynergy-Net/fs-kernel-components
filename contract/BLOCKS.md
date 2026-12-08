@@ -79,7 +79,7 @@ Contract version: **0.18.0**
 | `treegrid` | aria `treegrid` | `root`, `mark` | `expanded`, `collapsed` | none | A grid whose rows open and close; the rows and cells are those of grid, a parent row carries a triangle. |
 | `workbench` | own name | `root`, `toolbar`, `side`, `work`, `main`, `body`, `status`, `preview`, `tree`, `panel`, `band`, `empty`, `partial` | `busy`, `empty`, `invalid` | none | The working surface of a program: toolbar, side, main area with its body, status. |
 
-## Block-specific blocks (one widget or crate) (49)
+## Block-specific blocks (one widget or crate) (50)
 
 | Block | Name from | Parts | States | Variants | Summary |
 |---|---|---|---|---|---|
@@ -132,6 +132,7 @@ Contract version: **0.18.0**
 | `timeline` | own name | `root`, `toolbar`, `axis`, `body`, `scroll`, `arrows`, `today`, `today-arrow`, `today-edge`, `today-row` | `default`, `busy` | none | Items on a time axis with the today line and dependency arrows. |
 | `tool-call` | own name | `list`, `root`, `head`, `name`, `kind`, `state`, `risk`, `summary`, `options`, `details`, `caption`, `button`, `chip-text`, `code`, `refused` | `question`, `failed` | `kind-reads`, `kind-writes`, `kind-runs`, `kind-connected`, `kind-unknown`, `risk-ok`, `risk-changes`, `risk-high`, `risk-unknown` | What an agent wants to do, with its risk, and the buttons to allow or refuse. |
 | `transfer-list` | own name | `root`, `row`, `main`, `name`, `meta`, `reason`, `actions`, `more`, `empty` | `queued`, `running`, `done`, `failed` | none | Uploads and downloads with progress and the buttons by state. |
+| `when-input` | own name | `root`, `input`, `trigger`, `panel` | `focus`, `invalid`, `open` | none | The input of a date, a date with time or a time of day: typed, or chosen in a small month and a list of times. |
 
 ## Program-specific blocks (rich blocks of one program) (12)
 

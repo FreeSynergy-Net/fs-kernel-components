@@ -6,9 +6,11 @@ use std::sync::Arc;
 
 use fs_components_fields::{KeysAsText, Look, Say};
 use fs_components_form::choice_source::{ChoiceSource, NoChoices};
+use fs_components_mf2::NeutralDateNames;
 use fs_components_widgets::disabled::Labels;
 use fs_components_widgets::live::Live;
 use fs_components_widgets::person_picker::CandidateSource;
+use fs_components_words::DateNames;
 
 use super::input::Ctx;
 use super::sourced::Changed;
@@ -29,6 +31,7 @@ impl Env {
                 look,
                 say: Arc::new(KeysAsText),
                 words: Words::default(),
+                dates: Arc::new(NeutralDateNames),
                 labels: Labels::default(),
                 people: None,
                 choices: Arc::new(NoChoices),
@@ -68,6 +71,14 @@ impl Env {
     #[must_use]
     pub fn words(mut self, words: Words) -> Self {
         self.ctx.words = words;
+        self
+    }
+
+    /// The names of weekdays and months in the small month of a date input (without it: ISO forms, week on Monday). The
+    /// language of its other words is the one of [`Env::words`].
+    #[must_use]
+    pub fn dates(mut self, dates: Arc<dyn DateNames>) -> Self {
+        self.ctx.dates = dates;
         self
     }
 

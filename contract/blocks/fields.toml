@@ -196,6 +196,19 @@ parts = ["root", "icon", "text", "input"]
 states = ["focus", "disabled", "readonly", "invalid", "required"]
 variants = ["input", "display", "compact", "cell"]
 
+# `when-input` has NO `renders` yet: `renders` names ONE basic type per block and the four-role blocks `field-date` and
+# `field-date-time` hold it (`tests/contract_renders.rs` of fs-components-fields). It is chosen by value kind in the code
+# (`fs_components_when::WhenInput::of`), not by the catalog.
+[block.when-input]
+accepts = []
+naming = "own"
+reason = "Our own block: the INPUT of the value kinds `date`, `dateTime`, `localDateTime` (RFC 3339, RFC 8984) and `time`: the segments of the field, a small month in a popover and a list of times; ARIA has a combobox with a grid or listbox popup, not the input of a type of time."
+scope = "block"
+summary = "The input of a date, a date with time or a time of day: typed, or chosen in a small month and a list of times."
+summary_de = "Die Eingabe eines Datums, eines Termins mit Uhrzeit oder einer Uhrzeit: getippt oder in einem kleinen Monat und einer Zeitenliste gew\u00e4hlt."
+parts = ["root", "input", "trigger", "panel"]
+states = ["focus", "invalid", "open"]
+
 # `field-shortcut` has NO `renders` on purpose: the basic type `shortcut` does not exist in fs-types yet (an own, later job: a base type on
 # keyboard-types 0.8.3 with an adapter in fs-types). Until then the block is named in a description by hand and the catalog never chooses
 # it by type. It binds to the key format that exists: `Shortcut::parse` and `aria()` of `fs-components-commands` (src/shortcut.rs, W3C

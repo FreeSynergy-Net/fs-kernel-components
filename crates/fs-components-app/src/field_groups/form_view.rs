@@ -16,6 +16,7 @@ use fs_components_words::Localized;
 use super::adapt::items;
 use super::env::Env;
 use super::groups::FieldGroups;
+use super::words::Words;
 
 /// The widget this view is (`widget` of the block `field-groups`).
 pub const WIDGET: &str = "FieldGroups";
@@ -40,6 +41,8 @@ fn groups(input: &FormInput, ctx: &DrawCtx) -> FieldGroups {
     let looks = Look::of(ctx.style, ctx.look.1);
     let env = Env::new(looks)
         .say(Arc::new(move |key: &str| say(key)))
+        .words(Words::for_locale(&ctx.locale))
+        .dates(Arc::clone(&ctx.dates))
         .unsupported_words(Labels::for_locale(&ctx.locale));
     FieldGroups::new(&items(input, &*ctx.say, &*ctx.write), env)
 }
