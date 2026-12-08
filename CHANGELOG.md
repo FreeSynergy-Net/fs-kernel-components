@@ -4,6 +4,11 @@ Version = tag.
 
 ## Unreleased
 
+## 0.5.7
+
+- **a view is not a frontend (cut views are not frontends, VC-1), additive:** `fs_components_form::view_choice` (`ViewName`, `ViewChoice`, `ViewRefused`; also under `fs_components_core::view_choice`), `DrawCtx::with_view_choice`. The block key `views` and `BlockSpec::views` say which views a block draws (`calendar-grid`: month, week, day, agenda). The calendar grid follows the window's choice unless the place fixes a view, and its own buttons tell that choice (`CalendarGrid::following`); without a choice from the host it behaves as before. Written with AI help, Claude Sonnet 5.5.
+- Auf Deutsch: Monat, Woche, Tag und Agenda sind Ansichten eines Fensters: Menue und Knoepfe des Kalenders teilen sich eine Wahl. Mit KI-Hilfe geschrieben, Claude Sonnet 5.5.
+
 ## 0.5.6
 
 - **real date and time inputs (cut calendar date inputs, release R1):** new crate `fs-components-when`, block `when-input`: the input of the value kinds `date`, `dateTime`, `localDateTime` and `time`. The segments of the field stay as they were; beside them a small month and a list of times. The command dialog and `field-groups` draw `AskKind::Date`, `DateTime` and `Time` with it. New, optional: `Env::dates` (names of weekdays and months; without it ISO forms). A time field now says when its text is no time.

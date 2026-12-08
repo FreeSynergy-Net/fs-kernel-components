@@ -21,6 +21,7 @@ use super::parse_keys::{read_args, read_basic, read_cardinality, read_heads, rea
 use super::renders::read_renders;
 use super::reports::read_reports;
 use super::slot::{Role, Slot, SlotKind, name_ok};
+use super::views::read_views;
 use super::vocab::Vocabulary;
 use fs_types::coded::Coded;
 
@@ -80,6 +81,7 @@ pub fn read_blocks_in(
         let forms = read_forms(name, body, &mut problems);
         let reports = read_reports(name, body, &mut problems);
         let mark = read_mark(name, body, &mut problems);
+        let views = read_views(name, body, &mut problems);
         let layout = read_layout(name, body, vocabulary, &mut problems);
         let widget = body
             .get("widget")
@@ -98,6 +100,7 @@ pub fn read_blocks_in(
                 forms,
                 reports,
                 mark,
+                views,
                 widget,
                 places: layout.places,
                 user: layout.user,

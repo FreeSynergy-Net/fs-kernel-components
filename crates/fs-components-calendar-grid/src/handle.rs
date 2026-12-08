@@ -3,12 +3,15 @@
 //! Pattern: Facade + Observer — one clonable handle over [`GridState`]; each call changes the
 //! state, tells the host through [`GridEvents`], and asks the live area to draw again (only the
 //! grid is built again, not the window). Every gesture, button and key goes through these methods.
+//! Which mode is shown is held by one [`ViewChoice`] (the window's, or the grid's own): a switch tells it, the grid listens.
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use blinc_layout::selector::ScrollRef;
 
+use fs_components_core::page_scope::Subscription;
+use fs_components_core::view_choice::ViewChoice;
 use fs_components_fields::{Look, Say};
 use fs_components_mf2::NeutralDateNames;
 use fs_components_widgets::Key;
@@ -45,6 +48,10 @@ pub struct CalendarGrid {
     pub(crate) preview: Arc<Mutex<Option<PreviewGeo>>>,
     /// The `timeZone` the host shows its values in, handed back in the intents.
     pub(crate) time_zone: Option<String>,
+    /// The one holder of the shown view.
+    pub(crate) views: Arc<ViewChoice>,
+    /// The grid listens to `views` as long as a clone of the handle lives.
+    pub(crate) heard: Arc<Subscription>,
 }
 
 impl CalendarGrid {
@@ -55,7 +62,10 @@ impl CalendarGrid {
         say: Arc<dyn Say>,
         look: Look,
     ) -> Self {
+        let views = Arc::new(ViewChoice::new(Mode::view_names(), state.mode.view_name()));
         Self {
+            views,
+            heard: Arc::new(Subscription::none()),
             state: Arc::new(Mutex::new(state)),
             source,
             events: Arc::new(NoEvents),
@@ -71,6 +81,7 @@ impl CalendarGrid {
             preview: Arc::new(Mutex::new(None)),
             time_zone: None,
         }
+        .listening()
     }
 
     /// The `timeZone` (an IANA name) the values of the grid are in: the intents of a drag carry it, the grid itself knows no zone.
@@ -102,11 +113,12 @@ impl CalendarGrid {
         self.scroll = old.scroll.clone();
         self.start_due = Arc::clone(&old.start_due);
         self.drag = Arc::clone(&old.drag);
-        self
+        // the listener holds the axis flag: it listens again with the one taken over
+        self.listening()
     }
 
     /// The axis starts again at its first minute at the next build (another range or mode).
-    fn restart_axis(&self) {
+    pub(crate) fn restart_axis(&self) {
         self.start_due.store(true, Ordering::Relaxed);
     }
 
@@ -140,13 +152,6 @@ impl CalendarGrid {
         };
         self.restart_axis();
         self.events.navigated(nav, anchor);
-        self.live.refresh();
-    }
-
-    /// Switch to month, week or day.
-    pub fn set_mode(&self, mode: Mode) {
-        self.lock().set_mode(mode);
-        self.restart_axis();
         self.live.refresh();
     }
 

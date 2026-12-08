@@ -15,6 +15,8 @@ use crate::form_read::FormInput;
 use crate::form_write::FormWrite;
 use crate::overlays::{NoOverlays, Overlays};
 use crate::page_scope::{NoScope, PageScope};
+use crate::view_choice::{ViewChoice, ViewName};
+use fs_types::CheckedName;
 
 pub use crate::place_info::PlaceInfo;
 
@@ -54,6 +56,9 @@ pub struct DrawCtx {
     /// What the reader chose on this page: a list reports its choice here. [`DrawCtx::new`] gives [`NoScope`] (nothing is chosen); the
     /// host replaces it ([`DrawCtx::with_page_scope`]).
     pub scope: Arc<dyn PageScope>,
+    /// The view choice of the window, when the host has one ([`DrawCtx::with_view_choice`]); read it through
+    /// [`DrawCtx::view_choice`], which knows whether this place follows it.
+    window_views: Option<Arc<ViewChoice>>,
 }
 
 impl DrawCtx {
@@ -79,6 +84,7 @@ impl DrawCtx {
             clock: Arc::new(SystemClock),
             overlays: Arc::new(NoOverlays),
             scope: Arc::new(NoScope),
+            window_views: None,
         }
     }
 
@@ -116,6 +122,38 @@ impl DrawCtx {
     pub fn with_page_scope(mut self, scope: Arc<dyn PageScope>) -> Self {
         self.scope = scope;
         self
+    }
+
+    /// The same context with the view choice of the window (Dependency Injection: ONE per window, owned by the host).
+    #[must_use]
+    pub fn with_view_choice(mut self, views: Arc<ViewChoice>) -> Self {
+        self.window_views = Some(views);
+        self
+    }
+
+    /// Whether this place shows what the window chose: the host gave a choice and the place fixes no view of its own.
+    #[must_use]
+    pub fn follows_window_view(&self) -> bool {
+        self.window_views.is_some() && self.place_view().is_none()
+    }
+
+    /// The view choice of this place: the one of the window when the place follows it, else a [`ViewChoice::fixed`] one with the
+    /// view of the place, or `contract_default` when the place names none.
+    #[must_use]
+    pub fn view_choice(&self, contract_default: &ViewName) -> Arc<ViewChoice> {
+        let pinned = self.place_view();
+        match (&self.window_views, pinned) {
+            (Some(window), None) => Arc::clone(window),
+            (_, pinned) => Arc::new(ViewChoice::fixed(
+                pinned.unwrap_or_else(|| contract_default.clone()),
+            )),
+        }
+    }
+
+    /// The view the place fixes; a text that is no view word fixes nothing.
+    fn place_view(&self) -> Option<ViewName> {
+        let word = self.place.view.as_deref()?;
+        ViewName::parse(word).ok()
     }
 
     /// The day of today (UTC) as days since 1970-01-01, from [`DrawCtx::clock`].

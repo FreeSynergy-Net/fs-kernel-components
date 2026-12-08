@@ -3,6 +3,8 @@
 //!
 //! Pattern: Abstract Factory (`View`) + Adapter (rows by channel in, a [`CalendarGrid`] over a [`VecSource`] out). The view of the
 //! block is the one the place asks for (`ctx.place.view`: month, week, day or agenda; nothing asked = the month, the contract default);
+//! A place that names no view follows the view choice of the window; one that names it, or a host without a choice, gives the
+//! grid a choice of its own over all its views (the reader still switches).
 //! the variant is the one the place asks for (`compact`: the small month of a side bar; nothing asked = the full grid).
 //! A click on an item is `activate`, a right click on it `menu`, a click on a free day or time `quick-add` (see `write_events`); the keys only walk the cursor.
 
@@ -14,15 +16,16 @@ use blinc_layout::div::{Div, div};
 use fs_components_core::form_read::FormInput;
 use fs_components_core::form_view::prelude::*;
 use fs_components_core::keys::Key;
+use fs_components_core::view_choice::ViewChoice;
 use fs_components_fields::{Look, Say};
 
 use crate::colour_notice::{faint_count, lines as colour_lines, notice as colour_notice};
 use crate::place::{
-    agenda_days_of, agenda_empty_days_of, day_start_of, mode_of, variant_of, week_numbers_of,
-    week_start_of,
+    DEFAULT, agenda_days_of, agenda_empty_days_of, day_start_of, mode_of, variant_of,
+    week_numbers_of, week_start_of,
 };
 use crate::write_events::WriteEvents;
-use crate::{CalendarGrid, GridItem, GridState, Moment, VecSource};
+use crate::{CalendarGrid, GridItem, GridState, Mode, Moment, VecSource};
 
 /// The widget this view is (`widget` of the block `calendar-grid`).
 pub const WIDGET: &str = "CalendarGrid";
@@ -60,15 +63,26 @@ impl View {
         state.week_start = week_start_of(&ctx.place, &*ctx.dates);
         state.day_start = day_start_of(&ctx.place);
         state.now = Some(now_of(&ctx, today));
-        let grid = make(&read, &ctx, state, None);
+        let views = views_of(&ctx, state.mode);
+        let grid = make(&read, &ctx, state, &views, None);
         Box::new(MountedCalendar(Mutex::new(Held {
             ctx,
             grid,
+            views,
             invalid: read.invalid,
             unreadable: read.invalid_color.len(),
             entries: read.entries,
             total: input.rows.len(),
         })))
+    }
+}
+
+/// The view choice of the grid: the window's when the place follows it, else its own, starting at `start` (the mode of the place).
+fn views_of(ctx: &DrawCtx, start: Mode) -> Arc<ViewChoice> {
+    if ctx.follows_window_view() {
+        ctx.view_choice(&DEFAULT.view_name())
+    } else {
+        Arc::new(ViewChoice::new(Mode::view_names(), start.view_name()))
     }
 }
 
@@ -95,6 +109,7 @@ fn make(
     read: &BarsRead,
     ctx: &DrawCtx,
     state: GridState,
+    views: &Arc<ViewChoice>,
     old: Option<&CalendarGrid>,
 ) -> CalendarGrid {
     let items: Vec<GridItem> = read.entries.iter().map(item_of).collect();
@@ -108,6 +123,7 @@ fn make(
     )
     .localised(&ctx.locale, Arc::clone(&ctx.dates))
     .events(Arc::new(WriteEvents::new(ctx)));
+    let grid = grid.following(Arc::clone(views));
     match old {
         Some(old) => grid.keep_scroll_of(old),
         None => grid,
@@ -127,6 +143,7 @@ fn now_of(ctx: &DrawCtx, today: Day) -> Moment {
 struct Held {
     ctx: DrawCtx,
     grid: CalendarGrid,
+    views: Arc<ViewChoice>,
     invalid: Vec<String>,
     unreadable: usize,
     entries: Vec<BarEntry>,
@@ -169,7 +186,13 @@ impl Mounted for MountedCalendar {
         let say = Arc::clone(&self.held().ctx.say);
         let read = read_bars_said(&input, &*say);
         let mut held = self.held();
-        let grid = make(&read, &held.ctx, held.grid.snapshot(), Some(&held.grid));
+        let grid = make(
+            &read,
+            &held.ctx,
+            held.grid.snapshot(),
+            &held.views,
+            Some(&held.grid),
+        );
         held.grid = grid;
         held.invalid = read.invalid;
         held.unreadable = read.invalid_color.len();

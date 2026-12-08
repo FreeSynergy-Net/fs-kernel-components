@@ -5,7 +5,9 @@
 use std::fmt;
 use std::sync::LazyLock;
 
+use fs_components_core::view_choice::ViewName;
 use fs_kernel_registry::Registry;
+use fs_types::CheckedName;
 
 use super::{CalendarView, agenda, day, month, week};
 
@@ -54,6 +56,24 @@ impl Mode {
     /// Name used in the ids of the words (`calendar-view-<name>`) and of the elements.
     pub fn name(self) -> &'static str {
         self.0.key()
+    }
+
+    /// The mode that draws `view`; `None` = not a view of this block.
+    pub fn of(view: &ViewName) -> Option<Mode> {
+        Self::all()
+            .iter()
+            .copied()
+            .find(|m| m.name() == view.as_str())
+    }
+
+    /// The views this block can draw, in the order of the toolbar (the key `views` of `calendar-grid` in the contract).
+    pub fn view_names() -> Vec<ViewName> {
+        Self::all().iter().map(|m| m.view_name()).collect()
+    }
+
+    /// The view word of this mode.
+    pub(crate) fn view_name(self) -> ViewName {
+        ViewName::parse(self.name()).expect("a registry key is a view word")
     }
 
     pub(crate) fn object(self) -> &'static dyn CalendarView {

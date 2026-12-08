@@ -10,8 +10,8 @@ rust-version.workspace = true
 blinc_layout.workspace = true
 fs-kernel-registry.workspace = true
 fs-types.workspace = true
-fs-components-fields = { path = "../fs-components-fields", version = "0.5.6" }
-fs-components-widgets = { path = "../fs-components-widgets", version = "0.5.6" }
-fs-components-words = { path = "../fs-components-words", version = "0.5.6" }
-fs-components-primitives = { path = "../fs-components-primitives", version = "0.5.6" }
-fs-components-mf2 = { path = "../fs-components-mf2", version = "0.5.6" }
+fs-components-fields = { path = "../fs-components-fields", version = "0.5.7" }
+fs-components-widgets = { path = "../fs-components-widgets", version = "0.5.7" }
+fs-components-words = { path = "../fs-components-words", version = "0.5.7" }
+fs-components-primitives = { path = "../fs-components-primitives", version = "0.5.7" }
+fs-components-mf2 = { path = "../fs-components-mf2", version = "0.5.7" }

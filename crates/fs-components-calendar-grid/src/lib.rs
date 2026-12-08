@@ -31,6 +31,7 @@ mod drag_span;
 pub mod form_view;
 pub mod handle;
 mod handle_drag;
+mod handle_views;
 pub mod iso_week;
 pub mod layout;
 pub mod model;

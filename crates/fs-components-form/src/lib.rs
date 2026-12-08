@@ -26,3 +26,4 @@ pub mod page_scope;
 pub mod place_info;
 pub mod referent;
 mod unit_view;
+pub mod view_choice;

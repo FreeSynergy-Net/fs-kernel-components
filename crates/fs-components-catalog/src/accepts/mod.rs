@@ -27,6 +27,7 @@ mod range;
 mod renders;
 mod reports;
 mod slot;
+mod views;
 mod vocab;
 
 pub use bind::{Binding, Provider, Source};

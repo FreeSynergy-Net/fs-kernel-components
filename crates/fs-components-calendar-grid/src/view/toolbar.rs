@@ -8,7 +8,7 @@ use blinc_layout::div::{Div, div};
 use fs_components_words::Width;
 
 use crate::handle::CalendarGrid;
-use crate::model::{Mode, Nav};
+use crate::model::Nav;
 use crate::names::month_title;
 use crate::texts::view_key;
 
@@ -61,7 +61,7 @@ pub fn toolbar(grid: &CalendarGrid) -> Div {
     };
     let title = month_title(&*grid.dates, state.anchor, Width::Long);
     let mut modes = div().flex_row().gap_px(s.spacing.xs);
-    for &m in Mode::all() {
+    for m in grid.offered_modes() {
         let g = grid.clone();
         let variant = if m == state.mode {
             ButtonVariant::Primary
@@ -113,8 +113,8 @@ pub fn height(grid: &CalendarGrid, width: f32) -> f32 {
         .iter()
         .map(|k| button_w(&say(k)) + s.spacing.s)
         .sum();
-    let modes: f32 = Mode::all()
-        .iter()
+    let modes: f32 = grid
+        .offered_modes()
         .map(|m| button_w(&say(&view_key(m.name()))) + s.spacing.xs)
         .sum();
     let title = month_title(&*grid.dates, state.anchor, Width::Long);

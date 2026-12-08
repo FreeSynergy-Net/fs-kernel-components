@@ -1,4 +1,5 @@
-//! The mode a place asks for: `ctx.place.view` of the form description, read once when the view is mounted.
+//! The mode a place asks for: `ctx.place.view` of the form description, read once when the view is mounted (a place without one
+//! follows the view choice of the window, see `form_view`).
 //!
 //! Pattern: Strategy (the choice) — the place, not the component, says which look is wanted; nothing asked or an
 //! unknown word is the contract default of `calendar-grid` (the month), a normal case with no special branch. `agenda` is

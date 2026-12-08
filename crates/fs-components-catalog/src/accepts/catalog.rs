@@ -19,6 +19,7 @@ use super::renders::Renders;
 use super::reports::Report;
 use super::slot::Slot;
 use super::vocab::Vocabulary;
+use fs_types::KindKey;
 use fs_types::coded::Coded;
 use semver::Version;
 
@@ -43,6 +44,8 @@ pub struct BlockSpec {
     pub reports: Vec<Report>,
     /// What it does with the channel `mark` (key `mark`, since 0.18); not said = a source that fills it is refused.
     pub mark: MarkRule,
+    /// The views its component can draw (key `views`); empty = it has none.
+    pub views: Vec<KindKey>,
     /// The forms it draws (block contract 0.4, key `forms`); empty for a block that draws no whole form.
     pub forms: Vec<FormRef>,
     /// The widget or crate of `fs-components` that draws the block (key `widget` of the block file, e.g. `FieldCard` or
