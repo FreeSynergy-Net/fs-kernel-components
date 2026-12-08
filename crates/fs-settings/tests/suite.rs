@@ -9,13 +9,14 @@ use fs_types::coded::{ErrorCode, message_key};
 /// K26 (setting part): every code once, kebab names unique, message key = prefix and name.
 #[test]
 fn k26_setting_codes() {
-    assert_eq!(SettingCode::ALL.len(), 34);
+    assert_eq!(SettingCode::ALL.len(), 35);
     // the 22 old codes keep their places (released names never move)
     assert_eq!(SettingCode::ALL[0], SettingCode::KeyInvalid);
     assert_eq!(SettingCode::ALL[21], SettingCode::ReasonMissing);
     assert_eq!(SettingCode::ALL[22], SettingCode::StoreBroken);
     // `bad-zone` (Z0) is appended: no released code moved
     assert_eq!(SettingCode::ALL[33], SettingCode::BadZone);
+    assert_eq!(SettingCode::ALL[34], SettingCode::GlobalOnly);
     let names: HashSet<_> = SettingCode::ALL.iter().map(|c| c.as_str()).collect();
     assert_eq!(names.len(), SettingCode::ALL.len());
     for c in SettingCode::ALL {
@@ -136,13 +137,13 @@ mod with_suite {
         }
     }
 
-    /// K27: the suite on the demo bench: 18 rules, conformant, none skipped.
+    /// K27: the suite on the demo bench: 19 rules, conformant, none skipped.
     #[tokio::test]
     async fn k27_bench_conformant() {
         let mut b = bench();
         let r = run(&SettingsSuite, &mut b, &Options::default()).await;
         assert!(r.is_conformant(), "{:?}", r.failures);
-        assert_eq!((r.checked, r.skipped.len()), (18, 0));
+        assert_eq!((r.checked, r.skipped.len()), (19, 0));
     }
 
     /// K28: every bench mutant is caught by the rules it names (`prove`).
@@ -199,7 +200,7 @@ mod with_suite {
         assert!(r.is_conformant(), "{:?}", r.failures);
         let s: &dyn Suite<Bench> = &SettingsSuite;
         let ids: Vec<RuleId> = s.rules().iter().map(|r| r.id()).collect();
-        assert_eq!(ids.len(), 18);
+        assert_eq!(ids.len(), 19);
     }
 
     /// K30: the demo bench builds and every standard key is a key.

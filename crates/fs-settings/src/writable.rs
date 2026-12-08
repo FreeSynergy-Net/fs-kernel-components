@@ -37,13 +37,13 @@ use fs_types::coded::Coded;
 use fs_types::value_kind::Written;
 
 use crate::access::Surface;
-use crate::codes::{SettingCode, keys};
-use crate::layer::{Scope, Target};
+use crate::codes::SettingCode;
+use crate::layer::Scope;
 use crate::names::SettingKey;
-use crate::setting_why::{DOES_NOT_FIT, NoRight, Refusing, SettingWhy};
+use crate::setting_why::{NoRight, Refusing, SettingWhy};
 use crate::settings::{Change, Settings, active_id};
-use crate::value::{Raw, Value};
-use crate::write_ask::{NewValue, WriteAsk, WriteScope};
+use crate::value::Raw;
+use crate::write_ask::{WriteAsk, WriteScope};
 use crate::write_rules::{Fit, FitsKind, LockHolds, ProgramMayOverride};
 
 /// Pattern: Value Object – the checked change a write carries out.
@@ -183,54 +183,6 @@ impl Surface<'_> {
         self.may_write(go.key().as_str())?;
         self.settings.save_writable(go)
     }
-
-    /// The old way to save, a facade over [`Self::writable`] and [`Self::save_writable`]: `value` (`None` = reset) with
-    /// one of the two buttons. [`Target::AllPrograms`] is [`WriteScope::Global`] and passes the same chain.
-    ///
-    /// # Errors
-    /// `not-declared` (also: human-only and a bot); `no-right` (every bot, run and claimed actor); `locked`;
-    /// `global-only`; the kind's own code when `value` does not fit; the store's codes. Nothing changed then.
-    pub fn save(
-        &self,
-        key: &SettingKey,
-        value: Option<&Value>,
-        target: Target,
-    ) -> Result<Vec<Change>, Coded<SettingCode>> {
-        let scope = target.scope(self.settings.program());
-        let layer = scope.layer(active_id(&self.settings.store.index().0));
-        // the old duty on top of the chain: a typed value fits as the type it is (a text is no yes/no)
-        let typed = match (value, self.settings.catalog().get(key)) {
-            (Some(v), Some(d)) => d.kind.read(key, layer, &v.to_raw()).map(|_| ()),
-            _ => Ok(()),
-        };
-        let written = value.map(|v| v.to_raw().written());
-        let change = written.as_ref().map_or(NewValue::Reset, NewValue::Set);
-        match self.writable(&WriteAsk::change(key, &scope, change)) {
-            Ruling::Yes(go) => {
-                typed?;
-                self.save_writable(go)
-            }
-            Ruling::No(reasons) => {
-                // the first reason in the order of the chain
-                let first = reasons.iter().next();
-                Err(match first {
-                    Some(why) if why.code_is_misfit() => typed
-                        .err()
-                        .unwrap_or_else(|| why.refusal(key).with_text(keys::LAYER, layer.as_str())),
-                    Some(why) => why.refusal(key),
-                    None => NoRight.refusal(key),
-                })
-            }
-            Ruling::Nothing | Ruling::NotYet(_) => Err(Self::not_found(key)),
-        }
-    }
-}
-
-impl SettingWhy {
-    /// Whether the value did not fit (the old save paths answer with the kind's own code then).
-    fn code_is_misfit(&self) -> bool {
-        fs_kernel_decision::Why::code(self) == DOES_NOT_FIT
-    }
 }
 
 impl Settings {
@@ -266,27 +218,13 @@ impl Settings {
         }
         let id = active_id(&self.store.index().0);
         let own = Scope::Program(self.program.clone());
-        match scope.program() {
-            Some(_) => self.store.write(&own, d.place, id, &key, settled.raw())?,
-            None => {
-                self.store
-                    .write(&Scope::General, d.place, id, &key, settled.raw())?;
-                self.store.write(&own, d.place, id, &key, None)?;
-            }
+        if scope.program().is_some() {
+            self.store.write(&own, d.place, id, &key, settled.raw())?;
+        } else {
+            self.store
+                .write(&Scope::General, d.place, id, &key, settled.raw())?;
+            self.store.write(&own, d.place, id, &key, None)?;
         }
         Ok(self.refresh())
-    }
-
-    /// The old way to save: [`Surface::save`] of the person's own view ([`Surface::own`]).
-    ///
-    /// # Errors
-    /// As [`Surface::save`].
-    pub fn save(
-        &self,
-        key: &SettingKey,
-        value: Option<&Value>,
-        target: Target,
-    ) -> Result<Vec<Change>, Coded<SettingCode>> {
-        Surface::own(self).save(key, value, target)
     }
 }

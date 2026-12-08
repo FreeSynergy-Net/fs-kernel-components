@@ -63,7 +63,11 @@ pub fn bench_mutants() -> Vec<Box<dyn Mutant<Bench>>> {
         m(
             "settings-bench.scope-flattened",
             M::ScopeFlattened,
-            &["settings.program-wins", "settings.this-program-only"],
+            &[
+                "settings.program-wins",
+                "settings.this-program-only",
+                "settings.global-only",
+            ],
         ),
         m(
             "settings-bench.writes-everywhere",

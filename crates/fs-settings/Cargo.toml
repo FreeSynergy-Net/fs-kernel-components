@@ -31,6 +31,8 @@ fs-conformance = { workspace = true, optional = true }
 async-trait = { version = "0.1", optional = true }
 
 [dev-dependencies]
+# the kit of the decision standard, run on every write rule (`src/decision_kit_tests.rs`)
+fs-kernel-decision = { workspace = true, features = ["kit"] }
 tokio = { version = "1", features = ["rt", "macros"] }
 tempfile = "3"
 serde_json = "1.0.154"

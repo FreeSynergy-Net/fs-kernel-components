@@ -105,7 +105,8 @@ impl Bench {
     }
 
     /// The demo program: the shell's settings (styles `simple`, `craft`; frontends `simple`, `compact`) and one own
-    /// setting `program.demo.week-start` (1 to 7, default 1); every text present.
+    /// setting `program.demo.week-start` (1 to 7, default 1), one global only by its nature
+    /// (`program.demo.sync-minutes`); every text present.
     ///
     /// # Errors
     /// Never for these constants (a K-test proves it).
@@ -125,6 +126,17 @@ impl Bench {
             Value::Whole(1),
             GroupId::new("calendar")?,
         ));
+        // global only by its nature: what the rule `settings.global-only` looks for
+        let sync = SettingKey::new(&Owner::new(OwnerKind::Program, "demo")?, "sync-minutes")?;
+        decls.push(
+            Declaration::new(
+                sync,
+                Kind::Whole { min: 1, max: 60 },
+                Value::Whole(5),
+                GroupId::new("calendar")?,
+            )
+            .global_by_nature(),
+        );
         Self::new(decls, Box::new(|_, _| true))
     }
 
