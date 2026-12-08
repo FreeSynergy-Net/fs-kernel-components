@@ -9,6 +9,8 @@
 "fs-components-kanban" = "name of the widget a form mounts (`WIDGET`), not an element"
 "fs-components-render" = "crate name at the start of a message of fs-components-render"
 "fs-software" = "name of a program in a message of fs-components-render"
+"fs-settings" = "crate name: file label of the shell catalog in fs-settings"
+"fs-types" = "crate name in a panic message of fs-settings"
 "fs-app-overlay-menu-outside" = "key of a Blinc state value (outside click), not an element"
 "fs-board" = "id of a widget handle (`id: ..`), prefix of the ids of the board workbench, not a class"
 "fs-columns" = "id of a widget handle (`id: ..`), prefix of the ids of the column table, not a class"
