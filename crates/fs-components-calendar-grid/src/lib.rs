@@ -34,6 +34,7 @@ mod handle_drag;
 pub mod iso_week;
 pub mod layout;
 pub mod model;
+mod modes;
 pub mod names;
 pub mod place;
 pub mod source;

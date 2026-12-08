@@ -73,7 +73,7 @@ impl GridState {
 
     /// The small calendar: the variant `compact` in the month (the other modes have no small form and draw as usual).
     pub fn is_mini(&self) -> bool {
-        self.variant == Variant::Compact && self.mode == Mode::Month
+        self.variant == Variant::Compact && self.mode.object().has_mini()
     }
 
     /// The days shown.
@@ -109,12 +109,8 @@ impl GridState {
 
     /// A key: arrows move the selected slot, Page keys navigate, Home is today, Enter or Space choose.
     pub fn key(&mut self, key: Key) -> KeyOutcome {
-        let timed = matches!(self.mode, Mode::Week | Mode::Day);
-        let rows = match self.mode {
-            Mode::Month => 7,
-            Mode::Agenda => 1,
-            _ => 0,
-        };
+        let timed = self.mode.object().timed();
+        let rows = self.mode.object().arrow_days();
         match key {
             Key::PageUp => self.navigate(Nav::Previous),
             Key::PageDown => self.navigate(Nav::Next),
@@ -135,7 +131,7 @@ impl GridState {
     fn shift_cursor(&mut self, days: i64, slots: i32) {
         let from = self.slot.unwrap_or(Slot {
             day: self.anchor,
-            minute: matches!(self.mode, Mode::Week | Mode::Day).then_some(8 * 60),
+            minute: self.mode.object().timed().then_some(8 * 60),
         });
         let mut day = from.day.add_days(days);
         let minute = from.minute.map(|m| {

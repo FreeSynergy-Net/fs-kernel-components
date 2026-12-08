@@ -22,7 +22,7 @@ pub fn toolbar(t: &Timeline) -> Div {
         .gap_px(s.spacing.xs)
         .w_full()
         .h(s.heights.control + s.spacing.s);
-    for z in Zoom::ALL {
+    for &z in Zoom::all() {
         let me = t.clone();
         let variant = if z == current {
             ButtonVariant::Primary

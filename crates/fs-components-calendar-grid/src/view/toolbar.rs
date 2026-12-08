@@ -61,7 +61,7 @@ pub fn toolbar(grid: &CalendarGrid) -> Div {
     };
     let title = month_title(&*grid.dates, state.anchor, Width::Long);
     let mut modes = div().flex_row().gap_px(s.spacing.xs);
-    for m in Mode::ALL {
+    for &m in Mode::all() {
         let g = grid.clone();
         let variant = if m == state.mode {
             ButtonVariant::Primary
@@ -113,7 +113,7 @@ pub fn height(grid: &CalendarGrid, width: f32) -> f32 {
         .iter()
         .map(|k| button_w(&say(k)) + s.spacing.s)
         .sum();
-    let modes: f32 = Mode::ALL
+    let modes: f32 = Mode::all()
         .iter()
         .map(|m| button_w(&say(&view_key(m.name()))) + s.spacing.xs)
         .sum();
