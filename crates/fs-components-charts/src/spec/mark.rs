@@ -1,13 +1,14 @@
 //! Reading `mark`.
 //!
-//! Pattern: none (one pure function; the names are matched, not looked up) — the names the subset knows, and a named refusal for the
-//! Vega-Lite marks it does not.
+//! Pattern: none (one pure function; the supported names are asked from the registry of marks first) — and a named refusal
+//! for the Vega-Lite marks the subset does not have.
 
 use serde_json::Value;
 
 use super::error::{Result, SpecError};
 use super::json::Obj;
-use super::model::{MarkDef, MarkKind};
+use super::model::MarkDef;
+use crate::marks::MarkKind;
 
 const OTHER_MARKS: [&str; 14] = [
     "rect",
@@ -42,7 +43,7 @@ pub(super) fn mark(value: &Value, path: &str) -> Result<MarkDef> {
                 .ok_or_else(|| SpecError::invalid(path, "the mark needs a \"type\""))?;
             def.kind = kind(&name, &o.at("type"))?;
             if let Some(r) = o.number("innerRadius")? {
-                if def.kind != MarkKind::Arc || r < 0.0 {
+                if !def.kind.object().takes_inner_radius() || r < 0.0 {
                     return Err(SpecError::invalid(
                         &o.at("innerRadius"),
                         "innerRadius is for arc marks and not negative",
@@ -80,19 +81,17 @@ pub(super) fn mark(value: &Value, path: &str) -> Result<MarkDef> {
 }
 
 fn kind(name: &str, path: &str) -> Result<MarkKind> {
-    match name {
-        "bar" => Ok(MarkKind::Bar),
-        "line" => Ok(MarkKind::Line),
-        "area" => Ok(MarkKind::Area),
-        "point" => Ok(MarkKind::Point),
-        "arc" => Ok(MarkKind::Arc),
-        n if OTHER_MARKS.contains(&n) => Err(SpecError::outside(
-            path,
-            format!("mark \"{n}\" is not supported (bar, line, area, point, arc)"),
-        )),
-        n => Err(SpecError::invalid(
-            path,
-            format!("\"{n}\" is not a Vega-Lite mark"),
-        )),
+    if let Some(kind) = MarkKind::named(name) {
+        return Ok(kind);
     }
+    if OTHER_MARKS.contains(&name) {
+        return Err(SpecError::outside(
+            path,
+            format!("mark \"{name}\" is not supported ({})", MarkKind::words()),
+        ));
+    }
+    Err(SpecError::invalid(
+        path,
+        format!("\"{name}\" is not a Vega-Lite mark"),
+    ))
 }

@@ -4,7 +4,6 @@
 //! labels, which depend on the length of the axis; the loop runs until the margins stop changing
 //! (at most four rounds). Pure: the text measure is given, nothing here knows Blinc.
 
-use super::arc;
 use super::axis_items as ai;
 use super::cats::{Cats, categories};
 use super::ctx::Ctx;
@@ -15,7 +14,7 @@ use super::sanitize;
 use crate::data::Prepared;
 use crate::labels::Labels;
 use crate::scene::{Anchor, Baseline, Item, Paint, Scene, TextSize};
-use crate::spec::{Channel, MarkKind, Spec};
+use crate::spec::{Channel, Spec};
 
 /// Colour categories above this number are refused: the palette cannot tell more apart.
 pub const MAX_SERIES: usize = 8;
@@ -123,27 +122,14 @@ fn build_in(
         return scene;
     }
     let legend_w = legend::width(&c, m, k);
-    if spec.mark.kind == MarkKind::Arc {
-        let plot = [
-            pad,
-            top,
-            (w - 2.0 * pad - legend_w).max(1.0),
-            (h - top - bottom_room).max(1.0),
-        ];
-        scene.plot = plot;
-        legend_at(&c, plot, w, m, k, &mut scene);
-        arc::draw(&c, plot, &mut scene);
-        sanitize::clean(&mut scene);
-        omitted_note(&mut scene, labels, k);
-        return scene;
-    }
-    super::cartesian::layout(&c, m, k, [pad, top, bottom_room, legend_w], &mut scene);
+    let frame = [pad, top, bottom_room, legend_w];
+    spec.mark.kind.object().lay_out(&c, m, k, frame, &mut scene);
     sanitize::clean(&mut scene);
     omitted_note(&mut scene, labels, k);
     scene
 }
 
-pub(super) fn legend_at(
+pub(crate) fn legend_at(
     c: &Ctx<'_>,
     plot: [f32; 4],
     w: f32,
