@@ -7,9 +7,10 @@ use std::sync::Arc;
 use fs_settings::{
     Actor, Admin, Catalog, Declaration, GroupId, Kind, Layer, LockRights, MemoryStore, NewValue,
     NoSystem, Owner, OwnerKind, Place, ProgramName, ProgramRule, ProgramRules, Raw, Scope,
-    SettingKey, Settings, SettingsStore, Surface, Target, Value, Writable, WriteAsk, WriteScope,
+    SettingKey, Settings, SettingsStore, Surface, Target, Value, WriteAsk, WriteScope,
 };
-use fs_types::value_kind::{ValueKind, Written};
+use fs_types::value_kind::Written;
+use support::write::{own_scope, token};
 use support::{choice, key, name, open, program};
 
 use fs_settings::STYLE;
@@ -32,10 +33,6 @@ fn admin(store: &MemoryStore, of: &Settings) -> Admin {
     }
 }
 
-fn own_scope() -> WriteScope {
-    WriteScope::Program(program("tasks"))
-}
-
 fn codes(view: &Surface<'_>, key: &SettingKey, scope: &WriteScope, text: &str) -> Vec<String> {
     let written = Written::new(text);
     let ask = WriteAsk::change(key, scope, NewValue::Set(&written));
@@ -48,18 +45,6 @@ fn codes(view: &Surface<'_>, key: &SettingKey, scope: &WriteScope, text: &str) -
         fs_kernel_decision::Ruling::Nothing => vec!["nothing".to_owned()],
         fs_kernel_decision::Ruling::NotYet(_) => vec!["not-yet".to_owned()],
     }
-}
-
-fn token(
-    settings: &Settings,
-    key: &SettingKey,
-    scope: &WriteScope,
-    text: &str,
-) -> Option<Writable> {
-    let written = Written::new(text);
-    Surface::own(settings)
-        .writable(&WriteAsk::change(key, scope, NewValue::Set(&written)))
-        .granted()
 }
 
 #[test]
@@ -255,68 +240,4 @@ fn a_token_is_no_lease_and_belongs_to_its_handle() {
     assert_eq!(name(&a.save_writable(go).unwrap_err()), "locked");
     let own = Scope::Program(program("tasks"));
     assert!(store.profile(&own, Place::Profile, 0).values.is_empty());
-}
-
-#[test]
-fn what_is_written_reads_back() {
-    let owner = Owner::new(OwnerKind::Program, "tasks").unwrap();
-    let k = |n: &str| SettingKey::new(&owner, n).unwrap();
-    let group = || GroupId::new("calendar").unwrap();
-    let catalog = Catalog::of(vec![
-        Declaration::new(
-            k("title"),
-            Kind::Text { max_chars: 8 },
-            Value::Text("a".to_owned()),
-            group(),
-        ),
-        Declaration::new(k("on"), Kind::Flag, Value::Flag(false), group()),
-        Declaration::new(
-            k("look"),
-            Kind::Choice {
-                keys: vec!["calm".to_owned()],
-            },
-            Value::Choice("calm".to_owned()),
-            group(),
-        ),
-    ])
-    .unwrap();
-    let kind = catalog.get(&k("look")).unwrap().kind.clone();
-    assert!(kind.check(&Written::new("calm")).is_ok());
-    assert!(
-        kind.check(&Written::new(" calm")).is_err(),
-        "keys are exact"
-    );
-    let store = MemoryStore::new();
-    let a = Settings::open(
-        program("tasks"),
-        catalog,
-        Arc::new(store.clone()),
-        Arc::new(NoSystem),
-    );
-    let write = |n: &str, text: &str| {
-        let go = token(&a, &k(n), &own_scope(), text)?;
-        a.save_writable(go).unwrap();
-        Some(a.get(&k(n)).unwrap())
-    };
-    assert_eq!(
-        write("title", "").unwrap().value,
-        Value::Text(String::new())
-    );
-    assert_eq!(
-        write("title", "  x ").unwrap().value,
-        Value::Text("x".to_owned())
-    );
-    assert_eq!(write("on", "yes").unwrap().value, Value::Flag(true));
-    assert!(write("title", "a\nb").is_none());
-    assert!(write("title", "123456789").is_none());
-    assert!(write("look", " calm").is_none());
-    // the old save keeps the type of a typed value: a text is no yes/no
-    let e = a
-        .save(
-            &k("on"),
-            Some(&Value::Text("true".to_owned())),
-            Target::ThisProgram,
-        )
-        .unwrap_err();
-    assert_eq!(name(&e), "wrong-type");
 }

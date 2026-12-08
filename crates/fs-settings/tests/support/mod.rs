@@ -1,6 +1,8 @@
 //! Helpers of the tests: names, the shell's catalog, handles over one memory store, and reading code parameters.
 #![allow(dead_code)]
 
+pub mod write;
+
 #[cfg(feature = "xdg-files")]
 use std::ffi::OsString;
 use std::path::Path;
