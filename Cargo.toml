@@ -25,7 +25,7 @@ blinc_theme = { git = "https://github.com/FreeSynergy-Net/Blinc", tag = "fs-blin
 # values (e-mail, phone, `ValueProblem`) and the Cap'n Proto code of the types are in it, so nothing here needs fs-interfaces.
 fs-types = { version = "0.1.0", registry = "freesynergy" }
 # The ONE registry type of variants (std only), the same version fs-interfaces brings.
-fs-kernel-registry = { version = "0.5.4", registry = "freesynergy" }
+fs-kernel-registry = { version = "0.6.0", registry = "freesynergy" }
 # fs-records and fs-conformance are crates of the fs-types repository: the same version of the same registry, so the lock holds ONE source.
 fs-records = { version = "0.1.0", registry = "freesynergy" }
 fs-conformance = { version = "0.1.0", registry = "freesynergy" }
@@ -40,14 +40,14 @@ semver = "1.0.28"
 syntect = { version = "5.3.0", default-features = false, features = ["parsing", "regex-fancy", "dump-load"] }
 two-face = { version = "0.5.2", default-features = false, features = ["syntect-fancy"] }
 
-# TEMPORARY, only until the contract 0.6.0 is released (branch unreviewed/context-accessors-r2, development head others pin by git rev): `Context` has private fields there.
-# This branch lands ONLY with the pin lift: then this whole block goes and every fs-interfaces / fs-kernel-* line moves to 0.6.0.
+# TEMPORARY, only until the contract 0.6.0 is released (branch unreviewed/port-0.6.0, development head others pin by git rev): `Context` has private fields there.
+# This branch lands ONLY with the pin lift: then this whole block goes (the requirements already say 0.6.0).
 [patch.freesynergy]
-fs-interfaces = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git", rev = "bc611524d1d323d7a2cbc0e25ae3b6408247fb9c" }
-fs-kernel-registry = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git", rev = "bc611524d1d323d7a2cbc0e25ae3b6408247fb9c" }
-fs-kernel-formats = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git", rev = "bc611524d1d323d7a2cbc0e25ae3b6408247fb9c" }
-fs-kernel-scene-frame = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git", rev = "bc611524d1d323d7a2cbc0e25ae3b6408247fb9c" }
-fs-kernel-scene-stage = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git", rev = "bc611524d1d323d7a2cbc0e25ae3b6408247fb9c" }
+fs-interfaces = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git", rev = "1ab38290821fa266533a3044927d38efe737478e" }
+fs-kernel-registry = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git", rev = "1ab38290821fa266533a3044927d38efe737478e" }
+fs-kernel-formats = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git", rev = "1ab38290821fa266533a3044927d38efe737478e" }
+fs-kernel-scene-frame = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git", rev = "1ab38290821fa266533a3044927d38efe737478e" }
+fs-kernel-scene-stage = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git", rev = "1ab38290821fa266533a3044927d38efe737478e" }
 
 [profile.dev.package."*"]
 opt-level = 2
