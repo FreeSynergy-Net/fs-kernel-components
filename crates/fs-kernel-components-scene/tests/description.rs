@@ -1,14 +1,18 @@
 //! The form description of a `scene` block, and the block in the contract.
 
 use fs_components_catalog::BlockCatalog;
-use fs_kernel_components_scene::SceneDescription;
+use fs_kernel_components_scene::{SceneDescription, Subject};
 
 #[test]
 fn the_description_reads_and_leaves_other_tables_alone() {
     let read = SceneDescription::read(include_str!("data/cube.toml")).expect("reads");
+    assert_eq!(read.kind, "Board");
     assert_eq!(
-        (read.kind.as_str(), read.root.as_str(), read.depth),
-        ("Board", "board-1", 1)
+        read.subject,
+        Subject::Tree {
+            root: "board-1".into(),
+            depth: 1
+        }
     );
     assert_eq!(read.on_signal[0].command, "piece.select");
     assert!(SceneDescription::read("[scene]\nkind=\"A\"\nroot=\"b\"\ncolor=\"x\"").is_err());

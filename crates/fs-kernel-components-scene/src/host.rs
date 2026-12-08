@@ -8,23 +8,19 @@ use std::task::{Context, Poll, Waker};
 use std::time::Duration;
 
 use fs_interfaces::module::Applied;
-use fs_interfaces::object::{Dispatch, Node, Renderer, Reply, TreeAsk};
+use fs_interfaces::object::{Dispatch, Node, Renderer, Reply};
 use fs_kernel_scene_frame::{
     FrameError, FrameSink, FrameSize, FrameSpec, PixelFormat, SceneInput, Tick, pick_transport,
 };
-use fs_kernel_scene_stage::vocabulary::FORM;
 use fs_kernel_scene_stage::{Scene3d, SceneChange};
 
-use crate::asked::asked;
 use crate::board::{Label, State};
 use crate::objects::Objects;
+use crate::source::{Question, Source, source};
 use crate::{BlincFrameSink, Board, Engine, SceneDescription};
 
 /// A new size is taken over when it has not changed for this long; until then the last picture is scaled.
 const SETTLE: Duration = Duration::from_millis(150);
-
-/// A question for a tree: `None` = the whole scene, else the parent under which the answer is put.
-type Asked<'d> = (Option<String>, Reply<'d, Node>);
 
 fn poll<T>(reply: &mut Pin<Box<dyn Future<Output = T> + '_>>) -> Poll<T> {
     reply.as_mut().poll(&mut Context::from_waker(Waker::noop()))
@@ -38,7 +34,8 @@ pub struct SceneHost<'d> {
     sink: BlincFrameSink,
     board: Board,
     objects: Objects,
-    trees: Vec<Asked<'d>>,
+    source: Box<dyn Source>,
+    trees: Vec<Question<'d>>,
     commands: Vec<Reply<'d, Applied>>,
     size: FrameSize,
     scale_milli: u32,
@@ -47,7 +44,7 @@ pub struct SceneHost<'d> {
 }
 
 impl<'d> SceneHost<'d> {
-    /// Open the block at `size` physical pixels: the tree is asked for now, the picture comes with the following steps.
+    /// Open the block at `size` physical pixels: its objects are asked for now, the picture comes with the following steps.
     pub fn open(
         description: SceneDescription,
         dispatch: &'d dyn Dispatch,
@@ -56,6 +53,7 @@ impl<'d> SceneHost<'d> {
         scale_milli: u32,
     ) -> Self {
         let board = Board::default();
+        let source = source(&description.kind, &description.subject);
         let mut host = Self {
             description,
             dispatch,
@@ -63,6 +61,7 @@ impl<'d> SceneHost<'d> {
             sink: BlincFrameSink::new(board.clone()),
             board,
             objects: Objects::default(),
+            source,
             trees: Vec::new(),
             commands: Vec::new(),
             size,
@@ -97,15 +96,11 @@ impl<'d> SceneHost<'d> {
         }
     }
 
-    /// A record changed (our command or anyone's: the module's change notice). Its tree is asked again.
+    /// A record changed (our command or anyone's: the module's change notice). What shows it is asked again.
     pub fn changed(&mut self, record: &str) {
-        let known = self.objects.get(record).cloned();
-        let question = match known {
-            Some(seen) if record != self.description.root => {
-                (Some(seen.parent), self.ask(&seen.of, record))
-            }
-            _ => (None, self.ask_root()),
-        };
+        let question = self
+            .source
+            .changed(self.dispatch, record, self.objects.get(record));
         self.trees.push(question);
     }
 
@@ -128,18 +123,7 @@ impl<'d> SceneHost<'d> {
     }
 
     fn scene_is_open(&self) -> bool {
-        self.trees.iter().all(|(parent, _)| parent.is_some())
-    }
-
-    fn ask(&self, kind: &str, record: &str) -> Reply<'d, Node> {
-        let mut ask = TreeAsk::new(FORM, self.description.depth, asked());
-        kind.clone_into(&mut ask.kind);
-        record.clone_into(&mut ask.root);
-        self.dispatch.tree(ask)
-    }
-
-    fn ask_root(&self) -> Reply<'d, Node> {
-        self.ask(&self.description.kind, &self.description.root)
+        self.trees.iter().all(|question| question.parent.is_some())
     }
 
     fn reopen(&mut self) {
@@ -148,7 +132,7 @@ impl<'d> SceneHost<'d> {
         self.board.clear(State::Loading);
         self.problem = None;
         self.commands.clear();
-        self.trees = vec![(None, self.ask_root())];
+        self.trees = vec![self.source.all(self.dispatch)];
     }
 
     fn give_up(&mut self, why: String) {
@@ -182,13 +166,18 @@ impl<'d> SceneHost<'d> {
             self.changed(&record);
         }
         // In the order asked: a later answer never overtakes an earlier one.
-        while let Some((_, reply)) = self.trees.first_mut() {
-            let Poll::Ready(answer) = poll(reply) else {
+        while let Some(question) = self.trees.first_mut() {
+            let Poll::Ready(answer) = poll(&mut question.reply) else {
                 break;
             };
-            let (parent, _) = self.trees.remove(0);
+            let parent = self.trees.remove(0).parent;
             let done = answer
-                .and_then(|tree| Scene3d.render(&tree))
+                .and_then(|answer| {
+                    if answer.cut.is_some() {
+                        self.problem = answer.cut;
+                    }
+                    Scene3d.render(&answer.tree)
+                })
                 .map_err(|refusal| format!("{refusal:?}"))
                 .and_then(|scene| match parent {
                     None => self.show_all(&scene),

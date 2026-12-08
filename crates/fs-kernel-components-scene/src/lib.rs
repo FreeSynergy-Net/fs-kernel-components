@@ -25,10 +25,11 @@ mod mount;
 mod objects;
 mod picture;
 mod sink;
+mod source;
 mod view;
 
 pub use board::{Board, Label, State};
-pub use description::{DescriptionError, SceneDescription};
+pub use description::{DescriptionError, SceneDescription, Subject};
 pub use engine::Engine;
 pub use host::SceneHost;
 pub use mount::SceneMount;
