@@ -37,7 +37,7 @@ impl StyleId {
         all
     };
 
-    /// Stable name for settings files and tests: the `id` of the style's descriptor (`themes/<name>/theme.toml`).
+    /// Stable name for settings files and tests: the `id` of the style's descriptor (`themes/styles/<name>/theme.toml`).
     pub fn name(self) -> &'static str {
         builtin_style::name(self)
     }

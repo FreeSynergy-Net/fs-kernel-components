@@ -1,5 +1,7 @@
 //! SN-9: an owner kind decides what an installed thing may declare. This is the table of the behaviour BEFORE the kinds
 //! became shipped data; it was run against the old code (def314dc) and must stay true.
+//! One root changed on purpose since: theme owners are in `themes/styles` (was `themes`), the layout the style reader
+//! has (`<root>/styles/<name>/`); beside it are `icons/`, `fonts/`, which are no themes.
 use fs_settings::{CatalogFile, CatalogPlace, Owner, OwnerKind, SettingKey};
 
 /// kind, key prefix, installed root, folder of the owner `x`; in the order the kinds sort.
@@ -19,8 +21,8 @@ const OLD: [(OwnerKind, &str, &str, &str); 7] = [
     (
         OwnerKind::Theme,
         "theme",
-        "/usr/share/freesynergy/themes",
-        "/usr/share/freesynergy/themes/x",
+        "/usr/share/freesynergy/themes/styles",
+        "/usr/share/freesynergy/themes/styles/x",
     ),
     (
         OwnerKind::Program,

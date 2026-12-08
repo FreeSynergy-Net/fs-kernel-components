@@ -1,7 +1,7 @@
 //! The built-in styles, one object each: its descriptor file and how its rules are built.
 //!
 //! Pattern: Registry – `BUILTINS` is the one list; the name of a style is the `id` of its descriptor
-//! (`themes/<name>/theme.toml`, the file a package installs as it is), never a word written in the code.
+//! (`themes/styles/<name>/theme.toml`, the file a package installs as it is), never a word written in the code.
 
 use std::sync::OnceLock;
 
@@ -23,27 +23,27 @@ pub(crate) const COUNT: usize = 5;
 pub(crate) const BUILTINS: [BuiltinStyle; COUNT] = [
     BuiltinStyle {
         id: StyleId::Admin,
-        descriptor: include_str!("../themes/admin/theme.toml"),
+        descriptor: include_str!("../themes/styles/admin/theme.toml"),
         build: admin,
     },
     BuiltinStyle {
         id: StyleId::Simple,
-        descriptor: include_str!("../themes/simple/theme.toml"),
+        descriptor: include_str!("../themes/styles/simple/theme.toml"),
         build: styles::simple::build,
     },
     BuiltinStyle {
         id: StyleId::Apple,
-        descriptor: include_str!("../themes/apple/theme.toml"),
+        descriptor: include_str!("../themes/styles/apple/theme.toml"),
         build: styles::apple::build,
     },
     BuiltinStyle {
         id: StyleId::Windows,
-        descriptor: include_str!("../themes/windows/theme.toml"),
+        descriptor: include_str!("../themes/styles/windows/theme.toml"),
         build: styles::windows::build,
     },
     BuiltinStyle {
         id: StyleId::Craft,
-        descriptor: include_str!("../themes/craft/theme.toml"),
+        descriptor: include_str!("../themes/styles/craft/theme.toml"),
         build: styles::craft::build,
     },
 ];

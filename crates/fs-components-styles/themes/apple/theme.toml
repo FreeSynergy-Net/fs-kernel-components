@@ -1,4 +1,0 @@
-# A built-in style of fs-components-styles. A package installs this folder as it is: /usr/share/freesynergy/themes/apple/
-id = "apple"
-text = "style.apple"
-rules = "built-in"

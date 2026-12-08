@@ -20,7 +20,7 @@ root = "/usr/libexec/freesynergy/modules"
 [[kind]]
 key = "theme"
 prefix = "theme"
-root = "/usr/share/freesynergy/themes"
+root = "/usr/share/freesynergy/themes/styles"
 
 # A program.
 [[kind]]

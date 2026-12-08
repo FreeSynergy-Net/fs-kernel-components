@@ -8,7 +8,7 @@ Generated from `contract/mapping/*.toml` by `contract/render`. Do not edit. Stat
 | coming | 0 | 0 | 0 |
 | external | 0 | 45 | 45 |
 
-Test-only names (outside the contract): 58. Exceptions: 26.
+Test-only names (outside the contract): 58. Exceptions: 28.
 
 ## here
 
@@ -1189,10 +1189,12 @@ Test-only names (outside the contract): 58. Exceptions: 26.
 | `fs-map-tile` | name of a worker thread (`.name(..)`) |
 | `fs-map-watchdog` | name of a worker thread (`.name(..)`) |
 | `fs-pick` | id of a widget handle (`id: ..`), not a class |
+| `fs-settings` | crate name: file label of the shell catalog in fs-settings |
 | `fs-share` | id of a widget handle (`id: ..`), not a class |
 | `fs-software` | name of a program in a message of fs-components-render |
 | `fs-sortable` | id of a widget handle (`id: ..`), not a class |
 | `fs-toolcall` | id of a widget handle (`id: ..`), not a class |
+| `fs-types` | crate name in a panic message of fs-settings |
 | `tabindex=0` | BUG, not a class: `.class("tabindex=0")` in file_manager/view/actions.rs tries to set an attribute; to be replaced by a real focus API in step 4 |
 
 ### unmapped

@@ -1,5 +1,5 @@
-//! The descriptors of the built-in styles: `themes/<name>/theme.toml`, the folders a package installs under
-//! `/usr/share/freesynergy/themes/`, and the only source of the names.
+//! The descriptors of the built-in styles: `themes/styles/<name>/theme.toml`, the folders a package installs under
+//! `/usr/share/freesynergy/themes/styles/`, and the only source of the names.
 //!
 //! Pattern: none (tests). Against the public API and the shipped files only.
 
@@ -10,7 +10,7 @@ use fs_components_styles::{MemoryRegistry, StyleId, StyleName, style};
 
 /// Folder name to descriptor, as the settings module lists them: the folders directly below.
 fn shipped() -> BTreeMap<String, toml::Table> {
-    let themes = Path::new(env!("CARGO_MANIFEST_DIR")).join("themes");
+    let themes = Path::new(env!("CARGO_MANIFEST_DIR")).join("themes/styles");
     std::fs::read_dir(themes)
         .unwrap()
         .map(Result::unwrap)
