@@ -61,7 +61,7 @@ MUTATIONS = (
     Mutation("stale exception", lambda r: edit(c(r, "exceptions.toml"), "[unmapped]\n", '[unmapped]\n"fs-gone-y" = "x"\n'), "not used in the source any more"),
     Mutation("test-only name used in production", doc_mutation(lambda r: edit(c(r, "mapping", "test-only.toml"), "names = [", 'names = [\n  "fs-badge",')), "is used in production code"),
     Mutation("block without parts", doc_mutation(lambda r: edit(c(r, "blocks", "general.toml"), 'parts = ["icon", "label"]', "parts = []")), "has no parts"),
-    Mutation("block without states", doc_mutation(lambda r: edit(c(r, "blocks", "general.toml"), 'states = ["hover", "focus", "cursor", "pressed", "disabled", "busy"]', "states = []")), "has no states"),
+    Mutation("block without states", doc_mutation(lambda r: edit(c(r, "blocks", "general.toml"), 'states = ["hover", "focus", "cursor", "pressed", "disabled", "unsupported", "busy"]', "states = []")), "has no states"),
     Mutation("block without German summary", doc_mutation(lambda r: edit(c(r, "blocks", "general.toml"), 'summary_de = "Ein drückbares', 'summary_x = "Ein drückbares')), "lacks summary or summary_de"),
     Mutation("part name with capitals and underscore", doc_mutation(lambda r: edit(c(r, "blocks", "general.toml"), 'parts = ["icon", "label"]', 'parts = ["icon", "Label_X"]')), "`Label_X` of block `button` is not [a-z0-9-]"),
     Mutation("duplicate part", doc_mutation(lambda r: edit(c(r, "blocks", "general.toml"), 'parts = ["icon", "label"]', 'parts = ["icon", "label", "icon"]')), "lists part `icon` twice"),
