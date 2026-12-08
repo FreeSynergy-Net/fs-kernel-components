@@ -6,11 +6,12 @@
 use std::sync::Arc;
 
 use blinc_layout::div::{Div, div};
+use fs_components_core::keys::KeyEvent;
 use fs_components_lists::grid::{CellAt, CellView, Column, Grid, Row};
 
 use super::{Tile, tile};
 use crate::craft::tile_columns;
-use crate::row_commands::{RowEvents, Rows};
+use crate::row_commands::{Outcome, RowCommands, RowEvents, Rows};
 
 /// The least width of a tile, in pixels: a row takes as many tiles as fit, the rest wraps.
 pub const MIN_WIDTH: f32 = 240.0;
@@ -28,6 +29,7 @@ pub const STYLES: &str = r"
 .fs-tile-fact-label { color: var(--text-secondary); font-size: var(--text-xs); }
 .fs-tile-fact { color: var(--text-primary); font-size: var(--text-sm); }
 .fs-tile-state { color: var(--text-secondary); font-size: var(--text-xs); }
+.fs-tile-grid .fs-tile-grid-selected { background: var(--accent-subtle); }
 ";
 
 /// Tiles in rows that share their lines.
@@ -65,6 +67,7 @@ impl TileGrid {
     }
 
     /// The two words of a tile (`activate` = click, `menu` = right click, Menu key) go to `rows`; the tile is a record of the host.
+    /// Rows that keep a choice (`ChoosingRows`) hear it and the chosen tile is marked.
     #[must_use]
     pub fn rows(mut self, rows: Arc<dyn RowEvents>) -> Self {
         self.rows = Some(Rows(rows));
@@ -98,6 +101,20 @@ impl TileGrid {
             }))
     }
 
+    /// A key on `grid`: Enter, Shift+F10 and the Menu key are the words of the tile under the cursor ([`RowCommands`], the one key
+    /// table of every record), everything else walks the grid.
+    pub fn press(&self, grid: &Grid, event: KeyEvent) -> bool {
+        let word = grid
+            .cursor()
+            .and_then(|(row, col)| tile_at(&self.tiles, grid.column_count(), &row, &col))
+            .zip(self.rows.as_ref())
+            .map_or(Outcome::Nothing, |(tile, Rows(events))| {
+                let id = card_id(&self.id, &tile.key);
+                RowCommands::new(id, &tile.key, Arc::clone(events)).key_press(&event)
+            });
+        word != Outcome::Nothing || grid.press(event)
+    }
+
     /// The element for `room` pixels: the frame that closes the top and the left line, the grid in it.
     pub fn build(&self, room: f32) -> Div {
         self.frame(room, &self.grid(room))
@@ -120,6 +137,17 @@ fn col_key(c: usize) -> String {
     format!("c{c}")
 }
 
+/// The tile at a cell of a grid of `cols` columns; `None` = an empty cell.
+fn tile_at<'a>(tiles: &'a [Tile], cols: usize, row: &str, col: &str) -> Option<&'a Tile> {
+    let r: usize = row.strip_prefix('r')?.parse().ok()?;
+    let c: usize = col.strip_prefix('c')?.parse().ok()?;
+    tiles.get(r * cols + c)
+}
+
+fn card_id(grid: &str, key: &str) -> String {
+    format!("{grid}-tile-{key}")
+}
+
 /// The strategy: the card of the tile at a cell.
 struct TileCells {
     tiles: Arc<Vec<Tile>>,
@@ -130,12 +158,10 @@ struct TileCells {
 
 impl CellView for TileCells {
     fn cell(&self, at: &CellAt<'_>) -> Option<Div> {
-        let r: usize = at.row.strip_prefix('r')?.parse().ok()?;
-        let c: usize = at.col.strip_prefix('c')?.parse().ok()?;
-        let tile = self.tiles.get(r * self.cols + c)?;
+        let tile = tile_at(&self.tiles, self.cols, at.row, at.col)?;
         Some(tile::element(
             tile,
-            &format!("{}-tile-{}", self.id, tile.key),
+            &card_id(&self.id, &tile.key),
             self.rows.as_ref(),
         ))
     }

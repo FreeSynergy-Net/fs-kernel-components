@@ -6,12 +6,15 @@
 //! The picture is drawn as a face only when the block of the type of `preview` says so (`person-face`, chosen by the catalog from the
 //! contract) or says nothing; a preview of another block is not drawn here.
 //!
+//! A tile is a record: it reports the choice to the page scope and sends `activate` and `menu` ([`ChoosingRows`], the same as grid,
+//! table and tree).
+//!
 //! Pattern: Abstract Factory (`View`) + Adapter (`FormInput` in, [`Tile`]s out); the heads and the section are those of the detail page.
 
 use std::sync::{Arc, Mutex, PoisonError};
 
 use blinc_layout::div::Div;
-use fs_components_core::form_read::FormInput;
+use fs_components_core::form_read::{FormInput, FormRow};
 use fs_components_core::form_view::prelude::*;
 use fs_components_core::keys::{Key, KeyEvent};
 use fs_components_lists::grid::Grid;
@@ -19,7 +22,7 @@ use fs_components_lists::grid::Grid;
 use super::{Tile, TileGrid};
 use crate::detail_page::Field;
 use crate::detail_page::form_view::{heads, section};
-use crate::row_commands::FireRow;
+use crate::row_commands::ChoosingRows;
 
 /// The widget this view is (`widget` of the block `tile-grid`).
 pub const WIDGET: &str = "TileGrid";
@@ -78,19 +81,26 @@ unit_view! {
 
 impl BlincFormView for View {
     fn mount(&self, input: FormInput, ctx: DrawCtx) -> Box<dyn BlincMounted> {
-        let grid = TileGrid::new(tiles(&input, &*ctx.say)).rows(Arc::new(FireRow::in_window(&ctx)));
+        let grid = make(&input, &ctx);
         Box::new(MountedTiles(Mutex::new(Held {
             grid,
+            rows: input.rows,
             ctx,
             drawn: None,
         })))
     }
 }
 
-/// The tiles, the context and the grid last drawn, so the cursor stays where it is: with the room it was drawn for (`None` = the
+/// The grid of tiles over `input`.
+fn make(input: &FormInput, ctx: &DrawCtx) -> TileGrid {
+    TileGrid::new(tiles(input, &*ctx.say)).rows(Arc::new(ChoosingRows::in_window(ctx)))
+}
+
+/// The tiles, the records they show, the context and the grid last drawn, so the cursor stays where it is: with the room it was drawn for (`None` = the
 /// tiles changed since, draw again).
 struct Held {
     grid: TileGrid,
+    rows: Vec<FormRow>,
     ctx: DrawCtx,
     drawn: Option<(Option<f32>, Grid)>,
 }
@@ -117,16 +127,25 @@ impl BlincMounted for MountedTiles {
 
 impl Mounted for MountedTiles {
     fn refresh(&self, input: FormInput) {
-        let mut held = self.0.lock().unwrap_or_else(PoisonError::into_inner);
-        held.grid = TileGrid::new(tiles(&input, &*held.ctx.say))
-            .rows(Arc::new(FireRow::in_window(&held.ctx)));
-        held.drawn = held.drawn.take().map(|(_, grid)| (None, grid));
+        let (choosing, before) = {
+            let mut held = self.0.lock().unwrap_or_else(PoisonError::into_inner);
+            held.grid = make(&input, &held.ctx);
+            held.drawn = held.drawn.take().map(|(_, grid)| (None, grid));
+            let before = std::mem::replace(&mut held.rows, input.rows.clone());
+            (ChoosingRows::in_window(&held.ctx), before)
+        };
+        // told outside the lock: whoever hears the choice may draw these tiles at once
+        choosing.drop_removed(&before, &input);
     }
 
     fn key(&self, key: Key) -> bool {
-        let held = self.0.lock().unwrap_or_else(PoisonError::into_inner);
-        held.drawn
-            .as_ref()
-            .is_some_and(|(_, grid)| grid.press(KeyEvent::new(key)))
+        let (tiles, grid) = {
+            let held = self.0.lock().unwrap_or_else(PoisonError::into_inner);
+            let Some((_, grid)) = &held.drawn else {
+                return false;
+            };
+            (held.grid.clone(), grid.clone())
+        };
+        tiles.press(&grid, KeyEvent::new(key))
     }
 }
