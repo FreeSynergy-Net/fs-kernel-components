@@ -11,7 +11,7 @@ use fs_components_form::ask::AskKind;
 use fs_components_form::choice_source::MAX_CHOICES;
 use fs_components_form::form_write::WriteValue;
 
-use super::input::{Ctx, ValueInput};
+use super::input::{Ctx, ValueInput, steps_of};
 use super::state::{Entry, lock, marked};
 
 type Hook = Arc<dyn Fn(&Ctx) + Send + Sync>;
@@ -122,7 +122,7 @@ fn reload_one(entry: &Arc<Entry>, all: &[Arc<Entry>], ctx: &Ctx) -> bool {
     let initial = (!current.is_empty()).then_some(WriteValue::Text(current));
     let input = ValueInput::new(
         &kind,
-        (entry.field.min, entry.field.max),
+        steps_of(&entry.field),
         &marked(&entry.field),
         &format!("{}-0", entry.id),
         initial.as_ref(),

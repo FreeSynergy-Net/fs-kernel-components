@@ -2,7 +2,6 @@
 ask-save = Speichern
 ask-cancel = Abbrechen
 ask-required = Dieses Feld muss ausgefüllt werden.
-ask-not-number = Das ist keine Zahl.
 ask-add = Weiteren hinzufügen
 ask-remove = Entfernen
 ask-choose = Person wählen

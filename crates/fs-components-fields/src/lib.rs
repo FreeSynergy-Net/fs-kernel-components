@@ -19,6 +19,7 @@
 )]
 
 pub mod controls;
+pub mod count;
 pub mod field;
 pub mod kinds;
 pub mod limit;
@@ -30,6 +31,7 @@ pub mod view;
 pub mod words;
 pub mod zone;
 
+pub use count::{Counting, Steps};
 pub use field::{BasicField, Entry, Segment};
 pub use kinds::Kind;
 pub use limit::{Limit, LimitSetting};

@@ -53,6 +53,7 @@ impl Glyph {
             Glyph::More => "more",
             Glyph::Down => "down",
             Glyph::ChevronRight => "chevron-right",
+            Glyph::ChevronUp => "chevron-up",
             Glyph::Settings => "settings",
             Glyph::Info => "info",
             Glyph::History => "history",

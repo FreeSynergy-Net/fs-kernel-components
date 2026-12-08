@@ -9,7 +9,7 @@ use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use fs_components_form::ask::{AskField, AskItem, AskKind, AskRefused};
 use fs_components_form::form_write::{WriteArg, WriteValue};
 
-use super::input::{Ctx, ValueInput, text_of};
+use super::input::{Ctx, ValueInput, steps_of, text_of};
 use super::shown::Reasons;
 use super::sourced::Loaded;
 
@@ -73,7 +73,7 @@ impl Entry {
         let id = format!("{}-{}", self.id, self.next.fetch_add(1, Ordering::Relaxed));
         ValueInput::new(
             &self.field.kind,
-            (self.field.min, self.field.max),
+            steps_of(&self.field),
             &marked(&self.field),
             &id,
             None,
@@ -94,7 +94,7 @@ impl Entry {
             .map(|(n, v)| {
                 ValueInput::new(
                     &field.kind,
-                    (field.min, field.max),
+                    steps_of(&field),
                     &marked(&field),
                     &format!("{id}-{n}"),
                     Some(v),
@@ -105,7 +105,7 @@ impl Entry {
         if inputs.is_empty() {
             inputs.push(ValueInput::new(
                 &field.kind,
-                (field.min, field.max),
+                steps_of(&field),
                 &marked(&field),
                 &format!("{id}-0"),
                 None,

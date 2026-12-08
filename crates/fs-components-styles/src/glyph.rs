@@ -93,6 +93,8 @@ pub enum Glyph {
     Down,
     /// A chevron pointing right: folded, a step in a path.
     ChevronRight,
+    /// A chevron pointing up: one step more.
+    ChevronUp,
     /// A slider: settings.
     Settings,
     /// Three dots: more.
@@ -113,7 +115,7 @@ pub enum Glyph {
 
 impl Glyph {
     /// All glyphs, for tests and for icon sheets.
-    pub const ALL: [Glyph; 52] = [
+    pub const ALL: [Glyph; 53] = [
         Glyph::Mail,
         Glyph::Phone,
         Glyph::Person,
@@ -158,6 +160,7 @@ impl Glyph {
         Glyph::Transfers,
         Glyph::Down,
         Glyph::ChevronRight,
+        Glyph::ChevronUp,
         Glyph::Settings,
         Glyph::More,
         Glyph::Info,
@@ -235,6 +238,7 @@ impl Glyph {
             Glyph::More => "M5 12h.5 M12 12h.5 M19 12h.5",
             Glyph::Down => "M6 9l6 6 6-6",
             Glyph::ChevronRight => "M9 6l6 6-6 6",
+            Glyph::ChevronUp => "M6 15l6-6 6 6",
             Glyph::Settings => "M4 7h10 M18 7h2 M14 5v4 M4 17h2 M10 17h10 M6 15v4 M4 12h16",
             Glyph::Transfers => "M7 4v14 M3.5 14.5L7 18l3.5-3.5 M17 20V6 M13.5 9.5L17 6l3.5 3.5",
             Glyph::Info => "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 11v6 M12 7.5v.5",

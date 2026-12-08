@@ -20,8 +20,9 @@ use fs_components_widgets::live::Live;
 use super::entry::{number_wrap, switch_row};
 use super::suggestions::hint;
 use super::{Look, Say};
-use crate::field::Entry;
-use crate::kinds::Kind;
+use crate::count::Steps;
+use crate::field::{BasicField, Entry};
+use crate::kinds::{Decimal, Kind};
 use crate::suggest::Suggest;
 
 /// How many lines a many-line part shows before it scrolls.
@@ -31,7 +32,9 @@ const MANY_ROWS: usize = 4;
 pub type OnChange = Arc<dyn Fn(&str) + Send + Sync>;
 
 pub(super) struct Inner {
-    pub(super) kind: Kind,
+    pub(super) field: &'static dyn BasicField,
+    /// The declared range of a number (nothing declared for any other type).
+    pub(super) steps: Steps,
     pub(super) look: Look,
     pub(super) say: Arc<dyn Say>,
     pub(super) data: Vec<SharedTextInputData>,
@@ -63,13 +66,23 @@ pub struct FieldInput {
 impl FieldInput {
     /// An empty input of `kind`.
     pub fn new(kind: Kind, look: Look, say: Arc<dyn Say>) -> Self {
-        let n = kind.field().segments().len();
-        let many = kind.field().multiline();
-        let texty = matches!(kind.field().entry(), Entry::Text | Entry::Number { .. });
+        Self::of(kind.field(), look, say)
+    }
+
+    /// An empty input for a number that may have a fraction ([`Decimal`]); it has the same arrows as a whole number.
+    pub fn number(look: Look, say: Arc<dyn Say>) -> Self {
+        Self::of(&Decimal, look, say)
+    }
+
+    fn of(field: &'static dyn BasicField, look: Look, say: Arc<dyn Say>) -> Self {
+        let n = field.segments().len();
+        let many = field.multiline();
+        let texty = matches!(field.entry(), Entry::Text | Entry::Number { .. });
         let keep = FieldData::new();
         Self {
             inner: Arc::new(Inner {
-                kind,
+                field,
+                steps: Steps::default(),
                 look,
                 say,
                 data: (0..n)
@@ -107,7 +120,7 @@ impl FieldInput {
     /// Start with this stored text (spread over the parts by `split`).
     #[must_use]
     pub fn value(self, text: &str) -> Self {
-        let parts = self.inner.kind.field().split(text);
+        let parts = self.inner.field.split(text);
         self.typed(parts)
     }
 
@@ -115,7 +128,7 @@ impl FieldInput {
     /// that is not complete yet comes back as the person left it.
     #[must_use]
     pub fn typed(self, parts: Vec<String>) -> Self {
-        if let (Entry::Switch, Some(part)) = (self.inner.kind.field().entry(), parts.first()) {
+        if let (Entry::Switch, Some(part)) = (self.inner.field.entry(), parts.first()) {
             self.inner.set_part(0, part);
         }
         for (area, part) in self.inner.areas.iter().zip(&parts) {
@@ -147,17 +160,22 @@ impl FieldInput {
         self.edit(|i| i.suggest = Some(source))
     }
 
+    /// The declared range and step of a number: the arrows stay inside it and [`FieldInput::problem`] says when a typed number
+    /// does not. Without effect on another type.
+    #[must_use]
+    pub fn steps(self, steps: Steps) -> Self {
+        self.edit(|i| i.steps = steps)
+    }
+
     /// Call this with the stored text after every change.
     #[must_use]
     pub fn on_change(self, f: impl Fn(&str) + Send + Sync + 'static) -> Self {
         self.edit(|i| i.on_change = Some(Arc::new(f)))
     }
 
-    /// Move the number by `delta` steps, as the arrow keys do (a number type only; nothing happens for another).
+    /// Move the number by `delta` steps, as the arrow keys and the arrows do (a number type only; nothing happens for another).
     pub fn step(&self, delta: i32) {
-        if let Entry::Number { signed } = self.inner.kind.field().entry() {
-            self.inner.step(0, signed, delta);
-        }
+        self.inner.step(0, delta);
     }
 
     /// The parts as typed now.
@@ -167,21 +185,26 @@ impl FieldInput {
 
     /// The stored text now (empty if nothing is given).
     pub fn text(&self) -> String {
-        self.inner.kind.field().join(&self.parts())
+        self.inner.field.join(&self.parts())
     }
 
     /// What is wrong with the text now, whether or not the person has changed anything yet.
     pub fn problem(&self) -> Option<crate::Problem> {
-        self.inner.kind.field().problem(&self.parts())
+        let parts = self.parts();
+        self.inner.field.problem(&parts).or_else(|| {
+            let n: f64 = parts.first()?.trim().parse().ok()?;
+            (self.inner.field.counting().is_some() && self.inner.steps.excludes(n))
+                .then_some(crate::Problem::OutOfRange)
+        })
     }
 
     /// The element to place in a layout.
     pub fn build(&self) -> impl Element + use<> {
         let inner = &self.inner;
-        let (look, kind) = (inner.look, inner.kind);
+        let look = inner.look;
         let s = look.style;
         let pal = look.palette();
-        let field = kind.field();
+        let field = inner.field;
         let mut row = div()
             .flex_row()
             .items_center()
@@ -216,11 +239,16 @@ impl FieldInput {
             }
             let mut input = fs_components_primitives::with_field_font(text_input(&inner.data[i]))
                 .bind(&inner.refs[i]);
-            if let Entry::Number { signed } = field.entry() {
+            if let Some(counting) = field.counting() {
                 let step = Arc::clone(inner);
+                let typed = if counting.fraction() {
+                    InputType::Text
+                } else {
+                    InputType::Integer
+                };
                 input = input
-                    .input_type(InputType::Integer)
-                    .on_step(move |delta| step.step(i, signed, delta));
+                    .input_type(typed)
+                    .on_step(move |delta| step.step(i, delta));
             }
             if let Some(name) = &inner.name {
                 input = input.id(&format!("{name}-{}", segment.key));
@@ -243,9 +271,7 @@ impl FieldInput {
                 .min_w(0.0)
                 .child(input);
             row = row.child(match field.entry() {
-                Entry::Number { signed } => {
-                    number_wrap(cell, inner.name.as_deref(), signed, &inner.parts()[i])
-                }
+                Entry::Number { signed } => number_wrap(inner, i, cell, signed),
                 _ => cell,
             });
             if let Some(sign) = field.joiner(i) {

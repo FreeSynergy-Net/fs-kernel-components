@@ -7,6 +7,7 @@
 use fs_components_styles::Glyph;
 use fs_types::{BasicValue, Integer as Signed, TypeProblem, Whole as Unsigned};
 
+use crate::count::{Counting, Steps};
 use crate::field::{BasicField, Entry, Segment, is_blank};
 use crate::problem::Problem;
 
@@ -55,6 +56,10 @@ impl BasicField for Integer {
         Entry::Number { signed: true }
     }
 
+    fn counting(&self) -> Option<&'static dyn Counting> {
+        Some(&WholeSteps { signed: true })
+    }
+
     fn problem(&self, parts: &[String]) -> Option<Problem> {
         if is_blank(parts) {
             return None;
@@ -92,6 +97,10 @@ impl BasicField for Whole {
         Entry::Number { signed: false }
     }
 
+    fn counting(&self) -> Option<&'static dyn Counting> {
+        Some(&WholeSteps { signed: false })
+    }
+
     fn problem(&self, parts: &[String]) -> Option<Problem> {
         if is_blank(parts) {
             return None;
@@ -112,22 +121,45 @@ impl BasicField for Whole {
     }
 }
 
-/// `text` moved by `delta` steps: from nothing the step starts at 0; `whole` never goes below 0; the end of the range stays
-/// (never wraps). `None`: `text` is not a number of this type.
+/// Pattern: Strategy – counting whole numbers in 64 bit, without a float in between.
+struct WholeSteps {
+    signed: bool,
+}
+
+impl Counting for WholeSteps {
+    fn stepped(&self, text: &str, delta: i32, steps: &Steps) -> Option<String> {
+        let now: i128 = if text.trim().is_empty() {
+            0
+        } else if self.signed {
+            i128::from(Signed::parse(text).ok()?.get())
+        } else {
+            i128::from(Unsigned::parse(text).ok()?.get())
+        };
+        let (mut low, mut high) = if self.signed {
+            (i128::from(i64::MIN), i128::from(i64::MAX))
+        } else {
+            (0, i128::from(u64::MAX))
+        };
+        // `as` saturates: an end beyond 128 bit stays an end
+        if let Some(min) = steps.min {
+            low = low.max(min.ceil() as i128);
+        }
+        if let Some(max) = steps.max {
+            high = high.min(max.floor() as i128);
+        }
+        if low > high {
+            return None;
+        }
+        let stride = steps.step.map_or(1, |s| (s.round() as i128).max(1));
+        let by = stride.saturating_mul(i128::from(delta));
+        Some(now.saturating_add(by).clamp(low, high).to_string())
+    }
+}
+
+/// `text` moved by `delta` steps of 1 with no declared ends: from nothing the step starts at 0; `whole` never goes below 0; the
+/// end of the range stays (never wraps). `None`: `text` is not a number of this type.
 pub fn stepped(signed: bool, text: &str, delta: i32) -> Option<String> {
-    let now: i128 = if text.trim().is_empty() {
-        0
-    } else if signed {
-        i128::from(Signed::parse(text).ok()?.get())
-    } else {
-        i128::from(Unsigned::parse(text).ok()?.get())
-    };
-    let (low, high) = if signed {
-        (i128::from(i64::MIN), i128::from(i64::MAX))
-    } else {
-        (0, i128::from(u64::MAX))
-    };
-    Some((now + i128::from(delta)).clamp(low, high).to_string())
+    WholeSteps { signed }.stepped(text, delta, &Steps::default())
 }
 
 #[cfg(test)]
@@ -172,5 +204,17 @@ mod tests {
             Some("9223372036854775807")
         );
         assert_eq!(stepped(true, "x", 1), None);
+    }
+
+    #[test]
+    fn the_declared_ends_and_the_step_hold() {
+        let w = WholeSteps { signed: true };
+        let priority = Steps::new(Some(0.0), Some(9.0), None);
+        assert_eq!(w.stepped("9", 1, &priority).as_deref(), Some("9"));
+        assert_eq!(w.stepped("0", -1, &priority).as_deref(), Some("0"));
+        assert_eq!(w.stepped("12", -1, &priority).as_deref(), Some("9"));
+        let fives = Steps::new(None, None, Some(5.0));
+        assert_eq!(w.stepped("7", 1, &fives).as_deref(), Some("12"));
+        assert_eq!(w.stepped("7", -2, &fives).as_deref(), Some("-3"));
     }
 }

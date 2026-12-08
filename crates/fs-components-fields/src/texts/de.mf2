@@ -60,6 +60,7 @@ hint.name.given2 = Weitere Vornamen
 hint.name.surname = Nachname
 hint.name.generation = Namenszusatz
 hint.integer.number = Zahl
+hint.number.number = Zahl
 hint.whole.number = Zahl
 hint.phone.country = +Vorwahl
 hint.phone.number = Nummer

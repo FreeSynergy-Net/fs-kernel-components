@@ -1,5 +1,5 @@
 //! One input of one value of a field: the component of `fs-components-fields` for the kind, the colour chips, a plain line where the registry has
-//! none (text, number, time), the choice, or the person picker.
+//! none (text, time), the choice, or the person picker.
 //!
 //! Pattern: Adapter (one `ValueInput` over the several input types) + Strategy by `AskKind` (the mapping to `fields::Kind` stands
 //! here ONCE, as the neutral `AskKind` promised). The input keeps its text itself, outside anything that is drawn again, so a redraw
@@ -9,8 +9,8 @@ use std::sync::Arc;
 
 use blinc_layout::div::{Div, div};
 use fs_components_fields::controls::{Segmented, swatch_grid};
-use fs_components_fields::{ChoiceInput, FieldInput, Kind, Look, Say};
-use fs_components_form::ask::AskKind;
+use fs_components_fields::{ChoiceInput, FieldInput, Kind, Look, Say, Steps};
+use fs_components_form::ask::{AskField, AskKind};
 use fs_components_form::choice_source::ChoiceSource;
 use fs_components_form::form_write::WriteValue;
 use fs_components_primitives::{FieldSize, SearchField};
@@ -67,8 +67,8 @@ enum Body {
 pub(super) struct ValueInput {
     body: Body,
     parse: Parse,
-    /// The least and the greatest value (a number, a whole number) or length (text), from the field.
-    bounds: (Option<f64>, Option<f64>),
+    /// The least and the greatest value (a number, a whole number) or length (text), and the step of a number, from the field.
+    bounds: Steps,
     id: String,
 }
 
@@ -76,6 +76,11 @@ pub(super) struct ValueInput {
 #[allow(clippy::cast_precision_loss)] // a text is far shorter than 2^52 characters
 fn count(text: &str) -> f64 {
     text.chars().count() as f64
+}
+
+/// The declared range of a field (bounds and step).
+pub(super) fn steps_of(field: &AskField) -> Steps {
+    Steps::new(field.min, field.max, field.step)
 }
 
 /// The text of a value as an input takes it.
@@ -94,7 +99,7 @@ impl ValueInput {
     /// An input for `kind` with the id prefix `id`, starting with `initial`.
     pub fn new(
         kind: &AskKind,
-        bounds: (Option<f64>, Option<f64>),
+        bounds: Steps,
         label: &str,
         id: &str,
         initial: Option<&WriteValue>,
@@ -105,16 +110,16 @@ impl ValueInput {
             let (changed, ctx) = (ctx.changed.clone(), ctx.clone());
             Arc::new(move |_: &str| changed.notify(&ctx))
         };
-        let field = |kind: Kind, parse: Parse| {
-            let input = FieldInput::new(kind, ctx.look, quiet(&ctx.say, label, &ctx.words))
-                .value(&text)
-                .name(id)
-                .on_change({
-                    let hook = Arc::clone(&hook);
-                    move |t| hook(t)
-                });
+        let said = || quiet(&ctx.say, label, &ctx.words);
+        let wired = |input: FieldInput, parse: Parse| {
+            let input = input.value(&text).name(id).on_change({
+                let hook = Arc::clone(&hook);
+                move |t| hook(t)
+            });
             (Body::Field(input), parse)
         };
+        let field =
+            |kind: Kind, parse: Parse| wired(FieldInput::new(kind, ctx.look, said()), parse);
         let plain = |parse: Parse| {
             let line = SearchField::new("").size(FieldSize::Body);
             line.set_text(&text);
@@ -123,9 +128,15 @@ impl ValueInput {
         let (body, parse) = match kind {
             AskKind::Text => plain(Parse::Text),
             AskKind::Time => plain(Parse::Time),
-            AskKind::Number => plain(Parse::Number),
+            AskKind::Number => wired(
+                FieldInput::number(ctx.look, said()).steps(bounds),
+                Parse::Number,
+            ),
             AskKind::Multiline => field(Kind::Multiline, Parse::Text),
-            AskKind::Integer => field(Kind::Integer, Parse::Whole),
+            AskKind::Integer => wired(
+                FieldInput::new(Kind::Integer, ctx.look, said()).steps(bounds),
+                Parse::Whole,
+            ),
             AskKind::Flag => field(Kind::Flag, Parse::Flag),
             AskKind::Date => field(Kind::Date, Parse::Time),
             AskKind::DateTime => field(Kind::DateTime, Parse::Time),
@@ -175,7 +186,7 @@ impl ValueInput {
         Self {
             body: Body::Field(input),
             parse: Parse::Time,
-            bounds: (None, None),
+            bounds: Steps::default(),
             id: id.to_owned(),
         }
     }
@@ -208,12 +219,13 @@ impl ValueInput {
     pub fn problem(&self, ctx: &Ctx) -> Option<String> {
         let say = |p: fs_components_fields::Problem| ctx.words.fields.said(&*ctx.say, p.key());
         let bound = |n: f64| {
-            self.out_of_range(n)
+            self.bounds
+                .excludes(n)
                 .then(|| say(fs_components_fields::Problem::OutOfRange))
         };
         match (&self.body, self.parse) {
-            // a whole number and a text have their bounds too: the value, or the length of the text
-            (Body::Field(f), Parse::Whole) => f
+            // a number and a text have their bounds too: the value, or the length of the text
+            (Body::Field(f), Parse::Whole | Parse::Number) => f
                 .problem()
                 .map(say)
                 .or_else(|| self.text().trim().parse::<f64>().ok().and_then(bound)),
@@ -224,21 +236,9 @@ impl ValueInput {
             }),
             (Body::Field(f), _) => f.problem().map(say),
             (Body::Choice(c), _) => c.problem().map(say),
-            (Body::Plain(_), Parse::Number) if !self.is_blank() => {
-                match self.text().trim().parse::<f64>() {
-                    Err(_) => Some(ctx.words.not_number.clone()),
-                    Ok(n) => self
-                        .out_of_range(n)
-                        .then(|| say(fs_components_fields::Problem::OutOfRange)),
-                }
-            }
             (Body::Plain(_), Parse::Text) if !self.is_blank() => bound(count(self.text().trim())),
             _ => None,
         }
-    }
-
-    fn out_of_range(&self, n: f64) -> bool {
-        self.bounds.0.is_some_and(|m| n < m) || self.bounds.1.is_some_and(|m| n > m)
     }
 
     /// The value for the argument; `None` when blank or not readable.
