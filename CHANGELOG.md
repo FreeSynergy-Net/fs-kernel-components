@@ -8,6 +8,8 @@ Version = tag.
 - Auf Deutsch (drag-opaque): Die gezogene Karte ist deckend; Spalte und Text darunter scheinen nicht mehr durch. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 - **drag-opaque, `fs-components-widgets`, additive:** NEW `Select::fit(room)`; a select takes the width of its place (the form view hands it on), 260 px at most, instead of a fixed 260 px that was cut in a narrow side column. The width left the style sheet of the block. Written with AI help (Claude Sonnet 5.5, worker).
 - Auf Deutsch (select-Breite): Die Auswahl ist so breit wie ihr Platz (hoechstens 260 px) und wird in der schmalen linken Spalte nicht mehr abgeschnitten. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
+- **split-draw-test (branch `unreviewed/split-draw-test`), `fs-components-fields` tests only:** the drawing test of every field type in every style is one test per style (new file `tests/draw_styles.rs`, same pictures, plus a guard that fails when a style has no test), because as one test it ran into the 600 s limit on the CI runner; no limit was raised. Written with AI help (Claude Sonnet 5.5, worker).
+- Auf Deutsch (split-draw-test): Der Zeichentest aller Feldarten ist jetzt ein Test je Stil (gleiche Bilder, dazu eine Wache für neue Stile), weil er als ein Test an die Zeitgrenze der CI stiess; keine Grenze wurde erhoeht. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 
 ## 0.3.0
 
