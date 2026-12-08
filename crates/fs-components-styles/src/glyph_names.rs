@@ -5,6 +5,7 @@
 //! is still drawn by the built-in set.
 
 use crate::glyph::Glyph;
+use crate::icon_name::IconName;
 
 /// The context (the directory of a theme, by the Icon Theme Specification) a glyph belongs to.
 #[non_exhaustive]
@@ -190,6 +191,14 @@ impl Glyph {
             .find(|(_, n, _)| *n == name)
             .map(|(g, ..)| *g)
             .or_else(|| ALIASES.iter().find(|(n, _)| *n == name).map(|(_, g)| *g))
+    }
+}
+
+/// The old glyph as what code carries now: the name of an icon. `Glyph` is the deprecated path (no `#[deprecated]` yet:
+/// its callers are many and would turn `-D warnings` builds red); new code names an [`IconName`].
+impl From<Glyph> for IconName {
+    fn from(glyph: Glyph) -> Self {
+        Self::new(glyph.icon_name())
     }
 }
 

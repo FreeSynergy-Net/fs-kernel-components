@@ -4,6 +4,8 @@ Version = tag.
 
 ## Unreleased
 
+- **old icon drawings behind the port, additive (IC-1, migration):** `IconSet` (our drawn glyphs) implements `Icons`; `IconName: From<Glyph>`; `fs_components_core::icon_named` has `ChosenIcons` (the chosen theme as `Icons`), `vector_of` and `svg_element`, and `icon_named*` ask the theme through it; `plan_icon`/`has_icon` ask the chosen theme first and then their own table (so a chosen theme now draws the plan icons too, and a longer name falls back to the shorter one). `Glyph`, `IconSet::svg`, `icon_named*(&str)`, `set_icon_theme` and the plan table are the deprecated path; nothing is removed and no `#[deprecated]` is set yet. `icon(Glyph)`, `use_icon_set`, `glyph_of` and `IconKind` are unchanged. Written with AI help, Claude Sonnet 5.5.
+
 ## 0.5.2
 
 - **icon names and icon sets, additive (CUT-icons-styles-data IC-1, contract only):** `fs-components-styles` has the name object `IconName` (parsed once, catalog form `icon.document-save`), the port `Icons` with the answers `IconLookup::Found`/`Missing`, and the kit `icons_kit` (feature `conformance`). The theme folder (`fs_components_core::icon_theme::IconTheme`) implements it. `fs_components_core::icon_named::IconName` stays as the same path; `IconName::new` now refuses a text that is no icon name (compile error in a `const`). Nothing draws through the port yet; no enum or drawing is moved. Written with AI help, Claude Sonnet 5.5. `IconName::shorter` gives the next shorter name of a fallback; the kit is `check(set, held, narrower, absent)`.

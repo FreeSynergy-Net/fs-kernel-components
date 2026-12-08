@@ -2,11 +2,17 @@
 //!
 //! Pattern: Flyweight table — a name in, an outline drawing out (24 x 24, a line in the colour of the text, so one
 //! drawing serves the dark and the light theme; the `-symbolic` kind of icon). A name not in the table draws nothing.
+//!
+//! Deprecated path: icons come from a set outside the code. [`has_icon`] and [`plan_icon`] are facades that ask the
+//! chosen theme first and then this table behind the port `Icons` (Adapter); the table goes when the set has its names.
 
 use blinc_layout::div::{Div, div};
-use blinc_layout::svg::svg;
+use fs_components_core::icon_named::{ChosenIcons, svg_element, vector_of};
+use fs_components_styles::{
+    FoundIcon, IconLookup, IconName, IconPicture, IconSize, Icons, MissingIcon, Svg,
+};
 
-use crate::icon::{Tone, tone_colour};
+use crate::icon::Tone;
 
 /// The inner part of the drawing called `name`.
 fn shapes(name: &str) -> Option<&'static str> {
@@ -33,24 +39,58 @@ fn shapes(name: &str) -> Option<&'static str> {
     })
 }
 
+/// Pattern: Adapter — the drawings above behind the port [`Icons`].
+struct PlanDrawings;
+
+impl Icons for PlanDrawings {
+    fn icon(&self, name: IconName, _size: IconSize) -> IconLookup {
+        std::iter::successors(Some(name), |wider| wider.shorter())
+            .find_map(|candidate| {
+                let inner = shapes(candidate.as_str())?;
+                let source = format!(
+                    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>{inner}</svg>"
+                );
+                let picture = Svg::new(&source.replace('\'', "\""))?;
+                Some(FoundIcon::new(name, candidate, IconPicture::Vector(picture)))
+            })
+            .map_or_else(
+                || IconLookup::Missing(MissingIcon::new(name)),
+                IconLookup::Found,
+            )
+    }
+}
+
+/// The picture of `name`: the chosen theme, else our drawing.
+fn picture(name: &str, px: f32) -> Option<Svg> {
+    let name = IconName::parse(name).ok()?;
+    vector_of(&ChosenIcons, name, px).or_else(|| vector_of(&PlanDrawings, name, px))
+}
+
 /// Whether the plan screens draw an icon of this name.
 #[must_use]
 pub fn has_icon(name: &str) -> bool {
-    shapes(name).is_some()
+    picture(name, 24.0).is_some()
 }
 
-/// The icon called `name`, `px` pixels square, in a muted colour; empty for a name not in the table.
+/// The icon called `name`, `px` pixels square, in a muted colour; empty for a name neither set has.
 pub fn plan_icon(name: &str, px: f32) -> Div {
-    let Some(inner) = shapes(name) else {
-        return div();
-    };
-    let source = format!(
-        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>{inner}</svg>"
-    );
-    let source = source.replace('\'', "\"");
-    div().flex_shrink_0().child(
-        svg(source)
-            .size(px, px)
-            .color(tone_colour(Tone::Muted, None)),
-    )
+    picture(name, px).map_or_else(div, |found| svg_element(&found, px, Tone::Muted))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // `icons_kit` needs a held name and a held longer form of it; this table has no such pair, so its rules are asked here.
+    #[test]
+    fn the_drawings_answer_by_name_fall_back_and_say_what_is_missing() {
+        let ask = |name| PlanDrawings.icon(IconName::new(name), IconSize::pixels(16));
+        assert!(matches!(ask("mail-inbox"), IconLookup::Found(f) if f.is_exact()));
+        assert!(matches!(
+            ask("mail-inbox-symbolic"),
+            IconLookup::Found(f) if f.answered_as() == IconName::new("mail-inbox")
+        ));
+        assert!(matches!(ask("nothing-here"), IconLookup::Missing(_)));
+        assert!(!has_icon("not a name"));
+    }
 }

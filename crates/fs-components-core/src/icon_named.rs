@@ -3,11 +3,15 @@
 //! Pattern: Chain of responsibility — theme (freedesktop Icon Theme Specification, with inheritance), then the
 //! built-in glyph of the same name (`Glyph::from_icon_name`), then the glyph of an unknown file. One place for every
 //! program (ADR 0066); `icon` stays as it was and draws a glyph directly.
+//!
+//! Deprecated path: the functions taking a `&str` and the global choice. The theme is asked through the port [`Icons`]
+//! ([`ChosenIcons`]); the built-in glyph stays the second link until the shipped set has its names.
 
 use std::sync::{Arc, PoisonError, RwLock};
 
 use blinc_layout::div::{Div, div};
 use blinc_layout::svg::svg;
+use fs_components_styles::{IconLookup, IconPicture, IconSize, Icons, MissingIcon, Svg};
 
 use crate::icon::{Glyph, Tone, icon_stroked, tone_colour};
 use crate::icon_theme::IconTheme;
@@ -45,17 +49,40 @@ pub(crate) fn kept_colours(source: &str) -> String {
     }
 }
 
-/// The SVG of `name` in the chosen theme at `px`, if the theme has it as an SVG (a `png` is not drawn here).
-fn from_theme(name: &str, px: f32) -> Option<String> {
-    let theme = chosen()?;
-    // The size of the picture asked for, as the whole pixels the specification matches on.
-    #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
-    let wanted = px.max(1.0).round() as u32;
-    let path = theme.lookup(name, wanted)?;
-    if path.extension()? != "svg" {
-        return None;
+/// Pattern: Adapter — the theme chosen for this process ([`set_icon_theme`]) behind the port [`Icons`]; no choice, no icon.
+pub struct ChosenIcons;
+
+impl Icons for ChosenIcons {
+    fn icon(&self, name: IconName, size: IconSize) -> IconLookup {
+        chosen().map_or_else(
+            || IconLookup::Missing(MissingIcon::new(name)),
+            |theme| theme.icon(name, size),
+        )
     }
-    std::fs::read_to_string(path).ok()
+}
+
+/// The vector picture `set` has for `name` (a `png` is not drawn here).
+#[must_use]
+pub fn vector_of(set: &dyn Icons, name: IconName, px: f32) -> Option<Svg> {
+    match set.icon(name, IconSize::of_layout(px)) {
+        IconLookup::Found(found) => match found.picture() {
+            IconPicture::Vector(picture) => Some(picture.clone()),
+            _ => None,
+        },
+        IconLookup::Missing(_) => None,
+    }
+}
+
+/// `picture` of a set, `px` pixels square: in `tone` where it takes the colour of the text, else in its own colours.
+#[must_use]
+pub fn svg_element(picture: &Svg, px: f32, tone: Tone) -> Div {
+    let drawn = svg(kept_colours(picture.as_str())).size(px, px);
+    let drawn = if picture.takes_text_colour() {
+        drawn.color(tone_colour(tone, None))
+    } else {
+        drawn
+    };
+    div().flex_shrink_0().child(drawn)
 }
 
 /// The icon called `name` (`edit-copy`, `folder`, `text-x-generic` ...), `px` pixels square.
@@ -66,14 +93,11 @@ pub fn icon_named(name: &str, px: f32, tone: Tone) -> Div {
 /// Like [`icon_named`] with a built-in line at least `least` device pixels wide (see [`icon_stroked`]); an icon of the theme
 /// keeps its own drawing. For small symbols on a dark ground, where the style's thin line is too faint.
 pub fn icon_named_stroked(name: &str, px: f32, tone: Tone, least: Option<f32>) -> Div {
-    if let Some(source) = from_theme(name, px) {
-        let wide = svg(kept_colours(&source)).size(px, px);
-        let wide = if source.contains("currentColor") {
-            wide.color(tone_colour(tone, None))
-        } else {
-            wide
-        };
-        return div().flex_shrink_0().child(wide);
+    let themed = IconName::parse(name)
+        .ok()
+        .and_then(|asked| vector_of(&ChosenIcons, asked, px));
+    if let Some(picture) = themed {
+        return svg_element(&picture, px, tone);
     }
     div().flex_shrink_0().child(icon_stroked(
         Glyph::from_icon_name(name).unwrap_or(Glyph::FileUnknown),
@@ -87,7 +111,7 @@ pub fn icon_named_stroked(name: &str, px: f32, tone: Tone, least: Option<f32>) -
 /// word, where no picture is better than the picture of an unknown file.
 #[must_use]
 pub fn known_icon_stroked(name: IconName, px: f32, tone: Tone, least: Option<f32>) -> Option<Div> {
-    let name = name.as_str();
-    let known = from_theme(name, px).is_some() || Glyph::from_icon_name(name).is_some();
-    known.then(|| icon_named_stroked(name, px, tone, least))
+    let known = vector_of(&ChosenIcons, name, px).is_some()
+        || Glyph::from_icon_name(name.as_str()).is_some();
+    known.then(|| icon_named_stroked(name.as_str(), px, tone, least))
 }
