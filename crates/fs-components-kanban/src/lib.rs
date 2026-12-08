@@ -63,7 +63,7 @@ mod wip;
 
 pub use bands::NONE_KEY;
 pub use bench::{BoardBench, ContextHook, HostMenu};
-pub use detail::{DetailContent, DetailFrame};
+pub use detail::{DetailContent, DetailFrame, Fill};
 #[cfg(feature = "form")]
 pub use form::{
     COLUMN_CREATE, COLUMN_LIMIT, COLUMN_RENAME, FormDetail, FormEvents, FormSource, LANE, LIMIT,

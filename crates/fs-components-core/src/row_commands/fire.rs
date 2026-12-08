@@ -89,6 +89,17 @@ impl FireRow {
         )
     }
 
+    /// The line `entry` of the menu of `key` as a control of its own (not out of an opened menu): the same way as a chosen line - the
+    /// host's question first, then the gesture. `origin` is the element the focus goes back to. Without overlays nothing can ask, so
+    /// the gesture fires at once and the host answers.
+    pub fn run_entry(&self, key: &str, origin: &str, entry: &str) {
+        if let Some(flow) = self.flow() {
+            flow.run(key, origin, Some(entry), false);
+        } else if let Err(reason) = self.choose(key, entry) {
+            self.refused(key, &reason);
+        }
+    }
+
     fn flow(&self) -> Option<Flow> {
         self.overlays.as_ref().map(|overlays| Flow {
             write: Arc::clone(&self.write),
