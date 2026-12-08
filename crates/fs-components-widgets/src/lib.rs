@@ -49,6 +49,7 @@ pub mod help;
 pub mod lightbox;
 pub mod message_composer;
 pub mod message_list;
+pub mod named_children;
 pub mod page_title;
 pub mod participant;
 pub mod person_face;

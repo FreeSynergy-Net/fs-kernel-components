@@ -17,4 +17,7 @@ pub const STYLES: &str = r"
 .fs-tab-disabled { cursor: default; }
 .fs-tab-disabled .fs-tab-label { color: var(--text-tertiary); }
 .fs-tabpanel { padding: var(--space-3); }
+.fs-frame-tabs { display: flex; }
+.fs-frame-list { padding: var(--space-1); }
+.fs-frame-panel { display: flex; flex-direction: column; }
 ";
