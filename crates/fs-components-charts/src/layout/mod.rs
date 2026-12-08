@@ -1,23 +1,23 @@
 //! Layout: validated spec and clean data to a [`Scene`](crate::scene::Scene), without a GUI.
 //!
-//! Pattern: none — this file only declares modules and re-exports; `build` lays out a mark with the module of its kind (`bar`, `line`, `point`, `arc`, by `match`); the
+//! Pattern: none — this file only declares modules and re-exports; `build` asks the object of the mark (`crate::marks`), which uses the module of its geometry (`bar`, `line`, `point`, `arc`); the
 //! axes, legend and notes are shared. Every number in the scene can be tested exactly.
 
-mod arc;
-mod axis;
+pub(crate) mod arc;
+pub(crate) mod axis;
 mod axis_items;
-mod bar;
-mod build;
-mod cartesian;
-mod cats;
-mod ctx;
+pub(crate) mod bar;
+pub(crate) mod build;
+pub(crate) mod cartesian;
+pub(crate) mod cats;
+pub(crate) mod ctx;
 pub mod dash;
 pub mod describe;
-mod legend;
-mod line;
-mod measure;
+pub(crate) mod legend;
+pub(crate) mod line;
+pub(crate) mod measure;
 mod notes;
-mod point;
+pub(crate) mod point;
 mod sanitize;
 mod stack;
 

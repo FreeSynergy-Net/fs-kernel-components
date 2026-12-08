@@ -1,6 +1,6 @@
 //! Lines and areas: one path per series, broken where a value is invalid.
 //!
-//! Pattern: none (the layout of two marks; `build` picks it by `match` on the mark kind, there is no trait). Points of a series are joined in order of
+//! Pattern: none (the geometry of two marks; their objects in `crate::marks` say what differs). Points of a series are joined in order of
 //! their x position; a point without a usable x or y ends the path (Vega-Lite's default `invalid`
 //! mode for paths). A series that is one point alone is drawn as a symbol so it does not vanish.
 //! Areas with a colour stack, series 0 on top.
@@ -12,7 +12,7 @@ use super::ctx::{Ctx, dash_of, shape_of};
 use super::dash;
 use super::stack::{Entry, stack};
 use crate::scene::{Dash, Item, Paint, Scene, Shape};
-use crate::spec::{Channel, MarkKind, StackMode};
+use crate::spec::{Channel, StackMode};
 
 const LINE_WIDTH: f32 = 2.0;
 const DOT: f32 = 3.0;
@@ -34,13 +34,13 @@ struct Pt {
 /// The lines or areas of a chart, in data space.
 pub struct Lines {
     edges: Vec<Option<Edges>>,
-    kind: MarkKind,
+    filled: bool,
+    lone_point_marker: bool,
 }
 
 impl Lines {
-    /// Stack the data for an area; a line keeps its values.
-    pub fn new(c: &Ctx<'_>) -> Self {
-        let kind = c.spec.mark.kind;
+    /// Stack the data of a filled path; a line keeps its values. With `lone_point_marker` a path of one point is a symbol.
+    pub fn new(c: &Ctx<'_>, filled: bool, lone_point_marker: bool) -> Self {
         let mode = c
             .spec
             .encoding
@@ -62,7 +62,7 @@ impl Lines {
             at.push(i);
         }
         let mut edges = vec![None; c.data.data.len()];
-        if kind == MarkKind::Area {
+        if filled {
             for (span, &i) in stack(&entries, mode, false).iter().zip(&at) {
                 let up = span[1] > 0.0 || span[0] == 0.0;
                 edges[i] = Some(if up {
@@ -85,12 +85,16 @@ impl Lines {
                 });
             }
         }
-        Self { edges, kind }
+        Self {
+            edges,
+            filled,
+            lone_point_marker,
+        }
     }
 
     /// The range of the y axis: the values, and zero as well for an area.
     pub fn range(&self) -> Option<(f64, f64)> {
-        let area = self.kind == MarkKind::Area;
+        let area = self.filled;
         let mut range: Option<(f64, f64)> = None;
         for e in self.edges.iter().flatten() {
             let (lo, hi) = if area {
@@ -142,9 +146,9 @@ impl Lines {
         let merged = decimate(run, c.max_marks / c.series.len().max(1), out);
         let paint = Paint::Series(s);
         let top: Vec<[f32; 2]> = run.iter().map(|p| p.top).collect();
-        if self.kind == MarkKind::Area && merged {
+        if self.filled && merged {
             strips(run, paint, out);
-        } else if self.kind == MarkKind::Area {
+        } else if self.filled {
             area(run, paint, out);
         } else if top.len() > 1 {
             let dash = if c.multi() { dash_of(s) } else { Dash::Solid };
@@ -156,7 +160,7 @@ impl Lines {
                 });
             }
         }
-        if c.spec.mark.point || (top.len() == 1 && self.kind == MarkKind::Line) {
+        if c.spec.mark.point || (top.len() == 1 && self.lone_point_marker) {
             let shape = if c.multi() {
                 shape_of(s)
             } else {

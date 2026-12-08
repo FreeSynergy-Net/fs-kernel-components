@@ -6,40 +6,7 @@ use serde_json::{Map, Value};
 
 use super::aggregate::Aggregate;
 use super::encode::Channel;
-
-/// The mark kinds of the subset (provisional).
-#[non_exhaustive]
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum MarkKind {
-    /// Rectangles from a baseline.
-    Bar,
-    /// A line through points in order.
-    Line,
-    /// The area between a line and the baseline.
-    Area,
-    /// A symbol at each datum.
-    Point,
-    /// A circle sector (pie, donut).
-    Arc,
-}
-
-impl MarkKind {
-    /// The name Vega-Lite uses.
-    pub fn name(self) -> &'static str {
-        match self {
-            Self::Bar => "bar",
-            Self::Line => "line",
-            Self::Area => "area",
-            Self::Point => "point",
-            Self::Arc => "arc",
-        }
-    }
-
-    /// Line and area connect their data, so an invalid value breaks the path.
-    pub fn is_path(self) -> bool {
-        matches!(self, Self::Line | Self::Area)
-    }
-}
+use crate::marks::MarkKind;
 
 /// A mark with its few properties.
 #[non_exhaustive]
