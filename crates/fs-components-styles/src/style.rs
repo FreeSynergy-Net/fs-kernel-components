@@ -4,6 +4,7 @@
 //! value object. Why: a frontend names a style, the views read it; a later style (5 to 10 are
 //! planned, the FreeSynergy style among them) is one more entry, not a change to any view.
 
+use crate::builtin_style::{self, BUILTINS, COUNT};
 use crate::effects::{Effects, Surface};
 use crate::icons::IconSet;
 use crate::tokens::{Heights, Palette, Radii, Spacing, Type};
@@ -25,24 +26,20 @@ pub enum StyleId {
 }
 
 impl StyleId {
-    /// All styles in a fixed order.
-    pub const ALL: [StyleId; 5] = [
-        StyleId::Admin,
-        StyleId::Simple,
-        StyleId::Apple,
-        StyleId::Windows,
-        StyleId::Craft,
-    ];
-
-    /// Stable name for settings files and tests.
-    pub const fn name(self) -> &'static str {
-        match self {
-            StyleId::Admin => "admin",
-            StyleId::Simple => "simple",
-            StyleId::Apple => "apple",
-            StyleId::Windows => "windows",
-            StyleId::Craft => "craft",
+    /// All styles in a fixed order, that of the registry of the built-in styles.
+    pub const ALL: [StyleId; COUNT] = {
+        let mut all = [StyleId::Admin; COUNT];
+        let mut i = 0;
+        while i < COUNT {
+            all[i] = BUILTINS[i].id;
+            i += 1;
         }
+        all
+    };
+
+    /// Stable name for settings files and tests: the `id` of the style's descriptor (`themes/<name>/theme.toml`).
+    pub fn name(self) -> &'static str {
+        builtin_style::name(self)
     }
 
     /// The id with this name.
@@ -187,23 +184,5 @@ impl StyleCatalog for Builtin {
 /// # Panics
 /// When the built-in theme file `themes/admin.css` does not read (a test keeps it readable).
 pub fn style(id: StyleId) -> &'static Style {
-    use std::sync::OnceLock;
-    static ALL: OnceLock<[Style; 5]> = OnceLock::new();
-    let all = ALL.get_or_init(|| {
-        [
-            crate::theme_css::read_from(&crate::theme_builtin::builtin_registry(), "admin", None)
-                .expect("the built-in theme file admin.css reads"),
-            crate::styles::simple::build(),
-            crate::styles::apple::build(),
-            crate::styles::windows::build(),
-            crate::styles::craft::build(),
-        ]
-    });
-    match id {
-        StyleId::Admin => &all[0],
-        StyleId::Simple => &all[1],
-        StyleId::Apple => &all[2],
-        StyleId::Windows => &all[3],
-        StyleId::Craft => &all[4],
-    }
+    builtin_style::built(id)
 }

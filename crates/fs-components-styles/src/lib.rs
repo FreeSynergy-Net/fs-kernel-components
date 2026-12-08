@@ -20,6 +20,7 @@
     clippy::cast_possible_truncation
 )]
 
+mod builtin_style;
 mod chosen;
 pub mod color;
 pub mod content_colour;
