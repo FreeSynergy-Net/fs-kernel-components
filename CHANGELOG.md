@@ -6,6 +6,7 @@ Version = tag.
 
 ## 0.6.0
 
+- `table` of the form `rows` no longer keeps a closed panel alive: the redraw closure holds the context and the records weakly (found by the forms tests; written with AI help).
 **Breaking:** `SettingsStore::program_rules` is a new method without a default (every store and wrapper answers it); writes go through `Writable`, tidy the value and refuse a scope naming another program; `Declaration.kind` is `DeclaredKind` and `Declaration.floor` is private; `OwnerKind` is no enum any more (`OwnerKind::all()`); `StyleId::name` is no `const fn`; the root of theme owners is `themes/styles/`.
 
 - **fs-settings: a setting's kind is a value kind (SN-2, breaking):** `Declaration.kind` is `DeclaredKind`, a fs-types `ValueKind` with the limits of the declaration (one object per kind); `Kind`/`Value` stay as a facade with `From` both ways. New `Declaration.floor` and the file field `by-nature = "global"`; any other value is refused. `fs.shell.frontend` is declared in `crates/fs-settings/catalog/settings.toml`. Written with the help of Claude (Anthropic).
