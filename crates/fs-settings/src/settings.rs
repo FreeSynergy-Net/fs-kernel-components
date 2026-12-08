@@ -4,7 +4,7 @@
 //! key once. Own saves refresh at once; changes by other programs (or by hand in a file) arrive when the shell calls
 //! `refresh` on its timer (draft O7: every 1 s by default, changeable). No restart, ever.
 //!
-//! Pattern: Facade (over store, system source, catalog and [`resolve`]) + Observer ([`OnChange`]). Observers are called
+//! Pattern: Facade (over store, system source, catalog and [`Stack`]) + Observer ([`OnChange`]). Observers are called
 //! outside the lock, after the new state is in place: an observer that calls `get` sees the new value.
 
 use std::collections::BTreeMap;
@@ -14,13 +14,13 @@ use fs_types::coded::Coded;
 
 use crate::codes::{SettingCode, keys};
 use crate::declare::{Catalog, Place};
-use crate::layer::{Layer, Scope, Target};
+use crate::layer::{Layer, Scope};
 use crate::names::{ProgramName, SettingKey};
 use crate::profile::ProfileSet;
 use crate::profile_name::ProfileRef;
-use crate::resolve::{Effective, Sources, resolve};
+use crate::resolve::{Effective, Sources};
+use crate::stack::Stack;
 use crate::store::{SettingsStore, Snapshot, Stamp, SystemSource};
-use crate::value::Value;
 
 /// One key whose effective value (or its layer or lock) changed.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -54,6 +54,8 @@ pub struct Settings {
     system: Arc<dyn SystemSource>,
     state: Mutex<State>,
     observers: Mutex<Vec<Arc<dyn OnChange>>>,
+    /// What ties a [`crate::Writable`] to the handle that granted it.
+    pub(crate) seal: Arc<()>,
 }
 
 impl Settings {
@@ -72,6 +74,7 @@ impl Settings {
             system,
             state: Mutex::default(),
             observers: Mutex::default(),
+            seal: Arc::default(),
         };
         let _first = s.refresh();
         s
@@ -164,53 +167,9 @@ impl Settings {
         changes
     }
 
-    /// Saves `value` (`None` = reset: follow the layer below) for `key` with one of the two buttons, into the ACTIVE
-    /// profile (base or named).
-    ///
-    /// # Errors
-    /// `not-declared`; `locked` (with the admin's `reason`); the kind's own code when `value` does not fit; the store's
-    /// `write-failed`/`no-folder`. Nothing changed then.
-    pub fn save(
-        &self,
-        key: &SettingKey,
-        value: Option<&Value>,
-        target: Target,
-    ) -> Result<Vec<Change>, Coded<SettingCode>> {
-        let d = self.catalog.get(key).ok_or_else(|| {
-            Coded::new(SettingCode::NotDeclared).with_text(keys::KEY, key.as_str())
-        })?;
-        // the lock is read FRESH from the store: the admin may have locked since the last refresh (review N3)
-        if let Some(lock) = self.store.instance().locks.get(key).cloned() {
-            return Err(Coded::new(SettingCode::Locked)
-                .with_text(keys::KEY, key.as_str())
-                .with_text(keys::REASON, lock.reason)
-                .with_text(keys::BY, lock.locked_by));
-        }
-        let id = active_id(&self.store.index().0);
-        let layer = match (target, id) {
-            (Target::ThisProgram, 0) => Layer::Program,
-            (Target::AllPrograms, 0) => Layer::Person,
-            (Target::ThisProgram, _) => Layer::NamedProgram,
-            (Target::AllPrograms, _) => Layer::NamedPerson,
-        };
-        let raw = match value {
-            Some(v) => Some(d.kind.read(key, layer, &v.to_raw())?.to_raw()),
-            None => None,
-        };
-        let own = Scope::Program(self.program.clone());
-        match target {
-            Target::ThisProgram => self.store.write(&own, d.place, id, key, raw.as_ref())?,
-            Target::AllPrograms => {
-                self.store
-                    .write(&Scope::General, d.place, id, key, raw.as_ref())?;
-                self.store.write(&own, d.place, id, key, None)?;
-            }
-        }
-        Ok(self.refresh())
-    }
-
     fn read_all(&self) -> (BTreeMap<SettingKey, Effective>, Vec<Coded<SettingCode>>) {
         let instance = self.store.instance();
+        let rules = self.store.program_rules();
         let (index, mut problems) = self.store.index();
         // a store that serves only the defaults says why, here too: never silent
         if let crate::store::Health::Defaults(why) = self.store.health() {
@@ -254,8 +213,8 @@ impl Settings {
                 program,
                 named,
             };
-            let (e, p) = resolve(d, sources);
-            problems.extend(p);
+            let (e, p) = Stack::new(sources, &rules).effective(d);
+            problems.extend(p.iter().cloned());
             effective.insert(d.key.clone(), e);
         }
         (effective, problems)

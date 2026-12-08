@@ -63,6 +63,10 @@ impl SettingsStore for Faulty {
         self.inner.health()
     }
 
+    fn program_rules(&self) -> crate::program_rules::ProgramRules {
+        self.inner.program_rules()
+    }
+
     fn instance(&self) -> Instance {
         let mut i = self.inner.instance();
         if self.is(StoreFault::LockDropped) {

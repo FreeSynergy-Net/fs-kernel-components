@@ -16,7 +16,7 @@ use crate::codes::{SettingCode, keys};
 use crate::layer::Layer;
 use crate::names::SettingKey;
 use crate::setting_kinds::{
-    FlagKind, LanguageKind, LineKind, ListedKind, RangedKind, SettingKind, ZoneKind,
+    FlagKind, LanguageKind, LineKind, ListedKind, Misfit, RangedKind, SettingKind, ZoneKind,
 };
 use crate::value::{Kind, Raw, Value};
 
@@ -25,7 +25,7 @@ use crate::value::{Kind, Raw, Value};
 pub struct DeclaredKind(Arc<dyn SettingKind>);
 
 /// The leaf of a basic type of [`crate::setting_kinds`].
-fn leaf(basic: BasicType) -> &'static BasicKind {
+pub(crate) fn leaf(basic: BasicType) -> &'static BasicKind {
     BasicKind::of(basic).expect("fs-types has a leaf for every basic type but `unknown`")
 }
 
@@ -63,6 +63,12 @@ impl DeclaredKind {
         self.0.narrow(&value.to_raw()).is_ok_and(|v| &v == value)
     }
 
+    /// What a NEW write of `written` stores: tidied by the rules of the basic type, then read back by the same rule
+    /// [`Self::read`] uses, so nothing is written that would not be read.
+    pub(crate) fn settle(&self, written: &Written) -> Result<Raw, Misfit> {
+        self.0.settle(written.as_str())
+    }
+
     /// The primitive form of `text` (a profile record holds text). Whether it fits the limits says [`Self::read`].
     pub(crate) fn raw_of_text(&self, text: &str) -> Option<Raw> {
         self.0.primitive(text)
@@ -82,12 +88,11 @@ impl ValueKind for DeclaredKind {
         &[]
     }
 
+    /// The same answer as a write ([`DeclaredKind::settle`]). One limit of fs-types: it has no canonical form for the
+    /// empty line, so that one value, which a write accepts, answers `Empty` here.
     fn check(&self, written: &Written) -> Result<Canonical, TypeProblem> {
-        let canonical = leaf(self.0.canonical_by()).check(written)?;
-        let raw = self.0.primitive(canonical.as_str());
-        let raw = raw.ok_or(TypeProblem::Character)?;
-        self.0.narrow(&raw).map_err(|misfit| misfit.problem)?;
-        Ok(canonical)
+        let raw = self.settle(written).map_err(|misfit| misfit.problem)?;
+        leaf(self.0.canonical_by()).check(&raw.written())
     }
 }
 

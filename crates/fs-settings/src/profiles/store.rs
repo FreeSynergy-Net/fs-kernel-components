@@ -89,6 +89,12 @@ impl ProfileStore {
         Ok(Known { subject, shipped })
     }
 
+    /// Whether `name` is a shipped one of `subject`: the question of [`crate::ShippedReadOnly`], answered by the same
+    /// [`Known::ships`] every write asks.
+    pub(crate) async fn ships(&self, subject: &str, name: &str) -> Result<bool, Refusal> {
+        Ok(self.known(subject).await?.ships(name))
+    }
+
     /// The profiles of `subject`: shipped beside stored, and what is left out.
     ///
     /// # Errors

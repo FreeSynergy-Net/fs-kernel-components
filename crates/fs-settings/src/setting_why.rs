@@ -1,9 +1,13 @@
-//! The reasons of the write rules: their codes, their problem kinds and the one type they travel in (SN-1).
+//! The reasons of the write rules: their codes, their problem kinds and the one type they travel in.
 //!
 //! Pattern: Adapter ([`SettingWhy`]) + Value Object (codes and kinds as data).
 
 use fs_kernel_decision::{ProblemKind, ReasonCode, Status, Why};
 use fs_kernel_registry::Keyed;
+use fs_types::coded::Coded;
+
+use crate::codes::{SettingCode, keys};
+use crate::names::SettingKey;
 
 /// `settings.locked`
 pub(crate) const LOCKED: ReasonCode = ReasonCode::fixed("settings.locked");
@@ -48,29 +52,55 @@ pub(crate) static INVALID: SettingProblem = SettingProblem {
 /// Pattern: Adapter – the reason of any write rule behind one type, so rules with different reasons can be chained
 /// and a new rule needs no change here.
 #[derive(Debug)]
-pub struct SettingWhy(Box<dyn Why>);
+pub struct SettingWhy {
+    reason: Box<dyn Why>,
+    /// What the old save paths answer; `None` for a reason this crate does not know.
+    refusal: Option<Coded<SettingCode>>,
+}
+
+/// Pattern: Adapter – a reason of this crate also as the code of the old save paths.
+pub(crate) trait Refusing: Why {
+    /// The refusal of a write of `key`.
+    fn refusal(&self, key: &SettingKey) -> Coded<SettingCode>;
+}
 
 impl SettingWhy {
     /// `reason` behind the one type.
     #[must_use]
     pub fn new<N: Why + 'static>(reason: N) -> Self {
-        Self(Box::new(reason))
+        Self {
+            reason: Box::new(reason),
+            refusal: None,
+        }
+    }
+
+    /// `reason` about `key`, keeping its code for the old save paths.
+    pub(crate) fn about<N: Refusing + 'static>(reason: N, key: &SettingKey) -> Self {
+        Self {
+            refusal: Some(reason.refusal(key)),
+            reason: Box::new(reason),
+        }
+    }
+
+    /// The code of the old save paths; `no-right` when the reason has none (fail closed).
+    pub(crate) fn refusal(&self, key: &SettingKey) -> Coded<SettingCode> {
+        self.refusal.clone().unwrap_or_else(|| NoRight.refusal(key))
     }
 
     /// The reason itself.
     #[must_use]
     pub fn why(&self) -> &dyn Why {
-        self.0.as_ref()
+        self.reason.as_ref()
     }
 }
 
 impl Why for SettingWhy {
     fn kind(&self) -> &'static dyn ProblemKind {
-        self.0.kind()
+        self.reason.kind()
     }
 
     fn code(&self) -> ReasonCode {
-        self.0.code()
+        self.reason.code()
     }
 }
 
@@ -85,5 +115,11 @@ impl Why for NoRight {
 
     fn code(&self) -> ReasonCode {
         NO_RIGHT
+    }
+}
+
+impl Refusing for NoRight {
+    fn refusal(&self, key: &SettingKey) -> Coded<SettingCode> {
+        Coded::new(SettingCode::NoRight).with_text(keys::KEY, key.as_str())
     }
 }

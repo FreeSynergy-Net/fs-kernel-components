@@ -26,8 +26,12 @@
 //!   `can_lock` (see [`GrantedLockRights`]).
 //! - Every value is a default the person may change; nothing here is a fixed state.
 //!
+//! - A write takes the permission object [`Writable`], made only by [`Surface::writable`]: the lock ([`LockHolds`]), the
+//!   program rule ([`ProgramMayOverride`]) and the value kind ([`FitsKind`]) have all said yes. The old `save` asks the
+//!   same chain.
+//!
 //! Pattern: Strategy ([`SettingsStore`], [`SystemSource`], [`OnChange`]) + Observer (live changes) + Value objects (keys, values,
-//! codes) + pure function [`resolve`] (the order of the layers in one place).
+//! codes) + Specification (the write rules) + Value Object that owns its walk ([`Stack`], the order of the layers).
 
 #![deny(missing_docs)]
 #![warn(clippy::pedantic)]

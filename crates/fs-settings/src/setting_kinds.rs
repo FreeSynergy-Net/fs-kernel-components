@@ -2,9 +2,11 @@
 //!
 //! Pattern: Strategy – every kind is one [`SettingKind`] object over a basic type of fs-types; none has a case for another.
 
+use fs_types::value_kind::{ValueKind, Written};
 use fs_types::{BasicType, BasicValue, Language, TimeZoneName, TypeProblem};
 
 use crate::codes::SettingCode;
+use crate::declared_kind::leaf;
 use crate::value::{Kind, Raw, Value};
 
 /// Why a stored primitive is no value of a kind: the settings code and the problem of the value kind.
@@ -46,6 +48,17 @@ pub(crate) trait SettingKind: std::fmt::Debug + Send + Sync {
     /// The words one of which the value must be; `None` for a kind that is no list.
     fn choices(&self) -> Option<&[String]> {
         None
+    }
+
+    /// What a new write of `typed` stores: the leaf tidies it (`yes` is `true`, `DE-at` is `de-AT`), `narrow` decides.
+    fn settle(&self, typed: &str) -> Result<Raw, Misfit> {
+        let tidy = leaf(self.canonical_by())
+            .check(&Written::new(typed))
+            .map_err(|problem| Misfit::new(SettingCode::WrongType, problem))?;
+        let raw = self
+            .primitive(tidy.as_str())
+            .ok_or_else(Misfit::wrong_type)?;
+        self.narrow(&raw).map(|value| value.to_raw())
     }
 
     /// The old shape (facade until the callers of [`Kind`] are gone).
@@ -128,6 +141,12 @@ impl SettingKind for ListedKind {
         BasicType::Text
     }
 
+    // a key is compared exactly as written: nothing is trimmed or normalised
+    fn settle(&self, typed: &str) -> Result<Raw, Misfit> {
+        self.narrow(&Raw::Str(typed.to_owned()))
+            .map(|value| value.to_raw())
+    }
+
     fn narrow(&self, raw: &Raw) -> Result<Value, Misfit> {
         match raw {
             Raw::Str(s) if self.keys.contains(s) => Ok(Value::Choice(s.clone())),
@@ -205,6 +224,21 @@ pub(crate) struct LineKind {
 impl SettingKind for LineKind {
     fn basic(&self) -> BasicType {
         BasicType::Text
+    }
+
+    // never stricter than the read on emptiness or length; control characters are refused on new writes
+    fn settle(&self, typed: &str) -> Result<Raw, Misfit> {
+        let tidy = leaf(BasicType::Text).check(&Written::new(typed));
+        let line = match &tidy {
+            Ok(canonical) => canonical.as_str(),
+            // empty or blank stays as written
+            Err(TypeProblem::Empty) if !typed.chars().any(char::is_control) => typed,
+            // the leaf has a cap of its own; the declared limit decides
+            Err(TypeProblem::TooLong) => typed.trim(),
+            Err(problem) => return Err(Misfit::new(SettingCode::WrongType, *problem)),
+        };
+        self.narrow(&Raw::Str(line.to_owned()))
+            .map(|value| value.to_raw())
     }
 
     fn narrow(&self, raw: &Raw) -> Result<Value, Misfit> {

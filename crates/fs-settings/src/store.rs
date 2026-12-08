@@ -16,6 +16,7 @@ use crate::lock::Lock;
 use crate::names::SettingKey;
 use crate::profile::ProfileSet;
 use crate::profile_name::ProfileCode;
+use crate::program_rules::ProgramRules;
 use crate::value::Raw;
 
 /// A mark that changes whenever what a source holds may have changed. Equal stamps = nothing to read again.
@@ -65,6 +66,13 @@ pub trait SettingsStore: Send + Sync {
 
     /// The instance layer. Read only for programs.
     fn instance(&self) -> Instance;
+
+    /// The person's answers whether programs may change a key (data; [`Self::stamp`] changes with them). A store that
+    /// keeps none yet answers the empty set: only the floors of the declarations hold then. A store that DOES keep them,
+    /// and every wrapper of one, must answer them here.
+    fn program_rules(&self) -> ProgramRules {
+        ProgramRules::default()
+    }
 
     /// The values of `scope` at `place` in the profile with id `profile` (0 = base; a named profile's id from the
     /// index, never reused, so a deleted profile's values in other programs' files never come back).

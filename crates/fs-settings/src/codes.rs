@@ -83,6 +83,8 @@ pub enum SettingCode {
     CatalogClash,
     /// Not a time zone name of the tz database (parameters `key`, `layer`).
     BadZone,
+    /// A program wanted to change a key that is changed globally only (parameter `key`).
+    GlobalOnly,
 }
 
 impl ErrorCode for SettingCode {
@@ -122,6 +124,7 @@ impl ErrorCode for SettingCode {
         Self::CatalogInvalid,
         Self::CatalogClash,
         Self::BadZone,
+        Self::GlobalOnly,
     ];
 
     fn as_str(self) -> &'static str {
@@ -160,6 +163,7 @@ impl ErrorCode for SettingCode {
             Self::CatalogInvalid => "catalog-invalid",
             Self::CatalogClash => "catalog-clash",
             Self::BadZone => "bad-zone",
+            Self::GlobalOnly => "global-only",
         }
     }
 }

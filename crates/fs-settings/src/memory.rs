@@ -17,6 +17,7 @@ use crate::layer::Scope;
 use crate::lock::refuse_locked;
 use crate::names::SettingKey;
 use crate::profile::ProfileSet;
+use crate::program_rules::ProgramRules;
 use crate::store::{Health, IndexFn, Instance, SettingsStore, Snapshot, Stamp};
 use crate::value::Raw;
 
@@ -69,6 +70,7 @@ pub(crate) struct Inner {
     pub(crate) index: ProfileSet<u64>,
     pub(crate) log: Vec<InstanceLogEntry>,
     pub(crate) lax: Lax,
+    pub(crate) program_rules: ProgramRules,
 }
 
 /// The store in memory. `clone()` gives a second handle on the SAME content (a second program on the same device).
@@ -86,6 +88,14 @@ impl MemoryStore {
     #[must_use]
     pub fn new() -> Self {
         Self::default()
+    }
+
+    /// Sets the person's program rules, as the rows of a real store would hold them.
+    pub fn set_program_rules(&self, rules: ProgramRules) {
+        self.with(|i| {
+            i.program_rules = rules;
+            i.stamp += 1;
+        });
     }
 
     /// Switches one wrong behaviour on (the bench only).
@@ -107,6 +117,10 @@ impl SettingsStore for MemoryStore {
 
     fn health(&self) -> Health {
         Health::Ok
+    }
+
+    fn program_rules(&self) -> ProgramRules {
+        self.with(|i| i.program_rules.clone())
     }
 
     fn instance(&self) -> Instance {

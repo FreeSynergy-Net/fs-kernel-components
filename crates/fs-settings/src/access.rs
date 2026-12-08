@@ -55,10 +55,10 @@ pub enum Actor {
 
 /// The settings of one program as one actor sees them.
 pub struct Surface<'a> {
-    settings: &'a Settings,
+    pub(crate) settings: &'a Settings,
     actor: Actor,
     /// Fixed by the constructor: whether this view may write at all.
-    writes: bool,
+    pub(crate) writes: bool,
 }
 
 impl<'a> Surface<'a> {
@@ -112,7 +112,7 @@ impl<'a> Surface<'a> {
         self.actor != Actor::Person
     }
 
-    fn shows(&self, d: &Declaration) -> bool {
+    pub(crate) fn shows(&self, d: &Declaration) -> bool {
         !self.restricted() || !d.human_only
     }
 
@@ -125,7 +125,7 @@ impl<'a> Surface<'a> {
                 .any(|d| d.human_only && d.key.as_str() == key)
     }
 
-    fn not_found(key: &SettingKey) -> Coded<SettingCode> {
+    pub(crate) fn not_found(key: &SettingKey) -> Coded<SettingCode> {
         Coded::new(SettingCode::NotDeclared).with_text(keys::KEY, key.as_str())
     }
 
