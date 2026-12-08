@@ -15,7 +15,7 @@ fn a_folder_with_an_index_is_a_sound_set() {
         origin: Origin::User,
     }]);
     assert_eq!(source.names(ThemeKind::Sound), ["soft"]);
-    assert!(source.names(ThemeKind::Style).is_empty());
+    assert_eq!(source.names(ThemeKind::Style), [] as [String; 0]);
     assert!(source.load(ThemeKind::Sound, "soft").is_ok());
     assert!(source.load(ThemeKind::Sound, "half").is_err());
     assert!(source.load(ThemeKind::Sound, "../soft").is_err());
