@@ -4,6 +4,8 @@ Version = tag.
 
 ## Unreleased
 
+- **profile-records, gate fix, `fs-settings` (feature `conformance`):** the suite builds no connection context any more; `ProfileRecordsFixture::person` supplies it and `RecordsBench::new` takes it (the gate `doors` lets only a connection owner build one). Written with AI help (Claude Sonnet 5.5, worker).
+- Auf Deutsch (profile-records, gate fix): Die Pruefsuite baut den Kontext der Person nicht mehr selbst; der Pruefling liefert ihn. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 - **profile-records, review fix, `fs-settings`:** `ProfileRecords::set_lock` refuses a blank reason with `bad-arguments` (400), and `MemoryRecords` does so too (before, it kept it; `ProfileStore::lock` refused it already). The suite also checks that a `put` after a `remove` keeps the removed content as earlier, and that a node with `hidden`/`more` is kept whole or refused without a change. Written with AI help (Claude Sonnet 5.5, worker).
 - Auf Deutsch (profile-records, review fix): Eine leere Begruendung fuer eine Sperre wird auch von der Ablage abgelehnt; die Pruefsuite deckt zwei weitere Faelle ab. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 - **profile-records (branch `unreviewed/profile-records-suite`), `fs-settings`, additive, behind the feature `conformance`:** NEW conformance suite `profile-records` for every `ProfileRecords` (7 rules of plain keeping, 3 rules that a shipped profile is never written, always wins and is never brought back through a `ProfileStore`): `suite::ProfileRecordsSuite`, fixture `suite::ProfileRecordsFixture`, reference provider `suite::RecordsBench` over `MemoryRecords`, `suite::records_bench_mutants`. Written with AI help (Claude Sonnet 5.5, worker).
