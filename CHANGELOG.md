@@ -4,6 +4,8 @@ Version = tag.
 
 ## Unreleased
 
+- **mini-month-height (branch `unreviewed/mini-month-height`), `fs-components-calendar-grid`, fix:** the small month (variant `compact`) keeps the natural height of its week rows in a tall side bar instead of spreading them over the whole height. Written with AI help (Claude Sonnet 5.5, worker).
+- Auf Deutsch (mini-month-height): Der kleine Monat in einer Seitenleiste behaelt seine natuerliche Hoehe. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 - **contract 0.15.0, additive:** the blocks `grid`, `table` and `tree` accept the commands `activate` and `menu` (MT-2); the block contract goes from 0.14.0 to 0.15.0, and `CONTRACT_VERSION` with it. Written with AI help (Claude Sonnet 5.5, worker).
 - Auf Deutsch (Vertrag 0.15.0): `grid`, `table` und `tree` nehmen die Befehle `activate` und `menu`; der Bausteinvertrag ist jetzt 0.15.0. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 - **profile-records, gate fix, `fs-settings` (feature `conformance`):** the suite builds no connection context any more; `ProfileRecordsFixture::person` supplies it and `RecordsBench::new` takes it (the gate `doors` lets only a connection owner build one). Written with AI help (Claude Sonnet 5.5, worker).
