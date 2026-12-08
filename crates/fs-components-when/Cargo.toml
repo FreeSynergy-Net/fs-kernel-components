@@ -15,3 +15,9 @@ fs-components-widgets = { path = "../fs-components-widgets", version = "0.6.2" }
 fs-components-words = { path = "../fs-components-words", version = "0.6.2" }
 fs-components-primitives = { path = "../fs-components-primitives", version = "0.6.2" }
 fs-components-mf2 = { path = "../fs-components-mf2", version = "0.6.2" }
+# The component base (CV-3): the 2D family traits and the shared draft and states.
+fs-components-core = { path = "../fs-components-core", version = "0.6.2" }
+fs-components-form = { path = "../fs-components-form", version = "0.6.2" }
+
+[dev-dependencies]
+fs-components-styles = { path = "../fs-components-styles", version = "0.6.2" }
