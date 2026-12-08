@@ -4,6 +4,8 @@ Version = tag.
 
 ## Unreleased
 
+- **contract 0.15.0, additive:** the blocks `grid`, `table` and `tree` accept the commands `activate` and `menu` (MT-2); the block contract goes from 0.14.0 to 0.15.0, and `CONTRACT_VERSION` with it. Written with AI help (Claude Sonnet 5.5, worker).
+- Auf Deutsch (Vertrag 0.15.0): `grid`, `table` und `tree` nehmen die Befehle `activate` und `menu`; der Bausteinvertrag ist jetzt 0.15.0. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 - **profile-records, gate fix, `fs-settings` (feature `conformance`):** the suite builds no connection context any more; `ProfileRecordsFixture::person` supplies it and `RecordsBench::new` takes it (the gate `doors` lets only a connection owner build one). Written with AI help (Claude Sonnet 5.5, worker).
 - Auf Deutsch (profile-records, gate fix): Die Pruefsuite baut den Kontext der Person nicht mehr selbst; der Pruefling liefert ihn. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 - **profile-records, review fix, `fs-settings`:** `ProfileRecords::set_lock` refuses a blank reason with `bad-arguments` (400), and `MemoryRecords` does so too (before, it kept it; `ProfileStore::lock` refused it already). The suite also checks that a `put` after a `remove` keeps the removed content as earlier, and that a node with `hidden`/`more` is kept whole or refused without a change. Written with AI help (Claude Sonnet 5.5, worker).
