@@ -6,7 +6,7 @@
 
 use std::fmt::Write as _;
 
-use fs_components_styles::StyleId;
+use fs_components_styles::{StyleId, current_look, style};
 
 use super::Look;
 
@@ -23,9 +23,12 @@ pub(super) fn area_class(look: &Look) -> String {
 /// (`fs_components_widgets::styles()`), or the text of a many-line field has Blinc's colour, not the style's.
 pub fn area_styles() -> String {
     let mut css = String::new();
-    for id in StyleId::ALL {
+    // the built-in styles, and the theme in use when it is not one of them
+    let current = current_look();
+    let theme = (current.name != current.id.name()).then_some(current);
+    for each in StyleId::ALL.map(style).into_iter().chain(theme) {
         for dark in [false, true] {
-            let look = Look::new(id, dark);
+            let look = Look::of(each, dark);
             let (pal, class) = (look.palette(), area_class(&look));
             let _ = write!(
                 css,

@@ -37,7 +37,7 @@ impl BlincFormView for View {
 /// The groups of `input`, in the look, words and language of the window.
 fn groups(input: &FormInput, ctx: &DrawCtx) -> FieldGroups {
     let say = Arc::clone(&ctx.say);
-    let looks = Look::new(ctx.look.0, ctx.look.1);
+    let looks = Look::of(ctx.style, ctx.look.1);
     let env = Env::new(looks)
         .say(Arc::new(move |key: &str| say(key)))
         .unsupported_words(Labels::for_locale(&ctx.locale));

@@ -161,10 +161,12 @@ pub fn picture_scheme(render: Option<&str>, color: Option<&str>) -> blinc_theme:
 fn init_runtime(css: &str) {
     // `FS_RENDER_SCHEME=dark` draws with the dark scheme, to look at both without a window; the `--picture` mode
     // of a program is told the scheme with `FS_COLOR_SCHEME` (as its window is), which counts here too.
-    let scheme = picture_scheme(
-        std::env::var("FS_RENDER_SCHEME").ok().as_deref(),
-        std::env::var("FS_COLOR_SCHEME").ok().as_deref(),
-    );
+    let scheme = crate::chosen_color_scheme().unwrap_or_else(|| {
+        picture_scheme(
+            std::env::var("FS_RENDER_SCHEME").ok().as_deref(),
+            std::env::var("FS_COLOR_SCHEME").ok().as_deref(),
+        )
+    });
     blinc_theme::ThemeState::init(bundle(css), scheme);
     // What the window runner installs: the notifier that tells stateful areas which signals changed.
     blinc_core::reactive::set_stateful_deps_notifier(|ids| {

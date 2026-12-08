@@ -46,6 +46,11 @@ impl FolderSource {
         Self { bases }
     }
 
+    /// The directories searched, in order.
+    pub(crate) fn bases(&self) -> &[Base] {
+        &self.bases
+    }
+
     /// The base directories of the Sound Theme Specification: `$XDG_DATA_HOME/sounds` (default `~/.local/share/sounds`, user), then
     /// `$XDG_DATA_DIRS/sounds` (default `/usr/local/share:/usr/share`, system).
     #[must_use]

@@ -28,6 +28,11 @@ impl Look {
         }
     }
 
+    /// Any style, a theme read from a file included, light or dark.
+    pub fn of(style: &'static Style, dark: bool) -> Self {
+        Self { style, dark }
+    }
+
     /// The colours in use.
     pub fn palette(&self) -> &Palette {
         self.style.palette(self.dark)

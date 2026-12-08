@@ -12,7 +12,7 @@ use blinc_theme::ThemeBundle;
 /// When the program chose a style with [`crate::use_style`], the bundle is that style's (window and picture alike).
 pub fn bundle(css: &str) -> ThemeBundle {
     match crate::chosen_style() {
-        Some(id) => crate::style_bundle(id, css),
+        Some(_) => crate::style_bundle_of(fs_components_styles::current_look(), css),
         None => blinc_cn::cn_bundle()
             .with_css(fs_components_styles::styles::control_tokens::TOKENS.to_owned())
             .with_css(fs_components_styles::styles::block_tokens::sheet(

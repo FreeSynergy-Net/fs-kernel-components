@@ -69,7 +69,7 @@ fn assemble(input: FormInput, ctx: &DrawCtx) -> MountedBoard {
         .detail(Arc::new(
             FormDetail::new(detail_source, detail_say).filled_by(FireRow::in_window(ctx)),
         ))
-        .look(Look::new(ctx.look.0, ctx.look.1));
+        .look(Look::of(ctx.style, ctx.look.1));
     // the wiring draws the board anew after an accepted call, so it holds the board (a clone shares the state)
     let _ = wiring.board.set(board.clone());
     MountedBoard { board, wiring }

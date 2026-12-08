@@ -20,6 +20,7 @@
     clippy::cast_possible_truncation
 )]
 
+mod chosen;
 pub mod color;
 pub mod content_colour;
 mod current;
@@ -47,9 +48,10 @@ pub mod theme_tokens;
 mod theme_values;
 pub mod tokens;
 
+pub use chosen::{ChosenStyle, Found, StyleName};
 pub use color::Rgba;
 pub use content_colour::ContentLook;
-pub use current::{current_style, set_current_style};
+pub use current::{current_look, current_style, set_current_look, set_current_style};
 pub use effects::{Effects, FocusRing, Shadow, Surface};
 pub use glyph::Glyph;
 pub use glyph_names::IconContext;
