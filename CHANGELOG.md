@@ -4,6 +4,11 @@ Version = tag.
 
 ## Unreleased
 
+- **The component base (CV-3), additive.** New modules beside the old shape, nothing existing changed: `fs-components-form::component` (`Component`, `Mounted`, `MountedValue`, `ShownValue`, `ComponentChoice`, `ChooseComponent`, the word names, `ViewState`, the kit rows), `fs-components-form::capability` (the state structs `Selection`, `Picks`, `Grouping`, `Order`, `Edges`, `TimeWindow`, `Paging`, `Draft` with their ports, the mixins, `Capabilities` as Extension Object, `Listing`/`Listed` that tell a handle the facts of one read, `SpanWatch`), `fs-components-form::state` (`HasState`, `States` with own and inherited layers, `Decided` incl. `Withheld`, `Reason` with `no_say()`), `fs-components-core::flat` (`FlatComponent`, `ValueOnFlat`, `MountedFlat`, `Primitive`, `Widget`, `Frame`, `Workbench`, `FormBinding`) and `fs-kernel-components-scene::family` (`SceneComponent`, `Thing`, `Figure`, `Group`, `Space`). Bodies are still `todo!` except `Draft` (type in, kept, problem from `ValueKind::check`, discard) and `Listing`; the rest follows in CV-3d/3e. Cut `ideen/CUT-component-and-value-kinds.md`, Addenda 5 and 6.
+- **fs-components-when on the base:** `WhenComponent<M>` is the `when-input` block as a `Primitive` (`ValueOnFlat`) for every value kind of time, role `input`; its mounted handle reports `Edits` and types every change into the shared `Draft`. `WhenInput::of` stays as it was (the new component wraps it).
+- Dependencies: `fs-kernel-registry` 0.6.3; the scene crate takes `fs-interfaces`, `fs-kernel-scene-stage`, `fs-kernel-scene-frame` 0.6.3 (one of each in the lock, no patch).
+- Written with AI help, Claude Opus 5.5.
+
 ## 0.6.3
 
 - **A day or time chosen in a picker is shown at once** (`when-input`): the field kept the old text until save, although the chosen value was already the one stored. New, additive: `FieldInput::put` puts parts into a field that is already drawn.

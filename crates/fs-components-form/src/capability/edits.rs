@@ -9,7 +9,7 @@ use std::sync::{Arc, Mutex};
 use fs_types::TypeProblem;
 use fs_types::value_kind::{PartName, ValueKind, Written};
 
-use super::Told;
+use super::{Done, Told};
 use crate::component::{ItemKey, Mounted, ViewState};
 use crate::form_write::FormWrite;
 
@@ -43,17 +43,33 @@ impl Draft {
 
     /// The reader typed.
     pub fn type_in(&self, at: &DraftAt, typed: &Written) -> Told {
-        todo!("CV-3d body: {at:?} {typed:?}")
+        let mut kept = self
+            .kept
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        if kept
+            .get(at)
+            .is_some_and(|old| old.as_str() == typed.as_str())
+        {
+            return Told::Yes(Done::Unchanged);
+        }
+        kept.insert(at.clone(), typed.clone());
+        Told::Yes(Done::Changed)
     }
 
     /// What is kept at `at`.
     pub fn kept(&self, at: &DraftAt) -> Option<Written> {
-        todo!("CV-3d body: {at:?}")
+        self.kept
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .get(at)
+            .cloned()
     }
 
     /// Why what is kept is not a value of its kind.
     pub fn problem(&self, at: &DraftAt) -> Option<TypeProblem> {
-        todo!("CV-3d body: {at:?}")
+        self.kept(at)
+            .and_then(|typed| self.kind.check(&typed).err())
     }
 
     /// Write it.
@@ -63,7 +79,13 @@ impl Draft {
 
     /// Drop it.
     pub fn discard(&self, at: &DraftAt) -> Told {
-        todo!("CV-3d body: {at:?}")
+        let gone = self
+            .kept
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .remove(at)
+            .is_some();
+        Told::Yes(if gone { Done::Changed } else { Done::Unchanged })
     }
 
     /// The view state, to be handed to another component.

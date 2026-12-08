@@ -10,6 +10,7 @@
 #![allow(clippy::must_use_candidate, clippy::module_name_repetitions)]
 #![allow(clippy::cast_precision_loss, clippy::many_single_char_names)]
 
+mod component;
 pub mod datepicker;
 mod day;
 mod input;
@@ -19,6 +20,7 @@ mod month;
 mod texts;
 pub mod timepicker;
 
+pub use component::WhenComponent;
 pub use datepicker::{DatePicker, DateSink};
 pub use day::{Day, MINUTES_PER_DAY, Moment};
 pub use input::{WhenFace, WhenInput, WhenSetup};
