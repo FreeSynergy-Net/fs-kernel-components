@@ -8,7 +8,7 @@ use std::sync::Mutex;
 
 use fs_types::value_kind::Canonical;
 
-use super::Told;
+use super::{Listing, Told};
 use crate::component::{ItemKey, Mounted, ViewState};
 
 /// Pattern: Value Object – the identity of one group head: the value of the grouping part (a status word, a person, a
@@ -37,22 +37,41 @@ pub struct GroupCount {
     pub hidden: usize,
 }
 
+/// What a [`Listing`] brings to [`Grouping`]: the heads in order and the group of each item.
+#[expect(dead_code, reason = "read by the bodies (CV-3d)")]
+#[derive(Default)]
+struct Shape {
+    heads: Vec<GroupKey>,
+    member_of: HashMap<ItemKey, GroupKey>,
+}
+
 /// Pattern: State – the groups of a set, written once for every component.
 #[expect(dead_code, reason = "read by the bodies (CV-3d)")]
 pub struct Grouping {
-    heads: Vec<GroupKey>,
-    member_of: HashMap<ItemKey, GroupKey>,
+    shape: Mutex<Shape>,
     collapsed: Mutex<HashSet<GroupKey>>,
 }
 
+impl Default for Grouping {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl Grouping {
-    /// The groups `heads` in order, with the group of each item; all open.
-    pub fn new(heads: Vec<GroupKey>, member_of: HashMap<ItemKey, GroupKey>) -> Self {
+    /// No groups yet, all open; the heads come only through [`Grouping::renew`].
+    #[must_use]
+    pub fn new() -> Self {
         Self {
-            heads,
-            member_of,
+            shape: Mutex::new(Shape::default()),
             collapsed: Mutex::new(HashSet::new()),
         }
+    }
+
+    /// Take the heads and membership of `listing` (replaced); the collapsed set is kept whole, also for heads that
+    /// vanished (view state is never lost; a vanished head counts 0).
+    pub fn renew(&self, listing: &Listing) -> Told {
+        todo!("CV-3d body: {}", listing.heads().len())
     }
 
     /// The heads in order.

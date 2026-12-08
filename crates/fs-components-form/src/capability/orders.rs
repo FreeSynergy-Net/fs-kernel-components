@@ -5,7 +5,7 @@
 
 use std::sync::{Arc, Mutex};
 
-use super::{GroupKey, Told};
+use super::{GroupKey, Listing, Told};
 use crate::component::{ItemKey, Mounted, ViewState};
 use crate::form_write::FormWrite;
 use crate::key::KeyEvent;
@@ -34,6 +34,11 @@ impl Order {
             sink,
             carried: Mutex::new(None),
         }
+    }
+
+    /// Take the items of `listing`: a carried item that vanished is dropped (carry cancelled, nothing sent).
+    pub fn renew(&self, listing: &Listing) -> Told {
+        todo!("CV-3d body: {}", listing.items().len())
     }
 
     /// What is carried now.
