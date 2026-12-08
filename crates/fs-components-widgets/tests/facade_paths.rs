@@ -86,4 +86,4 @@ fn styles_are_byte_equal_to_the_golden() {
 /// Measured on main (v0.0.32, 62976de) before the split; re-measured with the `input-dialog` style
 /// plus the `disabled` style of fs-components-overlays (+49 bytes), plus the grid rules of `cells-hold` (+232 bytes: P2), plus `card::STYLES` (+1699 bytes: P3), minus `calendar_view::STYLES` (-3307 bytes: B7, the widget is dropped), plus `detail_page::STYLES` replacing the page rules of the people workbench (+941 bytes net: people-B), plus `tile_grid::STYLES` and `.fs-card-shared` (+1184 bytes: people-C), plus `select::STYLES` (+1467 bytes: select-B3), plus `.fs-empty-actions` (+121 bytes: select-B8), minus `.fs-select-mark` (-77 bytes: Blinc's combobox replaced the check boxes), minus `opacity` of `.fs-card-ghost` (-15 bytes: the carried card is opaque), minus the fixed width of `select` (-28 bytes: it comes from the place), plus the widest width of `select` as `--select-width` (+447 bytes: a theme or style can change it), plus the three rules of the tabs frame (+137 bytes: TF-C2).
 const GOLDEN_LEN: usize = 67492;
-const GOLDEN_FNV: u64 = 0;
+const GOLDEN_FNV: u64 = 14_291_879_256_988_594_121;
