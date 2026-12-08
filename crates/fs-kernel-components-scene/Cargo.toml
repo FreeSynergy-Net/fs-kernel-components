@@ -15,9 +15,9 @@ fs-components-core = { path = "../fs-components-core", version = "0.6.3" }
 fs-components-form = { path = "../fs-components-form", version = "0.6.3" }
 fs-types.workspace = true
 # The scene contracts (S1), used as they are. Released versions of registry `freesynergy`.
-fs-kernel-scene-frame = { version = "0.6.0", registry = "freesynergy" }
-fs-kernel-scene-stage = { version = "0.6.0", registry = "freesynergy" }
-fs-interfaces = { version = "0.6.0", registry = "freesynergy" }
+fs-kernel-scene-frame = { version = "0.6.3", registry = "freesynergy" }
+fs-kernel-scene-stage = { version = "0.6.3", registry = "freesynergy" }
+fs-interfaces = { version = "0.6.3", registry = "freesynergy" }
 # cpu-shared: the ticket names and the shared-memory block, one crate for both halves, in a repository of its own.
 fs-scene-transport-shm = { version = "0.2.1", registry = "freesynergy" }
 serde = { version = "1", features = ["derive"] }

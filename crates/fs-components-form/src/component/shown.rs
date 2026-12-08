@@ -6,7 +6,8 @@
 use fs_types::value_kind::{Canonical, PartName, ValueKindName};
 
 use super::ItemKey;
-use crate::state::Reason;
+use crate::capability::{Listing, Told};
+use crate::state::{HasState, Reason};
 
 /// Pattern: Value Object – one value of one kind, checked at the edge by `ValueKind::check`.
 #[derive(Clone, Debug)]
@@ -41,4 +42,19 @@ pub struct ShownPart {
     pub name: PartName,
     /// Its value.
     pub value: ShownValue,
+}
+
+impl ShownValue {
+    /// The facts of the set this value shows: `Many`/`Referred` give the items, a `Leaf` of a choice the chosen. The ONE
+    /// place that reads a value as a set (A6.1).
+    #[must_use]
+    pub fn listing(&self) -> Listing {
+        todo!("CV-3d body: {}", self.kind)
+    }
+
+    /// Tell `to` this value: its states take the withheld mark (`States::shown`), its capabilities the listing; the
+    /// answers joined. The host calls it after `mount_value` and after every `refresh` (A6.3).
+    pub fn tell(&self, to: &dyn HasState) -> Told {
+        todo!("CV-3d/3e body: {}", to.states().decided().len())
+    }
 }

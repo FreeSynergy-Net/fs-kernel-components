@@ -2,13 +2,14 @@
 //!
 //! Pattern: Mixin over a State object – the shown range, zoom and today live in [`TimeWindow`].
 
+use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 
 use fs_types::TimeSpan;
 use fs_types::TypeProblem;
 use fs_types::contract_name::CheckedName;
 
-use super::Told;
+use super::{Listing, Told};
 use crate::clock::Clock;
 use crate::component::{ItemKey, Mounted, ViewState, word_name};
 
@@ -22,6 +23,23 @@ word_name!(
 struct Shown {
     span: TimeSpan,
     zoom: Option<Zoom>,
+    /// The spans the last [`Listing`] brought; an item without one is undated (A6.2).
+    spans: HashMap<ItemKey, TimeSpan>,
+}
+
+/// Pattern: Observer (Port) with Null Object – the shown span changed; the host reads the value for it again and tells a
+/// new [`Listing`] (A6.2).
+pub trait SpanWatch: Send + Sync {
+    /// The window now shows `span`.
+    fn shown(&self, span: &TimeSpan);
+}
+
+/// Pattern: Null Object – nobody watches the window.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct NoWatch;
+
+impl SpanWatch for NoWatch {
+    fn shown(&self, _span: &TimeSpan) {}
 }
 
 /// Pattern: State – the window onto time, written once for every component; "today" comes from the clock, the zoom steps
@@ -30,18 +48,21 @@ struct Shown {
 pub struct TimeWindow {
     clock: Arc<dyn Clock>,
     steps: Vec<Zoom>,
+    watch: Arc<dyn SpanWatch>,
     shown: Mutex<Shown>,
 }
 
 impl TimeWindow {
-    /// A window with these zoom steps.
-    pub fn new(clock: Arc<dyn Clock>, steps: Vec<Zoom>) -> Self {
+    /// A window with these zoom steps; `watch` is told once whenever the shown span changes.
+    pub fn new(clock: Arc<dyn Clock>, steps: Vec<Zoom>, watch: Arc<dyn SpanWatch>) -> Self {
         Self {
             clock,
             steps,
+            watch,
             shown: Mutex::new(Shown {
                 span: TimeSpan::default(),
                 zoom: None,
+                spans: HashMap::new(),
             }),
         }
     }
@@ -51,7 +72,12 @@ impl TimeWindow {
         todo!("CV-3d body")
     }
 
-    /// Where `item` lies.
+    /// Take the spans of `listing` (replaced whole); the shown span is NOT moved.
+    pub fn renew(&self, listing: &Listing) -> Told {
+        todo!("CV-3d body: {}", listing.spans().len())
+    }
+
+    /// Where `item` lies, as the last [`Listing`] said; `None` = undated (never on the axis).
     pub fn span_of(&self, item: &ItemKey) -> Option<TimeSpan> {
         todo!("CV-3d body: {item:?}")
     }

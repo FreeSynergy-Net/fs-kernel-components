@@ -10,7 +10,7 @@ use fs_types::contract_name::CheckedName;
 
 use super::{Allowed, Aspect, Decided, Reason};
 use crate::capability::Told;
-use crate::component::{ViewState, word_name};
+use crate::component::{ShownValue, ViewState, word_name};
 
 word_name!(
     /// A word of the contract's state vocabulary (data).
@@ -73,28 +73,27 @@ struct Layers {
     own: Vec<(Aspect, Decided)>,
     inherited: Vec<Decided>,
     sensed: Vec<Interaction>,
+    /// The reason the last shown value was withheld (A6.3): content of this value, never inherited.
+    withheld: Option<Reason>,
 }
 
 /// Pattern: State – keeps the states of one element, written once for every component; the component only draws them.
 #[expect(dead_code, reason = "read by the bodies (CV-3e)")]
 pub struct States {
-    /// `None` = the Null Object of [`crate::capability::Capabilities::NONE`]: it keeps nothing.
-    layers: Option<Mutex<Layers>>,
+    layers: Mutex<Layers>,
 }
 
 impl States {
-    /// The states that keep nothing (Null Object).
-    pub(crate) const NONE: Self = Self { layers: None };
-
     /// No state holds yet.
     #[must_use]
     pub fn new() -> Self {
         Self {
-            layers: Some(Mutex::new(Layers {
+            layers: Mutex::new(Layers {
                 own: Vec::new(),
                 inherited: Vec::new(),
                 sensed: Vec::new(),
-            })),
+                withheld: None,
+            }),
         }
     }
 
@@ -105,6 +104,12 @@ impl States {
     )]
     pub fn tell(&self, aspect: Aspect, ruling: Ruling<Allowed, Reason>) -> Told {
         todo!("CV-3e body: {aspect:?} {ruling:?}")
+    }
+
+    /// The value now shown: keeps `Some(reason)` iff its top-level content is `Content::Withheld(reason)`, else none
+    /// (A6.3). A withheld PART is mounted as its own child and tells its own states.
+    pub fn shown(&self, value: &ShownValue) -> Told {
+        todo!("CV-3e body: {}", value.kind)
     }
 
     /// The input or the value reports a state that needs no reason.

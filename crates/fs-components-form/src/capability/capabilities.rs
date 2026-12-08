@@ -3,9 +3,10 @@
 //! Pattern: Extension Object – a host that holds only the mounted handle reaches every capability from here.
 
 use super::{ChoosesFrom, Edits, Groups, Links, OnTimeline, Orders, Pages, ShowsMany};
-use crate::state::States;
+use super::{Listing, Told};
 
-/// Pattern: Extension Object – one entry per capability trait the component implements, and its states.
+/// Pattern: Extension Object – one entry per capability trait the component implements. The states are
+/// reached only through `HasState::states()` (A6.4): one way to the states of a handle, never a Null Object that swallows a `No`.
 #[derive(Clone, Copy)]
 pub struct Capabilities<'a> {
     /// Many items.
@@ -24,12 +25,10 @@ pub struct Capabilities<'a> {
     pub pages: Option<&'a dyn Pages>,
     /// Editing.
     pub edits: Option<&'a dyn Edits>,
-    /// Every mounted component has states.
-    pub states: &'a States,
 }
 
 impl Capabilities<'_> {
-    /// No capability, and the states that keep nothing (Null Object). A component with states reports its own.
+    /// No capability (honest: only `None`s).
     pub const NONE: Capabilities<'static> = Capabilities {
         shows_many: None,
         groups: None,
@@ -39,6 +38,11 @@ impl Capabilities<'_> {
         chooses_from: None,
         pages: None,
         edits: None,
-        states: &States::NONE,
     };
+
+    /// Tell every reported capability its part of `listing`, in field order; the answers joined with `Ruling::and`. The
+    /// ONE place that fans out (A6.1).
+    pub fn renew(&self, listing: &Listing) -> Told {
+        todo!("CV-3d body: {}", listing.items().len())
+    }
 }
