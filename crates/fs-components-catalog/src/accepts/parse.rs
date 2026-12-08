@@ -16,6 +16,7 @@ use super::codes::{AcceptsCode, keys};
 use super::forms::read_forms;
 use super::gesture::misnamed;
 use super::layout_read::read_layout;
+use super::mark::read_mark;
 use super::parse_keys::{read_args, read_basic, read_cardinality, read_heads, read_within};
 use super::renders::read_renders;
 use super::reports::read_reports;
@@ -78,6 +79,7 @@ pub fn read_blocks_in(
         let renders = read_renders(name, body, &mut problems);
         let forms = read_forms(name, body, &mut problems);
         let reports = read_reports(name, body, &mut problems);
+        let mark = read_mark(name, body, &mut problems);
         let layout = read_layout(name, body, vocabulary, &mut problems);
         let widget = body
             .get("widget")
@@ -95,6 +97,7 @@ pub fn read_blocks_in(
                 renders,
                 forms,
                 reports,
+                mark,
                 widget,
                 places: layout.places,
                 user: layout.user,

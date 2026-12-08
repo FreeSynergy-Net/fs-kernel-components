@@ -8,6 +8,6 @@ mod element;
 mod kinds;
 mod marks;
 
-pub use element::{STYLES, element};
+pub use element::{STYLES, beside, element};
 pub use kinds::{ActorKindMark, Ai, KindKey};
-pub use marks::{ActorMarks, MARK, Mark, TEXTS};
+pub use marks::{ActorMarks, MARK, Mark, Marks, TEXTS};

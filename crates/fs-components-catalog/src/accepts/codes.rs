@@ -71,6 +71,8 @@ pub enum AcceptsCode {
     PlaceNotPart,
     /// An attribute of `reads`, `sets` or `defaults` is not in the vocabulary of `contract.toml`, or is named twice (parameters `block`, `field`, `name`).
     AttrUnknown,
+    /// A source fills the channel `mark` and the block would drop it: it draws no actor mark (parameter `block`).
+    MarkNotDrawn,
 }
 
 impl ErrorCode for AcceptsCode {
@@ -107,6 +109,7 @@ impl ErrorCode for AcceptsCode {
         Self::PlaceInvalid,
         Self::PlaceNotPart,
         Self::AttrUnknown,
+        Self::MarkNotDrawn,
     ];
 
     fn as_str(self) -> &'static str {
@@ -142,6 +145,7 @@ impl ErrorCode for AcceptsCode {
             Self::PlaceInvalid => "place-invalid",
             Self::PlaceNotPart => "place-not-part",
             Self::AttrUnknown => "attr-unknown",
+            Self::MarkNotDrawn => "mark-not-drawn",
         }
     }
 }

@@ -4,9 +4,8 @@
 
 use std::collections::HashMap;
 
-use blinc_layout::div::{Div, div};
-use blinc_layout::prelude::text;
-use fs_components_core::actor_mark::{Mark, element};
+use blinc_layout::div::Div;
+use fs_components_core::actor_mark::{Mark, beside};
 use fs_components_core::form_read::FormInput;
 use fs_components_core::form_view::prelude::*;
 
@@ -14,16 +13,6 @@ use crate::grid::{CellAt, CellView};
 
 /// The key of the column of the channel `label`.
 pub(crate) const LABEL: &str = "label";
-
-/// `words` with `mark` behind them, in one line.
-pub(crate) fn beside(words: &str, text_class: &str, mark: &Mark) -> Div {
-    div()
-        .flex_row()
-        .items_center()
-        .gap(1.0)
-        .child(text(words.to_owned()).class(text_class))
-        .child(element(mark))
-}
 
 /// The marks of the records of an input, by row key.
 pub(crate) struct Marked(HashMap<String, (String, Mark)>);

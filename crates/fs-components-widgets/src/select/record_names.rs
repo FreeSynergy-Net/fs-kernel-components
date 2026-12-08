@@ -22,6 +22,7 @@ pub const ONE_CHILD: &str = "frame-records-one-child";
 /// The records of a source as names; the key of a name is the IRI of the record.
 pub struct RecordNames {
     choice: Choice,
+    ctx: DrawCtx,
 }
 
 impl RecordNames {
@@ -29,6 +30,7 @@ impl RecordNames {
     pub fn new(input: &FormInput, ctx: &DrawCtx, scope: &Arc<dyn PageScope>) -> Self {
         Self {
             choice: choice_of(input, ctx, scope, Props::default(), false),
+            ctx: ctx.clone(),
         }
     }
 
@@ -36,7 +38,7 @@ impl RecordNames {
     /// the choice stay and the scope is not touched.
     pub fn refresh(&self, input: &FormInput) {
         match wait_of(input) {
-            Wait::Ready => self.choice.set_entries(entries_of(input)),
+            Wait::Ready => self.choice.set_entries(entries_of(input, &self.ctx)),
             wait => self.choice.set_wait(wait),
         }
     }

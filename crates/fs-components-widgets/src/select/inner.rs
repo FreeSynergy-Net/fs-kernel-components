@@ -9,16 +9,18 @@
 
 use std::sync::{Arc, PoisonError};
 
-use blinc_cn::components::combobox::{ComboboxBuilder, ComboboxOption};
+use blinc_cn::components::combobox::ComboboxBuilder;
 use blinc_core::BlincContextState;
 use blinc_layout::div::{Div, div};
 use blinc_layout::prelude::text;
 use blinc_layout::selector::InputRef;
 use blinc_layout::widgets::text_input::{SharedTextInputData, text_input};
+use fs_components_core::actor_mark::beside;
 use fs_components_primitives::FieldData;
 
 use super::labels::Labels;
-use super::model::{Entry, Mode, State, Wait};
+use super::model::{Mode, State, Wait};
+use super::option_lines::{listed, option};
 use super::slot::Slot;
 use crate::disabled::{Disabled, Labels as DisabledLabels, Why};
 use crate::dropdown::dropdown;
@@ -124,6 +126,9 @@ impl Plain {
         let shown = state
             .chosen_one()
             .and_then(|iri| state.label_of(&iri).map(str::to_owned));
+        let mark = state
+            .chosen_one()
+            .and_then(|iri| state.mark_of(&iri).cloned());
         let value = shown.clone().unwrap_or_else(|| labels.none.clone());
         let class = if shown.is_some() {
             "fs-select-value"
@@ -131,23 +136,18 @@ impl Plain {
             "fs-select-none"
         };
         let trigger = move |_open: bool| {
+            let name = match &mark {
+                Some(mark) => beside(&value, class, mark),
+                None => div().child(text(value.clone()).class(class)),
+            };
             within(div(), room)
                 .class("fs-select-trigger")
                 .attr("role", "combobox")
                 .attr("aria-haspopup", "listbox")
-                .child(text(value.clone()).class(class))
+                .child(name)
                 .child(text("\u{25BE}").class("fs-select-icon"))
         };
-        let mut menu = dropdown(trigger).width(LIST_WIDTH);
-        for e in state.entries() {
-            let (pick, iri) = (Arc::clone(&act.pick), e.iri.clone());
-            let label = if state.is_chosen(&e.iri) {
-                format!("\u{2713} {}", e.label)
-            } else {
-                e.label.clone()
-            };
-            menu = menu.item(label, move || pick(&iri));
-        }
+        let mut menu = listed(dropdown(trigger).width(LIST_WIDTH), state, act);
         if let Some(create) = &act.create {
             let create = Arc::clone(create);
             menu = menu.item(labels.create.clone(), move || create());
@@ -215,25 +215,6 @@ impl Plain {
             });
         within(div(), room).class("fs-select-field").child(line)
     }
-}
-
-/// One row of the list of several choices: Blinc's row, our id, role and name inside it.
-fn option(id: &str, state: &State, entry: &Entry) -> ComboboxOption {
-    let on = if state.is_chosen(&entry.iri) {
-        "true"
-    } else {
-        "false"
-    };
-    let (id, label) = (format!("{id}-option-{}", entry.iri), entry.label.clone());
-    ComboboxOption::new(&entry.iri, &entry.label).content(move || {
-        div()
-            .id(id.clone())
-            .w_full()
-            .attr("role", "checkbox")
-            .attr("aria-checked", on)
-            .attr("aria-label", &label)
-            .child(text(label.clone()).size(14.0).no_cursor())
-    })
 }
 
 /// The name Blinc is to propose for what is typed: the first one that goes on from it (empty: none).

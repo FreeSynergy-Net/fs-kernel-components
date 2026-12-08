@@ -4,6 +4,7 @@
 
 use blinc_layout::div::{Div, div};
 use blinc_layout::prelude::text;
+use fs_components_core::actor_mark::element;
 
 use super::model::State;
 use super::view::Tree;
@@ -71,8 +72,8 @@ impl Tree {
         let (menu, menu_key) = (self.clone(), row.key.clone());
         #[allow(clippy::cast_precision_loss)]
         let indent = INDENT * (row.level - 1) as f32;
-        item.child(
-            line.on_click(move |ctx| {
+        let line = line
+            .on_click(move |ctx| {
                 if ctx.mouse_button != 2 {
                     this.click(node);
                 }
@@ -85,7 +86,10 @@ impl Tree {
                     .attr("aria-hidden", "true")
                     .child(text(mark)),
             )
-            .child(text(row.label.clone()).class("fs-treeitem-label")),
-        )
+            .child(text(row.label.clone()).class("fs-treeitem-label"));
+        item.child(match self.marks.get(&row.key) {
+            Some(mark) => line.child(element(mark)),
+            None => line,
+        })
     }
 }

@@ -14,6 +14,7 @@
 use std::sync::{Arc, Mutex, PoisonError};
 
 use blinc_layout::div::Div;
+use fs_components_core::actor_mark::Mark;
 use fs_components_core::form_read::{FormInput, FormRow};
 use fs_components_core::form_view::prelude::*;
 use fs_components_core::keys::{Key, KeyEvent};
@@ -93,7 +94,13 @@ impl BlincFormView for View {
 
 /// The grid of tiles over `input`.
 fn make(input: &FormInput, ctx: &DrawCtx) -> TileGrid {
-    TileGrid::new(tiles(input, &*ctx.say)).rows(Arc::new(ChoosingRows::in_window(ctx)))
+    // one tile per record, in the order of the records
+    let tiles = tiles(input, &*ctx.say)
+        .into_iter()
+        .zip(&input.rows)
+        .map(|(tile, row)| tile.with_mark(Mark::of(row, ctx)))
+        .collect();
+    TileGrid::new(tiles).rows(Arc::new(ChoosingRows::in_window(ctx)))
 }
 
 /// The tiles, the records they show, the context and the grid last drawn, so the cursor stays where it is: with the room it was drawn for (`None` = the

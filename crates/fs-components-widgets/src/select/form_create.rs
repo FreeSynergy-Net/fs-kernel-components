@@ -6,6 +6,7 @@
 
 use std::sync::Arc;
 
+use fs_components_core::actor_mark::Mark;
 use fs_components_core::ask::AskRefused;
 use fs_components_core::form_read::FormInput;
 use fs_components_core::form_view::{DrawCtx, said_or};
@@ -18,11 +19,14 @@ use fs_components_core::page_scope::PageScope;
 use super::{Entry, Select};
 
 /// The options of the rows of a source: the key is the IRI, the channel `label` the name (the key when it has none).
-pub(super) fn entries_of(input: &FormInput) -> Vec<Entry> {
+pub(super) fn entries_of(input: &FormInput, ctx: &DrawCtx) -> Vec<Entry> {
     input
         .rows
         .iter()
-        .map(|r| Entry::new(r.key.as_str(), r.get("label").unwrap_or(&r.key)))
+        .map(|r| {
+            let name = r.get("label").unwrap_or(&r.key);
+            Entry::new(r.key.as_str(), name).with_mark(Mark::of(r, ctx))
+        })
         .collect()
 }
 
@@ -47,7 +51,7 @@ fn refused_at(refused: WriteRefused) -> AskRefused {
 
 /// The record made is in the source now: read it again, give the select its options and choose the new one.
 fn made(ctx: &DrawCtx, select: &Select, done: &WriteDone) {
-    select.set_entries(entries_of(&(ctx.reread)()));
+    select.set_entries(entries_of(&(ctx.reread)(), ctx));
     if let Some(iri) = &done.record {
         select.choose(iri);
     }

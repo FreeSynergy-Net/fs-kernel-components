@@ -12,7 +12,7 @@
 
 mod builder;
 mod model;
-mod panel;
+pub(crate) mod panel;
 mod place;
 
 pub use builder::{Dropdown, dropdown};

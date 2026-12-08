@@ -3,6 +3,8 @@
 //! Pattern: Value object. The facts are the fields of the detail page ([`Field`]: one label, one or several values, what it holds), so
 //! a fact and a field of a page are the same thing, read by one rule.
 
+use fs_components_core::actor_mark::Mark;
+
 use crate::detail_page::Field;
 
 /// One tile.
@@ -24,6 +26,8 @@ pub struct Tile {
     pub facts: Vec<Field>,
     /// The state in the module's words (empty = none).
     pub state: String,
+    /// The kind of actor the record is, drawn behind the title.
+    pub mark: Option<Mark>,
 }
 
 impl Tile {
@@ -62,6 +66,13 @@ impl Tile {
     #[must_use]
     pub fn with_state(mut self, state: impl Into<String>) -> Self {
         self.state = state.into();
+        self
+    }
+
+    /// This tile with the mark of its actor.
+    #[must_use]
+    pub fn with_mark(mut self, mark: Option<Mark>) -> Self {
+        self.mark = mark;
         self
     }
 

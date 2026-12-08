@@ -17,6 +17,17 @@ pub const STYLES: &str = r"
 .fs-actor-mark-text { color: var(--text-primary); font-size: var(--text-sm); }
 ";
 
+/// The name `words` with `mark` behind it, in one line.
+#[must_use]
+pub fn beside(words: &str, text_class: &str, mark: &Mark) -> Div {
+    div()
+        .flex_row()
+        .items_center()
+        .gap(1.0)
+        .child(text(words.to_owned()).class(text_class))
+        .child(element(mark))
+}
+
 /// The element of `mark`.
 #[must_use]
 pub fn element(mark: &Mark) -> Div {

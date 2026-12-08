@@ -6,6 +6,7 @@
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use blinc_layout::div::div;
+use fs_components_core::actor_mark::Marks;
 use fs_components_core::row_commands::{RowCommands, RowEvents};
 
 use super::intent::{TreeEvents, TreeIntent, from_outcome};
@@ -27,6 +28,7 @@ pub struct Tree {
     on_pick: Option<OnPick>,
     events: Option<Arc<dyn TreeEvents>>,
     pub(super) records: Option<Arc<dyn RowEvents>>,
+    pub(super) marks: Arc<Marks>,
 }
 
 impl Tree {
@@ -40,6 +42,7 @@ impl Tree {
             on_pick: None,
             events: None,
             records: None,
+            marks: Arc::default(),
         }
     }
 
@@ -68,6 +71,13 @@ impl Tree {
     #[must_use]
     pub fn on_intent(mut self, events: impl TreeEvents + 'static) -> Self {
         self.events = Some(Arc::new(events));
+        self
+    }
+
+    /// The marks of the items that are actors, drawn behind their label.
+    #[must_use]
+    pub fn marked(mut self, marks: Marks) -> Self {
+        self.marks = Arc::new(marks);
         self
     }
 

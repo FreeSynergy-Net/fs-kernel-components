@@ -8,6 +8,7 @@ use blinc_layout::div::{Div, div};
 use blinc_layout::text;
 use blinc_layout::widgets::overlay_stack::OverlayHandle;
 use blinc_theme::{RadiusToken, ThemeState, TypographyToken};
+use fs_components_core::actor_mark::{self, Mark};
 
 use crate::disabled::{Disabled, Labels, Why};
 
@@ -33,6 +34,15 @@ pub enum Entry {
         /// Why a disabled line cannot be chosen: a tooltip on the line, never part of the label.
         why: Option<Why>,
     },
+    /// A line that names an actor: its mark stands behind the words.
+    Marked {
+        /// The words.
+        label: String,
+        /// The mark of the actor.
+        mark: Mark,
+        /// What happens when it is chosen.
+        action: Action,
+    },
     /// A thin line between groups.
     Separator,
 }
@@ -43,7 +53,7 @@ pub fn height(entries: &[Entry]) -> f32 {
     let lines: f32 = entries
         .iter()
         .map(|e| match e {
-            Entry::Line { .. } => ROW_HEIGHT,
+            Entry::Line { .. } | Entry::Marked { .. } => ROW_HEIGHT,
             Entry::Separator => SEPARATOR_HEIGHT,
         })
         .sum();
@@ -90,6 +100,19 @@ pub fn build(
                 (size, n, id),
                 (handle, words),
             ),
+            Entry::Marked {
+                label,
+                mark,
+                action,
+            } => line(
+                label,
+                Some(Arc::clone(action)),
+                None,
+                (size, n, id),
+                (handle, words),
+            )
+            .gap(2.0)
+            .child(actor_mark::element(mark)),
         });
     }
     panel

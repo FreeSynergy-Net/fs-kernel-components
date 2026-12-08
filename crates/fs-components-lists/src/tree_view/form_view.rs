@@ -8,6 +8,7 @@ use std::collections::HashSet;
 use std::sync::{Arc, Mutex, PoisonError};
 
 use blinc_layout::div::{Div, div};
+use fs_components_core::actor_mark::Marks;
 use fs_components_core::form_read::{FormInput, FormRow};
 use fs_components_core::form_view::prelude::*;
 use fs_components_core::keys::{Key, KeyEvent};
@@ -37,6 +38,7 @@ fn make(input: &FormInput, ctx: &DrawCtx, closed: &HashSet<String>) -> Tree {
     close(&mut top, closed);
     Tree::new(&top)
         .id("rows")
+        .marked(Marks::of(&input.rows, ctx))
         .rows_of(Arc::new(ChoosingRows::in_window(ctx)))
 }
 

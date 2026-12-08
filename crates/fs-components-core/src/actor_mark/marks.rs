@@ -2,6 +2,7 @@
 //!
 //! Pattern: Registry (key to [`ActorKindMark`]) + Value Object ([`Mark`]).
 
+use std::collections::HashMap;
 use std::sync::LazyLock;
 
 use fs_components_mf2::{Source, language_files};
@@ -38,6 +39,12 @@ impl Mark {
         self.glyph
     }
 
+    /// `name` and the word in one text, only for a control of the toolkit that takes nothing but a text.
+    #[must_use]
+    pub fn named(&self, name: &str) -> String {
+        format!("{name} ({})", self.word)
+    }
+
     /// The mark of the record `row`: from its channel [`MARK`]; none only when nothing stands there. The word is the host's sentence
     /// for the kind, else the kind's own; a value that is no kind key is marked as [`Unreadable`].
     #[must_use]
@@ -50,6 +57,28 @@ impl Mark {
                 glyph: Unreadable.glyph(),
             },
         })
+    }
+}
+
+/// The marks of the records of a source, by row key: what a list keeps to draw them.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Marks(HashMap<String, Mark>);
+
+impl Marks {
+    /// The marks of the marked records among `rows`.
+    #[must_use]
+    pub fn of(rows: &[FormRow], ctx: &DrawCtx) -> Self {
+        Self(
+            rows.iter()
+                .filter_map(|r| Mark::of(r, ctx).map(|mark| (r.key.clone(), mark)))
+                .collect(),
+        )
+    }
+
+    /// The mark of the record `key`.
+    #[must_use]
+    pub fn get(&self, key: &str) -> Option<&Mark> {
+        self.0.get(key)
     }
 }
 

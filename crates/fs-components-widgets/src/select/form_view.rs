@@ -130,7 +130,7 @@ impl Mounted for MountedSelect {
         };
         if same {
             match wait_of(&input) {
-                Wait::Ready => select.set_entries(entries_of(&input)),
+                Wait::Ready => select.set_entries(entries_of(&input, &ctx)),
                 wait => select.set_wait(wait),
             }
         } else {

@@ -10,8 +10,8 @@ use blinc_layout::prelude::text;
 use crate::Element;
 use crate::grid::Column;
 use crate::live::Live;
-use crate::marked::beside;
 use fs_components_core::actor_mark::Mark;
+use fs_components_core::actor_mark::beside;
 use fs_components_core::row_commands::{RowCommands, RowEvents};
 
 /// How wide a column is unless told otherwise, in pixels.

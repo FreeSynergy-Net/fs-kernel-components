@@ -114,6 +114,7 @@ mod tests {
             .iter()
             .map(|e| match e {
                 Entry::Separator => "-".to_owned(),
+                Entry::Marked { label, .. } => format!("{label} [marked]"),
                 Entry::Line { label, action, why } => {
                     format!(
                         "{label}{}{}",

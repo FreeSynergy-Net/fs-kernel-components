@@ -15,12 +15,14 @@
 mod after_removal;
 mod at_start;
 mod choice;
+mod entry;
 mod form_create;
 pub mod form_view;
 mod from_rows;
 mod inner;
 mod labels;
 mod model;
+mod option_lines;
 mod props;
 mod record_names;
 mod slot;

@@ -99,6 +99,7 @@ states = ["default", "busy", "focus"]
 variants = ["vertical"]
 
 [block.tree]
+mark = "drawn"
 accepts = [
   { slot = "activate", kind = "command" },
   { slot = "menu", kind = "command", repeat = 8 },
@@ -115,6 +116,7 @@ parts = ["root", "item", "toggle", "icon", "label"]
 states = ["expanded", "collapsed", "selected", "focus", "current", "busy"]
 
 [block.grid]
+mark = "drawn"
 accepts = [
   { slot = "activate", kind = "command" },
   { slot = "menu", kind = "command", repeat = 8 },
@@ -132,6 +134,7 @@ states = ["selected", "hover", "focus", "current", "open", "busy"]
 variants = ["sortable", "cells-hold", "headless"]
 
 [block.table]
+mark = "drawn"
 accepts = [
   { slot = "activate", kind = "command" },
   { slot = "menu", kind = "command", repeat = 8 },
@@ -152,6 +155,7 @@ sets = ["width", "min-width", "max-width", "order", "opacity", "hidden"]
 defaults = {}
 
 [block.toolbar]
+mark = "no-name"
 # The view draws one button per `[[action]]` of the place at the slot `menu` (the one slot whose lines carry their own name, so eight
 # buttons stay eight commands); `activate` stays for a host that draws the bar itself.
 accepts = [
@@ -498,6 +502,7 @@ parts = ["root", "item", "box", "text", "remove", "input"]
 states = ["done", "current", "hover", "focus"]
 
 [block.select]
+mark = "drawn"
 accepts = [
   { slot = "options", kind = "records", required = true },
   { slot = "option-label", kind = "value", basic = ["text"], role = "compact", within = "options", required = true },
@@ -516,8 +521,9 @@ states = ["default", "hover", "focus", "open", "selected", "current", "disabled"
 sets = ["multiple", "filter", "suggest", "after-removal", "at-start"]
 
 [block.actor-mark]
-# The channel `mark` of `rows` and `single-record` (the kind of actor, `core.ai`) drawn beside a name; a part of the lists and pages,
-# not a place of its own.
+# The channel `mark` (the kind of actor, `core.ai`) drawn beside a name; a part of the lists and pages, not a place of its own.
+# Every block says by its key `mark` what it does with the channel: `drawn`, `no-name` (it shows no record), or nothing, and then
+# the catalog refuses to bind a source that fills it (`mark-not-drawn`).
 accepts = []
 naming = "own"
 reason = "ARIA has no role for the kind of an actor; the word is read as text."

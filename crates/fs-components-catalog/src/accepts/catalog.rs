@@ -13,6 +13,7 @@ use toml::Table;
 use super::codes::{AcceptsCode, keys};
 use super::forms::FormRef;
 use super::layout::{Empty, PlaceSpec, Sizing, UserAct};
+use super::mark::MarkRule;
 use super::parse::read_blocks_in;
 use super::renders::Renders;
 use super::reports::Report;
@@ -39,6 +40,8 @@ pub struct BlockSpec {
     pub renders: Option<Renders>,
     /// What its component tells the page (key `reports`, since 0.17); empty = nothing.
     pub reports: Vec<Report>,
+    /// What it does with the channel `mark` (key `mark`, since 0.18); not said = a source that fills it is refused.
+    pub mark: MarkRule,
     /// The forms it draws (block contract 0.4, key `forms`); empty for a block that draws no whole form.
     pub forms: Vec<FormRef>,
     /// The widget or crate of `fs-components` that draws the block (key `widget` of the block file, e.g. `FieldCard` or

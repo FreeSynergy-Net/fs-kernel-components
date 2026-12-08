@@ -8,6 +8,7 @@ use std::sync::Arc;
 
 use blinc_layout::div::{Div, div};
 use blinc_layout::text;
+use fs_components_core::actor_mark;
 
 use super::Tile;
 use crate::card::{Card, CardRef};
@@ -33,11 +34,14 @@ fn card_ref(key: &str) -> CardRef {
 
 /// The element of `tile`; `id` is the id of the card.
 pub fn element(tile: &Tile, id: &str, rows: Option<&Rows>) -> Div {
-    let head = div()
+    let mut head = div()
         .class("fs-card-header")
         .gap(8.0)
         .child(text(&tile.number).class("fs-tile-number").no_wrap())
         .child(text(&tile.title).class("fs-card-title"));
+    if let Some(mark) = &tile.mark {
+        head = head.child(actor_mark::element(mark));
+    }
     let mut body = div().class("fs-card-body").flex_row().gap(12.0);
     if tile.face {
         body = body.child(

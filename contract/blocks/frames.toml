@@ -55,6 +55,7 @@ sets = ["width", "min-width", "max-width", "opacity", "hidden"]
 defaults = {}
 
 [block.detail-page]
+mark = "drawn"
 # Gestures as at `card` (see there): `menu` = right click or the Menu key on the page, one entry per `[[action]]` (edit, delete ...); the
 # record of the call is the one the page shows. `activate` is not bound by a click (the page is already open).
 accepts = [
@@ -151,6 +152,7 @@ parts = ["root", "text", "confirm", "cancel"]
 states = ["default", "busy"]
 
 [block.tile-grid]
+mark = "drawn"
 # Gestures as at `card` (see there): `activate` = click on a tile; `menu` = right click or Menu key on a tile, one entry per `[[action]]`; the
 # record of the call is the tile.
 accepts = [

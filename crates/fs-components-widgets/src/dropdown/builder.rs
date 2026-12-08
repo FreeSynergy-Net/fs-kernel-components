@@ -15,6 +15,7 @@ use blinc_layout::div::{Div, div};
 use blinc_layout::overlay_state::overlay_stack;
 use blinc_layout::widgets::overlay_stack::{OverlayBuilder, OverlayHandle};
 use fs_components_commands::{CommandId, Resolved, TextKey};
+use fs_components_core::actor_mark::Mark;
 use fs_components_words::{Locale, Localized};
 
 type Trigger = Arc<dyn Fn(bool) -> Div + Send + Sync>;
@@ -65,6 +66,22 @@ impl Dropdown {
         self
     }
 
+    /// A line the person can choose that names an actor, with its mark.
+    #[must_use]
+    pub fn item_marked(
+        mut self,
+        label: impl Into<String>,
+        mark: Mark,
+        action: impl Fn() + Send + Sync + 'static,
+    ) -> Self {
+        self.entries.push(Entry::Marked {
+            label: label.into(),
+            mark,
+            action: Arc::new(action),
+        });
+        self
+    }
+
     /// A line that is shown and cannot be chosen.
     #[must_use]
     pub fn item_disabled(mut self, label: impl Into<String>) -> Self {
@@ -96,6 +113,11 @@ impl Dropdown {
     pub fn separator(mut self) -> Self {
         self.entries.push(Entry::Separator);
         self
+    }
+
+    #[cfg(test)]
+    pub(crate) fn entries(&self) -> &[Entry] {
+        &self.entries
     }
 
     /// The width of the panel.

@@ -4,29 +4,12 @@
 
 use std::sync::Arc;
 
+use fs_components_core::actor_mark::Mark;
+
 use super::after_removal::{AfterRemoval, First};
 use super::at_start::{AtStart, Start};
+pub use super::entry::Entry;
 pub use super::props::Props;
-
-/// One option: a record of the source.
-#[non_exhaustive]
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Entry {
-    /// The IRI of the record: the value.
-    pub iri: String,
-    /// What the person reads (`option-label`).
-    pub label: String,
-}
-
-impl Entry {
-    /// An option.
-    pub fn new(iri: impl Into<String>, label: impl Into<String>) -> Self {
-        Self {
-            iri: iri.into(),
-            label: label.into(),
-        }
-    }
-}
 
 /// How far the reading of the source is (`input.load`): while it is not ready there is no word about "no record yet".
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -168,7 +151,8 @@ impl State {
             Mode::Empty
         } else if self.props.multiple {
             Mode::Multiple
-        } else if self.props.suggest {
+        } else if self.props.suggest && self.entries.iter().all(|e| e.mark.is_none()) {
+            // a typed name cannot carry a mark: a source with actors is picked from the list
             Mode::Suggest
         } else {
             Mode::Single
@@ -216,6 +200,11 @@ impl State {
             .iter()
             .find(|e| e.iri == iri)
             .map(|e| e.label.as_str())
+    }
+
+    /// The mark of the option with this IRI.
+    pub fn mark_of(&self, iri: &str) -> Option<&Mark> {
+        self.entries.iter().find(|e| e.iri == iri)?.mark.as_ref()
     }
 
     /// What is typed into the field of `suggest`.
