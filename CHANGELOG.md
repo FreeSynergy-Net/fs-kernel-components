@@ -2,7 +2,7 @@
 
 Version = tag.
 
-## Unreleased
+## 0.3.2
 
 - **profile-records, review fix, `fs-settings`:** `ProfileRecords::set_lock` refuses a blank reason with `bad-arguments` (400), and `MemoryRecords` does so too (before, it kept it; `ProfileStore::lock` refused it already). The suite also checks that a `put` after a `remove` keeps the removed content as earlier, and that a node with `hidden`/`more` is kept whole or refused without a change. Written with AI help (Claude Sonnet 5.5, worker).
 - Auf Deutsch (profile-records, review fix): Eine leere Begruendung fuer eine Sperre wird auch von der Ablage abgelehnt; die Pruefsuite deckt zwei weitere Faelle ab. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
