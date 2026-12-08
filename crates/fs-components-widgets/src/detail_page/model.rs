@@ -130,6 +130,8 @@ pub struct Sheet {
     /// A picture: a `data:` URI, a local file or a URL. Without one (or one that cannot be loaded) the sheet shows the initials of
     /// the title.
     pub image: Option<String>,
+    /// The record is nobody and nothing pictures it: no face, no initials ([`Sheet::without_face`]).
+    pub faceless: bool,
 }
 
 impl Sheet {
@@ -146,6 +148,13 @@ impl Sheet {
     #[must_use]
     pub fn with_image(mut self, image: impl Into<String>) -> Self {
         self.image = Some(image.into());
+        self
+    }
+
+    /// This sheet without a face.
+    #[must_use]
+    pub fn without_face(mut self) -> Self {
+        self.faceless = true;
         self
     }
 

@@ -231,3 +231,20 @@ fn a_phone_field_has_the_freedesktop_phone_icon() {
         "call-start"
     );
 }
+
+#[test]
+fn only_a_record_with_a_picture_channel_has_a_face() {
+    let faceless = |preview: bool| {
+        let mut i = input("single-record@1.2.0", &[]);
+        if preview {
+            i.channels.push(ChannelInfo {
+                name: "preview".to_owned(),
+                fields: vec![field("media", "")],
+                choices: Vec::new(),
+            });
+        }
+        sheet(&i, &i.rows[0], &ctx(Locale::english())).faceless
+    };
+    assert!(faceless(false), "a program or a source is no person");
+    assert!(!faceless(true));
+}

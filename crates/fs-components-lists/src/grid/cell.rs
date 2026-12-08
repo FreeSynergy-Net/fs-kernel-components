@@ -41,6 +41,8 @@ pub struct CellAt<'a> {
     pub open: bool,
     /// The keys are inside this cell (variant `cells-hold`, after Enter): the content has them, not the grid.
     pub inside: bool,
+    /// The words of the cell as its column shows them (cut to its width); `None` = the grid has no fitted columns.
+    pub shown: Option<&'a str>,
 }
 
 impl<'a> CellAt<'a> {
@@ -51,7 +53,15 @@ impl<'a> CellAt<'a> {
             col,
             open,
             inside,
+            shown: None,
         }
+    }
+
+    /// The same place with the words as the column shows them.
+    #[must_use]
+    pub fn showing(mut self, words: &'a str) -> Self {
+        self.shown = Some(words);
+        self
     }
 }
 
@@ -61,6 +71,13 @@ pub trait CellView: Send + Sync {
     fn cell(&self, at: &CellAt<'_>) -> Option<Div> {
         let _ = at;
         None
+    }
+
+    /// Whether the element of this cell stands beside its words and takes the room the first column keeps free for that: the
+    /// words are then cut that much earlier ([`CellAt::shown`]).
+    fn beside_words(&self, at: &CellAt<'_>) -> bool {
+        let _ = at;
+        false
     }
 
     /// The element of the head cell of the column `col`.

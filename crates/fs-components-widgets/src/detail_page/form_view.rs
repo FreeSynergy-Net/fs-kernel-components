@@ -1,5 +1,5 @@
 //! The page as a [`FormView`] of the form `single-record@^1.2.0`: the first record is the page; `label` names it, `preview` is its
-//! picture, `summary` and `state` stand under the name, `mark` is the kind of actor below them, `fields` are the cards. The values of a field are found by their PATH, never
+//! picture (a module that maps no `preview` has records without a face), `summary` and `state` stand under the name, `mark` is the kind of actor below them, `fields` are the cards. The values of a field are found by their PATH, never
 //! by position, so a field with two values (two e-mails) shows two cards under one label and a field without a value shifts nothing.
 //! An older Minor (1.0.0, 1.1.0, whose `fields` do not repeat) is read the same way (tolerant reader, `forms.txt` rule "repeated value").
 //!
@@ -19,6 +19,7 @@ use fs_components_core::referent::ShownText;
 use fs_components_core::keys::Key;
 
 use super::{Field, FieldKind, Section, Sheet, page};
+use crate::person_face::PersonFace;
 use crate::row_commands::{FireRow, Outcome, RowCommands};
 
 /// The widget this view is (`widget` of the block `detail-page`).
@@ -112,7 +113,9 @@ pub fn sheet(input: &FormInput, row: &FormRow, ctx: &DrawCtx) -> Sheet {
     .with_summary(text("summary"))
     .with_state(text("state"))
     .with_mark(Mark::of(row, ctx));
-    if let Some(image) = row.plain("preview") {
+    if !PersonFace::belongs_to(input) {
+        sheet = sheet.without_face();
+    } else if let Some(image) = row.plain("preview") {
         sheet = sheet.with_image(image);
     }
     sheet

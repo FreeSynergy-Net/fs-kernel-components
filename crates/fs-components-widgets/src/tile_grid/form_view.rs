@@ -24,6 +24,7 @@ use fs_components_lists::grid::Grid;
 use super::{Tile, TileGrid};
 use crate::detail_page::Field;
 use crate::detail_page::form_view::{heads, section_said};
+use crate::person_face::PersonFace;
 use crate::row_commands::ChoosingRows;
 
 /// The widget this view is (`widget` of the block `tile-grid`).
@@ -32,17 +33,12 @@ pub const WIDGET: &str = "TileGrid";
 /// The channel of `tiles@1.1.0` that carries the facts.
 pub const FACTS: &str = "facts";
 
-/// The channel of the picture and the block that draws it as a face.
+/// The channel of the picture.
 const PREVIEW: &str = "preview";
-const FACE_BLOCK: &str = "person-face";
 
 /// The tiles of `input`, one per record, in order.
 pub fn tiles(input: &FormInput, say: &dyn Fn(&str) -> String) -> Vec<Tile> {
-    let block = input
-        .channel(PREVIEW)
-        .and_then(|c| c.fields.first())
-        .map_or("", |f| f.block.as_str());
-    let face = block.is_empty() || block == FACE_BLOCK;
+    let face = PersonFace::belongs_to(input);
     let heads = heads(input, FACTS, say);
     input
         .rows

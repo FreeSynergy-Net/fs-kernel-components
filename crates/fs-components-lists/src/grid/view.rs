@@ -115,11 +115,11 @@ impl Grid {
         self.fitted.as_ref().map_or(self.width, |f| f.width(c))
     }
 
-    /// `words` as column `c` shows them.
-    pub(super) fn shown_in(&self, c: usize, words: &str) -> String {
+    /// `words` as column `c` shows them; `marked` = a mark stands beside them.
+    pub(super) fn shown_in(&self, c: usize, words: &str, marked: bool) -> String {
         self.fitted
             .as_ref()
-            .map_or_else(|| words.to_owned(), |f| f.words(c, words, false))
+            .map_or_else(|| words.to_owned(), |f| f.words(c, words, marked))
     }
 
     /// The variant `headless`: no head row (the cells say themselves what they are, as the tiles of a tile grid do).
