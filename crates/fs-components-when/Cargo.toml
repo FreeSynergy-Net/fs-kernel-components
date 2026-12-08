@@ -21,3 +21,8 @@ fs-components-form = { path = "../fs-components-form", version = "0.6.3" }
 
 [dev-dependencies]
 fs-components-styles = { path = "../fs-components-styles", version = "0.6.3" }
+# To build the mounted input in a test.
+blinc_cn.workspace = true
+blinc_core.workspace = true
+blinc_theme.workspace = true
+fs-kernel-decision.workspace = true

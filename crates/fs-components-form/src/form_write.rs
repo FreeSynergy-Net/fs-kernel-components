@@ -102,6 +102,16 @@ pub mod trigger {
     pub const ALL: [&str; 5] = [ACTIVATE, MENU, DROP, QUICK_ADD, CREATE];
 }
 
+/// The argument words of the command slots, as the contract's `args` write them.
+pub mod arg {
+    /// The column (group) an entry goes into.
+    pub const COLUMN: &str = "column";
+    /// The lane (second grouping) an entry goes into.
+    pub const LANE: &str = "lane";
+    /// The entry it goes before.
+    pub const BEFORE: &str = "before";
+}
+
 /// What the reader did: the trigger word and, at the slot `menu`, the entry of the context menu. A parameter object, so the entry
 /// cannot be mixed up with the record (a second optional text next to it).
 ///
@@ -216,6 +226,20 @@ pub trait FormWrite: Send + Sync {
     /// The reason as a code. Default: [`WriteRefused::unbound`].
     fn may_fire(&self, gesture: Gesture<'_>, _record: Option<&str>) -> Result<(), WriteRefused> {
         Err(WriteRefused::unbound(gesture.trigger))
+    }
+
+    /// [`FormWrite::may_fire`] with the arguments the gesture would carry (a `drop`: where to), so a host can refuse one
+    /// destination and allow another. The default does not look at them.
+    ///
+    /// # Errors
+    /// The reason as a code.
+    fn may_fire_with(
+        &self,
+        gesture: Gesture<'_>,
+        record: Option<&str>,
+        _args: &[WriteArg],
+    ) -> Result<(), WriteRefused> {
+        self.may_fire(gesture, record)
     }
 
     /// The names of the lines of the context menu of `record` at this place: one per distinct action at the trigger `menu` (the name

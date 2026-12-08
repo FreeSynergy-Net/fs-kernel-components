@@ -5,7 +5,8 @@
 
 use std::sync::Arc;
 
-use fs_components_fields::Kind;
+use blinc_layout::div::{Div, div};
+use fs_components_fields::{Kind, display};
 use fs_kernel_registry::{Keyed, Registry};
 use fs_types::{BasicType, ValueKindName};
 
@@ -22,6 +23,11 @@ pub(crate) trait WhenKind<M: SmallMonth>: Keyed + Send + Sync {
     /// Its name as a value kind.
     fn name(&self) -> Option<ValueKindName> {
         ValueKindName::basic(self.basic())
+    }
+    /// The stored text as it is read: nothing to type into, nothing to pick.
+    fn read_only(&self, stored: &str, setup: &WhenSetup) -> Div {
+        let look = setup.look;
+        div().child(look.text(stored, look.style.text.body, look.palette().text))
     }
     /// A made input.
     fn face(&self, setup: &WhenSetup) -> Arc<dyn WhenFace>;
@@ -46,6 +52,9 @@ impl<M: SmallMonth> WhenKind<M> for Date {
     fn basic(&self) -> BasicType {
         BasicType::Date
     }
+    fn read_only(&self, stored: &str, setup: &WhenSetup) -> Div {
+        shown_field(Kind::Date, stored, setup)
+    }
     fn face(&self, setup: &WhenSetup) -> Arc<dyn WhenFace> {
         stamp::Stamp::<M>::make(Kind::Date, &stamp::DayOnly, setup)
     }
@@ -61,6 +70,9 @@ impl<M: SmallMonth> WhenKind<M> for DateTime {
     fn basic(&self) -> BasicType {
         BasicType::DateTime
     }
+    fn read_only(&self, stored: &str, setup: &WhenSetup) -> Div {
+        shown_field(Kind::DateTime, stored, setup)
+    }
     fn face(&self, setup: &WhenSetup) -> Arc<dyn WhenFace> {
         stamp::Stamp::<M>::make(Kind::DateTime, &stamp::DayAndTime, setup)
     }
@@ -75,6 +87,9 @@ impl Keyed for LocalDateTime {
 impl<M: SmallMonth> WhenKind<M> for LocalDateTime {
     fn basic(&self) -> BasicType {
         BasicType::LocalDateTime
+    }
+    fn read_only(&self, stored: &str, setup: &WhenSetup) -> Div {
+        <DateTime as WhenKind<M>>::read_only(&DateTime, stored, setup)
     }
     /// A kind of [`DateTime`]: the field keeps a wall-clock text as written, so the input is the same.
     fn face(&self, setup: &WhenSetup) -> Arc<dyn WhenFace> {
@@ -95,6 +110,17 @@ impl<M: SmallMonth> WhenKind<M> for TimeOfDay {
     fn face(&self, setup: &WhenSetup) -> Arc<dyn WhenFace> {
         clock::Clock::make(setup)
     }
+}
+
+/// The display of a basic field over its stored text.
+fn shown_field(kind: Kind, stored: &str, setup: &WhenSetup) -> Div {
+    let parts = kind.field().split(stored);
+    div().child(display(
+        kind,
+        &parts,
+        &setup.look,
+        setup.field_words.as_ref(),
+    ))
 }
 
 /// Every kind there is.

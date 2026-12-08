@@ -17,9 +17,12 @@ use fs_components_form::component::{
 use fs_components_form::form_write::{
     FormWrite, Gesture, NoWrite, WriteArg, WriteDone, WriteRefused,
 };
+use fs_components_form::key::{Key, KeyEvent};
 use fs_components_form::page_scope::{PageScope, ScopeListener, Subscription};
 use fs_components_form::place_info::PlaceInfo;
-use fs_components_form::state::{HasState, StateName, States};
+use fs_components_form::roving::{Axis, next};
+use fs_components_form::state::{Allowed, Aspect, HasState, Holding, Reason, StateName, States};
+use fs_kernel_decision::{NeedKey, Needed, Pending, Ruling};
 use fs_types::contract_name::CheckedName;
 use fs_types::value_kind::{BasicKind, ValueKind, Written};
 use fs_types::{BasicType, BasicValue, Page, PageCursor, Reference, TimeSpan, TimeSpec};
@@ -79,7 +82,7 @@ impl FormWrite for Taken {
 struct Two;
 
 impl PageSource for Two {
-    fn page(&self, from: Option<&PageCursor>, _limit: usize) -> Page<ItemKey> {
+    fn page(&self, from: Option<&PageCursor>) -> Page<ItemKey> {
         Page {
             items: vec![item("p")],
             next: from.is_none().then(|| PageCursor("two words ".to_owned())),
@@ -294,11 +297,13 @@ fn scope_and_watch_are_told_once_per_change() {
 fn a_cycle_is_refused_and_what_goes_out_is_what_was_done() {
     let sink = Arc::new(Taken::default());
     let handle = all(sink.clone(), Arc::default(), Arc::default());
+    allow(&handle);
     let _ = before().tell(&handle);
     assert!(matches!(handle.link(&edge("b", "a")), Told::No(_)));
     let _ = handle.lift(&item("a"));
     let to = Destination {
         group: Some(head("done")),
+        lane: None,
         before: Some(item("c")),
     };
     assert_eq!(handle.put(&to), Told::Yes(Done::Changed));
@@ -318,4 +323,135 @@ fn a_cycle_is_refused_and_what_goes_out_is_what_was_done() {
     let _ = handle.load_more();
     let _ = handle.load_more();
     assert_eq!(handle.paging.total(), Total::Known(2));
+}
+
+fn allow(handle: &All) {
+    for aspect in [Aspect::Show, Aspect::Use, Aspect::Write] {
+        let _ = handle.tell(aspect, Ruling::Yes(Allowed));
+    }
+}
+
+fn state(word: &str) -> StateName {
+    StateName::parse(word).expect("word")
+}
+
+#[test]
+fn a_handle_nobody_told_anything_allows_nothing() {
+    let sink = Arc::new(Taken::default());
+    let handle = all(sink.clone(), Arc::default(), Arc::default());
+    assert!(!matches!(handle.holds(&state("hidden")), Holding::No));
+    assert!(!matches!(handle.holds(&state("readonly")), Holding::No));
+    assert!(matches!(handle.holds(&state("default")), Holding::No));
+    let at = DraftAt::default();
+    let _ = handle.type_in(&at, &Written::new("new"));
+    assert_eq!(handle.commit(&at), Told::No(Reason::no_say()));
+    assert!(sink.0.lock().expect("lock").is_empty());
+}
+
+#[test]
+fn a_draft_is_not_written_while_a_state_forbids_it() {
+    let sink = Arc::new(Taken::default());
+    let handle = all(sink.clone(), Arc::default(), Arc::default());
+    allow(&handle);
+    let at = DraftAt::default();
+    let _ = handle.type_in(&at, &Written::new("new"));
+    let no = || Ruling::No(Reason::no_say());
+    // hidden, readonly, and the three of `Use` (locked, unsupported, disabled share this path)
+    for aspect in [Aspect::Show, Aspect::Use, Aspect::Write] {
+        let _ = handle.tell(aspect, no());
+        assert_eq!(handle.commit(&at), Told::No(Reason::no_say()), "{aspect:?}");
+        let _ = handle.tell(aspect, Ruling::Yes(Allowed));
+    }
+    let wait = Pending::missing(Needed::of(NeedKey::fixed("test.answer")));
+    let _ = handle.tell(Aspect::Write, Ruling::NotYet(wait.clone()));
+    assert_eq!(handle.commit(&at), Told::NotYet(wait));
+    let _ = handle.tell(Aspect::Write, Ruling::Yes(Allowed));
+    assert!(sink.0.lock().expect("lock").is_empty());
+    assert_eq!(handle.commit(&at), Told::Yes(Done::Changed));
+    assert_eq!(sink.0.lock().expect("lock").len(), 1);
+}
+
+/// Refuses the column `done`, and remembers what it was asked and told.
+#[derive(Default)]
+struct NotDone(Mutex<Vec<Vec<WriteArg>>>);
+
+impl FormWrite for NotDone {
+    fn can(&self, _channel: &str, _record: Option<&str>) -> bool {
+        true
+    }
+    fn send(
+        &self,
+        _channel: &str,
+        _record: Option<&str>,
+        _args: &[WriteArg],
+    ) -> Result<WriteDone, WriteRefused> {
+        Ok(WriteDone::default())
+    }
+    fn may_fire_with(
+        &self,
+        _gesture: Gesture<'_>,
+        _record: Option<&str>,
+        args: &[WriteArg],
+    ) -> Result<(), WriteRefused> {
+        self.0.lock().expect("lock").push(args.to_vec());
+        if args.contains(&WriteArg::text("column", "done")) {
+            return Err(WriteRefused::new("column-full"));
+        }
+        Ok(())
+    }
+    fn fire(
+        &self,
+        _gesture: Gesture<'_>,
+        _record: Option<&str>,
+        args: &[WriteArg],
+    ) -> Result<WriteDone, WriteRefused> {
+        self.0.lock().expect("lock").push(args.to_vec());
+        Ok(WriteDone::default())
+    }
+}
+
+#[test]
+fn a_drop_is_asked_with_the_destination_it_is_done_with() {
+    let sink = Arc::new(NotDone::default());
+    let handle = all(sink.clone(), Arc::default(), Arc::default());
+    let _ = before().tell(&handle);
+    let _ = handle.lift(&item("a"));
+    let to = |column: &str| Destination {
+        group: Some(head(column)),
+        lane: Some(head("mine")),
+        before: Some(item("c")),
+    };
+    assert!(matches!(handle.order.may_go(&to("done")), Told::No(_)));
+    assert_eq!(handle.order.may_go(&to("open")), Told::Yes(Done::Unchanged));
+    let _ = handle.put(&to("open"));
+    let said = sink.0.lock().expect("lock");
+    assert_eq!(said[1], said[2]);
+    assert_eq!(
+        said[2],
+        [
+            WriteArg::text("column", "open"),
+            WriteArg::text("lane", "mine"),
+            WriteArg::text("before", "https://example.org/c"),
+        ]
+    );
+}
+
+#[test]
+fn the_sets_move_by_the_one_roving_rule() {
+    let skipped = next(3, Some(0), Key::Down, Axis::Vertical, false, &|i| i == 1);
+    assert_eq!(skipped, Some(2));
+    let handle = plain();
+    let _ = before().tell(&handle);
+    for (key, at) in [
+        (Key::Down, "a"),
+        (Key::Right, "b"),
+        (Key::End, "c"),
+        (Key::Down, "c"),
+        (Key::Left, "b"),
+        (Key::Home, "a"),
+        (Key::Up, "a"),
+    ] {
+        let _ = handle.many.key(KeyEvent::new(key));
+        assert_eq!(handle.many.current(), Some(item(at)), "{key:?}");
+    }
 }

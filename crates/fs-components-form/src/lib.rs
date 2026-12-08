@@ -27,6 +27,7 @@ pub mod overlays;
 pub mod page_scope;
 pub mod place_info;
 pub mod referent;
+pub mod roving;
 pub mod state;
 mod unit_view;
 pub mod view_choice;

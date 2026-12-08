@@ -1,7 +1,7 @@
 //! Changing values.
 //!
-//! Pattern: Mixin over a State object – what was typed, kept and refused lives in [`Draft`]. Whether it may be typed at all
-//! is a state (`HasState`, aspect `Write`), not asked here.
+//! Pattern: Mixin over a State object – what was typed, kept and refused lives in [`Draft`]. Whether it may be written is a
+//! state: [`Edits::commit`] asks the element's own `States`, once for every component.
 
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
@@ -11,9 +11,9 @@ use fs_types::contract_name::CheckedName;
 use fs_types::value_kind::{PartName, ValueKind, Written};
 
 use super::{Done, Told, done, lock};
-use crate::component::{ItemKey, Mounted, ViewState};
+use crate::component::{ItemKey, ViewState};
 use crate::form_write::{FormWrite, WriteArg, WriteValue};
-use crate::state::Reason;
+use crate::state::{HasState, Reason};
 
 /// The channel of a changed value.
 const CHANGE: &str = "change";
@@ -167,7 +167,7 @@ impl Draft {
 }
 
 /// Pattern: Mixin over a State object – editing.
-pub trait Edits: Mounted {
+pub trait Edits: HasState {
     /// The ONE accessor a component writes.
     fn draft(&self) -> &Draft;
 
@@ -176,9 +176,13 @@ pub trait Edits: Mounted {
         self.draft().type_in(at, typed)
     }
 
-    /// Write the draft.
+    /// Write the draft, unless the states forbid it ([`crate::state::States::writable`]): then nothing is sent and the
+    /// draft stays.
     fn commit(&self, at: &DraftAt) -> Told {
-        self.draft().commit(at)
+        match self.states().writable() {
+            Told::Yes(_) => self.draft().commit(at),
+            refused => refused,
+        }
     }
 
     /// Drop the draft.

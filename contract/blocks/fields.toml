@@ -207,7 +207,7 @@ scope = "block"
 summary = "The input of a date, a date with time or a time of day: typed, or chosen in a small month and a list of times."
 summary_de = "Die Eingabe eines Datums, eines Termins mit Uhrzeit oder einer Uhrzeit: getippt oder in einem kleinen Monat und einer Zeitenliste gew\u00e4hlt."
 parts = ["root", "input", "trigger", "panel"]
-states = ["focus", "invalid", "open"]
+states = ["focus", "invalid", "open", "readonly", "withheld"]
 
 # `field-shortcut` has NO `renders` on purpose: the basic type `shortcut` does not exist in fs-types yet (an own, later job: a base type on
 # keyboard-types 0.8.3 with an adapter in fs-types). Until then the block is named in a description by hand and the catalog never chooses

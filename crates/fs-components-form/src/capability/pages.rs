@@ -22,8 +22,8 @@ pub enum Total {
 
 /// Pattern: Strategy – where the pages of a set come from.
 pub trait PageSource: Send + Sync {
-    /// At most `limit` items from `from` on.
-    fn page(&self, from: Option<&PageCursor>, limit: usize) -> Page<ItemKey>;
+    /// The next items from `from` on. How many make a page is the source's own data (its limit); nobody asks for a size.
+    fn page(&self, from: Option<&PageCursor>) -> Page<ItemKey>;
 }
 
 /// What [`Paging`] keeps.
@@ -36,7 +36,8 @@ struct Loaded {
     under_way: bool,
 }
 
-/// Pattern: State – how far a set is loaded, written once for every component.
+/// Pattern: State – how far a set is loaded, written once for every component. It only counts: the items of a page reach
+/// the handle through the host's next `Listing` (A6.1, facts only through `renew`).
 pub struct Paging {
     source: Arc<dyn PageSource>,
     loaded: Mutex<Loaded>,
@@ -83,8 +84,7 @@ impl Paging {
             loaded.under_way = true;
             loaded.next.clone()
         };
-        // the size of a page is the source's own: no number is fixed here
-        let page = self.source.page(from.as_ref(), usize::MAX);
+        let page = self.source.page(from.as_ref());
         let mut loaded = lock(&self.loaded);
         loaded.under_way = false;
         loaded.count += page.items.len();
