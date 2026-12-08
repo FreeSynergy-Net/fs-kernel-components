@@ -12,7 +12,7 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-24.04
-    timeout-minutes: 75   # up to 60 min wait for the check run of the tag (it takes about 35)
+    timeout-minutes: 165  # up to 150 min wait for the check run of the tag (it has taken 53 with queueing)
     permissions:
       contents: write   # create the release (own GITHUB_TOKEN, no other secret)
       actions: read     # read the check.yml run of this tag
@@ -28,7 +28,7 @@ jobs:
           git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "::error::commit $GITHUB_SHA is not on main - tag only commits that are merged into main"; exit 1; }
       # Only the check run of THIS tag counts (push, head_branch = tag, head_sha = commit): it runs the full `release` test
       # profile, a branch or main run of the same commit does not. The newest such run decides (its latest attempt).
-      # Missing, running or API error: wait up to 60 min; anything else than success: no release. Red check re-run green: re-run this job.
+      # Missing, running or API error: wait up to 150 min; anything else than success: no release. Red check re-run green: re-run this job.
       - name: check.yml of this tag must be green
         env:
           GH_TOKEN: ${{ github.token }}
@@ -38,7 +38,7 @@ jobs:
           set -euo pipefail
           pick='[.workflow_runs[] | select(.event == "push" and .head_branch == env.TAG and .head_sha == env.GITHUB_SHA)]
             | max_by(.run_number) | if . == null then "missing" elif .status != "completed" then "open" else .conclusion // "unknown" end'
-          while (( SECONDS < 3600 )); do
+          while (( SECONDS < 9000 )); do
             state=$(gh api -X GET "repos/$GH_REPO/actions/workflows/check.yml/runs" -f event=push -f branch="$TAG" -f head_sha="$GITHUB_SHA" -f per_page=100 --jq "$pick") || state=api-error
             case "$state" in
               success) exit 0 ;;
@@ -46,7 +46,7 @@ jobs:
               *) echo "::error::check.yml of tag $TAG ended with '$state' - no release"; exit 1 ;;
             esac
           done
-          echo "::error::no green check.yml run of tag $TAG for $GITHUB_SHA within 60 min - no release"; exit 1
+          echo "::error::no green check.yml run of tag $TAG for $GITHUB_SHA within 150 min - no release"; exit 1
       - name: notes from CHANGELOG.md (tag, Cargo version and section must agree)
         env:
           TAG: ${{ github.ref_name }}
