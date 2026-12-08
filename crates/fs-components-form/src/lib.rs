@@ -12,8 +12,10 @@
 #![allow(clippy::must_use_candidate, clippy::module_name_repetitions)]
 
 pub mod ask;
+pub mod capability;
 pub mod choice_source;
 pub mod clock;
+pub mod component;
 pub mod form_read;
 pub mod form_view;
 pub mod form_write;
@@ -25,5 +27,6 @@ pub mod overlays;
 pub mod page_scope;
 pub mod place_info;
 pub mod referent;
+pub mod state;
 mod unit_view;
 pub mod view_choice;
