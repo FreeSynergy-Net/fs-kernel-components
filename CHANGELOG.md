@@ -2,7 +2,7 @@
 
 Version = tag.
 
-## Unreleased
+## 0.3.2
 
 - **profile-records, gate fix, `fs-settings` (feature `conformance`):** the suite builds no connection context any more; `ProfileRecordsFixture::person` supplies it and `RecordsBench::new` takes it (the gate `doors` lets only a connection owner build one). Written with AI help (Claude Sonnet 5.5, worker).
 - Auf Deutsch (profile-records, gate fix): Die Pruefsuite baut den Kontext der Person nicht mehr selbst; der Pruefling liefert ihn. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
