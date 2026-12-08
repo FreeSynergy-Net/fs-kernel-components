@@ -62,6 +62,8 @@ pub enum Outcome {
     Shown(String),
     /// The person closed the box; the caller removes it.
     Closed,
+    /// A word of the record shown (`activate`, `menu`) went to the host, which may have refused it.
+    Sent,
     /// The step was not possible.
     Refused(Refusal),
     /// The key is not bound to anything.

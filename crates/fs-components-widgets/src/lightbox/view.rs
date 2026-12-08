@@ -44,16 +44,18 @@ impl LightBox {
                 l.counter
                     .replacen("{}", &at.to_string(), 1)
                     .replacen("{}", &of.to_string(), 1);
-            let bar = div()
+            let mut bar = div()
                 .class("fs-lb-bar")
-                .child(text(count).class("fs-lb-count").no_wrap())
-                .child(self.button("close", &l.close, Command::Close, false));
+                .child(text(count).class("fs-lb-count").no_wrap());
+            if self.closable {
+                bar = bar.child(self.button("close", &l.close, Command::Close, false));
+            }
             let at_first = !viewer.wraps() && at <= 1;
             let at_last = !viewer.wraps() && at >= of;
             let body = div()
                 .class("fs-lb-body")
                 .child(self.button("prev", &l.prev, Command::Prev, at_first))
-                .child(self.stage(viewer))
+                .child(self.worded(self.stage(viewer), viewer))
                 .child(self.button("next", &l.next, Command::Next, at_last));
             let caption = viewer
                 .current()
@@ -64,6 +66,26 @@ impl LightBox {
                     .id(format!("{}-caption", self.id)),
             )
         })
+    }
+
+    /// The stage with the two words of the record shown (unchanged where the items are no records).
+    fn worded(&self, stage: Div, viewer: &Viewer) -> Div {
+        let Some(commands) = viewer.current().and_then(|m| self.commands(&m.key)) else {
+            return stage;
+        };
+        let menu = commands.clone();
+        stage
+            .id(format!("{}-stage", self.id))
+            .cursor_pointer()
+            .on_click(move |ctx| {
+                // the right button clicks too: it is the menu's
+                if ctx.mouse_button == 0 {
+                    let _ = commands.activate();
+                }
+            })
+            .on_right_click(move |ctx| {
+                let _ = menu.menu_at((ctx.mouse_x, ctx.mouse_y));
+            })
     }
 
     fn stage(&self, viewer: &Viewer) -> Div {

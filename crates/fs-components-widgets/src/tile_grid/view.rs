@@ -103,7 +103,7 @@ impl TileGrid {
 
     /// A key on `grid`: Enter, Shift+F10 and the Menu key are the words of the tile under the cursor ([`RowCommands`], the one key
     /// table of every record), everything else walks the grid.
-    pub fn press(&self, grid: &Grid, event: KeyEvent) -> bool {
+    pub(super) fn press(&self, grid: &Grid, event: KeyEvent) -> bool {
         let word = grid
             .cursor()
             .and_then(|(row, col)| tile_at(&self.tiles, grid.column_count(), &row, &col))
