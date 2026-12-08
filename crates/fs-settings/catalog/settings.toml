@@ -1,0 +1,11 @@
+version = "0.1"
+
+# The frontend the program opens (ADR 0094 4(b), ADR 0100). Read by `ShellSettings`.
+# The list and the default are only known to the running program: it hands in its installed frontends, and its
+# `fs:default`, else its standard frontend, replaces the default written here.
+[[setting]]
+owner = "fs.shell"
+key = "fs.shell.frontend"
+enum-from = "installed:frontend"
+schema = { type = "string", default = "standard" }
+group = "look"

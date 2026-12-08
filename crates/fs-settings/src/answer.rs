@@ -85,7 +85,7 @@ impl SettingsAnswer {
 fn entry(d: &Declaration) -> EntryView {
     EntryView {
         key: d.key.as_str().to_owned(),
-        kind: EntryKind::of(&d.kind, &|c| d.choice_key(c)),
+        kind: EntryKind::of(&crate::Kind::from(&d.kind), &|c| d.choice_key(c)),
         default: d.default.to_raw(),
         per_device: per_device(d.place),
         human_only: d.human_only,

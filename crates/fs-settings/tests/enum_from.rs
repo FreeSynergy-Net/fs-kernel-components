@@ -46,8 +46,8 @@ fn file(from: &str) -> String {
 fn keys_of(f: &CatalogFile, key: &str) -> Vec<String> {
     let list = f.declarations().unwrap();
     let d = list.iter().find(|d| d.key.as_str() == key).unwrap();
-    match &d.kind {
-        Kind::Choice { keys } => keys.clone(),
+    match Kind::from(&d.kind) {
+        Kind::Choice { keys } => keys,
         k => panic!("{k:?}"),
     }
 }

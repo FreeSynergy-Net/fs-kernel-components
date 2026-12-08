@@ -4,6 +4,8 @@ Version = tag.
 
 ## Unreleased
 
+- **fs-settings: a setting's kind is a value kind (SN-2, branch `unreviewed/sn-2-value-kinds`; breaking):** `Declaration.kind` is `DeclaredKind`, a fs-types `ValueKind` with the limits of the declaration (one object per kind); `Kind`/`Value` stay as a facade with `From` both ways. New `Declaration.floor` and the file field `by-nature = "global"`; any other value is refused. `fs.shell.frontend` is declared in `crates/fs-settings/catalog/settings.toml`. Written with the help of Claude (Anthropic).
+
 ## 0.5.3
 
 - **`table` and `grid` of the form `rows`:** a column is as wide as its words ask for (automatic table layout of CSS 2.1 §17.5.2.2) instead of the same share for all. No word is broken in the middle any more; where even the longest words do not all fit, the wide columns end their word in an ellipsis. No API change. Written with AI help, Claude Sonnet 5.5.

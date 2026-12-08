@@ -1,12 +1,14 @@
-//! What a setting may hold: its kind (declared), its value (checked), and the primitive form a store keeps.
+//! The old shape of what a setting may hold ([`Kind`], [`Value`]) and the primitive form a store keeps ([`Raw`]).
 //!
-//! Pattern: Value objects + one checking function per kind ([`Kind::read`]). The kinds are a closed list; a new kind is a
-//! new variant (draft O12: fs-types `BasicType` has no yes/no and no whole number yet, so this list is the crate's own).
+//! Pattern: Facade – the checking is in the value kind of the declaration ([`crate::DeclaredKind`]); these stay until
+//! their callers are gone, with `From` both ways.
 
 use fs_types::coded::Coded;
-use fs_types::{BasicValue, Language, TimeZoneName};
+use fs_types::value_kind::Written;
+use fs_types::{BasicValue, Flag, Integer, Language, TimeZoneName};
 
-use crate::codes::{SettingCode, keys};
+use crate::codes::SettingCode;
+use crate::declared_kind::DeclaredKind;
 use crate::layer::Layer;
 use crate::names::SettingKey;
 
@@ -85,68 +87,54 @@ impl Kind {
     /// Reads `raw` as a value of this kind. `layer` only names where it came from in a failure.
     ///
     /// # Errors
-    /// `wrong-type`, `out-of-range`, `unknown-choice`, `bad-language`, `bad-zone`, `text-too-long` with `key` and `layer`.
+    /// As [`DeclaredKind::read`].
     pub fn read(
         &self,
         key: &SettingKey,
         layer: Layer,
         raw: &Raw,
     ) -> Result<Value, Coded<SettingCode>> {
-        let fail = |code: SettingCode| {
-            Coded::new(code)
-                .with_text(keys::KEY, key.as_str())
-                .with_text(keys::LAYER, layer.as_str())
-        };
-        match (self, raw) {
-            (Self::Flag, Raw::Bool(b)) => Ok(Value::Flag(*b)),
-            (Self::Whole { min, max }, Raw::Int(n)) => {
-                if n < min || n > max {
-                    Err(fail(SettingCode::OutOfRange))
-                } else {
-                    Ok(Value::Whole(*n))
-                }
-            }
-            (Self::Choice { keys: list }, Raw::Str(s)) => {
-                if list.iter().any(|k| k == s) {
-                    Ok(Value::Choice(s.clone()))
-                } else {
-                    Err(fail(SettingCode::UnknownChoice))
-                }
-            }
-            (Self::Language, Raw::Str(s)) => Language::parse(s)
-                .map(Value::Language)
-                .map_err(|_| fail(SettingCode::BadLanguage)),
-            (Self::Zone, Raw::Str(s)) => TimeZoneName::parse(s)
-                .map(Value::Zone)
-                .map_err(|_| fail(SettingCode::BadZone)),
-            (Self::Text { max_chars }, Raw::Str(s)) => {
-                let fits = u32::try_from(s.chars().count()).is_ok_and(|n| n <= *max_chars);
-                if fits && !s.contains(['\n', '\r']) {
-                    Ok(Value::Text(s.clone()))
-                } else {
-                    Err(fail(SettingCode::TextTooLong))
-                }
-            }
-            _ => Err(fail(SettingCode::WrongType)),
-        }
-    }
-
-    /// The primitive form of `text` for this kind (a profile record holds text). `None`: the text is no such primitive.
-    /// Whether it then fits the limits says [`Kind::read`].
-    pub(crate) fn raw_of_text(&self, text: &str) -> Option<Raw> {
-        match self {
-            Self::Flag => text.parse().ok().map(Raw::Bool),
-            Self::Whole { .. } => text.parse().ok().map(Raw::Int),
-            Self::Choice { .. } | Self::Language | Self::Zone | Self::Text { .. } => {
-                Some(Raw::Str(text.to_owned()))
-            }
-        }
+        DeclaredKind::from(self.clone()).read(key, layer, raw)
     }
 
     /// Whether `value` fits this kind (the same rules as [`Kind::read`] of its raw form).
     #[must_use]
-    pub fn fits(&self, key: &SettingKey, value: &Value) -> bool {
-        self.read(key, Layer::Default, &value.to_raw())
-            .is_ok_and(|v| &v == value)
+    pub fn fits(&self, _key: &SettingKey, value: &Value) -> bool {
+        DeclaredKind::from(self.clone()).fits(value)
+    }
+}
+
+/// The written form of a value: what a value kind checks.
+impl From<&Value> for Written {
+    fn from(value: &Value) -> Self {
+        match value.to_raw() {
+            Raw::Bool(b) => Written::new(&b.to_string()),
+            Raw::Int(n) => Written::new(&n.to_string()),
+            Raw::Str(s) => Written::new(&s),
+        }
+    }
+}
+
+impl From<Flag> for Value {
+    fn from(flag: Flag) -> Self {
+        Self::Flag(flag.get())
+    }
+}
+
+impl From<Integer> for Value {
+    fn from(number: Integer) -> Self {
+        Self::Whole(number.get())
+    }
+}
+
+impl From<Language> for Value {
+    fn from(language: Language) -> Self {
+        Self::Language(language)
+    }
+}
+
+impl From<TimeZoneName> for Value {
+    fn from(zone: TimeZoneName) -> Self {
+        Self::Zone(zone)
     }
 }
