@@ -1,9 +1,10 @@
-//! What is asked about a write, and where the write goes (new shape, signatures only: SN-1).
+//! What is asked about a write, and where the write goes.
 //!
 //! Pattern: Parameter Object ([`WriteAsk`]) + Value Object ([`WriteScope`], [`NewValue`]).
 
 use fs_types::value_kind::Written;
 
+use crate::layer::Layer;
 use crate::names::{ProgramName, SettingKey};
 
 /// Pattern: Value Object – what a change does to the key. Closed two, matched only in [`crate::FitsKind`].
@@ -43,17 +44,14 @@ impl<'a> WriteAsk<'a> {
         }
     }
 
-    #[expect(dead_code, reason = "SN-1 signatures: the rules of SN-3 read it")]
     pub(crate) fn key(&self) -> &SettingKey {
         self.key
     }
 
-    #[expect(dead_code, reason = "SN-1 signatures: the rules of SN-3 read it")]
     pub(crate) fn scope(&self) -> &WriteScope {
         self.scope
     }
 
-    #[expect(dead_code, reason = "SN-1 signatures: the rules of SN-3 read it")]
     pub(crate) fn new_value(&self) -> Option<&NewValue<'a>> {
         self.change.as_ref()
     }
@@ -73,10 +71,21 @@ pub enum WriteScope {
 
 impl WriteScope {
     /// The program this scope is limited to; `None` for [`WriteScope::Global`].
-    ///
-    /// Not implemented yet (SN-3): calling it panics; nothing calls it.
     #[must_use]
     pub fn program(&self) -> Option<&ProgramName> {
-        todo!("SN-3")
+        match self {
+            Self::Global => None,
+            Self::Program(program) => Some(program),
+        }
+    }
+
+    /// The layer a write in this scope lands in while the profile `profile` is active (0 = base).
+    pub(crate) fn layer(&self, profile: u64) -> Layer {
+        match (self.program(), profile) {
+            (Some(_), 0) => Layer::Program,
+            (None, 0) => Layer::Person,
+            (Some(_), _) => Layer::NamedProgram,
+            (None, _) => Layer::NamedPerson,
+        }
     }
 }

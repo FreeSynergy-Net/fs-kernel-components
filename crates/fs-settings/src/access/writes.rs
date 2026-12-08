@@ -7,36 +7,15 @@ use fs_types::coded::Coded;
 
 use super::Surface;
 use crate::codes::{SettingCode, keys};
-use crate::layer::Target;
-use crate::names::SettingKey;
 use crate::settings::Change;
-use crate::value::Value;
 
 impl Surface<'_> {
     /// `what` names the thing in the refusal.
-    fn may_write(&self, what: &str) -> Result<(), Coded<SettingCode>> {
+    pub(crate) fn may_write(&self, what: &str) -> Result<(), Coded<SettingCode>> {
         if !self.writes {
             return Err(Coded::new(SettingCode::NoRight).with_text(keys::KEY, what));
         }
         Ok(())
-    }
-
-    /// [`Settings::save`] for the actor.
-    ///
-    /// # Errors
-    /// As [`Settings::save`]; `not-declared` for a human-only key and a bot; `no-right` for every bot, every run and every claimed actor:
-    /// nothing is written then.
-    pub fn save(
-        &self,
-        key: &SettingKey,
-        value: Option<&Value>,
-        target: Target,
-    ) -> Result<Vec<Change>, Coded<SettingCode>> {
-        if !self.sees(key) {
-            return Err(Self::not_found(key));
-        }
-        self.may_write(key.as_str())?;
-        self.settings.save(key, value, target)
     }
 
     /// [`Settings::create_profile`] for the person only.

@@ -41,8 +41,8 @@ pub struct Declaration {
     /// Only a person sees and changes it: for a bot actor (an AI's key) it does not exist (see [`crate::Surface`]).
     pub human_only: bool,
     /// The strictest the owner ships for "may programs change it": the person's rule can only make it stricter
-    /// ([`crate::ProgramRules::for_declaration`]).
-    pub floor: ProgramRule,
+    /// ([`crate::ProgramRules::for_declaration`]). Private: once raised it is never lowered.
+    floor: ProgramRule,
 }
 
 impl Declaration {
@@ -63,6 +63,12 @@ impl Declaration {
             human_only: false,
             floor: ProgramRule::May,
         }
+    }
+
+    /// The strictest answer the owner ships for "may programs change it" ([`Self::global_by_nature`]).
+    #[must_use]
+    pub fn floor(&self) -> ProgramRule {
+        self.floor
     }
 
     /// By its nature changed globally only (a module's storage or sync keys): no program changes it for itself.

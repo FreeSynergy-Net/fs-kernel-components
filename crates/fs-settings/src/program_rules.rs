@@ -1,4 +1,4 @@
-//! The person's answer per key whether programs may change it (new shape, signatures only: SN-1).
+//! The person's answer per key whether programs may change it.
 //!
 //! Pattern: Value Object.
 
@@ -25,44 +25,48 @@ pub enum ProgramRule {
 
 impl ProgramRule {
     /// The stricter of two answers (`GlobalOnly` wins): the only combination there is, so a floor cannot be weakened.
-    ///
-    /// Not implemented yet (SN-3): calling it panics; nothing calls it.
     #[must_use]
-    pub fn stricter(self, _other: Self) -> Self {
-        todo!("SN-3")
+    pub fn stricter(self, other: Self) -> Self {
+        match (self, other) {
+            (Self::May, Self::May) => Self::May,
+            _ => Self::GlobalOnly,
+        }
+    }
+
+    /// Whether a value of a program counts and may be written.
+    pub(crate) fn lets_programs(self) -> bool {
+        self == Self::May
     }
 }
 
 impl ProgramRules {
     /// The person's answer for `key`; `May` when the person said nothing.
-    ///
-    /// Not implemented yet (SN-3): calling it panics; nothing calls it.
     #[must_use]
-    pub fn rule(&self, _key: &SettingKey) -> ProgramRule {
-        todo!("SN-3")
+    pub fn rule(&self, key: &SettingKey) -> ProgramRule {
+        self.rules.get(key).copied().unwrap_or(ProgramRule::May)
     }
 
     /// The declaration's floor ([`Declaration::floor`]), made stricter by [`Self::rule`]. Used by
     /// [`crate::ProgramMayOverride`] AND by [`crate::Stack`], so both always agree.
-    ///
-    /// Not implemented yet (SN-3): calling it panics; nothing calls it.
     #[must_use]
-    pub fn for_declaration(&self, _d: &Declaration) -> ProgramRule {
-        todo!("SN-3")
+    pub fn for_declaration(&self, d: &Declaration) -> ProgramRule {
+        d.floor().stricter(self.rule(&d.key))
     }
 
     /// With the answer `rule` for `key` (for the rows adapter, SN-6).
-    ///
-    /// Not implemented yet (SN-3): calling it panics; nothing calls it.
     #[must_use]
-    pub fn with(self, _key: SettingKey, _rule: ProgramRule) -> Self {
-        todo!("SN-3")
+    pub fn with(mut self, key: SettingKey, rule: ProgramRule) -> Self {
+        self.rules.insert(key, rule);
+        self
     }
 }
 
 impl FromIterator<(SettingKey, ProgramRule)> for ProgramRules {
-    /// Not implemented yet (SN-3): calling it panics; nothing calls it.
-    fn from_iter<I: IntoIterator<Item = (SettingKey, ProgramRule)>>(_rows: I) -> Self {
-        todo!("SN-3")
+    /// Two rows for one key: the stricter one holds.
+    fn from_iter<I: IntoIterator<Item = (SettingKey, ProgramRule)>>(rows: I) -> Self {
+        rows.into_iter().fold(Self::default(), |all, (key, rule)| {
+            let rule = all.rule(&key).stricter(rule);
+            all.with(key, rule)
+        })
     }
 }
