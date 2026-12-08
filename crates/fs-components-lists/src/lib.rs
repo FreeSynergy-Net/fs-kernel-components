@@ -17,6 +17,9 @@ pub mod feed;
 pub mod grid;
 pub mod list_view;
 pub mod listbox;
+pub(crate) mod marked;
+#[cfg(test)]
+mod marked_tests;
 pub(crate) mod rows_form;
 pub mod sortable_list;
 pub mod table;

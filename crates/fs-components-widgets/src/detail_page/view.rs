@@ -6,6 +6,7 @@
 
 use blinc_layout::div::{Div, div};
 use blinc_layout::text;
+use fs_components_core::actor_mark::element;
 
 use super::{Field, Section, Sheet};
 use crate::field_card::{CardAction, FieldCard};
@@ -23,7 +24,6 @@ pub const STYLES: &str = r"
 .fs-detail-title-text { font-size: var(--text-2xl); font-weight: 700; text-align: center; }
 .fs-detail-summary { color: var(--text-secondary); font-size: var(--text-base); text-align: center; }
 .fs-detail-state { color: var(--text-secondary); font-size: var(--text-sm); }
-.fs-detail-mark { padding: var(--space-1) var(--space-2); border-radius: var(--radius-default); background: var(--warning-bg); color: var(--text-primary); font-size: var(--text-sm); }
 .fs-detail-cards { max-width: 520px; gap: var(--space-4); }
 .fs-detail-section { gap: var(--space-2); }
 .fs-detail-section-title { color: var(--text-secondary); font-size: var(--text-sm); font-weight: 600; }
@@ -79,7 +79,7 @@ fn head(sheet: &Sheet) -> Div {
         }
     }
     for mark in &sheet.marks {
-        head = head.child(div().class("fs-detail-mark").child(text(mark)));
+        head = head.child(div().class("fs-detail-mark").child(element(mark)));
     }
     head
 }

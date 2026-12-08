@@ -53,6 +53,7 @@ impl IconContext {
 const NAMES: &[(Glyph, &str, IconContext)] = &[
     (Glyph::Mail, "mail-message-new", IconContext::Actions),
     (Glyph::Phone, "call-start", IconContext::Actions),
+    (Glyph::Computer, "computer", IconContext::Devices),
     (Glyph::Person, "avatar-default", IconContext::Status),
     (Glyph::Place, "freesynergy-place", IconContext::Places),
     (Glyph::Calendar, "x-office-calendar", IconContext::MimeTypes),

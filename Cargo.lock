@@ -1919,6 +1919,7 @@ dependencies = [
  "fs-components-mf2",
  "fs-components-styles",
  "fs-components-words",
+ "fs-kernel-registry",
  "image",
  "proptest",
 ]

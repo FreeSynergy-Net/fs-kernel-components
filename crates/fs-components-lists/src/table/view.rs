@@ -10,6 +10,8 @@ use blinc_layout::prelude::text;
 use crate::Element;
 use crate::grid::Column;
 use crate::live::Live;
+use crate::marked::beside;
+use fs_components_core::actor_mark::Mark;
 use fs_components_core::row_commands::{RowCommands, RowEvents};
 
 /// How wide a column is unless told otherwise, in pixels.
@@ -35,6 +37,7 @@ pub struct Table {
     of: Option<(usize, usize)>,
     width: f32,
     records: Option<Records>,
+    marks: Vec<Option<Mark>>,
 }
 
 impl Table {
@@ -50,6 +53,7 @@ impl Table {
             of: None,
             width: COLUMN_WIDTH,
             records: None,
+            marks: Vec::new(),
         }
     }
 
@@ -94,6 +98,12 @@ impl Table {
     /// `grid`).
     pub fn rows_of(mut self, keys: Vec<String>, events: Arc<dyn RowEvents>, live: Live) -> Self {
         self.records = Some(Records { keys, events, live });
+        self
+    }
+
+    /// The marks behind the first cell of the rows, one per row in the same order (`None` = no mark).
+    pub fn marked(mut self, marks: Vec<Option<Mark>>) -> Self {
+        self.marks = marks;
         self
     }
 
@@ -169,10 +179,19 @@ impl Table {
             for c in 0..self.cols.len() {
                 let words = cells.get(c).map_or("", String::as_str);
                 let id = format!("{}-cell-{r}-{c}", self.id);
-                row = row.child(if c == 0 && self.row_headers {
-                    self.cell(id, words, "rowheader", "fs-table-rowhead-text", c)
+                let (role, class) = if c == 0 && self.row_headers {
+                    ("rowheader", "fs-table-rowhead-text")
                 } else {
-                    self.cell(id, words, "cell", "fs-table-cell-text", c)
+                    ("cell", "fs-table-cell-text")
+                };
+                let mark = self
+                    .marks
+                    .get(r)
+                    .and_then(Option::as_ref)
+                    .filter(|_| c == 0);
+                row = row.child(match mark {
+                    Some(mark) => self.frame(id, role, c).child(beside(words, class, mark)),
+                    None => self.cell(id, words, role, class, c),
                 });
             }
             body = body.child(self.record(r, row));
@@ -181,12 +200,17 @@ impl Table {
     }
 
     fn cell(&self, id: String, words: &str, role: &str, text_class: &str, c: usize) -> Div {
+        self.frame(id, role, c)
+            .child(text(words.to_owned()).class(text_class))
+    }
+
+    /// The empty cell `c`.
+    fn frame(&self, id: String, role: &str, c: usize) -> Div {
         let mut cell = div()
             .id(id)
             .class("fs-table-cell")
             .attr("role", role)
-            .w(self.width)
-            .child(text(words.to_owned()).class(text_class));
+            .w(self.width);
         if self.of.is_some() {
             cell = cell.attr("aria-colindex", (c + 1).to_string());
         }

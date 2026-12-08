@@ -2,13 +2,14 @@
 
 Generated from `contract/blocks/*.toml` by `contract/render`. Do not edit.
 
-Contract version: **0.17.0**
+Contract version: **0.18.0**
 
-## General blocks (69)
+## General blocks (70)
 
 | Block | Name from | Parts | States | Variants | Summary |
 |---|---|---|---|---|---|
 | `accordion` | open-ui `accordion` | `root`, `heading`, `header`, `mark`, `title`, `panel` | `open`, `hover`, `focus`, `disabled` | none | A stack of disclosures; each header is a heading with a button, the panel is a region named by it. |
+| `actor-mark` | own name | `root`, `text` | `default` | none | The mark beside a name that says what kind of actor it is (an AI): a symbol and a word. |
 | `alert` | aria `alert` | `root`, `icon`, `title`, `text`, `action` | `default`, `hover`, `focus`, `actionable` | `error`, `warning`, `info`, `ok` | A message the person must see: failed, warning, notice. Severity is the variant. |
 | `alertdialog` | aria `alertdialog` | `root`, `title`, `body`, `footer` | `default`, `danger` | none | A dialog that interrupts with a message and wants an answer: role alertdialog, the keyboard starts on the least destructive button, Escape leaves. |
 | `app-window` | own name | `root`, `bar`, `nav`, `main`, `row`, `title`, `title-box`, `empty`, `partial`, `status` | `focus`, `busy` | none | The standard window shell of a program: menu bar, navigation, main area, status line. |

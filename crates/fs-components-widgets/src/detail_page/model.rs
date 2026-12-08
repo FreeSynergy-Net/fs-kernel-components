@@ -4,6 +4,7 @@
 //! program); the kind of a field only chooses its symbol and its actions on the card.
 
 use crate::icon::Glyph;
+use fs_components_core::actor_mark::Mark;
 
 /// What kind of thing a field holds, so its card has the right symbol and the right actions. The source says it (from the type of
 /// the field, the block of the contract); the page never guesses it from the value.
@@ -122,8 +123,8 @@ pub struct Sheet {
     pub summary: String,
     /// The state of the record in the module's words (empty = none).
     pub state: String,
-    /// Short markings that must be seen at once (an AI, sensitive data), in the source's words.
-    pub marks: Vec<String>,
+    /// Markings that must be seen at once (the kind of an actor: an AI).
+    pub marks: Vec<Mark>,
     /// The details.
     pub sections: Vec<Section>,
     /// A picture: a `data:` URI, a local file or a URL. Without one (or one that cannot be loaded) the sheet shows the initials of
@@ -152,6 +153,13 @@ impl Sheet {
     #[must_use]
     pub fn with_summary(mut self, summary: impl Into<String>) -> Self {
         self.summary = summary.into();
+        self
+    }
+
+    /// This sheet with a mark, when there is one.
+    #[must_use]
+    pub fn with_mark(mut self, mark: Option<Mark>) -> Self {
+        self.marks.extend(mark);
         self
     }
 

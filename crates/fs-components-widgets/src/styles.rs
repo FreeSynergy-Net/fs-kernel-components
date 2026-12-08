@@ -58,6 +58,7 @@ pub fn styles() -> String {
         table::STYLES,
         feed::STYLES,
         states::STYLES,
+        fs_components_core::actor_mark::STYLES,
         tool_call::STYLES,
         participant::STYLES,
         message_list::STYLES,

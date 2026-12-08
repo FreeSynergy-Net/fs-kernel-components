@@ -509,3 +509,15 @@ summary_de = "Ein Knopf, der den gewählten Datensatz einer Quelle zeigt und die
 parts = ["root", "trigger", "value", "icon", "listbox", "option", "label", "mark", "create"]
 states = ["default", "hover", "focus", "open", "selected", "current", "disabled", "unsupported", "busy", "empty"]
 sets = ["multiple", "filter", "suggest", "after-removal", "at-start"]
+
+[block.actor-mark]
+# The channel `mark` of `rows` and `single-record` (the kind of actor, `core.ai`) drawn beside a name; a part of the lists and pages,
+# not a place of its own.
+accepts = []
+naming = "own"
+reason = "ARIA has no role for the kind of an actor; the word is read as text."
+scope = "general"
+summary = "The mark beside a name that says what kind of actor it is (an AI): a symbol and a word."
+summary_de = "Das Zeichen neben einem Namen, das sagt, welche Art Akteur es ist (eine KI): Symbol und Wort."
+parts = ["root", "text"]
+states = ["default"]

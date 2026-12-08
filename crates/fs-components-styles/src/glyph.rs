@@ -9,6 +9,8 @@ pub enum Glyph {
     Mail,
     /// A handset: phone number.
     Phone,
+    /// A screen on a foot: a machine, an AI.
+    Computer,
     /// A head and shoulders: person, name.
     Person,
     /// A map pin: place, postal address.
@@ -115,9 +117,10 @@ pub enum Glyph {
 
 impl Glyph {
     /// All glyphs, for tests and for icon sheets.
-    pub const ALL: [Glyph; 53] = [
+    pub const ALL: [Glyph; 54] = [
         Glyph::Mail,
         Glyph::Phone,
+        Glyph::Computer,
         Glyph::Person,
         Glyph::Place,
         Glyph::Calendar,
@@ -178,6 +181,7 @@ impl Glyph {
             Glyph::Phone => {
                 "M7 3h3l1.5 4-2 1.5a11 11 0 0 0 5 5L16.5 11.5 21 13v3a2 2 0 0 1-2 2A16 16 0 0 1 5 5a2 2 0 0 1 2-2z"
             }
+            Glyph::Computer => "M4 5h16v11H4z M9 20h6 M12 16v4",
             Glyph::Person => "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 20c0-4 3.5-6 8-6s8 2 8 6",
             Glyph::Place => {
                 "M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"

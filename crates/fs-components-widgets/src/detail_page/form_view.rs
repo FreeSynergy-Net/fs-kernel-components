@@ -1,5 +1,5 @@
 //! The page as a [`FormView`] of the form `single-record@^1.2.0`: the first record is the page; `label` names it, `preview` is its
-//! picture, `summary` and `state` stand under the name, `fields` are the cards. The values of a field are found by their PATH, never
+//! picture, `summary` and `state` stand under the name, `mark` is the kind of actor below them, `fields` are the cards. The values of a field are found by their PATH, never
 //! by position, so a field with two values (two e-mails) shows two cards under one label and a field without a value shifts nothing.
 //! An older Minor (1.0.0, 1.1.0, whose `fields` do not repeat) is read the same way (tolerant reader, `forms.txt` rule "repeated value").
 //!
@@ -11,6 +11,7 @@
 use std::sync::{Arc, Mutex, PoisonError};
 
 use blinc_layout::div::{Div, div};
+use fs_components_core::actor_mark::Mark;
 use fs_components_core::form_read::{FormInput, FormRow};
 use fs_components_core::form_view::prelude::*;
 
@@ -69,14 +70,15 @@ pub fn section(row: &FormRow, channel: &str, heads: &[Head]) -> Section {
 }
 
 /// The sheet of one record of a `single-record` form.
-pub fn sheet(input: &FormInput, row: &FormRow, say: &dyn Fn(&str) -> String) -> Sheet {
+pub fn sheet(input: &FormInput, row: &FormRow, ctx: &DrawCtx) -> Sheet {
     let text = |channel: &str| row.get(channel).unwrap_or_default().to_owned();
     let mut sheet = Sheet::new(
         row.get("label").unwrap_or(&row.key),
-        vec![section(row, FIELDS, &heads(input, FIELDS, say))],
+        vec![section(row, FIELDS, &heads(input, FIELDS, &*ctx.say))],
     )
     .with_summary(text("summary"))
-    .with_state(text("state"));
+    .with_state(text("state"))
+    .with_mark(Mark::of(row, ctx));
     if let Some(image) = row.get("preview") {
         sheet = sheet.with_image(image);
     }
@@ -118,7 +120,7 @@ impl BlincMounted for MountedPage {
             Some(row) => {
                 let commands = self.commands(&row.key);
                 let body = page(
-                    &sheet(&input, row, &*self.ctx.say),
+                    &sheet(&input, row, &self.ctx),
                     "detail-page",
                     "",
                     &|_, _| Vec::new(),

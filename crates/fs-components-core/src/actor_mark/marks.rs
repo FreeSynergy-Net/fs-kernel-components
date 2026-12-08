@@ -1,0 +1,89 @@
+//! The registry of the kinds and the mark of one record.
+//!
+//! Pattern: Registry (key to [`ActorKindMark`]) + Value Object ([`Mark`]).
+
+use std::sync::LazyLock;
+
+use fs_components_mf2::{Source, language_files};
+use fs_kernel_registry::Registry;
+
+use super::kinds::{ActorKindMark, Ai, KindKey, Unnamed};
+use crate::form_read::FormRow;
+use crate::form_view::DrawCtx;
+use crate::icon::Glyph;
+
+/// The channel of `rows` and `single-record` that carries the kind of actor (0 or 1 value).
+pub const MARK: &str = "mark";
+
+/// The words the kinds bring, as language files.
+pub const TEXTS: &[Source] = language_files!("texts/en.mf2", "texts/de.mf2");
+
+/// What is shown beside a name: a word and a symbol.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Mark {
+    word: String,
+    glyph: Glyph,
+}
+
+impl Mark {
+    /// The word, in the language of the reader.
+    #[must_use]
+    pub fn word(&self) -> &str {
+        &self.word
+    }
+
+    /// The symbol.
+    #[must_use]
+    pub fn glyph(&self) -> Glyph {
+        self.glyph
+    }
+
+    /// The mark of the record `row`: from its channel [`MARK`]; none when the record has no kind key there. The word is the host's
+    /// sentence for the kind, else the kind's own.
+    #[must_use]
+    pub fn of(row: &FormRow, ctx: &DrawCtx) -> Option<Self> {
+        let key = KindKey::parse(row.get(MARK)?)?;
+        Some(ActorMarks::standard().mark(&key, ctx))
+    }
+}
+
+/// The kinds of actor that have an object of their own.
+pub struct ActorMarks(Registry<dyn ActorKindMark>);
+
+static STANDARD: LazyLock<ActorMarks> = LazyLock::new(|| {
+    let mut kinds = ActorMarks(Registry::new());
+    let all: [Box<dyn ActorKindMark>; 1] = [Box::new(Ai)];
+    for kind in all {
+        let taken = kinds.0.register(kind).is_err();
+        debug_assert!(!taken, "two kinds under one key");
+    }
+    kinds
+});
+
+impl ActorMarks {
+    /// The kinds this build knows.
+    #[must_use]
+    pub fn standard() -> &'static Self {
+        &STANDARD
+    }
+
+    /// The mark of the kind `key`.
+    #[must_use]
+    pub fn mark(&self, key: &KindKey, ctx: &DrawCtx) -> Mark {
+        let unnamed = Unnamed(key);
+        let kind: &dyn ActorKindMark = match self.0.get(key.as_str()) {
+            Some(kind) => kind,
+            None => &unnamed,
+        };
+        let id = key.text_id();
+        let said = (ctx.say)(&id);
+        Mark {
+            word: if said == id {
+                kind.own_word(&ctx.locale)
+            } else {
+                said
+            },
+            glyph: kind.glyph(),
+        }
+    }
+}

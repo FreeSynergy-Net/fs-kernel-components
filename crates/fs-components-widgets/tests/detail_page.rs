@@ -7,14 +7,24 @@
 //! - a value is taken by position, a missing field shifts the rest   -> `a_field_without_a_value_shifts_nothing`
 //! - an empty value is drawn as a card, or a further value adds none -> `empty_values_are_not_drawn_and_a_further_value_is_a_card`
 //! - an older Minor (1.0.0) is refused                               -> `a_record_of_the_old_minor_is_read_the_same_way`
+//! - `sheet` leaves `marks` empty, or marks from a free text -> `a_kind_key_in_the_channel_mark_marks_the_page`
+//! - the word does not follow the reader's language           -> `a_kind_key_in_the_channel_mark_marks_the_page`
+//! - a kind without an object is silently not marked          -> `a_kind_without_an_object_is_still_marked`
 
 mod common;
 
+use std::sync::Arc;
+
 use blinc_layout::prelude::RenderTree;
+use fs_components_core::actor_mark::Mark;
 use fs_components_core::form_read::{ChannelInfo, FieldInfo, FormInput, FormRow};
+use fs_components_core::form_view::prelude::*;
+use fs_components_core::form_write::NoWrite;
 use fs_components_core::states::Load;
+use fs_components_styles::StyleId;
 use fs_components_widgets::detail_page::form_view::{FIELDS, sheet};
 use fs_components_widgets::detail_page::{Field, FieldKind, Section, Sheet, page};
+use fs_components_words::Locale;
 
 fn field(name: &str, block: &str) -> FieldInfo {
     FieldInfo {
@@ -59,8 +69,19 @@ fn input(form: &str, values: &[(&str, &str)]) -> FormInput {
     }
 }
 
+fn ctx(locale: Locale) -> DrawCtx {
+    DrawCtx::new(
+        fs_components_core::form_view::PlaceInfo::default(),
+        (StyleId::Admin, false),
+        Arc::new(|k: &str| k.to_owned()),
+        locale,
+        Arc::new(NoWrite),
+        Arc::new(|| input("single-record@1.2.0", &[])),
+    )
+}
+
 fn read(input: &FormInput) -> Sheet {
-    sheet(input, &input.rows[0], &|k: &str| k.to_owned())
+    sheet(input, &input.rows[0], &ctx(Locale::english()))
 }
 
 fn fields(s: &Sheet) -> &[Field] {
@@ -152,4 +173,38 @@ fn empty_values_are_not_drawn_and_a_further_value_is_a_card() {
     let has = |id: &str| tree.element_registry().get(id).is_some();
     assert!(has("p-field-0-0") && has("p-field-0-0-1"));
     assert!(!has("p-field-0-0-2") && !has("p-field-0-1"));
+}
+
+fn marked(value: &str, locale: Locale) -> Vec<(String, fs_components_widgets::Glyph)> {
+    let mut i = input("single-record@1.2.0", &[]);
+    i.rows[0] = i.rows[0].clone().with_values("mark", &[("kind", value)]);
+    sheet(&i, &i.rows[0], &ctx(locale))
+        .marks
+        .iter()
+        .map(|m: &Mark| (m.word().to_owned(), m.glyph()))
+        .collect()
+}
+
+#[test]
+fn a_kind_key_in_the_channel_mark_marks_the_page() {
+    use fs_components_widgets::Glyph;
+    assert_eq!(
+        marked("core.ai", Locale::english()),
+        [("AI".to_owned(), Glyph::Computer)]
+    );
+    assert_eq!(
+        marked("core.ai", Locale::parse("de").unwrap()),
+        [("KI".to_owned(), Glyph::Computer)]
+    );
+    assert!(marked("application", Locale::english()).is_empty());
+    assert!(marked("", Locale::english()).is_empty());
+    assert!(read(&input("single-record@1.2.0", &[])).marks.is_empty());
+}
+
+#[test]
+fn a_kind_without_an_object_is_still_marked() {
+    assert_eq!(
+        marked("de.verein", Locale::english()),
+        [("de.verein".to_owned(), fs_components_widgets::Glyph::Info)]
+    );
 }

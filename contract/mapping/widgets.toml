@@ -42,6 +42,8 @@
 "fs-detail-face" = "detail-page.face"
 "fs-detail-frame" = "detail-page.root"
 "fs-detail-head" = "detail-page.head"
+"fs-actor-mark" = "actor-mark.root"
+"fs-actor-mark-text" = "actor-mark.text"
 "fs-detail-mark" = "tag/warning"
 "fs-detail-page" = "detail-page.body"
 "fs-detail-section" = "section.root"

@@ -2,6 +2,11 @@
 
 Version = tag.
 
+## Unreleased
+
+- **contract 0.18.0, additive (people blockers 1):** the channel `mark` of `rows` and `single-record` carries the key of an actor kind (`core.ai`); `grid`, `table` and `detail-page` show it beside the name as a symbol and a word (new block `actor-mark`, new glyph `Computer`). One object per kind (`fs_components_core::actor_mark`). `Sheet::marks` holds `Mark`s, `detail_page::form_view::sheet` takes the `DrawCtx`. Written with AI help (Claude Sonnet 5.5, worker).
+- Auf Deutsch: Ein KI-Konto ist in der Liste und auf seiner Seite neben dem Namen gekennzeichnet, sobald das module den Kanal `mark` fuellt. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
+
 ## 0.4.0
 
 Released 2026-12-08.
