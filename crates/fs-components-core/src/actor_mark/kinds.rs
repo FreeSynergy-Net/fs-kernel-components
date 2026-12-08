@@ -9,8 +9,8 @@ use fs_kernel_registry::Keyed;
 use super::TEXTS;
 use crate::icon::Glyph;
 
-/// The key of a kind of actor as it arrives on the wire, `<package>.<name>` (`core.ai`). A text that is no key is no kind: a mark is
-/// never guessed from a name or a free text.
+/// The key of a kind of actor as it arrives on the wire, `<package>.<name>` (`core.ai`). A text that is no key is no kind: no kind and
+/// no word is ever guessed from a free text (it is marked as [`Unreadable`]).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct KindKey(String);
 
@@ -84,5 +84,25 @@ impl ActorKindMark for Unnamed<'_> {
 
     fn own_word(&self, _locale: &Locale) -> String {
         self.0.as_str().to_owned()
+    }
+}
+
+/// Null Object of a value that is no [`KindKey`] (`AI`, `ai`, `core.AI`): the host is wrong, the record is still marked, with a fixed
+/// word and never with the text that arrived.
+pub(super) struct Unreadable;
+
+impl Keyed for Unreadable {
+    fn key(&self) -> &'static str {
+        ""
+    }
+}
+
+impl ActorKindMark for Unreadable {
+    fn glyph(&self) -> Glyph {
+        Glyph::Info
+    }
+
+    fn own_word(&self, locale: &Locale) -> String {
+        Mf2Texts::new(TEXTS, locale).plain("actor-kind-unknown")
     }
 }

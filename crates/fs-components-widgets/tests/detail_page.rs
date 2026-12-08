@@ -7,7 +7,8 @@
 //! - a value is taken by position, a missing field shifts the rest   -> `a_field_without_a_value_shifts_nothing`
 //! - an empty value is drawn as a card, or a further value adds none -> `empty_values_are_not_drawn_and_a_further_value_is_a_card`
 //! - an older Minor (1.0.0) is refused                               -> `a_record_of_the_old_minor_is_read_the_same_way`
-//! - `sheet` leaves `marks` empty, or marks from a free text -> `a_kind_key_in_the_channel_mark_marks_the_page`
+//! - `sheet` leaves `marks` empty                              -> `a_kind_key_in_the_channel_mark_marks_the_page`
+//! - a value that is no key gives no mark, or its text is shown -> `a_value_that_is_no_kind_key_is_still_marked_and_never_shown_as_it_is`
 //! - the word does not follow the reader's language           -> `a_kind_key_in_the_channel_mark_marks_the_page`
 //! - a kind without an object is silently not marked          -> `a_kind_without_an_object_is_still_marked`
 //! - a phone field is drawn as plain text                     -> `a_phone_field_has_the_freedesktop_phone_icon`
@@ -197,9 +198,24 @@ fn a_kind_key_in_the_channel_mark_marks_the_page() {
         marked("core.ai", Locale::parse("de").unwrap()),
         [("KI".to_owned(), Glyph::Computer)]
     );
-    assert_eq!(marked("application", Locale::english()), []);
     assert_eq!(marked("", Locale::english()), []);
     assert_eq!(read(&input("single-record@1.2.0", &[])).marks, []);
+}
+
+#[test]
+fn a_value_that_is_no_kind_key_is_still_marked_and_never_shown_as_it_is() {
+    use fs_components_widgets::Glyph;
+    for value in ["AI", "ai", "core.AI", "core.ai ", "application"] {
+        assert_eq!(
+            marked(value, Locale::english()),
+            [("unknown kind".to_owned(), Glyph::Info)],
+            "{value}"
+        );
+    }
+    assert_eq!(
+        marked("AI", Locale::parse("de").unwrap()),
+        [("unbekannte Art".to_owned(), Glyph::Info)]
+    );
 }
 
 #[test]

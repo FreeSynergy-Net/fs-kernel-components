@@ -7,7 +7,7 @@ use std::sync::LazyLock;
 use fs_components_mf2::{Source, language_files};
 use fs_kernel_registry::Registry;
 
-use super::kinds::{ActorKindMark, Ai, KindKey, Unnamed};
+use super::kinds::{ActorKindMark, Ai, KindKey, Unnamed, Unreadable};
 use crate::form_read::FormRow;
 use crate::form_view::DrawCtx;
 use crate::icon::Glyph;
@@ -38,12 +38,18 @@ impl Mark {
         self.glyph
     }
 
-    /// The mark of the record `row`: from its channel [`MARK`]; none when the record has no kind key there. The word is the host's
-    /// sentence for the kind, else the kind's own.
+    /// The mark of the record `row`: from its channel [`MARK`]; none only when nothing stands there. The word is the host's sentence
+    /// for the kind, else the kind's own; a value that is no kind key is marked as [`Unreadable`].
     #[must_use]
     pub fn of(row: &FormRow, ctx: &DrawCtx) -> Option<Self> {
-        let key = KindKey::parse(row.get(MARK)?)?;
-        Some(ActorMarks::standard().mark(&key, ctx))
+        let value = row.get(MARK)?;
+        Some(match KindKey::parse(value) {
+            Some(key) => ActorMarks::standard().mark(&key, ctx),
+            None => Self {
+                word: Unreadable.own_word(&ctx.locale),
+                glyph: Unreadable.glyph(),
+            },
+        })
     }
 }
 
