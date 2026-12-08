@@ -7,8 +7,9 @@ use std::sync::{Arc, Mutex};
 
 use super::{GroupKey, Listing, Told, done, lock};
 use crate::component::{ItemKey, Mounted, ViewState};
-use crate::form_write::{FormWrite, Gesture, WriteArg, WriteValue, trigger};
+use crate::form_write::{FormWrite, Gesture, WriteArg, WriteValue, arg, trigger};
 use crate::key::{Key, KeyEvent};
+use crate::roving;
 use crate::state::Reason;
 
 /// Pattern: Value Object – where a carried item would go.
@@ -16,12 +17,32 @@ use crate::state::Reason;
 pub struct Destination {
     /// Into this group, if the set is grouped.
     pub group: Option<GroupKey>,
+    /// Into this lane, if the set has a second grouping.
+    pub lane: Option<GroupKey>,
     /// Before this item; `None` = at the end.
     pub before: Option<ItemKey>,
 }
 
+/// The arguments of the `drop` slot for `to`: the ONE place, for asking and for doing.
+fn args(to: &Destination) -> Vec<WriteArg> {
+    let into = |name: &str, key: &GroupKey| WriteArg {
+        name: name.to_owned(),
+        value: key.value().map_or(WriteValue::Clear, |value| {
+            WriteValue::Text(value.as_str().to_owned())
+        }),
+    };
+    let column = to.group.iter().map(|key| into(arg::COLUMN, key));
+    let lane = to.lane.iter().map(|key| into(arg::LANE, key));
+    let before = to.before.iter();
+    column
+        .chain(lane)
+        .chain(before.map(|item| WriteArg::text(arg::BEFORE, &item.as_text())))
+        .collect()
+}
+
 /// Pattern: State – the order of a set and the drag lifecycle, written once for every component. Whether it may go is asked
-/// with `FormWrite::may_fire` (trigger `drop`), putting it fires `drop`: there is no own "may" port.
+/// with `FormWrite::may_fire_with` (trigger `drop`), putting it fires `drop`, both with the same arguments: there is no own
+/// "may" port. A move in time (`start`/`end` of a timeline's `drop`) is not here: it stays with `OnTimeline`.
 pub struct Order {
     sink: Arc<dyn FormWrite>,
     carry: Mutex<Carry>,
@@ -81,14 +102,15 @@ impl Order {
     }
 
     /// May the carried item go to `to`? A `No` is what the refusal shows.
-    pub fn may_go(&self, _to: &Destination) -> Told {
+    pub fn may_go(&self, to: &Destination) -> Told {
         let Some(item) = self.carried() else {
             return Told::Nothing;
         };
-        match self
-            .sink
-            .may_fire(Gesture::new(trigger::DROP), Some(&item.as_text()))
-        {
+        match self.sink.may_fire_with(
+            Gesture::new(trigger::DROP),
+            Some(&item.as_text()),
+            &args(to),
+        ) {
             Ok(()) => done(false),
             Err(refused) => Told::No(Reason::of_write(&refused)),
         }
@@ -99,22 +121,11 @@ impl Order {
         let Some(item) = self.carried() else {
             return Told::Nothing;
         };
-        // the argument names of the `drop` slot of the contract
-        let mut args = Vec::new();
-        if let Some(group) = &to.group {
-            args.push(WriteArg {
-                name: "column".to_owned(),
-                value: group.value().map_or(WriteValue::Clear, |value| {
-                    WriteValue::Text(value.as_str().to_owned())
-                }),
-            });
-        }
-        if let Some(before) = &to.before {
-            args.push(WriteArg::text("before", &before.as_text()));
-        }
-        let sent = self
-            .sink
-            .fire(Gesture::new(trigger::DROP), Some(&item.as_text()), &args);
+        let sent = self.sink.fire(
+            Gesture::new(trigger::DROP),
+            Some(&item.as_text()),
+            &args(to),
+        );
         lock(&self.carry).held = None;
         match sent {
             Ok(_) => done(true),
@@ -147,17 +158,18 @@ impl Order {
             .and_then(|before| others.iter().position(|held| held == before))
             .unwrap_or(others.len());
         let to = match key.key {
-            Key::Up | Key::Left => at.saturating_sub(1),
-            Key::Down | Key::Right => (at + 1).min(others.len()),
-            Key::Home => 0,
-            Key::End => others.len(),
             Key::Enter | Key::Space | Key::Activate => {
                 return self.put(&Destination {
                     group: None,
+                    lane: None,
                     before,
                 });
             }
             Key::Escape => return self.cancel(),
+            // one place more than the others: behind the last; at an end it stays
+            Key::Up | Key::Down | Key::Left | Key::Right | Key::Home | Key::End => {
+                roving::along(others.len() + 1, Some(at), key.key).unwrap_or(at)
+            }
             _ => return Told::Nothing,
         };
         lock(&self.carry).held = Some((item, others.get(to).cloned()));

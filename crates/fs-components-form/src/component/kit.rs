@@ -4,11 +4,11 @@
 
 use fs_kernel_decision::{NeedKey, Needed, Pending, Ruling};
 use fs_types::contract_name::CheckedName;
-use fs_types::value_kind::{BasicKind, ValueKind, ValueKindName};
+use fs_types::value_kind::{BasicKind, ValueKind, ValueKindName, Written};
 use fs_types::{BasicType, TimeSpan, TimeSpec, TypeProblem};
 
 use super::{Content, ItemKey, Mounted, ShownValue, ViewState, word_name};
-use crate::capability::{Capabilities, ChoosesFrom, Done, Listing, Picked, Told};
+use crate::capability::{Capabilities, ChoosesFrom, Done, DraftAt, Listing, Picked, Told};
 use crate::state::{
     Allowed, Aspect, Decided, HasState, Holding, Interaction, Presence, Reason, StateName,
 };
@@ -31,6 +31,8 @@ pub enum KitFault {
     CapabilitiesWrong,
     /// A capability does not read back what the last read said, or lost view state over it (A6.1).
     NotRenewed(CapabilityName),
+    /// The state holds and a draft was written all the same.
+    NotRefused(StateName),
 }
 
 /// How the kit makes one state of the contract hold.
@@ -84,12 +86,30 @@ fn sample(content: Content) -> Option<ShownValue> {
     })
 }
 
+/// The host's yes about being there, being used and being written.
+fn allow(element: &dyn HasState) {
+    for aspect in [Aspect::Show, Aspect::Use, Aspect::Write] {
+        let _told = element.tell(aspect, Ruling::Yes(Allowed));
+    }
+}
+
+/// A fresh element, nobody had a say: it holds `hidden` and `readonly`, never `default`.
+fn untold(element: &dyn HasState) -> Vec<KitFault> {
+    [("hidden", true), ("readonly", true), ("default", false)]
+        .into_iter()
+        .filter_map(|(word, held)| Some((StateName::parse(word).ok()?, held)))
+        .filter(|(name, held)| matches!(element.holds(name), Holding::No) == *held)
+        .map(|(name, _)| KitFault::NotHeld(name))
+        .collect()
+}
+
 /// A3.4: every state of the block's `listed` is told through its ruling and read back with its reason; `Nothing` on `Use`
-/// gives `hidden`, never `disabled`.
+/// gives `hidden`, never `disabled`. Give a FRESH element: first it is checked that an untold one allows nothing.
 #[must_use]
 pub fn check_states(element: &dyn HasState, listed: &[StateName]) -> Vec<KitFault> {
     let states = element.states();
-    let mut faults = Vec::new();
+    let mut faults = untold(element);
+    allow(element);
     for name in listed {
         let Some(row) = row(name.as_str()) else {
             faults.push(KitFault::NotHeld(name.clone()));
@@ -176,6 +196,16 @@ pub fn check_withheld(element: &dyn HasState, child: &dyn HasState) -> Vec<KitFa
     let _told = child.inherit(element);
     if !matches!(child.holds(&name), Holding::No) {
         faults.push(KitFault::NotHeld(name.clone()));
+    }
+    // allowed in every aspect, so that only `withheld` can refuse; an emptied draft is checked by no kind
+    allow(element);
+    if let Some(edits) = element.capabilities().edits {
+        let at = DraftAt::default();
+        let _told = edits.type_in(&at, &Written::new(""));
+        if !matches!(edits.commit(&at), Told::No(_)) || edits.draft().kept(&at).is_none() {
+            faults.push(KitFault::NotRefused(name.clone()));
+        }
+        let _told = edits.discard(&at);
     }
     let _told = shown.tell(element);
     if !matches!(element.holds(&name), Holding::No) {
