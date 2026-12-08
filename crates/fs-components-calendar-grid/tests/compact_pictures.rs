@@ -108,3 +108,14 @@ fn the_full_grid_is_drawn_in_320_px() {
     let _g = serial();
     picture(PlaceInfo::default(), 320.0, 520.0, "calendar_full_320");
 }
+
+#[test]
+fn the_small_month_is_drawn_in_a_tall_side_bar() {
+    let _g = serial();
+    picture(
+        PlaceInfo::default().with_variant("compact"),
+        200.0,
+        690.0,
+        "calendar_mini_200x690",
+    );
+}

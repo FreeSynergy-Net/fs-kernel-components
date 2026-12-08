@@ -48,6 +48,11 @@ impl CellPainter for Marks {
         (circle(look) + dot(look) + xs * 1.5).ceil()
     }
 
+    /// The small month keeps its natural height: a tall side bar leaves room below it and does not pull the rows apart.
+    fn row_height(&self, look: &Look, _height: f32) -> f32 {
+        self.min_row(look)
+    }
+
     /// The month name between two symbol buttons that page back and forward (the ids and the handle calls are those of the toolbar).
     fn title(&self, grid: &CalendarGrid, state: &GridState, width: f32) -> Option<Div> {
         let (look, s, pal) = (grid.look, grid.look.style, grid.look.palette());

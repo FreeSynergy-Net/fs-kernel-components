@@ -10,7 +10,7 @@ use super::parts::at;
 use crate::Day;
 use crate::drag::month_cell;
 use crate::handle::CalendarGrid;
-use crate::layout::{Rect, cell_rect};
+use crate::layout::{Rect, cell_rect, month_row_height};
 use crate::model::{GridItem, Slot};
 use crate::state::GridState;
 
@@ -116,6 +116,10 @@ pub trait CellPainter {
     /// The least height of a week row.
     fn min_row(&self, look: &Look) -> f32 {
         look.style.heights.row
+    }
+    /// The height of a week row when head and rows are given `height`: the rows share it.
+    fn row_height(&self, look: &Look, height: f32) -> f32 {
+        month_row_height(height, self.head_height(look), self.min_row(look))
     }
     /// The height of the title above the weekday heads: the month name and the buttons of the small month; none for the full grid
     /// (its toolbar stands above the month).
