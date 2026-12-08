@@ -4,6 +4,8 @@ Version = tag.
 
 ## Unreleased
 
+- **contract 0.17.0, additive (reports-choice):** the new block key `reports` (word `choice`) says which components report the record the reader chose to the page scope: `select`, `grid`, `table`, `tree`, `tile-grid`, `lightbox`. A host asks `BlockSpec::reports_choice` of the catalog and keeps no list of its own; a test holds the key and the components together. `CONTRACT_VERSION` goes with it. Written with AI help (Claude Sonnet 5.5, worker).
+- Auf Deutsch (Vertrag 0.17.0): Der Bausteinvertrag sagt, welcher Baustein die Wahl an die Seite meldet; Programme fuehren dafuer keine eigene Liste. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 - **contract 0.16.0, additive (SH-2):** the block `lightbox` draws the form `tiles@^1.1.0` and accepts the commands `activate` and `menu`. Its new view shows the record the page chose, a step chooses, and as a place of a page it has no close button. `CONTRACT_VERSION` goes with it. Written with AI help (Claude Sonnet 5.5, worker).
 - Auf Deutsch (Vertrag 0.16.0, SH-2): `lightbox` zeigt `tiles` als Bilder zum Durchblaettern; die gewaehlte Kachel wird gross gezeigt. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 - **SH-3, `tile-grid`:** a tile is a record like a row of `grid`, `table` and `tree`: a click, a right click, Enter and the Menu key report the choice to the page scope (`ChoosingRows`), the chosen tile is marked, and a removed record is no choice any more. Written with AI help (Claude Sonnet 5.5, worker).
