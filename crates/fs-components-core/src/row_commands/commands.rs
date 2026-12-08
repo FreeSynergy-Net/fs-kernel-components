@@ -84,6 +84,7 @@ impl RowCommands {
         call: impl FnOnce(&dyn RowEvents, &str) -> Result<(), Reason>,
         done: Outcome,
     ) -> Outcome {
+        self.events.choose(&self.key);
         let checked = match &self.locked {
             Some(reason) => Err(reason.clone()),
             None => self.events.allowed(trigger, &self.key),

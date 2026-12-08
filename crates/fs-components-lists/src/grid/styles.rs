@@ -10,6 +10,8 @@ pub const STYLES: &str = r"
 .fs-grid:focus { outline-width: 2px; outline-color: var(--border-focus); outline-offset: 2px; }
 .fs-grid-row { display: flex; flex-direction: row; }
 .fs-grid-row:hover { background: var(--accent-subtle); }
+.fs-grid-row-selected { background: var(--accent-subtle); }
+.fs-grid-row-selected .fs-grid-cell-text { font-weight: 600; }
 .fs-grid-head { display: flex; flex-direction: row; border-bottom-width: 1px; border-bottom-color: var(--border); }
 .fs-grid-cell { padding: var(--space-1) var(--space-3); border-width: 2px; border-color: transparent; }
 .fs-grid-cell-text { color: var(--text-primary); font-size: var(--text-sm); }

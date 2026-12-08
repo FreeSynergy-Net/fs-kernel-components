@@ -12,11 +12,13 @@
 //! A locked row (a reason given) or a row the owner does not allow (`allowed`) does nothing and says why: the call comes back as
 //! [`Outcome::Refused`] and the owner is told with [`RowEvents::refused`]; the look of a locked row is the `disabled` decorator's.
 
+mod choosing;
 mod commands;
 mod events;
 mod fire;
 mod flow;
 
+pub use choosing::ChoosingRows;
 pub use commands::{RowCommands, below};
 pub use events::{NoRowEvents, RowEvents};
 pub use fire::{FireRow, OpenMenu, SaidTo};

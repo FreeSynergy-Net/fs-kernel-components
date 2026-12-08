@@ -1,13 +1,16 @@
 //! The grid as a [`FormView`] of the form `rows`: the same columns and cells as the table (`rows_form`), walked cell by cell with the keys.
 //!
+//! A row is a record: it reports the choice to the page scope and sends `activate` and `menu` ([`ChoosingRows`]).
+//!
 //! Pattern: Abstract Factory (`View`) + Adapter (rows by channel in, a [`Grid`] out); the keys of the host go on to [`Grid::press`].
 
-use std::sync::{Mutex, PoisonError};
+use std::sync::{Arc, Mutex, PoisonError};
 
 use blinc_layout::div::{Div, div};
-use fs_components_core::form_read::FormInput;
+use fs_components_core::form_read::{FormInput, FormRow};
 use fs_components_core::form_view::prelude::*;
 use fs_components_core::keys::{Key, KeyEvent};
+use fs_components_core::row_commands::ChoosingRows;
 
 use super::{Grid, Row};
 use crate::rows_form::{column_width, columns_and_cells};
@@ -23,7 +26,7 @@ unit_view! {
 impl BlincFormView for View {
     fn mount(&self, input: FormInput, ctx: DrawCtx) -> Box<dyn BlincMounted> {
         let grid = make(&input, &ctx);
-        Box::new(MountedGrid(Mutex::new((ctx, grid))))
+        Box::new(MountedGrid(Mutex::new((ctx, grid, input.rows))))
     }
 }
 
@@ -31,7 +34,9 @@ impl BlincFormView for View {
 fn make(input: &FormInput, ctx: &DrawCtx) -> Grid {
     let (cols, rows) = columns_and_cells(input, ctx);
     let rows: Vec<Row> = rows.into_iter().map(|(k, c)| Row::new(k, c)).collect();
-    Grid::new(cols, &rows).id("rows")
+    Grid::new(cols, &rows)
+        .id("rows")
+        .rows_of(Arc::new(ChoosingRows::in_window(ctx)))
 }
 
 /// The grid `fresh` with the cursor of `old` on the same cell when that cell is still there (`Mounted::refresh`: a state the reader
@@ -43,8 +48,8 @@ pub(crate) fn keep_cursor(old: &Grid, fresh: Grid) -> Grid {
     fresh
 }
 
-/// The context and the grid; a rebuild shares the state of the grid, so the cursor stays.
-struct MountedGrid(Mutex<(DrawCtx, Grid)>);
+/// The context, the grid and the records it shows; a rebuild shares the state of the grid, so the cursor stays.
+struct MountedGrid(Mutex<(DrawCtx, Grid, Vec<FormRow>)>);
 
 impl BlincMounted for MountedGrid {
     fn build(&self, width: f32, _height: f32) -> Div {
@@ -63,9 +68,15 @@ impl BlincMounted for MountedGrid {
 
 impl Mounted for MountedGrid {
     fn refresh(&self, input: FormInput) {
-        let mut held = self.0.lock().unwrap_or_else(PoisonError::into_inner);
-        let fresh = make(&input, &held.0);
-        held.1 = keep_cursor(&held.1, fresh);
+        let (choosing, before) = {
+            let mut held = self.0.lock().unwrap_or_else(PoisonError::into_inner);
+            let fresh = make(&input, &held.0);
+            held.1 = keep_cursor(&held.1, fresh);
+            let before = std::mem::replace(&mut held.2, input.rows.clone());
+            (ChoosingRows::in_window(&held.0), before)
+        };
+        // told outside the lock: whoever hears the choice may draw this grid at once
+        choosing.drop_removed(&before, &input);
     }
 
     fn key(&self, key: Key) -> bool {

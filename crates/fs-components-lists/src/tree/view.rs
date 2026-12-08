@@ -7,6 +7,7 @@ use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use blinc_layout::div::{Div, div};
 use blinc_layout::prelude::text;
+use fs_components_core::row_commands::{RowCommands, RowEvents};
 
 use super::intent::{TreeEvents, TreeIntent, from_outcome};
 use super::model::{Outcome, State};
@@ -29,6 +30,7 @@ pub struct Tree {
     live: Live,
     on_pick: Option<OnPick>,
     events: Option<Arc<dyn TreeEvents>>,
+    records: Option<Arc<dyn RowEvents>>,
 }
 
 impl Tree {
@@ -41,6 +43,7 @@ impl Tree {
             live: Live::new(),
             on_pick: None,
             events: None,
+            records: None,
         }
     }
 
@@ -70,6 +73,67 @@ impl Tree {
     pub fn on_intent(mut self, events: impl TreeEvents + 'static) -> Self {
         self.events = Some(Arc::new(events));
         self
+    }
+
+    /// The items are records: a click or Enter tells `activate` (a click also opens or closes a parent), Space only chooses, a right
+    /// click, Shift+F10 and the Menu key tell `menu`, and the item the owner says is chosen is marked.
+    #[must_use]
+    pub fn rows_of(mut self, events: Arc<dyn RowEvents>) -> Self {
+        self.records = Some(events);
+        self
+    }
+
+    fn commands(&self, key: &str) -> Option<RowCommands> {
+        let events = self.records.clone()?;
+        Some(RowCommands::new(
+            format!("{}-row-{key}", self.id),
+            key,
+            events,
+        ))
+    }
+
+    /// What an intent means to the record behind the item.
+    fn record_intent(&self, intent: &TreeIntent) {
+        match intent {
+            TreeIntent::Activate(key) => {
+                if let Some(commands) = self.commands(key) {
+                    let _ = commands.activate();
+                }
+            }
+            TreeIntent::Menu(key) => {
+                if let Some(commands) = self.commands(key) {
+                    let _ = commands.menu_at(commands.anchor());
+                }
+            }
+            TreeIntent::Select(key) => {
+                if let Some(events) = &self.records {
+                    events.choose(key);
+                }
+            }
+            _ => {}
+        }
+    }
+
+    /// The cursor of the item with this key, kept over new data; false when the item is not there.
+    pub(crate) fn go_to(&self, key: &str) -> bool {
+        let mut state = self.slot();
+        let node = state.find(key);
+        node.is_some_and(|n| state.go(n))
+    }
+
+    /// The key of the item the cursor is on.
+    pub(crate) fn cursor_key(&self) -> Option<String> {
+        let state = self.slot();
+        state.cursor().map(|n| state.key_of(n).to_owned())
+    }
+
+    /// The right button on an item: the cursor goes there and its menu opens at the pointer.
+    fn menu_on(&self, key: &str, at: (f32, f32)) {
+        if let Some(commands) = self.commands(key) {
+            self.go_to(key);
+            let _ = commands.menu_at(at);
+            self.live.refresh_now();
+        }
     }
 
     fn slot(&self) -> MutexGuard<'_, State> {
@@ -122,6 +186,9 @@ impl Tree {
         }
         self.live.refresh_now();
         self.said(key);
+        for intent in &intents {
+            self.record_intent(intent);
+        }
         self.tell(&intents);
         true
     }
@@ -138,8 +205,13 @@ impl Tree {
         let key = {
             let mut state = self.slot();
             state.pick(node);
+            if self.records.is_some() {
+                let open = state.is_open(node);
+                state.set_open(node, !open);
+            }
             state.key_of(node).to_owned()
         };
+        self.record_intent(&TreeIntent::Activate(key.clone()));
         self.live.refresh_now();
         self.tell(&[TreeIntent::Select(key.clone())]);
         self.said(Some(key));
@@ -193,7 +265,10 @@ impl Tree {
 
     /// The item: the `treeitem` carries the roles and numbers; the row inside it is what is drawn, clicked and marked.
     fn item(&self, state: &State, row: &super::model::Row) -> Div {
-        let picked = state.picked() == Some(row.node);
+        let picked = match &self.records {
+            Some(events) => events.is_chosen(&row.key),
+            None => state.picked() == Some(row.node),
+        };
         let mut item = div()
             .id(format!("{}-item-{}", self.id, row.key))
             .class("fs-treeitem")
@@ -220,18 +295,24 @@ impl Tree {
             None => " ",
         };
         let (this, node) = (self.clone(), row.node);
+        let (menu, menu_key) = (self.clone(), row.key.clone());
         #[allow(clippy::cast_precision_loss)]
         let indent = INDENT * (row.level - 1) as f32;
         item.child(
-            line.on_click(move |_| this.click(node))
-                .child(div().w(indent).h(1.0).attr("aria-hidden", "true"))
-                .child(
-                    div()
-                        .class("fs-treeitem-mark")
-                        .attr("aria-hidden", "true")
-                        .child(text(mark)),
-                )
-                .child(text(row.label.clone()).class("fs-treeitem-label")),
+            line.on_click(move |ctx| {
+                if ctx.mouse_button != 2 {
+                    this.click(node);
+                }
+            })
+            .on_right_click(move |ctx| menu.menu_on(&menu_key, (ctx.mouse_x, ctx.mouse_y)))
+            .child(div().w(indent).h(1.0).attr("aria-hidden", "true"))
+            .child(
+                div()
+                    .class("fs-treeitem-mark")
+                    .attr("aria-hidden", "true")
+                    .child(text(mark)),
+            )
+            .child(text(row.label.clone()).class("fs-treeitem-label")),
         )
     }
 }

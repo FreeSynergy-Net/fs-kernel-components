@@ -39,7 +39,7 @@ pub(super) fn choice_of(
             .map_or(default, String::as_str)
             .to_owned()
     };
-    let mut choice = Choice::new(&word("scope", "all"), entries_of(input), props);
+    let mut choice = Choice::new(ctx.place.scope_name(), entries_of(input), props);
     {
         let mut state = choice.slot();
         state.set_after_removal(after_removal_named(&word(

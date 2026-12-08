@@ -6,6 +6,7 @@
 mod row_card;
 
 pub use fs_components_core::row_commands::{
-    ACTIVATE, FireRow, MENU, NoRowEvents, OpenMenu, Outcome, RowCommands, RowEvents, SaidTo, below,
+    ACTIVATE, ChoosingRows, FireRow, MENU, NoRowEvents, OpenMenu, Outcome, RowCommands, RowEvents,
+    SaidTo, below,
 };
 pub use row_card::{RowCard, Rows};
