@@ -2,7 +2,10 @@
 
 Version = tag.
 
-## Unreleased
+## 0.3.1
+
+The package index does not take v0.3.0 (its test run for the tag needed a second attempt, and the release was published before that run had passed): use 0.3.1.
+Der Paketindex nimmt v0.3.0 nicht (der Testlauf des tag brauchte einen zweiten Anlauf, und die Veroeffentlichung erschien, bevor er bestanden war): 0.3.1 nehmen.
 
 - **drag-opaque (branch `unreviewed/drag-opaque`), `fs-components-widgets`:** the carried card (`card::layer::ghost`) is opaque: no `opacity` on `.fs-card-ghost`, and a layer of its own so that text under it is not drawn over it. Written with AI help (Claude Sonnet 5.5, worker).
 - Auf Deutsch (drag-opaque): Die gezogene Karte ist deckend; Spalte und Text darunter scheinen nicht mehr durch. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
