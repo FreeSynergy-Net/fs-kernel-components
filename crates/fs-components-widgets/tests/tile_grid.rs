@@ -18,11 +18,7 @@ use fs_components_widgets::tile_grid::form_view::{FACTS, tiles};
 use fs_components_widgets::tile_grid::{Tile, TileGrid};
 
 fn field(name: &str, block: &str) -> FieldInfo {
-    FieldInfo {
-        name: name.to_owned(),
-        block: block.to_owned(),
-        label: format!("person.{name}"),
-    }
+    FieldInfo::new(name, block).labelled(format!("person.{name}"))
 }
 
 fn say(key: &str) -> String {

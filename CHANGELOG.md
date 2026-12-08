@@ -4,6 +4,11 @@ Version = tag.
 
 ## Unreleased
 
+**Breaking:** `FieldInfo` is `#[non_exhaustive]` with a new field: build it with `FieldInfo::new(name, block).labelled(label).referring(target)`, no struct literal.
+
+- **fs-components-form `FieldInfo::target` (cut install from offer, IO-2):** `Option<TargetType>`, the type a reference field points to; `TargetType` is the one of `fs-interfaces`, re-exported by `form_read`. New dependency of the crate: `fs-interfaces` (needs 0.6.2). No block reads it yet. Written with AI help, Claude Sonnet 5.5.
+- Auf Deutsch: Ein Verweisfeld kann jetzt sagen, auf welche Art es zeigt. Noch zeigt das kein Bildschirm. Mit KI-Hilfe geschrieben, Claude Sonnet 5.5.
+
 ## 0.6.2
 
 - **fs-components-core `Live`: a closed panel is dropped.** Blinc keeps the redraw closure of a live area for the whole process, so every view that held its context or records strongly kept each closed panel alive. `Live::view` and `Live::region` now give Blinc only a weak proxy; the returned element (and its nodes in the window) owns the view. No signature changes; every user of `Live` is fixed at once, and the weak handles of the `table` view are gone. Keep the returned element in the tree: one that is thrown away takes its view with it. Not covered: a node that Blinc patches in place with an element without handlers keeps the old view until the node goes; widgets that call Blinc's `stateful` themselves.

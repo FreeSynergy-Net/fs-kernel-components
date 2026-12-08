@@ -116,11 +116,7 @@ fn channel(name: &str, fields: &[&str]) -> ChannelInfo {
         name: name.into(),
         fields: fields
             .iter()
-            .map(|f| FieldInfo {
-                name: (*f).into(),
-                block: "field-text".into(),
-                label: String::new(),
-            })
+            .map(|f| FieldInfo::new(*f, "field-text"))
             .collect(),
         choices: Vec::new(),
     }

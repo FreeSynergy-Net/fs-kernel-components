@@ -70,11 +70,7 @@ fn a_field_in_two_channels_fills_both() {
 
 #[test]
 fn the_words_of_a_field_are_its_sentence_else_its_name() {
-    let f = FieldInfo {
-        name: "emails".into(),
-        block: "field-email".into(),
-        label: "person.emails".into(),
-    };
+    let f = FieldInfo::new("emails", "field-email").labelled("person.emails");
     let say = |k: &str| {
         if k == "person.emails" {
             "E-mail".to_owned()
@@ -88,10 +84,7 @@ fn the_words_of_a_field_are_its_sentence_else_its_name() {
         "emails",
         "no sentence: the name"
     );
-    let none = FieldInfo {
-        label: String::new(),
-        ..f
-    };
+    let none = f.labelled("");
     assert_eq!(
         none.shown(&say),
         "emails",
