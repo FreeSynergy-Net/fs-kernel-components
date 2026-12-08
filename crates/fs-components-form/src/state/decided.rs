@@ -37,6 +37,8 @@ pub enum Decided {
     Invalid(Reason),
     /// `busy`, with what it waits for.
     Busy(Pending),
+    /// The value exists, not for this reader (A6.3). Made ONLY by `States::shown`; [`Decided::of`] never yields it.
+    Withheld(Reason),
 }
 
 impl Decided {

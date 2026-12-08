@@ -8,7 +8,7 @@ use fs_kernel_decision::Ruling;
 use fs_types::TypeProblem;
 use fs_types::contract_name::CheckedName;
 
-use super::Told;
+use super::{Listing, Told};
 use crate::component::{ItemKey, Mounted, ViewState, word_name};
 use crate::state::Reason;
 
@@ -34,13 +34,26 @@ pub struct Edges {
     edges: Mutex<Vec<Edge>>,
 }
 
+impl Default for Edges {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl Edges {
-    /// The state over `edges`.
-    pub fn new(edges: Vec<Edge>) -> Self {
+    /// No edges yet; they come only through [`Edges::renew`].
+    #[must_use]
+    pub fn new() -> Self {
         Self {
-            edges: Mutex::new(edges),
+            edges: Mutex::new(Vec::new()),
         }
     }
+
+    /// Take the edges of `listing` (replaced: the module's data is the truth; the cycle refusal stays on `link` only).
+    pub fn renew(&self, listing: &Listing) -> Told {
+        todo!("CV-3d body: {}", listing.edges().len())
+    }
+
 
     /// Every edge that starts or ends at `item`.
     pub fn of(&self, item: &ItemKey) -> Vec<Edge> {

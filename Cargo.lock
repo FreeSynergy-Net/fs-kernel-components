@@ -245,7 +245,7 @@ dependencies = [
  "objc2-foundation 0.3.2",
  "parking_lot",
  "percent-encoding",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
  "x11rb",
 ]
 
@@ -1524,7 +1524,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -1919,6 +1919,7 @@ dependencies = [
  "blinc_layout",
  "blinc_theme",
  "freedesktop_entry_parser",
+ "fs-components-catalog",
  "fs-components-form",
  "fs-components-mf2",
  "fs-components-styles",
@@ -1981,9 +1982,12 @@ dependencies = [
 name = "fs-components-form"
 version = "0.6.2"
 dependencies = [
+ "fs-components-commands",
  "fs-components-mf2",
  "fs-components-styles",
  "fs-components-words",
+ "fs-kernel-decision",
+ "fs-kernel-registry",
  "fs-types",
 ]
 
@@ -2310,11 +2314,12 @@ dependencies = [
 
 [[package]]
 name = "fs-interfaces"
-version = "0.6.0"
+version = "0.6.3"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "edefaba54a6ea4a73bbd18049a667f70e7077bc77e42d34fe69f64d7d86ddaa5"
+checksum = "9f8556a412c4e1f51b8962bdba385b37ca4827cd8cd2e8e0e8a05a04f2b94614"
 dependencies = [
  "capnp",
+ "fs-kernel-decision",
  "fs-kernel-formats",
  "fs-kernel-registry",
  "fs-types",
@@ -2331,11 +2336,13 @@ dependencies = [
  "blinc_layout",
  "fs-components-catalog",
  "fs-components-core",
+ "fs-components-form",
  "fs-components-render",
  "fs-interfaces",
  "fs-kernel-scene-frame",
  "fs-kernel-scene-stage",
  "fs-scene-transport-shm",
+ "fs-types",
  "image",
  "serde",
  "toml",
@@ -2355,9 +2362,9 @@ dependencies = [
 
 [[package]]
 name = "fs-kernel-formats"
-version = "0.6.0"
+version = "0.6.3"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "bb88434db36af79e013b310b7f8728e05779641026f4cc951550498a9e34ceb4"
+checksum = "cc1452dca279e18a87330768f842ba6d2b17de5250e74c6f241053b5d4373c1d"
 dependencies = [
  "fs-kernel-registry",
 ]
@@ -2370,18 +2377,18 @@ checksum = "6e88e8318791ed3eb3cd814422318f1861f53be085e435c81c5be91aa07b9546"
 
 [[package]]
 name = "fs-kernel-scene-frame"
-version = "0.6.0"
+version = "0.6.3"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "b7765cd2cdfbca441ef98c535b765c73f698dcedfc9564b6cd8dd1eb88120924"
+checksum = "2f74da33705c841ecdfa68a37b2b1e39d02e50fcda62c204979f575049dfaa2a"
 dependencies = [
  "fs-kernel-registry",
 ]
 
 [[package]]
 name = "fs-kernel-scene-stage"
-version = "0.6.0"
+version = "0.6.3"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "9bcb11e2e77349de160ae54eff6c3dcf476cefc4ed56f404a2efa019709499c8"
+checksum = "085973d48e7409ee52e89c2fa113e28da09e22964e3a3fe6fa67c1906dcae3d6"
 dependencies = [
  "fs-interfaces",
  "fs-kernel-registry",
@@ -5434,7 +5441,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys 0.12.1",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -5973,7 +5980,7 @@ dependencies = [
  "getrandom 0.4.3",
  "once_cell",
  "rustix 1.1.6",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -6856,7 +6863,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]

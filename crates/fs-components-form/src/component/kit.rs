@@ -47,7 +47,7 @@ pub fn check_switch(first: &dyn Mounted, other: &dyn Mounted, back: &dyn Mounted
 pub fn check_capabilities(element: &dyn Mounted, implemented: &Capabilities<'_>) -> Vec<KitFault> {
     todo!(
         "CV-3d body: {} {}",
-        element.capabilities().states.decided().len(),
-        implemented.states.decided().len()
+        element.capabilities().edits.is_some(),
+        implemented.edits.is_some()
     )
 }

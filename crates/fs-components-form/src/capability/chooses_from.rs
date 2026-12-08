@@ -7,7 +7,7 @@ use std::sync::{Arc, Mutex};
 use fs_types::value_kind::Written;
 use fs_types::{Page, PageCursor};
 
-use super::{Picked, Told};
+use super::{Listing, Picked, Told};
 use crate::component::{ItemKey, Mounted, ViewState};
 
 /// Pattern: Value Object – how many may be chosen. A closed set of two, from the field's `multiple`.
@@ -52,6 +52,11 @@ impl Picks {
                 typed: Written::new(""),
             }),
         }
+    }
+
+    /// Take the choice of `listing`: `Some` replaces the chosen, none keeps it; the typed text is kept.
+    pub fn renew(&self, listing: &Listing) -> Told {
+        todo!("CV-3d body: {:?}", listing.chosen())
     }
 
     /// One or many.

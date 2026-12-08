@@ -4,11 +4,44 @@
 
 use std::sync::{Arc, Mutex};
 
-use super::Told;
-use crate::component::{ItemKey, Mounted, ViewState};
+use fs_types::TypeProblem;
+use fs_types::contract_name::CheckedName;
+
+use super::{Listing, Told};
+use crate::component::{ItemKey, Mounted, ViewState, word_name};
 use crate::form_write::FormWrite;
 use crate::key::KeyEvent;
-use crate::page_scope::PageScope;
+use crate::page_scope::{NoScope, PageScope};
+use crate::place_info::PlaceInfo;
+
+word_name!(
+    /// The scope a selection is reported into (the switch `scope` of the place, read once at the edge).
+    ScopeName
+);
+
+/// Pattern: Value Object with Null Object – where a selection is reported: the port and the scope name.
+#[derive(Clone, Debug)]
+#[expect(dead_code, reason = "read by the bodies (CV-3d)")]
+pub struct Report {
+    scope: Arc<dyn PageScope>,
+    name: Option<ScopeName>,
+}
+
+impl Report {
+    /// Report into `scope` under the scope name of `place` (`PlaceInfo::scope_name`, read once here).
+    pub fn new(scope: Arc<dyn PageScope>, place: &PlaceInfo) -> Self {
+        todo!("CV-3d body: {scope:?} {}", place.scope_name())
+    }
+
+    /// Report to nobody (Null Object: `NoScope`).
+    #[must_use]
+    pub fn nobody() -> Self {
+        Self {
+            scope: Arc::new(NoScope),
+            name: None,
+        }
+    }
+}
 
 /// Pattern: Value Object – the items chosen, in order.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -27,22 +60,28 @@ struct Marked {
 #[expect(dead_code, reason = "read by the bodies (CV-3d)")]
 pub struct Selection {
     sink: Arc<dyn FormWrite>,
-    scope: Arc<dyn PageScope>,
+    report: Report,
     marked: Mutex<Marked>,
 }
 
 impl Selection {
-    /// The selection over `items`, nothing selected yet.
-    pub fn new(items: Vec<ItemKey>, sink: Arc<dyn FormWrite>, scope: Arc<dyn PageScope>) -> Self {
+    /// An empty selection; the items come only through [`Selection::renew`] (mount = construct empty + first tell).
+    pub fn new(sink: Arc<dyn FormWrite>, report: Report) -> Self {
         Self {
             sink,
-            scope,
+            report,
             marked: Mutex::new(Marked {
-                items,
+                items: Vec::new(),
                 current: None,
                 selected: Picked::default(),
             }),
         }
+    }
+
+    /// Take the items of `listing`: the selection keeps only keys still present; `current` stays if present, else the next
+    /// item after its old position, else the one before, else none; a changed selection is reported ONCE.
+    pub fn renew(&self, listing: &Listing) -> Told {
+        todo!("CV-3d body: {}", listing.items().len())
     }
 
     /// The items in order.
