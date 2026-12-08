@@ -7,12 +7,13 @@ use std::sync::{Arc, Mutex};
 use fs_types::TypeProblem;
 use fs_types::contract_name::CheckedName;
 
-use super::{Listing, Told};
+use super::{Listing, Told, done, lock};
 use crate::component::{ItemKey, Mounted, ViewState, word_name};
-use crate::form_write::FormWrite;
-use crate::key::KeyEvent;
+use crate::form_write::{FormWrite, Gesture, trigger};
+use crate::key::{Key, KeyEvent};
 use crate::page_scope::{NoScope, PageScope};
 use crate::place_info::PlaceInfo;
+use crate::state::Reason;
 
 word_name!(
     /// The scope a selection is reported into (the switch `scope` of the place, read once at the edge).
@@ -21,7 +22,6 @@ word_name!(
 
 /// Pattern: Value Object with Null Object – where a selection is reported: the port and the scope name.
 #[derive(Clone, Debug)]
-#[expect(dead_code, reason = "read by the bodies (CV-3d)")]
 pub struct Report {
     scope: Arc<dyn PageScope>,
     name: Option<ScopeName>,
@@ -29,9 +29,10 @@ pub struct Report {
 
 impl Report {
     /// Report into `scope` under the scope name of `place` (`PlaceInfo::scope_name`, read once here).
-    #[expect(clippy::needless_pass_by_value, reason = "the body keeps the scope")]
     pub fn new(scope: Arc<dyn PageScope>, place: &PlaceInfo) -> Self {
-        todo!("CV-3d body: {scope:?} {}", place.scope_name())
+        // a switch that is no word reports to nobody
+        let name = ScopeName::parse(place.scope_name()).ok();
+        Self { scope, name }
     }
 
     /// Report to nobody (Null Object: `NoScope`).
@@ -42,6 +43,18 @@ impl Report {
             name: None,
         }
     }
+
+    /// The first selected record, or nothing, into the scope.
+    fn tell(&self, selected: &Picked) {
+        let Some(name) = &self.name else {
+            return;
+        };
+        let record = selected.0.iter().find_map(|item| match item {
+            ItemKey::Record(_) => Some(item.as_text()),
+            ItemKey::Choice(_) => None,
+        });
+        self.scope.choose(name.as_str(), record.as_deref());
+    }
 }
 
 /// Pattern: Value Object – the items chosen, in order.
@@ -49,7 +62,6 @@ impl Report {
 pub struct Picked(pub Vec<ItemKey>);
 
 /// What [`Selection`] keeps.
-#[expect(dead_code, reason = "read by the bodies (CV-3d)")]
 struct Marked {
     items: Vec<ItemKey>,
     current: Option<ItemKey>,
@@ -58,7 +70,6 @@ struct Marked {
 
 /// Pattern: State – the items in order and what is selected, written once for every component. `activate` and `menu` go out
 /// as the triggers of [`crate::form_write::trigger`]; the selection is reported to the [`PageScope`].
-#[expect(dead_code, reason = "read by the bodies (CV-3d)")]
 pub struct Selection {
     sink: Arc<dyn FormWrite>,
     report: Report,
@@ -79,56 +90,170 @@ impl Selection {
         }
     }
 
+    /// Send the gesture `word` for `item` out through the write port.
+    fn fire(&self, word: &str, item: &ItemKey) -> Told {
+        {
+            let mut marked = lock(&self.marked);
+            if !marked.items.contains(item) {
+                return not_here();
+            }
+            marked.current = Some(item.clone());
+        }
+        match self
+            .sink
+            .fire(Gesture::new(word), Some(&item.as_text()), &[])
+        {
+            Ok(_) => done(true),
+            Err(refused) => Told::No(Reason::of_write(&refused)),
+        }
+    }
+
     /// Take the items of `listing`: the selection keeps only keys still present; `current` stays if present, else the next
     /// item after its old position, else the one before, else none; a changed selection is reported ONCE.
     pub fn renew(&self, listing: &Listing) -> Told {
-        todo!("CV-3d body: {}", listing.items().len())
+        let (changed, selection) = {
+            let mut marked = lock(&self.marked);
+            let items = listing.items();
+            let there = |item: &ItemKey| items.contains(item);
+            let mut selected = marked.selected.clone();
+            selected.0.retain(there);
+            let current = marked.current.as_ref().and_then(|current| {
+                let old = &marked.items;
+                match old.iter().position(|item| item == current) {
+                    _ if there(current) => Some(current.clone()),
+                    Some(at) => old[at + 1..]
+                        .iter()
+                        .find(|item| there(item))
+                        .or_else(|| old[..at].iter().rev().find(|item| there(item)))
+                        .cloned(),
+                    None => None,
+                }
+            });
+            let selection = (selected != marked.selected).then(|| selected.clone());
+            let changed = selection.is_some()
+                || current != marked.current
+                || items != marked.items.as_slice();
+            marked.items = items.to_vec();
+            marked.current = current;
+            marked.selected = selected;
+            (changed, selection)
+        };
+        if let Some(selection) = selection {
+            self.report.tell(&selection);
+        }
+        done(changed)
     }
 
     /// The items in order.
     pub fn items(&self) -> Vec<ItemKey> {
-        todo!("CV-3d body")
+        lock(&self.marked).items.clone()
     }
 
     /// The item the keyboard is on.
     pub fn current(&self) -> Option<ItemKey> {
-        todo!("CV-3d body")
+        lock(&self.marked).current.clone()
     }
 
     /// The selected items.
     pub fn selected(&self) -> Picked {
-        todo!("CV-3d body")
+        lock(&self.marked).selected.clone()
     }
 
     /// Select `item`.
     pub fn select(&self, item: &ItemKey) -> Told {
-        todo!("CV-3d body: {item:?}")
+        let selection = Picked(vec![item.clone()]);
+        let (moved, reselected) = {
+            let mut marked = lock(&self.marked);
+            if !marked.items.contains(item) {
+                return not_here();
+            }
+            let moved = marked.current.as_ref() != Some(item);
+            let reselected = marked.selected != selection;
+            marked.current = Some(item.clone());
+            marked.selected = selection.clone();
+            (moved, reselected)
+        };
+        if reselected {
+            self.report.tell(&selection);
+        }
+        done(moved || reselected)
     }
 
     /// Open or run `item` (click, Enter; in 3D: `picked`).
     pub fn activate(&self, item: &ItemKey) -> Told {
-        todo!("CV-3d body: {item:?}")
+        self.fire(trigger::ACTIVATE, item)
     }
 
     /// Ask for the context menu of `item`.
     pub fn menu(&self, item: &ItemKey) -> Told {
-        todo!("CV-3d body: {item:?}")
+        self.fire(trigger::MENU, item)
     }
 
     /// A key of the roving rule.
     pub fn key(&self, key: KeyEvent) -> Told {
-        todo!("CV-3d body: {key:?}")
+        let (items, current) = {
+            let marked = lock(&self.marked);
+            (marked.items.clone(), marked.current.clone())
+        };
+        let at = current
+            .as_ref()
+            .and_then(|current| items.iter().position(|item| item == current));
+        let last = items.len().checked_sub(1);
+        let to = match key.key {
+            Key::Up | Key::Left => at.map_or(last, |at| at.checked_sub(1)),
+            Key::Down | Key::Right => Some(at.map_or(0, |at| at + 1)),
+            Key::Home => Some(0),
+            Key::End => last,
+            Key::Enter | Key::Activate => {
+                return current.map_or(Told::Nothing, |item| self.activate(&item));
+            }
+            Key::Space => return current.map_or(Told::Nothing, |item| self.select(&item)),
+            _ => return Told::Nothing,
+        };
+        // at an end the keyboard stays where it is
+        let Some(next) = to.and_then(|to| items.get(to)) else {
+            return done(false);
+        };
+        let moved = current.as_ref() != Some(next);
+        lock(&self.marked).current = Some(next.clone());
+        done(moved)
     }
 
     /// The view state, to be handed to another component.
     pub fn keep(&self) -> ViewState {
-        todo!("CV-3d body")
+        let marked = lock(&self.marked);
+        let mut view = ViewState::EMPTY;
+        for item in &marked.selected.0 {
+            view.push_item("selected", item);
+        }
+        if let Some(current) = &marked.current {
+            view.push_item("current", current);
+        }
+        view
     }
 
     /// Take over the view state another component kept.
     pub fn take_over(&self, view: &ViewState) -> Told {
-        todo!("CV-3d body: {view:?}")
+        let selected = Picked(view.items("selected"));
+        let current = view.items("current").into_iter().next();
+        let (moved, reselected) = {
+            let mut marked = lock(&self.marked);
+            let moved = marked.current != current;
+            let reselected = marked.selected != selected;
+            marked.current = current;
+            marked.selected = selected.clone();
+            (moved, reselected)
+        };
+        if reselected {
+            self.report.tell(&selected);
+        }
+        done(moved || reselected)
     }
+}
+
+/// The item is not in the set.
+fn not_here() -> Told {
+    Told::No(Reason::refused(404, "item-not-here"))
 }
 
 /// Pattern: Mixin over a State object – many items.

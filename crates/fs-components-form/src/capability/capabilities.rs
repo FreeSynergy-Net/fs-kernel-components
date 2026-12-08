@@ -3,7 +3,7 @@
 //! Pattern: Extension Object – a host that holds only the mounted handle reaches every capability from here.
 
 use super::{ChoosesFrom, Edits, Groups, Links, OnTimeline, Orders, Pages, ShowsMany};
-use super::{Listing, Told};
+use super::{Listing, Told, both, done};
 
 /// Pattern: Extension Object – one entry per capability trait the component implements. The states are
 /// reached only through `HasState::states()` (A6.4): one way to the states of a handle, never a Null Object that swallows a `No`.
@@ -43,6 +43,14 @@ impl Capabilities<'_> {
     /// Tell every reported capability its part of `listing`, in field order; the answers joined with `Ruling::and`. The
     /// ONE place that fans out (A6.1).
     pub fn renew(&self, listing: &Listing) -> Told {
-        todo!("CV-3d body: {}", listing.items().len())
+        let answers = [
+            self.shows_many.map(|c| c.many().renew(listing)),
+            self.groups.map(|c| c.grouping().renew(listing)),
+            self.orders.map(|c| c.order().renew(listing)),
+            self.links.map(|c| c.edges().renew(listing)),
+            self.on_timeline.map(|c| c.window().renew(listing)),
+            self.chooses_from.map(|c| c.picks().renew(listing)),
+        ];
+        answers.into_iter().flatten().fold(done(false), both)
     }
 }

@@ -7,11 +7,16 @@ use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 
 use fs_types::TypeProblem;
+use fs_types::contract_name::CheckedName;
 use fs_types::value_kind::{PartName, ValueKind, Written};
 
-use super::{Done, Told};
+use super::{Done, Told, done, lock};
 use crate::component::{ItemKey, Mounted, ViewState};
-use crate::form_write::FormWrite;
+use crate::form_write::{FormWrite, WriteArg, WriteValue};
+use crate::state::Reason;
+
+/// The channel of a changed value.
+const CHANGE: &str = "change";
 
 /// Pattern: Value Object – which value of the component a draft is about.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Hash)]
@@ -24,7 +29,6 @@ pub struct DraftAt {
 
 /// Pattern: State – the drafts of a component; it keeps them over a rebuild, writes, and reads again after an accept. A
 /// problem is what `ValueKind::check` says: no check is copied.
-#[expect(dead_code, reason = "read by the bodies (CV-3d)")]
 pub struct Draft {
     kind: Arc<dyn ValueKind>,
     sink: Arc<dyn FormWrite>,
@@ -68,13 +72,46 @@ impl Draft {
 
     /// Why what is kept is not a value of its kind.
     pub fn problem(&self, at: &DraftAt) -> Option<TypeProblem> {
-        self.kept(at)
-            .and_then(|typed| self.kind.check(&typed).err())
+        let typed = self.kept(at)?;
+        match &at.part {
+            // a part of a whole checks itself; a part the kind does not have is no leaf of it
+            Some(name) => self
+                .kind
+                .parts()
+                .iter()
+                .find(|part| part.name() == name)
+                .map_or(Some(TypeProblem::NotALeaf), |part| part.check(&typed).err()),
+            None => self.kind.check(&typed).err(),
+        }
     }
 
     /// Write it.
     pub fn commit(&self, at: &DraftAt) -> Told {
-        todo!("CV-3d body: {at:?}")
+        let Some(typed) = self.kept(at) else {
+            return Told::Nothing;
+        };
+        // emptied = the value goes (`WriteValue::Clear`); whether it may is the module's say
+        let value = if typed.as_str().is_empty() {
+            WriteValue::Clear
+        } else if self.problem(at).is_some() {
+            return Told::No(Reason::refused(409, "invalid-value"));
+        } else {
+            WriteValue::Text(typed.as_str().to_owned())
+        };
+        let arg = WriteArg {
+            name: at
+                .part
+                .as_ref()
+                .map_or("value", |part| part.as_str())
+                .to_owned(),
+            value,
+        };
+        let record = at.item.as_ref().map(ItemKey::as_text);
+        match self.sink.send(CHANGE, record.as_deref(), &[arg]) {
+            // accepted: the draft goes, the host reads the value again
+            Ok(_) => self.discard(at),
+            Err(refused) => Told::No(Reason::of_write(&refused)),
+        }
     }
 
     /// Drop it.
@@ -90,12 +127,42 @@ impl Draft {
 
     /// The view state, to be handed to another component.
     pub fn keep(&self) -> ViewState {
-        todo!("CV-3d body")
+        let mut drafts: Vec<(String, DraftAt, Written)> = lock(&self.kept)
+            .iter()
+            .map(|(at, typed)| (format!("{at:?}"), at.clone(), typed.clone()))
+            .collect();
+        drafts.sort_by(|a, b| a.0.cmp(&b.0));
+        let mut view = ViewState::EMPTY;
+        for (_, at, typed) in drafts {
+            if let Some(item) = &at.item {
+                view.push_item("draft", item);
+            }
+            if let Some(part) = &at.part {
+                view.push("draft-part", part.as_str());
+            }
+            // the text closes one draft
+            view.push("draft-text", typed.as_str());
+        }
+        view
     }
 
     /// Take over the view state another component kept.
     pub fn take_over(&self, view: &ViewState) -> Told {
-        todo!("CV-3d body: {view:?}")
+        let mut drafts = HashMap::new();
+        let mut at = DraftAt::default();
+        for (key, text) in view.entries() {
+            match key.as_str() {
+                "draft-part" => at.part = PartName::parse(&text).ok(),
+                "draft-text" => {
+                    drafts.insert(std::mem::take(&mut at), Written::new(&text));
+                }
+                other => at.item = ItemKey::kept("draft", other, &text),
+            }
+        }
+        let mut kept = lock(&self.kept);
+        let changed = *kept != drafts;
+        *kept = drafts;
+        done(changed)
     }
 }
 

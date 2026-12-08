@@ -9,8 +9,8 @@ use fs_types::TypeProblem;
 use fs_types::contract_name::CheckedName;
 
 use super::{Allowed, Aspect, Decided, Reason};
-use crate::capability::Told;
-use crate::component::{ShownValue, ViewState, word_name};
+use crate::capability::{Told, done, lock};
+use crate::component::{Content, ShownValue, ViewState, word_name};
 
 word_name!(
     /// A word of the contract's state vocabulary (data).
@@ -47,6 +47,26 @@ pub enum Interaction {
     Invisible,
 }
 
+impl Interaction {
+    /// The word of the contract.
+    pub(crate) fn word(self) -> &'static str {
+        match self {
+            Self::Hover => "hover",
+            Self::Focus => "focus",
+            Self::Cursor => "cursor",
+            Self::Pressed => "pressed",
+            Self::Editing => "editing",
+            Self::Selected => "selected",
+            Self::Current => "current",
+            Self::Checked => "checked",
+            Self::Expanded => "expanded",
+            Self::Open => "open",
+            Self::Required => "required",
+            Self::Invisible => "invisible",
+        }
+    }
+}
+
 /// Pattern: Value Object – on or off.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Presence {
@@ -68,17 +88,16 @@ pub enum Holding {
 }
 
 /// What [`States`] keeps: the own states and what the parent passed down, side by side (both reasons stay).
-#[expect(dead_code, reason = "read by the bodies (CV-3e)")]
 struct Layers {
     own: Vec<(Aspect, Decided)>,
     inherited: Vec<Decided>,
-    sensed: Vec<Interaction>,
+    /// What the input, a capability or the layout last reported, each word once.
+    sensed: Vec<(Interaction, Presence)>,
     /// The reason the last shown value was withheld (A6.3): content of this value, never inherited.
     withheld: Option<Reason>,
 }
 
 /// Pattern: State – keeps the states of one element, written once for every component; the component only draws them.
-#[expect(dead_code, reason = "read by the bodies (CV-3e)")]
 pub struct States {
     layers: Mutex<Layers>,
 }
@@ -98,54 +117,122 @@ impl States {
     }
 
     /// A decider's answer about one aspect.
-    #[expect(
-        clippy::needless_pass_by_value,
-        reason = "the body consumes the ruling"
-    )]
     pub fn tell(&self, aspect: Aspect, ruling: Ruling<Allowed, Reason>) -> Told {
-        todo!("CV-3e body: {aspect:?} {ruling:?}")
+        let told = Decided::of(aspect, ruling);
+        let mut layers = lock(&self.layers);
+        let old = layers.own.iter().position(|(at, _)| *at == aspect);
+        let unchanged = match (old.map(|at| &layers.own[at].1), &told) {
+            (Some(a), Some(b)) => a.same(b),
+            (None, None) => true,
+            _ => false,
+        };
+        if let Some(at) = old {
+            layers.own.remove(at);
+        }
+        layers.own.extend(told.map(|decided| (aspect, decided)));
+        done(!unchanged)
     }
 
     /// The value now shown: keeps `Some(reason)` iff its top-level content is `Content::Withheld(reason)`, else none
     /// (A6.3). A withheld PART is mounted as its own child and tells its own states.
     pub fn shown(&self, value: &ShownValue) -> Told {
-        todo!("CV-3e body: {}", value.kind)
+        let withheld = match &value.content {
+            Content::Withheld(reason) => Some(reason.clone()),
+            _ => None,
+        };
+        let mut layers = lock(&self.layers);
+        let changed = layers.withheld != withheld;
+        layers.withheld = withheld;
+        done(changed)
     }
 
     /// The input or the value reports a state that needs no reason.
     pub fn sense(&self, state: Interaction, presence: Presence) -> Told {
-        todo!("CV-3e body: {state:?} {presence:?}")
+        let mut layers = lock(&self.layers);
+        if let Some(entry) = layers.sensed.iter_mut().find(|(word, _)| *word == state) {
+            let changed = entry.1 != presence;
+            entry.1 = presence;
+            done(changed)
+        } else {
+            layers.sensed.push((state, presence));
+            done(presence == Presence::On)
+        }
     }
 
     /// Whether `state` holds: the own one if it does, else the inherited one.
     pub fn holds(&self, state: &StateName) -> Holding {
-        todo!("CV-3e body: {state}")
+        let word = state.as_str();
+        if let Some(decided) = self.decided().into_iter().find(|d| d.word().1 == word) {
+            return Holding::Decided(decided);
+        }
+        let layers = lock(&self.layers);
+        let sensed = |wanted: &str, presence: Presence| {
+            layers
+                .sensed
+                .iter()
+                .any(|(at, is)| at.word() == wanted && *is == presence)
+        };
+        let plain = match word {
+            "collapsed" => sensed("expanded", Presence::Off),
+            "default" => {
+                layers.own.is_empty()
+                    && layers.inherited.is_empty()
+                    && layers.withheld.is_none()
+                    && layers.sensed.iter().all(|(_, is)| *is == Presence::Off)
+            }
+            word => sensed(word, Presence::On),
+        };
+        if plain { Holding::Plain } else { Holding::No }
     }
 
     /// Every decided state, the own ones first, then the inherited ones.
     pub fn decided(&self) -> Vec<Decided> {
-        todo!("CV-3e body")
+        let layers = lock(&self.layers);
+        let mut all: Vec<Decided> = layers.own.iter().map(|(_, d)| d.clone()).collect();
+        all.extend(layers.withheld.clone().map(Decided::Withheld));
+        all.sort_by_key(Decided::word);
+        let mut inherited = layers.inherited.clone();
+        inherited.sort_by_key(Decided::word);
+        all.extend(inherited);
+        all
     }
 
     /// What a wait is about, if busy.
     pub fn waiting(&self) -> Option<Pending> {
-        todo!("CV-3e body")
+        self.decided()
+            .into_iter()
+            .filter_map(|decided| match decided {
+                Decided::Busy(pending) => Some(pending),
+                _ => None,
+            })
+            .reduce(Pending::and)
     }
 
     /// Replace the inherited layer by what `parent` passes down: hidden, disabled, unsupported, locked, readonly and busy;
     /// never invalid, never an [`Interaction`] word. The host calls it after every `tell` on a container.
     pub fn inherit(&self, parent: &States) -> Told {
-        todo!("CV-3e body: {}", parent.decided().len())
+        // read the parent before locking: `parent` may be this object
+        let passed: Vec<Decided> = parent
+            .decided()
+            .into_iter()
+            .filter(Decided::passes_down)
+            .collect();
+        let mut layers = lock(&self.layers);
+        let same = layers.inherited.len() == passed.len()
+            && layers.inherited.iter().zip(&passed).all(|(a, b)| a.same(b));
+        layers.inherited = passed;
+        done(!same)
     }
 
     /// The view state, to be handed to another component.
     pub fn keep(&self) -> ViewState {
-        todo!("CV-3e body")
+        // a state is told from outside, it is not view state
+        ViewState::EMPTY
     }
 
     /// Take over the view state another component kept.
-    pub fn take_over(&self, view: &ViewState) -> Told {
-        todo!("CV-3e body: {view:?}")
+    pub fn take_over(&self, _view: &ViewState) -> Told {
+        Told::Nothing
     }
 }
 
