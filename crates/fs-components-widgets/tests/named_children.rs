@@ -8,10 +8,11 @@ mod common;
 use std::sync::{Arc, Mutex};
 
 use blinc_layout::div::div;
-use common::serial;
+use common::{attr, layout_with, serial};
 use fs_components_widgets::keys::Key;
 use fs_components_widgets::named_children::{Edge, Named, NamedChildren, looks, resolve};
 use fs_components_widgets::roving::Axis;
+use fs_components_widgets::tabs::STYLES;
 
 #[derive(Debug, Default)]
 struct Set {
@@ -102,4 +103,60 @@ fn the_child_of_the_chosen_name_is_drawn_and_none_while_nothing_is_chosen() {
     drawn.lock().unwrap().clear();
     let _ = mounted.build(600.0, 400.0, &panel);
     assert!(drawn.lock().unwrap().is_empty());
+}
+
+// Mutant: `build` ignores `names_first` (bottom and right drawn like top and left).
+#[test]
+fn the_names_stand_on_the_edge_the_setting_says() {
+    let _g = serial();
+    // edge, where the row of names starts, where the child starts (600 x 400, names 48 high or 180 wide)
+    for (word, names_at, child_at) in [
+        ("top", (0.0, 0.0), (0.0, 48.0)),
+        ("bottom", (0.0, 352.0), (0.0, 0.0)),
+        ("left", (0.0, 0.0), (180.0, 0.0)),
+        ("right", (420.0, 0.0), (0.0, 0.0)),
+    ] {
+        let set = Arc::new(Set::default());
+        *set.names.lock().unwrap() = vec![Named::new("a", "Home")];
+        set.choose(Some("a"));
+        let mounted = resolve(&looks(), None)
+            .look
+            .mount(set, Edge::named(word).unwrap());
+        let ui = mounted.build(600.0, 400.0, &|_, w, h| div().w(w).h(h));
+        let tree = layout_with(ui, 600.0, 400.0, STYLES);
+        let at = |id: &str| {
+            let node = tree.query_by_id(id).expect(id);
+            let b = tree.get_absolute_bounds(node).unwrap();
+            (b.x, b.y)
+        };
+        // the row stands inside the padding of its box: well under 20 px
+        let (x, y) = at("frame-tabs");
+        assert!(
+            (0.0..20.0).contains(&(x - names_at.0)) && (0.0..20.0).contains(&(y - names_at.1)),
+            "{word}: names at {x},{y}"
+        );
+        assert_eq!(at("frame-tabs-panel-a"), child_at, "{word}: child");
+    }
+}
+
+// Mutant: `Tabs::follow(None)` leaves the row as it is (no `unchoose`): the first name stays marked.
+#[test]
+fn no_name_is_marked_while_nothing_is_chosen() {
+    let _g = serial();
+    let set = Arc::new(Set::default());
+    *set.names.lock().unwrap() = vec![Named::new("a", "Home"), Named::new("c", "Club")];
+    let mounted = resolve(&looks(), None)
+        .look
+        .mount(set.clone(), Edge::default());
+    let marked = || {
+        let ui = mounted.build(600.0, 400.0, &|_, _, _| div());
+        let tree = layout_with(ui, 600.0, 400.0, STYLES);
+        ["a", "c"]
+            .map(|key| attr(&tree, &format!("frame-tabs-tab-{key}"), "aria-selected").expect(key))
+    };
+    assert_eq!(marked(), ["false", "false"], "nothing chosen yet");
+    set.choose(Some("c"));
+    assert_eq!(marked(), ["false", "true"]);
+    set.choose(None);
+    assert_eq!(marked(), ["false", "false"], "the choice was taken back");
 }
