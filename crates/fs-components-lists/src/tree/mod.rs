@@ -8,6 +8,7 @@
 //! ONE tab stop and the cursor is the `fs-treeitem-current` mark (like `segmented`); no type-ahead, no multi select, no moving, no
 //! lazy loading (both need the data source port, not built). `*` is Shift+8 as the window delivers it (code 56 with Shift; Blinc maps the logical `*` of every layout to it); the numpad `*` arrives as 56 without Shift and is not told from `8`, so it does nothing. The menu key or Shift+F10 asks for the menu (`keys::is_menu`). `tree_view` is the older adapter over Blinc's own tree (no roles); this one is the one with the APG.
 
+mod draw;
 mod intent;
 mod model;
 mod styles;

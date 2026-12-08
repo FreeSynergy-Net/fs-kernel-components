@@ -5,8 +5,7 @@
 
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
-use blinc_layout::div::{Div, div};
-use blinc_layout::prelude::text;
+use blinc_layout::div::div;
 use fs_components_core::row_commands::{RowCommands, RowEvents};
 
 use super::intent::{TreeEvents, TreeIntent, from_outcome};
@@ -18,19 +17,16 @@ use crate::tree_view::TreeNode;
 
 type OnPick = Arc<dyn Fn(&str) + Send + Sync>;
 
-/// How far a level is indented, in pixels.
-const INDENT: f32 = 16.0;
-
 /// A tree. Clones share the state and the callback.
 #[derive(Clone)]
 pub struct Tree {
-    id: String,
+    pub(super) id: String,
     name: Option<String>,
     state: Arc<Mutex<State>>,
     live: Live,
     on_pick: Option<OnPick>,
     events: Option<Arc<dyn TreeEvents>>,
-    records: Option<Arc<dyn RowEvents>>,
+    pub(super) records: Option<Arc<dyn RowEvents>>,
 }
 
 impl Tree {
@@ -128,7 +124,7 @@ impl Tree {
     }
 
     /// The right button on an item: the cursor goes there and its menu opens at the pointer.
-    fn menu_on(&self, key: &str, at: (f32, f32)) {
+    pub(super) fn menu_on(&self, key: &str, at: (f32, f32)) {
         if let Some(commands) = self.commands(key) {
             self.go_to(key);
             let _ = commands.menu_at(at);
@@ -136,7 +132,7 @@ impl Tree {
         }
     }
 
-    fn slot(&self) -> MutexGuard<'_, State> {
+    pub(super) fn slot(&self) -> MutexGuard<'_, State> {
         self.state.lock().unwrap_or_else(PoisonError::into_inner)
     }
 
@@ -201,7 +197,7 @@ impl Tree {
         }
     }
 
-    fn click(&self, node: usize) {
+    pub(super) fn click(&self, node: usize) {
         let key = {
             let mut state = self.slot();
             state.pick(node);
@@ -236,83 +232,6 @@ impl Tree {
         bind_keys(
             root.child(self.live.region("items", move || inner.items())),
             Arc::new(move |event: KeyEvent| keys.press(event)),
-        )
-    }
-
-    fn items(&self) -> Div {
-        let state = self.slot();
-        self.branch(&state, state.roots(), 1)
-    }
-
-    fn branch(&self, state: &State, siblings: &[usize], level: usize) -> Div {
-        let mut column = div().flex_col();
-        for (p, &node) in siblings.iter().enumerate() {
-            let row = state.row(node, level, siblings.len(), p + 1);
-            let mut item = self.item(state, &row);
-            if row.expanded == Some(true) {
-                item = item.child(
-                    div()
-                        .id(format!("{}-group-{}", self.id, row.key))
-                        .class("fs-treeitem-group")
-                        .attr("role", "group")
-                        .child(self.branch(state, state.children_of(node), level + 1)),
-                );
-            }
-            column = column.child(item);
-        }
-        column
-    }
-
-    /// The item: the `treeitem` carries the roles and numbers; the row inside it is what is drawn, clicked and marked.
-    fn item(&self, state: &State, row: &super::model::Row) -> Div {
-        let picked = match &self.records {
-            Some(events) => events.is_chosen(&row.key),
-            None => state.picked() == Some(row.node),
-        };
-        let mut item = div()
-            .id(format!("{}-item-{}", self.id, row.key))
-            .class("fs-treeitem")
-            .attr("role", "treeitem")
-            .attr("aria-level", row.level.to_string())
-            .attr("aria-setsize", row.set_size.to_string())
-            .attr("aria-posinset", row.pos.to_string())
-            .attr("aria-selected", if picked { "true" } else { "false" });
-        if let Some(open) = row.expanded {
-            item = item.attr("aria-expanded", if open { "true" } else { "false" });
-        }
-        let mut line = div()
-            .id(format!("{}-row-{}", self.id, row.key))
-            .class("fs-treeitem-row");
-        if picked {
-            line = line.class("fs-treeitem-picked");
-        }
-        if state.cursor() == Some(row.node) {
-            line = line.class("fs-treeitem-current");
-        }
-        let mark = match row.expanded {
-            Some(true) => "\u{25BE}",
-            Some(false) => "\u{25B8}",
-            None => " ",
-        };
-        let (this, node) = (self.clone(), row.node);
-        let (menu, menu_key) = (self.clone(), row.key.clone());
-        #[allow(clippy::cast_precision_loss)]
-        let indent = INDENT * (row.level - 1) as f32;
-        item.child(
-            line.on_click(move |ctx| {
-                if ctx.mouse_button != 2 {
-                    this.click(node);
-                }
-            })
-            .on_right_click(move |ctx| menu.menu_on(&menu_key, (ctx.mouse_x, ctx.mouse_y)))
-            .child(div().w(indent).h(1.0).attr("aria-hidden", "true"))
-            .child(
-                div()
-                    .class("fs-treeitem-mark")
-                    .attr("aria-hidden", "true")
-                    .child(text(mark)),
-            )
-            .child(text(row.label.clone()).class("fs-treeitem-label")),
         )
     }
 }
