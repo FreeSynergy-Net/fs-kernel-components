@@ -14,6 +14,7 @@ use crate::clock::{Clock, SystemClock};
 use crate::form_read::FormInput;
 use crate::form_write::FormWrite;
 use crate::overlays::{NoOverlays, Overlays};
+use crate::page_scope::{NoScope, PageScope};
 
 pub use crate::place_info::PlaceInfo;
 
@@ -46,6 +47,9 @@ pub struct DrawCtx {
     /// The menus, dialogs and toasts of the window. [`DrawCtx::new`] gives [`NoOverlays`] (nothing opens); the host replaces it
     /// ([`DrawCtx::with_overlays`]).
     pub overlays: Arc<dyn Overlays>,
+    /// What the reader chose on this page: a list reports its choice here. [`DrawCtx::new`] gives [`NoScope`] (nothing is chosen); the
+    /// host replaces it ([`DrawCtx::with_page_scope`]).
+    pub scope: Arc<dyn PageScope>,
 }
 
 impl DrawCtx {
@@ -69,6 +73,7 @@ impl DrawCtx {
             dates: Arc::new(NeutralDateNames),
             clock: Arc::new(SystemClock),
             overlays: Arc::new(NoOverlays),
+            scope: Arc::new(NoScope),
         }
     }
 
@@ -90,6 +95,13 @@ impl DrawCtx {
     #[must_use]
     pub fn with_overlays(mut self, overlays: Arc<dyn Overlays>) -> Self {
         self.overlays = overlays;
+        self
+    }
+
+    /// The same context with the scope of the page (Dependency Injection: where the lists report what the reader chose).
+    #[must_use]
+    pub fn with_page_scope(mut self, scope: Arc<dyn PageScope>) -> Self {
+        self.scope = scope;
         self
     }
 

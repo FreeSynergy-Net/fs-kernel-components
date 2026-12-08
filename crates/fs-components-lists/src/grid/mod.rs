@@ -21,6 +21,7 @@ mod focus;
 pub mod form_view;
 mod hold;
 mod model;
+mod records;
 mod styles;
 mod view;
 

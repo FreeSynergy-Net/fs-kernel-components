@@ -4,7 +4,7 @@ Generated from `contract/mapping/*.toml` by `contract/render`. Do not edit. Stat
 
 | Origin | mapped | provisional | remove |
 |---|---|---|---|
-| here | 612 | 373 | 65 |
+| here | 614 | 373 | 65 |
 | coming | 0 | 0 | 0 |
 | external | 0 | 45 | 45 |
 
@@ -647,6 +647,7 @@ Test-only names (outside the contract): 58. Exceptions: 26.
 | `fs-list-row-selected` | `grid.row:selected` | general | mapped |
 | `fs-grid-cells-hold` | `grid/cells-hold` | general | mapped |
 | `fs-list-cell-sortable` | `grid/sortable` | general | mapped |
+| `fs-grid-row-selected` | `grid:selected` | general | mapped |
 | `fs-help-action` | `help.action` | general | mapped |
 | `fs-help-note` | `help.note` | general | mapped |
 | `fs-help` | `help.root` | general | mapped |
@@ -866,6 +867,7 @@ Test-only names (outside the contract): 58. Exceptions: 26.
 | `fs-tv-row` | `table.row` | general | mapped |
 | `fs-tv-row-last` | `table.row` | general | provisional |
 | `fs-table-rowhead-text` | `table.rowhead` | general | mapped |
+| `fs-table-row-selected` | `table:selected` | general | mapped |
 | `fs-tabpanel` | `tablist.panel` | general | mapped |
 | `fs-files-tabs` | `tablist.root` | general | provisional |
 | `fs-plan-tabs` | `tablist.root` | general | provisional |

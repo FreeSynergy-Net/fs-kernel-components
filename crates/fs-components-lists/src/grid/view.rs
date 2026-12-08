@@ -6,6 +6,7 @@
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use blinc_layout::div::div;
+use fs_components_core::row_commands::RowEvents;
 
 use super::cell::{CellView, TextCells};
 use super::model::{Column, Outcome, Row, State};
@@ -33,6 +34,7 @@ pub struct Grid {
     on_enter: Option<OnActivate>,
     on_leave: Option<OnActivate>,
     first_key: Option<FirstKey>,
+    pub(super) records: Option<Arc<dyn RowEvents>>,
 }
 
 impl Grid {
@@ -59,6 +61,7 @@ impl Grid {
             on_enter: None,
             on_leave: None,
             first_key: None,
+            records: None,
         }
     }
 
@@ -223,6 +226,9 @@ impl Grid {
 
     /// A press of the keyboard.
     pub fn press(&self, event: KeyEvent) -> Handled {
+        if self.menu_key(&event) {
+            return true;
+        }
         let (outcome, told) = {
             let mut state = self.slot();
             let outcome = state.press(event);
@@ -241,7 +247,13 @@ impl Grid {
         match outcome {
             Outcome::Entered(..) => Self::tell(self.on_enter.as_ref(), told),
             Outcome::Left(..) => Self::tell(self.on_leave.as_ref(), told),
-            _ => self.said(told),
+            Outcome::Activated(..) => {
+                if let Some((row, _)) = &told {
+                    self.activate_record(row);
+                }
+                self.said(told);
+            }
+            _ => {}
         }
         true
     }
@@ -258,6 +270,9 @@ impl Grid {
                 .then(|| (row.to_owned(), col.to_owned()))
         };
         self.live.refresh_now();
+        if told.is_some() {
+            self.activate_record(row);
+        }
         self.said(told);
     }
 

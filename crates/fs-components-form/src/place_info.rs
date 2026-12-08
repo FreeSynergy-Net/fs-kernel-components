@@ -44,4 +44,10 @@ impl PlaceInfo {
     pub fn option(&self, name: &str) -> Option<&str> {
         self.options.get(name).map(String::as_str)
     }
+
+    /// The name of the scope the choice of this place goes into (the switch `scope`; `all` when the place names none).
+    #[must_use]
+    pub fn scope_name(&self) -> &str {
+        self.option("scope").unwrap_or("all")
+    }
 }

@@ -130,7 +130,15 @@ fn args_are_closed_command_only_kebab_and_unique() {
 fn record_rows_have_activate_and_menu_so_edit_and_delete_hang_at_the_line() {
     // User rule 27.11.: every record type can create, edit and delete; the row gets the same two slots as `card`.
     let c = real();
-    for block in ["contact-row", "task-row", "program-row", "page-tree-row"] {
+    for block in [
+        "contact-row",
+        "task-row",
+        "program-row",
+        "page-tree-row",
+        "tree",
+        "grid",
+        "table",
+    ] {
         let b = c.block(block).unwrap();
         let names: Vec<&str> = b.accepts.iter().map(|s| s.name.as_str()).collect();
         assert_eq!(names, ["activate", "menu"], "{block}");

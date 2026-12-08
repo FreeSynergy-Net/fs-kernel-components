@@ -14,6 +14,15 @@ pub trait RowEvents: Send + Sync {
         Ok(())
     }
 
+    /// The reader went to the row `key` (click, Enter, Space in a tree, or asking for its menu): an owner that keeps a choice takes it.
+    /// Told before `allowed`: a row whose command is refused can still be looked at.
+    fn choose(&self, _key: &str) {}
+
+    /// Whether the row `key` is the chosen one (the row is drawn marked).
+    fn is_chosen(&self, _key: &str) -> bool {
+        false
+    }
+
     /// A click, or Enter, on the row `key` (the trigger `activate`).
     ///
     /// # Errors
