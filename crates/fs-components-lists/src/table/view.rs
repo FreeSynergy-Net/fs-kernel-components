@@ -2,14 +2,26 @@
 //!
 //! Pattern: Builder — described by chained calls, drawn by `build`; it holds no state after that.
 
+use std::sync::Arc;
+
 use blinc_layout::div::{Div, div};
 use blinc_layout::prelude::text;
 
 use crate::Element;
 use crate::grid::Column;
+use crate::live::Live;
+use fs_components_core::row_commands::{RowCommands, RowEvents};
 
 /// How wide a column is unless told otherwise, in pixels.
 const COLUMN_WIDTH: f32 = 140.0;
+
+/// The keys of the rows, who is told, and what draws the mark again.
+#[derive(Clone)]
+struct Records {
+    keys: Vec<String>,
+    events: Arc<dyn RowEvents>,
+    live: Live,
+}
 
 /// A table of columns and rows of text.
 #[must_use]
@@ -22,6 +34,7 @@ pub struct Table {
     row_headers: bool,
     of: Option<(usize, usize)>,
     width: f32,
+    records: Option<Records>,
 }
 
 impl Table {
@@ -36,6 +49,7 @@ impl Table {
             row_headers: false,
             of: None,
             width: COLUMN_WIDTH,
+            records: None,
         }
     }
 
@@ -73,6 +87,43 @@ impl Table {
     pub fn column_width(mut self, width: f32) -> Self {
         self.width = width;
         self
+    }
+
+    /// The rows are records with these keys (one per row, same order): a click tells `activate`, a right click `menu`, the row the
+    /// owner says is chosen is marked, and `live` draws the table again. A table has no keys of its own (a table that is walked is
+    /// `grid`).
+    pub fn rows_of(mut self, keys: Vec<String>, events: Arc<dyn RowEvents>, live: Live) -> Self {
+        self.records = Some(Records { keys, events, live });
+        self
+    }
+
+    /// Row `row` as a record, when the table was given records.
+    fn record(&self, r: usize, row: Div) -> Div {
+        let Some(records) = &self.records else {
+            return row;
+        };
+        let Some(key) = records.keys.get(r) else {
+            return row;
+        };
+        let id = format!("{}-row-{r}", self.id);
+        let commands = RowCommands::new(id, key.clone(), Arc::clone(&records.events));
+        let (menu, live) = (commands.clone(), records.live);
+        let row = if records.events.is_chosen(key) {
+            row.class("fs-table-row-selected")
+                .attr("aria-selected", "true")
+        } else {
+            row
+        };
+        row.on_click(move |ctx| {
+            if ctx.mouse_button != 2 {
+                let _ = commands.activate();
+                live.refresh_now();
+            }
+        })
+        .on_right_click(move |ctx| {
+            let _ = menu.menu_at((ctx.mouse_x, ctx.mouse_y));
+            live.refresh_now();
+        })
     }
 
     /// The table, to place in a layout.
@@ -124,7 +175,7 @@ impl Table {
                     self.cell(id, words, "cell", "fs-table-cell-text", c)
                 });
             }
-            body = body.child(row);
+            body = body.child(self.record(r, row));
         }
         root.child(body)
     }

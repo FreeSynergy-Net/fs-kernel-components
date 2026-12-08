@@ -7,14 +7,14 @@
 //! `after-removal` and `at-start` which record is chosen when the chosen one is gone and when the page starts.
 //!
 //! Pattern: Adapter (rows in, [`Select`] out, the choice out through the [`PageScope`], `create` out through the write port). The page
-//! scope is given to the view by the host ([`View::with_scope`]); without one the view is [`NoScope`] (chooses nothing, remembers nothing).
+//! scope comes with the context (`DrawCtx::scope`, the same as for the lists) or is given to the view ([`View::with_scope`]).
 
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use blinc_layout::div::{Div, div};
 use fs_components_core::form_read::FormInput;
 use fs_components_core::form_view::prelude::*;
-use fs_components_core::page_scope::{NoScope, PageScope};
+use fs_components_core::page_scope::PageScope;
 
 use super::form_create::{can_create, entries_of, open};
 use super::from_rows::{choice_of, wait_of};
@@ -24,24 +24,16 @@ use super::{Labels, Props, Select, Wait};
 pub const WIDGET: &str = "Select";
 
 /// The view of the block `select`.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Default)]
 pub struct View {
-    scope: Arc<dyn PageScope>,
-}
-
-impl Default for View {
-    fn default() -> Self {
-        Self {
-            scope: Arc::new(NoScope),
-        }
-    }
+    scope: Option<Arc<dyn PageScope>>,
 }
 
 impl View {
-    /// A view whose choices go to `scope` (the page scope of the host).
+    /// A view whose choices go to `scope`, whatever the context carries.
     #[must_use]
     pub fn with_scope(scope: Arc<dyn PageScope>) -> Self {
-        Self { scope }
+        Self { scope: Some(scope) }
     }
 }
 
@@ -53,7 +45,8 @@ impl FormView for View {
 
 impl BlincFormView for View {
     fn mount(&self, input: FormInput, ctx: DrawCtx) -> Box<dyn BlincMounted> {
-        Box::new(MountedSelect::new(&input, ctx, &self.scope))
+        let scope = self.scope.clone().unwrap_or_else(|| Arc::clone(&ctx.scope));
+        Box::new(MountedSelect::new(&input, ctx, &scope))
     }
 }
 

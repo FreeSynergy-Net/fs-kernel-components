@@ -106,6 +106,11 @@ impl Grid {
             .class("fs-grid-row")
             .attr("role", "row")
             .attr("aria-rowindex", (index + 1 + head_rows).to_string());
+        if self.is_chosen(&row.key) {
+            line = line
+                .class("fs-grid-row-selected")
+                .attr("aria-selected", "true");
+        }
         if let Some(min) = row.min {
             line = line.min_h(ThemeState::get().spacing_value(min));
         }
@@ -165,7 +170,15 @@ impl Grid {
                 None => cell.child(text(words).class("fs-grid-cell-text")),
             }
         };
-        cell.on_click(move |_| this.click(&node_key, &col_key))
+        let (menu, menu_row, menu_col) = (this.clone(), node_key.clone(), col_key.clone());
+        cell.on_click(move |ctx| {
+            if ctx.mouse_button != 2 {
+                this.click(&node_key, &col_key);
+            }
+        })
+        .on_right_click(move |ctx| {
+            menu.menu_on(&menu_row, &menu_col, (ctx.mouse_x, ctx.mouse_y));
+        })
     }
 
     /// The content of the first cell of a treegrid: behind the indent and the triangle of its level.

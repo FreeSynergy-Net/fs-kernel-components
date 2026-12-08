@@ -185,6 +185,15 @@ impl State {
         shown
     }
 
+    /// Put the cursor on a node that is visible; false when a closed parent hides it.
+    pub fn go(&mut self, node: usize) -> bool {
+        let shown = self.visible_ancestor(node) == node;
+        if shown {
+            self.cursor = Some(node);
+        }
+        shown
+    }
+
     /// Pick a node (the pointer's way, and the cursor goes there).
     pub fn pick(&mut self, node: usize) {
         self.cursor = Some(node);
