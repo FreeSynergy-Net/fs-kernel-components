@@ -68,17 +68,14 @@ fn marks(t: &Timeline, zoom: Zoom, (first, last): (Day, Day), scale: &Scale) -> 
             m.lines.push((x, y));
         }
     };
-    if zoom == Zoom::Month {
-        for k in &ticks(zoom, first, last) {
-            put(k, 0.0, true);
-        }
-    } else {
+    let two_rows = zoom.object().month_row();
+    if two_rows {
         for k in &month_marks(first, last) {
             put(k, 0.0, false);
         }
-        for k in &ticks(zoom, first, last) {
-            put(k, h, true);
-        }
+    }
+    for k in &ticks(zoom, first, last) {
+        put(k, if two_rows { h } else { 0.0 }, true);
     }
     m
 }

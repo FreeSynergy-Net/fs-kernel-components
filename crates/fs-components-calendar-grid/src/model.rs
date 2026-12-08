@@ -7,33 +7,7 @@ use fs_components_styles::Rgba;
 
 use crate::{Day, Moment};
 
-/// Which grid is shown.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-pub enum Mode {
-    /// Six weeks of day cells.
-    Month,
-    /// Seven day columns with a time axis.
-    Week,
-    /// One day column with a time axis.
-    Day,
-    /// The items of the next days as a list by day, days without items left out.
-    Agenda,
-}
-
-impl Mode {
-    /// All modes, in the order of the toolbar.
-    pub const ALL: [Mode; 4] = [Mode::Month, Mode::Week, Mode::Day, Mode::Agenda];
-
-    /// Name used in the ids of the words (`calendar-view-<name>`) and of the elements.
-    pub fn name(self) -> &'static str {
-        match self {
-            Mode::Month => "month",
-            Mode::Week => "week",
-            Mode::Day => "day",
-            Mode::Agenda => "agenda",
-        }
-    }
-}
+pub use crate::modes::Mode;
 
 /// The role colour of an item without a colour of its own (the style decides the colour).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]

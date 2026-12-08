@@ -19,7 +19,7 @@ pub fn mode_of(place: &PlaceInfo) -> Mode {
     place
         .view
         .as_deref()
-        .and_then(|word| Mode::ALL.into_iter().find(|m| m.name() == word))
+        .and_then(|word| Mode::all().iter().copied().find(|m| m.name() == word))
         .unwrap_or(DEFAULT)
 }
 

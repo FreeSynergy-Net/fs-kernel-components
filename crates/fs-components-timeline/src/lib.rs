@@ -30,6 +30,7 @@ mod scroll;
 pub mod source;
 pub mod state;
 pub mod view;
+mod zooms;
 
 pub mod form_view;
 pub use bars::{BarRecord, BarsSource, Fill, StateLook, state_look};

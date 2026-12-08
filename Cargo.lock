@@ -1861,6 +1861,7 @@ dependencies = [
  "fs-components-styles",
  "fs-components-widgets",
  "fs-components-words",
+ "fs-kernel-registry",
  "image",
  "wgpu",
 ]
@@ -2193,6 +2194,7 @@ dependencies = [
  "fs-components-styles",
  "fs-components-widgets",
  "fs-components-words",
+ "fs-kernel-registry",
  "image",
  "wgpu",
 ]
