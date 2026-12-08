@@ -8,6 +8,7 @@ use std::sync::{Mutex, MutexGuard, PoisonError};
 use fs_interfaces::module::Refusal;
 use fs_interfaces::object::Node;
 
+use super::name::bad;
 use super::records::ProfileRecords;
 
 type Key = (String, String);
@@ -69,6 +70,9 @@ impl ProfileRecords for MemoryRecords {
     }
 
     fn set_lock(&self, subject: &str, name: &str, reason: Option<&str>) -> Result<(), Refusal> {
+        if reason.is_some_and(|r| r.trim().is_empty()) {
+            return Err(bad("a lock says why"));
+        }
         let mut held = self.held();
         let at = key(subject, name);
         match reason {

@@ -9,6 +9,7 @@ use fs_conformance::{Applied, Mutant, MutantId, RuleId};
 
 use super::records_bench::{RecordsBench, RecordsFault};
 use super::records_faults as f;
+use super::records_faults_edges as e;
 
 struct RecordsMutant {
     id: &'static str,
@@ -100,5 +101,16 @@ pub fn records_bench_mutants() -> Vec<Box<dyn Mutant<RecordsBench>>> {
             f::KeeperJudges,
             &["records-shipped-shadows"],
         ),
+        mutant(
+            "records-bench.put-absent-clears-earlier",
+            e::PutAbsentClearsEarlier::default(),
+            REMOVE,
+        ),
+        mutant(
+            "records-bench.blank-reason-accepted",
+            e::BlankReasonAccepted,
+            LOCK,
+        ),
+        mutant("records-bench.part-stripped", e::PartStripped, TREE),
     ]
 }

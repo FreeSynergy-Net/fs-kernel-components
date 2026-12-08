@@ -41,6 +41,7 @@ pub trait ProfileRecords: Send + Sync {
     /// Sets (`Some` reason) or lifts the lock.
     ///
     /// # Errors
-    /// `unavailable`: nothing changed.
+    /// `bad-arguments` (400): a `Some` reason that is blank (empty after `str::trim`: blanks, tabs, line breaks);
+    /// `unavailable`. Nothing changed either way.
     fn set_lock(&self, subject: &str, name: &str, reason: Option<&str>) -> Result<(), Refusal>;
 }

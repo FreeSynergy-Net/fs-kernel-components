@@ -20,7 +20,7 @@ async fn prove_catches_every_mutant() {
     let mutants = records_bench_mutants();
     let report = prove(&ProfileRecordsSuite, &fresh, &mutants, &Options::default()).await;
     assert!(report.is_proven(), "{:?}", report.failures);
-    assert_eq!(report.caught.len(), 14);
+    assert_eq!(report.caught.len(), 17);
 }
 
 /// Evidence per mutant: each one turns red the rule it names (printed with `--nocapture`).
