@@ -20,4 +20,5 @@ image = { version = "0.25", default-features = false, features = ["png", "jpeg",
 freedesktop_entry_parser = { version = "2.0.1", default-features = false }
 
 [dev-dependencies]
+fs-components-styles = { path = "../fs-components-styles", version = "0.5.1", features = ["conformance"] }
 proptest = "1"

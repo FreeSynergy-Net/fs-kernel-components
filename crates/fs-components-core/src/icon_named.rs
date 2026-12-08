@@ -12,6 +12,9 @@ use blinc_layout::svg::svg;
 use crate::icon::{Glyph, Tone, icon_stroked, tone_colour};
 use crate::icon_theme::IconTheme;
 
+/// The name object lives with the port of the icon sets (`fs_components_styles::icon_lookup`); this is its path since 0.5.0.
+pub use fs_components_styles::IconName;
+
 static CHOSEN: RwLock<Option<Arc<IconTheme>>> = RwLock::new(None);
 
 /// Choose the icon theme names are looked up in; `None` = the built-in set only (the default).
@@ -78,24 +81,6 @@ pub fn icon_named_stroked(name: &str, px: f32, tone: Tone, least: Option<f32>) -
         tone,
         least,
     ))
-}
-
-/// The name of an icon by the freedesktop Icon Naming Specification (`computer`): code carries the name, an icon set draws it.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
-pub struct IconName(&'static str);
-
-impl IconName {
-    /// The icon called `name`.
-    #[must_use]
-    pub const fn new(name: &'static str) -> Self {
-        Self(name)
-    }
-
-    /// The name as the specification writes it.
-    #[must_use]
-    pub const fn as_str(self) -> &'static str {
-        self.0
-    }
 }
 
 /// Like [`icon_named_stroked`], but `None` when neither the chosen theme nor the built-in set knows the name: for a symbol beside a
