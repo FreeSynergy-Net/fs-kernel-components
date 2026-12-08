@@ -2,8 +2,12 @@
 
 Version = tag.
 
-## Unreleased
+## 0.5.0
 
+Released 2026-12-08.
+
+- **BREAKING (Rust API, against 0.4.0; the block contract itself is additive):** the public types that will grow are `#[non_exhaustive]` now - `fs-components-catalog`: `BlockSpec` (new field `mark`), `PlaceSpec`, `Layout`, `Renders`, `Vocabulary`, `Slot`, `SlotKind`, `Role`, `BasicSet`, `PlaceOrder`, `UserAct`, `Sizing`, `Empty`, `MarkRule`, `Report`; `fs-components-form`: `MenuLine`, `FormRow`, `HeadRow` (new `HeadRow::new`), `DrawCtx`, `PlaceInfo` (start from `default()`); `fs-components-widgets`: dropdown `Entry` (new variant `Marked`), `CardAction`, toolbar `Kind`, `detail_page::form_view::Head` (new `Head::new`). `Sheet::marks` is `Vec<Mark>` instead of `Vec<String>`; `detail_page::form_view::sheet` takes the `DrawCtx` instead of the word function. `Glyph` is as in 0.4.0; `fs-settings`, `fs-components-words` and `fs-components-mf2` did not change.
+- Auf Deutsch: Diese Fassung bricht die Rust-Schnittstelle einiger crates gegenueber 0.4.0, darum 0.5.0; die drei Registry-crates sind unveraendert.
 - **contract 0.18.0, additive (people blockers 1):** the channel `mark` of `rows` and `single-record` carries the key of an actor kind (`core.ai`); `grid`, `table` and `detail-page` show it beside the name as a symbol and a word (new block `actor-mark`, the symbol by the freedesktop name `computer`, from the icon set; without it the word stands alone). One object per kind (`fs_components_core::actor_mark`). `Sheet::marks` holds `Mark`s, `detail_page::form_view::sheet` takes the `DrawCtx`. Written with AI help (Claude Sonnet 5.5, worker).
 - Auf Deutsch: Ein KI-Konto ist in der Liste und auf seiner Seite neben dem Namen gekennzeichnet, sobald das module den Kanal `mark` fuellt. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 - **K2:** `tree`, `tile-grid` and `select` draw the actor mark too (the same `Mark`, `actor_mark::beside`/`element`; a `suggest` select over actors becomes a list). Every block says by its key `mark` what it does with the channel (`drawn`, `no-name`); without the key `BlockSpec::check_mark` refuses a source that fills it (`mark-not-drawn`) - a host asks it before binding. Written with AI help (Claude Sonnet 5.5, worker).
