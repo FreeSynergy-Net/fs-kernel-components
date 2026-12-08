@@ -2,14 +2,19 @@
 
 Version = tag.
 
-## 0.3.0
+## Unreleased
 
 - **rf15-16 (branch `unreviewed/rf15-16`), `fs-components-charts`, BREAKING, ships as components 0.4.0 (ADR 0064):** `spec::Aggregate` and `spec::Channel` are no enums any more but small `Copy` handles over one object per variant in the registry of `fs-kernel-registry` (NEW dependency). `Aggregate::Count`, `Channel::X`, `==`, `name()`, `index()` and `Debug` stay; code that matches on them or imports a variant no longer compiles. NEW `Labels::words` (words by text key). No behaviour change. Written with AI help (Claude Sonnet 5.5, worker).
 - **rf15-16, `fs-components-charts`, `MarkKind` (same break, 0.4.0):** `spec::MarkKind` is a handle too, one object per mark in its own file (spec rules, layout, legend sample). `MarkKind::Bar`, `==`, `name()`, `is_path()` and `Debug` stay. No behaviour change. Written with AI help (Claude Sonnet 5.5, worker).
 - Auf Deutsch (rf15-16, charts): `Aggregate` und `Channel` sind keine Aufzaehlungen mehr, sondern je Variante ein Objekt in der gemeinsamen Registry; wer per `match` darauf unterscheidet, muss umstellen (Bruch, components 0.4.0). Verhalten unveraendert. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 - Auf Deutsch (rf15-16, `MarkKind`): auch die Diagrammarten sind jetzt je ein Objekt in eigener Datei; gleicher Bruch (components 0.4.0), Verhalten unveraendert. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
-- **rf15-16, `fs-components-calendar-grid` + `fs-components-timeline`, BREAKING (components 0.4.0, ADR 0064):** `Mode` and `Zoom` are handles over one object per view or zoom step. `Mode::Month`, `Zoom::Week`, `==`, hash, `name()`, `Debug` stay. REPLACED: `Mode::ALL` -> `Mode::all()`, `Zoom::ALL` -> `Zoom::all()`; code that matches on the variants no longer compiles. No behaviour change. Written with AI help (Claude Sonnet 5.5, worker).
+- **rf15-16, `fs-components-calendar-grid` + `fs-components-timeline`, BREAKING (components 0.4.0, ADR 0064):** `Mode` and `Zoom` are handles over one object per view or zoom step. `Mode::Month`, `Zoom::Week`, `==`, `name()`, `Debug` stay. REPLACED: `Mode::ALL` -> `Mode::all()`, `Zoom::ALL` -> `Zoom::all()`; code that matches on the variants no longer compiles. No behaviour change. Written with AI help (Claude Sonnet 5.5, worker).
 - Auf Deutsch (rf15-16, Kalender und Zeitleiste): Ansichten und Zoomstufen sind je ein Objekt; `Mode::ALL`/`Zoom::ALL` heissen jetzt `all()` (Bruch, components 0.4.0). Verhalten unveraendert. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
+- **rf15-16, what else breaks (0.4.0):** `as` casts on the former enums are gone; `Mode::ALL` / `Zoom::ALL` have no replacement usable in a const context; hash values of the handles differ from those of the former enum variants.
+- Auf Deutsch (rf15-16): auch `as`-Umwandlungen der alten Aufzaehlungen entfallen, `all()` geht nicht im const-Kontext, Hash-Werte aendern sich. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5).
+
+## 0.3.0
+
 - **blinc-second-window, docs only:** `open_more` no longer claims the same styles as `launch` (Blinc gives a further window no stylesheet); entry `secondary-window` in `umgehungen.toml`. Written with AI help (Claude Sonnet 5.5).
 - **scene input (branch `unreviewed/scene-input-s6`), `fs-kernel-components-scene`:** NEW `SceneMount`: the block steps itself from the paint of its view (UI thread). Blinc events become the contract's raw input (pointer, wheel, keys, focus), one object per event kind. `SceneView::new` takes the mount instead of the board. Written with AI help (Claude Sonnet 5.5, worker).
 - Auf Deutsch (scene input): NEU `SceneMount`: der Block treibt sich selbst beim Zeichnen seiner Ansicht (UI-Thread). Blinc-Ereignisse werden zur rohen Eingabe des Vertrags, je Ereignisart ein Objekt. `SceneView::new` nimmt den mount statt des board. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
