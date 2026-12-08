@@ -7,10 +7,11 @@ use serde_json::Value;
 
 use super::channel::channel;
 use super::check::check;
+use super::encode::Channel;
 use super::error::{Result, SpecError};
 use super::json::Obj;
 use super::mark::mark;
-use super::model::{Channel, Encoding, Spec};
+use super::model::{Encoding, Spec};
 use crate::spec::ErrorKind;
 
 /// Read a Vega-Lite spec from JSON text.
@@ -133,25 +134,14 @@ fn encoding(v: &Value, path: &str) -> Result<Encoding> {
     let o = Obj::new(v, path)?;
     let mut out = Encoding::default();
     for key in o.keys() {
-        let ch = match key {
-            "x" => Channel::X,
-            "y" => Channel::Y,
-            "color" => Channel::Color,
-            "theta" => Channel::Theta,
-            other => {
-                return Err(SpecError::outside(
-                    &o.at(other),
-                    format!("channel \"{other}\" is not supported (x, y, color, theta)"),
-                ));
-            }
-        };
+        let ch = Channel::named(key).ok_or_else(|| {
+            SpecError::outside(
+                &o.at(key),
+                format!("channel \"{key}\" is not supported ({})", Channel::words()),
+            )
+        })?;
         let def = channel(o.get(key), ch, &o.at(key))?;
-        match ch {
-            Channel::X => out.x = Some(def),
-            Channel::Y => out.y = Some(def),
-            Channel::Color => out.color = Some(def),
-            Channel::Theta => out.theta = Some(def),
-        }
+        ch.object().put(&mut out, def);
     }
     Ok(out)
 }

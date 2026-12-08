@@ -58,8 +58,7 @@ pub fn text_alternative(
     l: &Labels,
     max_rows: usize,
 ) -> TextAlternative {
-    let channels = [Channel::X, Channel::Y, Channel::Theta, Channel::Color];
-    let used: Vec<Channel> = channels
+    let used: Vec<Channel> = Channel::reading()
         .iter()
         .copied()
         .filter(|&c| spec.encoding.get(c).is_some())
@@ -119,7 +118,7 @@ fn summary(spec: &Spec, data: &Prepared, l: &Labels) -> String {
             &l.alt_summary,
             &[("kind", kind), ("rows", &data.data.len().to_string())],
         ));
-        for c in [Channel::X, Channel::Y, Channel::Theta] {
+        for &c in Channel::reading() {
             let Some(def) = spec.encoding.get(c) else {
                 continue;
             };

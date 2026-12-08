@@ -5,11 +5,11 @@
 
 use serde_json::Value;
 
+use super::aggregate::Aggregate;
+use super::encode::Channel;
 use super::error::{Result, SpecError};
 use super::json::{Obj, kind_of};
-use super::model::{
-    Aggregate, AxisDef, Channel, ChannelDef, FieldType, ScaleDef, Sort, StackMode, Title,
-};
+use super::model::{AxisDef, ChannelDef, FieldType, ScaleDef, Sort, StackMode, Title};
 
 /// Read the definition of `channel`.
 pub(super) fn channel(value: &Value, channel: Channel, path: &str) -> Result<ChannelDef> {
@@ -23,21 +23,22 @@ pub(super) fn channel(value: &Value, channel: Channel, path: &str) -> Result<Cha
     if let Some(t) = &given {
         field_type(t, &o.at("type"))?; // a type that is no type is refused whatever else is said
     }
-    let ftype = match (given, aggregate) {
+    let counts = aggregate.is_some_and(|a| a.object().counts_rows());
+    let ftype = match given {
         // a count is a number whatever type is written (Vega-Lite uses quantitative, with a warning)
-        (_, Some(Aggregate::Count)) => FieldType::Quantitative,
-        (Some(t), _) => field_type(&t, &o.at("type"))?,
-        (None, _) => {
+        _ if counts => FieldType::Quantitative,
+        Some(t) => field_type(&t, &o.at("type"))?,
+        None => {
             return Err(SpecError::invalid(
                 path,
                 "\"type\" is missing (quantitative, nominal, ordinal or temporal)",
             ));
         }
     };
-    if field.is_none() && aggregate != Some(Aggregate::Count) {
+    if field.is_none() && !counts {
         return Err(SpecError::invalid(path, "\"field\" is missing"));
     }
-    if aggregate.is_some_and(|a| a != Aggregate::Count) && ftype != FieldType::Quantitative {
+    if aggregate.is_some() && !counts && ftype != FieldType::Quantitative {
         return Err(SpecError::outside(
             &o.at("aggregate"),
             "an aggregate other than count needs a quantitative field",
@@ -86,17 +87,15 @@ fn aggregate(o: &mut Obj<'_>) -> Result<Option<Aggregate>> {
     let Some(name) = o.string("aggregate")? else {
         return Ok(None);
     };
-    match name.as_str() {
-        "count" => Ok(Some(Aggregate::Count)),
-        "sum" => Ok(Some(Aggregate::Sum)),
-        "mean" | "average" => Ok(Some(Aggregate::Mean)),
-        "min" => Ok(Some(Aggregate::Min)),
-        "max" => Ok(Some(Aggregate::Max)),
-        other => Err(SpecError::outside(
+    Aggregate::named(&name).map(Some).ok_or_else(|| {
+        SpecError::outside(
             &o.at("aggregate"),
-            format!("aggregate \"{other}\" is not supported (count, sum, mean, min, max)"),
-        )),
-    }
+            format!(
+                "aggregate \"{name}\" is not supported ({})",
+                Aggregate::words()
+            ),
+        )
+    })
 }
 
 fn title(v: Option<&Value>, o: &Obj<'_>) -> Result<Title> {
@@ -112,7 +111,7 @@ fn axis(o: &mut Obj<'_>, ch: Channel) -> Result<AxisDef> {
     let Some(v) = o.take("axis") else {
         return Ok(AxisDef::default());
     };
-    if !matches!(ch, Channel::X | Channel::Y) {
+    if !ch.object().positional() {
         return Err(SpecError::invalid(
             &o.at("axis"),
             "only x and y have an axis",
@@ -141,7 +140,7 @@ fn scale(o: &mut Obj<'_>, ch: Channel, ft: FieldType) -> Result<ScaleDef> {
         return Ok(ScaleDef::default());
     };
     let path = o.at("scale");
-    if !matches!(ch, Channel::X | Channel::Y) {
+    if !ch.object().positional() {
         return Err(SpecError::invalid(&path, "only x and y have a scale"));
     }
     let mut s = Obj::new(v, &path)?;
@@ -204,10 +203,11 @@ fn sort(o: &mut Obj<'_>, ch: Channel, ft: FieldType) -> Result<Sort> {
             "sort applies to nominal and ordinal fields only",
         ));
     }
-    let by = |name: &str| match name {
-        "x" | "-x" => Some((Channel::X, name.starts_with('-'))),
-        "y" | "-y" => Some((Channel::Y, name.starts_with('-'))),
-        _ => None,
+    let by = |name: &str| {
+        let (word, descending) = name.strip_prefix('-').map_or((name, false), |w| (w, true));
+        Channel::named(word)
+            .filter(|c| c.object().positional())
+            .map(|c| (c, descending))
     };
     match v {
         Value::Null => Ok(Sort::DataOrder),
@@ -215,7 +215,7 @@ fn sort(o: &mut Obj<'_>, ch: Channel, ft: FieldType) -> Result<Sort> {
         Value::String(s) if s == "ascending" => Ok(Sort::Ascending),
         Value::String(s) if s == "descending" => Ok(Sort::Descending),
         Value::String(s) => match by(s) {
-            Some((channel, descending)) if channel != ch && ch != Channel::Color => {
+            Some((channel, descending)) if channel != ch && ch.object().sorts_by_axis() => {
                 Ok(Sort::ByChannel {
                     descending,
                     channel,
@@ -240,7 +240,7 @@ fn stack(o: &mut Obj<'_>, ch: Channel) -> Result<Option<StackMode>> {
         return Ok(None);
     };
     let path = o.at("stack");
-    if !matches!(ch, Channel::X | Channel::Y) {
+    if !ch.object().positional() {
         return Err(SpecError::outside(
             &path,
             "stack on this channel is not supported (only on the quantitative x or y of a bar or area)",
@@ -262,7 +262,7 @@ fn legend(o: &mut Obj<'_>, ch: Channel) -> Result<bool> {
     let Some(v) = o.take("legend") else {
         return Ok(true);
     };
-    if ch != Channel::Color {
+    if !ch.object().has_legend() {
         return Err(SpecError::invalid(
             &o.at("legend"),
             "only color has a legend",

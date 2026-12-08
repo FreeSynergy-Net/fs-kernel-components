@@ -15,7 +15,7 @@ use crate::spec::{Channel, ChannelDef, Spec, SpecError, lookup};
 #[derive(Clone, Debug, PartialEq)]
 pub struct Datum {
     /// The cells; `Null` for a channel the spec does not use.
-    pub cells: [Cell; 4],
+    pub cells: [Cell; Channel::COUNT],
     /// Index of the first source row.
     pub row: usize,
 }
@@ -29,22 +29,8 @@ pub struct Prepared {
     /// What was dropped, broken or odd.
     pub report: Report,
     /// The zone of each temporal channel.
-    pub zones: [Zone; 4],
+    pub zones: [Zone; Channel::COUNT],
 }
-
-impl Channel {
-    /// Position of the channel in [`Datum::cells`].
-    pub fn index(self) -> usize {
-        match self {
-            Self::X => 0,
-            Self::Y => 1,
-            Self::Color => 2,
-            Self::Theta => 3,
-        }
-    }
-}
-
-const ALL: [Channel; 4] = [Channel::X, Channel::Y, Channel::Color, Channel::Theta];
 
 /// Read, aggregate and clean the rows of `spec`.
 ///
@@ -57,14 +43,14 @@ pub fn prepare(spec: &Spec) -> Result<Prepared, SpecError> {
         rows: spec.data.len(),
         ..Report::default()
     };
-    let mut zones = [Zone::Naive; 4];
+    let mut zones = [Zone::Naive; Channel::COUNT];
     let mut data: Vec<Datum> = (0..spec.data.len())
         .map(|row| Datum {
-            cells: [Cell::Null, Cell::Null, Cell::Null, Cell::Null],
+            cells: std::array::from_fn(|_| Cell::Null),
             row,
         })
         .collect();
-    for ch in ALL {
+    for &ch in Channel::all() {
         let Some(def) = enc.get(ch) else { continue };
         let Some(field) = def.field.as_deref() else {
             continue;
@@ -86,7 +72,7 @@ pub fn prepare(spec: &Spec) -> Result<Prepared, SpecError> {
         }
         zones[ch.index()] = z.axis();
     }
-    if ALL
+    if Channel::all()
         .iter()
         .any(|&c| enc.get(c).is_some_and(|d| d.aggregate.is_some()))
     {
@@ -126,15 +112,13 @@ fn clean(spec: &Spec, data: &mut Vec<Datum>, report: &mut Report) {
             .unwrap_or_else(|| "count".into())
     };
     for d in data.iter_mut() {
-        if d.cells[3].num().is_some_and(|v| v < 0.0) {
-            d.cells[3] = Cell::Invalid(Invalid::Negative);
-            report.note(
-                &name(Channel::Theta),
-                IssueKind::Invalid(Invalid::Negative),
-                None,
-            );
+        for &c in Channel::all() {
+            if let Some(why) = d.cells[c.index()].num().and_then(|v| c.object().refuses(v)) {
+                d.cells[c.index()] = Cell::Invalid(why);
+                report.note(&name(c), IssueKind::Invalid(why), None);
+            }
         }
-        for c in ALL {
+        for &c in Channel::all() {
             if matches!(d.cells[c.index()], Cell::Invalid(Invalid::Overflow)) {
                 report.note(&name(c), IssueKind::Invalid(Invalid::Overflow), None);
             }
@@ -152,16 +136,17 @@ fn clean(spec: &Spec, data: &mut Vec<Datum>, report: &mut Report) {
     let path = spec.mark.kind.is_path();
     let before = data.len();
     data.retain(|d| {
-        if unusable(d, Channel::Color)
-            || [Channel::X, Channel::Y]
-                .iter()
-                .any(|&c| !continuous(c) && unusable(d, c))
+        // a category or a colour that cannot be read leaves the row out whatever the mark is ...
+        if Channel::all()
+            .iter()
+            .any(|&c| !continuous(c) && unusable(d, c))
         {
             return false;
         }
-        let soft = [Channel::X, Channel::Y, Channel::Theta]
+        // ... a position or an angle without a number only breaks a path
+        let soft = Channel::all()
             .iter()
-            .any(|&c| unusable(d, c));
+            .any(|&c| continuous(c) && unusable(d, c));
         if soft && path {
             report.broken += 1;
         }

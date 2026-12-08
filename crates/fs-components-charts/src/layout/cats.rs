@@ -10,7 +10,7 @@ use std::collections::HashMap;
 use crate::data::{Cell, Datum};
 use crate::labels::Labels;
 use crate::scale::format::plain;
-use crate::spec::{Aggregate, Channel, ChannelDef, Sort};
+use crate::spec::{Channel, ChannelDef, Sort};
 
 /// Ordered category names and where each one is.
 #[non_exhaustive]
@@ -97,10 +97,7 @@ fn reduce(values: &[f64], other: Other<'_>) -> Option<f64> {
     }
     let sum: f64 = values.iter().sum();
     Some(match other.def.aggregate {
-        Some(Aggregate::Mean) => sum / values.len() as f64,
-        Some(Aggregate::Min) => values.iter().copied().fold(f64::INFINITY, f64::min),
-        Some(Aggregate::Max) => values.iter().copied().fold(f64::NEG_INFINITY, f64::max),
-        Some(_) => sum,
+        Some(a) => a.object().sort_key(values),
         None if other.stacked => sum,
         None => values.iter().copied().fold(f64::INFINITY, f64::min),
     })

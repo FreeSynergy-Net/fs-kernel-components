@@ -4,6 +4,9 @@
 
 use serde_json::{Map, Value};
 
+use super::aggregate::Aggregate;
+use super::encode::Channel;
+
 /// The mark kinds of the subset (provisional).
 #[non_exhaustive]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -71,22 +74,6 @@ impl FieldType {
     }
 }
 
-/// How rows of a group become one value.
-#[non_exhaustive]
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Aggregate {
-    /// Number of rows.
-    Count,
-    /// Sum of the valid numbers.
-    Sum,
-    /// Mean of the valid numbers.
-    Mean,
-    /// Smallest valid number.
-    Min,
-    /// Largest valid number.
-    Max,
-}
-
 /// The title of an axis or legend.
 #[non_exhaustive]
 #[derive(Clone, Debug, PartialEq, Eq, Default)]
@@ -133,32 +120,6 @@ pub enum StackMode {
     Normalize,
     /// Not stacked: marks overlap.
     Off,
-}
-
-/// The channels of the subset.
-#[non_exhaustive]
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Channel {
-    /// Horizontal position.
-    X,
-    /// Vertical position.
-    Y,
-    /// Series colour (nominal only).
-    Color,
-    /// Angle of an arc.
-    Theta,
-}
-
-impl Channel {
-    /// The name Vega-Lite uses.
-    pub fn name(self) -> &'static str {
-        match self {
-            Self::X => "x",
-            Self::Y => "y",
-            Self::Color => "color",
-            Self::Theta => "theta",
-        }
-    }
 }
 
 /// Axis properties of the subset.
@@ -239,12 +200,7 @@ pub struct Encoding {
 impl Encoding {
     /// The definition of a channel.
     pub fn get(&self, c: Channel) -> Option<&ChannelDef> {
-        match c {
-            Channel::X => self.x.as_ref(),
-            Channel::Y => self.y.as_ref(),
-            Channel::Color => self.color.as_ref(),
-            Channel::Theta => self.theta.as_ref(),
-        }
+        c.object().get(self)
     }
 }
 
