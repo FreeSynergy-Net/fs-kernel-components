@@ -6,7 +6,7 @@ Version = tag.
 
 ## 0.5.2
 
-- **icon names and icon sets, additive (CUT-icons-styles-data IC-1, contract only):** `fs-components-styles` has the name object `IconName` (parsed once, catalog form `icon.document-save`), the port `Icons` with the answers `IconLookup::Found`/`Missing`, and the kit `icons_kit` (feature `conformance`). The theme folder (`fs_components_core::icon_theme::IconTheme`) implements it. `fs_components_core::icon_named::IconName` stays as the same path; `IconName::new` now refuses a text that is no icon name (compile error in a `const`). Nothing draws through the port yet; no enum or drawing is moved. Written with AI help, Claude Sonnet 5.5.
+- **icon names and icon sets, additive (CUT-icons-styles-data IC-1, contract only):** `fs-components-styles` has the name object `IconName` (parsed once, catalog form `icon.document-save`), the port `Icons` with the answers `IconLookup::Found`/`Missing`, and the kit `icons_kit` (feature `conformance`). The theme folder (`fs_components_core::icon_theme::IconTheme`) implements it. `fs_components_core::icon_named::IconName` stays as the same path; `IconName::new` now refuses a text that is no icon name (compile error in a `const`). Nothing draws through the port yet; no enum or drawing is moved. Written with AI help, Claude Sonnet 5.5. `IconName::shorter` gives the next shorter name of a fallback; the kit is `check(set, held, narrower, absent)`.
 - Auf Deutsch: Symbole werden kuenftig nur beim Namen genannt und aus einem Symbolsatz ausserhalb des Programmcodes geholt; sichtbar aendert sich noch nichts. Mit KI-Hilfe geschrieben, Claude Sonnet 5.5.
 
 ## 0.5.1

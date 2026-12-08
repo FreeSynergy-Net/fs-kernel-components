@@ -11,14 +11,14 @@ blinc_core.workspace = true
 blinc_layout.workspace = true
 blinc_cn.workspace = true
 blinc_theme.workspace = true
-fs-components-styles = { path = "../fs-components-styles", version = "0.5.1" }
-fs-components-words = { path = "../fs-components-words", version = "0.5.1" }
-fs-components-mf2 = { path = "../fs-components-mf2", version = "0.5.1" }
-fs-components-form = { path = "../fs-components-form", version = "0.5.1" }
+fs-components-styles = { path = "../fs-components-styles", version = "0.5.2" }
+fs-components-words = { path = "../fs-components-words", version = "0.5.2" }
+fs-components-mf2 = { path = "../fs-components-mf2", version = "0.5.2" }
+fs-components-form = { path = "../fs-components-form", version = "0.5.2" }
 fs-kernel-registry.workspace = true
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp"] }
 freedesktop_entry_parser = { version = "2.0.1", default-features = false }
 
 [dev-dependencies]
-fs-components-styles = { path = "../fs-components-styles", version = "0.5.1", features = ["conformance"] }
+fs-components-styles = { path = "../fs-components-styles", version = "0.5.2", features = ["conformance"] }
 proptest = "1"
