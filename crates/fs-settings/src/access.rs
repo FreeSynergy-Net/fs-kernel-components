@@ -21,7 +21,7 @@
 //!
 //! Pattern: Proxy (`Surface` has the methods of [`Settings`] and [`Admin::log`] and filters for the actor).
 
-use fs_interfaces::module::{Actor as Connected, Context};
+use fs_interfaces::module::Context;
 use fs_interfaces::object::refuse_profile_write;
 use fs_types::coded::{Coded, Param};
 
@@ -87,10 +87,13 @@ impl<'a> Surface<'a> {
     /// The view for the CONNECTION `who` (what a service uses): a run is restricted like a bot, whoever started it.
     #[must_use]
     pub fn of(settings: &'a Settings, who: &Context) -> Self {
-        let person = who.run.is_none() && who.actor == Connected::Person;
         Self {
             settings,
-            actor: if person { Actor::Person } else { Actor::Bot },
+            actor: if who.in_person() {
+                Actor::Person
+            } else {
+                Actor::Bot
+            },
             writes: refuse_profile_write(who).is_ok(),
         }
     }

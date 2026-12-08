@@ -2265,11 +2265,11 @@ dependencies = [
 
 [[package]]
 name = "fs-interfaces"
-version = "0.5.4"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "751bf1133ad3e673364ff2dc5e04a32c3e8395730c95c231520ec4a7e19d2dea"
+version = "0.5.5"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git?rev=65adac113c0cb7247848a1ba8fca743e3c4ee499#65adac113c0cb7247848a1ba8fca743e3c4ee499"
 dependencies = [
  "capnp",
+ "fs-kernel-formats",
  "fs-kernel-registry",
  "fs-types",
  "semver",
@@ -2296,25 +2296,30 @@ dependencies = [
 ]
 
 [[package]]
+name = "fs-kernel-formats"
+version = "0.5.5"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git?rev=65adac113c0cb7247848a1ba8fca743e3c4ee499#65adac113c0cb7247848a1ba8fca743e3c4ee499"
+dependencies = [
+ "fs-kernel-registry",
+]
+
+[[package]]
 name = "fs-kernel-registry"
-version = "0.5.4"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "938718e308210aa71c94f1c630864c625b761629f07020b832d8b1d62f47a4c0"
+version = "0.5.5"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git?rev=65adac113c0cb7247848a1ba8fca743e3c4ee499#65adac113c0cb7247848a1ba8fca743e3c4ee499"
 
 [[package]]
 name = "fs-kernel-scene-frame"
-version = "0.5.4"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "03ba74db2ddbb76b9f0b05b7eff9c4e3c7378148935e170b0ee3e7282bb60751"
+version = "0.5.5"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git?rev=65adac113c0cb7247848a1ba8fca743e3c4ee499#65adac113c0cb7247848a1ba8fca743e3c4ee499"
 dependencies = [
  "fs-kernel-registry",
 ]
 
 [[package]]
 name = "fs-kernel-scene-stage"
-version = "0.5.4"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "2553af666c79ec33c4e512e8f637c72c4b736476a433d3cfc651d17abe3c296c"
+version = "0.5.5"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git?rev=65adac113c0cb7247848a1ba8fca743e3c4ee499#65adac113c0cb7247848a1ba8fca743e3c4ee499"
 dependencies = [
  "fs-interfaces",
  "fs-kernel-registry",

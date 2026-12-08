@@ -38,6 +38,15 @@ semver = "1.0.28"
 syntect = { version = "5.3.0", default-features = false, features = ["parsing", "regex-fancy", "dump-load"] }
 two-face = { version = "0.5.2", default-features = false, features = ["syntect-fancy"] }
 
+# TEMPORARY, only until the contract 0.6.0 is released (branch unreviewed/context-accessors): `Context` has private fields there.
+# This branch lands ONLY with the pin lift: then this whole block goes and every fs-interfaces / fs-kernel-* line moves to 0.6.0.
+[patch.freesynergy]
+fs-interfaces = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git", rev = "65adac113c0cb7247848a1ba8fca743e3c4ee499" }
+fs-kernel-registry = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git", rev = "65adac113c0cb7247848a1ba8fca743e3c4ee499" }
+fs-kernel-formats = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git", rev = "65adac113c0cb7247848a1ba8fca743e3c4ee499" }
+fs-kernel-scene-frame = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git", rev = "65adac113c0cb7247848a1ba8fca743e3c4ee499" }
+fs-kernel-scene-stage = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git", rev = "65adac113c0cb7247848a1ba8fca743e3c4ee499" }
+
 [profile.dev.package."*"]
 opt-level = 2
 

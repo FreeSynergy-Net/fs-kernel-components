@@ -2,6 +2,11 @@
 
 Version = tag.
 
+## Unreleased
+
+- **context-accessors (branch `unreviewed/context-accessors`), `fs-settings`, no behaviour change:** `Surface::of` asks `Context::in_person()`; the fields of `Context` are private from the contract 0.6.0 on. Lands only with the pin lift to 0.6.0 (temporary `[patch.freesynergy]` in `Cargo.toml`). Written with AI help (Claude Sonnet 5.5, worker).
+- Auf Deutsch (context-accessors): `Surface::of` fragt `Context::in_person()`, weil die Felder von `Context` ab dem Vertrag 0.6.0 privat sind; Verhalten unveraendert. Landet erst mit dem Anheben der Pins auf 0.6.0. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
+
 ## 0.3.0
 
 - **blinc-second-window, docs only:** `open_more` no longer claims the same styles as `launch` (Blinc gives a further window no stylesheet); entry `secondary-window` in `umgehungen.toml`. Written with AI help (Claude Sonnet 5.5).
