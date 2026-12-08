@@ -7,6 +7,8 @@
 
 use std::collections::HashMap;
 
+use fs_types::{Language, LanguageChain};
+
 use crate::{LanguageSetting, Locale};
 
 /// Where the chosen language came from.
@@ -29,6 +31,17 @@ pub struct Chosen {
     pub locale: Locale,
     /// Which link of the chain chose it.
     pub source: LanguageSource,
+}
+
+impl Chosen {
+    /// The reader's languages: the chosen one, then `then` (the profile "languages", data of the host). When nothing was
+    /// chosen, `then` alone speaks. An empty chain holds the floor of the base (`en`).
+    pub fn languages(&self, then: &[Language]) -> LanguageChain {
+        let own = (self.source != LanguageSource::Fallback)
+            .then(|| self.locale.language())
+            .flatten();
+        LanguageChain::new(own.into_iter().chain(then.iter().cloned()).collect())
+    }
 }
 
 /// Reads environment variables.

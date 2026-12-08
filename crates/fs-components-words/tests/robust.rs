@@ -1,5 +1,7 @@
 //! Tests of hostile or odd input: depth, extreme values, strange templates, foreign `Words`.
 
+#![allow(deprecated)] // `Fallback` is deprecated and stays tested while it exists
+
 use fs_components_words::{
     Args, Catalog, English, EnglishPlural, Fallback, PolishPlural, Said, TextId, Words,
 };

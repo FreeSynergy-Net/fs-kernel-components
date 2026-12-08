@@ -1,10 +1,13 @@
 //! `fs-components-words`: text a person reads is translatable (ADR 0057, coding rules §2a).
 //!
 //! A program asks a [`Words`] for a sentence: a [`TextId`] plus named values ([`Args`], each with
-//! its kind). The template of the language decides word order, plural form and formatting. Std
-//! only, no UI framework, so apps and components can both use it.
+//! its kind). The template of the language decides word order, plural form and formatting. No UI
+//! framework (std and the basic types of `fs-types`), so apps and components can both use it.
 //!
-//! Pattern: Strategy (`Words`, `PluralRules`) + Strategy (`DateNames`, names of calendar fields) + Decorator (`Fallback`) + Newtype (`TextId`) —
+//! A text a person reads is one object with all its languages inside: [`Readable`] over the base
+//! `fs_types::Variants` ([`Message`], [`Sentence`], [`CommonTexts`], [`Common`], [`Extends`]).
+//!
+//! Pattern: Strategy (`Words`, `PluralRules`) + Strategy (`DateNames`, names of calendar fields) + Strategy (`Readable`) + Newtype (`TextId`) —
 //! see `DESIGN.md` for why. This file only declares modules and re-exports the public API.
 
 #![deny(missing_docs)]
@@ -19,7 +22,10 @@ mod fallback;
 mod format;
 mod locale;
 mod localized;
+mod message;
+mod pattern;
 mod plural_rules;
+mod readable;
 mod resolve;
 mod said;
 mod setting;
@@ -32,10 +38,14 @@ pub use args::{Args, Value};
 pub use catalog::{Catalog, CatalogError};
 pub use date_names::{DateNames, Weekday, Width};
 pub use english::English;
+#[allow(deprecated)] // the old item stays until its last caller is gone
 pub use fallback::Fallback;
 pub use locale::{Locale, LocaleError};
 pub use localized::Localized;
+pub use message::{Common, CommonTexts, Extends, Message, Sentence};
+pub use pattern::{Pattern, PatternError};
 pub use plural_rules::{EnglishPlural, PluralCategory, PluralRules, PolishPlural};
+pub use readable::Readable;
 pub use resolve::{Chosen, Env, LanguageSource, ProcessEnv, Resolved, load_and_resolve, resolve};
 pub use said::Said;
 pub use setting::LanguageSetting;

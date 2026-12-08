@@ -2,6 +2,8 @@
 //!
 //! Pattern: none — an example that uses `Words`, `Catalog` and `Fallback`.
 
+#![allow(deprecated)] // shows the old `Fallback` while it exists
+
 use fs_components_words::{Args, Catalog, English, Fallback, PolishPlural, TextId, Words};
 
 const EN: &[(&str, &str)] = &[

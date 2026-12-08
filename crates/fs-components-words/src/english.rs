@@ -1,4 +1,4 @@
-//! `English`: the built-in language, the last resort of every [`Fallback`](crate::Fallback).
+//! `English`: the built-in language, the last resort of every language.
 //!
 //! Pattern: Strategy — the simplest concrete `Words`: a static table and the English plural rule.
 

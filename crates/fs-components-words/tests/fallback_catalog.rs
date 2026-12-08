@@ -1,5 +1,7 @@
 //! Tests of `Fallback` (the Decorator) and of loading a `Catalog` from a table.
 
+#![allow(deprecated)] // `Fallback` is deprecated and stays tested while it exists
+
 use fs_components_words::{
     Args, Catalog, English, EnglishPlural, Fallback, PolishPlural, Said, TextId, Words,
 };
