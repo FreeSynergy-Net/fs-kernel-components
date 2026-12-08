@@ -142,7 +142,13 @@ parts = ["root", "head", "title", "fact", "label", "value", "mark", "marks", "no
 states = ["default", "busy"]
 
 [block.lightbox]
-accepts = []
+# Gestures as at `card` (see there): `activate` = click on the picture or Enter; `menu` = right click or Menu key on it, one entry per
+# `[[action]]`; the record of the call is the slide shown.
+accepts = [
+  { slot = "activate", kind = "command" },
+  { slot = "menu", kind = "command", repeat = 8 },
+]
+forms = ["tiles@^1.1.0"]
 naming = "own"
 reason = "Our own widget (DESIGN.md); neither ARIA nor Open UI has a component of this shape (closest ARIA role: dialog)."
 scope = "block"

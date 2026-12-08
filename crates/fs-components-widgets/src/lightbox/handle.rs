@@ -9,6 +9,7 @@ use super::bindings::{Bindings, Command};
 use super::model::{Media, Outcome, Viewer};
 use crate::keys::KeyEvent;
 use crate::live::Live;
+use crate::row_commands::{RowCommands, RowEvents, Rows};
 
 /// Called with what every step did.
 pub type OnOutcome = Arc<dyn Fn(&Outcome) + Send + Sync>;
@@ -61,6 +62,8 @@ pub struct LightBox {
     pub(super) id: String,
     pub(super) bindings: Option<Bindings>,
     pub(super) labels: Labels,
+    pub(super) closable: bool,
+    rows: Option<Rows>,
 }
 
 impl LightBox {
@@ -80,6 +83,8 @@ impl LightBox {
             id: "fs-lightbox".into(),
             bindings: None,
             labels: Labels::default(),
+            closable: true,
+            rows: None,
         }
     }
 
@@ -102,6 +107,27 @@ impl LightBox {
     pub fn labels(mut self, labels: Labels) -> Self {
         self.labels = labels;
         self
+    }
+
+    /// The box is a place of a layout, not something laid over it: no close button, and no key closes it.
+    #[must_use]
+    pub fn embedded(mut self) -> Self {
+        self.closable = false;
+        self
+    }
+
+    /// The picture shown is a record of the host: a click or Enter sends `activate`, a right click or the Menu key `menu`.
+    #[must_use]
+    pub fn rows(mut self, rows: Arc<dyn RowEvents>) -> Self {
+        self.rows = Some(Rows(rows));
+        self
+    }
+
+    /// The two words of the record shown (`None` without records or without items).
+    pub(super) fn commands(&self, key: &str) -> Option<RowCommands> {
+        let Rows(events) = self.rows.as_ref()?;
+        let id = format!("{}-stage", self.id);
+        Some(RowCommands::new(id, key, Arc::clone(events)))
     }
 
     /// Hear of every step.
@@ -152,6 +178,19 @@ impl LightBox {
         self.act(|v| v.show(key))
     }
 
+    /// Show the item with this key without telling anyone: somebody else chose it.
+    pub(super) fn follow(&self, key: &str) {
+        let moved = {
+            let mut inner = self.lock();
+            let old = inner.viewer.position();
+            inner.viewer.show(key);
+            old != inner.viewer.position()
+        };
+        if moved {
+            self.live.refresh();
+        }
+    }
+
     /// Do one step.
     pub fn command(&self, command: Command) -> Outcome {
         self.act(|v| match command {
@@ -163,9 +202,17 @@ impl LightBox {
         })
     }
 
-    /// A key press: through the bindings if there are any ([`Outcome::Ignored`] otherwise).
+    /// A key press: the words of the record shown first ([`RowCommands::key_press`]), then the bindings if there are any
+    /// ([`Outcome::Ignored`] otherwise).
     pub fn press(&self, event: &KeyEvent) -> Outcome {
+        if let Some(key) = self.current_key()
+            && let Some(commands) = self.commands(&key)
+            && commands.key_press(event) != crate::row_commands::Outcome::Nothing
+        {
+            return Outcome::Sent;
+        }
         match self.bindings.as_ref().and_then(|b| b.command(event)) {
+            Some(Command::Close) if !self.closable => Outcome::Ignored,
             Some(command) => self.command(command),
             None => Outcome::Ignored,
         }

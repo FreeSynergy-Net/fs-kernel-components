@@ -17,72 +17,17 @@
 //! - the tiles do not call `drop_removed` on `refresh`              -> `a_removed_record_is_no_choice_any_more`
 
 mod common;
-
-use std::sync::{Arc, Mutex};
+mod record_rig;
 
 use common::{Input, draw, layout, serial};
 use fs_components_core::form_read::{FormInput, FormRow};
 use fs_components_core::form_view::prelude::*;
-use fs_components_core::form_write::{FormWrite, Gesture, WriteArg, WriteDone, WriteRefused};
 use fs_components_core::keys::Key;
-use fs_components_core::menu::MenuLine;
-use fs_components_core::page_scope::{MemoryScope, PageScope};
+use fs_components_core::page_scope::PageScope;
 use fs_components_core::states::Load;
 use fs_components_lists::{grid, table, tree_view};
-use fs_components_styles::StyleId;
 use fs_components_widgets::tile_grid;
-use fs_components_words::Locale;
-
-type Log = Arc<Mutex<Vec<String>>>;
-
-struct Host {
-    log: Log,
-    refuse: bool,
-}
-
-impl FormWrite for Host {
-    fn can(&self, _c: &str, _r: Option<&str>) -> bool {
-        true
-    }
-    fn send(&self, _c: &str, _r: Option<&str>, _a: &[WriteArg]) -> Result<WriteDone, WriteRefused> {
-        Ok(WriteDone::default())
-    }
-    fn may_fire(&self, _g: Gesture<'_>, _r: Option<&str>) -> Result<(), WriteRefused> {
-        if self.refuse {
-            Err(WriteRefused::new("no-right"))
-        } else {
-            Ok(())
-        }
-    }
-    fn fire(
-        &self,
-        gesture: Gesture<'_>,
-        record: Option<&str>,
-        _a: &[WriteArg],
-    ) -> Result<WriteDone, WriteRefused> {
-        self.log
-            .lock()
-            .unwrap()
-            .push(format!("{} {}", gesture.trigger, record.unwrap_or("-")));
-        Ok(WriteDone::default())
-    }
-    fn menu_lines(&self, record: Option<&str>) -> Vec<MenuLine> {
-        self.log
-            .lock()
-            .unwrap()
-            .push(format!("menu {}", record.unwrap_or("-")));
-        vec![MenuLine::plain("person.edit".to_owned())]
-    }
-}
-
-/// The overlays of a window that only note nothing: the menu opens elsewhere (`row_menu_flow` of the app).
-struct Silent;
-
-impl fs_components_core::overlays::Overlays for Silent {
-    fn open_menu(&self, _r: fs_components_core::overlays::MenuRequest) {}
-    fn ask(&self, _r: fs_components_core::overlays::AskRequest) {}
-    fn toast(&self, _text: &str, _undo: bool) {}
-}
+use record_rig::{Rig, rig_over};
 
 fn input(keys: &[&str]) -> FormInput {
     FormInput {
@@ -98,32 +43,8 @@ fn input(keys: &[&str]) -> FormInput {
     }
 }
 
-struct Rig {
-    mounted: Box<dyn BlincMounted>,
-    scope: MemoryScope,
-    log: Log,
-}
-
 fn rig(view: &dyn BlincFormView, refuse: bool) -> Rig {
-    let (log, scope) = (Log::default(), MemoryScope::default());
-    let ctx = DrawCtx::new(
-        fs_components_core::form_view::PlaceInfo::default().with_option("scope", "people"),
-        (StyleId::Admin, false),
-        Arc::new(str::to_owned),
-        Locale::english(),
-        Arc::new(Host {
-            log: Arc::clone(&log),
-            refuse,
-        }),
-        Arc::new(|| input(&["a", "b"])),
-    )
-    .with_overlays(Arc::new(Silent))
-    .with_page_scope(Arc::new(scope.clone()));
-    Rig {
-        mounted: view.mount(input(&["a", "b"]), ctx),
-        scope,
-        log,
-    }
+    rig_over(view, refuse, input(&["a", "b"]))
 }
 
 /// The four lists with the id of the thing a person clicks for the record `b`.
@@ -134,16 +55,6 @@ fn lists() -> [(&'static str, &'static dyn BlincFormView, &'static str); 4] {
         ("tree", &tree_view::form_view::View, "rows-row-b"),
         ("tiles", &tile_grid::form_view::View, "tiles-tile-b"),
     ]
-}
-
-impl Rig {
-    fn logged(&self) -> Vec<String> {
-        self.log.lock().unwrap().clone()
-    }
-
-    fn chosen(&self) -> Option<String> {
-        self.scope.chosen("people")
-    }
 }
 
 #[test]

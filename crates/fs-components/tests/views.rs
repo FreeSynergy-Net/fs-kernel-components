@@ -49,7 +49,6 @@ const WIDGETS_WITHOUT_VIEW: &[&str] = &[
     "FilePickButton",
     "FilePreview",
     "HeadBar",
-    "Lightbox",
     "MessageComposer",
     "MessageList",
     "Participant",

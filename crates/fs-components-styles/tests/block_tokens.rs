@@ -28,7 +28,7 @@ fn the_contract_is_the_pinned_version() {
     let text =
         std::fs::read_to_string(contract_dir().join("contract.toml")).expect("contract.toml");
     assert!(
-        text.lines().any(|l| l.trim() == "version = \"0.15.0\""),
+        text.lines().any(|l| l.trim() == "version = \"0.16.0\""),
         "a new block, part or state is a new version of the contract (alle-stile-erweitern)"
     );
 }
