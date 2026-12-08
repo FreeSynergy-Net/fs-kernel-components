@@ -192,16 +192,22 @@ sets = ["axis", "sizes"]
 user = ["resize", "move", "close", "float"]
 
 [block.tabs]
+# `from`: where the names come from (`places`, the default: the titles of the children at `tab`; `records`: the records of the child at `names`,
+# and then exactly one child at `tab`, drawn for the chosen record). `position`: the edge the names stand on (`top`, the default, `bottom`,
+# `left`, `right`). `look`: how the set is shown (`tabs`, the default); an unknown word is drawn as tabs and SAID by the host, never silently.
 accepts = []
 naming = "own"
 reason = "WAI-ARIA APG tabs pattern: tablist, tab and tabpanel are three roles; the frame that owns the tabs, picks the active one and lets the person reorder them has no single name."
 scope = "general"
-summary = "A frame that shows one of several tabs at a time; the active tab is a setting, the person may reorder the tabs."
-summary_de = "Ein Rahmen, der von mehreren Reitern jeweils einen zeigt; der aktive Reiter ist eine Einstellung, die Person darf die Reiter umordnen."
-parts = ["root", "list", "tab", "panel"]
+summary = "A frame that shows one of several named children at a time (tabs by default). Their names come from the children themselves or from the records of the `names` child; where the names stand and which look draws them are settings; the person may reorder the tabs."
+summary_de = "Ein Rahmen, der von mehreren benannten Kindern jeweils eines zeigt (als Reiter, wenn nichts anderes gesagt ist). Die Namen kommen von den Kindern selbst oder von den Einträgen des Kinds `names`; wo die Namen stehen und welche Darstellung sie zeichnet, sind Einstellungen; die Person darf die Reiter umordnen."
+parts = ["root", "list", "tab", "panel", "names"]
 states = ["default", "focus"]
-places = [{ place = "tab", takes = ["form", "frame"], min = 1, max = "n", order = "user" }]
-sets = ["active"]
+places = [
+  { place = "tab",   takes = ["form", "frame"], min = 1, max = "n", order = "user" },
+  { place = "names", takes = ["form"],          min = 0, max = 1 },
+]
+sets = ["active", "from", "position", "look"]
 user = ["reorder", "move", "close", "float"]
 
 [block.field-groups]

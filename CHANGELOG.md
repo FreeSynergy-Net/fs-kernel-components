@@ -2,6 +2,10 @@
 
 Version = tag.
 
+## Unreleased
+
+- **tabs-frame TF-C1 (branch `unreviewed/tabs-frame`), contract 0.14.0, additive:** the frame `tabs` gets the place `names` (0..1, a form) and the attributes `from`, `position`, `look` (all three words of the vocabulary). Nothing is drawn by this step. Written with AI help (Claude Sonnet 5.5, worker).
+- Auf Deutsch (TF-C1): Der Rahmen `tabs` hat den Platz `names` und die Einstellungen `from`, `position`, `look`; Vertrag 0.14.0. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 ## 0.3.1
 
 The package index does not take v0.3.0 (its test run for the tag needed a second attempt, and the release was published before that run had passed): use 0.3.1.

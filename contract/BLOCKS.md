@@ -2,7 +2,7 @@
 
 Generated from `contract/blocks/*.toml` by `contract/render`. Do not edit.
 
-Contract version: **0.13.0**
+Contract version: **0.14.0**
 
 ## General blocks (69)
 
@@ -67,7 +67,7 @@ Contract version: **0.13.0**
 | `tab` | aria `tab` | `root`, `label`, `close` | `selected`, `hover`, `focus`, `current`, `disabled` | none | One tab of a tab list (a file tab, a view switch, a filter chip that switches). |
 | `table` | aria `table` | `root`, `caption`, `head`, `row`, `cell`, `rowhead` | `hover`, `selected` | none | Static rows and columns for reading (a table in a text, a table of packages). |
 | `tablist` | aria `tablist` | `root`, `row`, `panel` | `default`, `busy`, `focus` | `vertical` | The row of tabs and what belongs to it (the panel is shown by the frontend). |
-| `tabs` | own name | `root`, `list`, `tab`, `panel` | `default`, `focus` | none | A frame that shows one of several tabs at a time; the active tab is a setting, the person may reorder the tabs. |
+| `tabs` | own name | `root`, `list`, `tab`, `panel`, `names` | `default`, `focus` | none | A frame that shows one of several named children at a time (tabs by default). Their names come from the children themselves or from the records of the `names` child; where the names stand and which look draws them are settings; the person may reorder the tabs. |
 | `tag` | open-ui `tag` | `root`, `label`, `close` | `default`, `selected`, `hover`, `disabled` | `neutral`, `accent`, `success`, `warning`, `danger` | A small labelled pill: a filter, a label of a task, a mark. Tone is the variant. |
 | `text` | open-ui `text` | `run` | `default` | `caps`, `caps-dim`, `mono`, `sub`, `quiet`, `ok`, `warning`, `info`, `error`, `title`, `strong` | Type styles of running text and labels (capitals, mono, dim); the variant is the style. |
 | `textbox` | aria `textbox` | `root`, `label`, `input`, `display`, `hint`, `error`, `suggestion` | `focus`, `disabled`, `readonly`, `invalid`, `required` | `compact`, `multiline` | A line or area of editable text with its label, hint and suggestions (Open UI: Text Input). |

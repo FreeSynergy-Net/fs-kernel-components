@@ -6,7 +6,7 @@ use fs_components_catalog::{
 };
 use support::util::*;
 
-const VOCAB: &str = "[contract]\nversion = \"0.13.0\"\n[vocabulary]\nstates = [\"default\", \"hidden\"]\n\
+const VOCAB: &str = "[contract]\nversion = \"0.14.0\"\n[vocabulary]\nstates = [\"default\", \"hidden\"]\n\
     reads = [\"bounds\", \"baseline\"]\nsets = [\"min-width\", \"axis\", \"opacity\"]\n";
 
 fn block(extra: &str) -> String {
@@ -132,7 +132,7 @@ fn c2_refuses() {
     );
     // a contract without `[vocabulary]` knows no attribute (closed, not open)
     let e = BlockCatalog::read(
-        "[contract]\nversion = \"0.13.0\"\n",
+        "[contract]\nversion = \"0.14.0\"\n",
         &[("t.toml", &block("sets = [\"axis\"]"))],
     )
     .unwrap_err();
@@ -146,7 +146,7 @@ fn c2_vocabulary() {
     assert!(read_blocks_in("t.toml", &block("sets = [\"axis\"]"), &v).is_ok());
     assert!(Vocabulary::read("[vocabulary]\nsets = [1]\n").is_none());
     let e = BlockCatalog::read(
-        "[contract]\nversion = \"0.13.0\"\n[vocabulary]\nsets = 3\n",
+        "[contract]\nversion = \"0.14.0\"\n[vocabulary]\nsets = 3\n",
         &[],
     )
     .unwrap_err();
@@ -177,6 +177,10 @@ fn c2_real_contract() {
     assert_eq!(split.sets, ["axis", "sizes"]);
     let tabs = c.need("tabs").unwrap();
     assert_eq!(tabs.places[0].order, Some(PlaceOrder::User));
+    // 0.14: the names of the children may come from the records of one child at `names`
+    let names = tabs.places.iter().find(|p| p.place == "names").unwrap();
+    assert_eq!((names.min, names.max), (0, Max::Count(1)));
+    assert_eq!(tabs.sets, ["active", "from", "position", "look"]);
     let wb = c.need("workbench").unwrap();
     assert_eq!(wb.places.len(), 7);
     // the two state places of every frame that shows a result (empty-state, partial-notice), at most one each
