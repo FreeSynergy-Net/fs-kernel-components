@@ -3,8 +3,8 @@
 //! Pattern: none — only theme variables (constants, no behaviour).
 
 /// CSS of the select block: only theme variables. The chosen row is told by the tick and the weight, not by colour alone; a
-/// reason of `unsupported` is a tooltip (no extra line). The widest the control grows is `--select-width` (260 px when a theme
-/// does not set it); a place that gives less (`Select::fit`) makes it narrower. A `width` here would beat the width the code gives
+/// reason of `unsupported` is a tooltip (no extra line). The widest the control grows is `--select-width`, a token of every
+/// style (`block_tokens`, 260 px; the same value when no token sheet is installed); a place that gives less (`Select::fit`) makes it narrower. A `width` here would beat the width the code gives
 /// (Blinc), so it stands only for a select whose place said nothing (`.fs-select-unfitted`). The rules on `.cn-combobox*` cap Blinc's list of
 /// several choices the same way.
 pub const STYLES: &str = r"

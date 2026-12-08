@@ -4,8 +4,8 @@ Version = tag.
 
 ## Unreleased
 
-- **select-width-theme (branch `unreviewed/select-width-theme`), `fs-components-widgets`:** the widest a select grows is a value of its style sheet again (`--select-width`, 260 px when not set), no longer a constant in the code; a place that gives less still makes it narrower. The open list of a single choice keeps 260 px. `Inner::draw` takes the room of the place as `Option<f32>`. Written with AI help (Claude Sonnet 5.5, worker).
-- Auf Deutsch (select-width-theme): Wie breit eine Auswahl hoechstens wird, laesst sich per Stil aendern (`--select-width`, sonst 260 px). Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
+- **select-width-theme (branch `unreviewed/select-width-theme`), `fs-components-widgets`:** the widest a select grows is a value of its style again (`--select-width`, a new block token of every style, 260 px), no longer a constant in the code; a place that gives less still makes it narrower. The open list of a single choice keeps 260 px. `Inner::draw` takes the room of the place as `Option<f32>`. Written with AI help (Claude Sonnet 5.5, worker).
+- Auf Deutsch (select-width-theme): Wie breit eine Auswahl hoechstens wird, laesst sich per Stil aendern (`--select-width`, neues Token jedes Stils, 260 px). Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 - **drag-opaque (branch `unreviewed/drag-opaque`), `fs-components-widgets`:** the carried card (`card::layer::ghost`) is opaque: no `opacity` on `.fs-card-ghost`, and a layer of its own so that text under it is not drawn over it. Written with AI help (Claude Sonnet 5.5, worker).
 - Auf Deutsch (drag-opaque): Die gezogene Karte ist deckend; Spalte und Text darunter scheinen nicht mehr durch. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 - **drag-opaque, `fs-components-widgets`, additive:** NEW `Select::fit(room)`; a select takes the width of its place (the form view hands it on), 260 px at most, instead of a fixed 260 px that was cut in a narrow side column. The width left the style sheet of the block. Written with AI help (Claude Sonnet 5.5, worker).

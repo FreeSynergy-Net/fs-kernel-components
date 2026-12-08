@@ -13,6 +13,8 @@ mod select_form_rig;
 
 use blinc_layout::div::div;
 use common::{Input, draw_tree, extent_x, frame, ink, layout_with, serial};
+use fs_components_styles::styles::block_tokens;
+use fs_components_styles::{StyleId, style};
 use fs_components_widgets::select::{Entry, Labels, Props, STYLES, Select};
 use select_form_rig::{places, rig};
 
@@ -25,11 +27,15 @@ fn right_end(rows: &[(&str, &str)], room: f32, name: &str) -> u32 {
     right_end_themed(rows, room, "", name)
 }
 
-/// Like [`right_end`], with `theme` rules after the sheet of the block.
+/// Like [`right_end`], with the tokens of the Admin style before the sheet of the block (as in a window) and `theme` rules after it.
 fn right_end_themed(rows: &[(&str, &str)], room: f32, theme: &str, name: &str) -> u32 {
     let r = rig(&places()[0], true, rows);
     let page = div().child(r.mounted.build(room, PAGE.1));
-    let sheet = format!("{}{STYLES}{theme}", blinc_layout::ua_styles::UA_STYLES);
+    let sheet = format!(
+        "{}{}{STYLES}{theme}",
+        blinc_layout::ua_styles::UA_STYLES,
+        block_tokens::sheet(style(StyleId::Admin))
+    );
     let tree = layout_with(page, PAGE.0, PAGE.1, &sheet);
     let img = draw_tree(&tree, W, H, name);
     extent_x(&img, 0, H).expect("something is drawn").1

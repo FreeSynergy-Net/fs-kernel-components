@@ -41,6 +41,8 @@ pub struct BlockLook {
     pub switch_width: f32,
     /// Height of the track of a switch (the thumb is 4 smaller).
     pub switch_height: f32,
+    /// Widest a select grows (a narrower place makes it narrower).
+    pub select_width: f32,
 }
 
 /// The entry of `id`. Every style has its own; there is no default.
@@ -62,6 +64,7 @@ pub const fn look(id: StyleId) -> BlockLook {
             skeleton_height: 12.0,
             switch_width: 44.0,
             switch_height: 22.0,
+            select_width: 260.0,
         },
         // Few large things: big dialogs, a thick edge, a 56 x 30 switch.
         StyleId::Simple => BlockLook {
@@ -79,6 +82,7 @@ pub const fn look(id: StyleId) -> BlockLook {
             skeleton_height: 18.0,
             switch_width: 56.0,
             switch_height: 30.0,
+            select_width: 260.0,
         },
         // Apple: a light scrim, no coloured edge (glyph and tint), a 51 x 31 switch.
         StyleId::Apple => BlockLook {
@@ -96,6 +100,7 @@ pub const fn look(id: StyleId) -> BlockLook {
             skeleton_height: 14.0,
             switch_width: 51.0,
             switch_height: 31.0,
+            select_width: 260.0,
         },
         // Fluent 2: a light scrim, a hairline edge, a 40 x 20 switch.
         StyleId::Windows => BlockLook {
@@ -113,6 +118,7 @@ pub const fn look(id: StyleId) -> BlockLook {
             skeleton_height: 8.0,
             switch_width: 40.0,
             switch_height: 20.0,
+            select_width: 260.0,
         },
         // Craft: a heavy scrim, square, a 36 x 18 switch.
         StyleId::Craft => BlockLook {
@@ -130,13 +136,14 @@ pub const fn look(id: StyleId) -> BlockLook {
             skeleton_height: 10.0,
             switch_width: 36.0,
             switch_height: 18.0,
+            select_width: 260.0,
         },
     }
 }
 
 /// The names of the tokens every style gives (without the leading `--`). The contract names the blocks that need them
 /// (`BLOCK_TOKENS`).
-pub const NAMES: [&str; 39] = [
+pub const NAMES: [&str; 40] = [
     "scrim",
     "dialog-width",
     "dialog-shadow",
@@ -152,6 +159,7 @@ pub const NAMES: [&str; 39] = [
     "skeleton-height",
     "switch-width",
     "switch-height",
+    "select-width",
     "segment-height",
     "segment-pad",
     "segment-on-bg",
@@ -216,6 +224,7 @@ pub fn tokens(style: &Style) -> Vec<(&'static str, String)> {
         format!("{}px", l.skeleton_height),
         format!("{}px", l.switch_width),
         format!("{}px", l.switch_height),
+        format!("{}px", l.select_width),
         format!("{}px", style.heights.control),
     ];
     values.extend(block_marks::values(style.id).map(str::to_owned));
