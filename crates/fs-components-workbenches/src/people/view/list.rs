@@ -12,6 +12,7 @@ use std::sync::atomic::Ordering;
 use blinc_layout::div::{Div, div};
 use blinc_layout::text;
 use fs_components_commands::{Point, Trigger};
+use fs_components_core::actor_mark;
 use fs_components_widgets::{Glyph, PersonFace, Tone, icon};
 
 use super::actions::{MenuFor, PeopleActions};
@@ -159,6 +160,9 @@ fn one_row(state: &PeopleState, name: &str, row: &PersonRow, actions: &PeopleAct
             .flex_1()
             .child(text(title).no_cursor()),
     );
+    if let Some(actor) = &row.actor {
+        line = line.child(actor_mark::element(actor));
+    }
     for mark in &row.marks {
         line = line.child(div().class("fs-people-mark").child(text(mark)));
     }

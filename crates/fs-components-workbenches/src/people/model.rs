@@ -5,6 +5,7 @@
 
 pub use super::capabilities::PeopleCapabilities;
 pub use super::kinds::GroupFilter;
+use fs_components_core::actor_mark::Mark;
 pub use fs_components_widgets::detail_page::FieldKind;
 
 /// One row of the list.
@@ -19,9 +20,18 @@ pub struct PersonRow {
     pub marks: Vec<String>,
     /// Shown only when the person chooses this row, never opened by the workbench on its own.
     pub only_when_chosen: bool,
+    /// The kind of actor, drawn behind the name (the same mark as in every list).
+    pub actor: Option<Mark>,
 }
 
 impl PersonRow {
+    /// This row with the mark of an actor, when there is one.
+    #[must_use]
+    pub fn with_actor(mut self, actor: Option<Mark>) -> Self {
+        self.actor = actor;
+        self
+    }
+
     /// A row.
     pub fn new(key: impl Into<String>, cells: Vec<String>) -> Self {
         Self {
@@ -29,6 +39,7 @@ impl PersonRow {
             cells,
             marks: Vec::new(),
             only_when_chosen: false,
+            actor: None,
         }
     }
 

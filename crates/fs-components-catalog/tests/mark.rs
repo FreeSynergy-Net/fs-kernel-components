@@ -15,19 +15,14 @@ fn real() -> BlockCatalog {
 #[test]
 fn a_source_with_a_mark_is_refused_by_a_block_that_does_not_say_it() {
     let catalog = real();
-    for name in [
-        "contact-row",
-        "search-hit",
-        "tablist",
-        "field-card",
-        "program-row",
-    ] {
+    for name in ["search-hit", "tablist", "field-card", "program-row"] {
         let block = catalog.block(name).expect(name);
         let refused = block.check_mark(&["label", "mark"]).expect_err(name);
         assert_eq!(refused.code(), AcceptsCode::MarkNotDrawn, "{name}");
         assert!(block.check_mark(&["label"]).is_ok(), "{name}");
     }
     for name in [
+        "contact-row",
         "grid",
         "table",
         "tree",

@@ -57,6 +57,7 @@ accepts = [
   { slot = "menu", kind = "command", repeat = 8 },
 ]
 forms = ["rows@^1.0.0"]
+mark = "drawn"
 naming = "own"
 reason = "Our own shape of the people workbench (DESIGN.md); ARIA option is the role, but the row (face, name, check circle) and the list around it are ours."
 scope = "block"

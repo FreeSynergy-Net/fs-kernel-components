@@ -11,6 +11,7 @@ use std::sync::{Arc, Mutex, PoisonError};
 
 use crate::SourceError;
 use blinc_layout::div::{Div, div};
+use fs_components_core::actor_mark::Marks;
 use fs_components_core::form_read::{FormInput, FormRow};
 use fs_components_core::form_view::prelude::*;
 
@@ -42,7 +43,7 @@ impl BlincFormView for View {
 
 fn widget_of(input: &FormInput, ctx: &DrawCtx) -> PeopleWidget {
     PeopleWidget::compact(
-        Arc::new(RowPeople::of(input, &*ctx.say)),
+        Arc::new(RowPeople::of(input, &*ctx.say).marked(Marks::of(&input.rows, ctx))),
         PeopleLabels::default(),
     )
     // the slots `activate` and `menu` of the block `contact-row`: gestures of the write port, the host finds the `[[action]]`
@@ -83,6 +84,8 @@ struct RowPeople {
     heads: Vec<Head>,
     /// The label shown of the field behind the channel `state`: the last field of the sheet.
     state: Option<String>,
+    /// The actor marks of the records, for the list and the sheet.
+    marks: Marks,
 }
 
 impl RowPeople {
@@ -93,7 +96,14 @@ impl RowPeople {
             state: input
                 .channel("state")
                 .and_then(|c| c.fields.first().map(|f| f.shown(say))),
+            marks: Marks::default(),
         }
+    }
+
+    /// The same people with these actor marks.
+    fn marked(mut self, marks: Marks) -> Self {
+        self.marks = marks;
+        self
     }
 }
 
@@ -115,7 +125,10 @@ impl PeopleSource for RowPeople {
             })
             .skip(offset)
             .take(limit)
-            .map(|r| PersonRow::new(&r.key, vec![r.get("label").unwrap_or(&r.key).to_owned()]))
+            .map(|r| {
+                PersonRow::new(&r.key, vec![r.get("label").unwrap_or(&r.key).to_owned()])
+                    .with_actor(self.marks.get(&r.key).cloned())
+            })
             .collect())
     }
 
@@ -133,7 +146,8 @@ impl PeopleSource for RowPeople {
         Ok(PersonSheet::new(
             row.and_then(|r| r.get("label")).unwrap_or(key),
             vec![PersonSection::new("", fields)],
-        ))
+        )
+        .with_mark(self.marks.get(key).cloned()))
     }
 }
 

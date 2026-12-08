@@ -12,6 +12,7 @@ Version = tag.
 - Auf Deutsch: Eine Leiste mit sichtbaren Knoepfen (anlegen, bearbeiten) ist da; das Programm zeigt sie, sobald Forms sie stellt. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 - **people blockers 3:** a field card asks the icon theme for its symbol by the freedesktop name (a phone number: `call-start`), the built-in drawing only when the theme has none. The basic type `phone` has its component since before (`field-phone`). Written with AI help (Claude Sonnet 5.5, worker).
 - Auf Deutsch: Karten nehmen das Symbol des gewaehlten Symbolthemas, z. B. den Telefonhoerer. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
+- **contact-row:** the row of the people list (and the sheet of the person beside it) draws the actor mark, the same `Mark` as every list (`PersonRow::actor`); the block says `mark = "drawn"`. Written with AI help (Claude Sonnet 5.5, worker).
 
 ## 0.4.0
 
