@@ -10,7 +10,7 @@ rust-version.workspace = true
 [dependencies]
 blinc_core.workspace = true
 blinc_layout.workspace = true
-fs-components-core = { path = "../fs-components-core", version = "0.3.0" }
+fs-components-core = { path = "../fs-components-core", version = "0.3.1" }
 # The scene contracts (S1), used as they are. Released versions of registry `freesynergy`.
 fs-kernel-scene-frame = { version = "0.5.4", registry = "freesynergy" }
 fs-kernel-scene-stage = { version = "0.5.4", registry = "freesynergy" }
@@ -23,6 +23,6 @@ toml = "0.8"
 [dev-dependencies]
 blinc_app.workspace = true
 blinc_cn.workspace = true
-fs-components-render = { path = "../fs-components-render", version = "0.3.0" }
-fs-components-catalog = { path = "../fs-components-catalog", version = "0.3.0" }
+fs-components-render = { path = "../fs-components-render", version = "0.3.1" }
+fs-components-catalog = { path = "../fs-components-catalog", version = "0.3.1" }
 image = { version = "0.25", default-features = false, features = ["png"] }
