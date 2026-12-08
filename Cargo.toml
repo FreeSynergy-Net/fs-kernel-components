@@ -3,7 +3,7 @@ resolver = "2"
 members = ["crates/*", "contract"]
 
 [workspace.package]
-version = "0.3.1"
+version = "0.4.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 rust-version = "1.89"
@@ -39,15 +39,6 @@ semver = "1.0.28"
 # quick-xml, time. `bincode` (RUSTSEC-2025-0141, unmaintained) stays: `dump-load` needs it, a matter for syntect upstream. The regex feature of two-face is a must (its default is `syntect-onig`).
 syntect = { version = "5.3.0", default-features = false, features = ["parsing", "regex-fancy", "dump-load"] }
 two-face = { version = "0.5.2", default-features = false, features = ["syntect-fancy"] }
-
-# TEMPORARY, only until the contract 0.6.0 is released (branch unreviewed/port-0.6.0, development head others pin by git rev): `Context` has private fields there.
-# This branch lands ONLY with the pin lift: then this whole block goes (the requirements already say 0.6.0).
-[patch.freesynergy]
-fs-interfaces = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git", rev = "1ab38290821fa266533a3044927d38efe737478e" }
-fs-kernel-registry = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git", rev = "1ab38290821fa266533a3044927d38efe737478e" }
-fs-kernel-formats = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git", rev = "1ab38290821fa266533a3044927d38efe737478e" }
-fs-kernel-scene-frame = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git", rev = "1ab38290821fa266533a3044927d38efe737478e" }
-fs-kernel-scene-stage = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git", rev = "1ab38290821fa266533a3044927d38efe737478e" }
 
 [profile.dev.package."*"]
 opt-level = 2

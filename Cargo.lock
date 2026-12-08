@@ -1772,7 +1772,7 @@ dependencies = [
 
 [[package]]
 name = "fs-admin-frontend"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "blinc_animation",
  "blinc_app",
@@ -1792,7 +1792,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "blinc_animation",
  "blinc_app",
@@ -1816,7 +1816,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-app"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "blinc_app",
  "blinc_cn",
@@ -1847,7 +1847,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-calendar-grid"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "blinc_animation",
  "blinc_app",
@@ -1870,7 +1870,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-catalog"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "fs-components-contract",
  "fs-records",
@@ -1881,7 +1881,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-charts"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "blinc_app",
  "blinc_cn",
@@ -1897,18 +1897,18 @@ dependencies = [
 
 [[package]]
 name = "fs-components-commands"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "fs-types",
 ]
 
 [[package]]
 name = "fs-components-contract"
-version = "0.3.1"
+version = "0.4.0"
 
 [[package]]
 name = "fs-components-core"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "blinc_cn",
  "blinc_core",
@@ -1925,7 +1925,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-editor"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "pulldown-cmark 0.13.6",
  "syntect",
@@ -1934,7 +1934,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-fields"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "blinc_animation",
  "blinc_app",
@@ -1958,7 +1958,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-filepicker"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "ashpd",
  "blinc_cn",
@@ -1974,7 +1974,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-form"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "fs-components-mf2",
  "fs-components-styles",
@@ -1983,7 +1983,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-kanban"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "blinc_animation",
  "blinc_app",
@@ -2007,7 +2007,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-lists"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "blinc_cn",
  "blinc_core",
@@ -2023,7 +2023,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-map"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "blinc_app",
  "blinc_cn",
@@ -2041,7 +2041,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-measures"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "blinc_cn",
  "blinc_core",
@@ -2055,7 +2055,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-mf2"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "fs-components-words",
  "icu_calendar",
@@ -2070,7 +2070,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-overlays"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "blinc_cn",
  "blinc_core",
@@ -2085,7 +2085,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-pictures"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "blinc_core",
  "blinc_layout",
@@ -2103,7 +2103,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-primitives"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "blinc_cn",
  "blinc_core",
@@ -2116,7 +2116,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-render"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "blinc_app",
  "blinc_cn",
@@ -2134,7 +2134,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-replay"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "blinc_cn",
  "blinc_core",
@@ -2154,7 +2154,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-rich"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "blinc_app",
  "blinc_core",
@@ -2169,7 +2169,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-sound"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "fs-components-core",
  "rodio",
@@ -2178,7 +2178,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-styles"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "blinc_css",
  "csscolorparser",
@@ -2189,7 +2189,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-timeline"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "blinc_animation",
  "blinc_app",
@@ -2212,7 +2212,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-widgets"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "blinc_animation",
  "blinc_app",
@@ -2242,11 +2242,11 @@ dependencies = [
 
 [[package]]
 name = "fs-components-words"
-version = "0.3.1"
+version = "0.4.0"
 
 [[package]]
 name = "fs-components-workbenches"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "blinc_app",
  "blinc_cn",
@@ -2281,7 +2281,8 @@ dependencies = [
 [[package]]
 name = "fs-interfaces"
 version = "0.6.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git?rev=1ab38290821fa266533a3044927d38efe737478e#1ab38290821fa266533a3044927d38efe737478e"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "edefaba54a6ea4a73bbd18049a667f70e7077bc77e42d34fe69f64d7d86ddaa5"
 dependencies = [
  "capnp",
  "fs-kernel-formats",
@@ -2292,7 +2293,7 @@ dependencies = [
 
 [[package]]
 name = "fs-kernel-components-scene"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "blinc_app",
  "blinc_cn",
@@ -2313,7 +2314,8 @@ dependencies = [
 [[package]]
 name = "fs-kernel-formats"
 version = "0.6.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git?rev=1ab38290821fa266533a3044927d38efe737478e#1ab38290821fa266533a3044927d38efe737478e"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "bb88434db36af79e013b310b7f8728e05779641026f4cc951550498a9e34ceb4"
 dependencies = [
  "fs-kernel-registry",
 ]
@@ -2321,12 +2323,14 @@ dependencies = [
 [[package]]
 name = "fs-kernel-registry"
 version = "0.6.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git?rev=1ab38290821fa266533a3044927d38efe737478e#1ab38290821fa266533a3044927d38efe737478e"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "e69469950fa7bbd00d0c728fed449ada3d6234ca04a6c8a923fdfc5dc0ab5da3"
 
 [[package]]
 name = "fs-kernel-scene-frame"
 version = "0.6.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git?rev=1ab38290821fa266533a3044927d38efe737478e#1ab38290821fa266533a3044927d38efe737478e"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "b7765cd2cdfbca441ef98c535b765c73f698dcedfc9564b6cd8dd1eb88120924"
 dependencies = [
  "fs-kernel-registry",
 ]
@@ -2334,7 +2338,8 @@ dependencies = [
 [[package]]
 name = "fs-kernel-scene-stage"
 version = "0.6.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git?rev=1ab38290821fa266533a3044927d38efe737478e#1ab38290821fa266533a3044927d38efe737478e"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "9bcb11e2e77349de160ae54eff6c3dcf476cefc4ed56f404a2efa019709499c8"
 dependencies = [
  "fs-interfaces",
  "fs-kernel-registry",
@@ -2342,7 +2347,7 @@ dependencies = [
 
 [[package]]
 name = "fs-notification"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "fs-components-commands",
  "fs-components-mf2",
@@ -2373,7 +2378,7 @@ dependencies = [
 
 [[package]]
 name = "fs-settings"
-version = "0.3.1"
+version = "0.4.0"
 dependencies = [
  "async-trait",
  "fs-components-mf2",
