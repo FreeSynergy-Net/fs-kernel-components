@@ -15,6 +15,8 @@ fs-components-styles = { path = "../fs-components-styles", version = "0.4.0" }
 fs-components-words = { path = "../fs-components-words", version = "0.4.0" }
 fs-components-mf2 = { path = "../fs-components-mf2", version = "0.4.0" }
 fs-components-form = { path = "../fs-components-form", version = "0.4.0" }
+# `PlaceSpec`, `FormRef` for the flat family (CV-3b); neutral.
+fs-components-catalog = { path = "../fs-components-catalog", version = "0.4.0" }
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp"] }
 freedesktop_entry_parser = { version = "2.0.1", default-features = false }
 
