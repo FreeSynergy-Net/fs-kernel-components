@@ -814,7 +814,7 @@ border 1
 
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
-| crates/fs-components-widgets/src/field_card/card.rs:17 | border | `1px` | `border-width` | line | `border.width.default` |
+| crates/fs-components-widgets/src/field_card/card.rs:18 | border | `1px` | `border-width` | line | `border.width.default` |
 
 ### field-integer
 

@@ -1,8 +1,11 @@
 //! Tests of `marked`: the mark stands beside the label of a marked record and nowhere else.
 //!
+//! Pattern: Specification (the rule of `marked` as a check).
+//!
 //! Mutants (each must turn a test red):
 //! - the grid keeps text cells (no mark) or marks every column -> `only_the_label_cell_of_a_marked_record_is_drawn_by_the_mark`
 
+use fs_components_core::actor_mark::Mark;
 use fs_components_core::form_read::FormRow;
 
 use crate::grid::{CellAt, CellView};
@@ -19,7 +22,7 @@ fn only_the_label_cell_of_a_marked_record_is_drawn_by_the_mark() {
         &[("label", "Helper"), ("mark", "core.ai")],
     ));
     let marked = Marked::of(&data, &ctx());
-    assert_eq!(marked.mark("bot").map(|m| m.word()), Some("AI"));
+    assert_eq!(marked.mark("bot").map(Mark::word), Some("AI"));
     assert!(marked.mark(&plain).is_none());
     assert!(
         marked

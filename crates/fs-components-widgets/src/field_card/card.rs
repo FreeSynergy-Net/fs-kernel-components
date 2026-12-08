@@ -11,6 +11,7 @@ use blinc_layout::div::{Div, div};
 use blinc_layout::text;
 
 use crate::icon::{Glyph, Tone, icon_stroked};
+use crate::icon_named_stroked;
 
 /// The style sheet of the card.
 pub const STYLES: &str = r"
@@ -122,7 +123,12 @@ impl FieldCard {
             .attr("aria-label", name)
             .flex_row()
             .w_full()
-            .child(icon_stroked(self.glyph, 20.0, Tone::Normal, Some(1.6)))
+            .child(icon_named_stroked(
+                self.glyph.icon_name(),
+                20.0,
+                Tone::Normal,
+                Some(1.6),
+            ))
             .child(body)
             .child(actions)
     }

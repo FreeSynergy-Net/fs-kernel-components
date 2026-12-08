@@ -53,7 +53,7 @@ pub trait ActorKindMark: Keyed + Send + Sync {
 pub struct Ai;
 
 impl Keyed for Ai {
-    fn key(&self) -> &str {
+    fn key(&self) -> &'static str {
         "core.ai"
     }
 }

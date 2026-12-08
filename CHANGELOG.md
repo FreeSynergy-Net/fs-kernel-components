@@ -8,6 +8,8 @@ Version = tag.
 - Auf Deutsch: Ein KI-Konto ist in der Liste und auf seiner Seite neben dem Namen gekennzeichnet, sobald das module den Kanal `mark` fuellt. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 - **contract 0.18.0, additive (people blockers 2, CR-3):** the block `toolbar` has its view: one button per `[[action]]` of its place at the new slot `menu` (word, "..." where it asks for fields, a locked one disabled with its reason), pressed the way of a menu line (question, command, "Undo"), about no record (`FireRow::run_page_line`). It draws `rows` and `single-record`. Word and reason of a line live in `MenuLine`. Written with AI help (Claude Sonnet 5.5, worker).
 - Auf Deutsch: Eine Leiste mit sichtbaren Knoepfen (anlegen, bearbeiten) ist da; das Programm zeigt sie, sobald Forms sie stellt. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
+- **people blockers 3:** a field card asks the icon theme for its symbol by the freedesktop name (a phone number: `call-start`), the built-in drawing only when the theme has none. The basic type `phone` has its component since before (`field-phone`). Written with AI help (Claude Sonnet 5.5, worker).
+- Auf Deutsch: Karten nehmen das Symbol des gewaehlten Symbolthemas, z. B. den Telefonhoerer. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 
 ## 0.4.0
 

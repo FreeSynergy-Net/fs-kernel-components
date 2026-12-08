@@ -72,7 +72,7 @@ impl Bar {
     fn make(&self, lines: &[MenuLine]) -> Toolbar {
         let overlays = Arc::clone(&self.ctx.overlays);
         let fire = FireRow::in_window(&self.ctx).said_to(Arc::new(move |_, reason| {
-            overlays.toast(&reason.text, false)
+            overlays.toast(&reason.text, false);
         }));
         let offered = lines.to_vec();
         Toolbar::new(items(lines, &*self.ctx.say))

@@ -6,7 +6,7 @@ use blinc_layout::div::{Div, div};
 use blinc_layout::prelude::text;
 
 use super::Mark;
-use crate::icon::{Tone, icon};
+use crate::icon::{Tone, icon_stroked};
 
 /// The side of the symbol, in pixels.
 const SYMBOL: f32 = 14.0;
@@ -22,7 +22,7 @@ pub const STYLES: &str = r"
 pub fn element(mark: &Mark) -> Div {
     div()
         .class("fs-actor-mark")
-        .child(icon(mark.glyph(), SYMBOL, Tone::Normal))
+        .child(icon_stroked(mark.glyph(), SYMBOL, Tone::Normal, Some(1.6)))
         .child(
             text(mark.word().to_owned())
                 .class("fs-actor-mark-text")

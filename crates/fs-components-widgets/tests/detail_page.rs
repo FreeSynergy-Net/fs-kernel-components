@@ -10,6 +10,7 @@
 //! - `sheet` leaves `marks` empty, or marks from a free text -> `a_kind_key_in_the_channel_mark_marks_the_page`
 //! - the word does not follow the reader's language           -> `a_kind_key_in_the_channel_mark_marks_the_page`
 //! - a kind without an object is silently not marked          -> `a_kind_without_an_object_is_still_marked`
+//! - a phone field is drawn as plain text                     -> `a_phone_field_has_the_freedesktop_phone_icon`
 
 mod common;
 
@@ -196,9 +197,9 @@ fn a_kind_key_in_the_channel_mark_marks_the_page() {
         marked("core.ai", Locale::parse("de").unwrap()),
         [("KI".to_owned(), Glyph::Computer)]
     );
-    assert!(marked("application", Locale::english()).is_empty());
-    assert!(marked("", Locale::english()).is_empty());
-    assert!(read(&input("single-record@1.2.0", &[])).marks.is_empty());
+    assert_eq!(marked("application", Locale::english()), []);
+    assert_eq!(marked("", Locale::english()), []);
+    assert_eq!(read(&input("single-record@1.2.0", &[])).marks, []);
 }
 
 #[test]
@@ -206,5 +207,13 @@ fn a_kind_without_an_object_is_still_marked() {
     assert_eq!(
         marked("de.verein", Locale::english()),
         [("de.verein".to_owned(), fs_components_widgets::Glyph::Info)]
+    );
+}
+
+#[test]
+fn a_phone_field_has_the_freedesktop_phone_icon() {
+    assert_eq!(
+        FieldKind::of_block("field-phone").glyph().icon_name(),
+        "call-start"
     );
 }

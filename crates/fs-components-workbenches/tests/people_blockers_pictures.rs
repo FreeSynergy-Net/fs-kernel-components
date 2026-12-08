@@ -4,6 +4,7 @@
 //!
 //! Mutants (each must turn a test red):
 //! - the list or the page draws no mark -> `an_ai_account_is_marked_in_the_list_and_on_its_page`
+//! - the card draws its built-in symbol instead of asking the theme by name -> `the_phone_card_takes_the_phone_icon_of_the_theme`
 
 use std::path::PathBuf;
 use std::process::Command;
@@ -19,6 +20,7 @@ use fs_components_styles::StyleId;
 use fs_components_widgets::detail_page::form_view::{FIELDS, View as PageView};
 use fs_components_widgets::grid::form_view::View as ListView;
 use fs_components_widgets::toolbar::form_view::View as BarView;
+use fs_components_widgets::{IconTheme, set_icon_theme};
 use fs_components_words::Locale;
 
 const SIZE: (u32, u32) = (900, 520);
@@ -121,10 +123,32 @@ fn ctx(data: FormInput) -> DrawCtx {
     )
 }
 
+/// Choose an icon theme (freedesktop) beside `picture` whose `call-start` is a filled square.
+fn theme_with_its_own_phone(picture: &std::path::Path) {
+    let base = picture.with_extension("icons");
+    let actions = base.join("probe/actions");
+    std::fs::create_dir_all(&actions).unwrap();
+    std::fs::write(
+        base.join("probe/index.theme"),
+        "[Icon Theme]\nName=probe\nComment=probe\nDirectories=actions\n[actions]\nSize=20\nType=Scalable\nMinSize=8\nMaxSize=64\n",
+    )
+    .unwrap();
+    std::fs::write(
+        actions.join("call-start.svg"),
+        r#"<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M2 2h20v20H2z" fill="currentColor"/></svg>"#,
+    )
+    .unwrap();
+    let theme = IconTheme::open(&[base], "probe").expect("the probe theme opens");
+    set_icon_theme(Some(theme));
+}
+
 fn draw_scene(scene: &str, path: &std::path::Path) -> Result<(), RenderError> {
     let (w, h) = SIZE;
     let canvas = Canvas::new(w, h, fs_components_workbenches::styles()).with_window_styles();
-    let mark = scene == "marked";
+    let mark = scene != "plain";
+    if scene == "themed" {
+        theme_with_its_own_phone(path);
+    }
     draw_to_png(
         &canvas,
         move |w, h| {
@@ -166,11 +190,12 @@ fn child_draws_one_scene() {
     }
 }
 
-fn picture(scene: &str, scheme: &str) -> Option<image::RgbaImage> {
+/// `owner` keeps the files of two tests apart (they run at the same time).
+fn picture(owner: &str, scene: &str, scheme: &str) -> Option<image::RgbaImage> {
     let dir = std::env::var_os("FS_COMP_SHOTS")
         .map_or_else(|| PathBuf::from(env!("CARGO_TARGET_TMPDIR")), PathBuf::from);
     std::fs::create_dir_all(&dir).unwrap();
-    let file = dir.join(format!("people-{scene}-{scheme}.png"));
+    let file = dir.join(format!("{owner}-{scene}-{scheme}.png"));
     let _ = std::fs::remove_file(&file);
     let status = Command::new(std::env::current_exe().unwrap())
         .args(["--exact", "child_draws_one_scene", "--nocapture"])
@@ -194,12 +219,12 @@ fn differing(a: &image::RgbaImage, b: &image::RgbaImage, from: u32, to: u32) -> 
 
 #[test]
 fn an_ai_account_is_marked_in_the_list_and_on_its_page() {
-    let Some(marked) = picture("marked", "light") else {
+    let Some(marked) = picture("people", "marked", "light") else {
         eprintln!("skipped: no graphics");
         return;
     };
-    let plain = picture("plain", "light").unwrap();
-    let _ = picture("marked", "dark");
+    let plain = picture("people", "plain", "light").unwrap();
+    let _ = picture("people", "marked", "dark");
     let half = marked.width() / 2;
     assert!(
         differing(&marked, &plain, 0, half) > 200,
@@ -208,5 +233,19 @@ fn an_ai_account_is_marked_in_the_list_and_on_its_page() {
     assert!(
         differing(&marked, &plain, half, marked.width()) > 200,
         "no mark on the page"
+    );
+}
+
+#[test]
+fn the_phone_card_takes_the_phone_icon_of_the_theme() {
+    let Some(themed) = picture("theme", "themed", "light") else {
+        eprintln!("skipped: no graphics");
+        return;
+    };
+    let built_in = picture("theme", "marked", "light").unwrap();
+    let half = themed.width() / 2;
+    assert!(
+        differing(&themed, &built_in, half, themed.width()) > 40,
+        "the theme's call-start is not on the card"
     );
 }
