@@ -35,7 +35,7 @@ fn the_list_of_several_choices_keeps_its_signal_when_the_build_is_discarded() {
     };
     let plain = Plain::new();
     let build = Owner::default();
-    build.run(|| plain.draw("s", &state, &Labels::default(), &act));
+    build.run(|| plain.draw(260.0, "s", &state, &Labels::default(), &act));
     build.dispose();
     let key = format!("{}_values", plain.slot.key());
     let values = BlincContextState::get().use_signal_keyed(&key, Vec::<String>::new);

@@ -3,10 +3,11 @@
 //! Pattern: none — only theme variables (constants, no behaviour).
 
 /// CSS of the select block: only theme variables. The chosen row is told by the tick and the weight, not by colour alone; a
-/// reason of `unsupported` is a tooltip (no extra line).
+/// reason of `unsupported` is a tooltip (no extra line). The width of the control is not here: it comes from its place
+/// (`Select::fit`).
 pub const STYLES: &str = r"
 .fs-select { display: flex; flex-direction: column; gap: var(--space-1); }
-.fs-select-trigger { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: var(--space-2); width: 260px; padding: var(--space-1) var(--space-2); border-radius: var(--radius-default); border-width: 1px; border-color: var(--border); background: var(--surface); }
+.fs-select-trigger { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: var(--space-2); padding: var(--space-1) var(--space-2); border-radius: var(--radius-default); border-width: 1px; border-color: var(--border); background: var(--surface); }
 .fs-select-trigger:hover { background: var(--accent-subtle); }
 .fs-select-value { color: var(--text-primary); font-size: var(--text-sm); }
 .fs-select-none { color: var(--text-secondary); font-size: var(--text-sm); }
@@ -15,5 +16,5 @@ pub const STYLES: &str = r"
 .fs-select-option { display: flex; flex-direction: row; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-2); border-radius: var(--radius-default); border-width: 2px; border-color: transparent; cursor: pointer; }
 .fs-select-option:hover { background: var(--accent-subtle); }
 .fs-select-label { color: var(--text-primary); font-size: var(--text-sm); }
-.fs-select-field { width: 260px; padding: var(--space-1) var(--space-2); border-radius: var(--radius-default); border-width: 1px; border-color: var(--border); background: var(--surface); }
+.fs-select-field { padding: var(--space-1) var(--space-2); border-radius: var(--radius-default); border-width: 1px; border-color: var(--border); background: var(--surface); }
 ";

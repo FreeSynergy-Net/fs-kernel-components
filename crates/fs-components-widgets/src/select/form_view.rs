@@ -133,7 +133,7 @@ impl MountedSelect {
 
 impl BlincMounted for MountedSelect {
     fn build(&self, width: f32, _height: f32) -> Div {
-        let select = self.held().select.clone();
+        let select = self.held().select.clone().fit(width);
         div().w(width).child(select.build())
     }
 }

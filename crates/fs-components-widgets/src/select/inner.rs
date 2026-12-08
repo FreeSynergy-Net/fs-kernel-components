@@ -25,8 +25,8 @@ use crate::dropdown::dropdown;
 
 type Call = Arc<dyn Fn(&str) + Send + Sync>;
 
-/// The width of the list controls (the trigger of the style sheet is as wide).
-const WIDTH: f32 = 260.0;
+/// The width a select likes to have: the control in a place that gives this much or more, and the width of its open list.
+pub(super) const WIDTH: f32 = 260.0;
 
 /// What the person's hands do: the control reports, the view decides.
 #[derive(Clone)]
@@ -43,8 +43,8 @@ pub struct Act {
 
 /// Draws the control of a select.
 pub trait Inner: Send + Sync {
-    /// The control for this state. `id` is the prefix of the ids.
-    fn draw(&self, id: &str, state: &State, labels: &Labels, act: &Act) -> Div;
+    /// The control for this state, `width` pixels wide (never more than [`WIDTH`]). `id` is the prefix of the ids.
+    fn draw(&self, width: f32, id: &str, state: &State, labels: &Labels, act: &Act) -> Div;
 }
 
 /// The controls Blinc has.
@@ -86,7 +86,7 @@ fn button(id: String, label: &str, class: &'static str, press: Arc<dyn Fn() + Se
 
 impl Plain {
     /// The source is read or failed and there is no option: nothing to create, the reason (or the word "loading") instead.
-    fn waiting(id: &str, state: &State, labels: &Labels) -> Div {
+    fn waiting(width: f32, id: &str, state: &State, labels: &Labels) -> Div {
         let (words, busy) = match state.wait() {
             Wait::Failed(why) if why.is_empty() => (labels.failed.clone(), false),
             Wait::Failed(why) => (why.clone(), false),
@@ -95,6 +95,7 @@ impl Plain {
         let trigger = div()
             .id(format!("{id}-trigger"))
             .class("fs-select-trigger")
+            .w(width)
             .attr("role", "combobox")
             .attr("data-wait", if busy { "busy" } else { "failed" })
             .child(text(words.clone()).class("fs-select-none"));
@@ -110,7 +111,7 @@ impl Plain {
         })
     }
 
-    fn single(id: &str, state: &State, labels: &Labels, act: &Act) -> Div {
+    fn single(width: f32, id: &str, state: &State, labels: &Labels, act: &Act) -> Div {
         let shown = state
             .chosen_one()
             .and_then(|iri| state.label_of(&iri).map(str::to_owned));
@@ -123,6 +124,7 @@ impl Plain {
         let trigger = move |_open: bool| {
             div()
                 .class("fs-select-trigger")
+                .w(width)
                 .attr("role", "combobox")
                 .attr("aria-haspopup", "listbox")
                 .child(text(value.clone()).class(class))
@@ -145,7 +147,7 @@ impl Plain {
         div().id(format!("{id}-control")).child(menu.into_element())
     }
 
-    fn several(&self, id: &str, state: &State, labels: &Labels, act: &Act) -> Div {
+    fn several(&self, width: f32, id: &str, state: &State, labels: &Labels, act: &Act) -> Div {
         let key = self.slot.key();
         let values = BlincContextState::get().use_signal_keyed(&format!("{key}_values"), Vec::new);
         let chosen = state.chosen();
@@ -157,7 +159,7 @@ impl Plain {
         let combobox = ComboboxBuilder::with_key_multi(key, values)
             .options(options)
             .placeholder(labels.suggest.clone()) // Blinc shows it in the search field too
-            .w(WIDTH)
+            .w(width)
             .on_change(move |iri| tick(iri));
         let mut root = div().id(format!("{id}-control")).flex_col();
         root = root.child(combobox);
@@ -172,7 +174,7 @@ impl Plain {
         root
     }
 
-    fn field(&self, id: &str, state: &State, labels: &Labels, act: &Act) -> Div {
+    fn field(&self, width: f32, id: &str, state: &State, labels: &Labels, act: &Act) -> Div {
         {
             let mut data = self.data.lock().unwrap_or_else(PoisonError::into_inner);
             if data.value != state.typed() {
@@ -196,7 +198,7 @@ impl Plain {
                     .suggestion = proposal(&names, now);
                 typed(now);
             });
-        div().class("fs-select-field").child(line)
+        div().class("fs-select-field").w(width).child(line)
     }
 }
 
@@ -229,16 +231,17 @@ fn proposal(names: &[String], typed: &str) -> String {
 }
 
 impl Inner for Plain {
-    fn draw(&self, id: &str, state: &State, labels: &Labels, act: &Act) -> Div {
+    fn draw(&self, width: f32, id: &str, state: &State, labels: &Labels, act: &Act) -> Div {
         match state.mode() {
-            Mode::Waiting => Self::waiting(id, state, labels),
+            Mode::Waiting => Self::waiting(width, id, state, labels),
             Mode::Empty => match &act.create {
                 Some(create) => button(
                     format!("{id}-trigger"),
                     &labels.empty,
                     "fs-select-trigger",
                     Arc::clone(create),
-                ),
+                )
+                .w(width),
                 None => Disabled::new(
                     &format!("{id}-trigger"),
                     Why::Now(labels.empty_locked.clone()),
@@ -248,13 +251,14 @@ impl Inner for Plain {
                     div()
                         .id(format!("{id}-trigger"))
                         .class("fs-select-trigger")
+                        .w(width)
                         .attr("role", "combobox")
                         .child(text(labels.none.clone()).class("fs-select-none")),
                 ),
             },
-            Mode::Single => Self::single(id, state, labels, act),
-            Mode::Multiple => self.several(id, state, labels, act),
-            Mode::Suggest => self.field(id, state, labels, act),
+            Mode::Single => Self::single(width, id, state, labels, act),
+            Mode::Multiple => self.several(width, id, state, labels, act),
+            Mode::Suggest => self.field(width, id, state, labels, act),
         }
     }
 }

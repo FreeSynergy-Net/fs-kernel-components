@@ -10,7 +10,7 @@ use blinc_layout::div::div;
 use fs_components_core::page_scope::{NoScope, PageScope, Subscription};
 
 use super::after_removal::AfterRemoval;
-use super::inner::{Act, Inner, Plain};
+use super::inner::{Act, Inner, Plain, WIDTH};
 use super::labels::Labels;
 use super::model::{Entry, Props, State, Wait};
 use crate::Element;
@@ -29,6 +29,8 @@ pub struct Select {
     state: Arc<Mutex<State>>,
     scope: Arc<dyn PageScope>,
     inner: Arc<dyn Inner>,
+    /// The width of the control.
+    width: f32,
     live: Live,
     on_change: Option<OnChange>,
     on_create: Option<OnCreate>,
@@ -48,6 +50,7 @@ impl Select {
             state: Arc::new(Mutex::new(State::new(entries, props))),
             scope: Arc::new(NoScope),
             inner: Arc::new(Plain::new()),
+            width: WIDTH,
             live: Live::new(),
             on_change: None,
             on_create: None,
@@ -135,6 +138,13 @@ impl Select {
     #[must_use]
     pub fn inner(mut self, inner: Arc<dyn Inner>) -> Self {
         self.inner = inner;
+        self
+    }
+
+    /// The place gives `room` pixels: the control is as wide as that, and no wider than 260 px (also the width without this).
+    #[must_use]
+    pub fn fit(mut self, room: f32) -> Self {
+        self.width = room.clamp(0.0, WIDTH);
         self
     }
 
@@ -242,7 +252,9 @@ impl Select {
         if state.entries().is_empty() {
             root = root.class("fs-select-empty");
         }
-        let drawn = self.inner.draw(&self.id, &state, &self.labels, &act);
+        let drawn = self
+            .inner
+            .draw(self.width, &self.id, &state, &self.labels, &act);
         if state.unsupported() {
             // ADR 0096 H-K5: no extra line; the reason is in the tooltip of the control, which stays usable
             let tip = Tooltip::new(&self.labels.filter_unsupported)
