@@ -6,7 +6,7 @@
 use std::sync::Arc;
 
 use fs_components_catalog::PlaceSpec;
-use fs_components_form::capability::Told;
+use fs_components_form::capability::{Listed, Told};
 use fs_components_form::component::{ComponentRole, ModeName, PlaceName};
 
 use super::{FlatComponent, FlatCtx, MountedFlat, ValueOnFlat};
@@ -18,7 +18,7 @@ pub trait Primitive: ValueOnFlat {}
 /// the primitives of [`FlatCtx::components`]. One that also draws one whole value implements [`ValueOnFlat`] too.
 pub trait Widget: FlatComponent {
     /// Its own model (a board: cards, grouping, lanes).
-    type Model: Send + 'static;
+    type Model: Listed + Send + 'static;
 
     /// The roles it asks primitives for, so the catalog can prove there are no gaps before the first drawing.
     fn part_roles(&self) -> &[ComponentRole];

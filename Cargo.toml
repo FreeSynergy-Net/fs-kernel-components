@@ -25,7 +25,7 @@ blinc_theme = { git = "https://github.com/FreeSynergy-Net/Blinc", tag = "fs-blin
 # values (e-mail, phone, `ValueProblem`) and the Cap'n Proto code of the types are in it, so nothing here needs fs-interfaces.
 fs-types = { version = "0.1.7", registry = "freesynergy" }
 # The ONE registry type of variants (std only), the same version fs-interfaces brings.
-fs-kernel-registry = { version = "0.6.0", registry = "freesynergy" }
+fs-kernel-registry = { version = "0.6.3", registry = "freesynergy" }
 # The decision standard (`Decide`, `Ruling`).
 fs-kernel-decision = { version = "0.6.3", registry = "freesynergy" }
 # fs-records and fs-conformance are crates of the fs-types repository: the same version of the same registry, so the lock holds ONE source.
