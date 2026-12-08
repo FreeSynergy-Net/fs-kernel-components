@@ -2273,8 +2273,7 @@ dependencies = [
 [[package]]
 name = "fs-interfaces"
 version = "0.5.5"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "b842ac1b07ade10487f5c7e8922bcd39ca90d898199ae6d22e51877e13bfbf19"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git?rev=bc611524d1d323d7a2cbc0e25ae3b6408247fb9c#bc611524d1d323d7a2cbc0e25ae3b6408247fb9c"
 dependencies = [
  "capnp",
  "fs-kernel-formats",
@@ -2306,8 +2305,7 @@ dependencies = [
 [[package]]
 name = "fs-kernel-formats"
 version = "0.5.5"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "b9fb730af080a6c15912b4730fef611ce66f1b38f9dd7b0bb00c3fe70e63001a"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git?rev=bc611524d1d323d7a2cbc0e25ae3b6408247fb9c#bc611524d1d323d7a2cbc0e25ae3b6408247fb9c"
 dependencies = [
  "fs-kernel-registry",
 ]
@@ -2315,23 +2313,20 @@ dependencies = [
 [[package]]
 name = "fs-kernel-registry"
 version = "0.5.5"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "34127cee5bd7d5d8b7d56d3a2d42f554c657091da755075878b72c4ad53569be"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git?rev=bc611524d1d323d7a2cbc0e25ae3b6408247fb9c#bc611524d1d323d7a2cbc0e25ae3b6408247fb9c"
 
 [[package]]
 name = "fs-kernel-scene-frame"
-version = "0.5.4"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "03ba74db2ddbb76b9f0b05b7eff9c4e3c7378148935e170b0ee3e7282bb60751"
+version = "0.5.5"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git?rev=bc611524d1d323d7a2cbc0e25ae3b6408247fb9c#bc611524d1d323d7a2cbc0e25ae3b6408247fb9c"
 dependencies = [
  "fs-kernel-registry",
 ]
 
 [[package]]
 name = "fs-kernel-scene-stage"
-version = "0.5.4"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "2553af666c79ec33c4e512e8f637c72c4b736476a433d3cfc651d17abe3c296c"
+version = "0.5.5"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces.git?rev=bc611524d1d323d7a2cbc0e25ae3b6408247fb9c#bc611524d1d323d7a2cbc0e25ae3b6408247fb9c"
 dependencies = [
  "fs-interfaces",
  "fs-kernel-registry",
