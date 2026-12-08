@@ -245,7 +245,7 @@ dependencies = [
  "objc2-foundation 0.3.2",
  "parking_lot",
  "percent-encoding",
- "windows-sys 0.52.0",
+ "windows-sys 0.59.0",
  "x11rb",
 ]
 
@@ -1524,7 +1524,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.52.0",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -2340,6 +2340,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "fs-kernel-decision"
+version = "0.6.2"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=e3a242798b4a629bb9aa39a66e071c1fd6456238#e3a242798b4a629bb9aa39a66e071c1fd6456238"
+dependencies = [
+ "fs-kernel-registry",
+ "fs-types",
+]
+
+[[package]]
 name = "fs-kernel-formats"
 version = "0.6.0"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
@@ -2350,9 +2359,8 @@ dependencies = [
 
 [[package]]
 name = "fs-kernel-registry"
-version = "0.6.0"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "e69469950fa7bbd00d0c728fed449ada3d6234ca04a6c8a923fdfc5dc0ab5da3"
+version = "0.6.2"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=e3a242798b4a629bb9aa39a66e071c1fd6456238#e3a242798b4a629bb9aa39a66e071c1fd6456238"
 
 [[package]]
 name = "fs-kernel-scene-frame"
@@ -2413,6 +2421,8 @@ dependencies = [
  "fs-components-words",
  "fs-conformance",
  "fs-interfaces",
+ "fs-kernel-decision",
+ "fs-kernel-registry",
  "fs-types",
  "jsonschema",
  "serde",
@@ -5418,7 +5428,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys 0.12.1",
- "windows-sys 0.52.0",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -5957,7 +5967,7 @@ dependencies = [
  "getrandom 0.4.3",
  "once_cell",
  "rustix 1.1.6",
- "windows-sys 0.52.0",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]
@@ -6840,7 +6850,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.52.0",
+ "windows-sys 0.59.0",
 ]
 
 [[package]]

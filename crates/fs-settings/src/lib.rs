@@ -52,19 +52,24 @@ mod log_id;
 mod memory;
 mod memory_instance;
 mod names;
+mod owner_kind_of;
 mod pace;
 mod place;
 mod profile;
 mod profile_name;
 mod profiles;
+mod program_rules;
 mod resolve;
 mod settings;
 mod settings_profiles;
+mod stack;
 mod standard;
 mod store;
 mod texts;
 mod value;
 mod view;
+mod write_ask;
+mod write_rules;
 
 #[cfg(feature = "conformance")]
 pub mod suite;
@@ -84,6 +89,7 @@ pub use layer::{Layer, Scope, Target};
 pub use lock::{GrantedLockRights, Lock, LockGrant, LockRights, LockView, NoLockRights, lock_view};
 pub use memory::MemoryStore;
 pub use names::{GroupId, Owner, OwnerKind, ProgramName, SettingKey};
+pub use owner_kind_of::{InstalledRoot, KeyPrefix, OwnerKindOf};
 pub use pace::Pace;
 pub use place::CatalogPlace;
 pub use profile::ProfileSet;
@@ -93,8 +99,10 @@ pub use profiles::{
     ProfileRecords, ProfileReport, ProfileStore, ReportCause, RunSubject, SettingsSubject,
     ShippedProfiles,
 };
+pub use program_rules::{ProgramRule, ProgramRules};
 pub use resolve::{Effective, Sources, resolve};
 pub use settings::{Change, OnChange, Settings};
+pub use stack::{Problems, Stack};
 pub use standard::{
     FRONTEND, LANGUAGE, REFRESH, SCHEME, STYLE, ShellSettings, WEEK_START, ZONE, person_choice,
 };
@@ -104,3 +112,8 @@ pub use store::{
 pub use texts::{TEXT_DE, TEXT_EN};
 pub use value::{Kind, Raw, Value};
 pub use view::{ChoiceView, EntryKind, EntryView, GroupView, SettingsView};
+pub use write_ask::{WriteAsk, WriteScope};
+pub use write_rules::{
+    DoesNotFit, FitsKind, GlobalOnly, LockHolds, LockReason, Locked, ProgramMayOverride,
+    SettingWhy, SettingsProgram, ShippedReadOnly,
+};
