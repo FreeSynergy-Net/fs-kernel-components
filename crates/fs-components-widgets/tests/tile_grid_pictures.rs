@@ -75,21 +75,13 @@ fn input(two_phones: bool) -> FormInput {
                 name: "facts".to_owned(),
                 fields: FACTS
                     .iter()
-                    .map(|(n, _)| FieldInfo {
-                        name: (*n).to_owned(),
-                        block: "field-text".to_owned(),
-                        label: format!("person.{n}"),
-                    })
+                    .map(|(n, _)| FieldInfo::new(*n, "field-text").labelled(format!("person.{n}")))
                     .collect(),
                 choices: Vec::new(),
             },
             ChannelInfo {
                 name: "preview".to_owned(),
-                fields: vec![FieldInfo {
-                    name: "media".to_owned(),
-                    block: "person-face".to_owned(),
-                    label: String::new(),
-                }],
+                fields: vec![FieldInfo::new("media", "person-face")],
                 choices: Vec::new(),
             },
         ],

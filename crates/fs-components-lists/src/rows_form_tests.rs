@@ -19,11 +19,7 @@ fn channel(name: &str, fields: &[&str]) -> ChannelInfo {
         name: name.to_owned(),
         fields: fields
             .iter()
-            .map(|f| FieldInfo {
-                name: (*f).to_owned(),
-                block: "field-text".to_owned(),
-                label: format!("person.{f}"),
-            })
+            .map(|f| FieldInfo::new(*f, "field-text").labelled(format!("person.{f}")))
             .collect(),
         choices: Vec::new(),
     }
