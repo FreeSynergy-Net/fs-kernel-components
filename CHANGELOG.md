@@ -10,6 +10,8 @@ Version = tag.
 - Auf Deutsch (select-Breite): Die Auswahl ist so breit wie ihr Platz (hoechstens 260 px) und wird in der schmalen linken Spalte nicht mehr abgeschnitten. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 - **release gate (branch `unreviewed/release-waits-tag-check`), CI only:** a release now waits only for the check run of its own tag (full `release` test profile), no longer for any green run of the commit; missing or red = no release. Written with AI help (Claude Sonnet 5.5).
 - Auf Deutsch (release gate): Eine Veroeffentlichung wartet nur noch auf den Pruef-Lauf ihres eigenen tag (volles Testprofil `release`), nicht mehr auf irgendeinen gruenen Lauf des commit; fehlt er oder ist er rot, wird nichts veroeffentlicht. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5).
+- **split-draw-test (branch `unreviewed/split-draw-test`), `fs-components-fields` tests only:** the drawing test of every field type in every style is one test per style (new file `tests/draw_styles.rs`, same pictures, plus a guard that fails when a style has no test), because as one test it ran into the 600 s limit on the CI runner; no limit was raised. Written with AI help (Claude Sonnet 5.5, worker).
+- Auf Deutsch (split-draw-test): Der Zeichentest aller Feldarten ist jetzt ein Test je Stil (gleiche Bilder, dazu eine Wache für neue Stile), weil er als ein Test an die Zeitgrenze der CI stiess; keine Grenze wurde erhoeht. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
 
 ## 0.3.0
 

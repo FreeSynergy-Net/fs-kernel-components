@@ -1,5 +1,5 @@
-//! Tests: the components of every type x 4 modes in the 4 styles, drawn offscreen; the input typed into with the window's own
-//! router; sizes measured against the style. Pattern: none (tests). They need a graphics adapter (software Vulkan on the runner).
+//! Tests: the input of the components typed into with the window's own router; sizes measured against the style (the pictures of
+//! every type in every style: `draw_styles.rs`). Pattern: none (tests). They need a graphics adapter (software Vulkan on the runner).
 #![allow(clippy::pedantic)]
 
 #[path = "../../fs-components-widgets/tests/common/mod.rs"]
@@ -9,108 +9,10 @@ mod sample;
 
 use std::sync::Arc;
 
-use common::{Input, background, draw, has_fonts, ink, layout, serial, size_of};
-use fs_components_fields::{
-    FieldInput, KeysAsText, Kind, Look, Say, SuggestFromList, cell, compact, display,
-};
+use common::{Input, layout, serial, size_of};
+use fs_components_fields::{FieldInput, KeysAsText, Kind, Look, Say, SuggestFromList, cell};
 use fs_components_styles::StyleId;
 use sample::sample;
-
-/// A page in the ground colour of the look: a frontend paints the ground, the components do not.
-fn on_ground<I: blinc_layout::prelude::ElementBuilder + 'static>(
-    look: &Look,
-    w: f32,
-    h: f32,
-    ui: I,
-) -> impl blinc_layout::prelude::ElementBuilder + use<I> {
-    blinc_layout::div::div()
-        .w(w)
-        .h(h)
-        .bg(Look::color(look.palette().ground))
-        .child(ui)
-}
-
-#[test]
-fn every_component_draws_something_in_every_style() {
-    let _g = serial();
-    for id in StyleId::ALL {
-        for dark in [false, true] {
-            let look = Look::new(id, dark);
-            let tone = if dark { "dark" } else { "light" };
-            for kind in Kind::ALL {
-                let parts = sample(kind);
-                let say: Arc<dyn Say> = Arc::new(KeysAsText);
-                let file =
-                    |mode: &str| format!("{}-{tone}-{}-{mode}.png", id.name(), kind.field().key());
-                let input = FieldInput::new(kind, look, say)
-                    .value(&kind.field().join(&parts))
-                    .build();
-                let shots = [
-                    (
-                        "input",
-                        draw(
-                            on_ground(&look, 640.0, 140.0, input),
-                            640,
-                            140,
-                            &file("input"),
-                        ),
-                    ),
-                    (
-                        "display",
-                        draw(
-                            on_ground(
-                                &look,
-                                640.0,
-                                200.0,
-                                display(kind, &parts, &look, &KeysAsText),
-                            ),
-                            640,
-                            200,
-                            &file("display"),
-                        ),
-                    ),
-                    (
-                        "compact",
-                        draw(
-                            on_ground(&look, 640.0, 40.0, compact(kind, &parts, &look)),
-                            640,
-                            40,
-                            &file("compact"),
-                        ),
-                    ),
-                    (
-                        "cell",
-                        draw(
-                            on_ground(&look, 640.0, 80.0, cell(kind, &parts, &look, false)),
-                            640,
-                            80,
-                            &file("cell"),
-                        ),
-                    ),
-                ];
-                assert!(
-                    has_fonts(),
-                    "no system fonts: the pictures would have no text (install DejaVu or Noto)"
-                );
-                for (mode, img) in shots {
-                    let n = ink(&img, (0, 0, img.width(), img.height()), background(&img));
-                    // a yes/no value in a line or a cell is a check mark of one icon: a few strokes
-                    let least = if kind == Kind::Flag && matches!(mode, "cell" | "compact") {
-                        8
-                    } else {
-                        20
-                    };
-                    assert!(
-                        n > least,
-                        "{} dark={dark} {} {mode}: no ink ({n})",
-                        id.name(),
-                        kind.field().key()
-                    );
-                }
-            }
-        }
-    }
-}
 
 #[test]
 fn the_row_of_a_cell_has_the_height_of_the_style() {
