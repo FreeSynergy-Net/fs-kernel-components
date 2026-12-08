@@ -11,7 +11,7 @@ use fs_kernel_registry::Registry;
 use super::kinds::{ActorKindMark, Ai, KindKey, Unnamed, Unreadable};
 use crate::form_read::FormRow;
 use crate::form_view::DrawCtx;
-use crate::icon::Glyph;
+use crate::icon_named::IconName;
 
 /// The channel of `rows` and `single-record` that carries the kind of actor (0 or 1 value).
 pub const MARK: &str = "mark";
@@ -23,7 +23,7 @@ pub const TEXTS: &[Source] = language_files!("texts/en.mf2", "texts/de.mf2");
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Mark {
     word: String,
-    glyph: Glyph,
+    icon: IconName,
 }
 
 impl Mark {
@@ -35,8 +35,8 @@ impl Mark {
 
     /// The symbol.
     #[must_use]
-    pub fn glyph(&self) -> Glyph {
-        self.glyph
+    pub fn icon(&self) -> IconName {
+        self.icon
     }
 
     /// `name` and the word in one text, only for a control of the toolkit that takes nothing but a text.
@@ -54,7 +54,7 @@ impl Mark {
             Some(key) => ActorMarks::standard().mark(&key, ctx),
             None => Self {
                 word: Unreadable.own_word(&ctx.locale),
-                glyph: Unreadable.glyph(),
+                icon: Unreadable.icon(),
             },
         })
     }
@@ -118,7 +118,7 @@ impl ActorMarks {
             } else {
                 said
             },
-            glyph: kind.glyph(),
+            icon: kind.icon(),
         }
     }
 }

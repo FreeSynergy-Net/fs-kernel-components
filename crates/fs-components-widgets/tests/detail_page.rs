@@ -177,26 +177,25 @@ fn empty_values_are_not_drawn_and_a_further_value_is_a_card() {
     assert!(!has("p-field-0-0-2") && !has("p-field-0-1"));
 }
 
-fn marked(value: &str, locale: Locale) -> Vec<(String, fs_components_widgets::Glyph)> {
+fn marked(value: &str, locale: Locale) -> Vec<(String, &'static str)> {
     let mut i = input("single-record@1.2.0", &[]);
     i.rows[0] = i.rows[0].clone().with_values("mark", &[("kind", value)]);
     sheet(&i, &i.rows[0], &ctx(locale))
         .marks
         .iter()
-        .map(|m: &Mark| (m.word().to_owned(), m.glyph()))
+        .map(|m: &Mark| (m.word().to_owned(), m.icon().as_str()))
         .collect()
 }
 
 #[test]
 fn a_kind_key_in_the_channel_mark_marks_the_page() {
-    use fs_components_widgets::Glyph;
     assert_eq!(
         marked("core.ai", Locale::english()),
-        [("AI".to_owned(), Glyph::Computer)]
+        [("AI".to_owned(), "computer")]
     );
     assert_eq!(
         marked("core.ai", Locale::parse("de").unwrap()),
-        [("KI".to_owned(), Glyph::Computer)]
+        [("KI".to_owned(), "computer")]
     );
     assert_eq!(marked("", Locale::english()), []);
     assert_eq!(read(&input("single-record@1.2.0", &[])).marks, []);
@@ -204,17 +203,16 @@ fn a_kind_key_in_the_channel_mark_marks_the_page() {
 
 #[test]
 fn a_value_that_is_no_kind_key_is_still_marked_and_never_shown_as_it_is() {
-    use fs_components_widgets::Glyph;
     for value in ["AI", "ai", "core.AI", "core.ai ", "application"] {
         assert_eq!(
             marked(value, Locale::english()),
-            [("unknown kind".to_owned(), Glyph::Info)],
+            [("unknown kind".to_owned(), "dialog-information")],
             "{value}"
         );
     }
     assert_eq!(
         marked("AI", Locale::parse("de").unwrap()),
-        [("unbekannte Art".to_owned(), Glyph::Info)]
+        [("unbekannte Art".to_owned(), "dialog-information")]
     );
 }
 
@@ -222,7 +220,7 @@ fn a_value_that_is_no_kind_key_is_still_marked_and_never_shown_as_it_is() {
 fn a_kind_without_an_object_is_still_marked() {
     assert_eq!(
         marked("de.verein", Locale::english()),
-        [("de.verein".to_owned(), fs_components_widgets::Glyph::Info)]
+        [("de.verein".to_owned(), "dialog-information")]
     );
 }
 

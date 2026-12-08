@@ -79,3 +79,30 @@ pub fn icon_named_stroked(name: &str, px: f32, tone: Tone, least: Option<f32>) -
         least,
     ))
 }
+
+/// The name of an icon by the freedesktop Icon Naming Specification (`computer`): code carries the name, an icon set draws it.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub struct IconName(&'static str);
+
+impl IconName {
+    /// The icon called `name`.
+    #[must_use]
+    pub const fn new(name: &'static str) -> Self {
+        Self(name)
+    }
+
+    /// The name as the specification writes it.
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        self.0
+    }
+}
+
+/// Like [`icon_named_stroked`], but `None` when neither the chosen theme nor the built-in set knows the name: for a symbol beside a
+/// word, where no picture is better than the picture of an unknown file.
+#[must_use]
+pub fn known_icon_stroked(name: IconName, px: f32, tone: Tone, least: Option<f32>) -> Option<Div> {
+    let name = name.as_str();
+    let known = from_theme(name, px).is_some() || Glyph::from_icon_name(name).is_some();
+    known.then(|| icon_named_stroked(name, px, tone, least))
+}

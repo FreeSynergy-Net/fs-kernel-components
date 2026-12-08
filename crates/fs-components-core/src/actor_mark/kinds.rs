@@ -7,7 +7,7 @@ use fs_components_words::Locale;
 use fs_kernel_registry::Keyed;
 
 use super::TEXTS;
-use crate::icon::Glyph;
+use crate::icon_named::IconName;
 
 /// The key of a kind of actor as it arrives on the wire, `<package>.<name>` (`core.ai`). A text that is no key is no kind: no kind and
 /// no word is ever guessed from a free text (it is marked as [`Unreadable`]).
@@ -42,7 +42,7 @@ impl KindKey {
 /// Pattern: Strategy – how one kind of actor shows itself.
 pub trait ActorKindMark: Keyed + Send + Sync {
     /// The symbol of the kind.
-    fn glyph(&self) -> Glyph;
+    fn icon(&self) -> IconName;
 
     /// The words the component brings for the kind, used when the host has no sentence for it.
     fn own_word(&self, locale: &Locale) -> String;
@@ -59,8 +59,8 @@ impl Keyed for Ai {
 }
 
 impl ActorKindMark for Ai {
-    fn glyph(&self) -> Glyph {
-        Glyph::Computer
+    fn icon(&self) -> IconName {
+        IconName::new("computer")
     }
 
     fn own_word(&self, locale: &Locale) -> String {
@@ -78,8 +78,8 @@ impl Keyed for Unnamed<'_> {
 }
 
 impl ActorKindMark for Unnamed<'_> {
-    fn glyph(&self) -> Glyph {
-        Glyph::Info
+    fn icon(&self) -> IconName {
+        IconName::new("dialog-information")
     }
 
     fn own_word(&self, _locale: &Locale) -> String {
@@ -98,8 +98,8 @@ impl Keyed for Unreadable {
 }
 
 impl ActorKindMark for Unreadable {
-    fn glyph(&self) -> Glyph {
-        Glyph::Info
+    fn icon(&self) -> IconName {
+        IconName::new("dialog-information")
     }
 
     fn own_word(&self, locale: &Locale) -> String {

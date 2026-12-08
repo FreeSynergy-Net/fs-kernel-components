@@ -10,7 +10,6 @@ impl Glyph {
         match self {
             Glyph::Mail => "mail",
             Glyph::Phone => "phone",
-            Glyph::Computer => "computer",
             Glyph::Person => "person",
             Glyph::Place => "place",
             Glyph::Calendar => "calendar",
