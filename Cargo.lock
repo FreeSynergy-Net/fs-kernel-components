@@ -2160,6 +2160,7 @@ name = "fs-components-sound"
 version = "0.3.2"
 dependencies = [
  "fs-components-core",
+ "fs-components-styles",
  "rodio",
  "tempfile",
 ]

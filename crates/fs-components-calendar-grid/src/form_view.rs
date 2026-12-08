@@ -104,7 +104,7 @@ fn make(
         state,
         Arc::new(VecSource(items)),
         say,
-        Look::new(ctx.look.0, ctx.look.1),
+        Look::of(ctx.style, ctx.look.1),
     )
     .localised(&ctx.locale, Arc::clone(&ctx.dates))
     .events(Arc::new(WriteEvents::new(ctx)));
@@ -152,7 +152,7 @@ impl BlincMounted for MountedCalendar {
             root = root.child(notice.build());
             grid_height = (height - NOTICE_HEIGHT).max(0.0);
         }
-        let palette = *Look::new(held.ctx.look.0, held.ctx.look.1).palette();
+        let palette = *Look::of(held.ctx.style, held.ctx.look.1).palette();
         let faint = faint_count(&held.entries, &palette);
         let lines = colour_lines(&held.ctx.locale, held.unreadable, faint);
         if let Some(colours) = colour_notice(&lines) {
