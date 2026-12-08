@@ -12,6 +12,9 @@ fs-types.workspace = true
 fs-components-styles = { path = "../fs-components-styles", version = "0.6.2" }
 fs-components-words = { path = "../fs-components-words", version = "0.6.2" }
 fs-components-mf2 = { path = "../fs-components-mf2", version = "0.6.2" }
+# The component interfaces (CV-3): the decision standard (a state is told as a `Ruling`) and the one `TextKey`. All neutral, no toolkit.
+fs-components-commands = { path = "../fs-components-commands", version = "0.6.2" }
+fs-kernel-decision.workspace = true
 
 [dev-dependencies]
 # The kit row of `ViewName` (`check_name`).
