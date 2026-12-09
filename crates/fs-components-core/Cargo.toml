@@ -11,16 +11,16 @@ blinc_core.workspace = true
 blinc_layout.workspace = true
 blinc_cn.workspace = true
 blinc_theme.workspace = true
-fs-components-styles = { path = "../fs-components-styles", version = "0.6.2" }
-fs-components-words = { path = "../fs-components-words", version = "0.6.2" }
-fs-components-mf2 = { path = "../fs-components-mf2", version = "0.6.2" }
-fs-components-form = { path = "../fs-components-form", version = "0.6.2" }
+fs-components-styles = { path = "../fs-components-styles", version = "0.7.0" }
+fs-components-words = { path = "../fs-components-words", version = "0.7.0" }
+fs-components-mf2 = { path = "../fs-components-mf2", version = "0.7.0" }
+fs-components-form = { path = "../fs-components-form", version = "0.7.0" }
 fs-kernel-registry.workspace = true
 # `PlaceSpec`, `FormRef` for the flat family (CV-3b); neutral.
-fs-components-catalog = { path = "../fs-components-catalog", version = "0.6.2" }
+fs-components-catalog = { path = "../fs-components-catalog", version = "0.7.0" }
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp"] }
 freedesktop_entry_parser = { version = "2.0.1", default-features = false }
 
 [dev-dependencies]
-fs-components-styles = { path = "../fs-components-styles", version = "0.6.2", features = ["conformance"] }
+fs-components-styles = { path = "../fs-components-styles", version = "0.7.0", features = ["conformance"] }
 proptest = "1"

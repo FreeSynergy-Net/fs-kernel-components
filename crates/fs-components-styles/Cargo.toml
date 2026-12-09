@@ -20,9 +20,9 @@ dirs = "6"
 # The descriptors of the built-in styles (`themes/<name>/theme.toml`).
 toml = "0.8"
 # Display words of the stack notes go through `Words` (ADR 0057); std only.
-fs-components-words = { path = "../fs-components-words", version = "0.6.2" }
+fs-components-words = { path = "../fs-components-words", version = "0.7.0" }
 
 [dev-dependencies]
 # The surroundings the style texts are read in.
 fs-types = { workspace = true }
-fs-components-catalog = { path = "../fs-components-catalog", version = "0.6.2" }
+fs-components-catalog = { path = "../fs-components-catalog", version = "0.7.0" }
