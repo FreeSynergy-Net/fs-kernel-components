@@ -4,6 +4,11 @@ Version = tag.
 
 ## Unreleased
 
+## 0.6.3
+
+- **A day or time chosen in a picker is shown at once** (`when-input`): the field kept the old text until save, although the chosen value was already the one stored. New, additive: `FieldInput::put` puts parts into a field that is already drawn.
+- Written with AI help, Claude Sonnet 5.5.
+
 ## 0.6.2
 
 - **fs-components-core `Live`: a closed panel is dropped.** Blinc keeps the redraw closure of a live area for the whole process, so every view that held its context or records strongly kept each closed panel alive. `Live::view` and `Live::region` now give Blinc only a weak proxy; the returned element (and its nodes in the window) owns the view. No signature changes; every user of `Live` is fixed at once, and the weak handles of the `table` view are gone. Keep the returned element in the tree: one that is thrown away takes its view with it. Not covered: a node that Blinc patches in place with an element without handlers keeps the old view until the node goes; widgets that call Blinc's `stateful` themselves.

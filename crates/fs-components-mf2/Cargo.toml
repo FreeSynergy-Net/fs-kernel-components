@@ -15,7 +15,7 @@ default = ["compile"]
 compile = ["mf2/compile"]
 
 [dependencies]
-fs-components-words = { path = "../fs-components-words", version = "0.6.2", registry = "freesynergy" }
+fs-components-words = { path = "../fs-components-words", version = "0.6.3", registry = "freesynergy" }
 # `Language`, the tag of one single message.
 fs-types = { workspace = true }
 # The reader of packed catalogs and manifests (no writer) and the date table of a language (`with_server_data`, no axum).
