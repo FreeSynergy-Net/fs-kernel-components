@@ -4,6 +4,9 @@ Version = tag.
 
 ## Unreleased
 
+- **fs-settings: program rules can be "not known", additive.** `SettingsStore::known_rules() -> KnownRules` (`Known(ProgramRules)` or `NotKnown`; default: `Known(program_rules())`). Not known closes only the change a program makes for itself (`editable`, `writable`, `save_writable`, the old `save`): reason `settings.rules-not-known`, old code `rules-not-known`, texts de and en. Reading and the effective value do not change; the change for all programs stays. A store that wraps another MUST forward `known_rules`. Written with AI help, Claude Sonnet 5.5.
+- Auf Deutsch: Kann ein Speicher nicht sagen, ob Programme eine Einstellung ändern dürfen, wird die Änderung für nur dieses Programm nicht angeboten. Mit KI-Hilfe geschrieben, Claude Sonnet 5.5.
+
 ## 0.7.0
 
 **Breaking:** `FieldInfo` is `#[non_exhaustive]` with a new field: build it with `FieldInfo::new(name, block).labelled(label).referring(target)`, no struct literal.

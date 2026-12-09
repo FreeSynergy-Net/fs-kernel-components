@@ -42,6 +42,10 @@ impl SettingsStore for Counting {
     fn program_rules(&self) -> fs_settings::ProgramRules {
         self.inner.program_rules()
     }
+
+    fn known_rules(&self) -> fs_settings::KnownRules {
+        self.inner.known_rules()
+    }
     fn instance(&self) -> Instance {
         self.inner.instance()
     }

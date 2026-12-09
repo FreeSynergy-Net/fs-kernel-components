@@ -8,18 +8,20 @@ use fs_components_form::capability::{Done, Told};
 use fs_components_form::state::{Allowed, Aspect, HasState, Reason};
 use fs_kernel_decision::{ReasonCode, Reasons, Ruling, Why};
 use fs_settings::{
-    DOES_NOT_FIT, EntryRuling, GLOBAL_ONLY, LOCKED, NO_RIGHT, SHIPPED, SettingEntry, SettingWhy,
+    DOES_NOT_FIT, EntryRuling, GLOBAL_ONLY, LOCKED, NO_RIGHT, RULES_NOT_KNOWN, SHIPPED,
+    SettingEntry, SettingWhy,
 };
 use fs_types::contract_name::CheckedName;
 
 /// §3.1 as data: every reason of `fs-settings` and the aspect it stands on. A code not listed (a rule from outside the
 /// crate) closes the writing. The instance lock is a 403 on `Use`, so it draws `locked`.
-const ASPECTS: [(ReasonCode, Aspect); 5] = [
+const ASPECTS: [(ReasonCode, Aspect); 6] = [
     (LOCKED, Aspect::Use),
     (GLOBAL_ONLY, Aspect::Write),
     (NO_RIGHT, Aspect::Write),
     (SHIPPED, Aspect::Write),
     (DOES_NOT_FIT, Aspect::Value),
+    (RULES_NOT_KNOWN, Aspect::Write),
 ];
 
 fn aspect_of(why: &SettingWhy) -> Aspect {

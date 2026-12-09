@@ -55,6 +55,7 @@ mod files_index;
 #[cfg(feature = "xdg-files")]
 mod files_write;
 mod index_step;
+mod known_rules;
 mod layer;
 mod lock;
 mod log_id;
@@ -102,6 +103,7 @@ pub use declared_texts::SettingText;
 pub use files::XdgFiles;
 pub use fs_types::coded::Coded;
 pub use index_step::index_step_ok;
+pub use known_rules::KnownRules;
 pub use layer::{Layer, Scope, Target};
 pub use lock::{GrantedLockRights, Lock, LockGrant, LockRights, LockView, NoLockRights, lock_view};
 pub use memory::MemoryStore;
@@ -123,7 +125,8 @@ pub use scoped_view::{
     EntryRuling, InScope, ScopedGroup, ScopedView, SettingEntry, SettingsReader, Unasked,
 };
 pub use setting_why::{
-    DOES_NOT_FIT, GLOBAL_ONLY, LOCKED, NO_RIGHT, NoRight, REASON_CODES, SHIPPED, SettingWhy,
+    DOES_NOT_FIT, GLOBAL_ONLY, LOCKED, NO_RIGHT, NoRight, REASON_CODES, RULES_NOT_KNOWN, SHIPPED,
+    SettingWhy,
 };
 pub use settings::{Change, OnChange, Settings};
 pub use stack::{Problems, Stack};

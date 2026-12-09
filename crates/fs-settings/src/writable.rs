@@ -130,7 +130,7 @@ impl Surface<'_> {
         }
         // read FRESH from the store: a lock or a rule may be newer than the last refresh
         let instance = self.settings.store.instance();
-        let rules = self.settings.store.program_rules();
+        let rules = self.settings.store.known_rules();
         kept(LockHolds::new(&instance).decide(ask), key)
             .and_keeping(
                 kept(ProgramMayOverride::new(&rules, declared).decide(ask), key),
@@ -193,7 +193,7 @@ impl Settings {
     /// Takes over the name `save` when the old [`Settings::save`] is gone.
     ///
     /// # Errors
-    /// `no-right` for a token of another handle; `locked`; `global-only`; the store's `write-failed`/`no-folder`.
+    /// `no-right` for a token of another handle; `locked`; `global-only`; `rules-not-known`; the store's `write-failed`/`no-folder`.
     /// Nothing changed then.
     pub fn save_writable(&self, go: Writable) -> Result<Vec<Change>, Coded<SettingCode>> {
         let Writable {
@@ -212,7 +212,7 @@ impl Settings {
         if let Ruling::No(locked) = LockHolds::new(&self.store.instance()).decide(&ask) {
             return Err(locked.refusal(&key));
         }
-        let rules = self.store.program_rules();
+        let rules = self.store.known_rules();
         if let Ruling::No(global) = ProgramMayOverride::new(&rules, d).decide(&ask) {
             return Err(global.refusal(&key));
         }

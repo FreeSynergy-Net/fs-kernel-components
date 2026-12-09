@@ -76,6 +76,7 @@ fn every_row_of_the_table() {
     assert_eq!(held(Ruling::Yes(())), Vec::<&str>::new());
     assert_eq!(held(no("settings.locked")), ["locked"]);
     assert_eq!(held(no("settings.global-only")), ["readonly"]);
+    assert_eq!(held(no("settings.rules-not-known")), ["readonly"]);
     assert_eq!(held(no("settings.shipped")), ["readonly"]);
     assert_eq!(held(no("settings.does-not-fit")), ["invalid"]);
     assert_eq!(held(no("settings.some-new-rule")), ["readonly"]);

@@ -9,10 +9,10 @@ use fs_types::coded::Coded;
 use crate::codes::{SettingCode, keys};
 use crate::declare::Declaration;
 use crate::declared_kind::DeclaredKind;
+use crate::known_rules::{KeptBack, KnownRules};
 use crate::lock::Lock;
 use crate::names::SettingKey;
-use crate::program_rules::ProgramRules;
-use crate::setting_why::{DOES_NOT_FIT, FORBIDDEN, GLOBAL_ONLY, INVALID, LOCKED, Refusing};
+use crate::setting_why::{DOES_NOT_FIT, FORBIDDEN, INVALID, LOCKED, Refusing};
 use crate::store::Instance;
 use crate::writable::Settled;
 use crate::write_ask::{NewValue, WriteAsk};
@@ -70,14 +70,15 @@ impl Why for Locked {
 }
 
 /// Pattern: Specification – may programs change this key? Global scope: yes (the rule restricts only program writes).
-/// Program scope: the stricter of the declaration's floor and the person's rule. No = [`GlobalOnly`].
+/// Program scope: the stricter of the declaration's floor and the person's rule; rules that are not known are never a
+/// yes ([`KnownRules`]). No = [`GlobalOnly`].
 pub struct ProgramMayOverride<'a> {
-    rules: &'a ProgramRules,
+    rules: &'a KnownRules,
     declared: &'a Declaration,
 }
 
 impl<'a> ProgramMayOverride<'a> {
-    pub(crate) fn new(rules: &'a ProgramRules, declared: &'a Declaration) -> Self {
+    pub(crate) fn new(rules: &'a KnownRules, declared: &'a Declaration) -> Self {
         Self { rules, declared }
     }
 }
@@ -91,21 +92,26 @@ impl Decide<WriteAsk<'_>> for ProgramMayOverride<'_> {
         if given.key() != &self.declared.key {
             return Ruling::Nothing;
         }
-        if given.scope().program().is_none()
-            || self.rules.for_declaration(self.declared).lets_programs()
-        {
+        if given.scope().program().is_none() {
             return Ruling::Yes(());
         }
-        Ruling::No(GlobalOnly {
-            key: given.key().clone(),
-        })
+        match self.rules.for_programs(self.declared) {
+            Ok(()) => Ruling::Yes(()),
+            Err(why) => Ruling::No(GlobalOnly {
+                key: given.key().clone(),
+                why,
+            }),
+        }
     }
 }
 
-/// Pattern: Value Object – the reason: changed globally only; the key is what the "open in settings" action opens.
+/// Pattern: Value Object – the reason: here only the change for all programs is offered, because the key is changed
+/// globally only (`settings.global-only`) or the rules are not known (`settings.rules-not-known`). The key is what the
+/// "open in settings" action opens.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct GlobalOnly {
     key: SettingKey,
+    why: KeptBack,
 }
 
 impl GlobalOnly {
@@ -122,7 +128,7 @@ impl Why for GlobalOnly {
     }
 
     fn code(&self) -> ReasonCode {
-        GLOBAL_ONLY
+        self.why.code.clone()
     }
 }
 
@@ -221,7 +227,7 @@ impl Refusing for Locked {
 
 impl Refusing for GlobalOnly {
     fn refusal(&self, key: &SettingKey) -> Coded<SettingCode> {
-        Coded::new(SettingCode::GlobalOnly).with_text(keys::KEY, key.as_str())
+        Coded::new(self.why.old).with_text(keys::KEY, key.as_str())
     }
 }
 

@@ -85,6 +85,8 @@ pub enum SettingCode {
     BadZone,
     /// A program wanted to change a key that is changed globally only (parameter `key`).
     GlobalOnly,
+    /// A program wanted to change a key for itself while the person's program rules cannot be read (parameter `key`).
+    RulesNotKnown,
 }
 
 impl ErrorCode for SettingCode {
@@ -125,6 +127,7 @@ impl ErrorCode for SettingCode {
         Self::CatalogClash,
         Self::BadZone,
         Self::GlobalOnly,
+        Self::RulesNotKnown,
     ];
 
     fn as_str(self) -> &'static str {
@@ -164,6 +167,7 @@ impl ErrorCode for SettingCode {
             Self::CatalogClash => "catalog-clash",
             Self::BadZone => "bad-zone",
             Self::GlobalOnly => "global-only",
+            Self::RulesNotKnown => "rules-not-known",
         }
     }
 }

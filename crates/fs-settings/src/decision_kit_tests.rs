@@ -17,6 +17,7 @@ use fs_types::value_kind::Written;
 use crate::codes::SettingCode;
 use crate::declare::{Catalog, Declaration};
 use crate::declared_kind::DeclaredKind;
+use crate::known_rules::KnownRules;
 use crate::lock::Lock;
 use crate::names::{GroupId, SettingKey};
 use crate::preset_rule::{PresetAsk, Shipped, ShippedReadOnly, SubjectKey};
@@ -141,7 +142,9 @@ async fn lock_holds() {
 #[tokio::test]
 async fn program_may_override() {
     let week = key("program.demo.week-start");
-    let rules = leak(ProgramRules::default().with(week.clone(), ProgramRule::GlobalOnly));
+    let rules = leak(KnownRules::Known(
+        ProgramRules::default().with(week.clone(), ProgramRule::GlobalOnly),
+    ));
     let rule = ProgramMayOverride::new(rules, declared(week));
     let cases = vec![
         case(
@@ -162,6 +165,47 @@ async fn program_may_override() {
     };
     let report = run(&ReadySuite, &mut bench, &options).await;
     assert!(report.is_conformant(), "{:?}", report.failures);
+}
+
+/// Rules that are not known: global yes, the program change no, with its own code.
+#[tokio::test]
+async fn program_may_override_not_known() {
+    let week = key("program.demo.week-start");
+    let rule = ProgramMayOverride::new(leak(KnownRules::NotKnown), declared(week));
+    let cases = vec![
+        case(
+            WriteAsk::state(week, leak(WriteScope::Global)),
+            Ruling::Yes(()),
+        ),
+        answered(&rule, WriteAsk::state(week, own())),
+    ];
+    let Ruling::No(no) = &cases[1].promised else {
+        panic!("not knowing is never a yes");
+    };
+    assert_eq!(no.code().as_str(), "settings.rules-not-known");
+    let mut bench = Bench {
+        rule: Ready(rule),
+        cases,
+        unreadable: Some(WriteAsk::state(key("program.demo.other"), own())),
+    };
+    let options = Options {
+        skip: vec![NOT_YET],
+        ..Options::default()
+    };
+    let report = run(&ReadySuite, &mut bench, &options).await;
+    assert!(report.is_conformant(), "{:?}", report.failures);
+}
+
+/// A floor is known without the store: it is named as what it is, also while the rules are not known.
+#[test]
+fn the_floor_holds_while_rules_are_not_known() {
+    let week = key("program.demo.week-start");
+    let floored = leak(declared(week).clone().global_by_nature());
+    let rule = ProgramMayOverride::new(leak(KnownRules::NotKnown), floored);
+    let Ruling::No(no) = rule.decide(&WriteAsk::state(week, own())) else {
+        panic!("a floor is a no");
+    };
+    assert_eq!(no.code().as_str(), "settings.global-only");
 }
 
 #[tokio::test]

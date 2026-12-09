@@ -29,6 +29,7 @@
     {"type": "fs:Text", "id": "settings.global-only", "summary": "Why a program cannot change a setting", "contentMap": {"en": "Can only be changed for all programs.", "de": "Lässt sich nur für alle Programme ändern."}},
     {"type": "fs:Text", "id": "settings.shipped", "summary": "Why a shipped preset cannot be changed", "contentMap": {"en": "Shipped with the program. Copy it to change it.", "de": "Mitgeliefert. Zum Ändern kopieren."}},
     {"type": "fs:Text", "id": "settings.no-right", "summary": "Why this view cannot change a setting", "contentMap": {"en": "You cannot change this here.", "de": "Das kannst du hier nicht ändern."}},
-    {"type": "fs:Text", "id": "settings.does-not-fit", "summary": "Why a typed value is refused", "contentMap": {"en": "This value does not fit.", "de": "Dieser Wert passt nicht."}}
+    {"type": "fs:Text", "id": "settings.does-not-fit", "summary": "Why a typed value is refused", "contentMap": {"en": "This value does not fit.", "de": "Dieser Wert passt nicht."}},
+    {"type": "fs:Text", "id": "settings.rules-not-known", "summary": "Why a program change is not offered: the program rules cannot be read", "contentMap": {"en": "Cannot be changed for this program right now: it is not known whether programs may.", "de": "Gerade nicht für dieses Programm änderbar: Es ist nicht bekannt, ob Programme das dürfen."}}
   ]
 }

@@ -21,7 +21,7 @@ impl Surface<'_> {
     ///
     /// # Errors
     /// `not-declared` (also: human-only and a bot); `no-right` (every bot, run and claimed actor); `locked`;
-    /// `global-only`; the kind's own code when `value` does not fit; the store's codes. Nothing changed then.
+    /// `global-only`; `rules-not-known`; the kind's own code when `value` does not fit; the store's codes. Nothing changed then.
     pub fn save(
         &self,
         key: &SettingKey,

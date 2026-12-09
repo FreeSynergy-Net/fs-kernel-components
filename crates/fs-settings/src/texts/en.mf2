@@ -40,3 +40,4 @@ setting-error-export-failed = The export to {$file} failed ({$kind}).
 setting-error-catalog-invalid = The settings file {$file} does not fit ({$cause}).
 setting-error-catalog-clash = The setting {$key} is declared by two packages: {$first} and {$second}. Nothing was taken over.
 setting-error-global-only = {$key} can only be changed for all programs.
+setting-error-rules-not-known = {$key} cannot be changed for this program right now: it is not known whether programs may change it.

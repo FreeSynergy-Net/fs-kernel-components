@@ -27,6 +27,7 @@ reason_codes!(
     NO_RIGHT = "settings.no-right",
     SHIPPED = "settings.shipped",
     DOES_NOT_FIT = "settings.does-not-fit",
+    RULES_NOT_KNOWN = "settings.rules-not-known",
 );
 
 /// Pattern: Value Object – a problem kind of fs-settings as data: its key and its status.
@@ -47,7 +48,7 @@ impl ProblemKind for SettingProblem {
     }
 }
 
-/// 403: `Locked`, `GlobalOnly`, `NoRight`, `Shipped`.
+/// 403: `Locked`, `GlobalOnly` (both its codes), `NoRight`, `Shipped`.
 pub(crate) static FORBIDDEN: SettingProblem = SettingProblem {
     key: "forbidden",
     status: Status::fixed(403),
