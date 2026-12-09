@@ -71,6 +71,7 @@ mod profile_name;
 mod profiles;
 mod program_rules;
 mod resolve;
+mod scoped_view;
 mod setting_kinds;
 mod setting_why;
 mod settings;
@@ -118,6 +119,9 @@ pub use profiles::{
 };
 pub use program_rules::{ProgramRule, ProgramRules};
 pub use resolve::{Effective, Sources, resolve};
+pub use scoped_view::{
+    EntryRuling, InScope, ScopedGroup, ScopedView, SettingEntry, SettingsReader, Unasked,
+};
 pub use setting_why::{NoRight, SettingWhy};
 pub use settings::{Change, OnChange, Settings};
 pub use stack::{Problems, Stack};
