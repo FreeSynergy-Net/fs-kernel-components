@@ -102,7 +102,13 @@ pub mod trigger {
     pub const ALL: [&str; 5] = [ACTIVATE, MENU, DROP, QUICK_ADD, CREATE];
 }
 
-/// The argument words of the command slots, as the contract's `args` write them.
+/// The channel words a base state struct sends on ([`FormWrite::send`]).
+pub mod channel {
+    /// A value was changed.
+    pub const CHANGE: &str = "change";
+}
+
+/// The argument words of the command slots, as the contract's `args` write them, and of the channel [`channel::CHANGE`].
 pub mod arg {
     /// The column (group) an entry goes into.
     pub const COLUMN: &str = "column";
@@ -110,6 +116,8 @@ pub mod arg {
     pub const LANE: &str = "lane";
     /// The entry it goes before.
     pub const BEFORE: &str = "before";
+    /// The changed value as a whole (a changed part goes by the name of the part).
+    pub const VALUE: &str = "value";
 }
 
 /// What the reader did: the trigger word and, at the slot `menu`, the entry of the context menu. A parameter object, so the entry
