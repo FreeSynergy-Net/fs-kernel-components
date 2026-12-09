@@ -1,11 +1,25 @@
 //! What the input does with its parts: read them, put one in, move the keyboard, and the work after a change.
 //!
-//! Pattern: none — the methods of `Inner` (the state of `FieldInput`), kept apart so `input.rs` stays the builder.
+//! Pattern: none — the methods of `Inner` (the state of `FieldInput`) and `FieldInput::put`, kept apart so `input.rs` stays the
+//! builder.
 
 use std::sync::atomic::Ordering;
 
-use super::input::Inner;
+use super::input::{FieldInput, Inner};
 use crate::field::Entry;
+
+impl FieldInput {
+    /// Put these parts into a field that is already drawn (a picker chose them): the text of each part and what stands under
+    /// the fields are drawn again. `on_change` is not called: the caller knows what it put in.
+    pub fn put(&self, parts: &[String]) {
+        // writes also what no element is bound to yet (the field has not been drawn)
+        let _ = self.clone().typed(parts.to_vec());
+        for (j, part) in parts.iter().enumerate().take(self.inner.count()) {
+            self.inner.set_part(j, part);
+        }
+        self.inner.live.refresh_now();
+    }
+}
 
 impl Inner {
     /// How many parts the input has.

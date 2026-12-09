@@ -84,7 +84,7 @@ impl Target {
     fn write(&self, edit: impl FnOnce(&[String]) -> Vec<String>) {
         if let Some(field) = self.field.get() {
             let parts = edit(&field.parts());
-            let _ = field.clone().typed(parts);
+            field.put(&parts);
             (self.changed)();
         }
     }

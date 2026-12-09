@@ -60,7 +60,7 @@ pub(super) struct Inner {
 /// text; call [`FieldInput::build`] for the element each time the form is drawn.
 #[derive(Clone)]
 pub struct FieldInput {
-    inner: Arc<Inner>,
+    pub(super) inner: Arc<Inner>,
 }
 
 impl FieldInput {
