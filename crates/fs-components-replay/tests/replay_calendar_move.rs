@@ -12,6 +12,7 @@ use blinc_recorder::Headless;
 use blinc_theme::ColorScheme;
 use fs_components_calendar_grid::Day;
 use fs_components_calendar_grid::form_view::View;
+use fs_components_core::clock::FixedClock;
 use fs_components_core::form_read::{FormInput, FormRow};
 use fs_components_core::form_view::PlaceInfo;
 use fs_components_core::form_view::prelude::*;
@@ -25,6 +26,10 @@ use fs_components_words::Locale;
 
 const W: f32 = 1000.0;
 const H: f32 = 800.0;
+
+/// 2026-12-08 09:00 UTC. The week view opens at the earliest of the working day, its first item and NOW: on the wall clock the axis
+/// starts elsewhere around midnight and the carried item is not where the pointer goes.
+const NOW: i64 = 1_796_720_400;
 
 /// Blinc keeps theme and reactive state in process-wide singletons: one surface at a time.
 static ONE: Mutex<()> = Mutex::new(());
@@ -124,7 +129,8 @@ fn block(view: &str, bound: bool) -> Option<(Arc<Port>, Headless)> {
         Locale::english(),
         port.clone(),
         Arc::new(input),
-    );
+    )
+    .with_clock(Arc::new(FixedClock::new(NOW)));
     let mounted = View.mount_on(&input(), ctx, Day::new(2026, 12, 8).unwrap());
     fs_components_widgets::live::set_min_gap_ms(0);
     let mut ui = Headless::new(W as u32, H as u32).ok()?;
