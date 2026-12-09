@@ -8,15 +8,12 @@ use std::sync::{Arc, Mutex};
 
 use fs_types::TypeProblem;
 use fs_types::contract_name::CheckedName;
-use fs_types::value_kind::{PartName, ValueKind, Written};
+use fs_types::value_kind::{Canonical, PartName, ValueKind, Written};
 
 use super::{Done, Told, done, lock};
 use crate::component::{ItemKey, ViewState};
-use crate::form_write::{FormWrite, WriteArg, WriteValue};
+use crate::form_write::{FormWrite, WriteArg, WriteValue, arg, channel};
 use crate::state::{HasState, Reason};
-
-/// The channel of a changed value.
-const CHANGE: &str = "change";
 
 /// Pattern: Value Object – which value of the component a draft is about.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Hash)]
@@ -72,7 +69,11 @@ impl Draft {
 
     /// Why what is kept is not a value of its kind.
     pub fn problem(&self, at: &DraftAt) -> Option<TypeProblem> {
-        let typed = self.kept(at)?;
+        self.checked(at, &self.kept(at)?).err()
+    }
+
+    /// The canonical text of `typed` at `at`, as the kind says it.
+    fn checked(&self, at: &DraftAt, typed: &Written) -> Result<Canonical, TypeProblem> {
         match &at.part {
             // a part of a whole checks itself; a part the kind does not have is no leaf of it
             Some(name) => self
@@ -80,12 +81,13 @@ impl Draft {
                 .parts()
                 .iter()
                 .find(|part| part.name() == name)
-                .map_or(Some(TypeProblem::NotALeaf), |part| part.check(&typed).err()),
-            None => self.kind.check(&typed).err(),
+                .ok_or(TypeProblem::NotALeaf)?
+                .check(typed),
+            None => self.kind.check(typed),
         }
     }
 
-    /// Write it.
+    /// Write it, as the canonical text of its kind.
     pub fn commit(&self, at: &DraftAt) -> Told {
         let Some(typed) = self.kept(at) else {
             return Told::Nothing;
@@ -93,21 +95,25 @@ impl Draft {
         // emptied = the value goes (`WriteValue::Clear`); whether it may is the module's say
         let value = if typed.as_str().is_empty() {
             WriteValue::Clear
-        } else if self.problem(at).is_some() {
-            return Told::No(Reason::refused(409, "invalid-value"));
         } else {
-            WriteValue::Text(typed.as_str().to_owned())
+            let Ok(canonical) = self.checked(at, &typed) else {
+                return Told::No(Reason::refused(409, "invalid-value"));
+            };
+            WriteValue::Text(canonical.as_str().to_owned())
         };
-        let arg = WriteArg {
+        let changed = WriteArg {
             name: at
                 .part
                 .as_ref()
-                .map_or("value", |part| part.as_str())
+                .map_or(arg::VALUE, |part| part.as_str())
                 .to_owned(),
             value,
         };
         let record = at.item.as_ref().map(ItemKey::as_text);
-        match self.sink.send(CHANGE, record.as_deref(), &[arg]) {
+        match self
+            .sink
+            .send(channel::CHANGE, record.as_deref(), &[changed])
+        {
             // accepted: the draft goes, the host reads the value again
             Ok(_) => self.discard(at),
             Err(refused) => Told::No(Reason::of_write(&refused)),
