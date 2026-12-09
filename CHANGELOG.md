@@ -4,6 +4,9 @@ Version = tag.
 
 ## Unreleased
 
+- **The settings view on the new shape (SN-8), additive:** `ScopedView::of(&InScope::new(&surface, &scope), owner, key)` gives entries that name their value kind (`SettingEntry::kind`, for the component registry) and carry the write ruling of that scope (`EntryRuling`); `fs-components-app::TellStates` tells it to an element (`HasState`): lock = `locked`, global only, shipped and no right = `readonly`, a value that does not fit = `invalid`, nobody had a say = `hidden`. Five text objects `settings.*` name the reasons. `SettingsView` is now an adapter over it; `EntryView` and `EntryKind` are deprecated.
+- Written with AI help, Claude Sonnet 5.5.
+
 ## 0.7.0
 
 **Breaking:** `FieldInfo` is `#[non_exhaustive]` with a new field: build it with `FieldInfo::new(name, block).labelled(label).referring(target)`, no struct literal.
