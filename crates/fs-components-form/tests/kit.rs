@@ -371,6 +371,28 @@ fn a_draft_is_not_written_while_a_state_forbids_it() {
     assert_eq!(sink.0.lock().expect("lock").len(), 1);
 }
 
+#[test]
+fn what_is_written_is_the_canonical_text_of_the_kind() {
+    let sink = Arc::new(Taken::default());
+    let mut handle = all(sink.clone(), Arc::default(), Arc::default());
+    let number = BasicKind::of(BasicType::Integer).expect("integer");
+    handle.draft = Draft::new(Arc::new(Leaf(number)), sink.clone());
+    allow(&handle);
+    let at = DraftAt::default();
+    let typed = Written::new("+007");
+    let canonical = number.check(&typed).expect("a number");
+    assert_ne!(canonical.as_str(), typed.as_str());
+    let _ = handle.type_in(&at, &typed);
+    assert_eq!(handle.commit(&at), Told::Yes(Done::Changed));
+    assert_eq!(
+        sink.0.lock().expect("lock").as_slice(),
+        [(
+            "change".to_owned(),
+            vec![WriteArg::text("value", canonical.as_str())]
+        )]
+    );
+}
+
 /// Refuses the column `done`, and remembers what it was asked and told.
 #[derive(Default)]
 struct NotDone(Mutex<Vec<Vec<WriteArg>>>);
