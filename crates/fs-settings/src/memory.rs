@@ -13,6 +13,7 @@ use crate::admin::InstanceLogEntry;
 use crate::codes::SettingCode;
 use crate::declare::Place;
 use crate::index_step::index_step_ok;
+use crate::known_rules::KnownRules;
 use crate::layer::Scope;
 use crate::lock::refuse_locked;
 use crate::names::SettingKey;
@@ -121,6 +122,10 @@ impl SettingsStore for MemoryStore {
 
     fn program_rules(&self) -> ProgramRules {
         self.with(|i| i.program_rules.clone())
+    }
+
+    fn known_rules(&self) -> KnownRules {
+        KnownRules::Known(self.program_rules())
     }
 
     fn instance(&self) -> Instance {

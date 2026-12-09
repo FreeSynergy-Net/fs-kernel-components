@@ -26,6 +26,7 @@ use fs_types::coded::Coded;
 
 use crate::codes::{SettingCode, keys};
 use crate::declare::Place;
+use crate::known_rules::KnownRules;
 use crate::layer::Scope;
 use crate::lock::Lock;
 use crate::names::{ProgramName, SettingKey};
@@ -184,6 +185,10 @@ impl SettingsStore for XdgFiles {
     // the old file store keeps no program rules
     fn program_rules(&self) -> ProgramRules {
         ProgramRules::default()
+    }
+
+    fn known_rules(&self) -> KnownRules {
+        KnownRules::Known(self.program_rules())
     }
 
     fn stamp(&self) -> Stamp {

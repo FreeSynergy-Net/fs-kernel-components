@@ -29,7 +29,7 @@ impl Mutant<StoreBench> for StoreBenchMutant {
     }
 }
 
-/// The twelve mutants, one per rule (ids `store-bench.<name>`).
+/// The thirteen mutants, one per rule (ids `store-bench.<name>`).
 #[must_use]
 pub fn store_bench_mutants() -> Vec<Box<dyn Mutant<StoreBench>>> {
     use StoreFault as F;
@@ -90,6 +90,11 @@ pub fn store_bench_mutants() -> Vec<Box<dyn Mutant<StoreBench>>> {
             "store-bench.reason-unchecked",
             F::ReasonUnchecked,
             "instance-unlock-reason",
+        ),
+        m(
+            "store-bench.rules-claimed",
+            F::RulesClaimed,
+            "store-rules-known",
         ),
     ];
     all.into_iter()

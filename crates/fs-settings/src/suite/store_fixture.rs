@@ -16,4 +16,16 @@ pub trait StoreFixture {
     /// defaults. `false` = this provider cannot (a client over a socket): the rule `store-health-said` is then skipped,
     /// listed, never passed.
     fn break_store(&mut self, store: &dyn InstanceStore) -> bool;
+
+    /// Whether a fresh store of this provider can say the program rules. A client that does not read them yet says
+    /// `false`: its stores must then answer "not known".
+    fn knows_rules(&self) -> bool {
+        true
+    }
+
+    /// Makes the storage under `store` unable to say the program rules (a service that stops answering them). `false`
+    /// (the default) = this provider cannot: the rule `store-rules-known` is then skipped, listed, never passed.
+    fn silence_rules(&mut self, _store: &dyn InstanceStore) -> bool {
+        false
+    }
 }

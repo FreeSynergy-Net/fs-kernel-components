@@ -74,14 +74,11 @@ pub trait SettingsStore: Send + Sync {
     fn program_rules(&self) -> ProgramRules;
 
     /// The same answers as far as this store knows them; every "may a program change it" asks THIS one, reading asks
-    /// [`Self::program_rules`]. A store that cannot know them answers [`KnownRules::NotKnown`] here and the empty set
-    /// there (values stay as [`Self::profile`] gives them), and moves [`Self::stamp`] when that changes.
-    ///
-    /// The default is for stores that always know. A wrapper MUST forward this method: with the default it would turn
-    /// the inner store's "not known" into "the person said nothing". The compiler does not catch that.
-    fn known_rules(&self) -> KnownRules {
-        KnownRules::Known(self.program_rules())
-    }
+    /// [`Self::program_rules`]. A store that keeps the rules answers `KnownRules::Known(self.program_rules())`; one
+    /// that cannot know them answers [`KnownRules::NotKnown`] here and the empty set there (values stay as
+    /// [`Self::profile`] gives them), and moves [`Self::stamp`] when that changes; a wrapper forwards it. No default on
+    /// purpose, as for [`Self::program_rules`]: a forgotten forward must not compile.
+    fn known_rules(&self) -> KnownRules;
 
     /// The values of `scope` at `place` in the profile with id `profile` (0 = base; a named profile's id from the
     /// index, never reused, so a deleted profile's values in other programs' files never come back).

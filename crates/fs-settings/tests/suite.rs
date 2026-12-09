@@ -129,10 +129,10 @@ mod with_suite {
     /// K26 (suite part).
     #[test]
     fn k26_suite_codes() {
-        assert_eq!(SuiteCode::ALL.len(), 16);
+        assert_eq!(SuiteCode::ALL.len(), 17);
         let names: std::collections::HashSet<_> =
             SuiteCode::ALL.iter().map(|c| c.as_str()).collect();
-        assert_eq!(names.len(), 16);
+        assert_eq!(names.len(), 17);
         for c in SuiteCode::ALL {
             assert_eq!(message_key(*c), format!("settings-suite-{}", c.as_str()));
         }

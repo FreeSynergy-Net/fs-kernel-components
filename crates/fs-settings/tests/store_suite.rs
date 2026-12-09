@@ -1,4 +1,4 @@
-//! KB7: the suite `store` on the store bench: 12 rules conformant; every one of the 12 bench mutants is caught by its rule.
+//! KB7: the suite `store` on the store bench: 13 rules conformant; every one of the 13 bench mutants is caught by its rule.
 #![cfg(feature = "conformance")]
 
 use fs_conformance::{Need, Options, Report, RuleId, Suite, prove, run};
@@ -16,17 +16,17 @@ async fn kb7_store_bench_is_conformant() {
     let mut b = StoreBench::new();
     let r = run(&StoreSuite, &mut b, &Options::default()).await;
     assert!(r.is_conformant(), "{:?}", r.failures);
-    assert_eq!((r.checked, r.skipped.len()), (12, 0));
+    assert_eq!((r.checked, r.skipped.len()), (13, 0));
 }
 
 #[tokio::test]
-async fn kb7_prove_catches_all_twelve() {
+async fn kb7_prove_catches_all_thirteen() {
     let fresh = || Box::new(StoreBench::new());
     let mutants = store_bench_mutants();
-    assert_eq!(mutants.len(), 12);
+    assert_eq!(mutants.len(), 13);
     let r = prove(&StoreSuite, &fresh, &mutants, &Options::default()).await;
     assert!(r.is_proven(), "{:?}", r.failures);
-    assert_eq!(r.caught.len(), 12);
+    assert_eq!(r.caught.len(), 13);
 }
 
 /// Evidence per mutant: each one turns red exactly the rule it names (printed with `--nocapture`).
@@ -53,7 +53,7 @@ async fn kb7_each_mutant_is_red() {
     }
 }
 
-/// A provider that cannot break its storage skips the health rule (listed, never passed).
+/// A provider that cannot break its storage skips the health rule and, without a way to silence it, the rules row (listed, never passed).
 struct NoBreak(StoreBench);
 
 impl StoreFixture for NoBreak {
@@ -76,11 +76,37 @@ async fn kb7_health_rule_is_skipped_not_passed() {
     let r = run(&StoreSuite, &mut f, &o).await;
     assert!(r.is_conformant(), "{:?}", r.failures);
     assert_eq!(r.checked, 11);
-    assert_eq!(r.skipped.len(), 1);
+    assert_eq!(r.skipped.len(), 2);
+    assert_eq!(r.skipped[1].rule, RuleId::new("store-rules-known"));
+    assert_eq!(r.skipped[1].need, Need::new("fixture.silence-rules"));
     assert_eq!(r.skipped[0].rule, RuleId::new("store-health-said"));
     assert_eq!(r.skipped[0].need, Need::new("fixture.break-store"));
     // strict: the missing capability is a failure
     let strict = run(&StoreSuite, &mut f, &Options::default()).await;
     assert!(!strict.is_conformant());
     let _: &dyn Suite<NoBreak> = &StoreSuite;
+}
+
+/// A client that does not read the rules: its stores must say "not known"; one that claims to know them is red.
+struct NotReading(StoreBench);
+
+impl StoreFixture for NotReading {
+    fn fresh(&mut self) -> std::sync::Arc<dyn fs_settings::InstanceStore> {
+        self.0.fresh()
+    }
+
+    fn break_store(&mut self, store: &dyn fs_settings::InstanceStore) -> bool {
+        self.0.break_store(store)
+    }
+
+    fn knows_rules(&self) -> bool {
+        false
+    }
+}
+
+#[tokio::test]
+async fn kb7_a_store_that_cannot_know_must_not_claim_it() {
+    let mut f = NotReading(StoreBench::new());
+    let r = run(&StoreSuite, &mut f, &Options::default()).await;
+    assert_eq!(rules_of(&r), ["store-rules-known"]);
 }

@@ -47,6 +47,8 @@ pub enum StoreFault {
     LogDup,
     /// Unlocking without a reason goes through.
     ReasonUnchecked,
+    /// A silent storage is answered as "known": the inner "not known" is dropped.
+    RulesClaimed,
 }
 
 /// The store of the bench: a memory store plus the switch.
@@ -55,6 +57,7 @@ pub struct BenchStore {
     inner: MemoryStore,
     fault: Option<StoreFault>,
     broken: Arc<AtomicBool>,
+    silent: Arc<AtomicBool>,
     ticks: Arc<AtomicU64>,
 }
 
@@ -72,6 +75,7 @@ impl BenchStore {
             inner,
             fault,
             broken: Arc::new(AtomicBool::new(false)),
+            silent: Arc::new(AtomicBool::new(false)),
             ticks: Arc::new(AtomicU64::new(0)),
         }
     }
@@ -111,6 +115,9 @@ impl SettingsStore for BenchStore {
     }
 
     fn known_rules(&self) -> crate::KnownRules {
+        if self.silent.load(Ordering::SeqCst) && !self.is(StoreFault::RulesClaimed) {
+            return crate::KnownRules::NotKnown;
+        }
         self.inner.known_rules()
     }
 
@@ -237,6 +244,16 @@ impl StoreFixture for StoreBench {
         match &*self.last.lock().unwrap_or_else(PoisonError::into_inner) {
             Some(s) => {
                 s.broken.store(true, Ordering::SeqCst);
+                true
+            }
+            None => false,
+        }
+    }
+
+    fn silence_rules(&mut self, _store: &dyn InstanceStore) -> bool {
+        match &*self.last.lock().unwrap_or_else(PoisonError::into_inner) {
+            Some(s) => {
+                s.silent.store(true, Ordering::SeqCst);
                 true
             }
             None => false,

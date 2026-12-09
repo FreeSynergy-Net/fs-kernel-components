@@ -6,7 +6,7 @@
 //! choice, the named profiles. Fixture: [`SettingsFixture`]; standard: [`Bench`] (two programs `demo` and `other` over one memory store, a
 //! fault switch per mutant). Every rule is named by at least one mutant of [`bench_mutants`] (`fs_conformance::prove`).
 //!
-//! A second suite, `store` ([`StoreSuite`], 12 rules, fixture [`StoreFixture`], provider [`StoreBench`], 12 mutants), checks what
+//! A second suite, `store` ([`StoreSuite`], 13 rules, fixture [`StoreFixture`], provider [`StoreBench`], 13 mutants), checks what
 //! every settings store keeps, wherever it lives (memory, behind a socket, in a database).
 //!
 //! A third suite, `profile-records` ([`ProfileRecordsSuite`], 10 rules, fixture [`ProfileRecordsFixture`], provider
@@ -44,6 +44,7 @@ mod store_health;
 mod store_mutants;
 mod store_rules;
 mod store_rules_index;
+mod store_rules_known;
 mod store_rules_lock;
 
 pub use bench::{Bench, BenchMutation};

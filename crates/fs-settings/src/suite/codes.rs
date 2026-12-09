@@ -42,6 +42,8 @@ pub enum SuiteCode {
     LogWrong,
     /// The profile index was kept half, or an id was issued again (parameter `step`).
     IndexWrong,
+    /// A store says the wrong thing about knowing the program rules (parameter `step`).
+    RulesClaimed,
 }
 
 impl ErrorCode for SuiteCode {
@@ -63,6 +65,7 @@ impl ErrorCode for SuiteCode {
         Self::HealthSilent,
         Self::LogWrong,
         Self::IndexWrong,
+        Self::RulesClaimed,
     ];
 
     fn as_str(self) -> &'static str {
@@ -83,6 +86,7 @@ impl ErrorCode for SuiteCode {
             Self::HealthSilent => "health-silent",
             Self::LogWrong => "log-wrong",
             Self::IndexWrong => "index-wrong",
+            Self::RulesClaimed => "rules-claimed",
         }
     }
 }

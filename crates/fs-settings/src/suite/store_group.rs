@@ -1,4 +1,4 @@
-//! The suite `store`: its id and its twelve rules in order.
+//! The suite `store`: its id and its thirteen rules in order.
 //!
 //! Pattern: Abstract factory (makes the rules).
 
@@ -31,6 +31,7 @@ impl<F: super::StoreFixture + ?Sized> Suite<F> for StoreSuite {
             Box::new(super::store_health::HealthSaid),
             Box::new(l::LogAppend),
             Box::new(l::UnlockReason),
+            Box::new(super::store_rules_known::RulesKnown),
         ]
     }
 }
