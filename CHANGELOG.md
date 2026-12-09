@@ -12,6 +12,8 @@ Version = tag.
 - Written with AI help, Claude Opus 5.5 and Claude Sonnet 5.5.
 - **fs-components-form `FieldInfo::target` (cut install from offer, IO-2):** `Option<TargetType>`, the type a reference field points to; `TargetType` is the one of `fs-interfaces`, re-exported by `form_read`. New dependency of the crate: `fs-interfaces` (needs 0.6.2). No block reads it yet. Written with AI help, Claude Sonnet 5.5.
 - Auf Deutsch: Ein Verweisfeld kann jetzt sagen, auf welche Art es zeigt. Noch zeigt das kein Bildschirm. Mit KI-Hilfe geschrieben, Claude Sonnet 5.5.
+- **The settings view on the new shape (SN-8), additive:** `ScopedView::of(&InScope::new(&surface, &scope), owner, key)` gives entries that name their value kind (`SettingEntry::kind`, for the component registry) and carry the write ruling of that scope (`EntryRuling`); `fs-components-app::TellStates` tells it to an element (`HasState`): lock = `locked`, global only, shipped and no right = `readonly`, a value that does not fit = `invalid`, nobody had a say = `hidden`. Five text objects `settings.*` name the reasons. `SettingsView` is now an adapter over it; `EntryView` and `EntryKind` are deprecated.
+- Written with AI help, Claude Sonnet 5.5.
 
 ## 0.6.3
 

@@ -1,5 +1,8 @@
 //! `app.settings` is answered with data: groups, entries, defaults; empty is valid, an unknown key gives an empty list.
 
+// the old shape stays answered until its callers moved
+#![allow(deprecated)]
+
 use fs_settings::{CatalogFile, ChoiceSource, Raw};
 use fs_settings::{EntryKind, Owner, OwnerKind, SETTINGS_COMMAND, SettingsAnswer, SettingsView};
 

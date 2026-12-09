@@ -7,7 +7,10 @@
 //! The tree: [`SettingsView`] -> [`GroupView`] (one per group id, sorted) -> [`EntryView`] (sorted by key). An empty list
 //! of groups is a valid answer (a program without settings, or a key nobody declared).
 
-use crate::{Kind, Place, Raw};
+// the old shape names itself
+#![allow(deprecated)]
+
+use crate::{Kind, Place, Raw, ScopedView, SettingEntry};
 
 /// The answer to `app.settings`: the groups of the gathered catalog, filtered by the optional `key`.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -27,8 +30,9 @@ pub struct GroupView {
     pub entries: Vec<EntryView>,
 }
 
-/// One declared setting with its default.
+/// One declared setting with its default (old shape, an adapter over [`SettingEntry`]).
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[deprecated(note = "use SettingEntry: it names the value kind and carries the write ruling")]
 pub struct EntryView {
     /// The key (`fs.look.theme`).
     pub key: String,
@@ -46,8 +50,9 @@ pub struct EntryView {
     pub about_key: String,
 }
 
-/// The kind of an entry; mirrors the closed kinds of `fs-settings`.
+/// The kind of an entry; mirrors the closed kinds of `fs-settings` (old shape).
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[deprecated(note = "the component comes from the value-kind registry by SettingEntry::kind")]
 pub enum EntryKind {
     /// Yes or no.
     Flag,
@@ -112,7 +117,31 @@ impl EntryKind {
     }
 }
 
-/// Whether the place of a declaration is the device.
-pub(crate) fn per_device(place: Place) -> bool {
-    matches!(place, Place::Device)
+/// The one way from the new shape to the old one: the ruling is dropped, the old shape never had one.
+impl From<&ScopedView> for SettingsView {
+    fn from(view: &ScopedView) -> Self {
+        let groups = view.groups().iter().map(|group| GroupView {
+            id: group.id().as_str().to_owned(),
+            label_key: group.label_key().as_str().to_owned(),
+            entries: group.entries().iter().map(EntryView::from).collect(),
+        });
+        Self {
+            groups: groups.collect(),
+        }
+    }
+}
+
+impl From<&SettingEntry> for EntryView {
+    fn from(entry: &SettingEntry) -> Self {
+        let d = entry.declaration();
+        Self {
+            key: d.key.as_str().to_owned(),
+            kind: EntryKind::of(&Kind::from(&d.kind), &|c| d.choice_key(c)),
+            default: d.default.to_raw(),
+            per_device: matches!(d.place, Place::Device),
+            human_only: d.human_only,
+            label_key: d.label_key(),
+            about_key: d.about_key(),
+        }
+    }
 }

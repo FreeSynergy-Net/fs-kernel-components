@@ -1840,6 +1840,7 @@ dependencies = [
  "fs-components-widgets",
  "fs-components-words",
  "fs-kernel-decision",
+ "fs-kernel-registry",
  "fs-settings",
  "fs-types",
  "image",

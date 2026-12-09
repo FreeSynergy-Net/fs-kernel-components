@@ -133,6 +133,7 @@ pub use store::{
 };
 pub use texts::{TEXT_DE, TEXT_EN, add_setting_texts};
 pub use value::{Kind, Raw, Value};
+#[allow(deprecated)]
 pub use view::{ChoiceView, EntryKind, EntryView, GroupView, SettingsView};
 pub use writable::Writable;
 pub use write_ask::{NewValue, WriteAsk, WriteScope};

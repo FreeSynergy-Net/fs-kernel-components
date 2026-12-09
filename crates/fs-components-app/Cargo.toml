@@ -39,6 +39,8 @@ blinc_recorder = { workspace = true, optional = true, features = ["headless"] }
 tracing = "0.1"
 
 [dev-dependencies]
+# the problem kind of the test reasons (`setting_states/tests.rs`)
+fs-kernel-registry.workspace = true
 image = { version = "0.25", default-features = false, features = ["png"] }
 tempfile = "3"
 fs-components-kanban = { path = "../fs-components-kanban", version = "0.6.3" }
