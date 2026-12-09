@@ -1839,6 +1839,7 @@ dependencies = [
  "fs-components-when",
  "fs-components-widgets",
  "fs-components-words",
+ "fs-kernel-decision",
  "fs-settings",
  "fs-types",
  "image",
