@@ -6,22 +6,27 @@
 use fs_components_commands::TextKey;
 use fs_components_form::capability::{Done, Told};
 use fs_components_form::state::{Allowed, Aspect, HasState, Reason};
-use fs_kernel_decision::{Reasons, Ruling, Why};
-use fs_settings::{EntryRuling, SettingEntry, SettingWhy};
+use fs_kernel_decision::{ReasonCode, Reasons, Ruling, Why};
+use fs_settings::{
+    DOES_NOT_FIT, EntryRuling, GLOBAL_ONLY, LOCKED, NO_RIGHT, SHIPPED, SettingEntry, SettingWhy,
+};
 use fs_types::contract_name::CheckedName;
 
-/// §3.1 as data: the reasons that stand on another aspect than `Write` (`readonly`). A reason not listed, also one
-/// added later, closes the writing. The instance lock is a 403 on `Use`, so it draws `locked`.
-const ELSEWHERE: [(&str, Aspect); 2] = [
-    ("settings.locked", Aspect::Use),
-    ("settings.does-not-fit", Aspect::Value),
+/// §3.1 as data: every reason of `fs-settings` and the aspect it stands on. A code not listed (a rule from outside the
+/// crate) closes the writing. The instance lock is a 403 on `Use`, so it draws `locked`.
+const ASPECTS: [(ReasonCode, Aspect); 5] = [
+    (LOCKED, Aspect::Use),
+    (GLOBAL_ONLY, Aspect::Write),
+    (NO_RIGHT, Aspect::Write),
+    (SHIPPED, Aspect::Write),
+    (DOES_NOT_FIT, Aspect::Value),
 ];
 
 fn aspect_of(why: &SettingWhy) -> Aspect {
     let code = why.code();
-    ELSEWHERE
+    ASPECTS
         .iter()
-        .find(|(listed, _)| *listed == code.as_str())
+        .find(|(listed, _)| *listed == code)
         .map_or(Aspect::Write, |(_, aspect)| *aspect)
 }
 

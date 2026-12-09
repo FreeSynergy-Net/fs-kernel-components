@@ -122,7 +122,9 @@ pub use resolve::{Effective, Sources, resolve};
 pub use scoped_view::{
     EntryRuling, InScope, ScopedGroup, ScopedView, SettingEntry, SettingsReader, Unasked,
 };
-pub use setting_why::{NoRight, SettingWhy};
+pub use setting_why::{
+    DOES_NOT_FIT, GLOBAL_ONLY, LOCKED, NO_RIGHT, NoRight, REASON_CODES, SHIPPED, SettingWhy,
+};
 pub use settings::{Change, OnChange, Settings};
 pub use stack::{Problems, Stack};
 pub use standard::{

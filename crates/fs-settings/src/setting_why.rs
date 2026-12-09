@@ -9,16 +9,25 @@ use fs_types::coded::Coded;
 use crate::codes::{SettingCode, keys};
 use crate::names::SettingKey;
 
-/// `settings.locked`
-pub(crate) const LOCKED: ReasonCode = ReasonCode::fixed("settings.locked");
-/// `settings.global-only`
-pub(crate) const GLOBAL_ONLY: ReasonCode = ReasonCode::fixed("settings.global-only");
-/// `settings.no-right`
-pub(crate) const NO_RIGHT: ReasonCode = ReasonCode::fixed("settings.no-right");
-/// `settings.shipped`
-pub(crate) const SHIPPED: ReasonCode = ReasonCode::fixed("settings.shipped");
-/// `settings.does-not-fit`
-pub(crate) const DOES_NOT_FIT: ReasonCode = ReasonCode::fixed("settings.does-not-fit");
+/// The codes and their list in one place, so a code cannot be added without being listed.
+macro_rules! reason_codes {
+    ($($name:ident = $word:literal),+ $(,)?) => {
+        $(
+            #[doc = concat!("`", $word, "`")]
+            pub const $name: ReasonCode = ReasonCode::fixed($word);
+        )+
+        /// Every reason code of the write rules of this crate.
+        pub const REASON_CODES: &[ReasonCode] = &[$($name),+];
+    };
+}
+
+reason_codes!(
+    LOCKED = "settings.locked",
+    GLOBAL_ONLY = "settings.global-only",
+    NO_RIGHT = "settings.no-right",
+    SHIPPED = "settings.shipped",
+    DOES_NOT_FIT = "settings.does-not-fit",
+);
 
 /// Pattern: Value Object – a problem kind of fs-settings as data: its key and its status.
 pub(crate) struct SettingProblem {

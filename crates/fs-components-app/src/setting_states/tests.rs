@@ -6,10 +6,10 @@ use fs_components_form::component::Mounted;
 use fs_components_form::state::{Holding, StateName, States};
 use fs_kernel_decision::{ProblemKind, ReasonCode, Reasons, Ruling, Status, Why};
 use fs_kernel_registry::Keyed;
-use fs_settings::{EntryRuling, SettingWhy};
+use fs_settings::{EntryRuling, REASON_CODES, SettingWhy};
 use fs_types::contract_name::CheckedName;
 
-use super::{HasState, TellStates};
+use super::{ASPECTS, HasState, TellStates};
 
 struct Element(States);
 
@@ -82,4 +82,13 @@ fn every_row_of_the_table() {
     // `hidden` is there; a hidden element is never `disabled`
     let nobody = held(Ruling::Nothing);
     assert!(nobody.contains(&"hidden") && !nobody.contains(&"disabled"));
+}
+
+#[test]
+fn the_table_lists_exactly_the_codes_of_fs_settings() {
+    let mut listed: Vec<ReasonCode> = ASPECTS.iter().map(|(code, _)| code.clone()).collect();
+    let mut known = REASON_CODES.to_vec();
+    listed.sort();
+    known.sort();
+    assert_eq!(listed, known, "a code is missing in the table or unknown");
 }
