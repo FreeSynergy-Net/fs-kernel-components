@@ -56,7 +56,7 @@ impl MeasureInput {
         let number = FieldInput::number(look, Arc::clone(&quiet))
             .name("measure-value")
             .on_change(move |text| {
-                n_shared.lock().unwrap_or_else(PoisonError::into_inner).0 = text.to_owned();
+                text.clone_into(&mut n_shared.lock().unwrap_or_else(PoisonError::into_inner).0);
                 tell(&n_shared, &n_listener, n_units.as_ref());
             });
         let (u_shared, u_listener, u_units) = (
@@ -67,7 +67,7 @@ impl MeasureInput {
         let mut unit = ChoiceInput::new(look, quiet, "unit", keys)
             .name("measure-unit")
             .on_change(move |key| {
-                u_shared.lock().unwrap_or_else(PoisonError::into_inner).1 = key.to_owned();
+                key.clone_into(&mut u_shared.lock().unwrap_or_else(PoisonError::into_inner).1);
                 tell(&u_shared, &u_listener, u_units.as_ref());
             });
         if let Some(start) = units.preferred() {
