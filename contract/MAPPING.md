@@ -4,7 +4,7 @@ Generated from `contract/mapping/*.toml` by `contract/render`. Do not edit. Stat
 
 | Origin | mapped | provisional | remove |
 |---|---|---|---|
-| here | 619 | 373 | 65 |
+| here | 621 | 373 | 65 |
 | coming | 0 | 0 | 0 |
 | external | 0 | 45 | 45 |
 
@@ -131,6 +131,8 @@ Test-only names (outside the contract): 58. Exceptions: 28.
 | `fs-field-card-value` | `field-card.value` | block | mapped |
 | `fs-field-step` | `field-integer.input` | block | provisional |
 | `fs-field-link` | `field-link.link` | block | mapped |
+| `fs-measure-cell` | `field-text.root` | block | mapped |
+| `fs-measure-display` | `field-text.text` | block | mapped |
 | `fs-fp-buttons` | `file-chooser.buttons` | block | mapped |
 | `fs-fp-problem` | `file-chooser.problem` | block | mapped |
 | `fs-fp-prompt` | `file-chooser.prompt` | block | mapped |
