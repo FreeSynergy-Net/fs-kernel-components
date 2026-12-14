@@ -136,3 +136,60 @@ fn a_typed_name_cannot_carry_a_mark_so_actors_are_picked_from_the_list() {
     );
     assert_eq!(plain.mode(), Mode::Suggest);
 }
+
+/// How many elements of the tree are tab stops, and whether each of them takes key presses.
+fn tab_stops(element: &dyn ElementBuilder, out: &mut Vec<bool>) {
+    if element
+        .element_classes()
+        .iter()
+        .any(|c| &**c == "tabindex=0")
+    {
+        out.push(
+            element
+                .event_handlers()
+                .is_some_and(|h| h.has_handler(blinc_core::events::event_types::KEY_DOWN)),
+        );
+    }
+    for child in element.children_builders() {
+        tab_stops(&**child, out);
+    }
+}
+
+#[test]
+fn a_closed_select_has_one_tab_stop_and_it_takes_the_arrow_keys() {
+    init();
+    let nothing: Arc<dyn Fn(&str) + Send + Sync> = Arc::new(|_| {});
+    let act = Act {
+        pick: Arc::clone(&nothing),
+        tick: Arc::clone(&nothing),
+        typed: nothing,
+        create: None,
+    };
+    let state = with_an_ai(Props::default());
+    let build = Owner::default();
+    let control = build.run(|| Plain::new().draw(None, "s", &state, &Labels::default(), &act));
+    let mut stops = Vec::new();
+    tab_stops(&control, &mut stops);
+    assert_eq!(
+        stops,
+        [true],
+        "ONE tab stop, the trigger, and it has the key hook"
+    );
+    build.dispose();
+}
+
+#[test]
+fn down_and_up_on_the_trigger_pick_the_next_and_the_previous_option() {
+    use fs_components_core::keys::{Key, KeyEvent};
+    let picked = Arc::new(Mutex::new(Vec::new()));
+    let log = Arc::clone(&picked);
+    let pick: Arc<dyn Fn(&str) + Send + Sync> =
+        Arc::new(move |iri| log.lock().unwrap().push(iri.to_owned()));
+    let mut state = with_an_ai(Props::default());
+    state.choose("urn:1");
+    let hook = super::arrows(state, pick);
+    assert!(hook(KeyEvent::new(Key::Down)));
+    assert!(!hook(KeyEvent::new(Key::Up)), "nothing before the first");
+    assert!(!hook(KeyEvent::new(Key::Enter)));
+    assert_eq!(*picked.lock().unwrap(), ["urn:2"]);
+}

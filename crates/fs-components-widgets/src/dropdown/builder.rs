@@ -12,13 +12,18 @@ use blinc_core::BlincContextState;
 use blinc_layout::InstanceKey;
 use blinc_layout::click_outside;
 use blinc_layout::div::{Div, div};
+use blinc_layout::event_router::keyboard_focused_node;
 use blinc_layout::overlay_state::overlay_stack;
 use blinc_layout::widgets::overlay_stack::{OverlayBuilder, OverlayHandle};
 use fs_components_commands::{CommandId, Resolved, TextKey};
 use fs_components_core::actor_mark::Mark;
+use fs_components_core::keys::{Key, KeyEvent};
 use fs_components_words::{Locale, Localized};
 
 type Trigger = Arc<dyn Fn(bool) -> Div + Send + Sync>;
+
+/// What a key pressed while the trigger has the keyboard does: says whether it used the key.
+pub type KeyHook = Arc<dyn Fn(KeyEvent) -> bool + Send + Sync>;
 
 /// A dropdown: a trigger (given whether the menu is open) and the entries.
 pub struct Dropdown {
@@ -28,6 +33,7 @@ pub struct Dropdown {
     align: Align,
     key: InstanceKey,
     words: Labels,
+    keys: Option<KeyHook>,
 }
 
 /// A dropdown with this trigger. The key of its state comes from the place of the call and the number of the call in the frame.
@@ -40,10 +46,19 @@ pub fn dropdown(trigger: impl Fn(bool) -> Div + Send + Sync + 'static) -> Dropdo
         align: Align::Start,
         key: InstanceKey::new("fs-dropdown"),
         words: Labels::default(),
+        keys: None,
     }
 }
 
 impl Dropdown {
+    /// The keys the trigger itself takes (it is the one tab stop of the dropdown): a press reaches `hook` only while the trigger has
+    /// the keyboard, so no second element is needed around it.
+    #[must_use]
+    pub fn keys(mut self, hook: KeyHook) -> Self {
+        self.keys = Some(hook);
+        self
+    }
+
     /// The language of the reasons the panel says itself (`Why::Unsupported`: "Not finished yet ..."); the default is English.
     #[must_use]
     pub fn locale(mut self, locale: &Locale) -> Self {
@@ -145,7 +160,8 @@ impl Dropdown {
         let (closed, opened) = (Arc::clone(&self.trigger), Arc::clone(&self.trigger));
         let (entries, width, align, words) = (self.entries, self.width, self.align, self.words);
         let inside = trigger_id.clone();
-        div()
+        let keys = self.keys;
+        let trigger = div()
             .id(trigger_id)
             .attr("tabindex", "0")
             .attr("aria-haspopup", "menu")
@@ -174,7 +190,19 @@ impl Dropdown {
                 });
                 handle.set(Some(shown.raw()));
                 open.set(true);
-            })
+            });
+        match keys {
+            Some(hook) => trigger.on_key_down(move |ctx| {
+                if keyboard_focused_node() == Some(ctx.node_id) {
+                    let mut event = KeyEvent::new(Key::from_code(ctx.key_code));
+                    event.shift = ctx.shift;
+                    event.ctrl = ctx.ctrl;
+                    event.alt = ctx.alt;
+                    hook(event);
+                }
+            }),
+            None => trigger,
+        }
     }
 }
 

@@ -15,7 +15,7 @@ mod model;
 pub(crate) mod panel;
 mod place;
 
-pub use builder::{Dropdown, dropdown};
+pub use builder::{Dropdown, KeyHook, dropdown};
 pub use model::entries_from_model;
 pub use panel::{Action, Entry, ROW_HEIGHT, SEPARATOR_HEIGHT, height};
 pub use place::{Align, GAP, MARGIN, Placed, Rect, place, place_at_point};
