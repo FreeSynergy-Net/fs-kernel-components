@@ -66,8 +66,18 @@ struct FromRoot {
 }
 
 impl FromRoot {
-    fn ask<'d>(&self, dispatch: &'d dyn Dispatch, kind: &KindName, record: &str) -> Reply<'d, Answer> {
-        let ask = TreeAsk::new(&ObjectRef::new(kind.clone(), record), FORM, self.depth, asked());
+    fn ask<'d>(
+        &self,
+        dispatch: &'d dyn Dispatch,
+        kind: &KindName,
+        record: &str,
+    ) -> Reply<'d, Answer> {
+        let ask = TreeAsk::new(
+            &ObjectRef::new(kind.clone(), record),
+            FORM,
+            self.depth,
+            asked(),
+        );
         let reply = dispatch.tree(ask);
         Box::pin(async {
             Ok(Answer {
