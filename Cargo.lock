@@ -2323,24 +2323,11 @@ dependencies = [
 ]
 
 [[package]]
-name = "fs-fixture-kit"
-version = "0.7.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=b324e63fbf9c890f8563eb194117260bada734dd#b324e63fbf9c890f8563eb194117260bada734dd"
-dependencies = [
- "async-trait",
-]
-
-[[package]]
 name = "fs-interfaces"
 version = "0.7.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=b324e63fbf9c890f8563eb194117260bada734dd#b324e63fbf9c890f8563eb194117260bada734dd"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=25fb5d99984ad8445dc3899a5828a9ece6b12534#25fb5d99984ad8445dc3899a5828a9ece6b12534"
 dependencies = [
- "capnp",
- "fs-kernel-decision",
- "fs-kernel-formats",
- "fs-kernel-registry",
- "fs-types",
- "semver",
+ "fs-kernel-interfaces",
 ]
 
 [[package]]
@@ -2368,7 +2355,7 @@ dependencies = [
 [[package]]
 name = "fs-kernel-decision"
 version = "0.7.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=b324e63fbf9c890f8563eb194117260bada734dd#b324e63fbf9c890f8563eb194117260bada734dd"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=25fb5d99984ad8445dc3899a5828a9ece6b12534#25fb5d99984ad8445dc3899a5828a9ece6b12534"
 dependencies = [
  "async-trait",
  "fs-conformance",
@@ -2377,23 +2364,44 @@ dependencies = [
 ]
 
 [[package]]
+name = "fs-kernel-fixture-kit"
+version = "0.7.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=25fb5d99984ad8445dc3899a5828a9ece6b12534#25fb5d99984ad8445dc3899a5828a9ece6b12534"
+dependencies = [
+ "async-trait",
+]
+
+[[package]]
 name = "fs-kernel-formats"
 version = "0.7.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=b324e63fbf9c890f8563eb194117260bada734dd#b324e63fbf9c890f8563eb194117260bada734dd"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=25fb5d99984ad8445dc3899a5828a9ece6b12534#25fb5d99984ad8445dc3899a5828a9ece6b12534"
 dependencies = [
  "fs-kernel-registry",
  "fs-types",
 ]
 
 [[package]]
+name = "fs-kernel-interfaces"
+version = "0.7.0"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=25fb5d99984ad8445dc3899a5828a9ece6b12534#25fb5d99984ad8445dc3899a5828a9ece6b12534"
+dependencies = [
+ "capnp",
+ "fs-kernel-decision",
+ "fs-kernel-formats",
+ "fs-kernel-registry",
+ "fs-types",
+ "semver",
+]
+
+[[package]]
 name = "fs-kernel-registry"
 version = "0.7.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=b324e63fbf9c890f8563eb194117260bada734dd#b324e63fbf9c890f8563eb194117260bada734dd"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=25fb5d99984ad8445dc3899a5828a9ece6b12534#25fb5d99984ad8445dc3899a5828a9ece6b12534"
 
 [[package]]
 name = "fs-kernel-scene-frame"
 version = "0.7.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=b324e63fbf9c890f8563eb194117260bada734dd#b324e63fbf9c890f8563eb194117260bada734dd"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=25fb5d99984ad8445dc3899a5828a9ece6b12534#25fb5d99984ad8445dc3899a5828a9ece6b12534"
 dependencies = [
  "fs-kernel-registry",
 ]
@@ -2401,10 +2409,10 @@ dependencies = [
 [[package]]
 name = "fs-kernel-scene-stage"
 version = "0.7.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=b324e63fbf9c890f8563eb194117260bada734dd#b324e63fbf9c890f8563eb194117260bada734dd"
+source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=25fb5d99984ad8445dc3899a5828a9ece6b12534#25fb5d99984ad8445dc3899a5828a9ece6b12534"
 dependencies = [
- "fs-fixture-kit",
- "fs-interfaces",
+ "fs-kernel-fixture-kit",
+ "fs-kernel-interfaces",
  "fs-kernel-registry",
 ]
 
