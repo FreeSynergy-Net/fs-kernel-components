@@ -4,7 +4,10 @@
 
 use blinc_app::prelude::WindowConfig;
 use blinc_app::windowed::WindowedApp;
-use fs_components_render::{bundle, register_fonts};
+use std::sync::Arc;
+
+use fs_components_render::{StyleFollows, bundle, register_fonts};
+use fs_settings::Settings;
 
 mod more;
 pub use more::open_more;
@@ -72,6 +75,20 @@ pub fn launch(options: WindowOptions, app: AppWidget) -> Result<(), AppError> {
         app.build(ctx.width, ctx.height)
     })
     .map_err(|e| AppError::Window(e.to_string()))
+}
+
+/// Makes the window of `app` follow the look settings (`fs.look.style`, `fs.look.scheme`) of `settings` while it runs: a change
+/// re-styles the window (`set_style`) with the style sheet of the shell and its surfaces, the appearance it started with held until
+/// the scheme setting says otherwise. Call it before [`launch`]; whoever owns `settings` calls `Settings::refresh` now and then
+/// (at the pace of `fs.shell.refresh-ms`), which is what tells the observer.
+///
+/// Pattern: Observer (`StyleFollows` is the observer of `Settings::observe`; nothing new is built here, the sheet and the start
+/// appearance are the ones `launch` takes).
+pub fn follow_look(app: &AppWidget, settings: &Settings) -> Arc<StyleFollows> {
+    let dark = color_scheme() == blinc_theme::ColorScheme::Dark;
+    let follows = Arc::new(StyleFollows::new(&app.styles(), dark));
+    settings.observe(follows.clone());
+    follows
 }
 
 /// The colour scheme the window starts with, named explicitly instead of left to Blinc's detection:

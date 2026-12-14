@@ -11,3 +11,4 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] Table and split give the list half the window; narrow columns break words; the split divider is drawn as a thick bar.
 - [ ] Reset confirm button says "Delete": the confirm dialog needs its own word through an additive contract change, plus a shared reset text.
 - [ ] Narrow columns wrap per letter in dialogs: the form has no width rule; the column fit needs a minimum width as data plus a visual proof.
+- [ ] Look follows the setting live: `AppWidget`-side `follow_look` (StyleFollows on `Settings::observe`) is in `unreviewed/look-scheme-fs-kernel-components`; needs the window proof (a pixel pair per style in a real window) and the release before the starter can pin it.
