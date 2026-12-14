@@ -22,7 +22,7 @@ pub struct Source {
 impl ShippedProfiles for Source {
     fn read(&self) -> Result<Vec<Node>, Refusal> {
         if self.broken.load(Ordering::SeqCst) {
-            return Err(Refusal::of("unavailable", 503, "gone"));
+            return Err(Refusal::from_wire("unavailable", 503, "gone", None));
         }
         Ok(self.nodes.lock().unwrap().clone())
     }

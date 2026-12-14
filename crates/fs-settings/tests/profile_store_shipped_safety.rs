@@ -58,7 +58,7 @@ async fn security_no_write_under_a_shipped_name() {
             s.delete(&me, "run", n).await,
         ];
         for result in all {
-            assert_eq!(result.unwrap_err().status, 403, "{n}");
+            assert_eq!(result.unwrap_err().status().code(), 403, "{n}");
         }
     }
     s.create(&me, "run", run("mine", &[])).await.unwrap();
@@ -77,8 +77,8 @@ async fn security_unreadable_shipped_closes_the_whole_subject() {
         .unwrap();
     w.source.broken.store(true, Ordering::SeqCst);
     let said = w.store.offered("run").await.unwrap_err();
-    assert_eq!(said.status, 503);
-    assert!(said.detail.contains("shipped"), "{}", said.detail);
+    assert_eq!(said.status().code(), 503);
+    assert!(said.detail().contains("shipped"), "{}", said.detail());
     assert!(w.store.profile("run", "mine").await.is_err());
     assert!(w.store.permit(&name("mine")).await.is_err());
     let writes = [
@@ -88,7 +88,7 @@ async fn security_unreadable_shipped_closes_the_whole_subject() {
         w.store.import(&me, "run", Vec::new()).await,
     ];
     for result in writes {
-        assert_eq!(result.unwrap_err().status, 503);
+        assert_eq!(result.unwrap_err().status().code(), 503);
     }
     assert_eq!(stored(&w).len(), 1);
     assert!(
@@ -155,7 +155,7 @@ async fn security_a_run_under_a_shipped_profile_does_not_reach_its_source() {
             w.store.import(&who, "run", vec![sealed()]).await,
         ];
         for result in writes {
-            assert_eq!(result.unwrap_err().status, 403, "{sender}");
+            assert_eq!(result.unwrap_err().status().code(), 403, "{sender}");
         }
     }
     assert_eq!(*w.source.nodes.lock().unwrap(), vec![sealed()]);
