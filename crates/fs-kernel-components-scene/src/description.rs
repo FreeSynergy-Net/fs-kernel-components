@@ -23,14 +23,16 @@
 
 use std::fmt;
 
+use fs_interfaces::object::{CommandKey, KindName};
 use fs_kernel_scene_stage::OnSignal;
+use fs_types::contract_name::CheckedName;
 use serde::Deserialize;
 
 /// One `scene` block of a form description.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct SceneDescription {
     /// Kind of the root object, or of the records of the scope.
-    pub kind: String,
+    pub kind: KindName,
     /// What is shown.
     pub subject: Subject,
     /// Which signal becomes which command.
@@ -91,6 +93,11 @@ struct Line {
     command: String,
 }
 
+/// Parse once at the edge: a kind word that names no object is refused with the word named.
+fn parse_kind(text: &str) -> Result<KindName, DescriptionError> {
+    KindName::parse(text).map_err(|e| DescriptionError(format!("kind `{text}`: {e}")))
+}
+
 impl SceneDescription {
     /// Read the table `scene` of a description.
     ///
@@ -112,19 +119,25 @@ impl SceneDescription {
                 ));
             }
         };
-        Ok(Self {
-            kind: block.kind,
-            subject,
-            on_signal: block
-                .on
-                .into_iter()
-                .map(|line| OnSignal {
+        let kind = parse_kind(&block.kind)?;
+        let on_signal = block
+            .on
+            .into_iter()
+            .map(|line| {
+                Ok(OnSignal {
                     signal: line.signal,
-                    of: line.of,
+                    of: parse_kind(&line.of)?,
                     activity: line.activity,
-                    command: line.command,
+                    command: CommandKey::parse(&line.command).map_err(|e| {
+                        DescriptionError(format!("command `{}`: {e}", line.command))
+                    })?,
                 })
-                .collect(),
+            })
+            .collect::<Result<Vec<_>, DescriptionError>>()?;
+        Ok(Self {
+            kind,
+            subject,
+            on_signal,
         })
     }
 }
