@@ -88,3 +88,22 @@ fn a_broken_file_is_refused_and_names_the_entry() {
     assert!(refused(&[entry("Nope", r#"{"en":"A"}"#)]).starts_with("Nope:"));
     assert!(read_texts("[", &Templates).is_err());
 }
+
+#[test]
+fn the_not_set_up_yet_word_is_there_once_in_both_languages() {
+    let listed = names();
+    let this = name("common.not-set-up-yet");
+    assert_eq!(listed.iter().filter(|n| **n == this).count(), 1);
+    let said = Common::new(this);
+    assert!(
+        said.said(&around("en"))
+            .text()
+            .starts_with("This is not set up yet.")
+    );
+    assert!(
+        said.said(&around("de"))
+            .text()
+            .starts_with("Das ist noch nicht eingerichtet.")
+    );
+    assert!(said.said(&around("en")).is_found() && said.said(&around("de")).is_found());
+}

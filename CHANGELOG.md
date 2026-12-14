@@ -4,6 +4,9 @@ Version = tag.
 
 ## Unreleased
 
+- **fs-components-words: the shared text `common.not-set-up-yet` (en, de), data only, additive.** An empty page of a program that waits for the person to say who they are shows it; the wire carries only the name. No code change. Working version, only lightly tested, may change. Written with AI help, Claude Sonnet 5.5.
+- Auf Deutsch: Neuer gemeinsamer Text `common.not-set-up-yet` (en, de). Mit KI-Hilfe geschrieben, Claude Sonnet 5.5.
+
 ## 0.7.1
 
 - **A running window follows the look settings (additive):** `follow_look` wires `StyleFollows::set_style` to `Settings::observe`, so a change of `fs.look.style` or `fs.look.scheme` restyles an open window; before, `StyleFollows` was only called from its own tests. The test `look_live` shows that the resolved tokens differ for each of the five styles and for light against dark. Not shown yet: a repaint in a real installed window (card for the starter owner).

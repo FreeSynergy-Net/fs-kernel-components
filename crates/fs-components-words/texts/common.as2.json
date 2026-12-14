@@ -38,6 +38,7 @@
     {"type": "fs:Text", "id": "common.description", "summary": "Column or field: what a thing is about", "contentMap": {"en": "Description", "de": "Beschreibung"}},
     {"type": "fs:Text", "id": "common.version", "summary": "Column or field: which version of a thing this is", "contentMap": {"en": "Version", "de": "Version"}},
     {"type": "fs:Text", "id": "common.status", "summary": "Column or field: the state a thing is in", "contentMap": {"en": "Status", "de": "Status"}},
-    {"type": "fs:Text", "id": "common.size", "summary": "Column or field: how much room a thing takes", "contentMap": {"en": "Size", "de": "Größe"}}
+    {"type": "fs:Text", "id": "common.size", "summary": "Column or field: how much room a thing takes", "contentMap": {"en": "Size", "de": "Größe"}},
+    {"type": "fs:Text", "id": "common.not-set-up-yet", "summary": "Says in an empty page that a part of the program waits until the person has said who they are", "contentMap": {"en": "This is not set up yet. Open the form \"This is you\" and confirm it to start.", "de": "Das ist noch nicht eingerichtet. Öffne das Formular \"Das bist du\" und bestätige es, dann geht es los."}}
   ]
 }
