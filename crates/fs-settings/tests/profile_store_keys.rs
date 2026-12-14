@@ -20,10 +20,10 @@ async fn security_create_and_import_refuse_a_name_that_is_no_key() {
     let me = person();
     for n in NO_KEYS {
         let created = w.store.create(&me, "run", run(n, &[])).await;
-        assert_eq!(created.unwrap_err().status, 400, "{n}");
+        assert_eq!(created.unwrap_err().status().code(), 400, "{n}");
         let both = vec![run("ok", &[]), run(n, &[])];
         let imported = w.store.import(&me, "run", both).await;
-        assert_eq!(imported.unwrap_err().status, 400, "{n}");
+        assert_eq!(imported.unwrap_err().status().code(), 400, "{n}");
     }
     assert_eq!(stored(&w).len(), 0, "the import kept nothing");
 }
@@ -40,7 +40,7 @@ async fn security_an_older_record_is_not_used_until_a_person_renames_it() {
     assert!(ProfileRef::named(old).is_err());
     assert!(w.store.profile("run", old).await.is_err());
     let refused = w.store.rename(&me, "run", old, "Kept").await;
-    assert_eq!(refused.unwrap_err().status, 400);
+    assert_eq!(refused.unwrap_err().status().code(), 400);
     w.store.rename(&me, "run", old, "alt-buero").await.unwrap();
     let offered = w.store.offered("run").await.unwrap();
     assert_eq!((offered.stored.len(), offered.reports.len()), (1, 0));

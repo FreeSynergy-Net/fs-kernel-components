@@ -4,6 +4,10 @@ Version = tag.
 
 ## Unreleased
 
+## 0.7.3
+
+- **The 0.7.0 line of the interfaces (branch `unreviewed/components-070-r2`):** the workspace develops against the head of `next/0.7.0` of fs-kernel-interfaces (`[patch."https://github.com/FreeSynergy-Net/fs-crates"]`, ends when 0.7.0 is in the registry); `fs-interfaces`, `fs-kernel-decision`, `fs-kernel-registry` and the scene crates are asked at 0.7.0. `fs-settings`: refusals are made by `Refusal::from_wire` (the old `Refusal::of(word, status, detail)` is gone), a stored command key is a `CommandKey` (parsed at the edge, the own word check is gone). `fs-kernel-components-scene`: the kind of a block and of a signal line is a `KindName`, the command a `CommandKey`, both parsed when the description is read (a bad word names itself in the `DescriptionError`); the tree is asked by `TreeAsk::new(&ObjectRef, ...)`. Tests follow (`Refusal::status().code()`, `detail()`). Written with the help of Claude (Anthropic).
+
 ## 0.7.2
 
 - **fs-components-words: the shared text `common.not-set-up-yet` (en, de), data only, additive.** An empty page of a program that waits for the person to say who they are shows it; the wire carries only the name. No code change. Working version, only lightly tested, may change. Written with AI help, Claude Sonnet 5.5.

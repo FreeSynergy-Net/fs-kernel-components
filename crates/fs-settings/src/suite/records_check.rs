@@ -7,7 +7,7 @@
 
 use fs_conformance::Coded;
 use fs_interfaces::module::{Refusal, Value};
-use fs_interfaces::object::Node;
+use fs_interfaces::object::{Keyed, Node};
 
 use super::check::Checked;
 use super::codes::{SuiteCode, keys};
@@ -48,7 +48,7 @@ pub(crate) fn fail(code: SuiteCode, step: u64) -> Coded<SuiteCode> {
 
 /// A step that must go through.
 pub(crate) fn went<T>(r: Result<T, Refusal>, step: u64) -> Result<T, Coded<SuiteCode>> {
-    r.map_err(|e| fail(SuiteCode::Refused, step).with_text(keys::CODE, &e.kind))
+    r.map_err(|e| fail(SuiteCode::Refused, step).with_text(keys::CODE, e.kind().key()))
 }
 
 /// What was read must be what is expected.
@@ -68,8 +68,8 @@ pub(crate) fn is<T: PartialEq>(
 /// A step that must be refused with one of these statuses.
 pub(crate) fn refused_with(r: Result<(), Refusal>, statuses: &[u16], step: u64) -> Checked {
     match r {
-        Err(e) if statuses.contains(&e.status) => Ok(()),
-        Err(e) => Err(fail(SuiteCode::Refused, step).with_text(keys::CODE, &e.kind)),
+        Err(e) if statuses.contains(&e.status().code()) => Ok(()),
+        Err(e) => Err(fail(SuiteCode::Refused, step).with_text(keys::CODE, e.kind().key())),
         Ok(()) => Err(fail(SuiteCode::NotRefused, step)),
     }
 }

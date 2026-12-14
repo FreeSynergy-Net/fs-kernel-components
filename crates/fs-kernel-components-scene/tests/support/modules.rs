@@ -4,7 +4,8 @@
 use std::cell::{Cell, RefCell};
 
 use fs_interfaces::module::{Applied, Page, PageQuery, RecordView, Value};
-use fs_interfaces::object::{Command, Dispatch, Node, Reply, TreeAsk};
+use fs_interfaces::object::{Command, Dispatch, KindName, Node, Reply, TreeAsk};
+use fs_types::contract_name::CheckedName;
 
 #[derive(Default)]
 pub struct FakeModules {
@@ -35,7 +36,7 @@ impl Dispatch for FakeModules {
         })
     }
 
-    fn page<'a>(&'a self, kind: &'a str, query: PageQuery) -> Reply<'a, Page> {
+    fn page<'a>(&'a self, kind: &'a KindName, query: PageQuery) -> Reply<'a, Page> {
         let at: usize = query.cursor.parse().unwrap_or(0);
         let mut page = Page::default();
         if let Some(name) = self.persons.get(at) {
@@ -52,7 +53,7 @@ impl Dispatch for FakeModules {
         if self.endless || at + 1 < self.persons.len() {
             page.next = (at + 1).to_string();
         }
-        self.paged.borrow_mut().push((kind.to_owned(), query));
+        self.paged.borrow_mut().push((kind.as_str().to_owned(), query));
         Box::pin(async { Ok(page) })
     }
 

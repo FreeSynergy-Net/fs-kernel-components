@@ -63,7 +63,7 @@ fn security_only_a_person_outside_a_run_writes() {
         let before = stored(&w);
         for (sender, who) in strangers("mine") {
             let refused = write(&w.store, &who).unwrap_err();
-            assert_eq!(refused.status, 403, "{command} by {sender}");
+            assert_eq!(refused.status().code(), 403, "{command} by {sender}");
             assert_eq!(
                 stored(&w),
                 before,
@@ -71,7 +71,7 @@ fn security_only_a_person_outside_a_run_writes() {
             );
         }
         // no lock was left behind by a stranger: the person's own call goes through
-        write(&w.store, &person()).unwrap_or_else(|r| panic!("{command}: {}", r.detail));
+        write(&w.store, &person()).unwrap_or_else(|r| panic!("{command}: {}", r.detail()));
     }
 }
 
@@ -84,7 +84,7 @@ fn security_the_refusal_comes_before_anything_is_read() {
     for (command, write) in WRITES {
         for (sender, who) in strangers("mine") {
             let refused = write(&w.store, &who).unwrap_err();
-            assert_eq!(refused.status, 403, "{command} by {sender}");
+            assert_eq!(refused.status().code(), 403, "{command} by {sender}");
         }
     }
 }
@@ -96,7 +96,7 @@ fn security_a_locked_profile_is_not_written_even_by_a_person() {
     let before = stored(&w);
     for (command, write) in &WRITES[1..4] {
         assert_eq!(
-            write(&w.store, &person()).unwrap_err().status,
+            write(&w.store, &person()).unwrap_err().status().code(),
             403,
             "{command}"
         );
