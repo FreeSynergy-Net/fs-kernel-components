@@ -5,6 +5,7 @@ Version = tag.
 ## Unreleased
 
 - **fs-components-fields: components for a `Measure` field (UN-4, additive):** `MeasureInput` (amount plus a unit chooser, built on the number input and the choice input), `measure_display`, `measure_cell`, `measure_text`. The value is always a `fs_types::Measure`, parsed once at the edge (a wrong part has its `Problem`); the chooser lists the units of a `UnitSource` (trait, `UnitList` is the fixed-list object), a preferred unit only starts a new value. The unit word is the text key `unit.<canonical>` (else the code); new key `field.measure` (en, de). Written with AI help, Claude Sonnet 5.5.
+- **fs-components-render: `StyleFollows::apply` asks the window to build its view again after `set_style`** (K2: the tokens were swapped, but what was built kept its old colours until something else redrew). One atomic flag, safe from the observer's background thread; whether a wake of an idle window follows is Blinc's loop (not proven in a real window, card stays). The settings-window "no redraw after data arrives" (`ChangeCounter` bump) is not in this repo: it is `fs-forms-run` and the starter. Written with AI help, Claude Sonnet 5.5.
 - 14.12. changelog 0.7.1 names the AI help in its English bullet too.
 - Auf Deutsch: Komponenten für ein Mengenfeld (Betrag und Einheit mit Auswahl). Mit KI-Hilfe geschrieben, Claude Sonnet 5.5.
 
