@@ -18,6 +18,7 @@ problem.value.unknown = Dieser Wert wird nicht angenommen.
 problem.name.none = Ein Name fehlt.
 problem.incomplete = Es fehlt noch etwas.
 problem.not-a-number = Das ist keine Zahl.
+problem.number.ambiguous = Schreibe das Dezimaltrennzeichen deiner Sprache; ein Tausendertrennzeichen wird nicht angenommen.
 problem.date.no-such-date = Dieses Datum gibt es nicht.
 problem.choice.not-in-list = Das ist keine der Möglichkeiten.
 problem.keywords.bad-word = Ein Stichwort ist nicht erlaubt.

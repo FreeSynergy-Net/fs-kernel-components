@@ -18,6 +18,7 @@ problem.value.unknown = This value is not accepted.
 problem.name.none = A name is missing.
 problem.incomplete = Something is still missing.
 problem.not-a-number = This is not a number.
+problem.number.ambiguous = Write the decimal separator of your language; a grouping separator is not accepted.
 problem.date.no-such-date = There is no such date.
 problem.choice.not-in-list = This is not one of the choices.
 problem.keywords.bad-word = A keyword is not allowed.

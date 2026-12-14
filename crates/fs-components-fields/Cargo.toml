@@ -18,6 +18,8 @@ fs-components-primitives = { path = "../fs-components-primitives", version = "0.
 fs-types.workspace = true
 # the IANA time zone database (the list of zone names for the zone field); MIT OR Apache-2.0, no features (no serde, no regex filter)
 chrono-tz = { version = "0.10", default-features = false }
+# the number formats of the languages (`number_format/data.toml`): parse only, no serde
+toml = { version = "0.8", default-features = false, features = ["parse"] }
 chrono = { version = "0.4", default-features = false }
 
 [dev-dependencies]

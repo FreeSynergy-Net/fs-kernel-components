@@ -9,6 +9,7 @@ use fs_components_mf2::{Mf2Texts, Source, language_files};
 use fs_components_words::{Locale, Localized};
 
 use crate::kinds::Decimal;
+use crate::number_format::{BundledNumberFormats, NumberFormat, NumberFormatSource};
 use crate::{BasicField, Entry, Kind, Problem, Say};
 
 /// The two language files of the fields; every key of [`FieldWords::keys`] is in both (`tests/own_words.rs`).
@@ -25,7 +26,7 @@ const SAID: &[&str] = &[
 
 /// The sentences of the field components in one language.
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct FieldWords(BTreeMap<String, String>);
+pub struct FieldWords(BTreeMap<String, String>, NumberFormat);
 
 impl FieldWords {
     /// Every key the field components ask [`Say`] for and answer themselves: the problems ([`Problem::KEYS`]), the hint of every
@@ -57,9 +58,20 @@ impl FieldWords {
     }
 }
 
+impl FieldWords {
+    /// How this language writes a number (its part of the language profile).
+    pub fn number_format(&self) -> NumberFormat {
+        self.1
+    }
+}
+
 impl Say for FieldWords {
     fn say(&self, key: &str) -> String {
         self.0.get(key).map_or_else(|| key.to_owned(), Clone::clone)
+    }
+
+    fn number_format(&self) -> NumberFormat {
+        self.1
     }
 }
 
@@ -74,6 +86,7 @@ impl Localized for FieldWords {
                     (key, sentence)
                 })
                 .collect(),
+            BundledNumberFormats.format(locale),
         )
     }
 }

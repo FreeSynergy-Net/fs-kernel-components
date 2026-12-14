@@ -1,0 +1,14 @@
+# The number format of a language (the language profile's part for numbers): the decimal separator a person types and reads and the
+# grouping separator that is NOT accepted as input (it only makes a typed text ambiguous). Keyed by the language subtag; a language
+# that is not listed reads like `en`. Add a language by adding a table, no code change.
+[en]
+decimal = "."
+grouping = ","
+
+[de]
+decimal = ","
+grouping = "."
+
+[fr]
+decimal = ","
+grouping = " "

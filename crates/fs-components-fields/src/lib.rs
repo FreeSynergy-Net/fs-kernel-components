@@ -25,6 +25,7 @@ pub mod kinds;
 pub mod limit;
 pub mod measure;
 pub mod mode;
+pub mod number_format;
 pub mod problem;
 pub mod slot;
 pub mod suggest;
@@ -42,6 +43,7 @@ pub use measure::{
     unit_label,
 };
 pub use mode::Mode;
+pub use number_format::{BundledNumberFormats, NumberFormat, NumberFormatSource};
 pub use problem::Problem;
 pub use slot::{FieldSlot, SlotReason, SlotState};
 pub use suggest::{Suggest, SuggestFromList};

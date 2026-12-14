@@ -125,6 +125,20 @@ impl ValueInput {
             });
             (Body::Field(input), parse)
         };
+        // a number with a fraction: the hook gets the canonical text (the value read from `1,5` is 1.5); a text the number edge
+        // refuses is handed on as typed, and the problem of the field is shown (it never becomes a value)
+        let number = |input: FieldInput| {
+            let format = ctx.words.fields.number_format();
+            let input = input
+                .number_format(format)
+                .value(&text)
+                .name(id)
+                .on_change({
+                    let hook = Arc::clone(&hook);
+                    move |t| hook(&format.canonical(t).unwrap_or_else(|_| t.to_owned()))
+                });
+            (Body::Field(input), Parse::Number)
+        };
         let field =
             |kind: Kind, parse: Parse| wired(FieldInput::new(kind, ctx.look, said()), parse);
         let plain = |parse: Parse| {
@@ -140,10 +154,7 @@ impl ValueInput {
                 Parse::Time,
             ),
             AskKind::Text => plain(Parse::Text),
-            AskKind::Number => wired(
-                FieldInput::number(ctx.look, said()).steps(bounds),
-                Parse::Number,
-            ),
+            AskKind::Number => number(FieldInput::number(ctx.look, said()).steps(bounds)),
             AskKind::Multiline => field(Kind::Multiline, Parse::Text),
             AskKind::Integer => wired(
                 FieldInput::new(Kind::Integer, ctx.look, said()).steps(bounds),

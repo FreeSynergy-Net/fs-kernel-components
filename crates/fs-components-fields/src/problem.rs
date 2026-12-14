@@ -16,6 +16,8 @@ pub enum Problem {
     Incomplete,
     /// A part that must be digits holds something else.
     NotANumber,
+    /// A number typed with a separator that could be the decimal or the grouping one (`1.5` where the language writes `1,5`).
+    AmbiguousNumber,
     /// The date does not exist (31 February).
     NoSuchDate,
     /// The typed key is not an entry of the list.
@@ -90,6 +92,7 @@ problem_keys! {
     Problem::NoName => "problem.name.none",
     Problem::Incomplete => "problem.incomplete",
     Problem::NotANumber => "problem.not-a-number",
+    Problem::AmbiguousNumber => "problem.number.ambiguous",
     Problem::NoSuchDate => "problem.date.no-such-date",
     Problem::NotInList => "problem.choice.not-in-list",
     Problem::BadKeyword => "problem.keywords.bad-word",

@@ -184,3 +184,46 @@ fn the_add_row_row_says_row_add_requested_without_values() {
     table(&log).add_row();
     assert_eq!(log.0.lock().unwrap().1, 1);
 }
+
+/// A `Say` of a language that writes `12,50`.
+struct German;
+
+impl Say for German {
+    fn say(&self, key: &str) -> String {
+        key.to_owned()
+    }
+    fn number_format(&self) -> crate::NumberFormat {
+        crate::NumberFormat::new(',', Some('.'))
+    }
+}
+
+#[test]
+fn the_measure_cell_sends_the_same_decimal_in_every_language() {
+    let mut sent = Vec::new();
+    for say in [
+        Arc::new(KeysAsText) as Arc<dyn Say>,
+        Arc::new(German) as Arc<dyn Say>,
+    ] {
+        let log = Arc::new(Log::default());
+        let events: Arc<dyn TableEvents> = Arc::clone(&log) as Arc<dyn TableEvents>;
+        let units = Arc::new(UnitList::new(vec![UnitRef::currency("EUR").unwrap()]));
+        let columns = vec![EditColumn {
+            field: name("price"),
+            label: "col.price".into(),
+            kind: Arc::new(MeasureCell(units)),
+        }];
+        let rows = vec![EditRow {
+            row: row(1),
+            revision: Revision(1),
+            cells: vec![Some(CellValue::Measure(Measure::new(
+                Decimal::parse("12.50").unwrap(),
+                UnitRef::currency("EUR").unwrap(),
+            )))],
+        }];
+        let t = EditableTable::new(columns, rows, events, Look::new(StyleId::Admin, false), say);
+        assert!(t.begin_edit(row(1), 0));
+        assert!(t.commit(row(1), 0));
+        sent.push(log.0.lock().unwrap().0[0].value.clone());
+    }
+    assert_eq!(sent[0], sent[1]);
+}

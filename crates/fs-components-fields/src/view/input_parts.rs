@@ -6,9 +6,71 @@
 use std::sync::atomic::Ordering;
 
 use super::input::{FieldInput, Inner};
+use crate::count::Counting;
 use crate::field::Entry;
+use crate::number_format::NumberFormat;
 
 impl FieldInput {
+    /// Start with this stored text (spread over the parts by `split`).
+    #[must_use]
+    pub fn value(self, text: &str) -> Self {
+        let mut parts = self.inner.field.split(text);
+        if self.inner.fraction() {
+            // the stored text is canonical; the person reads it in the separator of the language
+            for part in &mut parts {
+                // only a canonical number is rewritten: text that is not one stays as it was typed, never guessed into one
+                if fs_types::Decimal::parse(part).is_ok() {
+                    *part = self.inner.format.local(part);
+                }
+            }
+        }
+        self.typed(parts)
+    }
+
+    /// Start with these parts as they were typed (see [`FieldInput::parts`]): nothing is read, composed or converted, so a value
+    /// that is not complete yet comes back as the person left it.
+    #[must_use]
+    pub fn typed(self, parts: Vec<String>) -> Self {
+        if let (Entry::Switch, Some(part)) = (self.inner.field.entry(), parts.first()) {
+            self.inner.set_part(0, part);
+        }
+        for (area, part) in self.inner.areas.iter().zip(&parts) {
+            area.lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner)
+                .set_value(part);
+        }
+        for (i, (data, part)) in self.inner.data.iter().zip(parts).enumerate() {
+            let part = self.inner.keep_aside(i, &part);
+            let mut d = data
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            d.cursor = part.chars().count();
+            d.value = part;
+        }
+        self
+    }
+
+    /// Write and read a number with a fraction in this format instead of the one of the `Say` (the language profile of the host).
+    /// Without effect on another type.
+    #[must_use]
+    pub fn number_format(self, format: NumberFormat) -> Self {
+        self.edit(|i| i.format = format)
+    }
+
+    /// The number typed now as the exact decimal; `Ok(None)` while nothing is typed.
+    ///
+    /// # Errors
+    /// The problem of the number edge ([`NumberFormat::parse`]); [`crate::Problem::NotANumber`] for another type.
+    pub fn decimal(&self) -> Result<Option<fs_types::Decimal>, crate::Problem> {
+        if !self.inner.fraction() {
+            return Err(crate::Problem::NotANumber);
+        }
+        let parts = self.parts();
+        self.inner
+            .format
+            .parse(parts.first().map_or("", String::as_str))
+    }
+
     /// Put these parts into a field that is already drawn (a picker chose them): the text of each part and what stands under
     /// the fields are drawn again. `on_change` is not called: the caller knows what it put in.
     pub fn put(&self, parts: &[String]) {
@@ -22,6 +84,11 @@ impl FieldInput {
 }
 
 impl Inner {
+    /// Whether the input is a number with a fraction: its text goes through the [`NumberFormat`] edge.
+    pub(super) fn fraction(&self) -> bool {
+        self.field.counting().is_some_and(Counting::fraction)
+    }
+
     /// How many parts the input has.
     pub(super) fn count(&self) -> usize {
         if self.field.entry() == Entry::Switch {
@@ -154,7 +221,23 @@ impl Inner {
         let Some(counting) = self.field.counting() else {
             return;
         };
-        if let Some(next) = counting.stepped(&self.parts()[i], delta, &self.steps) {
+        let typed = self.parts()[i].clone();
+        let fraction = self.fraction();
+        let start = if fraction {
+            // the arrows count on the canonical text; a typed text the edge refuses is left as it is
+            let Ok(canonical) = self.format.canonical(&typed) else {
+                return;
+            };
+            canonical
+        } else {
+            typed
+        };
+        if let Some(next) = counting.stepped(&start, delta, &self.steps) {
+            let next = if fraction {
+                self.format.local(&next)
+            } else {
+                next
+            };
             self.set_part(i, &next);
             self.changed(i);
         }

@@ -22,9 +22,13 @@ pub fn unit_label(unit: &UnitRef, say: &dyn Say) -> String {
     }
 }
 
-/// The measure in one line: `12.50 EUR`. The amount is written as it was entered (the canonical text of the decimal).
+/// The measure in one line: `12.50 EUR` (`12,50 EUR` in German). The amount is written in the number format of `say` (the decimal itself is exact; only its separator is the language's).
 pub fn measure_text(measure: &Measure, say: &dyn Say) -> String {
-    format!("{} {}", measure.value, unit_label(&measure.unit, say))
+    format!(
+        "{} {}",
+        say.number_format().show(&measure.value),
+        unit_label(&measure.unit, say)
+    )
 }
 
 /// The display component: caption, then the measure.
@@ -44,7 +48,11 @@ pub fn measure_display(
                 .flex_row()
                 .items_center()
                 .gap_px(s.spacing.xs)
-                .child(look.text(measure.value.to_string(), s.text.body, pal.text))
+                .child(look.text(
+                    say.number_format().show(&measure.value),
+                    s.text.body,
+                    pal.text,
+                ))
                 .child(look.text(unit_label(&measure.unit, say), s.text.body, pal.text_weak)),
         )
 }

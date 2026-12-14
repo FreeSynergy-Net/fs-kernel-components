@@ -23,6 +23,7 @@ use super::{Look, Say};
 use crate::count::Steps;
 use crate::field::{BasicField, Entry};
 use crate::kinds::{Decimal, Kind};
+use crate::number_format::NumberFormat;
 use crate::suggest::Suggest;
 
 /// How many lines a many-line part shows before it scrolls.
@@ -37,6 +38,8 @@ pub(super) struct Inner {
     pub(super) steps: Steps,
     pub(super) look: Look,
     pub(super) say: Arc<dyn Say>,
+    /// How the reader writes a number: the text edge of a number with a fraction (the value stays the exact decimal).
+    pub(super) format: NumberFormat,
     pub(super) data: Vec<SharedTextInputData>,
     /// Gives the signals of `data` back when the input is gone.
     _keep: FieldData,
@@ -84,6 +87,7 @@ impl FieldInput {
                 field,
                 steps: Steps::default(),
                 look,
+                format: say.number_format(),
                 say,
                 data: (0..n)
                     .filter(|_| texty)
@@ -108,43 +112,13 @@ impl FieldInput {
         }
     }
 
-    fn edit(self, f: impl FnOnce(&mut Inner)) -> Self {
+    pub(super) fn edit(self, f: impl FnOnce(&mut Inner)) -> Self {
         let mut inner = Arc::try_unwrap(self.inner)
             .unwrap_or_else(|_| panic!("FieldInput is configured before it is built or cloned"));
         f(&mut inner);
         Self {
             inner: Arc::new(inner),
         }
-    }
-
-    /// Start with this stored text (spread over the parts by `split`).
-    #[must_use]
-    pub fn value(self, text: &str) -> Self {
-        let parts = self.inner.field.split(text);
-        self.typed(parts)
-    }
-
-    /// Start with these parts as they were typed (see [`FieldInput::parts`]): nothing is read, composed or converted, so a value
-    /// that is not complete yet comes back as the person left it.
-    #[must_use]
-    pub fn typed(self, parts: Vec<String>) -> Self {
-        if let (Entry::Switch, Some(part)) = (self.inner.field.entry(), parts.first()) {
-            self.inner.set_part(0, part);
-        }
-        for (area, part) in self.inner.areas.iter().zip(&parts) {
-            area.lock()
-                .unwrap_or_else(std::sync::PoisonError::into_inner)
-                .set_value(part);
-        }
-        for (i, (data, part)) in self.inner.data.iter().zip(parts).enumerate() {
-            let part = self.inner.keep_aside(i, &part);
-            let mut d = data
-                .lock()
-                .unwrap_or_else(std::sync::PoisonError::into_inner);
-            d.cursor = part.chars().count();
-            d.value = part;
-        }
-        self
     }
 
     /// A name for the field: the parts get the ids `<name>-<part>` (`mail-local`), for tests and
@@ -190,7 +164,14 @@ impl FieldInput {
 
     /// What is wrong with the text now, whether or not the person has changed anything yet.
     pub fn problem(&self) -> Option<crate::Problem> {
-        let parts = self.parts();
+        let mut parts = self.parts();
+        if self.inner.fraction() {
+            // the typed text goes through the number edge once; the rule below sees the canonical text
+            match self.inner.format.canonical(parts.first()?) {
+                Ok(canonical) => parts = vec![canonical],
+                Err(problem) => return Some(problem),
+            }
+        }
         self.inner.field.problem(&parts).or_else(|| {
             let n: f64 = parts.first()?.trim().parse().ok()?;
             (self.inner.field.counting().is_some() && self.inner.steps.excludes(n))
