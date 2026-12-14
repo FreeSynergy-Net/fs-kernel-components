@@ -52,9 +52,9 @@ debug = 0
 
 # Develop against the 0.7.0 line (CLAUDE.md 4b): interfaces next/0.7.0 head and rpc next/0.7.0 head; ends when the 0.7.0 crates are in the registry.
 [patch."https://github.com/FreeSynergy-Net/fs-crates"]
-fs-interfaces = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "b324e63fbf9c890f8563eb194117260bada734dd" }
-fs-kernel-decision = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "b324e63fbf9c890f8563eb194117260bada734dd" }
-fs-kernel-registry = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "b324e63fbf9c890f8563eb194117260bada734dd" }
-fs-kernel-formats = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "b324e63fbf9c890f8563eb194117260bada734dd" }
-fs-kernel-scene-frame = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "b324e63fbf9c890f8563eb194117260bada734dd" }
-fs-kernel-scene-stage = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "b324e63fbf9c890f8563eb194117260bada734dd" }
+fs-interfaces = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "25fb5d99984ad8445dc3899a5828a9ece6b12534" }
+fs-kernel-decision = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "25fb5d99984ad8445dc3899a5828a9ece6b12534" }
+fs-kernel-registry = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "25fb5d99984ad8445dc3899a5828a9ece6b12534" }
+fs-kernel-formats = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "25fb5d99984ad8445dc3899a5828a9ece6b12534" }
+fs-kernel-scene-frame = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "25fb5d99984ad8445dc3899a5828a9ece6b12534" }
+fs-kernel-scene-stage = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "25fb5d99984ad8445dc3899a5828a9ece6b12534" }
