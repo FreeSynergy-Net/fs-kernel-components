@@ -17,7 +17,7 @@ fn init() {
     let tmp = std::env::temp_dir().join(format!("fs-wheel-{}.png", std::process::id()));
     let _ = snapshot(Picture::new(Arc::new(Fake), 200, 100), &tmp);
     let _ = std::fs::remove_file(&tmp);
-    blinc_theme::ThemeState::init_default();
+    fs_components_render::init_host_theme();
     blinc_core::reactive::set_stateful_deps_notifier(|ids| {
         blinc_layout::check_stateful_deps(ids);
     });

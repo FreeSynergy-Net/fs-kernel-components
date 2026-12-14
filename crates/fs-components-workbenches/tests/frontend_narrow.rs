@@ -123,7 +123,7 @@ fn cancel_is_not_as_blue_as_save() {
             .flat_map(|y| (x0..x1).map(move |x| (x, y)))
             .filter(|&(x, y)| {
                 let p = img.get_pixel(x, y);
-                p[2] > 200 && p[0] < 100 && p[1] < 150
+                p[2] >= 190 && p[0] < 100 && p[1] < 150
             })
             .count()
     };

@@ -34,6 +34,15 @@ pub fn host_theme_bundle() -> ThemeBundle {
     blinc_theme::platform_theme_bundle().with_css(blinc_cn::cn_styles::CN_STYLES)
 }
 
+/// Installs the host-OS theme as the global theme state, in the scheme the system reports: what `fs_components_render::init_host_theme()` did
+/// before Blinc made it Hybrid (see [`host_theme_bundle`]). For tests and small tools that need a theme and no more.
+pub fn init_host_theme() {
+    blinc_theme::ThemeState::init(
+        host_theme_bundle(),
+        blinc_theme::detect_system_color_scheme(),
+    );
+}
+
 /// Fonts for symbols the system may lack: Blinc's bundled emoji subset (the upstream exception of ADR 0089). Once per
 /// process: each registration would add the font again.
 ///

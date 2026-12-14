@@ -23,7 +23,7 @@ fn a_refresh_after_a_picture_reaches_the_stateful_areas() {
         Picture::new(Arc::new(Fake), 300, 200),
         &tmp.file("first.png"),
     );
-    blinc_theme::ThemeState::init_default();
+    fs_components_render::init_host_theme();
     // What the window runner does outside its init guard: the notifier that tells stateful areas
     // which signals changed.
     blinc_core::reactive::set_stateful_deps_notifier(|ids| {
