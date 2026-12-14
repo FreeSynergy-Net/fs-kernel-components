@@ -6,4 +6,4 @@ mod format;
 mod source;
 
 pub use format::NumberFormat;
-pub use source::{BundledNumberFormats, NumberFormatSource};
+pub use source::{CldrNumberFormats, NumberFormatSource};

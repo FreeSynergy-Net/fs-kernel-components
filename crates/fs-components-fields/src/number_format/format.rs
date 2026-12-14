@@ -49,6 +49,17 @@ impl NumberFormat {
         self.grouping
     }
 
+    /// Whether `c` is the grouping separator or one of its look-alikes: any space (NBSP, U+202F, thin space) where the language
+    /// groups with a space, either apostrophe where it groups with one.
+    fn is_grouping(self, c: char) -> bool {
+        let Some(group) = self.grouping else {
+            return false;
+        };
+        c == group
+            || (c.is_whitespace() && group.is_whitespace())
+            || (matches!(c, '\'' | '\u{2019}') && matches!(group, '\'' | '\u{2019}'))
+    }
+
     /// The typed text as canonical text (`1,5` of German becomes `1.5`); blank stays blank.
     ///
     /// # Errors
@@ -63,7 +74,7 @@ impl NumberFormat {
         for c in typed.chars() {
             if c == self.decimal {
                 out.push(CANONICAL_POINT);
-            } else if Some(c) == self.grouping || c == '.' || c == ',' {
+            } else if self.is_grouping(c) || c == '.' || c == ',' {
                 return Err(Problem::AmbiguousNumber);
             } else {
                 out.push(c);
@@ -133,6 +144,17 @@ mod tests {
         assert_eq!(EN.parse("1,5"), Err(Problem::AmbiguousNumber));
         let no_group = NumberFormat::new(',', None);
         assert_eq!(no_group.parse("1.5"), Err(Problem::AmbiguousNumber));
+    }
+
+    #[test]
+    fn space_and_apostrophe_groupings_and_their_look_alikes_are_ambiguous() {
+        let fr = NumberFormat::new(',', Some('\u{202f}'));
+        for typed in ["1\u{202f}234,5", "1\u{a0}234,5", "1 234,5"] {
+            assert_eq!(fr.parse(typed), Err(Problem::AmbiguousNumber), "{typed}");
+        }
+        let ch = NumberFormat::new('.', Some('\u{2019}'));
+        assert_eq!(ch.parse("1'234.5"), Err(Problem::AmbiguousNumber));
+        assert_eq!(ch.parse("1.5"), Ok(Some(Decimal::parse("1.5").unwrap())));
     }
 
     #[test]

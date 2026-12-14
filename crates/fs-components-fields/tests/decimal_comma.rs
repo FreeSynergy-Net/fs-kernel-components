@@ -7,9 +7,12 @@
 use std::sync::Arc;
 
 use fs_components_fields::{
-    FieldInput, KeysAsText, Look, MeasureInput, NumberFormat, Problem, Say, UnitList, measure_text,
+    CldrNumberFormats, FieldInput, KeysAsText, Look, MeasureInput, NumberFormat,
+    NumberFormatSource, Problem, Say, UnitList, measure_text,
 };
+use fs_components_mf2::{Mf2Texts, Source};
 use fs_components_styles::StyleId;
+use fs_components_words::{Args, Locale, TextId, Words};
 use fs_types::{Decimal, Measure, UnitRef};
 
 /// A `Say` of a language: the keys come back as text, the number format is the language's.
@@ -84,4 +87,54 @@ fn the_measure_round_trips_in_both_profiles_with_the_same_decimal() {
     assert_eq!(wrong.measure(), Err(Problem::AmbiguousNumber));
     let same = measure_input(en()).typed("1.5", &eur());
     assert_eq!(same.measure(), typed.measure());
+}
+
+/// The format of a locale as the host takes it: the CLDR symbols.
+fn cldr(tag: &str) -> NumberFormat {
+    CldrNumberFormats.format(&Locale::parse(tag).unwrap())
+}
+
+#[test]
+fn the_cldr_formats_read_and_refuse_per_language() {
+    assert_eq!(cldr("de").parse("1,5"), Ok(Some(dec("1.5"))));
+    assert_eq!(cldr("en").parse("1.5"), Ok(Some(dec("1.5"))));
+    assert_eq!(cldr("de-CH").parse("1.5"), Ok(Some(dec("1.5"))));
+    assert_eq!(cldr("de-CH").parse("1,5"), Err(Problem::AmbiguousNumber));
+    assert_eq!(
+        cldr("fr").parse("1\u{202f}234,5"),
+        Err(Problem::AmbiguousNumber)
+    );
+    assert_eq!(cldr("fr").parse("1,5"), Ok(Some(dec("1.5"))));
+}
+
+const SHOWN: [Source; 4] = [
+    Source {
+        language: "en",
+        text: "shown = {$n :number}\n",
+    },
+    Source {
+        language: "de",
+        text: "shown = {$n :number}\n",
+    },
+    Source {
+        language: "de-CH",
+        text: "shown = {$n :number}\n",
+    },
+    Source {
+        language: "fr",
+        text: "shown = {$n :number}\n",
+    },
+];
+
+#[test]
+fn display_equals_what_mf2_prints_for_the_same_locale() {
+    let value = dec("12.5");
+    for tag in ["en", "de", "de-CH", "fr"] {
+        let locale = Locale::parse(tag).unwrap();
+        let printed = Mf2Texts::new(&SHOWN, &locale)
+            .say(&TextId::new("shown"), &Args::new().number("n", 12.5))
+            .text()
+            .to_owned();
+        assert_eq!(cldr(tag).show(&value), printed, "{tag}");
+    }
 }

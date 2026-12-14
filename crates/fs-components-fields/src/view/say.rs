@@ -6,7 +6,7 @@
 
 use fs_components_words::Locale;
 
-use crate::number_format::{BundledNumberFormats, NumberFormat, NumberFormatSource};
+use crate::number_format::{CldrNumberFormats, NumberFormat, NumberFormatSource};
 
 /// Something that turns a translation key into text.
 pub trait Say: Send + Sync {
@@ -15,7 +15,7 @@ pub trait Say: Send + Sync {
 
     /// How the reader's language writes a number (the number part of the language profile); English until a host says more.
     fn number_format(&self) -> NumberFormat {
-        BundledNumberFormats.format(&Locale::english())
+        CldrNumberFormats.format(&Locale::english())
     }
 }
 

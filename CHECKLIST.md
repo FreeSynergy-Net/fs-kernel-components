@@ -18,3 +18,4 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] 14.12. Look N2: going back to "system" means removing the value `fs.look.scheme`; the settings form must offer a reset
 - [x] 14.12. Changelog text: name the AI help in an English bullet too (0.7.1 names it only in the German line) (done 14.12.)
 - [ ] 14.12. Look proof: the picture test `look_pictures` of fs-kernel-forms 0.8.0 runs nowhere (no graphics adapter locally or in CI), so the pixel proof per style and scheme is unproven until a machine with an adapter runs it; the token test `look_live` covers the resolved tokens only
+- [ ] N1 follow-up: the host passes the reader's locale to `Say::number_format()` (today it defaults to English for a `Say` that does not override it, for example the closure `Say` of the app); a person's own number-format override later is a settings-profile entry on top of the CLDR symbols.

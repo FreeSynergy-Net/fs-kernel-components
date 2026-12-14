@@ -43,7 +43,7 @@ pub use measure::{
     unit_label,
 };
 pub use mode::Mode;
-pub use number_format::{BundledNumberFormats, NumberFormat, NumberFormatSource};
+pub use number_format::{CldrNumberFormats, NumberFormat, NumberFormatSource};
 pub use problem::Problem;
 pub use slot::{FieldSlot, SlotReason, SlotState};
 pub use suggest::{Suggest, SuggestFromList};

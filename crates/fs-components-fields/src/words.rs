@@ -9,7 +9,7 @@ use fs_components_mf2::{Mf2Texts, Source, language_files};
 use fs_components_words::{Locale, Localized};
 
 use crate::kinds::Decimal;
-use crate::number_format::{BundledNumberFormats, NumberFormat, NumberFormatSource};
+use crate::number_format::{CldrNumberFormats, NumberFormat, NumberFormatSource};
 use crate::{BasicField, Entry, Kind, Problem, Say};
 
 /// The two language files of the fields; every key of [`FieldWords::keys`] is in both (`tests/own_words.rs`).
@@ -86,7 +86,7 @@ impl Localized for FieldWords {
                     (key, sentence)
                 })
                 .collect(),
-            BundledNumberFormats.format(locale),
+            CldrNumberFormats.format(locale),
         )
     }
 }

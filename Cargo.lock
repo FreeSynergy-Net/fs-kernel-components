@@ -1961,7 +1961,6 @@ dependencies = [
  "fs-components-words",
  "fs-types",
  "image",
- "toml",
  "wgpu",
 ]
 
