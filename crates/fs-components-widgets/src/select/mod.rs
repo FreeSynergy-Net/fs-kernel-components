@@ -26,6 +26,7 @@ mod option_lines;
 mod props;
 mod record_names;
 mod slot;
+mod step;
 mod styles;
 mod view;
 
