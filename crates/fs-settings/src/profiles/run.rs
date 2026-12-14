@@ -7,7 +7,8 @@
 use std::sync::Arc;
 
 use fs_interfaces::module::{Refusal, Value};
-use fs_interfaces::object::{Budget, ConditionSpec, Keyed, Node, Permit, ProfileSubject, Reply};
+use fs_interfaces::object::{Budget, CommandKey, ConditionSpec, Keyed, Node, Permit, ProfileSubject, Reply};
+use fs_types::contract_name::CheckedName;
 
 use super::name::bad;
 use super::shipped::ShippedProfiles;
@@ -70,15 +71,11 @@ fn word(text: &str) -> bool {
             .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
 }
 
-/// A command key as the modules write them: words joined by dots (card S28).
-fn command_key(text: &str) -> Result<String, Refusal> {
-    if text.len() <= 96 && text.split('.').all(word) {
-        Ok(text.to_owned())
-    } else {
-        Err(bad(
-            "a command key is words of a-z, 0-9 and `-` joined by dots",
-        ))
-    }
+/// A command key as the modules write them (the contract's [`CommandKey`], checked once here at the edge).
+fn command_key(text: &str) -> Result<CommandKey, Refusal> {
+    CommandKey::parse(text).map_err(|_| {
+        bad("a command key is words of a-z, 0-9 and `-` joined by dots")
+    })
 }
 
 fn condition(node: &Node, role: &str, depth: u8) -> Result<ConditionSpec, Refusal> {

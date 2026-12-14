@@ -21,21 +21,21 @@ pub(super) fn same(a: &str, b: &str) -> bool {
 }
 
 pub(super) fn bad(detail: &str) -> Refusal {
-    Refusal::of("bad-arguments", 400, detail)
+    Refusal::from_wire("bad-arguments", 400, detail, None)
 }
 
 pub(super) fn forbidden(detail: &str) -> Refusal {
-    Refusal::of("forbidden", 403, detail)
+    Refusal::from_wire("forbidden", 403, detail, None)
 }
 
 pub(super) fn missing(detail: &str) -> Refusal {
-    Refusal::of("not-found", 404, detail)
+    Refusal::from_wire("not-found", 404, detail, None)
 }
 
 pub(super) fn taken(detail: &str) -> Refusal {
-    Refusal::of("conflict", 409, detail)
+    Refusal::from_wire("conflict", 409, detail, None)
 }
 
 pub(super) fn unavailable(detail: &str) -> Refusal {
-    Refusal::of("unavailable", 503, detail)
+    Refusal::from_wire("unavailable", 503, detail, None)
 }

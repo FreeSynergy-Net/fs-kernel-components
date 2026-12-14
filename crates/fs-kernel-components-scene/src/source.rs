@@ -1,8 +1,9 @@
 //! Pattern: Strategy – how the block gets its picture from the modules: a tree from a root, or a flat set from a scope.
 
 use fs_interfaces::module::{PageQuery, Value};
-use fs_interfaces::object::{Dispatch, Node, Reply, TreeAsk};
+use fs_interfaces::object::{Dispatch, KindName, Node, ObjectRef, Reply, TreeAsk};
 use fs_kernel_scene_stage::vocabulary::{FORM, field, kind};
+use fs_types::contract_name::CheckedName;
 
 use crate::Subject;
 use crate::asked::asked;
@@ -43,15 +44,15 @@ pub(crate) trait Source {
 }
 
 /// The one place that turns the description's [`Subject`] into its object.
-pub(crate) fn source(kind: &str, subject: &Subject) -> Box<dyn Source> {
+pub(crate) fn source(kind: &KindName, subject: &Subject) -> Box<dyn Source> {
     match subject {
         Subject::Tree { root, depth } => Box::new(FromRoot {
-            kind: kind.to_owned(),
+            kind: kind.clone(),
             root: root.clone(),
             depth: *depth,
         }),
         Subject::Set { scope } => Box::new(FromScope {
-            kind: kind.to_owned(),
+            kind: kind.clone(),
             scope: scope.clone(),
         }),
     }
@@ -59,16 +60,14 @@ pub(crate) fn source(kind: &str, subject: &Subject) -> Box<dyn Source> {
 
 /// A root object and what hangs below it: `tree`.
 struct FromRoot {
-    kind: String,
+    kind: KindName,
     root: String,
     depth: u32,
 }
 
 impl FromRoot {
-    fn ask<'d>(&self, dispatch: &'d dyn Dispatch, kind: &str, record: &str) -> Reply<'d, Answer> {
-        let mut ask = TreeAsk::new(FORM, self.depth, asked());
-        kind.clone_into(&mut ask.kind);
-        record.clone_into(&mut ask.root);
+    fn ask<'d>(&self, dispatch: &'d dyn Dispatch, kind: &KindName, record: &str) -> Reply<'d, Answer> {
+        let ask = TreeAsk::new(&ObjectRef::new(kind.clone(), record), FORM, self.depth, asked());
         let reply = dispatch.tree(ask);
         Box::pin(async {
             Ok(Answer {
@@ -95,9 +94,13 @@ impl Source for FromRoot {
         seen: Option<&Seen>,
     ) -> Question<'d> {
         match seen {
-            Some(seen) if record != self.root => Question {
-                parent: Some(seen.parent.clone()),
-                reply: self.ask(dispatch, &seen.of, record),
+            // The kind comes off the wire (the host remembered it as text): parsed here, once; a word that is no kind asks for everything.
+            Some(seen) if record != self.root => match KindName::parse(&seen.of) {
+                Ok(of) => Question {
+                    parent: Some(seen.parent.clone()),
+                    reply: self.ask(dispatch, &of, record),
+                },
+                Err(_) => self.all(dispatch),
             },
             _ => self.all(dispatch),
         }
@@ -106,7 +109,7 @@ impl Source for FromRoot {
 
 /// The records of a scope, side by side under a grouping of the host's own: `page`.
 struct FromScope {
-    kind: String,
+    kind: KindName,
     scope: String,
 }
 
@@ -130,7 +133,7 @@ impl Source for FromScope {
                     page.records
                         .iter()
                         .take(room)
-                        .map(|record| Node::of_record(&record_kind, record)),
+                        .map(|record| Node::of_record(record_kind.as_str(), record)),
                 );
                 cursor = page.next;
                 if cursor.is_empty() || records.len() == MAX_RECORDS {
