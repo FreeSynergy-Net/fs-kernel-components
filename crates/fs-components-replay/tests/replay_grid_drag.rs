@@ -43,7 +43,10 @@ fn surface(g: &CalendarGrid) -> Option<Headless> {
     }
     fs_components_widgets::live::set_min_gap_ms(0);
     let mut ui = Headless::new(W as u32, H as u32).ok()?;
-    ui.theme(blinc_cn::cn_bundle(), ColorScheme::Light);
+    ui.theme(
+        fs_components_render::host_theme_bundle(),
+        ColorScheme::Light,
+    );
     let shown = g.clone();
     ui.mount(move |_| shown.build(W, H));
     ui.settle();

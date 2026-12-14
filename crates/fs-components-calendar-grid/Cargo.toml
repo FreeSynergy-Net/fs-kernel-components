@@ -24,6 +24,7 @@ fs-components-mf2 = { path = "../fs-components-mf2", version = "0.7.3" }
 chrono = { version = "0.4", default-features = false, features = ["alloc"] }
 
 [dev-dependencies]
+fs-components-render = { path = "../fs-components-render", version = "0.7.3" }
 # The kit row: the views of the registry are the `views` of the block contract.
 fs-components-catalog = { path = "../fs-components-catalog", version = "0.7.3" }
 blinc_theme.workspace = true

@@ -41,7 +41,7 @@ pub fn serial() -> std::sync::MutexGuard<'static, ()> {
 }
 
 fn bundle() -> blinc_theme::ThemeBundle {
-    blinc_cn::cn_bundle().with_css(fs_components_widgets::styles())
+    fs_components_render::host_theme_bundle().with_css(fs_components_widgets::styles())
 }
 
 /// Theme and reactive state, as a window would set them up.

@@ -141,7 +141,10 @@ fn the_people_list_marks_the_row_itself_and_the_sheet() {
 fn start() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
-        blinc_theme::ThemeState::init(blinc_cn::cn_bundle(), blinc_theme::ColorScheme::Light);
+        blinc_theme::ThemeState::init(
+            fs_components_render::host_theme_bundle(),
+            blinc_theme::ColorScheme::Light,
+        );
         blinc_core::BlincContextState::init(
             blinc_core::reactive::global_graph(),
             Arc::new(std::sync::Mutex::new(blinc_core::HookState::new())),

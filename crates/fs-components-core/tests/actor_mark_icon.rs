@@ -57,7 +57,10 @@ fn parts(mark: &Mark) -> (usize, usize) {
 
 #[test]
 fn the_word_stands_without_a_symbol_and_beside_one() {
-    blinc_theme::ThemeState::init(blinc_cn::cn_bundle(), blinc_theme::ColorScheme::Light);
+    blinc_theme::ThemeState::init(
+        fs_components_render::host_theme_bundle(),
+        blinc_theme::ColorScheme::Light,
+    );
     // no icon theme is chosen, and the built-in set has no `computer`
     let ai = mark("core.ai");
     assert_eq!((ai.word(), ai.icon().as_str()), ("AI", "computer"));

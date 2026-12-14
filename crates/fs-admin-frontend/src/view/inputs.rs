@@ -211,7 +211,10 @@ mod tests {
     fn the_plain_input_carries_the_font_class() {
         use blinc_layout::prelude::ElementBuilder;
         let _g = crate::view::graph_test_lock();
-        blinc_theme::ThemeState::init(blinc_cn::cn_bundle(), blinc_theme::ColorScheme::Light);
+        blinc_theme::ThemeState::init(
+            fs_components_render::host_theme_bundle(),
+            blinc_theme::ColorScheme::Light,
+        );
         if !blinc_core::BlincContextState::is_initialized() {
             blinc_core::BlincContextState::init(
                 global_graph(),

@@ -35,7 +35,10 @@ fn init() {
                 Arc::new(std::sync::atomic::AtomicBool::new(false)),
             );
         }
-        blinc_theme::ThemeState::init(blinc_cn::cn_bundle(), blinc_theme::ColorScheme::Light);
+        blinc_theme::ThemeState::init(
+            fs_components_render::host_theme_bundle(),
+            blinc_theme::ColorScheme::Light,
+        );
     });
 }
 

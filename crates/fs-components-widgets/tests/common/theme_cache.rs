@@ -21,7 +21,9 @@ static PARSED: Mutex<Option<(String, Vars, Stylesheet)>> = Mutex::new(None);
 fn bundle() -> ThemeBundle {
     static BUNDLE: OnceLock<ThemeBundle> = OnceLock::new();
     BUNDLE
-        .get_or_init(|| blinc_cn::cn_bundle().with_css(fs_components_widgets::styles()))
+        .get_or_init(|| {
+            fs_components_render::host_theme_bundle().with_css(fs_components_widgets::styles())
+        })
         .clone()
 }
 

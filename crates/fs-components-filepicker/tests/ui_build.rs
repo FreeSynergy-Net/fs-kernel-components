@@ -24,7 +24,10 @@ fn init() -> std::sync::MutexGuard<'static, ()> {
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
     fs_components_widgets::live::set_min_gap_ms(0);
-    blinc_theme::ThemeState::init(blinc_cn::cn_bundle(), blinc_theme::ColorScheme::Light);
+    blinc_theme::ThemeState::init(
+        fs_components_render::host_theme_bundle(),
+        blinc_theme::ColorScheme::Light,
+    );
     if !BlincContextState::is_initialized() {
         BlincContextState::init(
             global_graph(),
