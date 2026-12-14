@@ -7,7 +7,9 @@
 use std::sync::Arc;
 
 use fs_interfaces::module::{Refusal, Value};
-use fs_interfaces::object::{Budget, CommandKey, ConditionSpec, Keyed, Node, Permit, ProfileSubject, Reply};
+use fs_interfaces::object::{
+    Budget, CommandKey, ConditionSpec, Keyed, Node, Permit, ProfileSubject, Reply,
+};
 use fs_types::contract_name::CheckedName;
 
 use super::name::bad;
@@ -73,9 +75,8 @@ fn word(text: &str) -> bool {
 
 /// A command key as the modules write them (the contract's [`CommandKey`], checked once here at the edge).
 fn command_key(text: &str) -> Result<CommandKey, Refusal> {
-    CommandKey::parse(text).map_err(|_| {
-        bad("a command key is words of a-z, 0-9 and `-` joined by dots")
-    })
+    CommandKey::parse(text)
+        .map_err(|_| bad("a command key is words of a-z, 0-9 and `-` joined by dots"))
 }
 
 fn condition(node: &Node, role: &str, depth: u8) -> Result<ConditionSpec, Refusal> {

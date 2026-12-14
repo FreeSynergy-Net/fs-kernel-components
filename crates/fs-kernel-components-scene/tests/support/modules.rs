@@ -53,7 +53,9 @@ impl Dispatch for FakeModules {
         if self.endless || at + 1 < self.persons.len() {
             page.next = (at + 1).to_string();
         }
-        self.paged.borrow_mut().push((kind.as_str().to_owned(), query));
+        self.paged
+            .borrow_mut()
+            .push((kind.as_str().to_owned(), query));
         Box::pin(async { Ok(page) })
     }
 
