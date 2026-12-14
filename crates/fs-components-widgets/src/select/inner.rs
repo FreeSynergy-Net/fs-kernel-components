@@ -16,12 +16,14 @@ use blinc_layout::prelude::text;
 use blinc_layout::selector::InputRef;
 use blinc_layout::widgets::text_input::{SharedTextInputData, text_input};
 use fs_components_core::actor_mark::beside;
+use fs_components_core::keys::bind_keys;
 use fs_components_primitives::FieldData;
 
 use super::labels::Labels;
 use super::model::{Mode, State, Wait};
 use super::option_lines::{listed, option};
 use super::slot::Slot;
+use super::step::Step;
 use crate::disabled::{Disabled, Labels as DisabledLabels, Why};
 use crate::dropdown::dropdown;
 
@@ -152,7 +154,21 @@ impl Plain {
             let create = Arc::clone(create);
             menu = menu.item(labels.create.clone(), move || create());
         }
-        div().id(format!("{id}-control")).child(menu.into_element())
+        // the arrows of the closed control walk the options (the open list has its own keys)
+        let (walk, pick) = (state.clone(), Arc::clone(&act.pick));
+        let control = div().id(format!("{id}-control")).child(menu.into_element());
+        bind_keys(
+            control,
+            Arc::new(
+                move |event| match Step::of(&event).and_then(|s| s.from(&walk)) {
+                    Some(iri) => {
+                        pick(&iri);
+                        true
+                    }
+                    None => false,
+                },
+            ),
+        )
     }
 
     fn several(

@@ -132,6 +132,18 @@ fn sort_by_order(columns: &mut [Column], rows: &[FormRow]) {
     }
 }
 
+/// The name of a column as the reader sees it: a name that is a word id of the host or the module (`step.column.person`) is
+/// its sentence, any other name (a value of the data) stays as it is. A column name is the one text of the board that a module may
+/// send as a word id, so it is said here once for both ways a name arrives (`choices` of the channel, `column-label` of a card).
+fn worded(name: &str, say: &dyn Fn(&str) -> String) -> String {
+    let said = say(name);
+    if said.is_empty() {
+        name.to_owned()
+    } else {
+        said
+    }
+}
+
 /// [`columns_said`] for a caller without sentences: the reason of a withheld reference stays its word id.
 #[must_use]
 pub fn columns_of(input: &FormInput) -> Vec<Column> {
@@ -146,7 +158,7 @@ pub fn columns_said(input: &FormInput, say: &dyn Fn(&str) -> String) -> Vec<Colu
     let named = input.channel("column").map_or(&[][..], |c| &c.choices[..]);
     let mut out: Vec<Column> = named
         .iter()
-        .map(|(key, label)| Column::new(key, label))
+        .map(|(key, label)| Column::new(key, &worded(label, say)))
         .collect();
     let mut mixed: Vec<usize> = Vec::new(); // columns whose cards name more than one lane
     for row in &input.rows {
@@ -158,7 +170,7 @@ pub fn columns_said(input: &FormInput, say: &dyn Fn(&str) -> String) -> Vec<Colu
                 .first_shown("column-label", say)
                 .or_else(|| row.first_shown("column", say))
                 .unwrap_or_else(|| ShownText::new(""));
-            out.push(Column::new(column, name.as_str()));
+            out.push(Column::new(column, &worded(name.as_str(), say)));
             out.len() - 1
         });
         if let Some(lane) = row.get("lane").filter(|l| !l.is_empty()) {
@@ -183,3 +195,6 @@ pub fn columns_said(input: &FormInput, say: &dyn Fn(&str) -> String) -> Vec<Colu
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+mod worded_tests;
