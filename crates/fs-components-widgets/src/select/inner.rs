@@ -16,7 +16,6 @@ use blinc_layout::prelude::text;
 use blinc_layout::selector::InputRef;
 use blinc_layout::widgets::text_input::{SharedTextInputData, text_input};
 use fs_components_core::actor_mark::beside;
-use fs_components_core::keys::bind_keys;
 use fs_components_primitives::FieldData;
 
 use super::labels::Labels;
@@ -149,26 +148,19 @@ impl Plain {
                 .child(name)
                 .child(text("\u{25BE}").class("fs-select-icon"))
         };
-        let mut menu = listed(dropdown(trigger).width(LIST_WIDTH), state, act);
+        // the arrows of the closed control walk the options; they are bound on the trigger (the one tab stop), not on a wrapper
+        let mut menu = listed(
+            dropdown(trigger)
+                .width(LIST_WIDTH)
+                .keys(arrows(state.clone(), Arc::clone(&act.pick))),
+            state,
+            act,
+        );
         if let Some(create) = &act.create {
             let create = Arc::clone(create);
             menu = menu.item(labels.create.clone(), move || create());
         }
-        // the arrows of the closed control walk the options (the open list has its own keys)
-        let (walk, pick) = (state.clone(), Arc::clone(&act.pick));
-        let control = div().id(format!("{id}-control")).child(menu.into_element());
-        bind_keys(
-            control,
-            Arc::new(
-                move |event| match Step::of(&event).and_then(|s| s.from(&walk)) {
-                    Some(iri) => {
-                        pick(&iri);
-                        true
-                    }
-                    None => false,
-                },
-            ),
-        )
+        div().id(format!("{id}-control")).child(menu.into_element())
     }
 
     fn several(
@@ -231,6 +223,19 @@ impl Plain {
             });
         within(div(), room).class("fs-select-field").child(line)
     }
+}
+
+/// What Up and Down do on the trigger of a closed select: choose the option before or after the chosen one (`pick`); every other key
+/// is not used.
+fn arrows(state: State, pick: Call) -> crate::dropdown::KeyHook {
+    Arc::new(move |event| {
+        Step::of(&event)
+            .and_then(|step| step.from(&state))
+            .is_some_and(|iri| {
+                pick(&iri);
+                true
+            })
+    })
 }
 
 /// The name Blinc is to propose for what is typed: the first one that goes on from it (empty: none).
