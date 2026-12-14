@@ -4,6 +4,9 @@ Version = tag.
 
 ## Unreleased
 
+- **fs-components-fields: components for a `Measure` field (UN-4, additive):** `MeasureInput` (amount plus a unit chooser, built on the number input and the choice input), `measure_display`, `measure_cell`, `measure_text`. The value is always a `fs_types::Measure`, parsed once at the edge (a wrong part has its `Problem`); the chooser lists the units of a `UnitSource` (trait, `UnitList` is the fixed-list object), a preferred unit only starts a new value. The unit word is the text key `unit.<canonical>` (else the code); new key `field.measure` (en, de). Written with AI help, Claude Sonnet 5.5.
+- Auf Deutsch: Komponenten für ein Mengenfeld (Betrag und Einheit mit Auswahl). Mit KI-Hilfe geschrieben, Claude Sonnet 5.5.
+
 ## 0.7.3
 
 - **The 0.7.0 line of the interfaces (branch `unreviewed/components-070-r2`):** the workspace develops against the head of `next/0.7.0` of fs-kernel-interfaces (`[patch."https://github.com/FreeSynergy-Net/fs-crates"]`, ends when 0.7.0 is in the registry); `fs-interfaces`, `fs-kernel-decision`, `fs-kernel-registry` and the scene crates are asked at 0.7.0. `fs-settings`: refusals are made by `Refusal::from_wire` (the old `Refusal::of(word, status, detail)` is gone), a stored command key is a `CommandKey` (parsed at the edge, the own word check is gone). `fs-kernel-components-scene`: the kind of a block and of a signal line is a `KindName`, the command a `CommandKey`, both parsed when the description is read (a bad word names itself in the `DescriptionError`); the tree is asked by `TreeAsk::new(&ObjectRef, ...)`. Tests follow (`Refusal::status().code()`, `detail()`). Written with the help of Claude (Anthropic).
