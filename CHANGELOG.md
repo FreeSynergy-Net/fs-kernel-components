@@ -4,6 +4,8 @@ Version = tag.
 
 ## Unreleased
 
+## 0.7.2
+
 - **fs-components-words: the shared text `common.not-set-up-yet` (en, de), data only, additive.** An empty page of a program that waits for the person to say who they are shows it; the wire carries only the name. No code change. Working version, only lightly tested, may change. Written with AI help, Claude Sonnet 5.5.
 - Auf Deutsch: Neuer gemeinsamer Text `common.not-set-up-yet` (en, de). Mit KI-Hilfe geschrieben, Claude Sonnet 5.5.
 
