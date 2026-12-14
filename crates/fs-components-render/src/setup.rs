@@ -13,7 +13,7 @@ use blinc_theme::ThemeBundle;
 pub fn bundle(css: &str) -> ThemeBundle {
     match crate::chosen_style() {
         Some(_) => crate::style_bundle_of(fs_components_styles::current_look(), css),
-        None => blinc_cn::cn_bundle()
+        None => host_theme_bundle()
             .with_css(fs_components_styles::styles::control_tokens::TOKENS.to_owned())
             .with_css(fs_components_styles::styles::block_tokens::sheet(
                 fs_components_styles::style(fs_components_styles::StyleId::Admin),
@@ -23,6 +23,15 @@ pub fn bundle(css: &str) -> ThemeBundle {
             ))
             .with_css(css.to_owned()),
     }
+}
+
+/// The theme bundle of the host OS (Adwaita, Fluent, Aqua ...) with the component library's sheet.
+///
+/// Since upstream commit 987b1175 `blinc_cn::cn_bundle()` is the Universal Hybrid theme on every platform; this is what it
+/// was before, so every platform keeps its own look. Whether Hybrid becomes the default is a strategy decision, not made
+/// here. Defined once: windows, pictures and the test helpers of all components call this.
+pub fn host_theme_bundle() -> ThemeBundle {
+    blinc_theme::platform_theme_bundle().with_css(blinc_cn::cn_styles::CN_STYLES)
 }
 
 /// Fonts for symbols the system may lack: Blinc's bundled emoji subset (the upstream exception of ADR 0089). Once per
