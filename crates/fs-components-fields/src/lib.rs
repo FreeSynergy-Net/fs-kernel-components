@@ -28,6 +28,7 @@ pub mod mode;
 pub mod problem;
 pub mod slot;
 pub mod suggest;
+pub mod table_edit;
 pub mod view;
 pub mod words;
 pub mod zone;
@@ -44,6 +45,10 @@ pub use mode::Mode;
 pub use problem::Problem;
 pub use slot::{FieldSlot, SlotReason, SlotState};
 pub use suggest::{Suggest, SuggestFromList};
+pub use table_edit::{
+    CellEdited, CellKind, CellState, CellValue, EditColumn, EditRow, EditableTable,
+    RowAddRequested, RowRef, TableEvents,
+};
 pub use view::{
     Candidate, ChoiceInput, FieldInput, Follow, KeysAsText, KeywordsInput, LINK_CONTRAST, Look,
     ReferenceInput, ReferenceSource, SEGMENTS_UP_TO, Say, area_styles, cell, compact, compact_text,
