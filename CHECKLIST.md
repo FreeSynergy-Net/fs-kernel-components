@@ -16,5 +16,5 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] The test of `common.not-set-up-yet` (`crates/fs-components-words/tests/common_set.rs`) uses the literal words; at the next `fs-interfaces` pin (0.6.17 or later) assert against `Notice::not_set_up_yet().text()` instead (define once).
 - [ ] 14.12. Look K2 (C1's repaint card): `LookFollow` refreshes on a background thread, so `set_style` changes the process-wide theme OFF the UI thread and nothing asks for a redraw: hand the change to the UI thread (event-loop proxy) and request a redraw there; proof of a live repaint in a RUNNING installed window (settings program -> service -> window) is still open (owner C1, after the publish)
 - [ ] 14.12. Look N2: going back to "system" means removing the value `fs.look.scheme`; the settings form must offer a reset
-- [ ] 14.12. Changelog text: name the AI help in an English bullet too (0.7.1 names it only in the German line)
+- [x] 14.12. Changelog text: name the AI help in an English bullet too (0.7.1 names it only in the German line) (done 14.12.)
 - [ ] 14.12. Look proof: the picture test `look_pictures` of fs-kernel-forms 0.8.0 runs nowhere (no graphics adapter locally or in CI), so the pixel proof per style and scheme is unproven until a machine with an adapter runs it; the token test `look_live` covers the resolved tokens only

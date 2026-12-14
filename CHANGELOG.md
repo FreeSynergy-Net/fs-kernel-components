@@ -5,6 +5,7 @@ Version = tag.
 ## Unreleased
 
 - **fs-components-fields: components for a `Measure` field (UN-4, additive):** `MeasureInput` (amount plus a unit chooser, built on the number input and the choice input), `measure_display`, `measure_cell`, `measure_text`. The value is always a `fs_types::Measure`, parsed once at the edge (a wrong part has its `Problem`); the chooser lists the units of a `UnitSource` (trait, `UnitList` is the fixed-list object), a preferred unit only starts a new value. The unit word is the text key `unit.<canonical>` (else the code); new key `field.measure` (en, de). Written with AI help, Claude Sonnet 5.5.
+- 14.12. changelog 0.7.1 names the AI help in its English bullet too.
 - Auf Deutsch: Komponenten für ein Mengenfeld (Betrag und Einheit mit Auswahl). Mit KI-Hilfe geschrieben, Claude Sonnet 5.5.
 
 ## 0.7.3
@@ -18,7 +19,7 @@ Version = tag.
 
 ## 0.7.1
 
-- **A running window follows the look settings (additive):** `follow_look` wires `StyleFollows::set_style` to `Settings::observe`, so a change of `fs.look.style` or `fs.look.scheme` restyles an open window; before, `StyleFollows` was only called from its own tests. The test `look_live` shows that the resolved tokens differ for each of the five styles and for light against dark. Not shown yet: a repaint in a real installed window (card for the starter owner).
+- **A running window follows the look settings (additive):** `follow_look` wires `StyleFollows::set_style` to `Settings::observe`, so a change of `fs.look.style` or `fs.look.scheme` restyles an open window; before, `StyleFollows` was only called from its own tests. The test `look_live` shows that the resolved tokens differ for each of the five styles and for light against dark. Not shown yet: a repaint in a real installed window (card for the starter owner). Written with AI help, Claude Sonnet 5.5.
 - **One key for light/dark:** the settings side writes `fs.look.scheme`; the starter's own `fs.look.color-scheme` is dropped in the same bundle. No settings row or program ever wrote it (checked in fs-settings and fs-module-setting), so no migration and no fallback read.
 - Auf Deutsch: Ein offenes Fenster folgt jetzt den Einstellungen für Stil und Hell/Dunkel. Mit KI-Hilfe geschrieben, Claude Sonnet 5.5.
 
