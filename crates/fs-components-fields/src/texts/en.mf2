@@ -66,6 +66,7 @@ hint.phone.country = +Code
 hint.phone.number = Number
 hint.reference.iri = Reference (address)
 hint.choice.key = Choose
+field.measure = Amount
 notice.choice.empty = There is nothing to choose.
 notice.reference.no-source = There is nothing to search here.
 hint.dateTime.date = Date YYYY-MM-DD

@@ -23,6 +23,7 @@ pub mod count;
 pub mod field;
 pub mod kinds;
 pub mod limit;
+pub mod measure;
 pub mod mode;
 pub mod problem;
 pub mod slot;
@@ -35,6 +36,10 @@ pub use count::{Counting, Steps};
 pub use field::{BasicField, Entry, Segment};
 pub use kinds::Kind;
 pub use limit::{Limit, LimitSetting};
+pub use measure::{
+    MeasureInput, OnMeasure, UnitList, UnitSource, measure_cell, measure_display, measure_text,
+    unit_label,
+};
 pub use mode::Mode;
 pub use problem::Problem;
 pub use slot::{FieldSlot, SlotReason, SlotState};
