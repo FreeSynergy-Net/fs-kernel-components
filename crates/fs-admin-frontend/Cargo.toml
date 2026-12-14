@@ -19,6 +19,7 @@ fs-components-app = { path = "../fs-components-app", version = "0.7.3" }
 fs-components-primitives = { path = "../fs-components-primitives", version = "0.7.3" }
 
 [dev-dependencies]
+fs-components-render = { path = "../fs-components-render", version = "0.7.3" }
 blinc_app.workspace = true
 wgpu = "26"
 blinc_animation.workspace = true

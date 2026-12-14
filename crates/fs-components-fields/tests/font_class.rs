@@ -24,7 +24,10 @@ fn count(b: &dyn ElementBuilder) -> usize {
 
 #[test]
 fn every_part_input_of_a_field_has_the_font_class_named_or_not() {
-    blinc_theme::ThemeState::init(blinc_cn::cn_bundle(), blinc_theme::ColorScheme::Light);
+    blinc_theme::ThemeState::init(
+        fs_components_render::host_theme_bundle(),
+        blinc_theme::ColorScheme::Light,
+    );
     if !BlincContextState::is_initialized() {
         BlincContextState::init(
             global_graph(),

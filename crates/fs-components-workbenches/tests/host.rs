@@ -18,7 +18,7 @@ use fs_components_workbenches::{Labels, ReaderWidget, register_fonts, styles};
 
 #[test]
 fn embedded_with_the_public_styles_the_columns_have_their_width() {
-    let bundle = blinc_cn::cn_bundle().with_css(styles());
+    let bundle = fs_components_render::host_theme_bundle().with_css(styles());
     blinc_theme::ThemeState::init(bundle.clone(), blinc_theme::ColorScheme::Light);
     BlincContextState::init(
         global_graph(),

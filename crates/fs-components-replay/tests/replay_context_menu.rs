@@ -77,7 +77,10 @@ mod headless {
             return;
         }
         let mut ui = Headless::new(400, 200).expect("a surface");
-        ui.theme(blinc_cn::cn_bundle(), ColorScheme::Light);
+        ui.theme(
+            fs_components_render::host_theme_bundle(),
+            ColorScheme::Light,
+        );
         let seen: Arc<Mutex<Vec<(f32, f32)>>> = Arc::default();
         let log = Arc::clone(&seen);
         ui.mount(move |_| {

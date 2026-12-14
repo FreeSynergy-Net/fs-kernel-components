@@ -21,7 +21,10 @@ fn has_class(b: &dyn ElementBuilder, class: &str) -> bool {
 
 fn theme() {
     if ThemeState::try_get().is_none() {
-        ThemeState::init(blinc_cn::cn_bundle(), ColorScheme::Light);
+        ThemeState::init(
+            fs_components_render::host_theme_bundle(),
+            ColorScheme::Light,
+        );
     }
 }
 

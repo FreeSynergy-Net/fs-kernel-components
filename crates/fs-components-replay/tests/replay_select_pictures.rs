@@ -25,7 +25,7 @@ fn mounted(props: Props) -> Option<(Headless, Arc<OnceLock<Select>>)> {
     fs_components_widgets::live::set_min_gap_ms(0);
     let mut ui = Headless::new(500, 400).ok()?;
     ui.theme(
-        blinc_cn::cn_bundle().with_css(STYLES.to_owned()),
+        fs_components_render::host_theme_bundle().with_css(STYLES.to_owned()),
         ColorScheme::Light,
     );
     let kept = Arc::new(OnceLock::new());

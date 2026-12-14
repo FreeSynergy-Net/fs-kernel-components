@@ -28,7 +28,7 @@ fn surface() -> Option<Headless> {
     fs_components_widgets::live::set_min_gap_ms(0);
     let mut ui = Headless::new(W as u32, H as u32).ok()?;
     ui.theme(
-        blinc_cn::cn_bundle().with_css(fs_components_kanban::styles()),
+        fs_components_render::host_theme_bundle().with_css(fs_components_kanban::styles()),
         ColorScheme::Light,
     );
     Some(ui)

@@ -14,7 +14,10 @@ use crate::rows_form_tests::{ctx, input};
 
 #[test]
 fn only_the_label_cell_of_a_marked_record_is_drawn_by_the_mark() {
-    blinc_theme::ThemeState::init(blinc_cn::cn_bundle(), blinc_theme::ColorScheme::Light);
+    blinc_theme::ThemeState::init(
+        fs_components_render::host_theme_bundle(),
+        blinc_theme::ColorScheme::Light,
+    );
     let mut data = input();
     let plain = data.rows[0].key.clone();
     data.rows.push(FormRow::of(

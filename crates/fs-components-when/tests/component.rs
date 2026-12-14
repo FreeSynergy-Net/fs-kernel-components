@@ -169,7 +169,10 @@ fn has(element: &dyn ElementBuilder, class: &str) -> bool {
 }
 
 fn window() {
-    blinc_theme::ThemeState::init(blinc_cn::cn_bundle(), blinc_theme::ColorScheme::Light);
+    blinc_theme::ThemeState::init(
+        fs_components_render::host_theme_bundle(),
+        blinc_theme::ColorScheme::Light,
+    );
     if !BlincContextState::is_initialized() {
         BlincContextState::init(
             global_graph(),

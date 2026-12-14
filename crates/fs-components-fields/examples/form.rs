@@ -45,7 +45,8 @@ fn main() {
         height: 700,
         ..Default::default()
     };
-    let bundle = blinc_cn::cn_bundle().with_css(fs_components_widgets::styles());
+    let bundle =
+        fs_components_render::host_theme_bundle().with_css(fs_components_widgets::styles());
     WindowedApp::run_with_theme(
         config,
         bundle,

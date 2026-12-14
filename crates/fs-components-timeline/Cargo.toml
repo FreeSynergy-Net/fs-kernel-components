@@ -21,6 +21,7 @@ fs-components-words = { path = "../fs-components-words", version = "0.7.3" }
 fs-components-core = { path = "../fs-components-core", version = "0.7.3" }
 
 [dev-dependencies]
+fs-components-render = { path = "../fs-components-render", version = "0.7.3" }
 blinc_theme.workspace = true
 blinc_app.workspace = true
 wgpu = "26"

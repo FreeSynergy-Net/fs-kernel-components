@@ -29,6 +29,7 @@ ashpd = { version = "=0.14.0", optional = true, default-features = false, featur
 tokio = { version = "1", optional = true, default-features = false, features = ["rt", "time"] }
 
 [dev-dependencies]
+fs-components-render = { path = "../fs-components-render", version = "0.7.3" }
 blinc_core.workspace = true
 blinc_theme.workspace = true
 # `tests/ui_build.rs` calls `init_text_measurer`, which exists only with this feature; without it

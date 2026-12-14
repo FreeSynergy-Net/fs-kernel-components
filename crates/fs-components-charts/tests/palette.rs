@@ -51,7 +51,7 @@ fn simulation_keeps_greys_and_collapses_red_and_green() {
 }
 
 fn check(scheme: ColorScheme) -> Vec<[f32; 3]> {
-    ThemeState::init(blinc_cn::cn_bundle(), scheme);
+    ThemeState::init(fs_components_render::host_theme_bundle(), scheme);
     let t = ThemeState::get();
     let accents: Vec<_> = [
         ColorToken::Primary,

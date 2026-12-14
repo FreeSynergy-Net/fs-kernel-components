@@ -127,7 +127,7 @@ pub fn render_with(
     let _guard = ONE_AT_A_TIME
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
-    let bundle = blinc_cn::cn_bundle();
+    let bundle = fs_components_render::host_theme_bundle();
     ThemeState::init(
         bundle.clone(),
         if dark {

@@ -70,6 +70,7 @@ version = "0.7.3"
 optional = true
 
 [dev-dependencies]
+fs-components-render = { path = "../fs-components-render", version = "0.7.3" }
 fs-components-catalog = { path = "../fs-components-catalog", version = "0.7.3" }
 fs-components-styles = { path = "../fs-components-styles", version = "0.7.3" }
 fs-components-words = { path = "../fs-components-words", version = "0.7.3" }

@@ -18,4 +18,5 @@ fs-components-words = { path = "../fs-components-words", version = "0.7.3" }
 fs-components-mf2 = { path = "../fs-components-mf2", version = "0.7.3" }
 
 [dev-dependencies]
+fs-components-render = { path = "../fs-components-render", version = "0.7.3" }
 proptest = "1"

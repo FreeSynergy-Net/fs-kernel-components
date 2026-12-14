@@ -16,6 +16,7 @@ mvt-reader = "2"
 geo-types = "0.7"
 
 [dev-dependencies]
+fs-components-render = { path = "../fs-components-render", version = "0.7.3" }
 blinc_app.workspace = true
 blinc_cn.workspace = true
 mvt = "0.15"

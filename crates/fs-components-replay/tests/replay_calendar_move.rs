@@ -134,7 +134,10 @@ fn block(view: &str, bound: bool) -> Option<(Arc<Port>, Headless)> {
     let mounted = View.mount_on(&input(), ctx, Day::new(2026, 12, 8).unwrap());
     fs_components_widgets::live::set_min_gap_ms(0);
     let mut ui = Headless::new(W as u32, H as u32).ok()?;
-    ui.theme(blinc_cn::cn_bundle(), ColorScheme::Light);
+    ui.theme(
+        fs_components_render::host_theme_bundle(),
+        ColorScheme::Light,
+    );
     ui.mount(move |_| mounted.build(W, H));
     ui.settle();
     Some((port, ui))
