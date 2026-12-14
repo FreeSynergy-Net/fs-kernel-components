@@ -8,6 +8,8 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] Calendar grid review items: week-cell text check, duplicated row sizing, public type hardening, column width as theme token. The settings suite formatting item belongs to the settings crate.
 - [ ] Settings access button at the app bar end, four screen checks, owner parameter for answers, settings grouped by owner, old settings command path cleaned up.
 - [ ] Context accessors for settings wait for the 0.6.0 pin lift and a security review in the bundle.
+- [ ] 14.12. Code editor (Blinc 3.5): the editor behind `source_editor` now builds only the rows near its view, so a very long text should open without a pause; add a picture or timing test with a text of many thousand lines and check that scroll, selection and the minimap still work.
+- [ ] 14.12. Canvas drawings (Blinc 3.5): canvases that draw a gradient or sit under a moving node stay on the fast row path; use the canvas for the planned canvas component, the draw component and the node editor (viewports in the compositor draw in the right order), and re-measure the chart and map canvases on a big data set.
 - [ ] Table and split give the list half the window; narrow columns break words; the split divider is drawn as a thick bar.
 - [ ] Reset confirm button says "Delete": the confirm dialog needs its own word through an additive contract change, plus a shared reset text.
 - [ ] Narrow columns wrap per letter in dialogs: the form has no width rule; the column fit needs a minimum width as data plus a visual proof.
