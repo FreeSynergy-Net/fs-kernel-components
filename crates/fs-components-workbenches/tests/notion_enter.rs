@@ -23,7 +23,7 @@ fn init() {
         &tmp,
     );
     let _ = std::fs::remove_file(&tmp);
-    blinc_theme::ThemeState::init_default();
+    fs_components_render::init_host_theme();
     // What the window runner installs: the notifier that tells stateful areas which signals changed.
     blinc_core::reactive::set_stateful_deps_notifier(|ids| {
         blinc_layout::check_stateful_deps(ids);

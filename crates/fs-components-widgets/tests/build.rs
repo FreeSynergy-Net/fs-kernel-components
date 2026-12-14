@@ -45,7 +45,7 @@ fn all_blocks() -> Vec<Block> {
 
 #[test]
 fn text_view_builds_every_block_kind() {
-    blinc_theme::ThemeState::init_default();
+    fs_components_render::init_host_theme();
     let handler: fs_components_widgets::LinkHandler = Arc::new(|_| {});
     let _ = TextView::new(all_blocks()).on_link(handler).build();
     let _ = TextView::new(Vec::new()).build();

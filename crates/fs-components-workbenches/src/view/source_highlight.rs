@@ -183,7 +183,7 @@ mod tests {
 
     #[test]
     fn the_theme_gives_every_kind_a_colour_and_keywords_differ_from_comments() {
-        blinc_theme::ThemeState::init_default();
+        fs_components_render::init_host_theme();
         let pal = SyntaxPalette::from_theme();
         assert_ne!(
             pal.colour(TokenKind::Keyword),

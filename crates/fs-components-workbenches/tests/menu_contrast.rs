@@ -74,7 +74,7 @@ fn contrast(a: [f64; 3], b: [f64; 3]) -> f64 {
 
 /// Every look the menu can have: the platform default and each style, light and dark.
 fn looks() -> Vec<(String, ColorTokens)> {
-    ThemeState::init_default();
+    fs_components_render::init_host_theme();
     let mut all = Vec::new();
     for scheme in [ColorScheme::Light, ColorScheme::Dark] {
         ThemeState::get().set_scheme(scheme);

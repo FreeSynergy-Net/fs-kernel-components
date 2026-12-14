@@ -42,7 +42,7 @@ fn editing_page(page: &str) -> (ReaderWidget, RenderTree) {
         &tmp,
     );
     let _ = std::fs::remove_file(&tmp);
-    blinc_theme::ThemeState::init_default();
+    fs_components_render::init_host_theme();
     blinc_core::reactive::set_stateful_deps_notifier(|ids| {
         blinc_layout::check_stateful_deps(ids);
     });
@@ -111,10 +111,10 @@ fn ink(c: [u8; 4]) -> bool {
     flat(c).iter().all(|v| *v < 100)
 }
 
-/// Blue-ish and not dark: the marking (and the thin caret).
+/// Blue-ish and not dark: the marking (and the thin caret). The thresholds fit the Linux primary since Blinc 74c9110d (0x2E74C8).
 fn blue(c: [u8; 4]) -> bool {
     let c = flat(c);
-    c[2] >= 240 && u16::from(c[0]) + 30 <= u16::from(c[2]) && c[0] < 235
+    c[2] >= 225 && u16::from(c[0]) + 30 <= u16::from(c[2]) && c[0] < 235
 }
 
 #[test]
