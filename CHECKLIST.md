@@ -12,3 +12,7 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] Reset confirm button says "Delete": the confirm dialog needs its own word through an additive contract change, plus a shared reset text.
 - [ ] Narrow columns wrap per letter in dialogs: the form has no width rule; the column fit needs a minimum width as data plus a visual proof.
 - [ ] Look follows the setting live: `AppWidget`-side `follow_look` (StyleFollows on `Settings::observe`) is in `unreviewed/look-scheme-fs-kernel-components`; needs the window proof (a pixel pair per style in a real window) and the release before the starter can pin it.
+- [ ] 14.12. Look (bundle review b9/3d): Craft is forced dark by `StyleFollows::set_style` but not in the forms picture path (`--color-scheme light` draws Craft light): settle which is right and make both paths agree (K3: look_pictures vs look_live)
+- [ ] 14.12. Look K2 (C1's repaint card): `LookFollow` refreshes on a background thread, so `set_style` changes the process-wide theme OFF the UI thread and nothing asks for a redraw: hand the change to the UI thread (event-loop proxy) and request a redraw there; proof of a live repaint in a RUNNING installed window (settings program -> service -> window) is still open (owner C1, after the publish)
+- [ ] 14.12. Look N2: going back to "system" means removing the value `fs.look.scheme`; the settings form must offer a reset
+- [ ] 14.12. Changelog text: name the AI help in an English bullet too (0.7.1 names it only in the German line)
