@@ -7,6 +7,7 @@
 use std::sync::Mutex;
 use std::sync::PoisonError;
 
+use blinc_core::BlincContextState;
 use fs_components_styles::{StyleId, current_style};
 use fs_settings::{Change, OnChange, Value};
 
@@ -31,7 +32,7 @@ impl StyleFollows {
     }
 
     /// A setting `key` has `value` now: change the style or the appearance when it is one of ours. True when the window's style was
-    /// set (the host builds its view again then).
+    /// set (the view is asked to be built again, see below).
     pub fn apply(&self, key: &str, value: &Value) -> bool {
         let Value::Choice(choice) = value else {
             return false;
@@ -56,6 +57,11 @@ impl StyleFollows {
             _ => return false,
         };
         crate::set_style(id, *dark, &self.css);
+        // `set_style` only swaps the tokens: what is built keeps the colours it took (`set_style`'s own note), so the view must be
+        // built again, whichever thread the settings observer runs on (the flag is atomic; before the window is up there is nothing).
+        if BlincContextState::is_initialized() {
+            BlincContextState::get().request_rebuild();
+        }
         true
     }
 }
