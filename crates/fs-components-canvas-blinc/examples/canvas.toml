@@ -1,0 +1,61 @@
+# Sample data of the canvas example: a few cards, one note and the connectors between them (made up; no store behind it).
+# Positions are world units, the origin is the middle of the first view.
+
+# The icon set the toolbar names are looked up in (freedesktop theme name); no theme found = the built-in glyphs.
+icon_theme = "breeze"
+
+[[card]]
+id = "plan"
+title = "Plan the release"
+body = "Scope, owners, date"
+x = -330.0
+y = -150.0
+width = 200.0
+height = 90.0
+
+[[card]]
+id = "build"
+title = "Build"
+body = "CI from the tag"
+x = -40.0
+y = -150.0
+width = 200.0
+height = 90.0
+
+[[card]]
+id = "check"
+title = "Check"
+body = "Review and test"
+x = -40.0
+y = 40.0
+width = 200.0
+height = 90.0
+
+[[card]]
+id = "ship"
+title = "Ship"
+body = "Notes and announcement"
+x = 260.0
+y = -55.0
+width = 200.0
+height = 90.0
+
+[[note]]
+id = "remember"
+text = "Windows is always on."
+x = -330.0
+y = 70.0
+width = 200.0
+height = 80.0
+
+[[link]]
+from = "plan"
+to = "build"
+
+[[link]]
+from = "build"
+to = "check"
+
+[[link]]
+from = "check"
+to = "ship"
