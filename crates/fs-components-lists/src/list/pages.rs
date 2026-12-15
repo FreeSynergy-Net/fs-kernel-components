@@ -5,8 +5,9 @@
 
 use fs_components_form::capability::PageSource;
 use fs_components_form::component::ItemKey;
-use fs_types::{BasicValue, Choice, Page, PageCursor, Reference};
+use fs_types::{Page, PageCursor};
 
+use super::keys::item_key;
 use crate::list_view::RowSource;
 use std::sync::Arc;
 
@@ -28,18 +29,6 @@ impl RowPages {
     }
 }
 
-/// The key of a row, as an item.
-fn key_of(text: &str) -> Option<ItemKey> {
-    Reference::parse(text)
-        .ok()
-        .map(ItemKey::Record)
-        .or_else(|| {
-            Choice::pick(text, &[text.to_owned()])
-                .ok()
-                .map(ItemKey::Choice)
-        })
-}
-
 impl PageSource for RowPages {
     fn page(&self, from: Option<&PageCursor>) -> Page<ItemKey> {
         let first = from.and_then(|c| c.0.parse::<usize>().ok()).unwrap_or(0);
@@ -47,7 +36,7 @@ impl PageSource for RowPages {
         let end = first + rows.len();
         let more = !rows.is_empty() && end < self.source.count();
         Page {
-            items: rows.iter().filter_map(|row| key_of(&row.key)).collect(),
+            items: rows.iter().filter_map(|row| item_key(&row.key)).collect(),
             next: more.then(|| PageCursor(end.to_string())),
         }
     }

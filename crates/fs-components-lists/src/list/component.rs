@@ -24,6 +24,7 @@ const PART_ROLE: &str = "cell";
 /// Pattern: Factory (catalog entry) – the `list` component: a [`Widget`](fs_components_core::flat::Widget) kind of the 2D
 /// family. It serves no single value (it draws a set; the single values are drawn by the primitives it asks for in the role of
 /// [`part_roles`](Self::part_roles)) and can send the command slots its block accepts.
+#[derive(Clone)]
 pub struct ListComponent {
     name: ComponentName,
     commands: Vec<CommandSlot>,
