@@ -11,6 +11,7 @@ Version = tag.
 - Auf Deutsch: Einbau der Liste (`mount_list`, `mount_model`, Ende des Fensters fragt den Host, `RowPages`; doppelte Schluessel werden abgelehnt; der Katalog liest `has`). Mit KI-Hilfe geschrieben, Claude Sonnet 5.5.
 - **fs-components-lists: table and tree_view read their rows through the list binding (H-1 W4a, W4b; no change of what they show).** `ListBinding::legacy_rows` (crate-private) gives the columns and the checked text of the cells; `table/form_view.rs` and `tree_view/form_view.rs` use it instead of `rows_form`. A form the binding refuses is shown as plain cells, as before. The grid (W4c) follows.
 - **fs-components-lists: the grid reads its rows through the list binding too (H-1 W4c; no change of what it shows).** `grid/form_view.rs` uses `ListBinding::legacy_rows`; `rows_form::columns_and_cells` is only the fallback of the binding now (doc note).
+- **fs-components / fs-components-lists: the block `list` has its view (H-1 K1, additive).** `list::form_view::View` (widget `List`) mounts `ListBinding` with the page scope of the window and drops a chosen record that is gone after a refresh; `views()` registers it, so List joins the views that report `choice` (the catalog gates `reports_choice`, `views` hold again). It draws no value until the host gives its primitives (`View::drawing`).
 
 ## 0.8.0
 
