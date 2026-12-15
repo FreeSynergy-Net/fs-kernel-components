@@ -4,13 +4,18 @@
 //! package or the user would bring, so the reader has one path; the file is the one source of its values.
 
 use crate::style::StyleId;
-use crate::theme_registry::{MemoryRegistry, Origin, ThemeKind};
+use crate::theme_registry::{MemoryRegistry, Origin, ThemeKind, ThemeName};
 
-/// One theme added: its three texts under `<name>`, `<name>.light`, `<name>.dark`.
+/// One theme added: its three texts under `<name>`, `<name>.light`, `<name>.dark`. A built-in name is always a good name; one
+/// that is not (never, it is a constant of this crate) adds nothing.
 fn add(r: MemoryRegistry, name: &str, (common, light, dark): (&str, &str, &str)) -> MemoryRegistry {
-    r.with(ThemeKind::Style, name, common)
-        .with(ThemeKind::Style, &format!("{name}.light"), light)
-        .with(ThemeKind::Style, &format!("{name}.dark"), dark)
+    let one = |r: MemoryRegistry, part: &str, text: &str| match ThemeName::parse(part) {
+        Ok(part) => r.with(ThemeKind::Style, &part, text),
+        Err(_) => r,
+    };
+    let r = one(r, name, common);
+    let r = one(r, &format!("{name}.light"), light);
+    one(r, &format!("{name}.dark"), dark)
 }
 
 /// The built-in themes.

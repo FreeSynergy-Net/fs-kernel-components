@@ -19,6 +19,7 @@ csscolorparser = { version = "0.9", default-features = false, features = ["named
 blinc_css.workspace = true
 # Where the data folders are (XDG on Linux, the known folders on Windows and macOS).
 dirs = "6"
+fs-kernel-catalogs.workspace = true
 # The descriptors of the built-in styles (`themes/<name>/theme.toml`).
 toml = "0.8"
 # Display words of the stack notes go through `Words` (ADR 0057); std only.

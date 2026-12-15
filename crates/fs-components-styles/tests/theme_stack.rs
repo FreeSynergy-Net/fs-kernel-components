@@ -4,6 +4,10 @@
 
 mod stack_support;
 
+mod name_support;
+#[allow(unused_imports)]
+use name_support::{n, words};
+
 use fs_components_styles::{
     Below, CssThemeError, Layered, MemoryRegistry, Origin, StackNote, ThemeKind, builtin_registry,
     registry_of,
@@ -151,7 +155,7 @@ fn unknown_tokens_are_told_once_per_theme() {
 fn a_missing_light_or_dark_part_is_empty_not_an_error() {
     let r = MemoryRegistry::new(Origin::System).with(
         ThemeKind::Style,
-        "tiny",
+        &n("tiny"),
         ":root { --fs-height-control: 30px; }",
     );
     let layers = Layered {
@@ -169,7 +173,7 @@ fn the_parts_of_a_theme_come_from_one_layer() {
     let system = registry(&[("soft", SOFT)]);
     let user = MemoryRegistry::new(Origin::User).with(
         ThemeKind::Style,
-        "soft",
+        &n("soft"),
         ":root { --space-1: 7px; }",
     );
     let layered = Layered { system, user };
@@ -210,11 +214,11 @@ fn a_part_in_another_folder_is_told_not_dropped_in_silence() {
     // The user puts only soft.light.css in their folder; the common part of soft is the system's.
     let user = MemoryRegistry::new(Origin::User).with(
         ThemeKind::Style,
-        "soft.light",
+        &n("soft.light"),
         ":root { --background: #101010; }",
     );
     let layered = Layered {
-        system: builtin_registry().with(ThemeKind::Style, "soft", SOFT[0]),
+        system: builtin_registry().with(ThemeKind::Style, &n("soft"), SOFT[0]),
         user,
     };
     let s = read(&layered, &["admin", "soft"]);

@@ -3,8 +3,13 @@
 //!
 //! Pattern: none (tests). Against the public API only; the system folder is the fixture `tests/themes/` (`styles/soft/`).
 
+mod name_support;
+#[allow(unused_imports)]
+use name_support::{n, words};
+
 use std::path::{Path, PathBuf};
 
+use fs_components_styles::theme_registry::ThemeName;
 use fs_components_styles::{
     Origin, StyleId, ThemeError, ThemeKind, ThemeRef, ThemeRegistry, read_from, registry_of, style,
     unknown_tokens,
@@ -25,7 +30,7 @@ fn user(case: &str) -> PathBuf {
 #[test]
 fn soft_is_found_by_name_and_read_over_the_admin_base() {
     let reg = registry_of(&system(), user("soft"));
-    assert_eq!(reg.names(ThemeKind::Style), ["soft"]);
+    assert_eq!(words(&reg.names(ThemeKind::Style)), ["soft"]);
     let soft = read_from(&reg, "soft", Some(style(StyleId::Admin))).unwrap();
     assert_eq!(soft.name, "soft");
     assert_eq!(
@@ -64,26 +69,26 @@ fn the_user_folder_adds_names_and_never_replaces_a_system_set_in_silence() {
     put(&dir, "mine", "mine.light.css", "");
     put(&dir, "mine", "mine.dark.css", "");
     let reg = registry_of(&system(), &dir);
-    assert_eq!(reg.names(ThemeKind::Style), ["mine", "soft"]);
+    assert_eq!(words(&reg.names(ThemeKind::Style)), ["mine", "soft"]);
     // both softs stay visible, told apart by their origin
     let soft: Vec<_> = reg
         .entries(ThemeKind::Style)
         .into_iter()
-        .filter(|e| e.name == "soft")
+        .filter(|e| e.name.as_str() == "soft")
         .collect();
     assert_eq!(
         soft,
         [
-            ThemeRef::of("soft", Origin::System),
-            ThemeRef::of("soft", Origin::User)
+            ThemeRef::of(n("soft"), Origin::System),
+            ThemeRef::of(n("soft"), Origin::User)
         ]
     );
     // without a source the system's answers; the user's is named
     assert_eq!(
-        reg.load(ThemeKind::Style, "soft").unwrap().origin,
+        reg.load(ThemeKind::Style, &n("soft")).unwrap().origin,
         Origin::System
     );
-    let mine = ThemeRef::of("soft", Origin::User);
+    let mine = ThemeRef::of(n("soft"), Origin::User);
     let user_soft = reg.load_from(ThemeKind::Style, &mine).unwrap();
     assert_eq!(user_soft.origin, Origin::User);
     assert!(user_soft.text.contains("1px"));
@@ -102,11 +107,11 @@ fn a_flat_css_file_is_not_a_set() {
     .unwrap();
     std::fs::write(dir.join("flat.css"), ":root { --radius-default: 1px; }").unwrap();
     let reg = registry_of(&system(), &dir);
-    assert_eq!(reg.names(ThemeKind::Style), ["soft"]);
-    assert!(reg.load(ThemeKind::Style, "flat").is_err());
+    assert_eq!(words(&reg.names(ThemeKind::Style)), ["soft"]);
+    assert!(reg.load(ThemeKind::Style, &n("flat")).is_err());
     // a folder without its main file is no set either
     std::fs::create_dir_all(dir.join("styles/empty")).unwrap();
-    assert_eq!(reg.names(ThemeKind::Style), ["soft"]);
+    assert_eq!(words(&reg.names(ThemeKind::Style)), ["soft"]);
 }
 
 #[test]
@@ -114,25 +119,24 @@ fn the_index_of_a_set_is_its_theme_toml_and_only_from_its_own_folder() {
     let dir = user("index");
     put(&dir, "mine", "mine.css", ":root {}");
     let reg = registry_of(&system(), &dir);
-    let soft = reg.index(ThemeKind::Style, "soft").unwrap();
+    let soft = reg.index(ThemeKind::Style, &n("soft")).unwrap();
     assert_eq!(soft.origin, Origin::System);
     assert!(soft.text.contains("base = \"admin\""));
     // `mine` has no theme.toml: no parents and no note, only "not found"
     assert_eq!(
-        reg.index(ThemeKind::Style, "mine"),
-        Err(ThemeError::NotFound("mine".into()))
+        reg.index(ThemeKind::Style, &n("mine")),
+        Err(ThemeError::NotFound(ThemeRef::any(n("mine"))))
     );
     // the part of a set is not an index
-    assert!(reg.index(ThemeKind::Style, "soft.light").is_err());
+    assert!(reg.index(ThemeKind::Style, &n("soft.light")).is_err());
 }
 
 #[test]
 fn a_name_cannot_leave_its_folder() {
-    let reg = registry_of(&system(), user("path"));
-    assert!(reg.load(ThemeKind::Style, "../soft").is_err());
-    assert!(reg.load(ThemeKind::Style, ".hidden").is_err());
-    assert!(reg.index(ThemeKind::Style, "../soft").is_err());
-    assert!(reg.load(ThemeKind::Style, "soft@user").is_err());
+    // such a name is refused when it is parsed, so no registry is ever asked for it
+    for bad in ["../soft", ".hidden", "soft@user", "a,b", "a b", ""] {
+        assert!(ThemeName::parse(bad).is_err(), "{bad:?}");
+    }
 }
 
 #[test]

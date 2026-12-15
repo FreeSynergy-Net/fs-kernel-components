@@ -30,6 +30,8 @@ fs-types = { version = "0.1.7", registry = "freesynergy" }
 fs-kernel-registry = { version = "0.7.0", registry = "freesynergy" }
 # The decision standard (`Decide`, `Ruling`).
 fs-kernel-decision = { version = "0.7.0", registry = "freesynergy" }
+# The theme contract (ThemeRegistry, ThemeRef, ThemeKind, StyleName ...), moved here from fs-components-styles in interfaces 0.7.2.
+fs-kernel-catalogs = { version = "0.7.1", registry = "freesynergy" }
 # fs-records and fs-conformance are crates of the fs-types repository: the same version of the same registry, so the lock holds ONE source.
 fs-records = { version = "0.1.0", registry = "freesynergy" }
 fs-conformance = { version = "0.1.0", registry = "freesynergy" }
@@ -43,6 +45,19 @@ semver = "1.0.28"
 # quick-xml, time. `bincode` (RUSTSEC-2025-0141, unmaintained) stays: `dump-load` needs it, a matter for syntect upstream. The regex feature of two-face is a must (its default is `syntect-onig`).
 syntect = { version = "5.3.0", default-features = false, features = ["parsing", "regex-fancy", "dump-load"] }
 two-face = { version = "0.5.2", default-features = false, features = ["syntect-fancy"] }
+
+# dev patch until interfaces 0.7.2 is tagged (part E, unreviewed/if-072-e): the request answer (fs-kernel-decision) and the
+# theme contract (fs-kernel-catalogs) are not in the registry yet; the crates that share their types (registry, signing, formats ...) follow so the graph has one copy. Named exception to "no git sources"; removed at the tag.
+[patch.freesynergy]
+fs-kernel-decision = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "fc6a42b1d6ccda188a6d94900adfa4e63459ccca" }
+fs-kernel-catalogs = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "fc6a42b1d6ccda188a6d94900adfa4e63459ccca" }
+fs-kernel-registry = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "fc6a42b1d6ccda188a6d94900adfa4e63459ccca" }
+fs-kernel-signing = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "fc6a42b1d6ccda188a6d94900adfa4e63459ccca" }
+fs-kernel-formats = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "fc6a42b1d6ccda188a6d94900adfa4e63459ccca" }
+fs-kernel-fixture-kit = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "fc6a42b1d6ccda188a6d94900adfa4e63459ccca" }
+fs-kernel-interfaces = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "fc6a42b1d6ccda188a6d94900adfa4e63459ccca" }
+fs-kernel-scene-frame = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "fc6a42b1d6ccda188a6d94900adfa4e63459ccca" }
+fs-kernel-scene-stage = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "fc6a42b1d6ccda188a6d94900adfa4e63459ccca" }
 
 [profile.dev.package."*"]
 opt-level = 2

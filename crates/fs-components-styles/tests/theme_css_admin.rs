@@ -2,6 +2,10 @@
 //!
 //! Pattern: none (tests). Against the public API only.
 
+mod name_support;
+#[allow(unused_imports)]
+use name_support::{n, words};
+
 use fs_components_styles::{
     CssThemeError, StyleId, ThemeKind, ThemeRegistry, builtin_registry, read_from, read_style,
     style, unknown_tokens,
@@ -64,7 +68,10 @@ fn admin_is_the_css_file_with_the_numbers_of_the_sheet() {
 
 #[test]
 fn the_registry_lists_a_theme_once() {
-    assert_eq!(builtin_registry().names(ThemeKind::Style), ["admin"]);
+    assert_eq!(
+        words(&builtin_registry().names(ThemeKind::Style)),
+        ["admin"]
+    );
 }
 
 #[test]
