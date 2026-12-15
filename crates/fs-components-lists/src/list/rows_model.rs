@@ -67,7 +67,7 @@ fn label_key(input: &FormInput, key: &str) -> TextKey {
 ///
 /// # Errors
 /// [`RowsRefused`]: a row key that names no item, a cell the kind `text` refuses, or one key on two rows.
-pub(super) fn model_of(input: &FormInput, ctx: &DrawCtx) -> Result<ListModel, RowsRefused> {
+pub(crate) fn model_of(input: &FormInput, ctx: &DrawCtx) -> Result<ListModel, RowsRefused> {
     let (columns, rows) = columns_and_cells(input, ctx);
     let kind = text_kind().ok_or(RowsRefused::CellNotText)?;
     let names = columns

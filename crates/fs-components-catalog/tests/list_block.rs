@@ -62,5 +62,14 @@ fn the_block_says_which_capabilities_it_has_and_a_block_without_the_key_has_none
         .map(CheckedName::as_str)
         .collect();
     assert_eq!(table, has);
+    // the tree is a kind of the list too (H-2 W6) and adds `links`
+    let tree: Vec<&str> = catalog
+        .block("tree")
+        .expect("tree")
+        .has
+        .iter()
+        .map(CheckedName::as_str)
+        .collect();
+    assert_eq!(tree, ["shows-many", "links", "pages"]);
     assert_eq!(catalog.block("toolbar").expect("toolbar").has.len(), 0);
 }

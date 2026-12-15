@@ -4,7 +4,9 @@
 
 use blinc_layout::div::{Div, div};
 use fs_components_core::flat::{MountedFlat, MountedModel};
-use fs_components_form::capability::{Capabilities, Pages, Paging, Selection, ShowsMany, Told};
+use fs_components_form::capability::{
+    Capabilities, Done, Pages, Paging, Selection, ShowsMany, Told,
+};
 use fs_components_form::component::{Mounted, Room, ViewState};
 use fs_components_form::key::KeyEvent;
 use fs_components_form::state::{HasState, States};
@@ -30,15 +32,23 @@ impl<M: ListShaped + Send + 'static> MountedTableView<M> {
 
 impl<M: ListShaped + Send + 'static> Mounted for MountedTableView<M> {
     fn capabilities(&self) -> Capabilities<'_> {
-        Capabilities::NONE.with_shows_many(self).with_pages(self)
+        // what the list reports is told through, never copied
+        self.list.capabilities()
     }
 
+    /// What the list parks plus the widths.
     fn parked(&self) -> ViewState {
-        self.widths.keep()
+        let mut view = self.list.parked();
+        view.0.extend(self.widths.keep().0);
+        view
     }
 
+    /// Both take back their part of the view.
     fn unpark(&self, view: &ViewState) -> Told {
-        self.widths.take_over(view)
+        let own = self.widths.take_over(view);
+        self.list
+            .unpark(view)
+            .and(own, |a, b| if a == Done::Changed { a } else { b })
     }
 }
 
@@ -62,10 +72,7 @@ impl<M: ListShaped + Send + 'static> Pages for MountedTableView<M> {
 
 impl<M: ListShaped + Send + 'static> MountedFlat for MountedTableView<M> {
     fn build(&self, room: Room) -> Div {
-        div()
-            .class("fs-table")
-            .attr("role", "table")
-            .child(self.list.build(room))
+        div().class("fs-table").child(self.list.build(room))
     }
 
     fn key(&self, key: KeyEvent) -> Told {

@@ -83,7 +83,8 @@ impl ColumnWidths {
         ViewState(entries.collect())
     }
 
-    /// Take over the widths another table parked; entries of other components are left alone.
+    /// Take over the widths another table parked; entries of other components are left alone. A view that holds ANY width
+    /// entry replaces ALL widths of this table; a view that holds none keeps them as they are.
     pub fn take_over(&self, view: &ViewState) -> Told {
         let mut taken: Vec<(PartName, ColumnWidth)> = view
             .0

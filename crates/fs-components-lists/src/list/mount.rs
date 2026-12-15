@@ -7,7 +7,7 @@ use fs_components_form::capability::Report;
 use fs_components_form::component::ComponentRole;
 
 use super::mounted::{MountedListView, Wiring};
-use super::{List, ListComponent, ListModel, MountedList};
+use super::{List, ListComponent, ListModel, ListShaped, MountedList};
 
 impl Widget for ListComponent {
     type Model = ListModel;
@@ -21,8 +21,15 @@ impl Widget for ListComponent {
     }
 }
 
-impl List for ListComponent {
-    fn mount_list(&self, model: ListModel, ctx: FlatCtx) -> Box<dyn MountedList<ListModel>> {
+impl ListComponent {
+    /// Mount over ANY model that holds a list (a kind with more facts holds a [`ListModel`], see [`ListShaped`]): the one mount
+    /// every kind of the list uses, so none copies it.
+    #[must_use]
+    pub fn mount_over<M: ListShaped + Send + 'static>(
+        &self,
+        model: M,
+        ctx: FlatCtx,
+    ) -> Box<dyn MountedList<M>> {
         let report = self.scope.as_ref().map_or_else(Report::nobody, |scope| {
             Report::new(scope.clone(), &ctx.draw.place)
         });
@@ -33,5 +40,11 @@ impl List for ListComponent {
             role: self.part_roles()[0].clone(),
         };
         Box::new(MountedListView::mount(model, ctx, wiring))
+    }
+}
+
+impl List for ListComponent {
+    fn mount_list(&self, model: ListModel, ctx: FlatCtx) -> Box<dyn MountedList<ListModel>> {
+        self.mount_over(model, ctx)
     }
 }

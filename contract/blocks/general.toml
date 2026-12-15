@@ -106,6 +106,10 @@ accepts = [
 ]
 reports = ["choice"]
 forms = ["tree@^1.0.0"]
+# A kind of `list` (H-2 W6): the new component `TreeComponent` (`fs-components-lists`, `tree::kind`) extends it, adds `links` (the
+# edges of the channel `parent`) and the closed parents as parked view state; the old views of this block stay until the new one draws by depth.
+extends = ["list"]
+has = ["shows-many", "links", "pages"]
 naming = "aria"
 ref = "tree"
 scope = "general"

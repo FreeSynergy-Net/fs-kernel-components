@@ -36,3 +36,6 @@ pub use problem::ListProblem;
 pub use refused::RowsRefused;
 pub use shaped::ListShaped;
 pub use widget::{List, MountedList};
+
+pub(crate) use keys::item_key;
+pub(crate) use rows_model::model_of;

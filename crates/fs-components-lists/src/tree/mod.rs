@@ -10,6 +10,7 @@
 
 mod draw;
 mod intent;
+pub mod kind;
 mod model;
 mod styles;
 mod view;
