@@ -1,0 +1,14 @@
+# The defaults of the background layers (CLAUDE.md 7a.10: data, not code). The names are the catalog words of the kinds.
+[none]
+name = "none"
+
+[grid]
+name = "grid"
+# World units between two lines.
+spacing = 50.0
+# The most lines drawn; when more would fit the spacing is multiplied by `coarsen` until they do.
+max_lines = 200.0
+coarsen = 2.0
+
+[picture]
+name = "picture"

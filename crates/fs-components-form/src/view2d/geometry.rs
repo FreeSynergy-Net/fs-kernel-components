@@ -144,6 +144,18 @@ impl Bounds {
         Self::around(&[a, b]).unwrap_or(Self { min: a, max: a })
     }
 
+    /// The corner with the smallest numbers.
+    #[must_use]
+    pub fn min(&self) -> Point {
+        self.min
+    }
+
+    /// The corner with the largest numbers.
+    #[must_use]
+    pub fn max(&self) -> Point {
+        self.max
+    }
+
     /// The middle.
     #[must_use]
     pub fn centre(&self) -> Point {

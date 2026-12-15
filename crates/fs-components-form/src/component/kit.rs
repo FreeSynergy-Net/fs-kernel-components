@@ -8,11 +8,15 @@ use fs_types::contract_name::CheckedName;
 use super::word_name;
 use crate::state::StateName;
 
+mod backdrop;
+mod projection;
 mod renew;
 mod states;
 mod switch;
 mod viewport;
 
+pub use backdrop::check_backdrop;
+pub use projection::check_projection;
 pub use renew::check_renew;
 pub use states::{check_states, check_withheld};
 pub use switch::{check_capabilities, check_switch};
@@ -25,6 +29,7 @@ word_name!(
 
 /// Pattern: Value Object – what a kit row found. A closed set.
 #[derive(Clone, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum KitFault {
     /// A listed state was told and does not hold (A3.4).
     NotHeld(StateName),
@@ -40,4 +45,8 @@ pub enum KitFault {
     NotRefused(StateName),
     /// A row of the viewport kit failed (the row's name).
     ViewportRow(&'static str),
+    /// A row of the projection kit failed (the row's name).
+    ProjectionRow(&'static str),
+    /// A row of the backdrop kit failed (the row's name).
+    BackdropRow(&'static str),
 }
