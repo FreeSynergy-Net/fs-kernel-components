@@ -207,7 +207,7 @@ fn the_real_mount_draws_buttons_enabled_and_locked_and_a_click_on_a_locked_one_d
         Some("true")
     );
     assert_eq!(
-        attr(&tree, &id(1), "title").as_deref(),
+        attr(&tree, &id(1), "aria-label").as_deref(),
         Some("remove (You may not do this)")
     );
     assert!(
