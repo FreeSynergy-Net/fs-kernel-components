@@ -11,6 +11,7 @@ use blinc_layout::div::{Div, div};
 use blinc_layout::text;
 
 use fs_components_core::form_write::WriteRefused;
+use fs_components_overlays::disabled::{Disabled, Labels, Why};
 
 use crate::icon::{Glyph, Tone, icon_stroked};
 use crate::icon_named_stroked;
@@ -25,7 +26,6 @@ pub const STYLES: &str = r"
 .fs-field-card-action { width: var(--space-9); height: var(--space-9); border-radius: var(--radius-default); align-items: center; justify-content: center; cursor: pointer; }
 .fs-field-card-action:hover { background: var(--accent-subtle); }
 .fs-field-card-action:focus { background: var(--accent-subtle); }
-.fs-field-card-action-locked { opacity: 0.5; cursor: default; }
 ";
 
 /// What an action does.
@@ -125,28 +125,30 @@ impl FieldCard {
         for (n, action) in self.actions.iter().enumerate() {
             let act = Arc::clone(&action.act);
             let described = action.described();
-            let mut button = div()
+            let button = div()
                 .id(format!("{id}-action-{n}"))
                 .class("fs-field-card-action")
                 .flex_row()
                 .attr("tabindex", "0")
                 .attr("role", "button")
                 .attr("aria-label", &described)
-                .attr("title", &described);
-            button = if action.locked.is_some() {
-                // locked: still there and still focusable (the reason can be read), but it does nothing
-                button
-                    .class("fs-field-card-action-locked")
-                    .attr("aria-disabled", "true")
+                .child(icon_stroked(action.glyph, 18.0, Tone::Normal, Some(1.6)));
+            actions = actions.child(if action.locked.is_some() {
+                // locked: still there and focusable, the reason in the tooltip, drawn by the one place for it (`Disabled`); no press
+                let words = if action.why.is_empty() {
+                    action.spoken.clone()
+                } else {
+                    action.why.clone()
+                };
+                Disabled::new(
+                    &format!("{id}-action-{n}"),
+                    Why::Now(words),
+                    &Labels::default(),
+                )
+                .wrap(button)
             } else {
-                button.on_click(move |_| act())
-            };
-            actions = actions.child(button.child(icon_stroked(
-                action.glyph,
-                18.0,
-                Tone::Normal,
-                Some(1.6),
-            )));
+                button.attr("title", &described).on_click(move |_| act())
+            });
         }
         // A group named by what it holds: the label, or the value when there is no label (APG: a card has no role of its own).
         let name = if self.shows_label() {
