@@ -2,7 +2,9 @@
 
 Version = tag.
 
-## 0.7.3
+## 0.8.0
+
+- **Why 0.8.0, not 0.7.3:** the public API of `fs-settings` (a published crate) is now on `fs-interfaces` 0.7.0 (a breaking step by the caret rule) and `Refusal::of` is removed. v0.7.3 was never tagged.
 
 - **Release head, pins only (additive):** the dev `[patch."https://github.com/FreeSynergy-Net/fs-crates"]` block (git rev 25fb5d99 of fs-kernel-interfaces) is gone; `fs-interfaces`, `fs-kernel-decision`, `fs-kernel-registry`, `fs-kernel-formats`, `fs-kernel-scene-frame`, `fs-kernel-scene-stage` (and `fs-kernel-interfaces`, `fs-kernel-fixture-kit` behind them) come from the registry `freesynergy` at 0.7.0, `fs-types` 0.1.13. No dependency on `fs-kernel-rpc`. The Blinc git pins (tag fs-blinc-3.5) stay. `rust-version` is 1.95: the 0.7.0 kernel tree needs it (calcard-next `if let` guards, roaring 1.90). This section holds what was `Unreleased` too; 0.7.3 was never tagged. Working version, only lightly tested, may change. Written with AI help, Claude Sonnet 5.5.
 - **fs-components-render / fs-settings: `fs.look.compact` and `fs.look.zoom` have their reader (LR-3, additive):** ONE `Scale` object, fed by the flag (a density from data, `data/scale.toml`) and the zoom (a `Percent`; its bounds are only those of the `fs.look.zoom` declaration, which the reader is given), is applied by `StyleTheme::scaled` at the token seam of the style adapter (Decorator: text sizes by the zoom, spacing by density times zoom). `ScaleFollows` is the observer in the shape of `StyleFollows`, wired inside `follow_look`, which also hands the values the window starts with. Default off / 100 = the sizes of the style, pictures unchanged; a value out of the bounds or of another kind changes nothing; the program's value beats the general one and deleting it falls back (the layers of `Settings`). New `fs_settings::COMPACT` and `ZOOM`; texts in en and de. Written with AI help, Claude Sonnet 5.5.

@@ -3,7 +3,7 @@ resolver = "2"
 members = ["crates/*", "contract"]
 
 [workspace.package]
-version = "0.7.3"
+version = "0.8.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 # 1.95: the 0.7.0 kernel tree needs it (calcard-next `if let` guards, roaring 1.90)
