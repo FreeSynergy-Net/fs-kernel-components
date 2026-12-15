@@ -2,6 +2,11 @@
 
 Version = tag.
 
+## Unreleased
+
+- **fs-components-lists: the base of the list kinds, `List` (H-1 W1, additive; contract 0.19.0).** New module `list`: the trait `List: Widget<Model: ListShaped>` (capabilities on the handle: `mount_list` gives a `MountedList<M>: MountedModel + ShowsMany + Pages`), the model `ListModel` (`PartSpec` parts and `ListItem { ItemKey, ShownValue }` items, no string, no `total`: `Paging::total` is the one truth), the interface `ListShaped` (a kind's model holds a `ListModel`), and the catalog entry `ListComponent` (name and command slots read from the block). New block `list` in `contract/blocks/general.toml` (form `rows`, slots `activate` and `menu`, reports `choice`, `has = ["shows-many", "pages"]`); the block contract is 0.19.0 (the reader wants the exact version). Nothing draws yet: the mount, the binding and the adapters of the old views are the next packages (cards in CHECKLIST.md). Working version, only lightly tested, may change. Written with AI help, Claude Sonnet 5.5.
+- Auf Deutsch: Basis der Listenarten (`List`, `ListModel`, Block `list`). Mit KI-Hilfe geschrieben, Claude Sonnet 5.5.
+
 ## 0.8.0
 
 - **Why 0.8.0, not 0.7.3:** the public API of `fs-settings` (a published crate) is now on `fs-interfaces` 0.7.0 (a breaking step by the caret rule) and `Refusal::of` is removed. v0.7.3 was never tagged.

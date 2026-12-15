@@ -2,9 +2,9 @@
 
 Erzeugt aus `contract/blocks/*.toml` mit `contract/render`. Nicht von Hand ändern.
 
-Vertragsversion: **0.18.0**
+Vertragsversion: **0.19.0**
 
-## Allgemeine Bausteine (70)
+## Allgemeine Bausteine (71)
 
 | Baustein | Name nach | Teile | Zustände | Varianten | Kurzbeschreibung |
 |---|---|---|---|---|---|
@@ -43,6 +43,7 @@ Vertragsversion: **0.18.0**
 | `landmark` | eigener Name | `root` | `default` | keine | Ein Bereich einer Seite, zu dem ein Screenreader springen kann: Rolle und Name. |
 | `license-dialog` | eigener Name | `root`, `name`, `text`, `line` | `default`, `focus` | keine | Ein Dialog mit einem Lizenztext, wörtlich gezeigt und scrollbar, mit Zustimmen, Ablehnen und optional Kopieren. |
 | `link` | aria `link` | `label`, `arrow` | `hover`, `focus`, `visited`, `disabled` | keine | Text, der irgendwohin führt (Seite, Projekt), mit optionalem Pfeil. |
+| `list` | aria `list` | `root`, `row`, `cell`, `empty`, `failed` | `hover`, `selected`, `focus`, `current`, `busy` | keine | Einträge einer Menge in einer Reihenfolge, einer je Zeile, mit einer Fokuszeile und Nachladen am Ende (Nachrichten, Kontakte, Treffer); Tabelle, Baum und Kacheln sind Arten davon. |
 | `listbox` | aria `listbox` | `root`, `option`, `label` | `selected`, `hover`, `focus`, `current`, `disabled`, `unsupported` | keine | Eine Liste von Optionen zum Auswählen, eine oder mehrere; die Einträge sind Optionen, die Liste ist ein Tabstopp. |
 | `load-more` | eigener Name | `root`, `button`, `label` | `default`, `busy`, `disabled` | keine | Die Zeile am Ende einer Liste, die mehr nachlädt. |
 | `menu` | aria `menu` | `root`, `item`, `separator` | `open`, `hover`, `focus`, `current`, `disabled`, `unsupported` | keine | Eine Liste von Befehlen, die aus einer Menüleiste oder einem Knopf aufgeht; die Einträge sind Menüeinträge. |

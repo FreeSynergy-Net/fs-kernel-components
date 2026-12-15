@@ -133,6 +133,26 @@ parts = ["root", "head", "row", "row-head", "cell", "mark", "edge", "empty", "fa
 states = ["selected", "hover", "focus", "current", "open", "busy"]
 variants = ["sortable", "cells-hold", "headless"]
 
+[block.list]
+# The base of the list kinds (H-1): items of ONE set in an order, one focus line, a visible window, load more at the end. `table`,
+# `tree`, `grid` and `tile-grid` are kinds of it and keep their names; this block is the plain list and has no legacy block.
+# No key `mark` yet: the channel `mark` is drawn once the binding (W3) puts it in a part.
+accepts = [
+  { slot = "activate", kind = "command" },
+  { slot = "menu", kind = "command", repeat = 8 },
+]
+reports = ["choice"]
+forms = ["rows@^1.0.0"]
+has = ["shows-many", "pages"]
+naming = "aria"
+ref = "list"
+scope = "general"
+widget = "List"
+summary = "Items of one set in an order, one per line, with one focus line and more loaded at the end (messages, contacts, hits); tables, trees and tiles are kinds of it."
+summary_de = "Einträge einer Menge in einer Reihenfolge, einer je Zeile, mit einer Fokuszeile und Nachladen am Ende (Nachrichten, Kontakte, Treffer); Tabelle, Baum und Kacheln sind Arten davon."
+parts = ["root", "row", "cell", "empty", "failed"]
+states = ["hover", "selected", "focus", "current", "busy"]
+
 [block.table]
 mark = "drawn"
 accepts = [
