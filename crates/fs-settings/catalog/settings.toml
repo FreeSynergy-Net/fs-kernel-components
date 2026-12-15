@@ -84,4 +84,14 @@ key = "fs.look.zoom"
 label = "setting.zoom"
 about = "setting.zoom.about"
 schema = { type = "integer", minimum = 50, maximum = 300, default = 100 }
+
+# The font of the text. `style` is the style's own fonts (the default); the other words are the families of the reader's
+# `fs-components-render` `data/fonts.toml` (a test holds both together). A family that is not installed leaves the style's own.
+[[setting]]
+owner = "fs.look"
+key = "fs.look.font"
+label = "setting.font"
+about = "setting.font.about"
+choice-texts = { style = "setting.font.style", system = "setting.font.system", inter = "setting.font.inter", noto-sans = "setting.font.noto-sans", dejavu-sans = "setting.font.dejavu-sans", atkinson = "setting.font.atkinson" }
+schema = { type = "string", enum = ["style", "system", "inter", "noto-sans", "dejavu-sans", "atkinson"], default = "style" }
 group = "look"

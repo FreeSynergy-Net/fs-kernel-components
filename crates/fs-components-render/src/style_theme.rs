@@ -251,8 +251,11 @@ pub fn style_bundle_of(s: &Style, css: &str) -> ThemeBundle {
     let id = s.id;
     let always_dark = id == StyleId::Craft;
     let scale = crate::scale::current_scale();
-    let light = StyleTheme::new(s, always_dark).scaled(&scale);
-    let dark = StyleTheme::new(s, true).scaled(&scale);
+    let font = crate::font::current_font();
+    let light = StyleTheme::new(s, always_dark)
+        .scaled(&scale)
+        .with_font(&font);
+    let dark = StyleTheme::new(s, true).scaled(&scale).with_font(&font);
     let mut bundle = ThemeBundle::new(format!("fs-{}", s.name), light, dark);
     bundle
         .css_sources

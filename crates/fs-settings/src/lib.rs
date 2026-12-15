@@ -131,8 +131,8 @@ pub use setting_why::{
 pub use settings::{Change, OnChange, Settings};
 pub use stack::{Problems, Stack};
 pub use standard::{
-    COMPACT, FRONTEND, LANGUAGE, REFRESH, SCHEME, STYLE, ShellSettings, WEEK_START, ZONE, ZOOM,
-    person_choice,
+    COMPACT, FONT, FRONTEND, LANGUAGE, REFRESH, SCHEME, STYLE, ShellSettings, WEEK_START, ZONE,
+    ZOOM, person_choice,
 };
 pub use store::{
     Health, IndexFn, Instance, NoSystem, SettingsStore, Snapshot, Stamp, SystemSource,

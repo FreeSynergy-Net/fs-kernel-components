@@ -6,7 +6,7 @@ use blinc_app::prelude::WindowConfig;
 use blinc_app::windowed::WindowedApp;
 use std::sync::Arc;
 
-use fs_components_render::{ScaleFollows, StyleFollows, bundle, register_fonts};
+use fs_components_render::{FontFollows, ScaleFollows, StyleFollows, bundle, register_fonts};
 use fs_settings::Settings;
 
 mod more;
@@ -99,6 +99,16 @@ pub fn follow_look(app: &AppWidget, settings: &Settings) -> Arc<StyleFollows> {
         }
     }
     settings.observe(scale);
+    // the font (`fs.look.font`): the declared kind is the one source of the choices; the value the window starts with, then every change
+    let font_key = fs_settings::ShellSettings::key(fs_settings::FONT).ok();
+    let declared = font_key
+        .as_ref()
+        .and_then(|k| settings.catalog().get(k).map(|d| d.kind.clone()));
+    let font = Arc::new(FontFollows::new(&app.styles(), declared));
+    if let Some(effective) = font_key.and_then(|k| settings.get(&k)) {
+        font.start("fs.look.font", &effective.value);
+    }
+    settings.observe(font);
     follows
 }
 

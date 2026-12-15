@@ -40,6 +40,8 @@ pub const SCHEME: (&str, &str) = ("look", "scheme");
 pub const COMPACT: (&str, &str) = ("look", "compact");
 /// `fs.look.zoom`: percent, 50 to 300, default 100 (read by the scale of `fs-components-render`).
 pub const ZOOM: (&str, &str) = ("look", "zoom");
+/// `fs.look.font`: a choice word: `style` (the style's own fonts, the default) or a family word the reader of `fs-components-render` knows (`data/fonts.toml`).
+pub const FONT: (&str, &str) = ("look", "font");
 
 /// `fs.shell.frontend`: the frontend the program opens. The block default is the program's `fs:default`, else its
 /// standard frontend (ADR 0094 4(b)). The starter takes the person's choice only (layer person/program, or a lock) and
@@ -168,6 +170,7 @@ impl Declares for ShellSettings {
             take(SCHEME)?,
             take(COMPACT)?,
             take(ZOOM)?,
+            take(FONT)?,
             take(FRONTEND)?,
             take(REFRESH)?,
             take(WEEK_START)?,

@@ -74,6 +74,19 @@ fn the_shell_declares_what_it_always_declared() {
             "look",
         ),
         decl(
+            "fs.look.font",
+            choice(&[
+                "style",
+                "system",
+                "inter",
+                "noto-sans",
+                "dejavu-sans",
+                "atkinson",
+            ]),
+            word("style"),
+            "look",
+        ),
+        decl(
             "fs.shell.frontend",
             choice(&["wide", "narrow"]),
             word("narrow"),
