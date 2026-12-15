@@ -245,7 +245,7 @@ dependencies = [
  "objc2-foundation 0.3.2",
  "parking_lot",
  "percent-encoding",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
  "x11rb",
 ]
 
@@ -1524,7 +1524,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -1974,6 +1974,7 @@ dependencies = [
  "fs-components-styles",
  "fs-components-words",
  "fs-kernel-components",
+ "fs-kernel-decision",
  "fs-kernel-registry",
  "fs-types",
  "image",
@@ -2268,6 +2269,7 @@ dependencies = [
  "dirs",
  "fs-components-catalog",
  "fs-components-words",
+ "fs-kernel-catalogs",
  "fs-types",
  "toml",
 ]
@@ -2401,6 +2403,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "fs-kernel-catalogs"
+version = "0.7.6"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "0d422808afb46cd0c0c78a5d60b543e06c8d42e33b709a3e0487ff57af6a3029"
+dependencies = [
+ "fs-kernel-decision",
+ "fs-kernel-formats",
+ "fs-kernel-registry",
+ "fs-kernel-signing",
+ "fs-types",
+]
+
+[[package]]
 name = "fs-kernel-components"
 version = "0.9.1"
 dependencies = [
@@ -2432,9 +2447,9 @@ dependencies = [
 
 [[package]]
 name = "fs-kernel-decision"
-version = "0.7.0"
+version = "0.7.6"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "6112d27325f8a451d5ecdbc77de9994ffb2cc9403464ea3c5cf4365cfd59e075"
+checksum = "2fa3baa1ff28bdebc10ec1b2659ef378921a0e8ce3c8d5eb3e3fb8af96d73246"
 dependencies = [
  "async-trait",
  "fs-conformance",
@@ -2453,9 +2468,9 @@ dependencies = [
 
 [[package]]
 name = "fs-kernel-formats"
-version = "0.7.0"
+version = "0.7.6"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "856bf7f2718eff63866472de43a73d887de9e02125f1abaac044ce04e2599aff"
+checksum = "4b781d0605ab84d14df473df49bbc3ebdcacea79883536e8c6448baf9b035051"
 dependencies = [
  "fs-kernel-registry",
  "fs-types",
@@ -2477,9 +2492,9 @@ dependencies = [
 
 [[package]]
 name = "fs-kernel-registry"
-version = "0.7.0"
+version = "0.7.6"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "06b59e23ee7853a55864cc5e0604ee07199bcd4d73dc89a2266eec9a35094b76"
+checksum = "4e1a75d394b7031f18a8f13a81537dd050f4db34d864ba71183a2c98a42ce113"
 
 [[package]]
 name = "fs-kernel-scene-frame"
@@ -2499,6 +2514,16 @@ dependencies = [
  "fs-kernel-fixture-kit",
  "fs-kernel-interfaces",
  "fs-kernel-registry",
+]
+
+[[package]]
+name = "fs-kernel-signing"
+version = "0.7.6"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "0cbc44baac7d1510319fa0a9ed5001aa353a4a2dea3f60ac3951b0ac391afc3f"
+dependencies = [
+ "fs-kernel-registry",
+ "fs-types",
 ]
 
 [[package]]
@@ -5575,7 +5600,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys 0.12.1",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -6108,7 +6133,7 @@ dependencies = [
  "getrandom 0.4.3",
  "once_cell",
  "rustix 1.1.6",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -6992,7 +7017,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]

@@ -9,9 +9,9 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use crate::theme_registry::{
-    Layered, Origin, Resolution, ThemeError, ThemeFile, ThemeKind, ThemeRef, ThemeRegistry, is_part,
+    Layered, Origin, Resolution, ThemeError, ThemeFile, ThemeKind, ThemeName, ThemeRef,
+    ThemeRegistry,
 };
-use crate::theme_stack::ThemeStack;
 
 /// The system folder.
 pub const SYSTEM_DIR: &str = "/usr/share/freesynergy/themes";
@@ -38,75 +38,60 @@ impl FolderRegistry {
     }
 
     /// The main file of a set (a part `soft.light` too): a CSS file `<name>.css` for the kinds that merge, `index.theme` for the others.
-    fn main_file(kind: ThemeKind, name: &str) -> String {
+    fn main_file(kind: ThemeKind, name: &ThemeName) -> String {
         match kind.resolution() {
             Resolution::Merge => format!("{name}.css"),
-            Resolution::FirstHit => kind.index_file().to_owned(),
+            _ => kind.index_file().to_owned(),
         }
     }
 
     /// Is this name a part (`soft.light`) of a set that merges? Only those kinds have parts.
-    fn is_part_of(kind: ThemeKind, name: &str) -> bool {
-        kind.resolution() == Resolution::Merge && is_part(name)
+    fn is_part_of(kind: ThemeKind, name: &ThemeName) -> bool {
+        kind.resolution() == Resolution::Merge && name.is_part()
     }
 
     /// The set a name belongs to: a part (`soft.light`) lies in the folder of its set (`soft`).
-    fn set_of(kind: ThemeKind, name: &str) -> &str {
-        match name.rsplit_once('.') {
+    fn set_of(kind: ThemeKind, name: &ThemeName) -> &str {
+        match name.as_str().rsplit_once('.') {
             Some((set, _)) if Self::is_part_of(kind, name) => set,
-            _ => name,
+            _ => name.as_str(),
         }
     }
 
-    fn read(&self, path: &Path, name: &str) -> Result<ThemeFile, ThemeError> {
+    fn read(&self, path: &Path, name: &ThemeName) -> Result<ThemeFile, ThemeError> {
         match fs::read_to_string(path) {
             Ok(text) => Ok(ThemeFile {
-                name: name.to_owned(),
+                name: name.clone(),
                 origin: self.origin,
                 text,
             }),
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
-                Err(ThemeError::NotFound(name.to_owned()))
+                Err(ThemeError::NotFound(ThemeRef::any(name.clone())))
             }
             Err(e) => Err(ThemeError::Unreadable(format!("{}: {e}", path.display()))),
         }
     }
-
-    /// A comma or a blank in a name is told (a list of names cannot hold it); a path or a hidden name stays "not found".
-    fn check(name: &str) -> Result<(), ThemeError> {
-        if ThemeStack::is_valid_name(name) {
-            return Ok(());
-        }
-        Err(if name.contains(|c: char| c == ',' || c.is_whitespace()) {
-            ThemeError::Unreadable(format!("theme name {name:?} has a comma or a blank"))
-        } else {
-            ThemeError::NotFound(name.to_owned())
-        })
-    }
 }
 
 impl ThemeRegistry for FolderRegistry {
-    fn names(&self, kind: ThemeKind) -> Vec<String> {
+    fn names(&self, kind: ThemeKind) -> Vec<ThemeName> {
         let Ok(entries) = fs::read_dir(self.dir(kind)) else {
             return Vec::new();
         };
-        let mut names: Vec<String> = entries
+        let mut names: Vec<ThemeName> = entries
             .filter_map(Result::ok)
             .filter_map(|e| {
-                let name = e.file_name().into_string().ok()?;
+                // A folder whose name is not a good name is not a set.
+                let name = ThemeName::parse(&e.file_name().into_string().ok()?).ok()?;
                 let main = e.path().join(Self::main_file(kind, &name));
-                (ThemeStack::is_valid_name(&name)
-                    && !Self::is_part_of(kind, &name)
-                    && main.is_file())
-                .then_some(name)
+                (!Self::is_part_of(kind, &name) && main.is_file()).then_some(name)
             })
             .collect();
         names.sort();
         names
     }
 
-    fn load(&self, kind: ThemeKind, name: &str) -> Result<ThemeFile, ThemeError> {
-        Self::check(name)?;
+    fn load(&self, kind: ThemeKind, name: &ThemeName) -> Result<ThemeFile, ThemeError> {
         let path = self
             .dir(kind)
             .join(Self::set_of(kind, name))
@@ -121,9 +106,8 @@ impl ThemeRegistry for FolderRegistry {
             .collect()
     }
 
-    fn index(&self, kind: ThemeKind, name: &str) -> Result<ThemeFile, ThemeError> {
-        Self::check(name)?;
-        let path = self.dir(kind).join(name).join(kind.index_file());
+    fn index(&self, kind: ThemeKind, name: &ThemeName) -> Result<ThemeFile, ThemeError> {
+        let path = self.dir(kind).join(name.as_str()).join(kind.index_file());
         self.read(&path, name)
     }
 }
