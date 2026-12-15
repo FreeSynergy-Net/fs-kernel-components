@@ -12,6 +12,7 @@
 #![allow(clippy::must_use_candidate, clippy::module_name_repetitions)]
 
 pub mod ask;
+pub mod backdrop;
 pub mod capability;
 pub mod choice_source;
 pub mod clock;
@@ -26,6 +27,7 @@ pub mod named_children;
 pub mod overlays;
 pub mod page_scope;
 pub mod place_info;
+pub mod projection;
 pub mod referent;
 pub mod roving;
 pub mod state;

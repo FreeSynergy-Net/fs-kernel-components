@@ -1,0 +1,8 @@
+# The default of the plane projection (CLAUDE.md 7a.10: data, not code). A canvas or profile may hand another set.
+[plane]
+name = "plane"
+# Plane units (what the view shows) per world unit; 1.0 is the identity.
+unit = 1.0
+# The world place that lies at the zero of the plane.
+origin_x = 0.0
+origin_y = 0.0
