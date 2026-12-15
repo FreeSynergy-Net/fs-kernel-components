@@ -1,4 +1,4 @@
-//! The grid as a [`FormView`] of the form `rows`: the same columns and cells as the table (`rows_form`), walked cell by cell with the keys.
+//! The grid as a [`FormView`] of the form `rows`: the same columns and cells as the table (read through the list binding, `ListBinding::legacy_rows`), walked cell by cell with the keys.
 //!
 //! A row is a record: it reports the choice to the page scope and sends `activate` and `menu` ([`ChoosingRows`]).
 //!
@@ -14,7 +14,8 @@ use fs_components_core::row_commands::ChoosingRows;
 
 use super::{Grid, Row};
 use crate::marked::Marked;
-use crate::rows_form::{columns_and_cells, rows_room};
+use crate::list::ListBinding;
+use crate::rows_form::rows_room;
 
 /// The widget this view is (`widget` of the block `grid`).
 pub const WIDGET: &str = "Grid";
@@ -33,8 +34,9 @@ impl BlincFormView for View {
 
 /// The grid over `input`.
 fn make(input: &FormInput, ctx: &DrawCtx) -> Grid {
-    let (cols, rows) = columns_and_cells(input, ctx);
-    let rows: Vec<Row> = rows.into_iter().map(|(k, c)| Row::new(k, c)).collect();
+    let legacy = ListBinding::legacy_rows(input, ctx);
+    let cols = legacy.columns;
+    let rows: Vec<Row> = legacy.rows.into_iter().map(|(k, c)| Row::new(k, c)).collect();
     let marks = Marked::of(input, ctx);
     Grid::new(cols, &rows)
         .id("rows")
