@@ -66,3 +66,22 @@ about = "setting.scheme.about"
 choice-texts = { light = "setting.scheme.light", dark = "setting.scheme.dark" }
 schema = { type = "string", enum = ["light", "dark"], default = "light" }
 group = "look"
+
+# Denser spacing: a yes/no. How much denser is data of the reader (`fs-components-render` `data/scale.toml`); off = unchanged.
+[[setting]]
+owner = "fs.look"
+key = "fs.look.compact"
+label = "setting.compact"
+about = "setting.compact.about"
+schema = { type = "boolean", default = false }
+group = "look"
+
+# Zoom of text and spacing, in percent. The bounds are those of the reader's `data/scale.toml` (a test holds both together);
+# 100 = unchanged.
+[[setting]]
+owner = "fs.look"
+key = "fs.look.zoom"
+label = "setting.zoom"
+about = "setting.zoom.about"
+schema = { type = "integer", minimum = 50, maximum = 300, default = 100 }
+group = "look"

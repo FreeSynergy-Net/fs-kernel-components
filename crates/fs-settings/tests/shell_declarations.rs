@@ -66,6 +66,13 @@ fn the_shell_declares_what_it_always_declared() {
             word("light"),
             "look",
         ),
+        decl("fs.look.compact", Kind::Flag, Value::Flag(false), "look"),
+        decl(
+            "fs.look.zoom",
+            Kind::Whole { min: 50, max: 300 },
+            Value::Whole(100),
+            "look",
+        ),
         decl(
             "fs.shell.frontend",
             choice(&["wide", "narrow"]),
