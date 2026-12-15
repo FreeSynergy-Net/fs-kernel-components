@@ -6,7 +6,7 @@ members = ["crates/*", "contract"]
 version = "0.7.3"
 edition = "2024"
 license = "MIT OR Apache-2.0"
-rust-version = "1.89"
+rust-version = "1.95"
 
 # Blinc: the one place. Every blinc_* crate comes from the same tag of our fork, so a program that depends on
 # fs-components gets it transitively (Cargo applies [patch] only at the top of a build, so none is used here).
