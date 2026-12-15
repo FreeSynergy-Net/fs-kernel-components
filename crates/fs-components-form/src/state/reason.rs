@@ -99,7 +99,7 @@ impl Reason {
     }
 
     /// The reason with this status (403, 404, 409 or 501) and `code`; its words are the text `state.refused.<code>`.
-    pub(crate) fn refused(status: u16, code: &str) -> Self {
+    pub fn refused(status: u16, code: &str) -> Self {
         let kind: &'static Refusal = match status {
             403 => &FORBIDDEN,
             404 => &NOT_FOUND,

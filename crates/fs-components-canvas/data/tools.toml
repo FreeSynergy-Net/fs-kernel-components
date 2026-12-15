@@ -1,0 +1,13 @@
+# The tools of a canvas: the name object and the icon NAME (freedesktop; looked up in fs-icons, never drawn here).
+# A missing icon is a card for the icon set.
+[select]
+name = "tool.select"
+icon = "edit-select"
+
+[connector]
+name = "tool.connector"
+icon = "draw-connector"
+
+[note]
+name = "tool.note"
+icon = "note"

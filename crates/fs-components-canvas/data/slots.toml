@@ -1,0 +1,4 @@
+# The command slots a canvas can send from (CLAUDE.md 7a.10: data). The form binding maps each slot to a command;
+# the canvas never names a board command.
+[slots]
+names = ["select", "move", "resize", "order", "move-many", "connect", "connector-edit", "note", "activate", "menu", "view"]
