@@ -1,0 +1,27 @@
+# How a canvas is drawn (CLAUDE.md 7a.10: data, not code). Colours, fonts and gaps come from the style; these are the
+# strokes and the shares that no style says. Pixels unless the key says otherwise.
+[link]
+# Line width of a connector, and of a selected one.
+width = 1.5
+selected = 3.0
+# The arrow head at the end of a connector: length and half width.
+head = 10.0
+head_half = 5.0
+
+[card]
+# The border of an item, and of a selected item.
+border = 1.0
+selected = 2.0
+# The side of the resize handle of a selected item.
+handle = 8.0
+
+[ghost]
+# How strong (0..1) the shadow of a dragged or resized item and the rubber band are drawn.
+opacity = 0.2
+band = 0.15
+width = 1.5
+
+[backdrop]
+# The grid lines.
+width = 1.0
+opacity = 0.35

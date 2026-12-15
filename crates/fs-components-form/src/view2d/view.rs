@@ -108,6 +108,12 @@ impl View2d {
         self.bounds
     }
 
+    /// The same view with another size on the screen (the window was resized); centre and scale stay.
+    #[must_use]
+    pub fn resized(&self, extent: Extent) -> Self {
+        Self { extent, ..*self }
+    }
+
     /// Moved by `by` world units (the centre stays inside the bounds, if there are any).
     #[must_use]
     pub fn panned(&self, by: Offset) -> Self {

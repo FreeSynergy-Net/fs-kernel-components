@@ -9,7 +9,7 @@ use fs_components_form::capability::{Done, Told};
 use fs_components_form::state::Reason;
 use fs_kernel_decision::Ruling;
 
-use super::{ConnectorTool, NoteTool, SelectTool, Tool};
+use super::{ConnectorTool, NoteTool, SelectTool, Tool, ToolIdentity};
 use crate::ToolName;
 use crate::lock::lock;
 
@@ -49,6 +49,15 @@ impl Toolbox {
     #[must_use]
     pub fn names(&self) -> Vec<ToolName> {
         self.tools.iter().map(|tool| tool.name().clone()).collect()
+    }
+
+    /// The name and icon name of each tool, in order (what a host shows as buttons).
+    #[must_use]
+    pub fn identities(&self) -> Vec<ToolIdentity> {
+        self.tools
+            .iter()
+            .map(|tool| tool.identity().clone())
+            .collect()
     }
 
     /// The active tool; `None` for an empty box.
