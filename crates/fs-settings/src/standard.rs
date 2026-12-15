@@ -36,6 +36,10 @@ pub const ZONE: (&str, &str) = ("time", "zone");
 pub const STYLE: (&str, &str) = ("look", "style");
 /// `fs.look.scheme`: `light` or `dark`. No profile value = follow the system (portal `color-scheme`).
 pub const SCHEME: (&str, &str) = ("look", "scheme");
+/// `fs.look.compact`: denser spacing, yes or no (read by the scale of `fs-components-render`). Default off.
+pub const COMPACT: (&str, &str) = ("look", "compact");
+/// `fs.look.zoom`: percent, 50 to 300, default 100 (read by the scale of `fs-components-render`).
+pub const ZOOM: (&str, &str) = ("look", "zoom");
 
 /// `fs.shell.frontend`: the frontend the program opens. The block default is the program's `fs:default`, else its
 /// standard frontend (ADR 0094 4(b)). The starter takes the person's choice only (layer person/program, or a lock) and
@@ -162,6 +166,8 @@ impl Declares for ShellSettings {
             take(LANGUAGE)?,
             take(STYLE)?,
             take(SCHEME)?,
+            take(COMPACT)?,
+            take(ZOOM)?,
             take(FRONTEND)?,
             take(REFRESH)?,
             take(WEEK_START)?,

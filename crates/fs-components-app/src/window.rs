@@ -6,7 +6,7 @@ use blinc_app::prelude::WindowConfig;
 use blinc_app::windowed::WindowedApp;
 use std::sync::Arc;
 
-use fs_components_render::{StyleFollows, bundle, register_fonts};
+use fs_components_render::{ScaleFollows, StyleFollows, bundle, register_fonts};
 use fs_settings::Settings;
 
 mod more;
@@ -77,7 +77,7 @@ pub fn launch(options: WindowOptions, app: AppWidget) -> Result<(), AppError> {
     .map_err(|e| AppError::Window(e.to_string()))
 }
 
-/// Makes the window of `app` follow the look settings (`fs.look.style`, `fs.look.scheme`) of `settings` while it runs: a change
+/// Makes the window of `app` follow the look settings (`fs.look.style`, `fs.look.scheme`, `fs.look.compact`, `fs.look.zoom`) of `settings` while it runs: a change
 /// re-styles the window (`set_style`) with the style sheet of the shell and its surfaces, the appearance it started with held until
 /// the scheme setting says otherwise. Call it before [`launch`]; whoever owns `settings` calls `Settings::refresh` now and then
 /// (at the pace of `fs.shell.refresh-ms`), which is what tells the observer.
@@ -88,6 +88,15 @@ pub fn follow_look(app: &AppWidget, settings: &Settings) -> Arc<StyleFollows> {
     let dark = color_scheme() == blinc_theme::ColorScheme::Dark;
     let follows = Arc::new(StyleFollows::new(&app.styles(), dark));
     settings.observe(follows.clone());
+    // the scale (`fs.look.compact`, `fs.look.zoom`): the values the window starts with, then every change
+    let scale = Arc::new(ScaleFollows::new(&app.styles()));
+    for which in [fs_settings::COMPACT, fs_settings::ZOOM] {
+        let key = fs_settings::ShellSettings::key(which).ok();
+        if let Some(effective) = key.and_then(|k| settings.get(&k)) {
+            scale.start(&format!("fs.{}.{}", which.0, which.1), &effective.value);
+        }
+    }
+    settings.observe(scale);
     follows
 }
 

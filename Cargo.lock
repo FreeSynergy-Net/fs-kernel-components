@@ -2152,6 +2152,7 @@ dependencies = [
  "fs-components-styles",
  "fs-settings",
  "image",
+ "toml",
  "ttf-parser 0.24.1",
  "wgpu",
 ]
