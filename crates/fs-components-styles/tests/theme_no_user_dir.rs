@@ -2,6 +2,10 @@
 //!
 //! Pattern: none (tests). One test in its own file: it changes the working directory of the process.
 
+mod name_support;
+#[allow(unused_imports)]
+use name_support::{n, words};
+
 use std::path::{Path, PathBuf};
 
 use fs_components_styles::{Origin, ThemeKind, ThemeRegistry, registry_from};
@@ -20,9 +24,9 @@ fn without_a_user_folder_the_working_directory_is_not_a_layer() {
     std::env::set_current_dir(&cwd).unwrap();
 
     let reg = registry_from(&system, None);
-    let soft = reg.load(ThemeKind::Style, "soft").unwrap();
+    let soft = reg.load(ThemeKind::Style, &n("soft")).unwrap();
     assert_eq!(soft.origin, Origin::System);
     assert!(!soft.text.contains("working directory"));
-    assert_eq!(reg.names(ThemeKind::Style), ["soft"]);
-    assert!(reg.load(ThemeKind::Style, "mine").is_err());
+    assert_eq!(words(&reg.names(ThemeKind::Style)), ["soft"]);
+    assert!(reg.load(ThemeKind::Style, &n("mine")).is_err());
 }

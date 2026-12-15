@@ -1,7 +1,12 @@
 //! The installed sound themes are listed and loaded by name through the theme registry.
 
 use fs_components_sound::{Base, FolderSource, Origin};
+use fs_components_styles::theme_registry::StyleName;
 use fs_components_styles::{ThemeKind, ThemeRegistry};
+
+fn name(text: &str) -> StyleName {
+    StyleName::parse(text).expect("a good name")
+}
 
 #[test]
 fn a_folder_with_an_index_is_a_sound_set() {
@@ -14,9 +19,10 @@ fn a_folder_with_an_index_is_a_sound_set() {
         dir: dir.path().to_owned(),
         origin: Origin::User,
     }]);
-    assert_eq!(source.names(ThemeKind::Sound), ["soft"]);
-    assert_eq!(source.names(ThemeKind::Style), [] as [String; 0]);
-    assert!(source.load(ThemeKind::Sound, "soft").is_ok());
-    assert!(source.load(ThemeKind::Sound, "half").is_err());
-    assert!(source.load(ThemeKind::Sound, "../soft").is_err());
+    assert_eq!(source.names(ThemeKind::Sound), [name("soft")]);
+    assert_eq!(source.names(ThemeKind::Style), Vec::<StyleName>::new());
+    assert!(source.load(ThemeKind::Sound, &name("soft")).is_ok());
+    assert!(source.load(ThemeKind::Sound, &name("half")).is_err());
+    // a path is no name: it never gets as far as the registry
+    assert!(StyleName::parse("../soft").is_err());
 }

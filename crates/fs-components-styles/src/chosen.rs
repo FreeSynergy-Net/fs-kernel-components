@@ -19,7 +19,7 @@ pub struct StyleName(String);
 impl StyleName {
     /// The name in `text`, if it can be a name at all (no path, no list, no blank).
     pub fn parse(text: &str) -> Option<Self> {
-        ThemeStack::is_valid_name(&ThemeRef::parse(text).name).then(|| Self(text.to_owned()))
+        ThemeRef::parse(text).ok().map(|_| Self(text.to_owned()))
     }
 
     /// The name as written.
@@ -34,7 +34,7 @@ impl StyleName {
             .map(|id| Self(id.name().to_owned()))
             .collect();
         for name in registry.names(ThemeKind::Style) {
-            let name = Self(name);
+            let name = Self(name.as_str().to_owned());
             if !all.contains(&name) {
                 all.push(name);
             }
@@ -85,7 +85,7 @@ impl ChosenStyle {
                 notes: Vec::new(),
             });
         }
-        let wanted = ThemeRef::parse(name.as_str());
+        let wanted = ThemeRef::parse(name.as_str()).ok()?;
         if !registry.names(ThemeKind::Style).contains(&wanted.name) {
             return None;
         }
@@ -142,7 +142,7 @@ mod tests {
     fn a_theme_is_read_once_and_listed_after_the_built_ins() {
         let themes = MemoryRegistry::default().with(
             ThemeKind::Style,
-            "paper",
+            &crate::theme_registry::StyleName::parse("paper").expect("name"),
             ":root { --background: #fbf7ee; }",
         );
         let paper = StyleName::parse("paper").expect("name");

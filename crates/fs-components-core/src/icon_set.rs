@@ -6,6 +6,7 @@
 
 use std::path::PathBuf;
 
+use fs_components_styles::theme_registry::StyleName;
 use fs_components_styles::{ThemeKind, ThemeRegistry};
 
 use crate::icon_named::set_icon_theme;
@@ -22,7 +23,11 @@ pub enum IconSetError {
 
 /// The names of the icon sets the registry has, sorted.
 pub fn icon_set_names(registry: &dyn ThemeRegistry) -> Vec<String> {
-    registry.names(ThemeKind::IconSet)
+    registry
+        .names(ThemeKind::IconSet)
+        .iter()
+        .map(|name| name.as_str().to_owned())
+        .collect()
 }
 
 /// Choose the icon set `name`: the registry says it exists, the folders of `bases` (ours first, then those of
@@ -35,8 +40,10 @@ pub fn use_icon_set(
     bases: &[PathBuf],
     name: &str,
 ) -> Result<(), IconSetError> {
+    // A text that is not a name is not an icon set (parse, don't validate).
+    let named = StyleName::parse(name).map_err(|_| IconSetError::Unknown(name.to_owned()))?;
     registry
-        .load(ThemeKind::IconSet, name)
+        .load(ThemeKind::IconSet, &named)
         .map_err(|_| IconSetError::Unknown(name.to_owned()))?;
     let theme =
         IconTheme::open(bases, name).ok_or_else(|| IconSetError::NotInFolders(name.to_owned()))?;
