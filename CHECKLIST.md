@@ -29,3 +29,4 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] 15.12. LR-2 a missing family is said once on stderr (the render crate has no other log path); route it to the shell's notice/log once the app has one.
 - [ ] 15.12. `full_key` stands three times (`style_follows.rs`, `scale.rs`, `font_follows.rs` of fs-components-render): make it one function in fs-settings when touched.
 - [ ] 15.12. N1: add the semver-baseline job for the three published crates `fs-components-words`, `fs-components-mf2`, `fs-settings` (the repo has only `check` and `windows`).
+- [ ] 15.12. H-3 next slices (fs-components-canvas): 2 `Projection` strategy (plane) + background-layer port; 3 `Canvas` widget (Viewport + ShowsMany + Orders + Links, `UsesTools`/`Toolbox`); 4 Map extends Canvas by MOVING the pan/zoom of `fs-components-map` into `View2d` (no copy); 5 `DrawingView` after fs-module-drawing exists.

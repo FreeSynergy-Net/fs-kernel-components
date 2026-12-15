@@ -1,0 +1,11 @@
+[package]
+name = "fs-components-canvas"
+description = "FreeSynergy component canvas, slice 1 (H-3): the View2d state object (centre, scale, bounds, fit, zoom steps from data) and the Viewport capability with its kit rows. Pure state, no toolkit."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+# The default limits are data (`data/viewport.toml`).
+toml = "0.8"

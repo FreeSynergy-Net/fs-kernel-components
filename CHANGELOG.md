@@ -2,6 +2,10 @@
 
 Version = tag.
 
+## Unreleased
+
+- **fs-components-canvas (new crate, H-3 slice 1, additive):** `View2d` (centre, scale, bounds, fit, zoom in/out by steps), the capability `Viewport` (`pan`, `zoom`, `zoom_at`, `fit`: tell it, get the new view or a `Refusal`), the holders `ViewHolder`, `NoViewport` (Null Object) and `FakeHolder`, and the kit rows `kit::check_viewport` (pan then reverse, zoom clamps, fit contains all, zoom-at keeps its point, fit of nothing refused). Zoom step factor, scale limits and fit margin are data (`data/viewport.toml`). Pure state, no toolkit; `fs-components-map` is not changed yet. Working version, only lightly tested, may change. Written with AI help, Claude Sonnet 5.5.
+
 ## 0.8.0
 
 - **Why 0.8.0, not 0.7.3:** the public API of `fs-settings` (a published crate) is now on `fs-interfaces` 0.7.0 (a breaking step by the caret rule) and `Refusal::of` is removed. v0.7.3 was never tagged.
