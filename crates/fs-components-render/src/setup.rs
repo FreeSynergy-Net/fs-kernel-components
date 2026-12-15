@@ -3,7 +3,10 @@
 //! Pattern: Facade over Blinc's theme and font set-up — one function builds the theme bundle (the component library's sheet plus
 //! the caller's sheet, which uses theme variables only).
 
-use std::sync::Once;
+use std::sync::{Arc, Mutex, Once, PoisonError};
+
+use blinc_core::reactive::global_graph;
+use blinc_core::{BlincContextState, HookState};
 
 use blinc_theme::ThemeBundle;
 
@@ -54,5 +57,21 @@ pub fn register_fonts() {
     ONCE.call_once(blinc_noto_emoji::register);
     if crate::chosen_style() == Some(fs_components_styles::StyleId::Craft) {
         crate::mono::warn_when_missing();
+    }
+}
+
+/// Makes sure Blinc's process-wide context state is set up, exactly once, whoever asks first and from whatever thread.
+///
+/// Blinc's `init` panics when called a second time, and "is it set up?" followed by "set it up" is not atomic; two threads
+/// (two tests of one binary, a picture and a window) could both pass the check. The one lock here makes the pair atomic.
+pub fn ensure_context_state() {
+    static SETUP: Mutex<()> = Mutex::new(());
+    let _one_at_a_time = SETUP.lock().unwrap_or_else(PoisonError::into_inner);
+    if !BlincContextState::is_initialized() {
+        BlincContextState::init(
+            global_graph(),
+            Arc::new(Mutex::new(HookState::new())),
+            Arc::new(std::sync::atomic::AtomicBool::new(false)),
+        );
     }
 }
