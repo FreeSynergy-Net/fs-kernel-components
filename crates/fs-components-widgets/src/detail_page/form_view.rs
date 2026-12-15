@@ -12,13 +12,13 @@ use std::sync::{Arc, Mutex, PoisonError};
 
 use blinc_layout::div::{Div, div};
 use fs_components_core::actor_mark::Mark;
-use fs_components_core::form_read::{FormInput, FormRow};
+use fs_components_core::form_read::{FormInput, FormRow, TargetType};
 use fs_components_core::form_view::prelude::*;
 use fs_components_core::referent::ShownText;
 
 use fs_components_core::keys::Key;
 
-use super::{Field, FieldKind, Section, Sheet, page};
+use super::{Field, FieldKind, ReferenceActions, Section, Sheet, page_at};
 use crate::person_face::PersonFace;
 use crate::row_commands::{FireRow, Outcome, RowCommands};
 
@@ -38,6 +38,8 @@ pub struct Head {
     pub shown: String,
     /// What it holds, from the block of its type.
     pub kind: FieldKind,
+    /// The type it refers to (`FieldInfo::target`); `None` = a plain field.
+    pub target: Option<TargetType>,
 }
 
 impl Head {
@@ -48,7 +50,15 @@ impl Head {
             path: path.into(),
             shown: shown.into(),
             kind,
+            target: None,
         }
+    }
+
+    /// This head of a field that refers to `target` (`None` = it names no type).
+    #[must_use]
+    pub fn referring(mut self, target: Option<TargetType>) -> Self {
+        self.target = target;
+        self
     }
 }
 
@@ -61,6 +71,7 @@ pub fn heads(input: &FormInput, channel: &str, say: &dyn Fn(&str) -> String) -> 
                 path: f.name.clone(),
                 shown: f.shown(say),
                 kind: FieldKind::of_block(&f.block),
+                target: f.target.clone(),
             })
             .collect()
     })
@@ -93,7 +104,17 @@ pub fn section_said(
                 FieldKind::Text
             };
             let values: Vec<String> = held.iter().map(|v| v.shown(say).into_string()).collect();
-            (!values.is_empty()).then(|| Field::many(&h.shown, values).kind(kind))
+            // a reference keeps the key of each record next to what is shown, so its card can ask the host about THAT record
+            let keys: Vec<String> = if h.target.is_some() {
+                held.iter().map(|v| v.key().to_owned()).collect()
+            } else {
+                Vec::new()
+            };
+            (!values.is_empty()).then(|| {
+                Field::many(&h.shown, values)
+                    .kind(kind)
+                    .referring(h.target.clone(), keys)
+            })
         })
         .collect();
     Section::new("", fields)
@@ -155,11 +176,13 @@ impl BlincMounted for MountedPage {
         match input.rows.first() {
             Some(row) => {
                 let commands = self.commands(&row.key);
-                let body = page(
+                // the actions of a reference are what the write port of the window answers; the page decides nothing
+                let refs = ReferenceActions::in_window(&self.ctx);
+                let body = page_at(
                     &sheet(&input, row, &self.ctx),
                     "detail-page",
                     "",
-                    &|_, _| Vec::new(),
+                    &|field, at, _| refs.of(field, at),
                 );
                 // the slot `menu`: a right click on the page opens the lines the host offers for the record
                 out.child(body.id("detail-page").on_right_click(move |ctx| {
