@@ -13,7 +13,15 @@ fn the_real_contract_names_the_blocks_that_report_a_choice() {
         .collect();
     assert_eq!(
         reporting,
-        ["grid", "lightbox", "select", "table", "tile-grid", "tree"]
+        [
+            "grid",
+            "lightbox",
+            "list",
+            "select",
+            "table",
+            "tile-grid",
+            "tree"
+        ]
     );
 }
 

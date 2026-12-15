@@ -2,9 +2,9 @@
 
 Generated from `contract/blocks/*.toml` by `contract/render`. Do not edit.
 
-Contract version: **0.18.0**
+Contract version: **0.19.0**
 
-## General blocks (70)
+## General blocks (71)
 
 | Block | Name from | Parts | States | Variants | Summary |
 |---|---|---|---|---|---|
@@ -43,6 +43,7 @@ Contract version: **0.18.0**
 | `landmark` | own name | `root` | `default` | none | A region of a page a screen reader can jump to: role and name. |
 | `license-dialog` | own name | `root`, `name`, `text`, `line` | `default`, `focus` | none | A dialog with a licence text, shown as given and scrollable, with Accept, Decline and optionally copy. |
 | `link` | aria `link` | `label`, `arrow` | `hover`, `focus`, `visited`, `disabled` | none | Text that goes somewhere (a page, a project), with an optional arrow. |
+| `list` | aria `list` | `root`, `row`, `cell`, `empty`, `failed` | `hover`, `selected`, `focus`, `current`, `busy` | none | Items of one set in an order, one per line, with one focus line and more loaded at the end (messages, contacts, hits); tables, trees and tiles are kinds of it. |
 | `listbox` | aria `listbox` | `root`, `option`, `label` | `selected`, `hover`, `focus`, `current`, `disabled`, `unsupported` | none | A list of options to pick from, one or several; the options are option items, the list is one tab stop. |
 | `load-more` | own name | `root`, `button`, `label` | `default`, `busy`, `disabled` | none | The row at the end of a list that fetches more. |
 | `menu` | aria `menu` | `root`, `item`, `separator` | `open`, `hover`, `focus`, `current`, `disabled`, `unsupported` | none | A list of commands that opens from a menubar or a button; the entries are menu items. |
