@@ -2338,7 +2338,8 @@ dependencies = [
 [[package]]
 name = "fs-interfaces"
 version = "0.7.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=25fb5d99984ad8445dc3899a5828a9ece6b12534#25fb5d99984ad8445dc3899a5828a9ece6b12534"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "6b11384292cfeeb5f884bfd26b334843b219103821fa49cf0acfd553f35db355"
 dependencies = [
  "fs-kernel-interfaces",
 ]
@@ -2368,7 +2369,8 @@ dependencies = [
 [[package]]
 name = "fs-kernel-decision"
 version = "0.7.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=25fb5d99984ad8445dc3899a5828a9ece6b12534#25fb5d99984ad8445dc3899a5828a9ece6b12534"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "6112d27325f8a451d5ecdbc77de9994ffb2cc9403464ea3c5cf4365cfd59e075"
 dependencies = [
  "async-trait",
  "fs-conformance",
@@ -2379,7 +2381,8 @@ dependencies = [
 [[package]]
 name = "fs-kernel-fixture-kit"
 version = "0.7.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=25fb5d99984ad8445dc3899a5828a9ece6b12534#25fb5d99984ad8445dc3899a5828a9ece6b12534"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "faef89643fe2b7dd2e09294dcf7467c271610abe1cc92d85f84edac94173b6f9"
 dependencies = [
  "async-trait",
 ]
@@ -2387,7 +2390,8 @@ dependencies = [
 [[package]]
 name = "fs-kernel-formats"
 version = "0.7.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=25fb5d99984ad8445dc3899a5828a9ece6b12534#25fb5d99984ad8445dc3899a5828a9ece6b12534"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "856bf7f2718eff63866472de43a73d887de9e02125f1abaac044ce04e2599aff"
 dependencies = [
  "fs-kernel-registry",
  "fs-types",
@@ -2396,7 +2400,8 @@ dependencies = [
 [[package]]
 name = "fs-kernel-interfaces"
 version = "0.7.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=25fb5d99984ad8445dc3899a5828a9ece6b12534#25fb5d99984ad8445dc3899a5828a9ece6b12534"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "cd2c14cab4fb3e83c051e6a70e074f67d4a30d2f485f1f729d67834baa659aa0"
 dependencies = [
  "capnp",
  "fs-kernel-decision",
@@ -2409,12 +2414,14 @@ dependencies = [
 [[package]]
 name = "fs-kernel-registry"
 version = "0.7.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=25fb5d99984ad8445dc3899a5828a9ece6b12534#25fb5d99984ad8445dc3899a5828a9ece6b12534"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "06b59e23ee7853a55864cc5e0604ee07199bcd4d73dc89a2266eec9a35094b76"
 
 [[package]]
 name = "fs-kernel-scene-frame"
 version = "0.7.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=25fb5d99984ad8445dc3899a5828a9ece6b12534#25fb5d99984ad8445dc3899a5828a9ece6b12534"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "0a4cda21214c20da7a6c2273039bf03abf06952cdccbfd9059cbbea6f6416d87"
 dependencies = [
  "fs-kernel-registry",
 ]
@@ -2422,7 +2429,8 @@ dependencies = [
 [[package]]
 name = "fs-kernel-scene-stage"
 version = "0.7.0"
-source = "git+https://github.com/FreeSynergy-Net/fs-kernel-interfaces?rev=25fb5d99984ad8445dc3899a5828a9ece6b12534#25fb5d99984ad8445dc3899a5828a9ece6b12534"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "2e80329b176ce4139b1802d12e8658d53e9a700ad4b935125b8d0a89da25c8cf"
 dependencies = [
  "fs-kernel-fixture-kit",
  "fs-kernel-interfaces",
