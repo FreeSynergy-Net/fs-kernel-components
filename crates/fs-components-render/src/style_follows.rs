@@ -9,11 +9,12 @@ use std::sync::PoisonError;
 
 use blinc_core::BlincContextState;
 use fs_components_styles::{StyleId, current_style};
-use fs_settings::{Change, OnChange, Value};
+use fs_settings::{Change, OnChange, SCHEME, STYLE, Value};
 
-/// The full keys of the two settings (owner `fs`, block `look`).
-const STYLE_KEY: &str = "fs.look.style";
-const SCHEME_KEY: &str = "fs.look.scheme";
+/// The full key (`fs.look.style`) of a `(block, name)` pair the settings crate declares; the names are defined there once.
+fn full_key((block, name): (&str, &str)) -> String {
+    format!("fs.{block}.{name}")
+}
 
 /// Applies the style settings to the running window.
 #[derive(Debug)]
@@ -39,13 +40,13 @@ impl StyleFollows {
         };
         let mut dark = self.dark.lock().unwrap_or_else(PoisonError::into_inner);
         let id = match key {
-            STYLE_KEY => {
+            k if k == full_key(STYLE) => {
                 let Some(id) = StyleId::from_name(choice) else {
                     return false;
                 };
                 id
             }
-            SCHEME_KEY => {
+            k if k == full_key(SCHEME) => {
                 // `dark` and `light` only: another word (a typo) is ignored like a style that is not installed
                 *dark = match choice.as_str() {
                     "dark" => true,
