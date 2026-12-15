@@ -5,6 +5,7 @@
 
 use crate::icon::Glyph;
 use fs_components_core::actor_mark::Mark;
+use fs_components_core::form_read::TargetType;
 
 /// What kind of thing a field holds, so its card has the right symbol and the right actions. The source says it (from the type of
 /// the field, the block of the contract); the page never guesses it from the value.
@@ -60,6 +61,11 @@ pub struct Field {
     pub values: Vec<String>,
     /// What it holds; `Text` = not said.
     pub kind: FieldKind,
+    /// The type the field refers to (`FieldInfo::target`); `Some` = every value is a reference and its card offers the actions of the
+    /// referenced record (the host says which, the page only draws them).
+    pub target: Option<TargetType>,
+    /// The record keys of the values of a reference, in the order of `values` (empty for a field that refers to nothing).
+    pub keys: Vec<String>,
 }
 
 impl Field {
@@ -74,7 +80,27 @@ impl Field {
             label: label.into(),
             values,
             kind: FieldKind::Text,
+            target: None,
+            keys: Vec::new(),
         }
+    }
+
+    /// This field as a reference to `target`: `keys` are the records its values stand for, in the order of the values.
+    #[must_use]
+    pub fn referring(mut self, target: Option<TargetType>, keys: Vec<String>) -> Self {
+        self.target = target;
+        self.keys = keys;
+        self
+    }
+
+    /// The record the value at `index` of `values` refers to; `None` for a field without a target or a value without a key.
+    #[must_use]
+    pub fn key_at(&self, index: usize) -> Option<&str> {
+        self.target.as_ref()?;
+        self.keys
+            .get(index)
+            .map(String::as_str)
+            .filter(|k| !k.is_empty())
     }
 
     /// This field, saying what it holds.
@@ -82,6 +108,15 @@ impl Field {
     pub fn kind(mut self, kind: FieldKind) -> Self {
         self.kind = kind;
         self
+    }
+
+    /// The values that are drawn with their place in `values`: not empty after trimming.
+    pub fn shown_at(&self) -> impl Iterator<Item = (usize, &str)> {
+        self.values
+            .iter()
+            .map(String::as_str)
+            .enumerate()
+            .filter(|(_, v)| !v.trim().is_empty())
     }
 
     /// The values that are drawn: not empty after trimming.

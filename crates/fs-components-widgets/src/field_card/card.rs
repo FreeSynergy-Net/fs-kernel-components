@@ -10,6 +10,8 @@ use std::sync::Arc;
 use blinc_layout::div::{Div, div};
 use blinc_layout::text;
 
+use fs_components_core::form_write::WriteRefused;
+
 use crate::icon::{Glyph, Tone, icon_stroked};
 use crate::icon_named_stroked;
 
@@ -23,6 +25,7 @@ pub const STYLES: &str = r"
 .fs-field-card-action { width: var(--space-9); height: var(--space-9); border-radius: var(--radius-default); align-items: center; justify-content: center; cursor: pointer; }
 .fs-field-card-action:hover { background: var(--accent-subtle); }
 .fs-field-card-action:focus { background: var(--accent-subtle); }
+.fs-field-card-action-locked { opacity: 0.5; cursor: default; }
 ";
 
 /// What an action does.
@@ -36,8 +39,12 @@ pub struct CardAction {
     pub glyph: Glyph,
     /// What it does, in words (the program's language).
     pub spoken: String,
-    /// The press.
+    /// The press (not called while `locked`).
     pub act: Act,
+    /// `Some` = drawn locked, never hidden: the host refused it and this is why.
+    pub locked: Option<WriteRefused>,
+    /// The reason in the reader's words, from the host (empty = none said); shown after `spoken` when locked.
+    pub why: String,
 }
 
 impl CardAction {
@@ -47,6 +54,25 @@ impl CardAction {
             glyph,
             spoken: spoken.into(),
             act,
+            locked: None,
+            why: String::new(),
+        }
+    }
+
+    /// The same action, locked: `refused` is the host's answer, `why` its words for the reader.
+    #[must_use]
+    pub fn locked(mut self, refused: WriteRefused, why: impl Into<String>) -> Self {
+        self.locked = Some(refused);
+        self.why = why.into();
+        self
+    }
+
+    /// The words a screen reader and the tooltip give: `spoken`, and for a locked action the reason after it.
+    pub fn described(&self) -> String {
+        if self.locked.is_some() && !self.why.is_empty() {
+            format!("{} ({})", self.spoken, self.why)
+        } else {
+            self.spoken.clone()
         }
     }
 }
@@ -98,18 +124,29 @@ impl FieldCard {
         let mut actions = div().class("fs-field-card-actions").flex_row();
         for (n, action) in self.actions.iter().enumerate() {
             let act = Arc::clone(&action.act);
-            actions = actions.child(
-                div()
-                    .id(format!("{id}-action-{n}"))
-                    .class("fs-field-card-action")
-                    .flex_row()
-                    .attr("tabindex", "0")
-                    .attr("role", "button")
-                    .attr("aria-label", &action.spoken)
-                    .attr("title", &action.spoken)
-                    .on_click(move |_| act())
-                    .child(icon_stroked(action.glyph, 18.0, Tone::Normal, Some(1.6))),
-            );
+            let described = action.described();
+            let mut button = div()
+                .id(format!("{id}-action-{n}"))
+                .class("fs-field-card-action")
+                .flex_row()
+                .attr("tabindex", "0")
+                .attr("role", "button")
+                .attr("aria-label", &described)
+                .attr("title", &described);
+            button = if action.locked.is_some() {
+                // locked: still there and still focusable (the reason can be read), but it does nothing
+                button
+                    .class("fs-field-card-action-locked")
+                    .attr("aria-disabled", "true")
+            } else {
+                button.on_click(move |_| act())
+            };
+            actions = actions.child(button.child(icon_stroked(
+                action.glyph,
+                18.0,
+                Tone::Normal,
+                Some(1.6),
+            )));
         }
         // A group named by what it holds: the label, or the value when there is no label (APG: a card has no role of its own).
         let name = if self.shows_label() {
