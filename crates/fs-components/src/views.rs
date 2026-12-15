@@ -19,6 +19,7 @@ pub fn views() -> Vec<Box<dyn BlincFormView>> {
         Box::new(fs_components_lists::tree_view::form_view::View),
         Box::new(fs_components_lists::table::form_view::View),
         Box::new(fs_components_lists::grid::form_view::View),
+        Box::new(fs_components_lists::list::form_view::View::default()),
         Box::new(fs_components_calendar_grid::form_view::View),
         Box::new(fs_components_widgets::tabs::form_view::View),
         Box::new(fs_components_widgets::toolbar::form_view::View),

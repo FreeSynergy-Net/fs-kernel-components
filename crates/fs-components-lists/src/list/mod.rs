@@ -6,6 +6,7 @@
 mod binding;
 mod component;
 mod draw;
+pub mod form_view;
 mod item;
 mod keys;
 mod legacy_rows;

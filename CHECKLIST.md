@@ -48,4 +48,11 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] 15.12. H-1 gate row: a block's declared `has` (and later `extends`) equals what its component implements; the reader now reads `has` (`BlockSpec.has`) and `List`'s K-list-1 compares it with the handle; the generic gate for every block stays open (also `extends`).
 - [ ] 15.12. H-1 R2 card at fs-types: a source that knows the full count before the last page says it on the `Page` (optional total), not in the model.
 - [ ] 15.12. H-1 W5..W7 (H-2): `Table`, `Tree` and `Tiles` extend `List`; the block entry of `tile-grid` moves from `frames.toml` to `general.toml` with `extends = ["list"]` (advisor R4).
+- [x] 15.12. H-1 K1 (advisor 3d): `list::form_view::View` is the view of the block `list` in `fs-components::views()` (the binding mounted with the page scope of the window; `drop_removed` on refresh), so List reports `choice` as its block says. Done 15.12.
+- [ ] 15.12. H-1 K1 follow-up: the `list` view draws no value yet (`View::default()` has no primitives; `draws_name.rs` lists `List` in `NO_TEXT` for that); the host gives its catalog with `View::drawing` and `List` leaves `NO_TEXT` then.
+- [ ] 15.12. H-1 (3d a): a shared worker port from the host/Scaffold before many lists run at once (`WorkerAsk` is one thread per ask, bounded by `EndRule` to one open ask per list).
+- [ ] 15.12. H-1 N1 (3d b): `RowPages` can get stuck when a whole page of keys fails `item_key` (no items plus a next cursor): skip forward inside `RowPages` or treat it as an error.
+- [ ] 15.12. H-1 (3d c): before any production use of `RowPages`, `PageSource` needs a failure answer so `Paging` shows `Failed`, never "all loaded"; the silent reread of a form the binding does not fit is the same card.
+- [ ] 15.12. H-1 (3d d) catalog kit row: every `has` word of a block names a known capability.
+- [ ] 15.12. H-2 (3d e): the legacy views (table, tree, grid) refuse the forms the binding refuses; that removes the fallback in `legacy_rows` and `rows_form::columns_and_cells`. `mark` of `list` stays unset (decision 3d).
 - [ ] 15.12. H-1 OKF: add the component kind `list` (base of table, tree, tiles) to the Component-kinds pages of `fs-documentation/knowledge/` (owner C6; not edited from this repo).
