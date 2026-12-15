@@ -18,11 +18,9 @@ use fs_types::contract_name::CheckedName;
 use common::*;
 
 fn the_two(handle: &dyn MountedList<ListModel>) -> Capabilities<'_> {
-    Capabilities {
-        shows_many: Some(handle),
-        pages: Some(handle),
-        ..Capabilities::NONE
-    }
+    Capabilities::NONE
+        .with_shows_many(handle)
+        .with_pages(handle)
 }
 
 #[test]

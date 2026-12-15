@@ -62,11 +62,7 @@ impl<M: ListShaped + Send + 'static> MountedListView<M> {
 
 impl<M: ListShaped + Send + 'static> Mounted for MountedListView<M> {
     fn capabilities(&self) -> Capabilities<'_> {
-        Capabilities {
-            shows_many: Some(self),
-            pages: Some(self),
-            ..Capabilities::NONE
-        }
+        Capabilities::NONE.with_shows_many(self).with_pages(self)
     }
 }
 
