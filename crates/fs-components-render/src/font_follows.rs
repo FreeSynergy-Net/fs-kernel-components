@@ -40,11 +40,13 @@ impl std::fmt::Debug for FontFollows {
 }
 
 impl FontFollows {
-    /// Follows the settings; `css` is the host's sheet as for `StyleFollows::new`; the choices are the shipped data, the fonts those
-    /// of the system.
-    pub fn new(css: &str) -> Self {
+    /// Follows the settings; `css` is the host's sheet as for `StyleFollows::new`; `declared` is the declared kind of `fs.look.font`
+    /// (the one source of the choice words; `None` = no font is followed), the family names are the shipped data, the fonts those of
+    /// the system.
+    pub fn new(css: &str, declared: Option<DeclaredKind>) -> Self {
         Self::with(
             css,
+            declared,
             Box::new(SystemFonts),
             Box::new(|line| eprintln!("fs-components-render: {line}")),
         )

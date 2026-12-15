@@ -84,9 +84,10 @@ key = "fs.look.zoom"
 label = "setting.zoom"
 about = "setting.zoom.about"
 schema = { type = "integer", minimum = 50, maximum = 300, default = 100 }
+group = "look"
 
-# The font of the text. `style` is the style's own fonts (the default); the other words are the families of the reader's
-# `fs-components-render` `data/fonts.toml` (a test holds both together). A family that is not installed leaves the style's own.
+# The font of the text. `style` is the style's own fonts (the default); the other words are the one source of the choices;
+# the reader (`FontFollows`) is given this declaration and `data/fonts.toml` only names the family behind each word (a test holds both). A family that is not installed leaves the style's own.
 [[setting]]
 owner = "fs.look"
 key = "fs.look.font"
