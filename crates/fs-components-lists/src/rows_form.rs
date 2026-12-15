@@ -20,6 +20,10 @@ fn channel_head(ctx: &DrawCtx, name: &str) -> String {
 }
 
 /// The columns of `input` and, per row, its key and cells (one cell per column).
+///
+/// Superseded (H-1 W4c): the views read their rows through `ListBinding::legacy_rows`, which calls this only as the fallback for a
+/// form the binding refuses. No other crate calls it; the in-crate callers are the binding and the tests. Not `#[deprecated]` so the
+/// binding needs no `allow`; it goes when the fallback goes (card in CHECKLIST.md).
 pub(crate) fn columns_and_cells(
     input: &FormInput,
     ctx: &DrawCtx,
