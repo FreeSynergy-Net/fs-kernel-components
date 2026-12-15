@@ -182,6 +182,29 @@ reads = ["max-content-width", "max-content-height", "min-content-width", "part-s
 sets = ["width", "min-width", "max-width", "order", "opacity", "hidden"]
 defaults = {}
 
+[block.tile-grid]
+mark = "drawn"
+# Gestures as at `card` (see there): `activate` = click on a tile; `menu` = right click or Menu key on a tile, one entry per `[[action]]`; the
+# record of the call is the tile.
+accepts = [
+  { slot = "activate", kind = "command" },
+  { slot = "menu", kind = "command", repeat = 8 },
+]
+reports = ["choice"]
+forms = ["tiles@^1.0.0"]
+# A kind of `list` (H-2 W7): the new component `TilesComponent` (`fs-components-lists`, `tiles`) extends it and adds the 2D focus (up and down
+# move by a row); this block IS the tiles kind (no second block `tiles`). `extends` is read from W8.
+extends = ["list"]
+has = ["shows-many", "pages"]
+naming = "own"
+reason = "Craft look: tiles that share their lines (ArtCraft measures); no standard name for a grid of tiles with shared borders."
+scope = "block"
+widget = "TileGrid"
+summary = "Rows of numbered tiles that share their lines, with head and body per tile."
+summary_de = "Reihen nummerierter Kacheln, die ihre Linien teilen, mit Kopf und Körper je Kachel."
+parts = ["root", "tile", "head", "body", "number", "footer", "face", "facts", "fact-label"]
+states = ["hover", "selected"]
+
 [block.toolbar]
 mark = "no-name"
 # The view draws one button per `[[action]]` of the place at the slot `menu` (the one slot whose lines carry their own name, so eight

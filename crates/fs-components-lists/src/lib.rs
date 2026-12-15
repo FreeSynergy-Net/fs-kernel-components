@@ -27,6 +27,7 @@ mod marked_tests;
 pub(crate) mod rows_form;
 pub mod sortable_list;
 pub mod table;
+pub mod tiles;
 pub mod tree;
 pub mod tree_view;
 

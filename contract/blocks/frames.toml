@@ -151,25 +151,6 @@ summary_de = "Die Leiste, die noch einmal fragt (wirklich löschen?), mit dem be
 parts = ["root", "text", "confirm", "cancel"]
 states = ["default", "busy"]
 
-[block.tile-grid]
-mark = "drawn"
-# Gestures as at `card` (see there): `activate` = click on a tile; `menu` = right click or Menu key on a tile, one entry per `[[action]]`; the
-# record of the call is the tile.
-accepts = [
-  { slot = "activate", kind = "command" },
-  { slot = "menu", kind = "command", repeat = 8 },
-]
-reports = ["choice"]
-forms = ["tiles@^1.0.0"]
-naming = "own"
-reason = "Craft look: tiles that share their lines (ArtCraft measures); no standard name for a grid of tiles with shared borders."
-scope = "block"
-widget = "TileGrid"
-summary = "Rows of numbered tiles that share their lines, with head and body per tile."
-summary_de = "Reihen nummerierter Kacheln, die ihre Linien teilen, mit Kopf und Körper je Kachel."
-parts = ["root", "tile", "head", "body", "number", "footer", "face", "facts", "fact-label"]
-states = ["hover", "selected"]
-
 [block.search-hit]
 accepts = []
 forms = ["rows@^1.0.0"]

@@ -71,5 +71,14 @@ fn the_block_says_which_capabilities_it_has_and_a_block_without_the_key_has_none
         .map(CheckedName::as_str)
         .collect();
     assert_eq!(tree, ["shows-many", "links", "pages"]);
+    // the tiles are a kind of the list as well (H-2 W7; the block is `tile-grid`, no second block `tiles`)
+    let tiles: Vec<&str> = catalog
+        .block("tile-grid")
+        .expect("tile-grid")
+        .has
+        .iter()
+        .map(CheckedName::as_str)
+        .collect();
+    assert_eq!(tiles, has);
     assert_eq!(catalog.block("toolbar").expect("toolbar").has.len(), 0);
 }

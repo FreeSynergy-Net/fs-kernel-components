@@ -180,6 +180,17 @@ impl Selection {
         done(moved || reselected)
     }
 
+    /// Put the keyboard on `item` without selecting it (a kind with its own way of moving, tiles in rows, tells where it goes).
+    pub fn focus(&self, item: &ItemKey) -> Told {
+        let mut marked = lock(&self.marked);
+        if !marked.items.contains(item) {
+            return not_here();
+        }
+        let moved = marked.current.as_ref() != Some(item);
+        marked.current = Some(item.clone());
+        done(moved)
+    }
+
     /// Open or run `item` (click, Enter; in 3D: `picked`).
     pub fn activate(&self, item: &ItemKey) -> Told {
         self.fire(trigger::ACTIVATE, item)

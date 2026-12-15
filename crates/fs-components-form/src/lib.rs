@@ -17,6 +17,7 @@ pub mod capability;
 pub mod choice_source;
 pub mod clock;
 pub mod component;
+pub mod focus_shape;
 pub mod form_read;
 pub mod form_view;
 pub mod form_write;
