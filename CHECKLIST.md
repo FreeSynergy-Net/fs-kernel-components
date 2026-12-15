@@ -30,10 +30,6 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] 15.12. `full_key` stands three times (`style_follows.rs`, `scale.rs`, `font_follows.rs` of fs-components-render): make it one function in fs-settings when touched.
 - [ ] 15.12. N1: add the semver-baseline job for the three published crates `fs-components-words`, `fs-components-mf2`, `fs-settings` (the repo has only `check` and `windows`).
 - [ ] 15.12. K2 (advisor rows own-bar-det): the check-then-init copies of Blinc's context state become one call of `fs_components_render::ensure_context_state()`: 3 in library/tests (fs-admin-frontend `src/view/inputs.rs:218`, charts `tests/common/mod.rs:139`, core `tests/live_leak.rs:19`) and about 20 `init`/`init_with_callback` sites in the test harnesses (fields, filepicker, kanban, map, when, widgets, workbenches, fs-components). Owner C4, refactor on touch; not a tag gate (fixing `inputs.rs` before the tag is a normal row).
-- [ ] 15.12. H-1 W2 `List` mount (`mount_list`, `Widget::mount_model` as the one line `self.mount_list(..)`, handle with `Selection` + `Paging`); acceptance: the kit rows below in `crates/fs-components-lists/tests/list_kit.rs`.
-- [ ] 15.12. H-1 K-list-1: the handle of `mount_list` reports exactly ShowsMany + Pages (`check_capabilities`).
-- [ ] 15.12. H-1 K-list-2: `renew` after a page load keeps current and selection (`check_renew`).
-- [ ] 15.12. H-1 K-list-3: window at the end and load not done: exactly ONE "more, please"; `NotYet` while under way; nothing after `Done`.
 - [x] 15.12. H-1 W2 `List` mount (`mount_list`, `Widget::mount_model` as the one line `self.mount_list(..)`, handle with `Selection` + `Paging`); acceptance: the kit rows below in `crates/fs-components-lists/tests/list_kit.rs`. Done 15.12.
 - [x] 15.12. H-1 K-list-1: the handle of `mount_list` reports exactly ShowsMany + Pages (`check_capabilities`). Done 15.12.
 - [x] 15.12. H-1 K-list-2: `renew` after a page load keeps current and selection (`check_renew`). Done 15.12.
@@ -59,6 +55,18 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] 15.12. H-2 W7 follow-up: `K-list-5` rest: `List::focus()` for the plain list (up/down of `Selection::key` goes through `FocusShape` with one column); the old `tile-grid` view of `fs-components-widgets` takes its keys from `FocusShape` when it is replaced by `TilesComponent`.
 - [ ] 15.12. H-2 W7 N2 (advisor): `FocusShape::go` answers a bare `Option<usize>`; give it a typed answer (a landing thing, stays, no move) instead of the index.
 - [ ] 15.12. H-2 W7 N3 (advisor): `FocusShape` counts rows over all things; with a window over the list (only the loaded part drawn) the row count must follow the window, decide before the host arranges real rooms.
+- [ ] 15.12. H-2 W5 N3 (advisor): the parked column widths and the `focus-aim` use the Text kind; move them to a number kind when fs-types has one.
+- [ ] 15.12. H-2 W5 N4 (advisor): a public typed `ViewState::push` (and `push_item`/`items`) in `fs-components-form` removes the local helpers in `table::kind` and `tree::kind` and the silent skip of unstorable keys.
+- [ ] 15.12. H-2 W6 N7 (advisor): with N4 the silent skip of a closed-parent key that cannot be stored becomes a typed report plus one kit row (long or non-printable key); before `TreeComponent` is registered.
+- [ ] 15.12. H-2 W6 N8 (advisor): `Tree` moving a node via `Orders` needs a destination value object.
+- [ ] 15.12. H-2 W6 N9 (advisor): `hides()` follows only the first parent edge: refuse several parents (and a self edge) in the `TreeModel`, not in the view.
+- [ ] 15.12. H-2 W6 N10 (advisor): `Collapsed` bypasses `ViewState::push_item`/`items` and shares the prefix `collapsed` with `Groups` (`collapsed-none` is read as a tree entry): with N4 use `push_item`/`items` and an own prefix, e.g. `closed-parent`.
+- [ ] 15.12. H-2 W6 N11 (advisor): paging: an edge is dropped when its parent is not in the loaded rows, so a child whose parent is on another page stands at the top; decide (the source delivers ancestors, or the page says the parent exists) before the tree draws by depth.
+- [ ] 15.12. H-2 W6 N12 (advisor): `hides()` scans all edges per step; build a parent map once per refresh when the tree draws by depth.
+- [ ] 15.12. H-2 W5 N2 (advisor, before `TableComponent` is registered or replaces the old view): the kind draws no head and no widths; when it draws it uses rowgroup/row/cell, never `role=table` around `role=list`.
+- [ ] 15.12. H-2 W8: the block parser ignores unknown keys silently and nobody reads `extends`; add the reader, a gate row (`extends` names an existing block, no cycle), refuse unknown keys, contract bump.
+- [ ] 15.12. H-2 W7 (advisor Q3): `TilesComponent` hard-codes `Wrap::Stop`; the wrap policy becomes block data (a variant).
+- [ ] 15.12. H-2 W7 N2/N3 (advisor, joint): `MountedTilesView::key` repeats the key set `FocusShape::go` matches: `go` answers typed (to / stays / not mine) and `key()` hands "not mine" to the list; the list window counts rows of `FocusShape::columns` before tiles draw as a grid.
 - [x] 15.12. H-1 K1 (advisor 3d): `list::form_view::View` is the view of the block `list` in `fs-components::views()` (the binding mounted with the page scope of the window; `drop_removed` on refresh), so List reports `choice` as its block says. Done 15.12.
 - [ ] 15.12. H-1 K1 follow-up: the `list` view draws no value yet (`View::default()` has no primitives; `draws_name.rs` lists `List` in `NO_TEXT` for that); the host gives its catalog with `View::drawing` and `List` leaves `NO_TEXT` then.
 - [ ] 15.12. H-1 (3d a): a shared worker port from the host/Scaffold before many lists run at once (`WorkerAsk` is one thread per ask, bounded by `EndRule` to one open ask per list).
@@ -70,7 +78,6 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] 15.12. BLOCKS fs-draw D1 and fs-paint P1: the host catalog for the List view (the block `list` is named by their descriptions); it must exist before any description naming `list` runs with the starter.
 - [ ] 15.12. N1 (H-1 K1 review): a refused binding mounts an empty div silently; show a failed/partial notice instead.
 - [ ] 15.12. N2 (H-1 K1 review): `binding()` parses the block catalog on every mount; read it once.
-- [ ] 15.12. `full_key` stands three times; make it one function in fs-settings and let the others call it.
 - [ ] 15.12. Allow line in fs-crates (C5): `allowed-sources.txt` line 82 still names the old repo `fs-components` 0.1.2; replace it with `FreeSynergy-Net/fs-kernel-components 0.8.1` and the eight packages (fs-components-contract, fs-components-catalog, fs-components-commands, fs-components-editor, fs-components-mf2, fs-components-words, fs-settings, fs-notification), in dependency order; the old line goes to the retired list.
 - [ ] 15.12. Gate (fs-tool-release): every package with `publish = ["freesynergy"]` has a name on an allow line of its repo and vice versa; no gate for the allow-line side exists today (gate 4 only checks the key).
 - [ ] 15.12. `fs-components-replay` is used by `fs-forms-run` non-test code behind the feature `play` (off by default): move it behind a test-only path when the play mode gets its own module.
