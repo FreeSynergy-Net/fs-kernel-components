@@ -2,6 +2,11 @@
 
 Version = tag.
 
+## Unreleased
+
+- **contract: the block `canvas` (H-3, additive; contract stays 0.19.0).** Items placed freely with links between them: slots `items`, `item-title`, `item-place`, `item-lock`, `links`, `link-label` and the command slots `select`, `move`, `move-many`, `resize`, `order`, `connect`, `connector-edit`, `note`, `activate`, `menu`, `view` (the slot words of `fs-components-canvas/data/slots.toml`, legal through `contract/triggers.toml`); form `cards-on-canvas@^1.0.0`; widget `fs-components-canvas` (the Blinc adapter is slice 3b, so the block has no view yet). Rendered `BLOCKS.md` and `BLOCKS.de.md`; the catalog tests count 134 blocks and 27 blocks with a form. Written with the help of Claude Sonnet 5.5 (Anthropic).
+- Auf Deutsch: Block `canvas` (Zeichenfläche mit frei platzierten Elementen und Verbindungen). Mit KI-Hilfe geschrieben, Claude Sonnet 5.5.
+
 ## 0.8.1
 
 - **fs-components-lists: the base of the list kinds, `List` (H-1 W1, additive; contract 0.19.0).** New module `list`: the trait `List: Widget<Model: ListShaped>` (capabilities on the handle: `mount_list` gives a `MountedList<M>: MountedModel + ShowsMany + Pages`), the model `ListModel` (`PartSpec` parts and `ListItem { ItemKey, ShownValue }` items, no string, no `total`: `Paging::total` is the one truth), the interface `ListShaped` (a kind's model holds a `ListModel`), and the catalog entry `ListComponent` (name and command slots read from the block). New block `list` in `contract/blocks/general.toml` (form `rows`, slots `activate` and `menu`, reports `choice`, `has = ["shows-many", "pages"]`); the block contract is 0.19.0 (the reader wants the exact version). Nothing draws yet: the mount, the binding and the adapters of the old views are the next packages (cards in CHECKLIST.md). Working version, only lightly tested, may change. Written with AI help, Claude Sonnet 5.5.
