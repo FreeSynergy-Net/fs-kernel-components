@@ -10,6 +10,8 @@
 #![allow(clippy::must_use_candidate, clippy::module_name_repetitions)]
 
 mod error;
+mod font;
+mod font_follows;
 mod mono;
 mod offscreen;
 mod setup;
@@ -17,6 +19,10 @@ mod style_follows;
 mod style_theme;
 
 pub use error::RenderError;
+pub use font::{
+    FontChoice, FontRules, InstalledFonts, STYLE_OWN, SystemFonts, current_font, use_font,
+};
+pub use font_follows::FontFollows;
 pub use mono::{MonoFace, installed_mono_face};
 pub use offscreen::{Canvas, draw_to_png, picture_scheme};
 pub use setup::{bundle, host_theme_bundle, init_host_theme, register_fonts};

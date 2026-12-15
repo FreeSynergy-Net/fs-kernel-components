@@ -36,6 +36,8 @@ pub const ZONE: (&str, &str) = ("time", "zone");
 pub const STYLE: (&str, &str) = ("look", "style");
 /// `fs.look.scheme`: `light` or `dark`. No profile value = follow the system (portal `color-scheme`).
 pub const SCHEME: (&str, &str) = ("look", "scheme");
+/// `fs.look.font`: a word of the reader's `data/fonts.toml` or `style` (the style's own fonts, the default).
+pub const FONT: (&str, &str) = ("look", "font");
 
 /// `fs.shell.frontend`: the frontend the program opens. The block default is the program's `fs:default`, else its
 /// standard frontend (ADR 0094 4(b)). The starter takes the person's choice only (layer person/program, or a lock) and
@@ -162,6 +164,7 @@ impl Declares for ShellSettings {
             take(LANGUAGE)?,
             take(STYLE)?,
             take(SCHEME)?,
+            take(FONT)?,
             take(FRONTEND)?,
             take(REFRESH)?,
             take(WEEK_START)?,

@@ -58,6 +58,7 @@ fn k5_shell_declarations() {
             "fs.shell.language",
             "fs.look.style",
             "fs.look.scheme",
+            "fs.look.font",
             "fs.shell.frontend",
             "fs.shell.refresh-ms",
             "fs.shell.week-start",
@@ -70,13 +71,18 @@ fn k5_shell_declarations() {
     );
     assert_eq!(d[1].default, choice("simple"));
     assert_eq!(d[2].default, choice("light"));
-    assert_eq!(d[3].default, choice("simple"));
     assert_eq!(
-        d[5].default,
+        d[3].default,
+        choice("style"),
+        "fs.look.font: the style's own"
+    );
+    assert_eq!(d[4].default, choice("simple"));
+    assert_eq!(
+        d[6].default,
         choice("auto"),
         "fs.shell.week-start: the region decides"
     );
-    assert_eq!(d[4].default, Value::Whole(1000));
+    assert_eq!(d[5].default, Value::Whole(1000));
 }
 
 fn walk(

@@ -6,7 +6,7 @@ use blinc_app::prelude::WindowConfig;
 use blinc_app::windowed::WindowedApp;
 use std::sync::Arc;
 
-use fs_components_render::{StyleFollows, bundle, register_fonts};
+use fs_components_render::{FontFollows, StyleFollows, bundle, register_fonts};
 use fs_settings::Settings;
 
 mod more;
@@ -88,6 +88,13 @@ pub fn follow_look(app: &AppWidget, settings: &Settings) -> Arc<StyleFollows> {
     let dark = color_scheme() == blinc_theme::ColorScheme::Dark;
     let follows = Arc::new(StyleFollows::new(&app.styles(), dark));
     settings.observe(follows.clone());
+    // the font (`fs.look.font`): the value the window starts with, then every change
+    let font = Arc::new(FontFollows::new(&app.styles()));
+    let key = fs_settings::ShellSettings::key(fs_settings::FONT).ok();
+    if let Some(effective) = key.and_then(|k| settings.get(&k)) {
+        font.start("fs.look.font", &effective.value);
+    }
+    settings.observe(font);
     follows
 }
 

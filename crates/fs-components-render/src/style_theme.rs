@@ -82,7 +82,7 @@ pub struct StyleTheme {
     name: String,
     scheme: ColorScheme,
     colors: ColorTokens,
-    typography: TypographyTokens,
+    pub(crate) typography: TypographyTokens,
     spacing: SpacingTokens,
     radii: RadiusTokens,
     shadows: ShadowTokens,
@@ -250,8 +250,9 @@ pub fn style_bundle(id: StyleId, css: &str) -> ThemeBundle {
 pub fn style_bundle_of(s: &Style, css: &str) -> ThemeBundle {
     let id = s.id;
     let always_dark = id == StyleId::Craft;
-    let light = StyleTheme::new(s, always_dark);
-    let dark = StyleTheme::new(s, true);
+    let font = crate::font::current_font();
+    let light = StyleTheme::new(s, always_dark).with_font(&font);
+    let dark = StyleTheme::new(s, true).with_font(&font);
     let mut bundle = ThemeBundle::new(format!("fs-{}", s.name), light, dark);
     bundle
         .css_sources
