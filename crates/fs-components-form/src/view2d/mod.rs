@@ -7,10 +7,12 @@ mod coord;
 mod geometry;
 mod limits;
 mod problem;
+mod table;
 mod view;
 
 pub use coord::{Coord, Scale, Span, Steps};
 pub use geometry::{Bounds, Offset, Pixel, Point};
 pub use limits::Limits;
 pub use problem::ViewProblem;
+pub(crate) use table::{bad, number, parse, word};
 pub use view::{Extent, Shown, View2d};
