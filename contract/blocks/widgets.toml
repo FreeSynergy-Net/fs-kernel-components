@@ -311,6 +311,36 @@ parts = ["root", "head", "name", "count", "cards", "add", "add-text", "entry", "
 states = ["hover", "selected", "over-limit", "disabled", "unsupported"]
 variants = ["drop-target"]
 
+[block.canvas]
+accepts = [
+  { slot = "items", kind = "records", required = true },
+  { slot = "item-title", kind = "value", basic = ["text"], role = "display", within = "items", required = true },
+  { slot = "item-place", kind = "value", basic = ["any"], role = "compact", within = "items", required = true },
+  { slot = "item-lock", kind = "lock", within = "items" },
+  { slot = "links", kind = "records" },
+  { slot = "link-label", kind = "value", basic = ["text"], role = "compact", within = "links" },
+  { slot = "select", kind = "command", within = "items", args = ["item", "connector", "within"] },
+  { slot = "move", kind = "command", within = "items", args = ["item", "x", "y"] },
+  { slot = "move-many", kind = "command", within = "items", args = ["items", "dx", "dy"] },
+  { slot = "resize", kind = "command", within = "items", args = ["item", "width", "height"] },
+  { slot = "order", kind = "command", within = "items", args = ["item", "stacking"] },
+  { slot = "connect", kind = "command", within = "links", args = ["from", "to"] },
+  { slot = "connector-edit", kind = "command", within = "links", args = ["connector", "label"] },
+  { slot = "note", kind = "command", within = "items", args = ["x", "y", "width", "height"] },
+  { slot = "activate", kind = "command", within = "items" },
+  { slot = "menu", kind = "command", within = "items", repeat = 8 },
+  { slot = "view", kind = "command", args = ["x", "y", "zoom"] },
+]
+forms = ["cards-on-canvas@^1.0.0"]
+naming = "own"
+reason = "Items placed freely on an endless plane with links between them (whiteboard, drawing); neither ARIA nor Open UI has a component of this shape."
+scope = "block"
+widget = "fs-components-canvas"
+summary = "The canvas: items at their places, links between them, the selection, pan and zoom, and a toolbox of tools."
+summary_de = "Die Zeichenfl\u00e4che: Elemente an ihren Pl\u00e4tzen, Verbindungen dazwischen, die Auswahl, Verschieben und Zoom und ein Werkzeugkasten."
+parts = ["root", "viewport", "backdrop", "item", "item-title", "handle", "link", "link-label", "note", "band", "ghost", "line", "toolbox", "tool", "empty"]
+states = ["selected", "hover", "focus", "busy", "empty", "refused", "blocked", "disabled", "unsupported"]
+
 [block.timeline]
 accepts = []
 forms = ["bars-in-time@^1.0.0"]
