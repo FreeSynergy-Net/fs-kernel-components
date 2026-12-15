@@ -1,0 +1,19 @@
+# Pattern: Registry (data) - the one list of the gesture slot words (the trigger words) of the block contract; catalog and form read this file.
+# A command slot of a block is named by one of these words, or `<part>-<word>`. Each word once, kebab case. Adding a word is a line here.
+[triggers]
+words = [
+    "activate",
+    "menu",
+    "drop",
+    "quick-add",
+    "create",
+    "select",
+    "move",
+    "move-many",
+    "resize",
+    "order",
+    "connect",
+    "connector-edit",
+    "note",
+    "view",
+]

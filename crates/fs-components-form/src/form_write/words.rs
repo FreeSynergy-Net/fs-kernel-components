@@ -4,6 +4,8 @@
 
 /// The trigger words: the names of the command slots (`kind = "command"`) of the blocks, one list for the contract and the host.
 pub mod trigger {
+    use fs_components_contract::{TriggerWords, trigger_words};
+
     /// A click without a carry, Enter or Space.
     pub const ACTIVATE: &str = "activate";
     /// The context menu: right click, Shift+F10, menu key.
@@ -14,8 +16,31 @@ pub mod trigger {
     pub const QUICK_ADD: &str = "quick-add";
     /// A new record from a choice list (the offer "New ..." of a `select`, also when it is empty).
     pub const CREATE: &str = "create";
-    /// Every trigger word, each once, in kebab case.
-    pub const ALL: [&str; 5] = [ACTIVATE, MENU, DROP, QUICK_ADD, CREATE];
+    /// Select an item or connector (canvas).
+    pub const SELECT: &str = "select";
+    /// Move one item (canvas).
+    pub const MOVE: &str = "move";
+    /// Move several chosen items at once (canvas).
+    pub const MOVE_MANY: &str = "move-many";
+    /// Resize an item (canvas).
+    pub const RESIZE: &str = "resize";
+    /// Change the stacking order of an item (canvas).
+    pub const ORDER: &str = "order";
+    /// Draw a connector between two items (canvas).
+    pub const CONNECT: &str = "connect";
+    /// Change or remove a connector (canvas).
+    pub const CONNECTOR_EDIT: &str = "connector-edit";
+    /// Put a note on the canvas.
+    pub const NOTE: &str = "note";
+    /// Change the view (pan, zoom, fit).
+    pub const VIEW: &str = "view";
+
+    /// Every trigger word, each once, in kebab case: the data file `contract/triggers.toml`, read once. The constants above name
+    /// words of it; a test holds each of them in the file.
+    #[must_use]
+    pub fn all() -> &'static TriggerWords {
+        trigger_words()
+    }
 }
 
 /// The channel words a base state struct sends on ([`FormWrite::send`](super::FormWrite::send)).
