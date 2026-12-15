@@ -11,10 +11,12 @@ use crate::state::StateName;
 mod renew;
 mod states;
 mod switch;
+mod viewport;
 
 pub use renew::check_renew;
 pub use states::{check_states, check_withheld};
 pub use switch::{check_capabilities, check_switch};
+pub use viewport::check_viewport;
 
 word_name!(
     /// A capability by name: the field of [`Capabilities`](crate::capability::Capabilities), in kebab case (`shows-many`).
@@ -36,4 +38,6 @@ pub enum KitFault {
     NotRenewed(CapabilityName),
     /// The state holds and a draft was written all the same.
     NotRefused(StateName),
+    /// A row of the viewport kit failed (the row's name).
+    ViewportRow(&'static str),
 }

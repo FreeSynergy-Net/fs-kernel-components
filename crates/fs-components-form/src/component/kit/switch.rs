@@ -7,7 +7,7 @@ use crate::capability::Capabilities;
 use crate::component::{Mounted, ViewState};
 
 /// The shared view state of each reported capability, in field order.
-fn kept(capabilities: &Capabilities<'_>) -> [Option<ViewState>; 8] {
+fn kept(capabilities: &Capabilities<'_>) -> [Option<ViewState>; 9] {
     [
         capabilities.shows_many.map(|c| c.many().keep()),
         capabilities.groups.map(|c| c.grouping().keep()),
@@ -17,12 +17,23 @@ fn kept(capabilities: &Capabilities<'_>) -> [Option<ViewState>; 8] {
         capabilities.chooses_from.map(|c| c.picks().keep()),
         capabilities.pages.map(|c| c.paging().keep()),
         capabilities.edits.map(|c| c.draft().keep()),
+        capabilities.viewport.map(|c| c.viewport().keep()),
     ]
 }
 
 /// Hand each reported capability what was kept for it.
-fn take_over(capabilities: &Capabilities<'_>, views: &[Option<ViewState>; 8]) {
-    let [many, groups, orders, links, window, picks, paging, draft] = views;
+fn take_over(capabilities: &Capabilities<'_>, views: &[Option<ViewState>; 9]) {
+    let [
+        many,
+        groups,
+        orders,
+        links,
+        window,
+        picks,
+        paging,
+        draft,
+        viewport,
+    ] = views;
     let _told = (
         capabilities
             .shows_many
@@ -56,6 +67,10 @@ fn take_over(capabilities: &Capabilities<'_>, views: &[Option<ViewState>; 8]) {
             .edits
             .zip(draft.as_ref())
             .map(|(c, v)| c.draft().take_over(v)),
+        capabilities
+            .viewport
+            .zip(viewport.as_ref())
+            .map(|(c, v)| c.viewport().take_over(v)),
     );
 }
 
@@ -97,8 +112,8 @@ pub fn check_capabilities(element: &dyn Mounted, implemented: &Capabilities<'_>)
     }
 }
 
-/// Which of the eight are there.
-fn kept_names(c: &Capabilities<'_>) -> [bool; 8] {
+/// Which of the nine are there.
+fn kept_names(c: &Capabilities<'_>) -> [bool; 9] {
     [
         c.shows_many.is_some(),
         c.groups.is_some(),
@@ -108,5 +123,6 @@ fn kept_names(c: &Capabilities<'_>) -> [bool; 8] {
         c.chooses_from.is_some(),
         c.pages.is_some(),
         c.edits.is_some(),
+        c.viewport.is_some(),
     ]
 }

@@ -2,6 +2,10 @@
 
 Version = tag.
 
+## Unreleased
+
+- **fs-components-form: the capability `Viewport` (H-3 slice 1, additive; `Capabilities` gets the field `viewport`, so a struct literal of it needs `..Capabilities::NONE`):** `Viewport: Mounted` with the accessor `viewport() -> &Viewing` and the defaults `view`, `pan`, `zoom_by`, `zoom_at`, `fit`, all answered with `Told`. A fit the limits stop short is `NotYet` (`viewport.room`) and says so; a fit of no point is `NotYet` (`viewport.points`); a holder without a view (`Viewing::none`) says `No`. The state is `view2d::View2d` (centre, scale, bounds that limit only the centre, fit, zoom by steps) with the value objects `Coord`, `Scale`, `Span`, `Steps`, `Point`, `Offset`, `Pixel`, `Bounds`, `Extent`, `Limits`; the step factor, scale limits and fit margin are data (`data/viewport.toml`). Kit: `check_viewport` and the switch row for the view state. `fs-components-map` is not changed yet. Working version, only lightly tested, may change. Written with AI help, Claude Sonnet 5.5.
+
 ## 0.8.0
 
 - **Why 0.8.0, not 0.7.3:** the public API of `fs-settings` (a published crate) is now on `fs-interfaces` 0.7.0 (a breaking step by the caret rule) and `Refusal::of` is removed. v0.7.3 was never tagged.

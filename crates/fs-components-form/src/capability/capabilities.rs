@@ -2,7 +2,7 @@
 //!
 //! Pattern: Extension Object – a host that holds only the mounted handle reaches every capability from here.
 
-use super::{ChoosesFrom, Edits, Groups, Links, OnTimeline, Orders, Pages, ShowsMany};
+use super::{ChoosesFrom, Edits, Groups, Links, OnTimeline, Orders, Pages, ShowsMany, Viewport};
 use super::{Listing, Told, both, done};
 
 /// Pattern: Extension Object – one entry per capability trait the component implements. The states are
@@ -25,6 +25,8 @@ pub struct Capabilities<'a> {
     pub pages: Option<&'a dyn Pages>,
     /// Editing.
     pub edits: Option<&'a dyn Edits>,
+    /// A pannable, zoomable view.
+    pub viewport: Option<&'a dyn Viewport>,
 }
 
 impl Capabilities<'_> {
@@ -38,6 +40,7 @@ impl Capabilities<'_> {
         chooses_from: None,
         pages: None,
         edits: None,
+        viewport: None,
     };
 
     /// Tell every reported capability its part of `listing`, in field order; the answers joined with `Ruling::and`. The

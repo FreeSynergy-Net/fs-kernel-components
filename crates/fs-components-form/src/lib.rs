@@ -30,4 +30,5 @@ pub mod referent;
 pub mod roving;
 pub mod state;
 mod unit_view;
+pub mod view2d;
 pub mod view_choice;

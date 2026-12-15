@@ -1998,6 +1998,7 @@ dependencies = [
  "fs-kernel-decision",
  "fs-kernel-registry",
  "fs-types",
+ "toml",
 ]
 
 [[package]]

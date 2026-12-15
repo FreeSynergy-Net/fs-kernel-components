@@ -19,6 +19,8 @@ fs-components-commands = { path = "../fs-components-commands", version = "0.8.0"
 fs-kernel-decision.workspace = true
 # `Keyed`, the key trait every problem kind has (the `no-say` kind of `Reason::no_say`).
 fs-kernel-registry.workspace = true
+# The default limits of a 2D view are data (`data/viewport.toml`).
+toml = "0.8"
 
 [dev-dependencies]
 # The kit row of `ViewName` (`check_name`).

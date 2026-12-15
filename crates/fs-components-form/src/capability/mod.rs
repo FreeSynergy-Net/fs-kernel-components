@@ -18,6 +18,7 @@ mod orders;
 mod pages;
 mod shows_many;
 mod told;
+mod viewport;
 
 pub use capabilities::Capabilities;
 pub use chooses_from::{Candidates, ChoosesFrom, Pick, Picks};
@@ -31,3 +32,4 @@ pub use pages::{PageSource, Pages, Paging, Total};
 pub use shows_many::{Picked, Report, ScopeName, Selection, ShowsMany};
 pub use told::{Done, Told};
 pub(crate) use told::{both, done, lock};
+pub use viewport::{Viewing, Viewport};

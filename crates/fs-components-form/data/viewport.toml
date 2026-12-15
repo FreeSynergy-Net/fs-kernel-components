@@ -1,0 +1,13 @@
+# The default of every `Viewport` (CLAUDE.md 7a.10: data, not code). A program or profile may hand the view other `Limits`.
+[zoom]
+# One zoom step multiplies the scale (pixels per world unit) by this factor; a step out divides by it.
+step_factor = 1.25
+min_scale = 0.05
+max_scale = 64.0
+initial_scale = 1.0
+
+[fit]
+# Empty margin around the content when it is fitted, as a fraction of the content's size on each side.
+padding = 0.05
+# The scale when the content has no size (one point, or all points equal); clamped to the limits like every scale.
+single_point_scale = 1.0
