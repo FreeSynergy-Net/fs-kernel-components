@@ -40,3 +40,18 @@ fn the_kinds_keep_their_names_and_no_second_block_is_made_for_them() {
         "tile-grid IS the tiles kind (Q5)"
     );
 }
+
+#[test]
+fn the_block_says_which_capabilities_it_has_and_a_block_without_the_key_has_none() {
+    use fs_types::CheckedName;
+    let catalog = real();
+    let has: Vec<&str> = catalog
+        .block("list")
+        .expect("list")
+        .has
+        .iter()
+        .map(CheckedName::as_str)
+        .collect();
+    assert_eq!(has, ["shows-many", "pages"]);
+    assert_eq!(catalog.block("table").expect("table").has.len(), 0);
+}

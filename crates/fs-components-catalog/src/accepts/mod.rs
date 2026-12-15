@@ -18,6 +18,7 @@ mod choose;
 mod codes;
 mod forms;
 mod gesture;
+mod has;
 mod layout;
 mod layout_read;
 mod mark;

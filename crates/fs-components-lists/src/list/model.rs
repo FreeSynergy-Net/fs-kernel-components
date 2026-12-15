@@ -6,7 +6,7 @@
 use fs_components_form::capability::{Listed, Listing};
 use fs_components_form::component::ItemKey;
 
-use super::{ListItem, ListShaped, PartSpec};
+use super::{ListItem, ListProblem, ListShaped, PartSpec};
 
 /// Pattern: Value Object – the model of every list kind: which parts are shown (`parts`) and the items the host has told so far
 /// (`items`, with their values). The keys of the items are what the list KNOWS (they feed the `Listing`, so `Selection`); which
@@ -19,9 +19,15 @@ pub struct ListModel {
 
 impl ListModel {
     /// A model of `items`, in order, showing `parts`.
-    #[must_use]
-    pub fn new(parts: Vec<PartSpec>, items: Vec<ListItem>) -> Self {
-        Self { parts, items }
+    ///
+    /// # Errors
+    /// [`ListProblem::DuplicateKey`] when two items carry one key: a key names ONE item, the selection and the window go by it.
+    pub fn new(parts: Vec<PartSpec>, items: Vec<ListItem>) -> Result<Self, ListProblem> {
+        let mut seen = std::collections::HashSet::new();
+        if let Some(twice) = items.iter().find(|item| !seen.insert(item.key())) {
+            return Err(ListProblem::DuplicateKey(twice.key().clone()));
+        }
+        Ok(Self { parts, items })
     }
 
     /// The parts that are shown, in order.
@@ -42,7 +48,7 @@ impl ListModel {
         self.items.iter().map(|item| item.key().clone()).collect()
     }
 
-    /// The item with this key, if it is known.
+    /// The item with this key, if it is known (a linear search: an index for big windows is card N1).
     #[must_use]
     pub fn item(&self, key: &ItemKey) -> Option<&ListItem> {
         self.items.iter().find(|item| item.key() == key)

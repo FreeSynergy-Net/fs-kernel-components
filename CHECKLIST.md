@@ -29,17 +29,19 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] 15.12. LR-2 a missing family is said once on stderr (the render crate has no other log path); route it to the shell's notice/log once the app has one.
 - [ ] 15.12. `full_key` stands three times (`style_follows.rs`, `scale.rs`, `font_follows.rs` of fs-components-render): make it one function in fs-settings when touched.
 - [ ] 15.12. N1: add the semver-baseline job for the three published crates `fs-components-words`, `fs-components-mf2`, `fs-settings` (the repo has only `check` and `windows`).
-- [ ] 15.12. H-1 W2 `List` mount (`mount_list`, `Widget::mount_model` as the one line `self.mount_list(..)`, handle with `Selection` + `Paging`); acceptance: the kit rows below in `crates/fs-components-lists/tests/list_kit.rs`.
-- [ ] 15.12. H-1 K-list-1: the handle of `mount_list` reports exactly ShowsMany + Pages (`check_capabilities`).
-- [ ] 15.12. H-1 K-list-2: `renew` after a page load keeps current and selection (`check_renew`).
-- [ ] 15.12. H-1 K-list-3: window at the end and load not done: exactly ONE "more, please"; `NotYet` while under way; nothing after `Done`.
+- [x] 15.12. H-1 W2 `List` mount (`mount_list`, `Widget::mount_model` as the one line `self.mount_list(..)`, handle with `Selection` + `Paging`); acceptance: the kit rows below in `crates/fs-components-lists/tests/list_kit.rs`. Done 15.12.
+- [x] 15.12. H-1 K-list-1: the handle of `mount_list` reports exactly ShowsMany + Pages (`check_capabilities`). Done 15.12.
+- [x] 15.12. H-1 K-list-2: `renew` after a page load keeps current and selection (`check_renew`). Done 15.12.
+- [x] 15.12. H-1 K-list-3: window at the end and load not done: exactly ONE "more, please"; `NotYet` while under way; nothing after `Done`. Done 15.12.
 - [ ] 15.12. H-1 K-list-4: no `String` in a public signature of the list module (gate row, §7a.14; `ListModel`, `PartSpec`, `ListItem` are clean today).
 - [ ] 15.12. H-1 K-list-5: keys move by `FocusShape` (line: Up/Down; Tiles later: grid rows); `List::focus()` and `FocusShape` (in `fs-components-form` beside `roving`, `grid/cursor.rs` moved into it) are added with it.
-- [ ] 15.12. H-1 K-list-6 (advisor R1): with a slow `PageSource` drawing frames keep coming, `load_more` runs off the draw thread (the end-of-window rule TELLS the host a command), a second end-of-window while loading gives `NotYet`.
-- [ ] 15.12. H-1 R3 kit row: `check_capabilities` on the handle from `mount_model` AND from `mount_list`; both report exactly ShowsMany + Pages (a kind that overrides `mount_model` differently is red).
+- [x] 15.12. H-1 K-list-6 (advisor R1): with a slow `PageSource` drawing frames keep coming, `load_more` runs off the draw thread (the end-of-window rule TELLS the host a command), a second end-of-window while loading gives `NotYet`. Done 15.12.
+- [x] 15.12. H-1 R3 kit row: `check_capabilities` on the handle from `mount_model` AND from `mount_list`; both report exactly ShowsMany + Pages (a kind that overrides `mount_model` differently is red). Done 15.12.
+- [ ] 15.12. H-1 N1: `ListModel::item(key)` is a linear search; add an index for big windows.
+- [ ] 15.12. H-1 W2 follow-up: the mounted list mounts a primitive per cell on every frame (no cache of mounted primitives); the host side of the `MoreAsked` port (run `Paging::load_more` on a worker, then tell the new `Listing`) is written with the binding (W3); `RowPages` ends a page silently when the old `RowSource::rows` fails (no failure channel in `PageSource`).
 - [ ] 15.12. H-1 W3: `ListBinding: FormBinding` (form `rows`): channels become `ShownValue` items inside the binding (the pub(crate) string adapter `rows_form` is not called by the list); then set the block key `mark` of `list`.
 - [ ] 15.12. H-1 W4: the legacy views grid, table and tree_view get thin adapters over the binding (Strangler Fig); `list_view` windowing becomes the drawing engine of the list.
-- [ ] 15.12. H-1 gate row: a block's declared `has` (and later `extends`) equals what its component implements; today the key `has` of block `list` is read by nobody (the Rust reader ignores unknown keys).
+- [ ] 15.12. H-1 gate row: a block's declared `has` (and later `extends`) equals what its component implements; the reader now reads `has` (`BlockSpec.has`) and `List`'s K-list-1 compares it with the handle; the generic gate for every block stays open (also `extends`).
 - [ ] 15.12. H-1 R2 card at fs-types: a source that knows the full count before the last page says it on the `Page` (optional total), not in the model.
 - [ ] 15.12. H-1 W5..W7 (H-2): `Table`, `Tree` and `Tiles` extend `List`; the block entry of `tile-grid` moves from `frames.toml` to `general.toml` with `extends = ["list"]` (advisor R4).
 - [ ] 15.12. H-1 OKF: add the component kind `list` (base of table, tree, tiles) to the Component-kinds pages of `fs-documentation/knowledge/` (owner C6; not edited from this repo).

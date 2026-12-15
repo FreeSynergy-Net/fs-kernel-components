@@ -15,6 +15,7 @@ use super::catalog::BlockSpec;
 use super::codes::{AcceptsCode, keys};
 use super::forms::read_forms;
 use super::gesture::misnamed;
+use super::has::read_has;
 use super::layout_read::read_layout;
 use super::mark::read_mark;
 use super::parse_keys::{read_args, read_basic, read_cardinality, read_heads, read_within};
@@ -82,6 +83,7 @@ pub fn read_blocks_in(
         let reports = read_reports(name, body, &mut problems);
         let mark = read_mark(name, body, &mut problems);
         let views = read_views(name, body, &mut problems);
+        let has = read_has(name, body, &mut problems);
         let layout = read_layout(name, body, vocabulary, &mut problems);
         let widget = body
             .get("widget")
@@ -101,6 +103,7 @@ pub fn read_blocks_in(
                 reports,
                 mark,
                 views,
+                has,
                 widget,
                 places: layout.places,
                 user: layout.user,

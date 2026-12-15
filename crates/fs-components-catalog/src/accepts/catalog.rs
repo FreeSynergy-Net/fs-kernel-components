@@ -46,6 +46,8 @@ pub struct BlockSpec {
     pub mark: MarkRule,
     /// The views its component can draw (key `views`); empty = it has none.
     pub views: Vec<KindKey>,
+    /// The capabilities its component declares (key `has`, words of the fields of `Capabilities`); empty = none said.
+    pub has: Vec<KindKey>,
     /// The forms it draws (block contract 0.4, key `forms`); empty for a block that draws no whole form.
     pub forms: Vec<FormRef>,
     /// The widget or crate of `fs-components` that draws the block (key `widget` of the block file, e.g. `FieldCard` or
