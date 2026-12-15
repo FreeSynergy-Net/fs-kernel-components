@@ -74,7 +74,7 @@ impl FormWrite for DropOnly {
 #[test]
 fn the_default_refuses_every_gesture_as_unbound_with_its_trigger() {
     for w in [&NoWrite as &dyn FormWrite, &ChannelsOnly] {
-        for t in trigger::ALL {
+        for t in trigger::all().iter() {
             let unbound = WriteRefused {
                 code: GESTURE_UNBOUND.into(),
                 params: vec![("trigger".into(), t.into())],
@@ -107,7 +107,7 @@ fn may_fire_and_fire_agree_and_fire_gets_its_input_unchanged() {
         WriteArg::text("column", "doing"),
         WriteArg::number("after", 2.0),
     ];
-    for t in trigger::ALL {
+    for t in trigger::all().iter() {
         let may = w.may_fire(Gesture::new(t), Some("c-1"));
         let done = w.fire(Gesture::new(t), Some("c-1"), &args);
         assert_eq!(may.is_ok(), done.is_ok(), "{t}");
@@ -121,26 +121,31 @@ fn may_fire_and_fire_agree_and_fire_gets_its_input_unchanged() {
 }
 
 #[test]
-fn the_trigger_list_is_each_word_once_in_kebab_case() {
-    assert_eq!(
-        trigger::ALL,
-        [
-            trigger::ACTIVATE,
-            trigger::MENU,
-            trigger::DROP,
-            trigger::QUICK_ADD,
-            trigger::CREATE
-        ]
-    );
-    let mut sorted = trigger::ALL.to_vec();
-    sorted.sort_unstable();
-    sorted.dedup();
-    assert_eq!(sorted.len(), trigger::ALL.len());
-    for t in trigger::ALL {
-        assert!(
-            !t.is_empty() && !t.starts_with('-') && !t.ends_with('-'),
-            "{t}"
-        );
-        assert!(t.chars().all(|c| c.is_ascii_lowercase() || c == '-'), "{t}");
+fn the_trigger_list_is_the_data_file_the_catalog_reads_too() {
+    // catalog = core = data
+    let data =
+        fs_components_catalog::TriggerWords::parse(include_str!("../../../contract/triggers.toml"))
+            .expect("the file parses");
+    assert_eq!(trigger::all(), &data);
+    assert_eq!(fs_components_catalog::trigger_words(), &data);
+    // every named constant is a word of the file
+    for t in [
+        trigger::ACTIVATE,
+        trigger::MENU,
+        trigger::DROP,
+        trigger::QUICK_ADD,
+        trigger::CREATE,
+        trigger::SELECT,
+        trigger::MOVE,
+        trigger::MOVE_MANY,
+        trigger::RESIZE,
+        trigger::ORDER,
+        trigger::CONNECT,
+        trigger::CONNECTOR_EDIT,
+        trigger::NOTE,
+        trigger::VIEW,
+    ] {
+        assert!(data.contains(t), "{t}");
     }
+    assert_eq!(data.len(), 14);
 }

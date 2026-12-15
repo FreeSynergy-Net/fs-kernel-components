@@ -1925,6 +1925,9 @@ dependencies = [
 [[package]]
 name = "fs-components-contract"
 version = "0.8.1"
+dependencies = [
+ "toml",
+]
 
 [[package]]
 name = "fs-components-core"
@@ -2001,6 +2004,7 @@ name = "fs-components-form"
 version = "0.8.1"
 dependencies = [
  "fs-components-commands",
+ "fs-components-contract",
  "fs-components-mf2",
  "fs-components-styles",
  "fs-components-words",

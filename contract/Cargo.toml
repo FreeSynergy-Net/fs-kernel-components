@@ -2,11 +2,15 @@
 # and no symlink (a symlink breaks a Windows checkout). The tools of this folder (Python, markdown) are not part of the package.
 [package]
 name = "fs-components-contract"
-description = "The files of the FreeSynergy block contract (contract.toml and the block files), compiled in as text. Data only; fs-components-catalog reads them and re-exports them."
+description = "The files of the FreeSynergy block contract (contract.toml and the block files), compiled in as text. Data only (plus the small reader of `triggers.toml`); fs-components-catalog reads them and re-exports them."
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
 rust-version.workspace = true
 publish = ["freesynergy"]
-include = ["/src/lib.rs", "/contract.toml", "/blocks/*.toml"]
+include = ["/src/*.rs", "/contract.toml", "/triggers.toml", "/blocks/*.toml"]
+
+[dependencies]
+# TOML 1.0 reader, the same as the catalog; parsing only.
+toml = { version = "0.8", default-features = false, features = ["parse"] }

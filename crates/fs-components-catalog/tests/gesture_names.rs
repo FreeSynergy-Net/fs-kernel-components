@@ -5,7 +5,7 @@
 mod support;
 
 use fs_components_catalog::{
-    AcceptsCode, BlockCatalog, SlotKind, TRIGGERS, is_gesture_slot, read_blocks,
+    AcceptsCode, BlockCatalog, SlotKind, TriggerWords, is_gesture_slot, read_blocks, trigger_words,
 };
 use support::util::*;
 
@@ -42,11 +42,24 @@ fn block_with(slot: &str, parts: &str) -> String {
 }
 
 #[test]
-fn the_word_list_is_the_five_triggers() {
-    assert_eq!(
-        TRIGGERS,
-        ["activate", "menu", "drop", "quick-add", "create"]
-    );
+fn the_word_list_is_the_data_file() {
+    let data =
+        TriggerWords::parse(include_str!("../../../contract/triggers.toml")).expect("parses");
+    assert_eq!(trigger_words(), &data);
+    // the five of the first contract and the canvas words
+    for w in [
+        "activate",
+        "menu",
+        "drop",
+        "quick-add",
+        "create",
+        "select",
+        "move",
+        "move-many",
+        "view",
+    ] {
+        assert!(data.contains(w), "{w}");
+    }
 }
 
 #[test]
@@ -57,7 +70,7 @@ fn every_command_slot_of_the_real_contract_is_a_trigger_word() {
         for slot in block.accepts.iter().filter(|s| s.kind == SlotKind::Command) {
             seen += 1;
             assert!(
-                TRIGGERS.contains(&slot.name.as_str()),
+                trigger_words().contains(&slot.name),
                 "{}.{}",
                 block.name,
                 slot.name
@@ -81,11 +94,11 @@ fn the_rule_takes_trigger_words_and_part_gestures() {
         assert!(is_gesture_slot(ok, &parts), "{ok}");
     }
     for bad in [
-        "move",
+        "spin",
         "card-menu",
         "entries",
         "actions",
-        "column-move",
+        "column-spin",
         "-menu",
         "menu-",
         "columnmenu",
@@ -97,7 +110,7 @@ fn the_rule_takes_trigger_words_and_part_gestures() {
 
 #[test]
 fn a_command_slot_with_another_name_is_refused_with_the_field_slot() {
-    for bad in ["move", "card-menu", "entries"] {
+    for bad in ["spin", "card-menu", "entries"] {
         let text = block_with(
             &format!("{{ slot = \"{bad}\", kind = \"command\" }}"),
             "[\"root\"]",
