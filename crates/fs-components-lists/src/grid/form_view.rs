@@ -13,8 +13,8 @@ use fs_components_core::keys::{Key, KeyEvent};
 use fs_components_core::row_commands::ChoosingRows;
 
 use super::{Grid, Row};
-use crate::marked::Marked;
 use crate::list::ListBinding;
+use crate::marked::Marked;
 use crate::rows_form::rows_room;
 
 /// The widget this view is (`widget` of the block `grid`).
@@ -36,7 +36,11 @@ impl BlincFormView for View {
 fn make(input: &FormInput, ctx: &DrawCtx) -> Grid {
     let legacy = ListBinding::legacy_rows(input, ctx);
     let cols = legacy.columns;
-    let rows: Vec<Row> = legacy.rows.into_iter().map(|(k, c)| Row::new(k, c)).collect();
+    let rows: Vec<Row> = legacy
+        .rows
+        .into_iter()
+        .map(|(k, c)| Row::new(k, c))
+        .collect();
     let marks = Marked::of(input, ctx);
     Grid::new(cols, &rows)
         .id("rows")
