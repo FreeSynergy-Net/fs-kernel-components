@@ -11,13 +11,15 @@ use std::sync::{Mutex, PoisonError, RwLock};
 
 use blinc_core::BlincContextState;
 use fs_components_styles::current_style;
-use fs_settings::{Change, OnChange, Value};
+use fs_settings::{COMPACT, Change, DeclaredKind, OnChange, Value, ZOOM};
 
 use crate::StyleTheme;
 use blinc_theme::SpacingTokens;
 
-const COMPACT_KEY: &str = "fs.look.compact";
-const ZOOM_KEY: &str = "fs.look.zoom";
+/// The full key (`fs.look.zoom`) of a `(block, name)` pair the settings crate declares; the names are defined there once.
+fn full_key((block, name): (&str, &str)) -> String {
+    format!("fs.{block}.{name}")
+}
 
 /// A size in percent of the style's own (100 = unchanged).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -36,8 +38,6 @@ impl Percent {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct ScaleRules {
     compact: Percent,
-    zoom_min: u16,
-    zoom_max: u16,
 }
 
 impl ScaleRules {
@@ -55,23 +55,7 @@ impl ScaleRules {
         };
         Self {
             compact: Percent(number("compact")),
-            zoom_min: number("zoom-min"),
-            zoom_max: number("zoom-max"),
         }
-    }
-
-    /// The zoom a settings value names, `None` when it is no whole number or out of the bounds.
-    pub fn zoom(&self, value: &Value) -> Option<Percent> {
-        let Value::Whole(n) = value else { return None };
-        let n = u16::try_from(*n).ok()?;
-        (self.zoom_min..=self.zoom_max)
-            .contains(&n)
-            .then_some(Percent(n))
-    }
-
-    /// The zoom bounds (min, max) in percent.
-    pub fn zoom_bounds(&self) -> (u16, u16) {
-        (self.zoom_min, self.zoom_max)
     }
 }
 
@@ -154,26 +138,36 @@ pub fn use_scale(scale: Scale) {
 pub struct ScaleFollows {
     css: String,
     rules: ScaleRules,
+    /// The kind `fs.look.zoom` is declared with: the one source of the bounds (`None`: the program does not declare it).
+    zoom: Option<DeclaredKind>,
     seen: Mutex<Scale>,
 }
 
 impl ScaleFollows {
-    /// Follows the settings; `css` is the host's sheet as for `StyleFollows::new`; the numbers are the shipped data.
-    pub fn new(css: &str) -> Self {
+    /// Follows the settings; `css` is the host's sheet as for `StyleFollows::new`; the density is the shipped data and `zoom` is the
+    /// declared kind of `fs.look.zoom` (its range is what the reader accepts; `None` = no zoom is followed).
+    pub fn new(css: &str, zoom: Option<DeclaredKind>) -> Self {
         Self {
             css: css.to_owned(),
             rules: ScaleRules::shipped(),
+            zoom,
             seen: Mutex::new(current_scale()),
         }
     }
 
     /// The scale a setting `key` with `value` asks for, `None` for an unknown key, a value of another kind or one out of the bounds.
     fn asked(&self, seen: Scale, key: &str, value: &Value) -> Option<Scale> {
-        match (key, value) {
-            (COMPACT_KEY, Value::Flag(on)) => Some(seen.compact(*on, &self.rules)),
-            (ZOOM_KEY, v) => self.rules.zoom(v).map(|zoom| seen.zoomed(zoom)),
-            _ => None,
+        if key == full_key(COMPACT) {
+            let Value::Flag(on) = value else { return None };
+            return Some(seen.compact(*on, &self.rules));
         }
+        if key == full_key(ZOOM) {
+            // the declaration decides what fits (type and range); only a whole number inside it is a percent
+            self.zoom.as_ref().filter(|k| k.fits(value))?;
+            let Value::Whole(n) = value else { return None };
+            return Some(seen.zoomed(Percent(u16::try_from(*n).ok()?)));
+        }
+        None
     }
 
     /// The value a setting has when the window starts: only the scale of the process is set (the window is not up yet, `launch`

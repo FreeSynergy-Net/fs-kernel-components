@@ -89,7 +89,9 @@ pub fn follow_look(app: &AppWidget, settings: &Settings) -> Arc<StyleFollows> {
     let follows = Arc::new(StyleFollows::new(&app.styles(), dark));
     settings.observe(follows.clone());
     // the scale (`fs.look.compact`, `fs.look.zoom`): the values the window starts with, then every change
-    let scale = Arc::new(ScaleFollows::new(&app.styles()));
+    let zoom_key = fs_settings::ShellSettings::key(fs_settings::ZOOM).ok();
+    let zoom = zoom_key.and_then(|k| settings.catalog().get(&k).map(|d| d.kind.clone()));
+    let scale = Arc::new(ScaleFollows::new(&app.styles(), zoom));
     for which in [fs_settings::COMPACT, fs_settings::ZOOM] {
         let key = fs_settings::ShellSettings::key(which).ok();
         if let Some(effective) = key.and_then(|k| settings.get(&k)) {

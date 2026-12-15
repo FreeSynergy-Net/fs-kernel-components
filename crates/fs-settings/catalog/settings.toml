@@ -76,7 +76,7 @@ about = "setting.compact.about"
 schema = { type = "boolean", default = false }
 group = "look"
 
-# Zoom of text and spacing, in percent. The bounds are those of the reader's `data/scale.toml` (a test holds both together);
+# Zoom of text and spacing, in percent. These bounds are the one source: the reader (`ScaleFollows`) is given this declaration.
 # 100 = unchanged.
 [[setting]]
 owner = "fs.look"

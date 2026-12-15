@@ -7,7 +7,7 @@
 use std::sync::Arc;
 
 use blinc_theme::{SpacingToken, ThemeState};
-use fs_components_render::{Scale, ScaleFollows, ScaleRules, current_scale, set_style, use_scale};
+use fs_components_render::{Scale, ScaleFollows, current_scale, set_style, use_scale};
 use fs_components_styles::StyleId;
 use fs_settings::{
     COMPACT, Catalog, Declares, Kind, MemoryStore, NoSystem, Place, ProgramName, Raw, Scope,
@@ -33,9 +33,8 @@ fn write(store: &MemoryStore, scope: &Scope, which: (&str, &str), raw: Option<&R
 fn compact_and_zoom_scale_the_tokens_and_follow_their_layers() {
     let shell = ShellSettings::new(vec![], "admin".to_owned(), vec![], "standard".to_owned());
     let declared = shell.declarations().expect("declarations");
-    let rules = ScaleRules::shipped();
 
-    // the catalog and the reader are one thing: the declared range is the reader's bounds, the defaults are "unchanged"
+    // the catalog and the reader are one thing: the reader takes its bounds from the declaration, the defaults are "unchanged"
     let find = |which| {
         let key = ShellSettings::key(which).expect("key");
         declared
@@ -47,20 +46,15 @@ fn compact_and_zoom_scale_the_tokens_and_follow_their_layers() {
     let (compact, zoom) = (find(COMPACT), find(ZOOM));
     assert_eq!(compact.kind, Kind::Flag);
     assert_eq!(compact.default, Value::Flag(false));
-    let (min, max) = rules.zoom_bounds();
-    assert_eq!(
-        zoom.kind,
-        Kind::Whole {
-            min: i64::from(min),
-            max: i64::from(max)
-        }
-    );
+    let Kind::Whole { min, max } = Kind::from(&zoom.kind) else {
+        panic!("fs.look.zoom is a range");
+    };
     assert_eq!(zoom.default, Value::Whole(100));
 
     use_scale(Scale::UNCHANGED);
     set_style(StyleId::Admin, false, "");
     let own = sizes();
-    let follows = Arc::new(ScaleFollows::new(""));
+    let follows = Arc::new(ScaleFollows::new("", Some(zoom.kind.clone())));
 
     // defaults: nothing changes, the pictures stay
     assert!(!follows.apply("fs.look.compact", &Value::Flag(false)));
@@ -84,8 +78,8 @@ fn compact_and_zoom_scale_the_tokens_and_follow_their_layers() {
 
     // not ours / out of the bounds / another kind: nothing changes
     for (key, value) in [
-        ("fs.look.zoom", Value::Whole(i64::from(max) + 1)),
-        ("fs.look.zoom", Value::Whole(i64::from(min) - 1)),
+        ("fs.look.zoom", Value::Whole(max + 1)),
+        ("fs.look.zoom", Value::Whole(min - 1)),
         ("fs.look.zoom", Value::Whole(-5)),
         ("fs.look.zoom", Value::Flag(true)),
         ("fs.look.compact", Value::Whole(1)),
@@ -98,9 +92,11 @@ fn compact_and_zoom_scale_the_tokens_and_follow_their_layers() {
     }
     assert_eq!(sizes(), big);
 
+    // a program that does not declare the zoom follows none
+    assert!(!ScaleFollows::new("", None).apply("fs.look.zoom", &Value::Whole(120)));
     // every value of the declared range is taken (the bounds themselves too)
     for n in [min, max] {
-        assert!(follows.apply("fs.look.zoom", &Value::Whole(i64::from(n))));
+        assert!(follows.apply("fs.look.zoom", &Value::Whole(n)));
     }
 
     // layers: the program's value beats the general one, deleting it falls back; the observer is told the effective value
