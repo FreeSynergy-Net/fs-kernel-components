@@ -53,5 +53,14 @@ fn the_block_says_which_capabilities_it_has_and_a_block_without_the_key_has_none
         .map(CheckedName::as_str)
         .collect();
     assert_eq!(has, ["shows-many", "pages"]);
-    assert_eq!(catalog.block("table").expect("table").has.len(), 0);
+    // the table is a kind of the list (H-2 W5) and says the same; a block without the key has none
+    let table: Vec<&str> = catalog
+        .block("table")
+        .expect("table")
+        .has
+        .iter()
+        .map(CheckedName::as_str)
+        .collect();
+    assert_eq!(table, has);
+    assert_eq!(catalog.block("toolbar").expect("toolbar").has.len(), 0);
 }
