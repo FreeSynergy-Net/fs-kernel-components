@@ -43,6 +43,7 @@ impl Columns {
 
 /// Pattern: Value Object – what happens at the end of a row or a column.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum Wrap {
     /// The end joins the start.
     Around,
@@ -85,6 +86,8 @@ impl FocusShape {
     pub fn arrange(&self, columns: Columns) -> Told {
         let mut aim = self.aim.lock().unwrap_or_else(PoisonError::into_inner);
         let changed = std::mem::replace(&mut aim.columns, columns) != columns;
+        // an aim in a column the narrower rows no longer have is the last column of the new rows
+        aim.column = aim.column.map(|column| column.min(columns.get() - 1));
         Told::Yes(changed_to_done(changed))
     }
 
@@ -130,7 +133,8 @@ impl FocusShape {
                     (Some(column), set_at) if set_at.is_none() || set_at == at => Some(column),
                     _ => at.map(|at| at % columns),
                 };
-                let to = into_row(to_row, aimed.unwrap_or(0))?;
+                // a taken-over aim may be wider than the rows (it was parked before the room was told): clamp where it is used
+                let to = into_row(to_row, aimed.unwrap_or(0).min(columns - 1))?;
                 aim.set_at = Some(to);
                 aim.column = aimed;
                 return Some(to);
@@ -147,7 +151,7 @@ impl FocusShape {
         Some(to)
     }
 
-    /// The aim as view state, to be handed to another component; an aim at the first column is nothing to keep.
+    /// The aim as view state, to be handed to another component; an aim at the first column is nothing to keep (so a view without an aim leaves an older aim of the taker in place; `take_over` says the same).
     #[must_use]
     pub fn keep(&self) -> ViewState {
         let column = self
@@ -175,6 +179,7 @@ impl FocusShape {
         let mut aim = self.aim.lock().unwrap_or_else(PoisonError::into_inner);
         let was = aim.column.replace(taken);
         aim.set_at = None;
+        // kept as parked: the rows may not be arranged yet, so the clamp is made where the aim is used and at `arrange`
         Told::Yes(changed_to_done(was != Some(taken)))
     }
 }

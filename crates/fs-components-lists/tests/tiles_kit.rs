@@ -246,3 +246,30 @@ fn row_6_the_aim_of_a_click_is_its_own_column_and_the_parked_aim_is_typed() {
     assert_eq!(handle.unpark(&ViewState::EMPTY), Told::Yes(Done::Unchanged));
     assert!(Columns::of(0).is_none());
 }
+
+#[test]
+fn row_7_an_aim_wider_than_the_rows_is_clamped_after_arrange_and_after_take_over() {
+    // 6 columns, aim at column 5, then the room narrows to 3 columns: down from 5 lands in the next row
+    let shape = FocusShape::new(Wrap::Stop);
+    let _ = shape.arrange(columns(6));
+    assert_eq!(shape.go(18, Some(4), KeyEvent::new(Key::Right)), Some(5));
+    let _ = shape.arrange(columns(3));
+    assert_eq!(shape.go(18, Some(5), KeyEvent::new(Key::Down)), Some(8));
+    // a parked aim of 5 taken by a shape of 3 columns (arranged before and after the take over)
+    for arranged_first in [true, false] {
+        let taker = FocusShape::new(Wrap::Stop);
+        if arranged_first {
+            let _ = taker.arrange(columns(3));
+        }
+        let _ = taker.take_over(&shape_with_aim_five());
+        let _ = taker.arrange(columns(3));
+        assert_eq!(taker.go(18, Some(0), KeyEvent::new(Key::Down)), Some(5));
+    }
+}
+
+fn shape_with_aim_five() -> ViewState {
+    let wide = FocusShape::new(Wrap::Stop);
+    let _ = wide.arrange(columns(6));
+    let _ = wide.go(18, Some(4), KeyEvent::new(Key::Right));
+    wide.keep()
+}
