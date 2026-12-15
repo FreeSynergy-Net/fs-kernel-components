@@ -6,7 +6,8 @@ members = ["crates/*", "contract"]
 version = "0.7.3"
 edition = "2024"
 license = "MIT OR Apache-2.0"
-rust-version = "1.89"
+# 1.95: the 0.7.0 kernel tree needs it (calcard-next `if let` guards, roaring 1.90)
+rust-version = "1.95"
 
 # Blinc: the one place. Every blinc_* crate comes from the same tag of our fork, so a program that depends on
 # fs-components gets it transitively (Cargo applies [patch] only at the top of a build, so none is used here).
@@ -49,12 +50,3 @@ opt-level = 2
 [profile.fast]
 inherits = "dev"
 debug = 0
-
-# Develop against the 0.7.0 line (CLAUDE.md 4b): interfaces next/0.7.0 head and rpc next/0.7.0 head; ends when the 0.7.0 crates are in the registry.
-[patch."https://github.com/FreeSynergy-Net/fs-crates"]
-fs-interfaces = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "25fb5d99984ad8445dc3899a5828a9ece6b12534" }
-fs-kernel-decision = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "25fb5d99984ad8445dc3899a5828a9ece6b12534" }
-fs-kernel-registry = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "25fb5d99984ad8445dc3899a5828a9ece6b12534" }
-fs-kernel-formats = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "25fb5d99984ad8445dc3899a5828a9ece6b12534" }
-fs-kernel-scene-frame = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "25fb5d99984ad8445dc3899a5828a9ece6b12534" }
-fs-kernel-scene-stage = { git = "https://github.com/FreeSynergy-Net/fs-kernel-interfaces", rev = "25fb5d99984ad8445dc3899a5828a9ece6b12534" }
