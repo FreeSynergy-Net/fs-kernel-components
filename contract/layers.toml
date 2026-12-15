@@ -27,6 +27,7 @@ fs-kernel-components-scene = 50
 fs-components-overlays = 25
 fs-components-measures = 25
 fs-components-lists = 25
+fs-components-canvas = 25
 fs-components-rich = 10
 fs-settings = 20
 fs-notification = 30
