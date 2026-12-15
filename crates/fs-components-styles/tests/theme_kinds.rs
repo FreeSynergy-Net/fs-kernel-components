@@ -2,10 +2,14 @@
 //!
 //! Pattern: none (tests). Against the public API only.
 
+mod name_support;
+#[allow(unused_imports)]
+use name_support::{n, words};
+
 use std::path::{Path, PathBuf};
 
 use fs_components_styles::{
-    Layered, MemoryRegistry, Origin, ThemeError, ThemeKind, ThemeRegistry, registry_of,
+    Layered, MemoryRegistry, Origin, ThemeError, ThemeKind, ThemeRef, ThemeRegistry, registry_of,
 };
 
 const OPEN: [ThemeKind; 3] = [ThemeKind::Font, ThemeKind::Motion, ThemeKind::Sound];
@@ -21,8 +25,8 @@ fn empty(reg: &dyn ThemeRegistry) {
     for kind in OPEN {
         assert!(reg.names(kind).is_empty(), "{kind:?}");
         assert_eq!(
-            reg.load(kind, "x"),
-            Err(ThemeError::NotFound("x".into())),
+            reg.load(kind, &n("x")),
+            Err(ThemeError::NotFound(ThemeRef::any(n("x")))),
             "{kind:?}"
         );
     }
@@ -63,13 +67,13 @@ fn a_resource_folder_with_an_index_is_listed_for_any_kind() {
     }
     std::fs::create_dir_all(sys.join("fonts/no-index")).unwrap();
     let reg = registry_of(&sys, &user);
-    assert_eq!(reg.names(ThemeKind::Font), ["inter", "mine"]);
+    assert_eq!(words(&reg.names(ThemeKind::Font)), ["inter", "mine"]);
     assert_eq!(
-        reg.load(ThemeKind::Font, "mine").unwrap().origin,
+        reg.load(ThemeKind::Font, &n("mine")).unwrap().origin,
         Origin::User
     );
-    assert_eq!(reg.names(ThemeKind::Motion), Vec::<String>::new());
-    assert_eq!(reg.names(ThemeKind::Style), Vec::<String>::new());
+    assert_eq!(words(&reg.names(ThemeKind::Motion)), Vec::<&str>::new());
+    assert_eq!(words(&reg.names(ThemeKind::Style)), Vec::<&str>::new());
 }
 
 #[test]
@@ -84,15 +88,15 @@ fn motion_is_a_folder_per_set_with_a_css_file_and_a_theme_toml() {
     std::fs::create_dir_all(&other).unwrap();
     std::fs::write(other.join("index.theme"), "x").unwrap();
     let reg = registry_of(&sys, &user);
-    assert_eq!(reg.names(ThemeKind::Motion), ["calm"]);
+    assert_eq!(words(&reg.names(ThemeKind::Motion)), ["calm"]);
     assert!(
-        reg.load(ThemeKind::Motion, "calm")
+        reg.load(ThemeKind::Motion, &n("calm"))
             .unwrap()
             .text
             .contains("120ms")
     );
     assert_eq!(
-        reg.index(ThemeKind::Motion, "calm").unwrap().text,
+        reg.index(ThemeKind::Motion, &n("calm")).unwrap().text,
         "id = \"calm\""
     );
 }
@@ -104,13 +108,13 @@ fn an_icon_set_keeps_its_index_theme_and_has_no_other_index() {
     std::fs::create_dir_all(&d).unwrap();
     std::fs::write(d.join("index.theme"), "[Icon Theme]").unwrap();
     let reg = registry_of(&sys, &user);
-    assert_eq!(reg.names(ThemeKind::IconSet), ["lines"]);
+    assert_eq!(words(&reg.names(ThemeKind::IconSet)), ["lines"]);
     assert_eq!(
-        reg.load(ThemeKind::IconSet, "lines").unwrap().text,
+        reg.load(ThemeKind::IconSet, &n("lines")).unwrap().text,
         "[Icon Theme]"
     );
     assert_eq!(
-        reg.index(ThemeKind::IconSet, "lines").unwrap().text,
+        reg.index(ThemeKind::IconSet, &n("lines")).unwrap().text,
         "[Icon Theme]"
     );
 }

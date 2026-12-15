@@ -3,6 +3,8 @@
 //! Pattern: none (tests).
 #![allow(dead_code)]
 
+use crate::name_support::n;
+
 use fs_components_styles::{
     MemoryRegistry, Stacked, ThemeKind, ThemeRegistry, ThemeStack, builtin_registry, read_stack,
 };
@@ -28,9 +30,9 @@ pub fn registry(extra: &[(&str, [&str; 3])]) -> MemoryRegistry {
     let mut r = builtin_registry();
     for (name, [c, l, d]) in extra {
         r = r
-            .with(ThemeKind::Style, name, c)
-            .with(ThemeKind::Style, &format!("{name}.light"), l)
-            .with(ThemeKind::Style, &format!("{name}.dark"), d);
+            .with(ThemeKind::Style, &n(name), c)
+            .with(ThemeKind::Style, &n(&format!("{name}.light")), l)
+            .with(ThemeKind::Style, &n(&format!("{name}.dark")), d);
     }
     r
 }

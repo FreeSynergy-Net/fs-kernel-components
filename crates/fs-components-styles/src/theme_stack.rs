@@ -13,7 +13,7 @@ use crate::style::Style;
 use crate::theme_builtin::builtin_registry;
 use crate::theme_css::{CssThemeError, style_of, unknown_in};
 use crate::theme_note::{Below, StackNote};
-use crate::theme_registry::{ThemeError, ThemeFile, ThemeKind, ThemeRef, ThemeRegistry};
+use crate::theme_registry::{ThemeError, ThemeFile, ThemeKind, ThemeName, ThemeRef, ThemeRegistry};
 use crate::theme_tokens as tokens;
 
 /// The theme that lies below when nothing complete does. The anchor in an emergency, not a setting.
@@ -46,11 +46,14 @@ impl ThemeStack {
     }
 
     /// Is `name` a name that stays in its folder and in a list: not empty, no `,`, no `@` (it names the source: `soft@user`), no blank, no path, not hidden?
+    ///
+    /// The one rule is `fs_kernel_catalogs::themes::is_valid_name`; this only asks it.
+    #[deprecated(
+        since = "0.10.0",
+        note = "use fs_kernel_catalogs::themes::is_valid_name, or parse a ThemeName"
+    )]
     pub fn is_valid_name(name: &str) -> bool {
-        !name.is_empty()
-            && !name.starts_with('.')
-            && !name.contains(['/', '\\', ',', '@'])
-            && !name.contains(char::is_whitespace)
+        fs_kernel_catalogs::themes::is_valid_name(name)
     }
 }
 
@@ -96,10 +99,11 @@ fn load_part(
     key: &ThemeRef,
     suffix: &str,
 ) -> Result<Option<ThemeFile>, ThemeError> {
-    match reg.load_from(
-        ThemeKind::Style,
-        &key.with_name(format!("{}{suffix}", key.name)),
-    ) {
+    // A part of a good name is a good name (`soft.light`); a bad one is "not there".
+    let Ok(part) = ThemeName::parse(&format!("{}{suffix}", key.name)) else {
+        return Ok(None);
+    };
+    match reg.load_from(ThemeKind::Style, &key.with_name(part)) {
         Ok(f) => Ok(Some(f)),
         Err(ThemeError::NotFound(_)) => Ok(None),
         Err(e) => Err(e),
@@ -113,10 +117,9 @@ fn read_layer(
     notes: &mut Vec<StackNote>,
 ) -> Result<Layer, StackNote> {
     // `soft` or `soft@user`: the source is part of the key, the layer keeps the whole text as its name.
-    let key = ThemeRef::parse(name);
-    if !ThemeStack::is_valid_name(&key.name) {
+    let Ok(key) = ThemeRef::parse(name) else {
         return Err(StackNote::BadName { name: name.into() });
-    }
+    };
     let refused = |e: CssThemeError| StackNote::Refused {
         theme: name.into(),
         error: e,

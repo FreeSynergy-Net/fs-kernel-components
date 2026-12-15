@@ -14,7 +14,7 @@ use crate::color::Rgba;
 use crate::effects::{Effects, FocusRing, Surface};
 use crate::icons::{Cap, IconSet, Join};
 use crate::style::{Provenance, Style};
-use crate::theme_registry::{ThemeError, ThemeKind, ThemeRegistry};
+use crate::theme_registry::{ThemeError, ThemeKind, ThemeName, ThemeRegistry};
 use crate::theme_tokens as tokens;
 use crate::theme_values::{colour, provenance, px, shadow};
 use crate::tokens::{Heights, Palette, Radii, Spacing, Type};
@@ -231,6 +231,12 @@ pub fn read_from(
     base: Option<&Style>,
 ) -> Result<Style, CssThemeError> {
     let text = |part: String| {
+        // A name that is not a name (a path, a list, a blank) is told, never looked up.
+        let part = ThemeName::parse(&part).map_err(|_| {
+            CssThemeError::Registry(ThemeError::Unreadable(format!(
+                "theme name {part:?} is not a name that stays in its folder"
+            )))
+        })?;
         registry
             .load(ThemeKind::Style, &part)
             .map(|f| f.text)

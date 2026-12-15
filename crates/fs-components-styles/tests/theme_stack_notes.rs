@@ -4,9 +4,12 @@
 
 mod stack_support;
 
-use fs_components_styles::{
-    CssThemeError, StackNote, ThemeKind, ThemeRegistry, ThemeStack, registry_of, theme_note,
-};
+mod name_support;
+#[allow(unused_imports)]
+use name_support::{n, words};
+
+use fs_components_styles::theme_registry::ThemeName;
+use fs_components_styles::{CssThemeError, StackNote, ThemeStack, theme_note};
 use fs_components_words::{English, Words};
 use stack_support::{full, read, registry};
 
@@ -24,7 +27,7 @@ fn names_are_split_at_the_comma_only_and_a_bad_name_is_told() {
         ["admin", "frost", "bar"]
     );
     for bad in ["a,b", "a b", "a/b", ".hidden", ""] {
-        assert!(!ThemeStack::is_valid_name(bad), "{bad:?}");
+        assert!(ThemeName::parse(bad).is_err(), "{bad:?}");
     }
     let s = read(&full(), &["admin", "a b", "x,y"]);
     assert_eq!(s.layers, ["admin"]);
@@ -35,24 +38,6 @@ fn names_are_split_at_the_comma_only_and_a_bad_name_is_told() {
             StackNote::BadName { name: "x,y".into() }
         ]
     );
-}
-
-#[test]
-fn a_folder_names_a_comma_in_a_name_instead_of_saying_nothing() {
-    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/themes");
-    let folder = registry_of(&dir, std::env::temp_dir().join("fs-no-user-themes-stack"));
-    assert!(matches!(
-        folder.load(ThemeKind::Style, "a,b"),
-        Err(fs_components_styles::ThemeError::Unreadable(_))
-    ));
-    assert!(matches!(
-        folder.load(ThemeKind::Style, "a b"),
-        Err(fs_components_styles::ThemeError::Unreadable(_))
-    ));
-    assert!(matches!(
-        folder.load(ThemeKind::Style, "../x"),
-        Err(fs_components_styles::ThemeError::NotFound(_))
-    ));
 }
 
 #[test]

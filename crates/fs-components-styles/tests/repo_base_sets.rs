@@ -5,6 +5,10 @@
 //! `FS_THEMES_DIR` is a failure, never a silent pass. The CI job `theme-base` checks the repository out at a fixed commit and sets it.
 //! (The file name has no `theme`: nextest would move a file with it into the picture level.)
 
+mod name_support;
+#[allow(unused_imports)]
+use name_support::{n, words};
+
 use std::path::{Path, PathBuf};
 
 use fs_components_styles::{
@@ -52,7 +56,7 @@ fn mounted() -> FolderRegistry {
 #[ignore = "needs FS_THEMES_DIR (the checkout of FreeSynergy-Net/fs-theme-base)"]
 fn the_real_repository_is_eight_sets_that_read_over_admin() {
     let folder = mounted();
-    assert_eq!(folder.names(ThemeKind::Style), SETS);
+    assert_eq!(words(&folder.names(ThemeKind::Style)), SETS);
 
     let reg = Layered {
         system: builtin_registry(),
@@ -60,7 +64,7 @@ fn the_real_repository_is_eight_sets_that_read_over_admin() {
     };
     for name in SETS {
         // the index: id is the folder name, base is admin (the reader of theme.toml is a later package: here the text)
-        let index = folder.index(ThemeKind::Style, name).unwrap().text;
+        let index = folder.index(ThemeKind::Style, &n(name)).unwrap().text;
         assert!(
             index
                 .lines()
@@ -117,5 +121,5 @@ fn the_flat_root_of_the_repository_is_not_read_as_a_system_folder() {
     // the repository folder itself is no `styles/` below a root: the sets are found only where the layout says
     let repo = PathBuf::from(std::env::var("FS_THEMES_DIR").expect("FS_THEMES_DIR is not set"));
     let wrong = FolderRegistry::new(repo, Origin::System);
-    assert_eq!(wrong.names(ThemeKind::Style), Vec::<String>::new());
+    assert_eq!(words(&wrong.names(ThemeKind::Style)), Vec::<&str>::new());
 }
