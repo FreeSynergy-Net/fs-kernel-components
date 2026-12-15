@@ -4,11 +4,9 @@
 //! element, stylesheet, layout, draw, write) with two steps supplied by the caller.
 
 use std::path::Path;
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::{Mutex, PoisonError};
 
 use blinc_app::{BlincApp, BlincConfig};
-use blinc_core::reactive::global_graph;
-use blinc_core::{BlincContextState, HookState};
 use blinc_layout::css_parser::Stylesheet;
 use blinc_layout::prelude::{ElementBuilder, RenderTree};
 
@@ -172,13 +170,7 @@ fn init_runtime(css: &str) {
     blinc_core::reactive::set_stateful_deps_notifier(|ids| {
         blinc_layout::check_stateful_deps(ids);
     });
-    if !BlincContextState::is_initialized() {
-        BlincContextState::init(
-            global_graph(),
-            Arc::new(Mutex::new(HookState::new())),
-            Arc::new(std::sync::atomic::AtomicBool::new(false)),
-        );
-    }
+    crate::ensure_context_state();
 }
 
 /// A texture to draw into and read back from.

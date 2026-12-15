@@ -6,7 +6,7 @@
 //! not ASCII, or whose symbols are longer than one character, has no symbols here (the caller keeps its canonical form).
 
 use std::collections::HashMap;
-use std::sync::Mutex;
+use std::sync::{Mutex, OnceLock, PoisonError};
 
 use fs_components_words::{Args, Locale};
 
@@ -31,10 +31,27 @@ impl NumberSymbols {
     pub fn of(locale: &Locale) -> Option<Self> {
         let mut tags = locale.chain();
         tags.push(Locale::english());
-        tags.iter().find_map(|tag| {
-            let shown = Self::probe(tag.as_str())?;
-            Self::read(&shown)
-        })
+        tags.iter().find_map(|tag| Self::of_tag(tag.as_str()))
+    }
+
+    /// The symbols of one tag, worked out once per process: the probe compiles and formats a message, and the number format is
+    /// asked for per cell and per default `Say`.
+    fn of_tag(tag: &str) -> Option<Self> {
+        static KNOWN: OnceLock<Mutex<HashMap<String, Option<NumberSymbols>>>> = OnceLock::new();
+        let known = KNOWN.get_or_init(|| Mutex::new(HashMap::new()));
+        if let Some(found) = known
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .get(tag)
+        {
+            return *found;
+        }
+        let symbols = Self::probe(tag).and_then(|shown| Self::read(&shown));
+        known
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .insert(tag.to_owned(), symbols);
+        symbols
     }
 
     /// `1234567.5` written by the formatter of `tag`.

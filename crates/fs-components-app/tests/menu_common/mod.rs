@@ -14,8 +14,6 @@ pub mod standard;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use blinc_core::owner::BuildScope;
-use blinc_core::reactive::global_graph;
-use blinc_core::{BlincContextState, HookState};
 use blinc_layout::css_parser::Stylesheet;
 use blinc_layout::div::{Div, div};
 use blinc_layout::event_router::EventRouter;
@@ -68,13 +66,7 @@ impl Harness {
         let serial = serial();
         let bundle = fs_components_render::bundle(&app.styles());
         blinc_theme::ThemeState::init(bundle.clone(), blinc_theme::ColorScheme::Light);
-        if !BlincContextState::is_initialized() {
-            BlincContextState::init(
-                global_graph(),
-                Arc::new(Mutex::new(HookState::new())),
-                Arc::new(std::sync::atomic::AtomicBool::new(false)),
-            );
-        }
+        fs_components_render::ensure_context_state();
         blinc_core::reactive::set_stateful_deps_notifier(|ids| {
             blinc_layout::check_stateful_deps(ids);
         });

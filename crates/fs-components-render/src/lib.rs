@@ -27,7 +27,7 @@ pub use font_follows::FontFollows;
 pub use mono::{MonoFace, installed_mono_face};
 pub use offscreen::{Canvas, draw_to_png, picture_scheme};
 pub use scale::{Percent, Scale, ScaleFollows, ScaleRules, current_scale, use_scale};
-pub use setup::{bundle, host_theme_bundle, init_host_theme, register_fonts};
+pub use setup::{bundle, ensure_context_state, host_theme_bundle, init_host_theme, register_fonts};
 pub use style_follows::StyleFollows;
 pub use style_theme::{
     StyleTheme, chosen_color_scheme, chosen_style, set_style, style_bundle, style_bundle_of,
