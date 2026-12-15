@@ -1,0 +1,9 @@
+# The buttons of the toolbar besides the tools: freedesktop icon names, looked up in the icon set, never drawn here.
+[zoom_in]
+icon = "zoom-in"
+
+[zoom_out]
+icon = "zoom-out"
+
+[fit]
+icon = "zoom-fit-best"
