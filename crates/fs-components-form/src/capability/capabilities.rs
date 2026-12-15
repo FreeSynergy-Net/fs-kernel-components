@@ -4,6 +4,8 @@
 
 use super::{ChoosesFrom, Edits, Groups, Links, OnTimeline, Orders, Pages, ShowsMany};
 use super::{Listing, Told, both, done};
+use crate::component::CapabilityName;
+use fs_types::contract_name::CheckedName;
 
 /// Pattern: Extension Object – one entry per capability trait the component implements. The states are
 /// reached only through `HasState::states()` (A6.4): one way to the states of a handle, never a Null Object that swallows a `No`.
@@ -39,6 +41,26 @@ impl Capabilities<'_> {
         pages: None,
         edits: None,
     };
+
+    /// The capabilities this handle reports, by the words of the fields (`shows-many`, `pages` ...), in field order: the ONE
+    /// place that names them, so a declared list (`has` of a block) is compared with what is implemented.
+    #[must_use]
+    pub fn names(&self) -> Vec<CapabilityName> {
+        [
+            (self.shows_many.is_some(), "shows-many"),
+            (self.groups.is_some(), "groups"),
+            (self.orders.is_some(), "orders"),
+            (self.links.is_some(), "links"),
+            (self.on_timeline.is_some(), "on-timeline"),
+            (self.chooses_from.is_some(), "chooses-from"),
+            (self.pages.is_some(), "pages"),
+            (self.edits.is_some(), "edits"),
+        ]
+        .into_iter()
+        .filter(|(there, _)| *there)
+        .filter_map(|(_, word)| CapabilityName::parse(word).ok())
+        .collect()
+    }
 
     /// Tell every reported capability its part of `listing`, in field order; the answers joined with `Ruling::and`. The
     /// ONE place that fans out (A6.1).

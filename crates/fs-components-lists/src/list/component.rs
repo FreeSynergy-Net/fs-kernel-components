@@ -3,13 +3,20 @@
 //! Pattern: Factory (catalog entry) – the entry is made from the block of the contract, so its name and its command slots are
 //! read, not written a second time. The mount is the next package (W2); this entry only says what the list IS.
 
+use std::sync::Arc;
+
 use fs_components_catalog::{BlockSpec, SlotKind};
 use fs_components_core::flat::FlatComponent;
+use fs_components_form::capability::PageSource;
 use fs_components_form::component::{
     CommandSlot, Component, ComponentName, ComponentRole, Family, Serves,
 };
+use fs_components_form::page_scope::PageScope;
+use fs_types::KindKey;
 use fs_types::TypeProblem;
 use fs_types::contract_name::CheckedName;
+
+use super::{MoreAsked, NoPages, NobodyAsked};
 
 /// The role of the parts a list asks the primitives for (ADR 0066 §4): the value of one part in a row.
 const PART_ROLE: &str = "cell";
@@ -21,6 +28,10 @@ pub struct ListComponent {
     name: ComponentName,
     commands: Vec<CommandSlot>,
     roles: Vec<ComponentRole>,
+    has: Vec<KindKey>,
+    pub(super) pages: Arc<dyn PageSource>,
+    pub(super) more: Arc<dyn MoreAsked>,
+    pub(super) scope: Option<Arc<dyn PageScope>>,
 }
 
 impl ListComponent {
@@ -39,7 +50,38 @@ impl ListComponent {
             name: ComponentName::parse(&block.name)?,
             commands,
             roles: vec![ComponentRole::parse(PART_ROLE)?],
+            has: block.has.clone(),
+            pages: Arc::new(NoPages),
+            more: Arc::new(NobodyAsked),
+            scope: None,
         })
+    }
+
+    /// The capabilities its block declares (`has`); a kit row compares them with what the handle reports.
+    #[must_use]
+    pub fn declares(&self) -> &[KindKey] {
+        &self.has
+    }
+
+    /// Where the pages of the set come from (default: none, one empty last page).
+    #[must_use]
+    pub fn reading(mut self, pages: Arc<dyn PageSource>) -> Self {
+        self.pages = pages;
+        self
+    }
+
+    /// Who is told "more, please" at the end of the window (default: nobody).
+    #[must_use]
+    pub fn asking(mut self, more: Arc<dyn MoreAsked>) -> Self {
+        self.more = more;
+        self
+    }
+
+    /// The page scope the choice is reported into (default: nobody).
+    #[must_use]
+    pub fn reporting(mut self, scope: Arc<dyn PageScope>) -> Self {
+        self.scope = Some(scope);
+        self
     }
 
     /// The roles it asks primitives for, so the catalog can prove there are no gaps before the first drawing.
