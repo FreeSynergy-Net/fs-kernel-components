@@ -1,4 +1,4 @@
-//! The table as a [`FormView`] of the form `rows`: the columns and cells come from `rows_form` (shared with the grid). A row is a
+//! The table as a [`FormView`] of the form `rows`: the columns and cells come through the list binding (`ListBinding::legacy_rows`). A row is a
 //! record: it reports the choice to the page scope and sends `activate` and `menu` ([`ChoosingRows`]).
 //!
 //! Pattern: Abstract Factory (`View`) + Adapter (rows by channel in, a [`Table`] out).
@@ -11,9 +11,10 @@ use fs_components_core::form_view::prelude::*;
 use fs_components_core::row_commands::ChoosingRows;
 
 use super::Table;
+use crate::list::ListBinding;
 use crate::live::Live;
 use crate::marked::Marked;
-use crate::rows_form::{columns_and_cells, rows_room};
+use crate::rows_form::rows_room;
 
 /// The widget this view is (`widget` of the block `table`).
 pub const WIDGET: &str = "Table";
@@ -44,7 +45,8 @@ impl BlincMounted for MountedTable {
         let (held, ctx, live) = (Arc::clone(&self.held), self.ctx.clone(), self.live);
         self.live.view("table", move || {
             let input = held.lock().unwrap_or_else(PoisonError::into_inner).clone();
-            let (cols, rows) = columns_and_cells(&input, &ctx);
+            let legacy = ListBinding::legacy_rows(&input, &ctx);
+            let (cols, rows) = (legacy.columns, legacy.rows);
             let room = rows_room(width, cols.len());
             let marks = Marked::of(&input, &ctx);
             let (keys, cells): (Vec<String>, Vec<Vec<String>>) = rows.into_iter().unzip();

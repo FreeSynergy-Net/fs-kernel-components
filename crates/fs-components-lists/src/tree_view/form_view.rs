@@ -4,7 +4,7 @@
 //!
 //! Pattern: Abstract Factory (`View`) + Adapter (rows by channel in, [`TreeNode`]s out, a [`Tree`] drawn).
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, Mutex, PoisonError};
 
 use blinc_layout::div::{Div, div};
@@ -15,6 +15,7 @@ use fs_components_core::keys::{Key, KeyEvent};
 use fs_components_core::row_commands::ChoosingRows;
 
 use super::TreeNode;
+use crate::list::ListBinding;
 use crate::tree::Tree;
 
 /// The widget this view is (`widget` of the block `tree`).
@@ -34,7 +35,18 @@ impl BlincFormView for View {
 
 /// The tree over `input`; every parent is open but the ones in `closed`.
 fn make(input: &FormInput, ctx: &DrawCtx, closed: &HashSet<String>) -> Tree {
-    let mut top = roots(&input.rows, &*ctx.say);
+    // the labels come through the list binding (the one that checks the text); the shape (parent) stays the tree's
+    let labels: HashMap<String, String> = ListBinding::legacy_rows(input, ctx)
+        .rows
+        .into_iter()
+        .map(|(key, mut cells)| (key, cells.swap_remove(0)))
+        .collect();
+    let mut top = roots_labelled(&input.rows, &|r| {
+        labels
+            .get(&r.key)
+            .cloned()
+            .unwrap_or_else(|| r.label_in("label", &*ctx.say))
+    });
     close(&mut top, closed);
     Tree::new(&top)
         .id("rows")
@@ -97,12 +109,24 @@ impl Mounted for MountedTree {
     }
 }
 
-/// The nodes under `parent`: a row seen twice on the way (a loop in the data) is cut, never followed forever.
+/// The nodes under `parent` with the label of a row from the form (the legacy reading; the view itself uses the binding's).
+#[cfg(test)]
 fn nodes(
     rows: &[FormRow],
     parent: Option<&str>,
     seen: &mut Vec<String>,
     say: &dyn Fn(&str) -> String,
+) -> Vec<TreeNode> {
+    nodes_labelled(rows, parent, seen, &|r| r.label_in("label", say))
+}
+
+/// The nodes under `parent` with the label of a row given by `label`: a row seen twice on the way (a loop in the data) is cut,
+/// never followed forever.
+fn nodes_labelled(
+    rows: &[FormRow],
+    parent: Option<&str>,
+    seen: &mut Vec<String>,
+    label: &dyn Fn(&FormRow) -> String,
 ) -> Vec<TreeNode> {
     let mut out = Vec::new();
     for row in rows.iter().filter(|r| r.get("parent") == parent) {
@@ -110,8 +134,8 @@ fn nodes(
             continue;
         }
         seen.push(row.key.clone());
-        let mut node = TreeNode::new(&row.key, row.label_in("label", say));
-        node.children = nodes(rows, Some(&row.key), seen, say);
+        let mut node = TreeNode::new(&row.key, label(row));
+        node.children = nodes_labelled(rows, Some(&row.key), seen, label);
         node.open = true;
         out.push(node);
     }
@@ -120,13 +144,19 @@ fn nodes(
 
 /// The roots: rows without a parent, rows whose parent is not in the data (shown at the top), and then every row still unseen,
 /// which can only be a pure loop (a -> b -> a): the first of it becomes a root, the loop is cut there. Never dropped.
+#[cfg(test)]
 fn roots(rows: &[FormRow], say: &dyn Fn(&str) -> String) -> Vec<TreeNode> {
+    roots_labelled(rows, &|r| r.label_in("label", say))
+}
+
+/// [`roots`] with the label of a row given by `label`.
+fn roots_labelled(rows: &[FormRow], label: &dyn Fn(&FormRow) -> String) -> Vec<TreeNode> {
     let mut seen = Vec::new();
-    let mut out = nodes(rows, None, &mut seen, say);
+    let mut out = nodes_labelled(rows, None, &mut seen, label);
     let mut root = |row: &FormRow, seen: &mut Vec<String>| {
         seen.push(row.key.clone());
-        let mut node = TreeNode::new(&row.key, row.label_in("label", say));
-        node.children = nodes(rows, Some(&row.key), seen, say);
+        let mut node = TreeNode::new(&row.key, label(row));
+        node.children = nodes_labelled(rows, Some(&row.key), seen, label);
         node.open = true;
         out.push(node);
     };
