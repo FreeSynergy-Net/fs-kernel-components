@@ -1,0 +1,20 @@
+# The limits of a canvas (CLAUDE.md 7a.10: data, not code). World units unless the key says pixels.
+[move]
+# What one arrow key moves the selection.
+step = 10.0
+
+[note]
+# The size of a new note.
+width = 200.0
+height = 120.0
+
+[pointer]
+# How far (pixels) a press must travel before it is a drag, and a rubber band, not a click.
+drag_pixels = 4.0
+# How near (pixels) a press must be to the resize handle (the corner of an item) or to a connector.
+handle_pixels = 8.0
+connector_pixels = 6.0
+
+[connect]
+# The kind of link a new connector has (the relation words of RFC 9253).
+kind = "related"

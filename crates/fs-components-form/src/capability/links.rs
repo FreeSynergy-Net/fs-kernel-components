@@ -57,6 +57,11 @@ impl Edges {
         done(changed)
     }
 
+    /// Every edge, in the order told.
+    pub fn all(&self) -> Vec<Edge> {
+        lock(&self.edges).clone()
+    }
+
     /// Every edge that starts or ends at `item`.
     pub fn of(&self, item: &ItemKey) -> Vec<Edge> {
         lock(&self.edges)

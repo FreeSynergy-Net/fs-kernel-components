@@ -1878,6 +1878,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "fs-components-canvas"
+version = "0.8.1"
+dependencies = [
+ "fs-components-form",
+ "fs-kernel-decision",
+ "fs-types",
+ "toml",
+]
+
+[[package]]
 name = "fs-components-catalog"
 version = "0.8.1"
 dependencies = [

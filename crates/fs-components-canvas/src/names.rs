@@ -1,0 +1,40 @@
+//! The names of a canvas.
+//!
+//! Pattern: Value Object under a Layer Supertype (`CheckedName` of fs-types) – parsed once at the edge, never a bare string.
+
+use fs_types::TypeProblem;
+use fs_types::contract_name::{CheckedName, KindKey};
+
+/// One name object: the shape is the same for all, and so is the word rule (the one of `KindKey`).
+macro_rules! word_name {
+    ($(#[$doc:meta])* $name:ident) => {
+        $(#[$doc])*
+        #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
+        pub struct $name(String);
+
+        impl CheckedName for $name {
+            fn parse(text: &str) -> Result<Self, TypeProblem> {
+                Ok(Self(KindKey::parse(text)?.as_str().to_owned()))
+            }
+
+            fn as_str(&self) -> &str {
+                &self.0
+            }
+        }
+
+        impl std::fmt::Display for $name {
+            fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+                f.write_str(&self.0)
+            }
+        }
+    };
+}
+
+word_name!(
+    /// A tool by name (`tool.select`): the shared name, used only as a name object.
+    ToolName
+);
+word_name!(
+    /// An icon by its freedesktop name (`edit-select`): looked up in fs-icons, never drawn by the canvas.
+    IconName
+);

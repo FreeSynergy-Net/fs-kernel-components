@@ -70,6 +70,18 @@ impl Offset {
         Self { dx, dy }
     }
 
+    /// Along x.
+    #[must_use]
+    pub fn dx(self) -> Coord {
+        self.dx
+    }
+
+    /// Along y.
+    #[must_use]
+    pub fn dy(self) -> Coord {
+        self.dy
+    }
+
     /// The same step the other way.
     #[must_use]
     pub fn reversed(self) -> Self {
