@@ -137,5 +137,5 @@ fn the_drop_target_of_the_card_widget_has_the_arguments_of_the_board_drop() {
 #[test]
 fn the_trigger_words_of_the_catalog_are_those_of_the_core() {
     use fs_components_core::form_write::trigger;
-    assert_eq!(fs_components_catalog::TRIGGERS, trigger::ALL);
+    assert_eq!(fs_components_catalog::trigger_words(), trigger::all());
 }
