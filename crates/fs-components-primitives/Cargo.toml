@@ -4,7 +4,9 @@ description = "FreeSynergy primitives (layer 1): search-field; Blinc stays behin
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
 rust-version.workspace = true
+publish = false
 
 [features]
 # A read-only way for a test to ask what is typed into the text fields (see `src/test_access.rs`). Never in a release.
@@ -22,6 +24,6 @@ fs-types.workspace = true
 libc = "0.2"
 
 [dev-dependencies]
-fs-components-render = { path = "../fs-components-render", version = "0.8.0" }
+fs-components-render = { path = "../fs-components-render", version = "0.8.1" }
 # The file of the test of `test-access` lives in a folder that is removed on drop, also when an assert fails.
 tempfile = "3"

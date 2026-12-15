@@ -4,7 +4,9 @@ description = "The contract of the editor building blocks of FreeSynergy (Strate
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
 rust-version.workspace = true
+publish = ["freesynergy"]
 
 [features]
 # The language adapter `SyntectLanguage` (syntect + two-face, pure Rust); not part of the std-only core.

@@ -61,3 +61,12 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] 15.12. H-1 (3d d) catalog kit row: every `has` word of a block names a known capability.
 - [ ] 15.12. H-2 (3d e): the legacy views (table, tree, grid) refuse the forms the binding refuses; that removes the fallback in `legacy_rows` and `rows_form::columns_and_cells`. `mark` of `list` stays unset (decision 3d).
 - [ ] 15.12. H-1 OKF: add the component kind `list` (base of table, tree, tiles) to the Component-kinds pages of `fs-documentation/knowledge/` (owner C6; not edited from this repo).
+- [ ] 15.12. BLOCKS fs-draw D1 and fs-paint P1: the host catalog for the List view (the block `list` is named by their descriptions); it must exist before any description naming `list` runs with the starter.
+- [ ] 15.12. N1 (H-1 K1 review): a refused binding mounts an empty div silently; show a failed/partial notice instead.
+- [ ] 15.12. N2 (H-1 K1 review): `binding()` parses the block catalog on every mount; read it once.
+- [ ] 15.12. `full_key` stands three times; make it one function in fs-settings and let the others call it.
+- [ ] 15.12. Allow line in fs-crates (C5): `allowed-sources.txt` line 82 still names the old repo `fs-components` 0.1.2; replace it with `FreeSynergy-Net/fs-kernel-components 0.8.1` and the eight packages (fs-components-contract, fs-components-catalog, fs-components-commands, fs-components-editor, fs-components-mf2, fs-components-words, fs-settings, fs-notification), in dependency order; the old line goes to the retired list.
+- [ ] 15.12. Gate (fs-tool-release): every package with `publish = ["freesynergy"]` has a name on an allow line of its repo and vice versa; no gate for the allow-line side exists today (gate 4 only checks the key).
+- [ ] 15.12. `fs-components-replay` is used by `fs-forms-run` non-test code behind the feature `play` (off by default): move it behind a test-only path when the play mode gets its own module.
+- [ ] 15.12. `fs-components-form` and `fs-components-sound` have no Blinc of their own but reach it through `fs-components-styles` / `-core`; split the Blinc-free part out if forms should take them from the registry.
+- [ ] 15.12. Supply chain: `fs-settings` locks `serde` 1.0.229, which crates.io marks yanked (cargo warning on package); move the lock to a not-yanked serde. Audit (cargo-vet or equal) before V1.

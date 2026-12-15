@@ -4,11 +4,13 @@ description = "What a FreeSynergy building block ACCEPTS (block contract 0.4, ke
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
 rust-version.workspace = true
+publish = ["freesynergy"]
 
 [dependencies]
 # The contract files as text (a crate of this repository, rooted in `contract/`).
-fs-components-contract = { path = "../../contract", version = "0.8.0" }
+fs-components-contract = { path = "../../contract", version = "0.8.1", registry = "freesynergy" }
 fs-types.workspace = true
 fs-records.workspace = true
 semver.workspace = true
