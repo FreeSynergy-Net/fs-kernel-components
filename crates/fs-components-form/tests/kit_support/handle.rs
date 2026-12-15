@@ -83,17 +83,16 @@ impl ValueKind for Leaf {
 
 impl Mounted for All {
     fn capabilities(&self) -> Capabilities<'_> {
-        Capabilities {
-            shows_many: Some(self),
-            groups: Some(self),
-            orders: Some(self),
-            links: Some(self),
-            on_timeline: Some(self),
-            chooses_from: Some(self),
-            pages: Some(self),
-            edits: Some(self),
-            viewport: Some(self),
-        }
+        Capabilities::NONE
+            .with_shows_many(self)
+            .with_groups(self)
+            .with_orders(self)
+            .with_links(self)
+            .with_on_timeline(self)
+            .with_chooses_from(self)
+            .with_pages(self)
+            .with_edits(self)
+            .with_viewport(self)
     }
 }
 

@@ -99,10 +99,7 @@ fn text_of(value: &ShownValue) -> String {
 
 impl<M: SmallMonth + 'static> Mounted for MountedWhen<M> {
     fn capabilities(&self) -> Capabilities<'_> {
-        Capabilities {
-            edits: Some(self),
-            ..Capabilities::NONE
-        }
+        Capabilities::NONE.with_edits(self)
     }
 }
 

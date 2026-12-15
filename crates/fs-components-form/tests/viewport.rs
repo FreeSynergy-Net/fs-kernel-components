@@ -16,10 +16,7 @@ struct Holder(Viewing);
 
 impl Mounted for Holder {
     fn capabilities(&self) -> Capabilities<'_> {
-        Capabilities {
-            viewport: Some(self),
-            ..Capabilities::NONE
-        }
+        Capabilities::NONE.with_viewport(self)
     }
 }
 

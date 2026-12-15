@@ -5,9 +5,11 @@
 use super::{ChoosesFrom, Edits, Groups, Links, OnTimeline, Orders, Pages, ShowsMany, Viewport};
 use super::{Listing, Told, both, done};
 
-/// Pattern: Extension Object – one entry per capability trait the component implements. The states are
+/// Pattern: Extension Object (with a Builder from [`Capabilities::NONE`]: `NONE.with_edits(self)`; `non_exhaustive`, so a new
+/// capability is never a break again) – one entry per capability trait the component implements. The states are
 /// reached only through `HasState::states()` (A6.4): one way to the states of a handle, never a Null Object that swallows a `No`.
 #[derive(Clone, Copy)]
+#[non_exhaustive]
 pub struct Capabilities<'a> {
     /// Many items.
     pub shows_many: Option<&'a dyn ShowsMany>,
@@ -27,6 +29,71 @@ pub struct Capabilities<'a> {
     pub edits: Option<&'a dyn Edits>,
     /// A pannable, zoomable view.
     pub viewport: Option<&'a dyn Viewport>,
+}
+
+impl<'a> Capabilities<'a> {
+    /// With the capability `shows_many` reported.
+    #[must_use]
+    pub const fn with_shows_many(mut self, capability: &'a dyn ShowsMany) -> Self {
+        self.shows_many = Some(capability);
+        self
+    }
+
+    /// With the capability `groups` reported.
+    #[must_use]
+    pub const fn with_groups(mut self, capability: &'a dyn Groups) -> Self {
+        self.groups = Some(capability);
+        self
+    }
+
+    /// With the capability `orders` reported.
+    #[must_use]
+    pub const fn with_orders(mut self, capability: &'a dyn Orders) -> Self {
+        self.orders = Some(capability);
+        self
+    }
+
+    /// With the capability `links` reported.
+    #[must_use]
+    pub const fn with_links(mut self, capability: &'a dyn Links) -> Self {
+        self.links = Some(capability);
+        self
+    }
+
+    /// With the capability `on_timeline` reported.
+    #[must_use]
+    pub const fn with_on_timeline(mut self, capability: &'a dyn OnTimeline) -> Self {
+        self.on_timeline = Some(capability);
+        self
+    }
+
+    /// With the capability `chooses_from` reported.
+    #[must_use]
+    pub const fn with_chooses_from(mut self, capability: &'a dyn ChoosesFrom) -> Self {
+        self.chooses_from = Some(capability);
+        self
+    }
+
+    /// With the capability `pages` reported.
+    #[must_use]
+    pub const fn with_pages(mut self, capability: &'a dyn Pages) -> Self {
+        self.pages = Some(capability);
+        self
+    }
+
+    /// With the capability `edits` reported.
+    #[must_use]
+    pub const fn with_edits(mut self, capability: &'a dyn Edits) -> Self {
+        self.edits = Some(capability);
+        self
+    }
+
+    /// With the capability `viewport` reported.
+    #[must_use]
+    pub const fn with_viewport(mut self, capability: &'a dyn Viewport) -> Self {
+        self.viewport = Some(capability);
+        self
+    }
 }
 
 impl Capabilities<'_> {
