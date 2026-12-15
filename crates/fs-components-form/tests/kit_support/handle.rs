@@ -1,18 +1,20 @@
 //! The handle with every capability.
 //!
-//! Pattern: Test Double – one mounted element that has all eight capabilities.
+//! Pattern: Test Double – one mounted element that has all nine capabilities.
 
 use std::sync::Arc;
 
 use fs_components_form::capability::{
     Capabilities, ChoosesFrom, Draft, Edges, Edits, Grouping, Groups, Links, OnTimeline, Order,
-    Orders, Pages, Paging, Pick, Picks, Report, Selection, ShowsMany, TimeWindow, Zoom,
+    Orders, Pages, Paging, Pick, Picks, Report, Selection, ShowsMany, TimeWindow, Viewing,
+    Viewport, Zoom,
 };
 use fs_components_form::clock::FixedClock;
 use fs_components_form::component::Mounted;
 use fs_components_form::form_write::{FormWrite, NoWrite};
 use fs_components_form::place_info::PlaceInfo;
 use fs_components_form::state::{HasState, States};
+use fs_components_form::view2d::{Extent, Limits, View2d};
 use fs_types::BasicType;
 use fs_types::contract_name::CheckedName;
 use fs_types::value_kind::{BasicKind, ValueKind, Written};
@@ -28,6 +30,7 @@ pub struct All {
     pub picks: Picks,
     pub paging: Paging,
     pub draft: Draft,
+    pub viewing: Viewing,
     pub states: States,
 }
 
@@ -46,6 +49,10 @@ pub fn all(sink: Arc<dyn FormWrite>, scope: Arc<Counted>, watch: Arc<Counted>) -
         picks: Picks::new(Pick::Many, Arc::new(Two)),
         paging: Paging::new(Arc::new(Two)),
         draft: Draft::new(Arc::new(Leaf(text)), sink),
+        viewing: Viewing::new(View2d::new(
+            Extent::new(800.0, 600.0).expect("size"),
+            Limits::standard(),
+        )),
         states: States::new(),
     }
 }
@@ -85,6 +92,7 @@ impl Mounted for All {
             chooses_from: Some(self),
             pages: Some(self),
             edits: Some(self),
+            viewport: Some(self),
         }
     }
 }
@@ -112,3 +120,4 @@ mixin!(OnTimeline, window, TimeWindow, window);
 mixin!(ChoosesFrom, picks, Picks, picks);
 mixin!(Pages, paging, Paging, paging);
 mixin!(Edits, draft, Draft, draft);
+mixin!(Viewport, viewport, Viewing, viewing);

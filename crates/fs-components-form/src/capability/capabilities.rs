@@ -2,7 +2,7 @@
 //!
 //! Pattern: Extension Object – a host that holds only the mounted handle reaches every capability from here.
 
-use super::{ChoosesFrom, Edits, Groups, Links, OnTimeline, Orders, Pages, ShowsMany};
+use super::{ChoosesFrom, Edits, Groups, Links, OnTimeline, Orders, Pages, ShowsMany, Viewport};
 use super::{Listing, Told, both, done};
 use crate::component::CapabilityName;
 use fs_types::contract_name::CheckedName;
@@ -27,6 +27,8 @@ pub struct Capabilities<'a> {
     pub pages: Option<&'a dyn Pages>,
     /// Editing.
     pub edits: Option<&'a dyn Edits>,
+    /// A pannable, zoomable view.
+    pub viewport: Option<&'a dyn Viewport>,
 }
 
 impl Capabilities<'_> {
@@ -40,6 +42,7 @@ impl Capabilities<'_> {
         chooses_from: None,
         pages: None,
         edits: None,
+        viewport: None,
     };
 
     /// The capabilities this handle reports, by the words of the fields (`shows-many`, `pages` ...), in field order: the ONE

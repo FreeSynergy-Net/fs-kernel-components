@@ -8,7 +8,8 @@ use fs_components_form::capability::{
     Pages, ShowsMany, Told, Total, Zoom,
 };
 use fs_components_form::component::{
-    Mounted, check_capabilities, check_renew, check_states, check_switch, check_withheld,
+    Mounted, check_capabilities, check_renew, check_states, check_switch, check_viewport,
+    check_withheld,
 };
 use fs_components_form::form_write::{NoWrite, WriteArg};
 use fs_components_form::key::{Key, KeyEvent};
@@ -29,6 +30,7 @@ use kit_support::ports::{Counted, NotDone, Taken};
 fn every_row_is_green_for_a_handle_with_every_capability() {
     let handle = plain();
     assert_eq!(check_capabilities(&handle, &handle.capabilities()), []);
+    assert_eq!(check_viewport(&handle), []);
     assert_eq!(check_renew(&handle, &before(), &after()), []);
     let words = "default hover focus cursor pressed selected current checked expanded collapsed disabled unsupported \
                  busy invalid required readonly open editing locked hidden invisible withheld";
