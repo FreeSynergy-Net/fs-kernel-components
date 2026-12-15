@@ -1888,6 +1888,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "fs-components-canvas-blinc"
+version = "0.8.1"
+dependencies = [
+ "blinc_app",
+ "blinc_core",
+ "blinc_layout",
+ "blinc_theme",
+ "fs-components-canvas",
+ "fs-components-core",
+ "fs-components-fields",
+ "fs-components-form",
+ "fs-components-render",
+ "fs-components-styles",
+ "fs-kernel-decision",
+ "fs-types",
+ "toml",
+]
+
+[[package]]
 name = "fs-components-catalog"
 version = "0.8.1"
 dependencies = [

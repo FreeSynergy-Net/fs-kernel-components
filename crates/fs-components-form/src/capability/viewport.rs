@@ -10,7 +10,7 @@ use fs_kernel_decision::{NeedKey, Needed, Pending};
 use super::{Told, done, lock};
 use crate::component::{Mounted, ViewState};
 use crate::state::Reason;
-use crate::view2d::{Coord, Offset, Pixel, Point, Scale, Shown, Steps, View2d};
+use crate::view2d::{Coord, Extent, Offset, Pixel, Point, Scale, Shown, Steps, View2d};
 
 /// What [`Viewing`] keeps.
 struct Looking {
@@ -58,6 +58,11 @@ impl Viewing {
         let changed = next != looking.view;
         looking.view = next;
         done(changed)
+    }
+
+    /// The screen size of the view changed (the window was resized); centre and scale stay.
+    pub fn resize(&self, extent: Extent) -> Told {
+        self.put(|view| view.resized(extent))
     }
 
     /// Move the centre.
