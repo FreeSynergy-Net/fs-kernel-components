@@ -51,9 +51,11 @@ impl Mounted for MountedTreeView {
     /// Both take back their part of the view.
     fn unpark(&self, view: &ViewState) -> Told {
         let own = self.collapsed.take_over(view);
-        self.list
-            .unpark(view)
-            .and(own, |a, b| if a == Done::Changed { a } else { b })
+        match self.list.unpark(view) {
+            // a list that parks nothing has nothing to say
+            Told::Nothing => own,
+            told => told.and(own, |a, b| if a == Done::Changed { a } else { b }),
+        }
     }
 }
 
