@@ -2,6 +2,11 @@
 
 Version = tag.
 
+## Unreleased
+
+- **contract: the block `canvas` (H-3, additive; contract stays 0.19.0).** Items placed freely with links between them: slots `items`, `item-title`, `item-place`, `item-lock`, `links`, `link-label` and the command slots `select`, `move`, `move-many`, `resize`, `order`, `connect`, `connector-edit`, `note`, `activate`, `menu`, `view` (the slot words of `fs-components-canvas/data/slots.toml`, legal through `contract/triggers.toml`); form `cards-on-canvas@^1.0.0`; widget `fs-components-canvas` (the Blinc adapter is slice 3b, so the block has no view yet). Rendered `BLOCKS.md` and `BLOCKS.de.md`; the catalog tests count 134 blocks and 27 blocks with a form. Written with the help of Claude Sonnet 5.5 (Anthropic).
+- Auf Deutsch: Block `canvas` (Zeichenfläche mit frei platzierten Elementen und Verbindungen). Mit KI-Hilfe geschrieben, Claude Sonnet 5.5.
+
 ## 0.8.1
 
 - **fs-components-canvas: the generic frame tool (additive).** `FrameTool` (one implementation, one tool `tool.frame.<kind>` per kind the owner declares): press = start, drag = rubber band (`Overlay::Frame`), release = ONE command on the slot `create` carrying `Payload::Frame(Frame { rule, kind, start, end })`. `FrameRule` (`box` = the bounding box, `segment` = start and end points), `FrameKind` (name object), `FrameKindDecl`; `Binding::frame_kinds()` (default: none) is where the module declares its kinds, `Toolbox::with_frame_kinds` and `Canvas::new` turn them into tools; names and icons from `data/tools.toml`. The canvas refuses a kind the owner does not declare (404). New slot word in `data/slots.toml`: `create` (already a trigger word); the form arguments are `kind`, `rule`, `x1`, `y1`, `x2`, `y2` (`Frame::arguments`, exact decimals). The Blinc adapter draws the rubber band as a plain box or line and plain drawn shapes (`Face::outline`, `Face::segment`); the example declares `rect`, `ellipse`, `line`. Working version, only lightly tested, may change. Written with AI help, Claude Sonnet 5.5.
