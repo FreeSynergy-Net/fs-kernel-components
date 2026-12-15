@@ -142,3 +142,9 @@ pub fn list(asked: &Arc<Asked>, pages: Arc<Pair>) -> ListComponent {
         .asking(asked.clone())
         .reading(pages)
 }
+
+/// The block `name` of the contract.
+pub fn block_named(name: &str) -> BlockSpec {
+    let catalog = BlockCatalog::read(CONTRACT, BLOCK_FILES).expect("the contract reads");
+    catalog.block(name).expect("the block").clone()
+}

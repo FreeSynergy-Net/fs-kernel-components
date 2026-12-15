@@ -6,6 +6,7 @@
 //! A table is read, not walked: its cells take no keyboard (a table that is walked is `grid`). The head and the body are `rowgroup`s.
 
 pub mod form_view;
+pub mod kind;
 mod styles;
 mod view;
 

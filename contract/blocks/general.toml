@@ -161,6 +161,10 @@ accepts = [
 ]
 reports = ["choice"]
 forms = ["rows@^1.0.0"]
+# A kind of `list` (H-2 W5): the new component `TableComponent` (`fs-components-lists`, `table::kind`) extends it and adds the widths of the columns
+# as parked view state; the old view of this block (`widget = "Table"`) stays until the new one draws the head too.
+extends = ["list"]
+has = ["shows-many", "pages"]
 naming = "aria"
 ref = "table"
 scope = "general"
