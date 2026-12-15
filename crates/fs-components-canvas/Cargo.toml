@@ -1,0 +1,22 @@
+[package]
+name = "fs-components-canvas"
+description = "FreeSynergy Canvas model (its own code uses no toolkit; the tree reaches Blinc through form and styles until the theme split): items with a placement, links, a selection over items and connectors, a viewport, and the tools (select, connector, note) that answer pointer events with commands naming a slot."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+# The capabilities (Viewport, Links), the view, the projection and the backdrop of a canvas, and the answers (`Told`).
+fs-components-form = { path = "../fs-components-form", version = "0.8.1" }
+# The `CommandSlot` word of a slot, the words of data files (`CheckedName`).
+fs-types.workspace = true
+# One answer standard (`Ruling`).
+fs-kernel-decision.workspace = true
+# The limits and the names are data (`data/*.toml`).
+toml = "0.8"
+
+[dev-dependencies]
+fs-types = { workspace = true, features = ["conformance"] }

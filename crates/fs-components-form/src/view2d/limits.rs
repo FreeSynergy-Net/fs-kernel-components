@@ -3,6 +3,7 @@
 //! Pattern: Value Object – the numbers a view obeys (step factor, scale range, fit margin); the default ships as data
 //! (`data/viewport.toml`), a program or a profile may hand another set.
 
+use super::table::{bad, number, parse};
 use super::{Scale, Steps, ViewProblem};
 
 /// What a [`super::View2d`] obeys.
@@ -31,16 +32,8 @@ impl Limits {
     /// # Errors
     /// `BadData` naming what is missing or wrong (a factor not above 1, min above max, a negative padding).
     pub fn parse(text: &str) -> Result<Self, ViewProblem> {
-        let table: toml::Table = text
-            .parse()
-            .map_err(|e: toml::de::Error| bad(&e.to_string()))?;
-        let number = |section: &str, key: &str| -> Result<f64, ViewProblem> {
-            table
-                .get(section)
-                .and_then(|s| s.get(key))
-                .and_then(toml::Value::as_float)
-                .ok_or_else(|| bad(&format!("{section}.{key} is missing or not a number")))
-        };
+        let table = parse(text)?;
+        let number = |section: &str, key: &str| number(&table, section, key);
         let scale = |section: &str, key: &str| Scale::new(number(section, key)?);
         let limits = Self {
             factor: number("zoom", "step_factor")?,
@@ -107,10 +100,6 @@ impl Limits {
     pub fn padding(&self) -> f64 {
         self.padding
     }
-}
-
-fn bad(why: &str) -> ViewProblem {
-    ViewProblem::BadData(why.to_owned())
 }
 
 #[cfg(test)]

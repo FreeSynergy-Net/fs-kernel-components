@@ -106,3 +106,18 @@ fn the_picture_is_placed_on_its_box() {
     assert_eq!(on_screen.from, plane.to_screen(&view(), point(0.0, 0.0)));
     assert_eq!(on_screen.to, plane.to_screen(&view(), point(100.0, 50.0)));
 }
+
+#[test]
+fn a_whole_number_in_a_data_file_is_a_number() {
+    let text = include_str!("../data/backdrop.toml");
+    let grid = Grid::parse(&text.replace("spacing = 50.0", "spacing = 50")).unwrap();
+    assert_eq!(grid, Grid::standard());
+    let plane = include_str!("../data/projection.toml").replace("unit = 1.0", "unit = 2");
+    assert!(Plane::parse(&plane).is_ok());
+    let table = fs_components_form::view2d::table::parse("[a]\nn = 7\nw = \"x\"").unwrap();
+    assert_eq!(
+        fs_components_form::view2d::table::number(&table, "a", "n"),
+        Ok(7.0)
+    );
+    assert!(fs_components_form::view2d::table::number(&table, "a", "w").is_err());
+}

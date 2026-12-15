@@ -7,7 +7,7 @@ mod coord;
 mod geometry;
 mod limits;
 mod problem;
-mod table;
+pub mod table;
 mod view;
 
 pub use coord::{Coord, Scale, Span, Steps};
