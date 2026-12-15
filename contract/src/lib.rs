@@ -3,9 +3,15 @@
 //! Pattern: Facade - one door to the contract files; no behaviour, the reader is `fs-components-catalog` (`BlockCatalog::read`),
 //! which re-exports both constants.
 //!
+//! `triggers.toml` holds the gesture slot words, read once ([`trigger_words`]).
+//!
 //! A new file in `blocks/` is added to [`BLOCK_FILES`]; the test `embedded` of `fs-components-catalog` fails until it is.
 
 #![forbid(unsafe_code)]
+
+mod triggers;
+
+pub use triggers::{TRIGGERS_FILE, TriggerFileError, TriggerWords, trigger_words};
 
 /// The text of `contract/contract.toml`.
 pub const CONTRACT: &str = include_str!("../contract.toml");
