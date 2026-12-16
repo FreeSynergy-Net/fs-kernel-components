@@ -7,7 +7,7 @@
 //! Mutants (each must turn the test red): `FieldValue::shown` gives the text of a reference; the table, the board, the sheet, the
 //! tree or a lane head reads `FormRow::get` for what it draws; a new view that draws rows reads keys.
 //!
-//! Pattern: Conformance test over the registry `views()`.
+//! Pattern: Conformance test over the registry `standard()`.
 #![cfg(feature = "views")]
 
 use std::collections::BTreeSet;
@@ -16,7 +16,7 @@ use std::sync::Arc;
 use blinc_layout::div::div;
 use blinc_layout::prelude::RenderTree;
 use blinc_layout::renderer::ElementType;
-use fs_components::views;
+use fs_components::standard;
 use fs_components_catalog::{BLOCK_FILES, BlockCatalog, CONTRACT};
 use fs_components_core::clock::FixedClock;
 use fs_components_core::form_read::{ChannelInfo, FieldInfo, FormInput, FormRow, HeadRow, Heads};
@@ -151,7 +151,8 @@ fn a_reference_is_never_drawn_by_its_id() {
         (Referent::Withheld(gone), GONE),
     ];
     let mut silent = BTreeSet::new();
-    for view in views() {
+    let registry = standard();
+    for view in registry.views() {
         let widget = view.widget();
         let forms: BTreeSet<&str> = catalog
             .iter()
@@ -163,7 +164,7 @@ fn a_reference_is_never_drawn_by_its_id() {
         for (look, words) in &looks {
             let mut shows = false;
             for form in &forms {
-                let (texts, classes) = drawn(&*view, input(&format!("{form}@1.1.0"), look));
+                let (texts, classes) = drawn(view, input(&format!("{form}@1.1.0"), look));
                 for class in classes.iter().filter(|c| !c.starts_with(ID_REFERENCE)) {
                     assert!(
                         !class.contains(ID),

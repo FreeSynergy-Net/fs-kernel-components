@@ -1814,6 +1814,7 @@ dependencies = [
  "fs-components-widgets",
  "fs-components-words",
  "fs-components-workbenches",
+ "fs-types",
 ]
 
 [[package]]

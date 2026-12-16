@@ -103,6 +103,11 @@ impl ComponentRegistry {
         self.entries.iter().map(|e| &e.widget)
     }
 
+    /// Every package, in widget order.
+    pub fn packages(&self) -> impl Iterator<Item = &dyn ComponentPackage> {
+        self.entries.iter().map(|e| &*e.package)
+    }
+
     /// Every view, in widget order.
     pub fn views(&self) -> impl Iterator<Item = &dyn BlincFormView> {
         self.entries.iter().map(|e| &*e.view)

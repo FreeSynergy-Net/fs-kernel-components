@@ -1,12 +1,13 @@
-//! The contract of the views: the blocks of the catalog and `views()` say the same (A2 of ENTSCHEID-zeichnen). A block with `forms=`
+//! The contract of the views: the blocks of the catalog and `standard()` say the same (A2 of ENTSCHEID-zeichnen). A block with `forms=`
 //! and a `widget` has a view, except the ones listed here as not built; every widget of the catalog is either a view or listed as
 //! having none (stated, not silently dropped); every view is the widget of a block.
 #![cfg(feature = "views")]
 
 use std::collections::BTreeSet;
 
-use fs_components::views;
+use fs_components::standard;
 use fs_components_catalog::BlockCatalog;
+use fs_types::CheckedName;
 
 const CONTRACT: &str = include_str!("../../../contract/contract.toml");
 const FILES: [(&str, &str); 6] = [
@@ -72,12 +73,16 @@ fn catalog() -> BlockCatalog {
 }
 
 fn view_widgets() -> BTreeSet<String> {
-    views().iter().map(|v| v.widget().to_owned()).collect()
+    standard()
+        .widgets()
+        .map(|w| w.as_str().to_owned())
+        .collect()
 }
 
 #[test]
 fn a_widget_is_the_view_of_one_component_only() {
-    assert_eq!(view_widgets().len(), views().len());
+    // The registry refuses a second package of a widget, so the count of views is the count of widgets.
+    assert_eq!(view_widgets().len(), standard().views().count());
 }
 
 #[test]
