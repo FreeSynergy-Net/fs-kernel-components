@@ -5,7 +5,6 @@
 use fs_components_canvas::IconName;
 use fs_components_form::view2d::ViewProblem;
 use fs_components_form::view2d::table::{bad, parse, word};
-use fs_types::contract_name::CheckedName;
 
 /// Pattern: Value Object – the icon names of the zoom buttons.
 #[derive(Clone, Debug, PartialEq)]
@@ -60,8 +59,6 @@ impl ToolbarIcons {
 
 #[cfg(test)]
 mod tests {
-    use fs_types::contract_name::CheckedName;
-
     use super::ToolbarIcons;
 
     #[test]
