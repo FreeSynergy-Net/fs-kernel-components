@@ -10,13 +10,25 @@ use fs_components_form::component::ItemKey;
 use fs_components_form::state::Reason;
 use fs_components_form::view2d::{Bounds, Point};
 
-use crate::Placement;
 use crate::lock::lock;
+use crate::{Band, Class, Placement, StackOrder};
 
 /// Pattern: State – the items and where they are.
 #[derive(Default)]
 pub struct Items {
     entries: Mutex<Vec<(ItemKey, Placement)>>,
+    classes: Mutex<Vec<(ItemKey, Class)>>,
+}
+
+/// Pattern: Value Object – one item as it is drawn: its key, place and band.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Stacked {
+    /// The item.
+    pub key: ItemKey,
+    /// Where it lies.
+    pub placement: Placement,
+    /// The band it is drawn in.
+    pub band: Band,
 }
 
 impl Items {
@@ -66,13 +78,53 @@ impl Items {
         lock(&self.entries).clone()
     }
 
-    /// The item on top at `at`: the highest layer, and the later one when layers are equal.
-    pub fn at(&self, at: Point) -> Option<ItemKey> {
-        lock(&self.entries)
+    /// Take the sorts of the items (what is not named is a plain item).
+    pub fn classify(&self, classes: Vec<(ItemKey, Class)>) {
+        *lock(&self.classes) = classes;
+    }
+
+    /// The sort of `item`.
+    pub fn class(&self, item: &ItemKey) -> Class {
+        lock(&self.classes)
             .iter()
-            .filter(|(_, placement)| placement.bounds().contains(at))
-            .max_by_key(|(_, placement)| placement.layer())
-            .map(|(key, _)| key.clone())
+            .find(|(key, _)| key == item)
+            .map_or(Class::Item, |(_, class)| *class)
+    }
+
+    /// Every item, back to front under `order`: by band (the `chosen` ones are in the chosen band), then by layer, then in
+    /// the order told. What is drawn last lies on top.
+    pub fn stacked(&self, order: &StackOrder, chosen: &[ItemKey]) -> Vec<Stacked> {
+        let mut all: Vec<Stacked> = lock(&self.entries)
+            .iter()
+            .map(|(key, placement)| Stacked {
+                key: key.clone(),
+                placement: *placement,
+                band: if chosen.contains(key) {
+                    Band::Chosen
+                } else if self.class(key) == Class::Note {
+                    Band::Notes
+                } else {
+                    Band::Items
+                },
+            })
+            .collect();
+        all.sort_by_key(|entry| (order.rank(entry.band), entry.placement.layer()));
+        all
+    }
+
+    /// The item on top at `at` within `band`: what is drawn last there.
+    pub fn at_in(
+        &self,
+        at: Point,
+        band: Band,
+        order: &StackOrder,
+        chosen: &[ItemKey],
+    ) -> Option<ItemKey> {
+        self.stacked(order, chosen)
+            .into_iter()
+            .rev()
+            .find(|entry| entry.band == band && entry.placement.bounds().contains(at))
+            .map(|entry| entry.key)
     }
 
     /// Every item that lies whole inside `inside`.

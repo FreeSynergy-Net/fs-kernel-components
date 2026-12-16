@@ -46,3 +46,7 @@ word_name!(
     /// A named argument of a slot report (`kind`, `x1`, `item`): the word the form action receives.
     ArgName
 );
+word_name!(
+    /// A style of connector (`straight`, `bezier`): a word of `data/edges.toml`, the name of an `EdgeRoute` object.
+    EdgeStyle
+);

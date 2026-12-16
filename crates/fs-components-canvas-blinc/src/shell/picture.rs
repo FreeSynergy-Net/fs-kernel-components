@@ -28,6 +28,10 @@ pub enum Step {
     Release(Pixel),
     /// Show every item whole.
     Fit,
+    /// Zoom in one step.
+    ZoomIn,
+    /// Zoom out one step.
+    ZoomOut,
 }
 
 /// What to draw: the size and what is done first.
@@ -85,6 +89,8 @@ impl CanvasWidget {
             Step::Drag(at) => host.drag(*at),
             Step::Release(at) => host.release(Some(*at)),
             Step::Fit => host.act(&Action::Fit),
+            Step::ZoomIn => host.act(&Action::ZoomIn),
+            Step::ZoomOut => host.act(&Action::ZoomOut),
         }
     }
 }

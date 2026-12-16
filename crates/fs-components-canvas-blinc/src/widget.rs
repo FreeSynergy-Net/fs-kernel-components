@@ -7,15 +7,15 @@ use std::sync::Arc;
 
 use blinc_layout::div::{Div, div};
 use blinc_layout::prelude::ElementBuilder;
-use fs_components_canvas::Canvas;
 use fs_components_canvas::tool::Button;
+use fs_components_canvas::{Band, Canvas};
 use fs_components_core::keys::bind_keys;
 use fs_components_fields::Look;
 use fs_components_form::key::KeyEvent;
 use fs_components_form::view2d::Steps;
 
 use crate::host::{Host, pixel_at};
-use crate::layers::{backdrop, cards, links, overlay, toolbar};
+use crate::layers::{Ways, backdrop, cards, links, overlay, toolbar};
 use crate::{CanvasSource, action::Action};
 
 /// The button of a Blinc mouse button: the main one and the middle one only.
@@ -88,21 +88,28 @@ impl CanvasWidget {
 /// The layers, bottom to top.
 fn scene(host: &Host, width: f32, height: f32) -> Div {
     let (canvas, look, draw) = (&host.canvas, &host.look, &host.draw);
+    let ways = Ways {
+        look,
+        rules: canvas.fit_rules(),
+        measure: &host.measure,
+    };
     div()
         .relative()
         .w(width)
         .h(height)
-        .child(backdrop(canvas, look, draw, width, height))
-        .child(links(canvas, look, draw, width, height))
-        .child(cards(
-            canvas,
-            host.source.as_ref(),
-            look,
-            draw,
-            width,
-            height,
-        ))
-        .child(overlay(canvas, look, draw, width, height))
+        .children(canvas.stack_order().bands().iter().map(|band| match band {
+            Band::Backdrop => backdrop(canvas, look, draw, width, height),
+            Band::Edges => links(canvas, look, draw, width, height),
+            Band::Overlay => overlay(canvas, look, draw, width, height),
+            Band::Notes | Band::Items | Band::Chosen => cards(
+                canvas,
+                host.source.as_ref(),
+                &ways,
+                draw,
+                *band,
+                (width, height),
+            ),
+        }))
 }
 
 /// The stable box that takes the pointer, the wheel and the keys.

@@ -36,6 +36,7 @@ impl CanvasSource for One {
         Reading {
             items: vec![(key(), *self.0.lock().unwrap())],
             edges: Vec::new(),
+            ends: Vec::new(),
         }
     }
 

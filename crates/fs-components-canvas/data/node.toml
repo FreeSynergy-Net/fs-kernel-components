@@ -1,0 +1,17 @@
+# How big an item without a size of its own is, and how its text is held (CLAUDE.md 7a.10: data, not code). World units
+# (pixels at zoom 1) unless the key says otherwise.
+[node]
+min_width = 80.0
+min_height = 40.0
+# The space between the border and the text, and between two lines of text.
+padding = 10.0
+gap = 4.0
+# The widest an item grows from its text; beyond this the text goes on a new line (`wrap`) or the item keeps growing (`grow`).
+max_width = 260.0
+overflow = "wrap"
+
+[text]
+# The text of an item smaller than this on the screen (pixels) is not drawn: it could not be read.
+min_font_pixels = 6.0
+# What replaces the end of a text that does not fit the item.
+ellipsis = "…"

@@ -1,0 +1,14 @@
+# How connectors are drawn and found (CLAUDE.md 7a.10: data, not code).
+[edges]
+# The default style of a canvas (a word of `styles`); a host or a profile may hand another.
+style = "bezier"
+# The styles that can be chosen, by name word.
+styles = ["straight", "bezier"]
+
+[bezier]
+# How far (as a share of the distance between the two ends) a curve leaves the border before it bends.
+control = 0.4
+
+[flatten]
+# How far (pixels) the polyline may be from the true curve; the drawing and the finding under the pointer use the same one.
+tolerance_pixels = 0.5

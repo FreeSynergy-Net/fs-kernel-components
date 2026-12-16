@@ -138,6 +138,7 @@ fn a_connector_is_its_own_selection_kind_and_a_refusal_takes_it_back() {
         Payload::Connect {
             from: key("a"),
             to: key("b"),
+            ends: fs_components_canvas::Ends::default(),
         },
     );
     assert!(matches!(c.order(&connect), Ruling::No(_)));
@@ -174,6 +175,7 @@ fn a_cycle_is_refused_without_asking_the_owner() {
         Payload::Connect {
             from: key("a"),
             to: key("b"),
+            ends: fs_components_canvas::Ends::default(),
         },
     ));
     let asked = owner.count();
@@ -182,6 +184,7 @@ fn a_cycle_is_refused_without_asking_the_owner() {
         Payload::Connect {
             from: key("b"),
             to: key("a"),
+            ends: fs_components_canvas::Ends::default(),
         },
     ));
     assert!(matches!(told, Ruling::No(_)));

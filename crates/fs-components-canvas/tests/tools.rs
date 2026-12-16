@@ -175,14 +175,15 @@ fn the_connector_tool_connects_item_to_item_and_nothing_else() {
     let _told = c.toolbox().activate(&name);
     assert_eq!(press(&c, Phase::Down, 350.0, 20.0), Vec::new());
     assert_eq!(press(&c, Phase::Drag, 200.0, 20.0), Vec::new());
-    assert!(matches!(c.overlay(), Overlay::Line { .. }));
-    let up = press(&c, Phase::Up, 50.0, 40.0);
+    assert!(matches!(c.overlay(), Overlay::Link { .. }));
+    let up = press(&c, Phase::Up, 50.0, 25.0);
     assert_eq!(slots(&up), [slot::CONNECT]);
     assert_eq!(
         up[0].payload(),
         &Payload::Connect {
             from: key("b"),
-            to: key("a")
+            to: key("a"),
+            ends: fs_components_canvas::Ends::default(),
         }
     );
     // onto itself, or onto nothing: no command

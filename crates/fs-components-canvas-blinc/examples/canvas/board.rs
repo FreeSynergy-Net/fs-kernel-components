@@ -6,10 +6,10 @@
 use std::sync::{Mutex, PoisonError};
 
 use fs_components_canvas::{
-    Binding, CanvasCommand, CanvasLimits, Frame, FrameKind, FrameKindDecl, FrameRule, IconName,
-    Layer, Payload, Placement, Stacking,
+    AnchorRules, Binding, CanvasCommand, CanvasLimits, Ends, FitRules, Frame, FrameKind,
+    FrameKindDecl, FrameRule, IconName, Layer, Measure, Payload, Placement, Stacking,
 };
-use fs_components_canvas_blinc::{CanvasSource, Face, Reading};
+use fs_components_canvas_blinc::{CanvasSource, Face, Reading, fitted_size};
 use fs_components_form::capability::{Done, Edge, Told};
 use fs_components_form::component::ItemKey;
 use fs_components_form::state::Reason;
@@ -31,9 +31,11 @@ struct Entry {
 /// The owner of the items: what the module behind the canvas would be.
 pub struct Board {
     entries: Mutex<Vec<Entry>>,
-    edges: Mutex<Vec<Edge>>,
+    edges: Mutex<Vec<(Edge, Ends)>>,
     next_note: Mutex<u32>,
     kinds: Vec<FrameKindDecl>,
+    fit: FitRules,
+    measure: Box<dyn Measure>,
 }
 
 fn key_of(id: &str) -> ItemKey {
@@ -54,17 +56,32 @@ fn text<'a>(table: &'a toml::Table, name: &str) -> &'a str {
         .expect("a text in the sample")
 }
 
-fn place_of(table: &toml::Table, layer: i32) -> Placement {
+/// The place of a row: the size of the row when it names one, else the size its text needs (measured).
+fn place_of(
+    table: &toml::Table,
+    layer: i32,
+    face: &Face,
+    fit: &FitRules,
+    measure: &dyn Measure,
+) -> Placement {
+    let (width, height) = match (table.contains_key("width"), table.contains_key("height")) {
+        (true, true) => (
+            Span::new(number(table, "width")).expect("a size"),
+            Span::new(number(table, "height")).expect("a size"),
+        ),
+        _ => fitted_size(face, fit, measure),
+    };
     Placement::new(
         Point::new(number(table, "x"), number(table, "y")).expect("finite"),
-        Span::new(number(table, "width")).expect("a size"),
-        Span::new(number(table, "height")).expect("a size"),
+        width,
+        height,
         Layer::new(layer),
     )
 }
 
 impl Board {
-    pub fn from_sample() -> Self {
+    pub fn from_sample(measure: Box<dyn Measure>) -> Self {
+        let fit = FitRules::standard();
         let sample: toml::Table = SAMPLE.parse().expect("the sample is TOML");
         let rows = |name: &str| -> Vec<toml::Table> {
             sample
@@ -75,26 +92,44 @@ impl Board {
         };
         let mut entries = Vec::new();
         for card in rows("card") {
+            let face = Face::card(text(&card, "title")).with_body(text(&card, "body"));
+            let place = place_of(&card, 0, &face, &fit, measure.as_ref());
             entries.push(Entry {
                 key: key_of(text(&card, "id")),
-                face: Face::card(text(&card, "title")).with_body(text(&card, "body")),
-                place: place_of(&card, 0),
+                face,
+                place,
             });
         }
         for note in rows("note") {
+            let face = Face::note(text(&note, "text"));
+            let place = place_of(&note, 1, &face, &fit, measure.as_ref());
             entries.push(Entry {
                 key: key_of(text(&note, "id")),
-                face: Face::note(text(&note, "text")),
-                place: place_of(&note, 1),
+                face,
+                place,
             });
         }
         let kind = CanvasLimits::standard().kind().clone();
+        let words = AnchorRules::standard();
+        let anchor = |link: &toml::Table, name: &str| {
+            words
+                .parse_anchor(link.get(name).and_then(toml::Value::as_str))
+                .expect("an anchor word in the sample")
+        };
         let edges = rows("link")
             .iter()
-            .map(|link| Edge {
-                from: key_of(text(link, "from")),
-                to: key_of(text(link, "to")),
-                kind: kind.clone(),
+            .map(|link| {
+                (
+                    Edge {
+                        from: key_of(text(link, "from")),
+                        to: key_of(text(link, "to")),
+                        kind: kind.clone(),
+                    },
+                    Ends {
+                        from: anchor(link, "from_anchor"),
+                        to: anchor(link, "to_anchor"),
+                    },
+                )
             })
             .collect();
         let kinds = rows("frame_kind")
@@ -116,6 +151,8 @@ impl Board {
             entries: Mutex::new(entries),
             edges: Mutex::new(edges),
             next_note: Mutex::new(1),
+            fit,
+            measure,
         }
     }
 
@@ -140,14 +177,14 @@ impl Board {
             .unwrap_or_else(PoisonError::into_inner);
         let key = key_of(&format!("note-{next}"));
         *next += 1;
+        // The note is as big as its text needs (the same rule as an item without a size of its own).
+        let face = Face::note("A new note");
+        let (width, height) = fitted_size(&face, &self.fit, self.measure.as_ref());
+        let place = Placement::new(place.origin(), width, height, Layer::new(1));
         self.entries
             .lock()
             .unwrap_or_else(PoisonError::into_inner)
-            .push(Entry {
-                key,
-                face: Face::note("A new note"),
-                place: place.on_layer(Layer::new(1)),
-            });
+            .push(Entry { key, face, place });
         Ruling::Yes(Done::Changed)
     }
 
@@ -206,15 +243,18 @@ impl Binding for Board {
                 let layer = Layer::new(self.extreme(*to == Stacking::Front));
                 self.change(item, |p| Some(p.on_layer(layer)))
             }
-            Payload::Connect { from, to } => {
+            Payload::Connect { from, to, ends } => {
                 self.edges
                     .lock()
                     .unwrap_or_else(PoisonError::into_inner)
-                    .push(Edge {
-                        from: from.clone(),
-                        to: to.clone(),
-                        kind: CanvasLimits::standard().kind().clone(),
-                    });
+                    .push((
+                        Edge {
+                            from: from.clone(),
+                            to: to.clone(),
+                            kind: CanvasLimits::standard().kind().clone(),
+                        },
+                        *ends,
+                    ));
                 Ruling::Yes(Done::Changed)
             }
             Payload::Note(place) => self.add_note(*place),
@@ -230,6 +270,11 @@ impl Binding for Board {
 
 impl CanvasSource for Board {
     fn read(&self) -> Reading {
+        let edges = self
+            .edges
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .clone();
         Reading {
             items: self
                 .entries
@@ -238,11 +283,8 @@ impl CanvasSource for Board {
                 .iter()
                 .map(|e| (e.key.clone(), e.place))
                 .collect(),
-            edges: self
-                .edges
-                .lock()
-                .unwrap_or_else(PoisonError::into_inner)
-                .clone(),
+            edges: edges.iter().map(|(edge, _)| edge.clone()).collect(),
+            ends: edges,
         }
     }
 

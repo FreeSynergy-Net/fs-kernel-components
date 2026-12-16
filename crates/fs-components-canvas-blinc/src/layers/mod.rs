@@ -4,12 +4,13 @@
 
 mod backdrop;
 mod cards;
+mod lines;
 mod links;
 mod overlay;
 mod toolbar;
 
 pub(crate) use backdrop::backdrop;
-pub(crate) use cards::cards;
-pub(crate) use links::links;
+pub(crate) use cards::{Ways, cards};
+pub(crate) use links::{drawn, links};
 pub(crate) use overlay::overlay;
 pub(crate) use toolbar::toolbar;

@@ -11,6 +11,10 @@ height = "height"
 layer = "layer"
 # The channel `links`: the values are the keys of the items this one is linked to (a connector each).
 links = "links"
+# Optional, one value per value of `links`, in the same order: how the start and the end of that connector are held, an anchor
+# word (see data/anchors.toml). No value, an empty one or `auto` = the engine picks the border point (auto).
+from_anchors = "from-anchor"
+to_anchors = "to-anchor"
 label = "label"
 body = "body"
 # The kind word of a drawn shape; no value = a card.

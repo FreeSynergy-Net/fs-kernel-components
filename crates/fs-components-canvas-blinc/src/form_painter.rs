@@ -44,6 +44,7 @@ impl CanvasSource for FormSource {
         Reading {
             items: reading.placed(),
             edges: reading.edges().to_vec(),
+            ends: reading.ends().to_vec(),
         }
     }
 

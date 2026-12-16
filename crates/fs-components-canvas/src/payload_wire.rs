@@ -7,7 +7,7 @@ use fs_components_form::component::ItemKey;
 use fs_components_form::view2d::{Bounds, Offset};
 use fs_types::contract_name::CheckedName;
 
-use crate::{Payload, Placement, Target};
+use crate::{AnchorRules, Ends, Payload, Placement, Target};
 
 /// The words of the arguments besides the frame ones (see [`crate::frame_arg`]).
 pub mod payload_arg {
@@ -17,6 +17,10 @@ pub mod payload_arg {
     pub const FROM: &str = "from";
     /// The end item of a connector.
     pub const TO: &str = "to";
+    /// How the start end of a connector is held: an anchor word; absent = auto.
+    pub const FROM_ANCHOR: &str = "from-anchor";
+    /// How the end end of a connector is held: an anchor word; absent = auto.
+    pub const TO_ANCHOR: &str = "to-anchor";
     /// What a connector means.
     pub const KIND: &str = "kind";
     /// A selected connector: its start item.
@@ -55,6 +59,18 @@ fn target(target: &Target) -> Wire {
             (payload_arg::CONNECTOR_TO, edge.to.as_text()),
         ],
     }
+}
+
+/// The anchor arguments of a connector: only an end that is held at a point is named (absent = auto).
+fn anchors(ends: Ends) -> Wire {
+    let rules = AnchorRules::shared();
+    [
+        (payload_arg::FROM_ANCHOR, ends.from),
+        (payload_arg::TO_ANCHOR, ends.to),
+    ]
+    .into_iter()
+    .filter_map(|(name, anchor)| rules.word_of(anchor).map(|word| (name, word.to_owned())))
+    .collect()
 }
 
 fn step(by: Offset) -> Wire {
@@ -110,15 +126,23 @@ impl Payload {
             Self::Order { item: key, to } => {
                 vec![item(key), (payload_arg::ORDER, to.as_str().to_owned())]
             }
-            Self::Connect { from, to } => vec![
-                (payload_arg::FROM, from.as_text()),
-                (payload_arg::TO, to.as_text()),
-            ],
-            Self::Connector(edge) => vec![
-                (payload_arg::FROM, edge.from.as_text()),
-                (payload_arg::TO, edge.to.as_text()),
-                (payload_arg::KIND, edge.kind.as_str().to_owned()),
-            ],
+            Self::Connect { from, to, ends } => {
+                let mut wire = vec![
+                    (payload_arg::FROM, from.as_text()),
+                    (payload_arg::TO, to.as_text()),
+                ];
+                wire.extend(anchors(*ends));
+                wire
+            }
+            Self::Connector { edge, ends } => {
+                let mut wire = vec![
+                    (payload_arg::FROM, edge.from.as_text()),
+                    (payload_arg::TO, edge.to.as_text()),
+                    (payload_arg::KIND, edge.kind.as_str().to_owned()),
+                ];
+                wire.extend(anchors(*ends));
+                wire
+            }
             Self::Note(place) => placed(place),
             Self::Frame(frame) => frame.arguments(),
             Self::About(of) => target(of),

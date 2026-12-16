@@ -7,17 +7,17 @@
 use std::sync::{Arc, Mutex, PoisonError};
 
 use fs_components_canvas::tool::{Button, Phase};
-use fs_components_canvas::{Canvas, CanvasCommand, Direction, ToolName};
+use fs_components_canvas::{Canvas, CanvasCommand, Class, Direction, ToolName};
 use fs_components_core::live::Live;
 use fs_components_fields::Look;
 use fs_components_form::capability::Viewport;
 use fs_components_form::key::Key;
 use fs_components_form::view2d::{Coord, Extent, Pixel, Steps};
 
-use crate::CanvasSource;
 use crate::action::Action;
 use crate::look::DrawLook;
 use crate::toolbar_look::ToolbarIcons;
+use crate::{BlincMeasure, CanvasSource, Surface};
 
 /// The least time between two draws caused by a pointer move (milliseconds); a drag must not starve the frames.
 const DRAW_GAP_MS: u64 = 16;
@@ -36,6 +36,7 @@ pub(crate) struct Host {
     pub(crate) look: Look,
     pub(crate) draw: DrawLook,
     pub(crate) icons: ToolbarIcons,
+    pub(crate) measure: BlincMeasure,
     pub(crate) live: Live,
     press: Mutex<Option<Press>>,
 }
@@ -57,6 +58,7 @@ impl Host {
             look,
             draw: DrawLook::standard(),
             icons: ToolbarIcons::standard(),
+            measure: BlincMeasure::new(&look),
             live: Live::new().gap(DRAW_GAP_MS),
             press: Mutex::new(None),
         }
@@ -65,7 +67,20 @@ impl Host {
     /// Take what the owner has now (what is selected and gone is forgotten by the canvas).
     pub(crate) fn read(&self) {
         let reading = self.source.read();
+        let classes = reading
+            .items
+            .iter()
+            .map(|(key, _)| {
+                let class = match self.source.face(key).surface() {
+                    Surface::Note => Class::Note,
+                    _ => Class::Item,
+                };
+                (key.clone(), class)
+            })
+            .collect();
         let _told = self.canvas.renew(reading.items, reading.edges);
+        self.canvas.items().classify(classes);
+        self.canvas.renew_ends(reading.ends);
     }
 
     /// The view is `width` x `height` pixels.

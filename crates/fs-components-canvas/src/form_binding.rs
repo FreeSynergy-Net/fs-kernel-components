@@ -151,6 +151,7 @@ impl FormBinding for CanvasFormBinding {
         let binding = self.serving(reading.kinds(), &shown);
         let canvas = Arc::new(Canvas::new(self.view, Arc::new(binding.clone())));
         let _told = canvas.renew(reading.placed(), reading.edges().to_vec());
+        canvas.renew_ends(reading.ends().to_vec());
         Ok(Box::new(MountedCanvas {
             canvas,
             shown,
@@ -199,6 +200,7 @@ impl MountedForm for MountedCanvas {
         let told = self
             .canvas
             .renew(reading.placed(), reading.edges().to_vec());
+        self.canvas.renew_ends(reading.ends().to_vec());
         self.shown.set(reading);
         Ok(told)
     }
