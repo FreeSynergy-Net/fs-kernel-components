@@ -212,7 +212,7 @@ fn every_variable_the_new_sheets_read_exists() {
         .iter()
         .map(|n| (*n).to_owned())
         .collect();
-    let mut others: Vec<&str> = vec!["control-border", "code-bg"]; // control_tokens.rs, colour_roles.rs: in every bundle
+    let mut others = fs_components_styles::styles::control_tokens::NAMES.to_vec(); // in every bundle
     others.extend(fs_components_styles::styles::colour_roles::NAMES);
     let sheet = scenes::css();
     let mut missing = Vec::new();

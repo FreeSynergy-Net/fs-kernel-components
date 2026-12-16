@@ -4,6 +4,7 @@ Version = tag.
 
 ## Unreleased
 
+- **Hover and pressed state of menu bar titles and toolbar tools (behaviour, user finding).** A menu bar title (`cn-menubar-trigger`) and a working tool (`fs-tool-live`) take a clearly visible ground under the pointer and a stronger one while held down, in every style, light and dark; a disabled tool does not answer the pointer. The two grounds are the new theme variables `--control-hover-bg` and `--control-pressed-bg` (`control_tokens`, derived from text and surface colour). Menu titles get a small padding and round corners. Working version, only lightly tested, may change. Written with AI help, Claude Sonnet 5.5.
 - **Row-table: the sort words are text objects (additive, advisor N1/N2).** `row_table::sorted_text(state)` hands out a `TextId` (new name); `sorted_words` (a bare `&str`) stays as a `#[deprecated(since = "0.10.1")]` adapter. The accessible name of a sorted head is now ONE message `row-table.head-sorted = {$title}, {$direction}` (en + de) filled through `words::head_label`, not string concatenation; it is the component's own message (the host `say` takes no arguments). Written with AI help, Claude Sonnet 5.5.
 
 ## 0.10.0

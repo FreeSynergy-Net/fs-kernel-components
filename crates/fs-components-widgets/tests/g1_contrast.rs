@@ -13,8 +13,10 @@ mod styled;
 
 use blinc_theme::ColorToken as T;
 use common::serial;
+use fs_components_styles::Rgba;
+use fs_components_styles::styles::control_tokens::TOKENS;
 use fs_components_widgets::{breadcrumb, disclosure, tabs, toolbar};
-use sheet_contrast::{Ground, MARK, Pair, TEXT, measure, rgba, token_of};
+use sheet_contrast::{Ground, MARK, Pair, TEXT, every_style, measure, over, rgba, token_of};
 
 fn report(name: &str, sheet: &str, pairs: &[Pair]) {
     let bad = measure(sheet, pairs);
@@ -63,7 +65,7 @@ fn tabs_read_in_every_style() {
 #[test]
 fn the_toolbar_reads_in_every_style() {
     let _g = serial();
-    let pairs: [Pair; 7] = [
+    let pairs: [Pair; 6] = [
         (
             (".fs-tool-label", "color"),
             Ground::Rule(".fs-toolbar"),
@@ -72,11 +74,6 @@ fn the_toolbar_reads_in_every_style() {
         (
             (".fs-tool-label", "color"),
             Ground::Rule(".fs-tool-on"),
-            TEXT,
-        ),
-        (
-            (".fs-tool-label", "color"),
-            Ground::RuleOver(".fs-tool:hover", "surface"),
             TEXT,
         ),
         (
@@ -101,6 +98,44 @@ fn the_toolbar_reads_in_every_style() {
         ),
     ];
     report("toolbar", toolbar::STYLES, &pairs);
+}
+
+/// The percent of the text colour that `--<name>` mixes into the surface (`control_tokens`).
+fn share(name: &str) -> u16 {
+    let rest = TOKENS
+        .split_once(&format!(
+            "--{name}: color-mix(in srgb, var(--text-primary) "
+        ))
+        .unwrap_or_else(|| panic!("no mix --{name}"))
+        .1;
+    rest.split_once('%')
+        .expect("percent")
+        .0
+        .parse()
+        .expect("number")
+}
+
+/// The label of a tool stays readable on the ground under the pointer and on the ground while it is held down.
+#[test]
+fn a_tool_label_reads_on_the_hover_and_pressed_grounds_in_every_style() {
+    let _g = serial();
+    for (rule, name) in [
+        (".fs-tool-live:hover", "control-hover-bg"),
+        (".fs-tool-live:active", "control-pressed-bg"),
+    ] {
+        assert!(
+            toolbar::STYLES.contains(&format!("{rule} {{ background: var(--{name}); }}")),
+            "no rule {rule}"
+        );
+        let alpha = u8::try_from(share(name) * 255 / 100).expect("a share of 100");
+        every_style(|id, dark| {
+            let text = rgba(token_of(toolbar::STYLES, ".fs-tool-label", "color"));
+            let wash = Rgba { a: alpha, ..text };
+            let ground = over(wash, rgba(T::Surface));
+            let c = over(text, ground).contrast(ground);
+            assert!(c >= TEXT, "{} dark={dark} {name}: {c:.2}", id.name());
+        });
+    }
 }
 
 #[test]
