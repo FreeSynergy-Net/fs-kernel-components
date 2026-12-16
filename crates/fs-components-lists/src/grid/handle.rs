@@ -2,6 +2,7 @@
 //!
 //! Pattern: Facade — the calls of the program on the handle `Grid`, apart from building it and from the person's input (`view.rs`).
 
+use std::collections::HashMap;
 use std::sync::Arc;
 
 use super::model::State;
@@ -11,6 +12,8 @@ impl Grid {
     /// This grid, made from new data, in the place of `old`, which may still be on screen: from here on the two are ONE grid
     /// (one state, one live area), so what is drawn and its handlers show the new rows and columns. The cursor stays on its
     /// cell and a parent stays open or closed when it is still there; the grid still knows that it has the keyboard.
+    /// The handle of `old` stays usable, but what it builds uses its OLD marks and column widths until the next build of the
+    /// returned grid.
     #[must_use]
     pub fn in_place_of(mut self, old: &Grid) -> Self {
         if Arc::ptr_eq(&self.state, &old.state) {
@@ -109,9 +112,20 @@ impl State {
     /// grid has the keyboard (the cursor goes over by its keys, after this).
     fn keep_of(&mut self, old: &State) {
         self.focused = old.focused;
-        for node in &mut self.nodes {
-            if let Some(was) = old.nodes.iter().find(|n| n.key == node.key) {
-                node.open = was.open && !node.children.is_empty();
+        // Only a parent has an open mark; a flat grid has none, and this runs on every draw.
+        if self.nodes.iter().all(|n| n.children.is_empty()) {
+            return;
+        }
+        // The first node of a key wins, hence from the back.
+        let open: HashMap<&str, bool> = old
+            .nodes
+            .iter()
+            .rev()
+            .map(|n| (n.key.as_str(), n.open))
+            .collect();
+        for node in self.nodes.iter_mut().filter(|n| !n.children.is_empty()) {
+            if let Some(was) = open.get(node.key.as_str()) {
+                node.open = *was;
             }
         }
     }

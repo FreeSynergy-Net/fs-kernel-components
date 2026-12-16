@@ -61,8 +61,8 @@ pub struct Field {
     pub values: Vec<String>,
     /// What it holds; `Text` = not said.
     pub kind: FieldKind,
-    /// The type the field refers to (`FieldInfo::target`); `Some` = every value is a reference and its card offers the actions of the
-    /// referenced record (the host says which, the page only draws them).
+    /// The type the field refers to (`FieldInfo::target`); `Some` = every value is a reference. The page adds no action of its
+    /// own: the caller adds the actions of the referenced record to the card of a value.
     pub target: Option<TargetType>,
     /// The record keys of the values of a reference, in the order of `values` (empty for a field that refers to nothing).
     pub keys: Vec<String>,

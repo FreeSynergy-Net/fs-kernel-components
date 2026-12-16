@@ -124,6 +124,10 @@ impl Tree {
     /// (one state, one live area), so what is drawn and its handlers show the new items. The cursor stays on its item when
     /// that is still there.
     pub(crate) fn in_place_of(mut self, old: &Tree) -> Self {
+        // The same tree twice: the swap below would lock one mutex twice and hang.
+        if Arc::ptr_eq(&self.state, &old.state) {
+            return self;
+        }
         if let Some(key) = old.cursor_key() {
             self.go_to(&key);
         }

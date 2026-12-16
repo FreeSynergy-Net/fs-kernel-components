@@ -8,6 +8,7 @@ use fs_components_core::keys::Key;
 use crate::grid::form_view::View;
 use crate::grid::{Column, Grid, Row};
 use crate::rows_form_tests::{ctx, input};
+use crate::tree::Tree;
 
 fn grid(keys: &[&str]) -> Grid {
     let rows: Vec<Row> = keys
@@ -43,4 +44,12 @@ fn a_row_that_is_gone_leaves_the_cursor_at_the_top() {
     old.press(fs_components_core::keys::KeyEvent::new(Key::Down));
     let kept = grid(&["a"]).in_place_of(&old);
     assert_eq!(kept.cursor(), Some(("a".to_owned(), "label".to_owned())));
+}
+
+/// Without the guard this locks one mutex twice and never returns.
+#[test]
+fn a_tree_in_its_own_place_is_left_alone() {
+    let tree = Tree::new(&[]);
+    let kept = tree.clone().in_place_of(&tree);
+    assert_eq!(kept.cursor_key(), None);
 }
