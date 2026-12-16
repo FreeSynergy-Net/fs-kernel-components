@@ -17,7 +17,7 @@ blinc_layout.workspace = true
 blinc_noto_emoji.workspace = true
 blinc_theme.workspace = true
 
-# The views: which widget of the block contract is drawn by which component (`views()`). The host asks the catalog for the widget of a
+# The views: which widget of the block contract is drawn by which component (`standard()`). The host asks the catalog for the widget of a
 # block and this table for the component; a program that only wants Blinc leaves the feature off and gets no component crate.
 [features]
 default = []
@@ -34,6 +34,7 @@ views = [
     "dep:fs-components-lists",
     "dep:fs-components-widgets",
     "dep:fs-components-workbenches",
+    "dep:fs-types",
 ]
 
 [dependencies.fs-components-app]
@@ -75,6 +76,10 @@ optional = true
 [dependencies.fs-components-workbenches]
 path = "../fs-components-workbenches"
 version = "0.9.1"
+optional = true
+
+[dependencies.fs-types]
+workspace = true
 optional = true
 
 [dev-dependencies]

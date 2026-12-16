@@ -3,14 +3,14 @@
 //! choice takes it back or moves it (`ChoosingRows::drop_removed`, the `after-removal` of `select`); any other leaves it alone.
 //! A second look at the sources catches a list that uses `ChoosingRows` and forgets the removed record.
 //!
-//! Pattern: Conformance test over the registry `views()`.
+//! Pattern: Conformance test over the registry `standard()`.
 #![cfg(feature = "views")]
 
 use std::collections::BTreeSet;
 use std::path::Path;
 use std::sync::Arc;
 
-use fs_components::views;
+use fs_components::standard;
 use fs_components_catalog::{BLOCK_FILES, BlockCatalog, CONTRACT};
 use fs_components_core::form_read::{FormInput, FormRow};
 use fs_components_core::form_view::{DrawCtx, PlaceInfo};
@@ -49,8 +49,9 @@ fn input(keys: &[&str]) -> FormInput {
 
 #[test]
 fn a_view_reports_a_choice_exactly_when_its_block_says_so() {
-    let reporting: BTreeSet<String> = views()
-        .iter()
+    let reporting: BTreeSet<String> = standard()
+        .packages()
+        .map(|p| p.view())
         .filter(|view| {
             let page = MemoryScope::default();
             let place = PlaceInfo::default();

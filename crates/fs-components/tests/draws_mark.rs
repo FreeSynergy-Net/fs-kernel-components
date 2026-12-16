@@ -3,7 +3,7 @@
 //!
 //! Mutants (each must turn the test red): the tree, the tiles, the select or the people list leave the mark out.
 //!
-//! Pattern: Conformance test over the registry `views()`.
+//! Pattern: Conformance test over the registry `standard()`.
 #![cfg(feature = "views")]
 
 use std::collections::BTreeSet;
@@ -11,7 +11,7 @@ use std::sync::Arc;
 
 use blinc_layout::div::div;
 use blinc_layout::prelude::RenderTree;
-use fs_components::views;
+use fs_components::standard;
 use fs_components_catalog::{BLOCK_FILES, BlockCatalog, CONTRACT, MarkRule};
 use fs_components_core::form_read::{FormInput, FormRow};
 use fs_components_core::form_view::{BlincFormView, DrawCtx, PlaceInfo};
@@ -96,8 +96,9 @@ fn a_view_draws_the_mark_exactly_when_its_block_says_so() {
         "tiles@1.1.0",
         "single-record@1.2.0",
     ];
-    let draws: BTreeSet<String> = views()
-        .iter()
+    let draws: BTreeSet<String> = standard()
+        .packages()
+        .map(|p| p.view())
         .filter(|view| {
             let widget = view.widget();
             // a view is only given the forms its block names
@@ -108,10 +109,10 @@ fn a_view_draws_the_mark_exactly_when_its_block_says_so() {
                 .filter_map(|f| forms.iter().find(|t| t.split('@').next() == Some(f.name())))
                 .any(|form| {
                     assert!(
-                        !shows_mark(&***view, form, ""),
+                        !shows_mark(&**view, form, ""),
                         "{widget}: a mark from nothing"
                     );
-                    shows_mark(&***view, form, "core.ai")
+                    shows_mark(&**view, form, "core.ai")
                 })
         })
         .map(|view| view.widget().to_owned())
@@ -128,8 +129,10 @@ fn a_view_draws_the_mark_exactly_when_its_block_says_so() {
 #[test]
 fn the_people_list_marks_the_row_itself_and_the_sheet() {
     start();
-    let view = views()
-        .into_iter()
+    let registry = standard();
+    let view = registry
+        .packages()
+        .map(|p| p.view())
         .find(|v| v.widget() == "PeopleWidget")
         .expect("the people view");
     let (in_rows, elsewhere) = marks_of(&*view, "rows@1.0.0", "core.ai");

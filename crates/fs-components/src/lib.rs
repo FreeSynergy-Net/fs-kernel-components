@@ -17,7 +17,14 @@ pub mod blinc {
 }
 
 #[cfg(feature = "views")]
+mod linked_package;
+#[cfg(feature = "views")]
+mod standard;
+#[cfg(feature = "views")]
 mod views;
 
 #[cfg(feature = "views")]
+pub use standard::{linked, standard};
+#[cfg(feature = "views")]
+#[allow(deprecated)]
 pub use views::views;
