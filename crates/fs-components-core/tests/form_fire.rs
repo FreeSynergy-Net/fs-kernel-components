@@ -144,8 +144,9 @@ fn the_trigger_list_is_the_data_file_the_catalog_reads_too() {
         trigger::CONNECTOR_EDIT,
         trigger::NOTE,
         trigger::VIEW,
+        trigger::SORT,
     ] {
         assert!(data.contains(t), "{t}");
     }
-    assert_eq!(data.len(), 14);
+    assert_eq!(data.len(), 15);
 }
