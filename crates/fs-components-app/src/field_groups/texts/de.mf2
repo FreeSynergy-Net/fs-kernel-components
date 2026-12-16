@@ -7,6 +7,7 @@ ask-remove = Entfernen
 ask-choose = Person wählen
 ask-nobody = Niemand gewählt
 ask-locked = Gesperrt
+ask-missing = Bitte ausfüllen: {$names}
 ask-ok = OK
 ask-delete = Löschen
 ask-color-0 = Rot

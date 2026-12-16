@@ -157,6 +157,11 @@ impl FieldInput {
         self.inner.parts()
     }
 
+    /// The keyboard to the first part (a switch has no text field, nothing happens).
+    pub fn focus(&self) {
+        self.inner.focus_part(0);
+    }
+
     /// The stored text now (empty if nothing is given).
     pub fn text(&self) -> String {
         self.inner.field.join(&self.parts())

@@ -6,7 +6,7 @@
 
 use fs_components_fields::FieldWords;
 use fs_components_mf2::{Mf2Texts, Source, language_files};
-use fs_components_words::{Locale, Localized};
+use fs_components_words::{Args, Locale, Localized, TextId, Words as _};
 
 /// The words of the dialog.
 #[non_exhaustive]
@@ -40,6 +40,15 @@ pub struct Words {
     pub(super) locale: Locale,
 }
 
+impl Words {
+    /// The line of the whole dialog that names the required fields left empty (the text `ask-missing`, the labels as its argument).
+    pub(crate) fn missing(&self, labels: &[String]) -> String {
+        let args = Args::new().text("names", labels.join(", "));
+        let said = Mf2Texts::new(TEXTS, &self.locale).say(&TextId::new("ask-missing"), &args);
+        said.text().to_owned()
+    }
+}
+
 /// The two language files of the dialog; `fs_components_mf2::check_pairs(TEXTS)` must be empty (a test asserts it).
 pub const TEXTS: &[Source] = language_files!("texts/en.mf2", "texts/de.mf2");
 
@@ -68,5 +77,18 @@ impl Localized for Words {
 impl Default for Words {
     fn default() -> Self {
         Self::for_locale(&Locale::english())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{Locale, Localized, Words};
+
+    #[test]
+    fn the_missing_line_names_the_fields_in_both_languages() {
+        let names = ["Name".to_owned(), "Phone".to_owned()];
+        assert!(Words::default().missing(&names).ends_with("Name, Phone"));
+        let german = Words::for_locale(&Locale::parse("de").expect("de"));
+        assert!(german.missing(&names).starts_with("Bitte"));
     }
 }

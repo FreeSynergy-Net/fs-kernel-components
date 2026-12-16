@@ -14,6 +14,7 @@ mod input_parts;
 mod kinds;
 mod layout;
 mod person;
+mod reveal;
 mod shown;
 mod sourced;
 mod state;
