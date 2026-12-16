@@ -98,6 +98,8 @@ where
         ..Default::default()
     })
     .map_err(|e| RenderError::NoGraphics(e.to_string()))?;
+    // the first wgpu error (a failed texture creation) is printed instead of the panic of the later one
+    crate::diag::report_uncaptured_errors(app.device());
     blinc_layout::init_text_measurer();
     let ui = build(w, h);
     let mut tree = RenderTree::from_element(&ui);

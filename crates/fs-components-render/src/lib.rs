@@ -9,6 +9,7 @@
 #![warn(clippy::pedantic)]
 #![allow(clippy::must_use_candidate, clippy::module_name_repetitions)]
 
+mod diag;
 mod error;
 mod font;
 mod font_follows;
@@ -19,6 +20,9 @@ mod setup;
 mod style_follows;
 mod style_theme;
 
+pub use diag::{
+    PREFIX as UNCAPTURED_ERROR_PREFIX, report_uncaptured_errors, uncaptured_error_line,
+};
 pub use error::RenderError;
 pub use font::{
     FontChoice, FontRules, InstalledFonts, STYLE_OWN, SystemFonts, current_font, use_font,
