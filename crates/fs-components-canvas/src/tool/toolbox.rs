@@ -9,9 +9,9 @@ use fs_components_form::capability::{Done, Told};
 use fs_components_form::state::Reason;
 use fs_kernel_decision::Ruling;
 
-use super::{ConnectorTool, NoteTool, SelectTool, Tool, ToolIdentity};
-use crate::ToolName;
+use super::{ConnectorTool, FrameTool, NoteTool, SelectTool, Tool, ToolIdentity};
 use crate::lock::lock;
+use crate::{FrameKindDecl, ToolName};
 
 /// Pattern: Registry – the tools and the active one.
 pub struct Toolbox {
@@ -43,6 +43,14 @@ impl Toolbox {
     pub fn with(mut self, tool: Arc<dyn Tool>) -> Self {
         self.tools.push(tool);
         self
+    }
+
+    /// With one frame tool per kind the owner declares (the kinds are the owner's data, never a list here).
+    #[must_use]
+    pub fn with_frame_kinds(self, kinds: &[FrameKindDecl]) -> Self {
+        kinds.iter().fold(self, |toolbox, decl| {
+            toolbox.with(Arc::new(FrameTool::new(decl.clone())))
+        })
     }
 
     /// The names of the tools, in order.

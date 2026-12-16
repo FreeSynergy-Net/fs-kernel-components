@@ -47,7 +47,7 @@ impl Canvas {
             states: States::new(),
             projection: Mutex::new(Arc::new(Plane::standard())),
             backdrop: Mutex::new(Arc::new(NoBackdrop::standard())),
-            toolbox: Toolbox::standard(),
+            toolbox: Toolbox::standard().with_frame_kinds(&binding.frame_kinds()),
             slots: Slots::standard(),
             limits: CanvasLimits::standard(),
             binding,

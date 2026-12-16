@@ -1,9 +1,10 @@
 //! What the active tool shows while a gesture runs.
 //!
-//! Pattern: View function – the overlay of the model (band, dragging, resizing, line) as shapes in the accent of the style; the
+//! Pattern: View function – the overlay of the model (band, frame, dragging, resizing, line) as shapes in the accent of the style; the
 //! model decides what is shown, this decides how.
 
 use blinc_layout::div::Div;
+use fs_components_canvas::FrameRule;
 use fs_components_canvas::tool::Overlay;
 use fs_components_canvas::{Canvas, Target};
 use fs_components_fields::Look;
@@ -45,6 +46,19 @@ fn shapes_of(canvas: &Canvas, look: &Look, draw: &DrawLook) -> Vec<Shape> {
             rect: ScreenRect::of(canvas, &bounds),
             fill: Some(accent.with_alpha(draw.band())),
             edge: Some((draw.ghost_width(), accent)),
+        }],
+        Overlay::Frame(frame) => vec![match frame.rule() {
+            FrameRule::Segment => Shape::Line {
+                from: Spot::world(canvas, frame.start()),
+                to: Spot::world(canvas, frame.end()),
+                width: draw.ghost_width(),
+                color: accent,
+            },
+            _ => Shape::Frame {
+                rect: ScreenRect::of(canvas, &frame.bounds()),
+                fill: Some(accent.with_alpha(draw.band())),
+                edge: Some((draw.ghost_width(), accent)),
+            },
         }],
         Overlay::Dragging(shift) => shadows(canvas, shift, false, look, draw),
         Overlay::Resizing(shift) => shadows(canvas, shift, true, look, draw),

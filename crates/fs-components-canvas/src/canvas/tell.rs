@@ -37,7 +37,11 @@ impl Canvas {
             Payload::About(target) if !self.knows(target) => missing(),
             Payload::Order { item, .. } if self.items.placement(item).is_none() => missing(),
             Payload::Connector(edge) if !self.edges.all().contains(edge) => missing(),
+            Payload::Frame(frame) if !self.declares(frame) => {
+                Ruling::No(Reason::refused(404, "no-such-kind"))
+            }
             Payload::Note(_)
+            | Payload::Frame(_)
             | Payload::Order { .. }
             | Payload::Connector(_)
             | Payload::About(_) => self.asked(command),
@@ -45,6 +49,14 @@ impl Canvas {
             Payload::Resize { item, by } => self.resized(command, item, *by),
             Payload::Connect { from, to } => self.connected(command, from, to),
         }
+    }
+
+    /// Whether the owner declares the kind of `frame`.
+    fn declares(&self, frame: &crate::Frame) -> bool {
+        self.binding
+            .frame_kinds()
+            .iter()
+            .any(|decl| decl.kind() == frame.kind())
     }
 
     /// Whether the canvas has this target.

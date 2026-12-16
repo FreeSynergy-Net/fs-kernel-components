@@ -1,4 +1,4 @@
-//! The tools of a canvas (`UsesTools`): select, connector, note.
+//! The tools of a canvas (`UsesTools`): select, connector, note, frame (one per declared kind).
 //!
 //! Pattern: Strategy – the trait [`Tool`], one object per kind, a [`Toolbox`] holding them; a new tool (rect, ellipse, path,
 //! text) is a new object and nothing existing changes. A tool gets pointer events in WORLD coordinates and answers with
@@ -6,6 +6,8 @@
 
 mod connector;
 mod context;
+mod frame;
+mod frame_identity;
 mod gesture;
 mod identity;
 mod note;
@@ -17,6 +19,7 @@ mod toolbox;
 
 pub use connector::ConnectorTool;
 pub use context::ToolContext;
+pub use frame::FrameTool;
 pub use identity::ToolIdentity;
 pub use note::NoteTool;
 pub use overlay::Overlay;

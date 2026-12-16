@@ -3,7 +3,7 @@
 //! Pattern: Value Object – the words and the kind of surface of one item; the owner of the items says them, the canvas draws
 //! them in the style. It holds no colour and no size.
 
-/// Pattern: Value Object – the kind of surface: a card, or a note (a free text on the canvas).
+/// Pattern: Value Object – the kind of surface: a card, a note (a free text on the canvas), or a plain drawn box or line.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Surface {
     /// A card of the board.
@@ -11,6 +11,14 @@ pub enum Surface {
     Card,
     /// A note.
     Note,
+    /// A plain outlined box (a drawn rectangle or ellipse, for now), no text.
+    Box,
+    /// A plain line across the box of the item: from the top-left to the bottom-right corner, or, when `rising`, from the
+    /// bottom-left to the top-right corner.
+    Segment {
+        /// Whether the line runs upward to the right.
+        rising: bool,
+    },
 }
 
 /// Pattern: Value Object – the title, an optional line below it, and the surface.
@@ -39,6 +47,26 @@ impl Face {
             title: text.into(),
             body: None,
             surface: Surface::Note,
+        }
+    }
+
+    /// A plain drawn box.
+    #[must_use]
+    pub fn outline() -> Self {
+        Self {
+            title: String::new(),
+            body: None,
+            surface: Surface::Box,
+        }
+    }
+
+    /// A plain drawn line across the box of the item (`rising`: from the bottom-left to the top-right corner).
+    #[must_use]
+    pub fn segment(rising: bool) -> Self {
+        Self {
+            title: String::new(),
+            body: None,
+            surface: Surface::Segment { rising },
         }
     }
 

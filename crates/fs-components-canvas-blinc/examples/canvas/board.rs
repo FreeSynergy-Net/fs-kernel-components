@@ -1,30 +1,25 @@
-//! The canvas over a fake in-memory board: a few cards, a note and connectors, no store.
+//! The fake in-memory board of the canvas example.
 //!
-//! Pattern: Strategy (a `CanvasSource` and a `Binding`) – shows that the canvas needs nothing but the two traits; the board here
-//! says Yes to every order, as a module that owns the items would.
-//!
-//! `cargo run -p fs-components-canvas-blinc --example canvas` opens a window (tools: select, connector, note; wheel zooms,
-//! middle button pans); `... --example canvas -- --snapshot out.png` writes a picture instead (no window).
+//! Pattern: Strategy (a `CanvasSource` and a `Binding`) – the owner of the items; it says Yes to every order, as a module that
+//! owns the items would, and declares the frame kinds the sample names.
 
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::{Mutex, PoisonError};
 
 use fs_components_canvas::{
-    Binding, Canvas, CanvasCommand, CanvasLimits, Layer, Payload, Placement, Stacking, ToolName,
+    Binding, CanvasCommand, CanvasLimits, Frame, FrameKind, FrameKindDecl, FrameRule, Layer,
+    Payload, Placement, Stacking,
 };
-use fs_components_canvas_blinc::{
-    CanvasSource, CanvasWidget, Face, Options, Picture, Reading, Step, launch, snapshot,
-};
-use fs_components_core::icon_named::set_icon_theme;
-use fs_components_core::icon_theme::{IconTheme, default_base_dirs};
+use fs_components_canvas_blinc::{CanvasSource, Face, Reading};
 use fs_components_form::capability::{Done, Edge, Told};
 use fs_components_form::component::ItemKey;
-use fs_components_form::state::{Allowed, Aspect, HasState, Reason};
-use fs_components_form::view2d::{Extent, Limits, Pixel, Point, Span, View2d};
+use fs_components_form::state::Reason;
+use fs_components_form::view2d::{Point, Span};
 use fs_kernel_decision::Ruling;
 use fs_types::contract_name::CheckedName;
 use fs_types::{BasicValue, Reference};
 
-const SAMPLE: &str = include_str!("canvas.toml");
+/// The sample data (made up).
+pub const SAMPLE: &str = include_str!("canvas.toml");
 
 /// One item of the board.
 struct Entry {
@@ -34,10 +29,11 @@ struct Entry {
 }
 
 /// The owner of the items: what the module behind the canvas would be.
-struct Board {
+pub struct Board {
     entries: Mutex<Vec<Entry>>,
     edges: Mutex<Vec<Edge>>,
     next_note: Mutex<u32>,
+    kinds: Vec<FrameKindDecl>,
 }
 
 fn key_of(id: &str) -> ItemKey {
@@ -68,7 +64,7 @@ fn place_of(table: &toml::Table, layer: i32) -> Placement {
 }
 
 impl Board {
-    fn from_sample() -> Self {
+    pub fn from_sample() -> Self {
         let sample: toml::Table = SAMPLE.parse().expect("the sample is TOML");
         let rows = |name: &str| -> Vec<toml::Table> {
             sample
@@ -101,7 +97,16 @@ impl Board {
                 kind: kind.clone(),
             })
             .collect();
+        let kinds = rows("frame_kind")
+            .iter()
+            .map(|row| {
+                let rule = FrameRule::parse(text(row, "rule")).expect("a rule word in the sample");
+                let word = FrameKind::parse(text(row, "kind")).expect("a kind word in the sample");
+                FrameKindDecl::new(word, rule)
+            })
+            .collect();
         Self {
+            kinds,
             entries: Mutex::new(entries),
             edges: Mutex::new(edges),
             next_note: Mutex::new(1),
@@ -137,6 +142,37 @@ impl Board {
                 face: Face::note("A new note"),
                 place: place.on_layer(Layer::new(1)),
             });
+        Ruling::Yes(Done::Changed)
+    }
+
+    /// A new drawn shape: a plain box, or a line from the start to the end of the gesture.
+    fn add_frame(&self, frame: &Frame) -> Told {
+        let bounds = frame.bounds();
+        let (Ok(width), Ok(height)) = (
+            Span::new(bounds.width().get()),
+            Span::new(bounds.height().get()),
+        ) else {
+            return Ruling::No(Reason::no_say());
+        };
+        let place = Placement::new(bounds.min(), width, height, Layer::new(2));
+        let (dx, dy) = (
+            frame.end().x().get() - frame.start().x().get(),
+            frame.end().y().get() - frame.start().y().get(),
+        );
+        let face = match frame.rule() {
+            FrameRule::Segment => Face::segment(dx * dy < 0.0),
+            _ => Face::outline(),
+        };
+        let mut next = self
+            .next_note
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner);
+        let key = key_of(&format!("shape-{next}"));
+        *next += 1;
+        self.entries
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .push(Entry { key, face, place });
         Ruling::Yes(Done::Changed)
     }
 
@@ -176,8 +212,13 @@ impl Binding for Board {
                 Ruling::Yes(Done::Changed)
             }
             Payload::Note(place) => self.add_note(*place),
+            Payload::Frame(frame) => self.add_frame(frame),
             _ => Ruling::Yes(Done::Unchanged),
         }
+    }
+
+    fn frame_kinds(&self) -> Vec<FrameKindDecl> {
+        self.kinds.clone()
     }
 }
 
@@ -207,58 +248,4 @@ impl CanvasSource for Board {
             .find(|e| &e.key == item)
             .map_or_else(|| Face::card("?"), |e| e.face.clone())
     }
-}
-
-/// Look the icons of the toolbar up in the icon set the sample names.
-fn use_icon_theme() {
-    let sample: toml::Table = SAMPLE.parse().expect("the sample is TOML");
-    let theme = sample
-        .get("icon_theme")
-        .and_then(toml::Value::as_str)
-        .and_then(|name| IconTheme::open(&default_base_dirs(), name));
-    set_icon_theme(theme);
-}
-
-fn widget(options: &Options) -> CanvasWidget {
-    use_icon_theme();
-    let board = Arc::new(Board::from_sample());
-    let view = View2d::new(
-        Extent::new(f64::from(options.width), f64::from(options.height)).expect("a size"),
-        Limits::standard(),
-    );
-    let canvas = Arc::new(Canvas::new(view, Arc::clone(&board) as Arc<dyn Binding>));
-    // The decider of this program: the canvas is shown, usable and writable.
-    for aspect in [Aspect::Show, Aspect::Use, Aspect::Write] {
-        let _told = HasState::tell(canvas.as_ref(), aspect, Ruling::Yes(Allowed));
-    }
-    CanvasWidget::new(canvas, board, options.look())
-}
-
-fn pixel(x: f64, y: f64) -> Pixel {
-    Pixel::new(x, y).expect("finite")
-}
-
-fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let args: Vec<String> = std::env::args().collect();
-    let options = Options::default();
-    let shown = widget(&options);
-    if let Some(at) = args.iter().position(|a| a == "--snapshot") {
-        let path = args.get(at + 1).ok_or("--snapshot needs a file name")?;
-        let mut picture = Picture::new(options.width, options.height);
-        // Press "Check" and drag it a little: the card is selected and its shadow shows where it would go.
-        let (cx, cy) = (
-            f64::from(options.width) / 2.0,
-            f64::from(options.height) / 2.0,
-        );
-        picture.steps = vec![
-            Step::Tool(ToolName::parse("tool.select")?),
-            Step::Press(pixel(cx + 60.0, cy + 85.0)),
-            Step::Drag(pixel(cx + 110.0, cy + 120.0)),
-        ];
-        snapshot(&shown, &picture, std::path::Path::new(path))?;
-        println!("wrote {path}, {} selected", shown.canvas().selected().len());
-        return Ok(());
-    }
-    launch(&options, shown)?;
-    Ok(())
 }

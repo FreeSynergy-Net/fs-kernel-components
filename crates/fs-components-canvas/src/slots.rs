@@ -28,6 +28,8 @@ pub mod slot {
     pub const CONNECTOR_EDIT: &str = "connector-edit";
     /// A new note.
     pub const NOTE: &str = "note";
+    /// A new shape from a frame tool.
+    pub const CREATE: &str = "create";
     /// Open an item.
     pub const ACTIVATE: &str = "activate";
     /// The menu of a target.
@@ -36,7 +38,7 @@ pub mod slot {
     pub const VIEW: &str = "view";
 
     /// Every word above.
-    pub(crate) const ALL: [&str; 11] = [
+    pub(crate) const ALL: [&str; 12] = [
         SELECT,
         MOVE,
         RESIZE,
@@ -45,6 +47,7 @@ pub mod slot {
         CONNECT,
         CONNECTOR_EDIT,
         NOTE,
+        CREATE,
         ACTIVATE,
         MENU,
         VIEW,

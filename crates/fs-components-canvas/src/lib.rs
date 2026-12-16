@@ -2,7 +2,7 @@
 //! through `fs-components-form` -> `fs-components-styles` until the std-only theme contract is split out (card, C3).
 //!
 //! Items with a placement, links between them, a selection over items and connectors, a viewport, a projection and a
-//! backdrop (all told, never asked), and the tools (`select`, `connector`, `note`) that answer pointer events in world
+//! backdrop (all told, never asked), and the tools (`select`, `connector`, `note`, and one frame tool per kind the owner declares) that answer pointer events in world
 //! coordinates with commands naming a SLOT. The form binding maps a slot to a command; the canvas never names a board command
 //! and never draws (the Blinc adapter is slice 3b).
 //!
@@ -16,6 +16,9 @@ mod binding;
 mod canvas;
 mod chosen;
 mod command;
+mod frame;
+mod frame_decl;
+mod frame_rule;
 mod hit;
 mod items;
 mod limits;
@@ -32,10 +35,13 @@ pub use binding::{Binding, NoBinding};
 pub use canvas::{Canvas, Direction};
 pub use chosen::Chosen;
 pub use command::CanvasCommand;
+pub use frame::{Frame, frame_arg};
+pub use frame_decl::FrameKindDecl;
+pub use frame_rule::FrameRule;
 pub use hit::Hit;
 pub use items::Items;
 pub use limits::CanvasLimits;
-pub use names::{IconName, ToolName};
+pub use names::{FrameKind, IconName, ToolName};
 pub use payload::Payload;
 pub use placement::{Layer, Placement};
 pub use slots::{Slots, slot};

@@ -38,3 +38,7 @@ word_name!(
     /// An icon by its freedesktop name (`edit-select`): looked up in fs-icons, never drawn by the canvas.
     IconName
 );
+word_name!(
+    /// A kind of frame the owner declares (`rect`, `ellipse`, `line`): data of the bound module, never a list of the canvas.
+    FrameKind
+);

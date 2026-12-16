@@ -7,7 +7,7 @@ use fs_components_form::capability::Edge;
 use fs_components_form::component::ItemKey;
 use fs_components_form::view2d::{Bounds, Offset};
 
-use crate::{Placement, Stacking, Target};
+use crate::{Frame, Placement, Stacking, Target};
 
 /// Pattern: Value Object – the content of a [`crate::CanvasCommand`].
 #[derive(Clone, Debug, PartialEq)]
@@ -49,6 +49,8 @@ pub enum Payload {
     Connector(Edge),
     /// A new note here (the module creates the value and answers its key).
     Note(Placement),
+    /// A new shape drawn with a frame tool (the module creates the value and answers its key).
+    Frame(Frame),
     /// Open or offer the menu of a target.
     About(Target),
     /// Move the view by a step in world units.

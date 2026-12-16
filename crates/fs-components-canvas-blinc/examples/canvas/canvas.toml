@@ -59,3 +59,17 @@ to = "check"
 [[link]]
 from = "check"
 to = "ship"
+
+# The frame kinds this board declares (the toolbox gets one tool per kind). rule: `box` = the box from start to end,
+# `segment` = a line from the start point to the end point.
+[[frame_kind]]
+kind = "rect"
+rule = "box"
+
+[[frame_kind]]
+kind = "ellipse"
+rule = "box"
+
+[[frame_kind]]
+kind = "line"
+rule = "segment"

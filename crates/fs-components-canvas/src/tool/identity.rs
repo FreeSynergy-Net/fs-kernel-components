@@ -41,6 +41,11 @@ impl ToolIdentity {
         })
     }
 
+    /// An identity of a name and an icon name.
+    pub(super) fn of(name: ToolName, icon: IconName) -> Self {
+        Self { name, icon }
+    }
+
     /// The name.
     #[must_use]
     pub fn name(&self) -> &ToolName {
