@@ -1,0 +1,13 @@
+[package]
+name = "fs-kernel-components"
+description = "The component registry standard (std only): the checked name of a widget, a registry from widget to component package that refuses a second package for a widget, the source strategy that fills it, and the conformance kit every source must pass. No toolkit; the package type is the caller's."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = ["freesynergy"]
+
+[dependencies]
+fs-types.workspace = true
+fs-kernel-registry.workspace = true

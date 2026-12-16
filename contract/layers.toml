@@ -21,6 +21,7 @@ fs-components-replay = 0
 fs-components = 90
 fs-components-mf2 = 10
 fs-components-form = 15
+fs-kernel-components = 5
 fs-components-core = 20
 fs-components-sound = 22
 fs-kernel-components-scene = 50

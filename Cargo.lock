@@ -1971,7 +1971,9 @@ dependencies = [
  "fs-components-render",
  "fs-components-styles",
  "fs-components-words",
+ "fs-kernel-components",
  "fs-kernel-registry",
+ "fs-types",
  "image",
  "proptest",
 ]
@@ -2390,6 +2392,14 @@ source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
 checksum = "6b11384292cfeeb5f884bfd26b334843b219103821fa49cf0acfd553f35db355"
 dependencies = [
  "fs-kernel-interfaces",
+]
+
+[[package]]
+name = "fs-kernel-components"
+version = "0.9.1"
+dependencies = [
+ "fs-kernel-registry",
+ "fs-types",
 ]
 
 [[package]]

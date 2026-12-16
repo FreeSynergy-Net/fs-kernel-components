@@ -18,6 +18,9 @@ fs-components-words = { path = "../fs-components-words", version = "0.9.1" }
 fs-components-mf2 = { path = "../fs-components-mf2", version = "0.9.1" }
 fs-components-form = { path = "../fs-components-form", version = "0.9.1" }
 fs-kernel-registry.workspace = true
+# The std-only half of the component registry (widget name, registry, source, kit); this crate adds the Blinc package.
+fs-kernel-components = { path = "../fs-kernel-components", version = "0.9.1", registry = "freesynergy" }
+fs-types.workspace = true
 # `PlaceSpec`, `FormRef` for the flat family (CV-3b); neutral.
 fs-components-catalog = { path = "../fs-components-catalog", version = "0.9.1" }
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp"] }

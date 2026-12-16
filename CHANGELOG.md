@@ -2,6 +2,11 @@
 
 Version = tag.
 
+## Unreleased
+
+- **fs-kernel-components (new, std only, publishable) and fs-components-core: the component registry, traits and kit (R1 r2 part 1, additive).** New crate `fs-kernel-components` (std, `fs-types`, `fs-kernel-registry` only): `WidgetName` (a checked name, the rule of `KindName`, case counts), `Component` (the one question: which widget), `ComponentRegistry<P>` over the caller's package type (`package_of`, `widgets`, `packages`; filled ONLY through a `ComponentSource<P>`; a second package for the same widget is refused with `ComponentRefused::Taken`, a source is taken whole or not at all, an unknown widget is `None`), `ComponentSource<P>` (Strategy) and the kit `check_component_registry`. `fs-components-core::components` adds `ComponentPackage` (Abstract Factory: `Component` plus `view()`), the alias `ComponentRegistry` over `Arc<dyn ComponentPackage>`, `PackageSource` and `LinkedComponents`, and re-exports the std-only half. Layer 5 in `contract/layers.toml`.
+- Auf Deutsch: die Komponenten-Registry (Widget-Name, Registry, Quelle, Pruefsatz) in einer neuen std-only Kiste. Mit KI-Hilfe geschrieben, Claude Sonnet 5.5.
+
 ## 0.9.1
 
 - Working version, only lightly tested, may change.
