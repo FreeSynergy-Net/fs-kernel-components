@@ -1,4 +1,10 @@
-# The default limits of a column, in logical pixels: the least a person can make a column and the most (changeable data, never code).
+# The default limits of a column, in logical pixels (changeable data, never code): the least a person can make a column, the most, and
+# the width of a column that nobody sized.
 [width]
 least = 48
 most = 4000
+fallback = 140
+
+# The words a row-table shows when the layout of the person could not be read (a text key `row-table.layout-not-read` of the host wins).
+[texts]
+layout_not_read = "The saved column layout could not be read; the default columns are shown."
