@@ -188,14 +188,14 @@ pub fn check_store(store: &dyn ColumnStore, a: &ViewName, b: &ViewName) -> Vec<R
         StoredLayout::from_text("order=a,b"),
         StoredLayout::from_text("order=b,a"),
     );
-    r.holds("store-unknown-view-has-nothing", store.load(a).is_none());
+    r.holds("store-unknown-view-has-nothing", store.load(a) == Ok(None));
     r.holds(
         "store-save-answers",
         store.save(a, &one).is_ok() && store.save(b, &two).is_ok(),
     );
     r.holds(
         "store-round-trip",
-        store.load(a) == Some(one) && store.load(b) == Some(two),
+        store.load(a) == Ok(Some(one)) && store.load(b) == Ok(Some(two)),
     );
     r.0
 }
@@ -229,10 +229,7 @@ pub fn check_row_table(handle: &dyn RowTableView, store: &dyn ColumnStore) -> Ve
     let told = handle.columns().resize(&shown[1], width(333));
     r.holds(
         "choice-is-kept",
-        told.is_ok()
-            && store
-                .load(&view)
-                .is_some_and(|s| s == handle.columns().layout().to_stored()),
+        told.is_ok() && store.load(&view) == Ok(Some(handle.columns().layout().to_stored())),
     );
     r.0
 }
