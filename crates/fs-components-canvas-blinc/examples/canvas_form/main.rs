@@ -17,10 +17,8 @@ use fs_components_core::form_view::{DrawCtx, PlaceInfo};
 use fs_components_core::icon_named::set_icon_theme;
 use fs_components_core::icon_theme::{IconTheme, default_base_dirs};
 use fs_components_form::form_write::FormWrite;
-use fs_components_form::state::{Allowed, Aspect, HasState};
 use fs_components_form::view2d::Pixel;
 use fs_components_words::Locale;
-use fs_kernel_decision::Ruling;
 use fs_types::contract_name::CheckedName;
 
 use module::{Module, SAMPLE};
@@ -61,10 +59,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     #[allow(clippy::cast_possible_truncation)] // window sizes are far below 2^23
     let _first = view.mounted.build(width as f32, height as f32);
     let widget = view.painter.widget().ok_or("nothing was drawn")?;
-    // The decider of this program: the canvas is shown, usable and writable; the module's write port locks what it does not do.
-    for aspect in [Aspect::Show, Aspect::Use, Aspect::Write] {
-        let _told = HasState::tell(widget.canvas().as_ref(), aspect, Ruling::Yes(Allowed));
-    }
     let (cx, cy) = (
         f64::from(options.width) / 2.0,
         f64::from(options.height) / 2.0,

@@ -23,6 +23,7 @@ use fs_types::value_kind::ValueKindName;
 
 use super::kept::KeptPainter;
 use super::mounted::MountedView;
+use super::permits::Permits;
 use super::sender::WriteSender;
 use super::start::Start;
 
@@ -60,10 +61,12 @@ impl View {
     pub fn assemble(&self, input: FormInput, ctx: DrawCtx) -> Assembled {
         let painter = Arc::new(KeptPainter::default());
         let held = Arc::new(OnceLock::new());
+        let permits = Arc::new(Permits::new(ctx.write.clone(), &Start::standard()));
         let sender = Arc::new(WriteSender::new(
             ctx.write.clone(),
             ctx.reread.clone(),
             held.clone(),
+            permits.clone(),
         ));
         let binding = binding(sender, painter.clone() as Arc<dyn CanvasPainter>);
         let flat = FlatCtx {
@@ -73,10 +76,14 @@ impl View {
         // a form the binding refuses (it lacks what the canvas needs) leaves the view empty: nothing is drawn
         let mounted: Option<Arc<dyn MountedForm>> = binding.mount(input, flat).ok().map(Arc::from);
         if let Some(canvas) = &mounted {
+            permits.tell(canvas.as_ref());
             let _ = held.set(canvas.clone());
         }
         Assembled {
-            mounted: Box::new(MountedView { canvas: mounted }),
+            mounted: Box::new(MountedView {
+                canvas: mounted,
+                permits,
+            }),
             painter,
         }
     }

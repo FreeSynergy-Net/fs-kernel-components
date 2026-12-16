@@ -29,6 +29,8 @@ pub enum Host {
     Refuses(&'static str),
     /// The gesture is locked (no right) with this code.
     Locks(&'static str),
+    /// Only this gesture may fire; every other is locked (`unbound`).
+    Only(&'static str),
 }
 
 /// The fake host: records the calls, answers as told, and keeps the form the next `reread` gives.
@@ -66,9 +68,12 @@ impl FormWrite for FakeHost {
         Err(WriteRefused::new("unsupported"))
     }
 
-    fn may_fire(&self, _gesture: Gesture<'_>, _record: Option<&str>) -> Result<(), WriteRefused> {
+    fn may_fire(&self, gesture: Gesture<'_>, _record: Option<&str>) -> Result<(), WriteRefused> {
         match self.answer {
             Host::Locks(code) => Err(WriteRefused::new(code)),
+            Host::Only(slot) if slot != gesture.trigger => {
+                Err(WriteRefused::unbound(gesture.trigger))
+            }
             _ => Ok(()),
         }
     }

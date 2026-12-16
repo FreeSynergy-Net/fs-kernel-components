@@ -13,7 +13,7 @@ use fs_components_canvas_blinc::form_view::{View, WIDGET};
 use fs_components_core::form_view::FormView;
 use fs_components_form::form_read::FormRow;
 use fs_components_form::form_view::DrawCtx;
-use fs_components_form::state::{Allowed, Aspect, HasState};
+use fs_components_form::state::HasState;
 use fs_components_form::view2d::Offset;
 use fs_kernel_decision::{Ruling, Why};
 use fs_types::contract_name::CheckedName;
@@ -33,12 +33,6 @@ fn draw(canvas: &fs_components_canvas::Canvas, name: &str) -> CanvasCommand {
     let mut up = go(Phase::Up, 60.0, 190.0);
     assert_eq!(up.len(), 1);
     up.remove(0)
-}
-
-fn allow(canvas: &fs_components_canvas::Canvas) {
-    for aspect in [Aspect::Show, Aspect::Use, Aspect::Write] {
-        let _told = HasState::tell(canvas, aspect, Ruling::Yes(Allowed));
-    }
 }
 
 #[test]
@@ -80,7 +74,6 @@ fn a_frame_gesture_fires_create_at_the_host_with_the_six_arguments_and_reads_the
     ));
     *host.next_form.lock().unwrap() = next;
     let (_view, canvas) = mounted(&host, form(true));
-    allow(&canvas);
     let command = draw(&canvas, "tool.frame.ellipse");
     assert!(matches!(canvas.order(&command), Ruling::Yes(_)));
     let calls = host.calls();
@@ -108,7 +101,6 @@ fn a_frame_gesture_fires_create_at_the_host_with_the_six_arguments_and_reads_the
 fn a_write_the_module_refuses_leaves_the_canvas_unchanged_and_says_why() {
     let host = FakeHost::new(Host::Refuses("name-taken"));
     let (_view, canvas) = mounted(&host, form(true));
-    allow(&canvas);
     let command = draw(&canvas, "tool.frame.rect");
     let Ruling::No(reason) = canvas.order(&command) else {
         panic!("the module refused");
@@ -120,14 +112,15 @@ fn a_write_the_module_refuses_leaves_the_canvas_unchanged_and_says_why() {
 
 #[test]
 fn a_gesture_the_host_locks_is_no_and_nothing_is_fired() {
-    let host = FakeHost::new(Host::Locks("no-right"));
+    // the host allows moving only: the canvas is usable and writable, but `create` is locked
+    let host = FakeHost::new(Host::Only("move"));
     let (_view, canvas) = mounted(&host, form(true));
-    allow(&canvas);
     let command = draw(&canvas, "tool.frame.rect");
     let Ruling::No(reason) = canvas.order(&command) else {
         panic!("the host locked it");
     };
-    assert_eq!(reason.code().to_string(), "no-right");
+    let unbound = fs_components_core::form_write::WriteRefused::unbound("create").code;
+    assert_eq!(reason.code().to_string(), unbound);
     assert!(host.calls().is_empty(), "a locked control sends nothing");
 }
 
@@ -135,7 +128,6 @@ fn a_gesture_the_host_locks_is_no_and_nothing_is_fired() {
 fn a_move_names_the_item_as_the_record_and_carries_the_whole_frame() {
     let host = FakeHost::new(Host::Allows);
     let (_view, canvas) = mounted(&host, form(true));
-    allow(&canvas);
     let key = canvas.items().all()[0].0.clone();
     let command = Slots::standard()
         .command(
@@ -190,4 +182,33 @@ fn a_form_that_does_not_fit_leaves_an_empty_view_that_draws_and_refreshes_withou
     view.mounted.refresh(form(true));
     assert!(view.painter.widget().is_none(), "nothing was drawn");
     let _ = Arc::clone(&host);
+}
+
+#[test]
+fn a_host_that_allows_nothing_makes_the_canvas_read_only() {
+    let host = FakeHost::new(Host::Locks("no-right"));
+    let (_view, canvas) = mounted(&host, form(true));
+    let go = |phase, x, y| canvas.pointer(phase, Button::Primary, at(x, y));
+    assert_eq!(
+        go(Phase::Down, 50.0, 40.0),
+        Vec::new(),
+        "not usable: nothing answers"
+    );
+    assert!(matches!(canvas.states().writable(), Ruling::No(_)));
+    assert_eq!(host.calls().len(), 0);
+}
+
+#[test]
+fn a_host_that_allows_create_lets_the_frame_tool_work_and_is_told_again_after_a_reread() {
+    let host = FakeHost::new(Host::Only("create"));
+    let (view, canvas) = mounted(&host, form(true));
+    assert!(matches!(canvas.states().writable(), Ruling::Yes(_)));
+    let command = draw(&canvas, "tool.frame.rect");
+    assert!(matches!(canvas.order(&command), Ruling::Yes(_)));
+    assert_eq!(host.calls().len(), 1);
+    view.mounted.refresh(form(true));
+    assert!(
+        matches!(canvas.states().writable(), Ruling::Yes(_)),
+        "told again"
+    );
 }
