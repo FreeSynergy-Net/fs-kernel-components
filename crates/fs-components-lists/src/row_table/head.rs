@@ -88,7 +88,7 @@ pub fn sorted_text(state: SortState) -> Option<TextId> {
 
 /// The name of the text that says a sorted state in words; none for an unsorted column (no sentence).
 #[deprecated(
-    since = "0.10.1",
+    since = "0.11.0",
     note = "a bare name string; use `sorted_text`, which hands out a `TextId`"
 )]
 #[must_use]

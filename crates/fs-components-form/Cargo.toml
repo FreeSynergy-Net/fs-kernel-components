@@ -13,16 +13,16 @@ publish = false
 fs-types.workspace = true
 # `TargetType`, the type a reference field points to (`FieldInfo::target`).
 fs-interfaces = { version = "0.7.0", registry = "freesynergy" }
-fs-components-styles = { path = "../fs-components-styles", version = "0.10.0" }
-fs-components-words = { path = "../fs-components-words", version = "0.10.0" }
-fs-components-mf2 = { path = "../fs-components-mf2", version = "0.10.0" }
+fs-components-styles = { path = "../fs-components-styles", version = "0.11.0" }
+fs-components-words = { path = "../fs-components-words", version = "0.11.0" }
+fs-components-mf2 = { path = "../fs-components-mf2", version = "0.11.0" }
 # The component interfaces (CV-3): the decision standard (a state is told as a `Ruling`) and the one `TextKey`. All neutral, no toolkit.
-fs-components-commands = { path = "../fs-components-commands", version = "0.10.0" }
+fs-components-commands = { path = "../fs-components-commands", version = "0.11.0" }
 fs-kernel-decision.workspace = true
 # `Keyed`, the key trait every problem kind has (the `no-say` kind of `Reason::no_say`).
 fs-kernel-registry.workspace = true
 # The trigger words are the contract file `contract/triggers.toml` (`trigger::all`).
-fs-components-contract = { path = "../../contract", version = "0.10.0", registry = "freesynergy" }
+fs-components-contract = { path = "../../contract", version = "0.11.0", registry = "freesynergy" }
 # The default limits of a 2D view are data (`data/viewport.toml`).
 toml = "0.8"
 
