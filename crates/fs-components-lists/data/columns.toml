@@ -1,0 +1,4 @@
+# The default limits of a column, in logical pixels: the least a person can make a column and the most (changeable data, never code).
+[width]
+least = 48
+most = 4000

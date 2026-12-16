@@ -23,6 +23,8 @@ fs-components-catalog = { path = "../fs-components-catalog", version = "0.9.1" }
 fs-components-commands = { path = "../fs-components-commands", version = "0.9.1" }
 fs-components-form = { path = "../fs-components-form", version = "0.9.1" }
 fs-types.workspace = true
+# The default limits of a column are data (`data/columns.toml`).
+toml = "0.8"
 fs-kernel-decision.workspace = true
 fs-kernel-registry.workspace = true
 
