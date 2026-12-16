@@ -34,6 +34,8 @@ pub mod trigger {
     pub const NOTE: &str = "note";
     /// Change the view (pan, zoom, fit).
     pub const VIEW: &str = "view";
+    /// Sort by a column (a press on a head: the column and the state of the cycle `none`, `ascending`, `descending`); the source sorts.
+    pub const SORT: &str = "sort";
 
     /// The five trigger words of the old list (the full list is `all()`).
     #[deprecated(
@@ -66,4 +68,6 @@ pub mod arg {
     pub const BEFORE: &str = "before";
     /// The changed value as a whole (a changed part goes by the name of the part).
     pub const VALUE: &str = "value";
+    /// The sort state a column goes to (`none`, `ascending`, `descending`).
+    pub const STATE: &str = "state";
 }

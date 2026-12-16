@@ -22,10 +22,11 @@ fn embedded_triggers_parse() {
         "connector-edit",
         "note",
         "view",
+        "sort",
     ] {
         assert!(words.contains(w), "{w}");
     }
-    assert_eq!(words.len(), 14);
+    assert_eq!(words.len(), 15);
 }
 
 #[test]
