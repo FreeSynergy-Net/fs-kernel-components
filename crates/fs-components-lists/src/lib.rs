@@ -18,6 +18,7 @@ pub(crate) mod fit;
 #[cfg(test)]
 mod fit_tests;
 pub mod grid;
+pub mod grid_table;
 pub mod list;
 pub mod list_view;
 pub mod listbox;
