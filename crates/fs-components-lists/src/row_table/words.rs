@@ -31,7 +31,9 @@ pub fn say(ctx: &DrawCtx, key: &str) -> String {
 #[must_use]
 pub fn head_label(ctx: &DrawCtx, title: &str, state: SortState) -> Option<String> {
     let direction = say(ctx, sorted_text(state)?.as_str());
-    let args = Args::new().text("title", title).text("direction", direction);
+    let args = Args::new()
+        .text("title", title)
+        .text("direction", direction);
     let said = Mf2Texts::new(TEXTS, &ctx.locale).say(&TextId::new("row-table.head-sorted"), &args);
     Some(said.text().to_owned())
 }
