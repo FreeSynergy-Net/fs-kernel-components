@@ -9,7 +9,9 @@ use fs_components_form::capability::Done;
 use fs_components_form::sorting::ColumnKey;
 use fs_components_form::view_choice::ViewName;
 
-use super::{ColumnDefaults, ColumnLayout, ColumnStore, LayoutProblem, Place, WidthLimits};
+use super::{
+    ColumnDefaults, ColumnLayout, ColumnStore, LayoutProblem, Place, StoreProblem, WidthLimits,
+};
 use crate::table::kind::ColumnWidth;
 
 /// Pattern: State + Observer – the person's choice of columns for ONE view, kept in a store.
@@ -17,6 +19,8 @@ pub struct LayoutKeeper {
     view: ViewName,
     layout: Mutex<ColumnLayout>,
     store: Arc<dyn ColumnStore>,
+    /// What could not be read at `open`, until it was said once.
+    not_read: Mutex<Option<StoreProblem>>,
 }
 
 impl LayoutKeeper {
@@ -29,15 +33,25 @@ impl LayoutKeeper {
         store: Arc<dyn ColumnStore>,
     ) -> Self {
         let fresh = ColumnLayout::new(defaults, limits);
-        let layout = store.load(&view).map_or_else(
-            || fresh.clone(),
-            |stored| fresh.clone().with_stored(&stored),
-        );
+        let (layout, not_read) = match store.load(&view) {
+            Ok(Some(stored)) => (fresh.with_stored(&stored), None),
+            Ok(None) => (fresh, None),
+            Err(problem) => (fresh, Some(problem)),
+        };
         Self {
             view,
             layout: Mutex::new(layout),
             store,
+            not_read: Mutex::new(not_read),
         }
+    }
+
+    /// Why the person's layout could not be read, ONCE (the view says it then; the default layout is shown meanwhile). Later: `None`.
+    pub fn take_not_read(&self) -> Option<StoreProblem> {
+        self.not_read
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .take()
     }
 
     /// The view this keeper is for.

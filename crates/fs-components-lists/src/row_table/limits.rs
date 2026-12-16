@@ -10,6 +10,7 @@ use crate::table::kind::ColumnWidth;
 pub struct WidthLimits {
     least: ColumnWidth,
     most: ColumnWidth,
+    fallback: ColumnWidth,
 }
 
 impl WidthLimits {
@@ -17,11 +18,20 @@ impl WidthLimits {
     ///
     /// # Errors
     /// [`LayoutProblem::BadLimits`] if `least` is above `most`.
-    pub fn new(least: ColumnWidth, most: ColumnWidth) -> Result<Self, LayoutProblem> {
+    pub fn new(
+        least: ColumnWidth,
+        most: ColumnWidth,
+        fallback: ColumnWidth,
+    ) -> Result<Self, LayoutProblem> {
         if least.pixels() > most.pixels() {
             return Err(LayoutProblem::BadLimits);
         }
-        Ok(Self { least, most })
+        let held = fallback.pixels().clamp(least.pixels(), most.pixels());
+        Ok(Self {
+            least,
+            most,
+            fallback: ColumnWidth::of(held).unwrap_or(least),
+        })
     }
 
     /// The limits of the shipped data file.
@@ -50,13 +60,19 @@ impl WidthLimits {
                 .and_then(ColumnWidth::of)
                 .ok_or_else(|| LayoutProblem::BadData(format!("width.{name}")))
         };
-        Self::new(width("least")?, width("most")?)
+        Self::new(width("least")?, width("most")?, width("fallback")?)
     }
 
     /// The least width.
     #[must_use]
     pub fn least(&self) -> ColumnWidth {
         self.least
+    }
+
+    /// The width of a column nobody sized.
+    #[must_use]
+    pub fn fallback(&self) -> ColumnWidth {
+        self.fallback
     }
 
     /// The most width.
