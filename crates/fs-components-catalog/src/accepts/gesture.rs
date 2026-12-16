@@ -4,7 +4,7 @@
 //! `contract/triggers.toml`, which `fs-components-form` (`trigger::all`) reads too (a test of each crate pins it).
 
 use super::slot::{Slot, SlotKind};
-use fs_components_contract::trigger_words;
+use fs_components_contract::{TriggerWord, trigger_words};
 
 /// The five trigger words of the old list (the full list is `trigger_words()`).
 #[deprecated(
@@ -18,9 +18,10 @@ pub const TRIGGERS: [&str; 5] = ["activate", "menu", "drop", "quick-add", "creat
 #[must_use]
 pub fn is_gesture_slot(name: &str, parts: &[&str]) -> bool {
     let words = trigger_words();
-    words.contains(name)
+    // the outer edge: the slot name is text, a trigger word is made of it once
+    TriggerWord::parse(name).is_ok_and(|word| words.contains(&word))
         || words.iter().any(|word| {
-            name.strip_suffix(word)
+            name.strip_suffix(word.as_str())
                 .and_then(|rest| rest.strip_suffix('-'))
                 .is_some_and(|part| parts.contains(&part))
         })

@@ -6,6 +6,8 @@
 use std::fmt;
 use std::sync::OnceLock;
 
+use crate::trigger_word::TriggerWord;
+
 /// The text of `contract/triggers.toml`.
 pub const TRIGGERS_FILE: &str = include_str!("../triggers.toml");
 
@@ -38,7 +40,7 @@ impl std::error::Error for TriggerFileError {}
 
 /// The trigger words, each once, in file order.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct TriggerWords(Vec<String>);
+pub struct TriggerWords(Vec<TriggerWord>);
 
 impl TriggerWords {
     /// Read the words from the text of a trigger file.
@@ -54,33 +56,28 @@ impl TriggerWords {
             .and_then(|t| t.get("words"))
             .and_then(toml::Value::as_array)
             .ok_or(TriggerFileError::NoWords)?;
-        let mut words: Vec<String> = Vec::with_capacity(list.len());
+        let mut words: Vec<TriggerWord> = Vec::with_capacity(list.len());
         for item in list {
-            let word = item.as_str().ok_or(TriggerFileError::NoWords)?;
-            let kebab = !word.is_empty()
-                && !word.starts_with('-')
-                && !word.ends_with('-')
-                && word.chars().all(|c| c.is_ascii_lowercase() || c == '-');
-            if !kebab {
-                return Err(TriggerFileError::BadWord(word.to_owned()));
+            let text = item.as_str().ok_or(TriggerFileError::NoWords)?;
+            let word = TriggerWord::parse(text)
+                .map_err(|_| TriggerFileError::BadWord(text.to_owned()))?;
+            if words.contains(&word) {
+                return Err(TriggerFileError::Twice(text.to_owned()));
             }
-            if words.iter().any(|w| w == word) {
-                return Err(TriggerFileError::Twice(word.to_owned()));
-            }
-            words.push(word.to_owned());
+            words.push(word);
         }
         Ok(Self(words))
     }
 
     /// The words in file order.
-    pub fn iter(&self) -> impl Iterator<Item = &str> {
-        self.0.iter().map(String::as_str)
+    pub fn iter(&self) -> impl Iterator<Item = &TriggerWord> {
+        self.0.iter()
     }
 
     /// Whether `word` is a trigger word.
     #[must_use]
-    pub fn contains(&self, word: &str) -> bool {
-        self.0.iter().any(|w| w == word)
+    pub fn contains(&self, word: &TriggerWord) -> bool {
+        self.0.contains(word)
     }
 
     /// How many words there are.

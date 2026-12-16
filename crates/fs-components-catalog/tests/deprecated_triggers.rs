@@ -4,13 +4,13 @@
 
 #![allow(deprecated)]
 
-use fs_components_catalog::{TRIGGERS, trigger_words};
+use fs_components_catalog::{TRIGGERS, TriggerWord, trigger_words};
 
 #[test]
 fn the_old_five_are_in_the_data_file() {
     let five: [&str; 5] = TRIGGERS;
     assert_eq!(five.len(), 5);
-    let new: Vec<&str> = trigger_words().iter().collect();
+    let new: Vec<&str> = trigger_words().iter().map(TriggerWord::as_str).collect();
     for word in TRIGGERS {
         assert!(
             new.contains(&word),

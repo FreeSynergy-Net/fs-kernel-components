@@ -5,7 +5,8 @@
 mod support;
 
 use fs_components_catalog::{
-    AcceptsCode, BlockCatalog, SlotKind, TriggerWords, is_gesture_slot, read_blocks, trigger_words,
+    AcceptsCode, BlockCatalog, SlotKind, TriggerWord, TriggerWords, is_gesture_slot, read_blocks,
+    trigger_words,
 };
 use support::util::*;
 
@@ -58,7 +59,7 @@ fn the_word_list_is_the_data_file() {
         "move-many",
         "view",
     ] {
-        assert!(data.contains(w), "{w}");
+        assert!(data.contains(&TriggerWord::parse(w).unwrap()), "{w}");
     }
 }
 
@@ -70,7 +71,7 @@ fn every_command_slot_of_the_real_contract_is_a_trigger_word() {
         for slot in block.accepts.iter().filter(|s| s.kind == SlotKind::Command) {
             seen += 1;
             assert!(
-                trigger_words().contains(&slot.name),
+                TriggerWord::parse(&slot.name).is_ok_and(|w| trigger_words().contains(&w)),
                 "{}.{}",
                 block.name,
                 slot.name

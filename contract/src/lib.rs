@@ -9,8 +9,10 @@
 
 #![forbid(unsafe_code)]
 
+mod trigger_word;
 mod triggers;
 
+pub use trigger_word::{TriggerWord, TriggerWordError};
 pub use triggers::{TRIGGERS_FILE, TriggerFileError, TriggerWords, trigger_words};
 
 /// The text of `contract/contract.toml`.
