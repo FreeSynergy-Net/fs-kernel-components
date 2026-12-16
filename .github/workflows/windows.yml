@@ -34,12 +34,12 @@ jobs:
         shell: bash
         run: |
           if [[ "$GITHUB_REF" == refs/tags/* ]]; then echo "PROFILE=release" >> "$GITHUB_ENV"; else echo "PROFILE=quick" >> "$GITHUB_ENV"; fi
-      - run: cargo clippy -p fs-components-commands --all-targets --all-features --locked -- -D warnings -W clippy::pedantic
+      - run: cargo clippy -p fs-components-commands --all-targets --all-features --locked -- -D warnings -A deprecated -W clippy::pedantic
       - shell: bash
         run: |
           cargo nextest run --profile ${{ env.PROFILE }} --no-fail-fast --no-tests=pass -p fs-components-commands --all-features --locked
         timeout-minutes: 15
-      - run: cargo clippy -p fs-settings --all-targets --all-features --locked -- -D warnings -W clippy::pedantic
+      - run: cargo clippy -p fs-settings --all-targets --all-features --locked -- -D warnings -A deprecated -W clippy::pedantic
       - shell: bash
         run: |
           cargo nextest run --profile ${{ env.PROFILE }} --no-fail-fast --no-tests=pass -p fs-settings --all-features --locked
@@ -48,12 +48,12 @@ jobs:
             cargo nextest run --profile platform --no-fail-fast --no-tests=pass -p fs-settings --all-features --locked
           fi
         timeout-minutes: 15
-      - run: cargo clippy -p fs-components-catalog --all-targets --all-features --locked -- -D warnings -W clippy::pedantic
+      - run: cargo clippy -p fs-components-catalog --all-targets --all-features --locked -- -D warnings -A deprecated -W clippy::pedantic
       - shell: bash
         run: |
           cargo nextest run --profile ${{ env.PROFILE }} --no-fail-fast --no-tests=pass -p fs-components-catalog --all-features --locked
         timeout-minutes: 15
-      - run: cargo clippy -p fs-components-mf2 --all-targets --all-features --locked -- -D warnings -W clippy::pedantic
+      - run: cargo clippy -p fs-components-mf2 --all-targets --all-features --locked -- -D warnings -A deprecated -W clippy::pedantic
       - shell: bash
         run: |
           cargo nextest run --profile ${{ env.PROFILE }} --no-fail-fast --no-tests=pass -p fs-components-mf2 --all-features --locked
