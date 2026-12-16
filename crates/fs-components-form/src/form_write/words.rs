@@ -5,6 +5,7 @@
 /// The trigger words: the names of the command slots (`kind = "command"`) of the blocks, one list for the contract and the host.
 pub mod trigger {
     use fs_components_contract::{TriggerWords, trigger_words};
+    use std::sync::LazyLock;
 
     /// A click without a carry, Enter or Space.
     pub const ACTIVATE: &str = "activate";
@@ -34,6 +35,13 @@ pub mod trigger {
     pub const NOTE: &str = "note";
     /// Change the view (pan, zoom, fit).
     pub const VIEW: &str = "view";
+
+    /// Every trigger word, as the old list.
+    #[deprecated(
+        since = "0.9.0",
+        note = "the words are data: use `trigger::all()` (contract/triggers.toml); this adapter is the wide list, not the old five"
+    )]
+    pub static ALL: LazyLock<Vec<&'static str>> = LazyLock::new(|| all().iter().collect());
 
     /// Every trigger word, each once, in kebab case: the data file `contract/triggers.toml`, read once. The constants above name
     /// words of it; a test holds each of them in the file.

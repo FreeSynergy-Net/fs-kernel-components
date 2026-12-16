@@ -5,6 +5,15 @@
 
 use super::slot::{Slot, SlotKind};
 use fs_components_contract::trigger_words;
+use std::sync::LazyLock;
+
+/// The trigger words as the old list.
+#[deprecated(
+    since = "0.9.0",
+    note = "the words are data: use `fs_components_catalog::trigger_words()` (contract/triggers.toml); this adapter is the wide list, not the old five"
+)]
+pub static TRIGGERS: LazyLock<Vec<&'static str>> =
+    LazyLock::new(|| trigger_words().iter().collect());
 
 /// Whether `name` is a gesture slot of a block with these `parts`: a trigger word, or `<part>-<trigger word>` for a gesture at a
 /// part that is no record of the block (for example a later `column-menu`).
