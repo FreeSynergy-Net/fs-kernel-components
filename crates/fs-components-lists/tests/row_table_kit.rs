@@ -208,7 +208,6 @@ fn every_text_of_the_row_table_has_both_languages_and_the_codes_have_texts() {
         "row-table.always-shown",
         "row-table.sorted-ascending",
         "row-table.sorted-descending",
-        "row-table.head-sorted",
         "state.refused.sorted-by-column",
     ];
     for locale in [Locale::english(), Locale::parse("de").expect("de")] {
@@ -242,4 +241,17 @@ fn the_direction_is_said_in_words_in_both_languages_and_an_unsorted_head_says_no
     assert_eq!(texts("de").plain(asc.as_str()), "aufsteigend sortiert");
     assert_eq!(texts("de").plain(desc.as_str()), "absteigend sortiert");
     assert_eq!(sorted_text(SortState::Unsorted), None);
+}
+
+/// The aria label of a sorted head is ONE message with arguments (title, direction): it must fill in both languages.
+#[test]
+fn the_head_label_message_fills_its_arguments_in_both_languages() {
+    use fs_components_mf2::Mf2Texts;
+    use fs_components_words::{Args, Locale, TextId, Words};
+    for locale in [Locale::english(), Locale::parse("de").expect("de")] {
+        let args = Args::new().text("title", "Name").text("direction", "X");
+        let said = Mf2Texts::new(fs_components_lists::row_table::words::TEXTS, &locale)
+            .say(&TextId::new("row-table.head-sorted"), &args);
+        assert_eq!(said.text(), "Name, X", "{locale:?}");
+    }
 }
