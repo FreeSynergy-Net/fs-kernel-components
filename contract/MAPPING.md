@@ -4,7 +4,7 @@ Generated from `contract/mapping/*.toml` by `contract/render`. Do not edit. Stat
 
 | Origin | mapped | provisional | remove |
 |---|---|---|---|
-| here | 621 | 373 | 65 |
+| here | 626 | 373 | 65 |
 | coming | 0 | 0 | 0 |
 | external | 0 | 45 | 45 |
 
@@ -747,6 +747,11 @@ Test-only names (outside the contract): 58. Exceptions: 29.
 | `fs-progress-unknown` | `progressbar:busy` | general | mapped |
 | `fs-progress-done` | `progressbar:complete` | general | mapped |
 | `fs-range` | `range.root` | general | mapped |
+| `fs-row-table-edge` | `row-table.edge` | general | mapped |
+| `fs-row-table-head-cell` | `row-table.head-cell` | general | mapped |
+| `fs-row-table-head-cell-sortable` | `row-table.head-cell` | general | mapped |
+| `fs-row-table` | `row-table.root` | general | mapped |
+| `fs-row-table-head-cell-sorted` | `row-table:sorted` | general | mapped |
 | `fs-rd-hit-path` | `search-hit.path` | general | mapped |
 | `fs-rd-hit` | `search-hit.root` | general | mapped |
 | `cn-combobox-search` | `searchbox.input` | general | provisional |
