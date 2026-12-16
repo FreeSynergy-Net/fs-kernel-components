@@ -21,6 +21,8 @@ pub struct DrawLook {
     ghost_width: f32,
     grid_width: f32,
     grid_opacity: f32,
+    anchor: f32,
+    anchor_active: f32,
 }
 
 /// A number of the file as the `f32` of the toolkit.
@@ -68,6 +70,8 @@ impl DrawLook {
             ghost_width: get("ghost", "width")?,
             grid_width: get("backdrop", "width")?,
             grid_opacity: share("backdrop", "opacity")?,
+            anchor: get("anchor", "handle")?,
+            anchor_active: get("anchor", "active")?,
         })
     }
 
@@ -112,6 +116,11 @@ impl DrawLook {
     /// Width of the line of a shadow, a band and a connector being drawn.
     pub(crate) fn ghost_width(&self) -> f32 {
         self.ghost_width
+    }
+
+    /// Side of an anchor handle, and of the one a drop would use.
+    pub(crate) fn anchor(&self) -> (f32, f32) {
+        (self.anchor, self.anchor_active)
     }
 
     /// Width and strength of the grid.

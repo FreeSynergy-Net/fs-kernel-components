@@ -17,7 +17,10 @@ use fs_components_form::view2d::View2d;
 
 use crate::lock::lock;
 use crate::tool::{Overlay, Toolbox};
-use crate::{Binding, CanvasLimits, Chosen, Items, Placement, Slots, Target};
+use crate::{
+    AnchorRules, Anchored, Binding, CanvasLimits, Chosen, Course, EdgeRoute, EdgeStyles, Ends,
+    FitRules, Items, Placement, Slots, StackOrder, Stacked, Target,
+};
 
 /// Pattern: State object – a canvas of items with free positions.
 pub struct Canvas {
@@ -32,6 +35,12 @@ pub struct Canvas {
     pub(super) slots: Slots,
     pub(super) limits: CanvasLimits,
     pub(super) binding: Arc<dyn Binding>,
+    pub(super) stack: StackOrder,
+    pub(super) styles: EdgeStyles,
+    pub(super) route: Mutex<Arc<dyn EdgeRoute>>,
+    pub(super) anchors: AnchorRules,
+    pub(super) anchored: Anchored,
+    pub(super) fit: FitRules,
 }
 
 impl Canvas {
@@ -39,6 +48,7 @@ impl Canvas {
     /// `binding`.
     #[must_use]
     pub fn new(view: View2d, binding: Arc<dyn Binding>) -> Self {
+        let styles = EdgeStyles::standard();
         Self {
             items: Items::new(),
             edges: Edges::new(),
@@ -51,7 +61,84 @@ impl Canvas {
             slots: Slots::standard(),
             limits: CanvasLimits::standard(),
             binding,
+            stack: StackOrder::standard(),
+            route: Mutex::new(styles.default_route()),
+            styles,
+            anchors: AnchorRules::standard(),
+            anchored: Anchored::default(),
+            fit: FitRules::standard(),
         }
+    }
+
+    /// The same canvas drawing its connectors by `route` (the default style is the data's choice).
+    #[must_use]
+    pub fn with_edge_route(self, route: Arc<dyn EdgeRoute>) -> Self {
+        *lock(&self.route) = route;
+        self
+    }
+
+    /// The same canvas with another draw order.
+    #[must_use]
+    pub fn with_stack_order(mut self, stack: StackOrder) -> Self {
+        self.stack = stack;
+        self
+    }
+
+    /// The draw order, back to front.
+    #[must_use]
+    pub fn stack_order(&self) -> &StackOrder {
+        &self.stack
+    }
+
+    /// The styles of connector that can be chosen.
+    #[must_use]
+    pub fn edge_styles(&self) -> &EdgeStyles {
+        &self.styles
+    }
+
+    /// The anchor words and zones.
+    #[must_use]
+    pub fn anchor_rules(&self) -> &AnchorRules {
+        &self.anchors
+    }
+
+    /// The rules of the size of an item from its text.
+    #[must_use]
+    pub fn fit_rules(&self) -> &FitRules {
+        &self.fit
+    }
+
+    /// Told: the ends of the connectors, as the owner has them.
+    pub fn renew_ends(&self, ends: Vec<(Edge, Ends)>) {
+        self.anchored.renew(ends);
+    }
+
+    /// The ends of `edge`.
+    #[must_use]
+    pub fn ends_of(&self, edge: &Edge) -> Ends {
+        self.anchored.of(edge)
+    }
+
+    /// The items back to front: by the draw order, the selected ones in the chosen band.
+    #[must_use]
+    pub fn stacked(&self) -> Vec<Stacked> {
+        self.items.stacked(&self.stack, &self.chosen.items())
+    }
+
+    /// The course of `edge` as the active style draws it, in world coordinates; `None` when an end item is gone.
+    #[must_use]
+    pub fn course_of(&self, edge: &Edge) -> Option<Course> {
+        self.course_between(&edge.from, &edge.to, self.anchored.of(edge))
+    }
+
+    /// The course a connector from `from` to `to` with `ends` would take (what a preview shows).
+    #[must_use]
+    pub fn course_between(&self, from: &ItemKey, to: &ItemKey, ends: Ends) -> Option<Course> {
+        let from = self.items.placement(from)?.bounds();
+        let to = self.items.placement(to)?.bounds();
+        let flatness = self.flatness(&self.view());
+        let route = Arc::clone(&lock(&self.route));
+        Some(route.course(&from, &to, ends, flatness))
     }
 
     /// The same canvas with the tools of `toolbox` (filled from the binding).

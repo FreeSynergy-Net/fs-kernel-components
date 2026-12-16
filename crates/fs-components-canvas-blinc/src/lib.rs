@@ -20,6 +20,7 @@ pub mod form_view;
 mod host;
 mod layers;
 mod look;
+mod measure;
 mod rect;
 mod shapes;
 mod shell;
@@ -29,6 +30,7 @@ mod widget;
 
 pub use face::{Face, Surface};
 pub use form_painter::BlincPainter;
+pub use measure::{BlincMeasure, fitted_size};
 pub use shell::{Options, Picture, ShellError, Step, launch, snapshot};
 pub use source::{CanvasSource, Reading};
 pub use widget::CanvasWidget;

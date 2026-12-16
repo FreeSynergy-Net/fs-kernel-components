@@ -25,3 +25,9 @@ width = 1.5
 # The grid lines.
 width = 1.0
 opacity = 0.35
+
+[anchor]
+# The little squares that show the eight anchor points of an item while a connector is dragged: side, and the side of the one
+# a drop would fix the end at (the snap preview).
+handle = 7.0
+active = 11.0

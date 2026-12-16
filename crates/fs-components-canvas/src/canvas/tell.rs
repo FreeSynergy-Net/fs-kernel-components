@@ -36,18 +36,18 @@ impl Canvas {
             Payload::Pan(by) => self.pan(*by),
             Payload::About(target) if !self.knows(target) => missing(),
             Payload::Order { item, .. } if self.items.placement(item).is_none() => missing(),
-            Payload::Connector(edge) if !self.edges.all().contains(edge) => missing(),
+            Payload::Connector { edge, .. } if !self.edges.all().contains(edge) => missing(),
             Payload::Frame(frame) if !self.declares(frame) => {
                 Ruling::No(Reason::refused(404, "no-such-kind"))
             }
             Payload::Note(_)
             | Payload::Frame(_)
             | Payload::Order { .. }
-            | Payload::Connector(_)
+            | Payload::Connector { .. }
             | Payload::About(_) => self.asked(command),
             Payload::Move { items, by } => self.moved(command, items, *by),
             Payload::Resize { item, by } => self.resized(command, item, *by),
-            Payload::Connect { from, to } => self.connected(command, from, to),
+            Payload::Connect { from, to, ends } => self.connected(command, from, to, *ends),
         }
     }
 
@@ -124,6 +124,7 @@ impl Canvas {
         command: &CanvasCommand,
         from: &fs_components_form::component::ItemKey,
         to: &fs_components_form::component::ItemKey,
+        ends: crate::Ends,
     ) -> Told {
         if self.items.placement(from).is_none() || self.items.placement(to).is_none() {
             return missing();
@@ -142,7 +143,9 @@ impl Canvas {
             return linked;
         }
         let told = self.binding.send(command);
-        if !matches!(told, Ruling::Yes(_)) {
+        if matches!(told, Ruling::Yes(_)) {
+            self.anchored.remember(&edge, ends);
+        } else {
             let _told = self.edges.unlink(&edge);
         }
         told

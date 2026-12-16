@@ -12,7 +12,8 @@ use fs_types::contract_name::CheckedName;
 use fs_types::{BasicValue, Reference};
 
 use crate::{
-    CanvasLimits, ChannelWords, FrameKind, FrameKindDecl, FrameRule, IconName, Layer, Placement,
+    AnchorRules, CanvasLimits, ChannelWords, Ends, FrameKind, FrameKindDecl, FrameRule, IconName,
+    Layer, Placement,
 };
 
 fn refused(why: &str) -> Reason {
@@ -73,6 +74,7 @@ impl FormItem {
 pub struct FormReading {
     items: Vec<FormItem>,
     edges: Vec<Edge>,
+    ends: Vec<(Edge, Ends)>,
     kinds: Vec<FrameKindDecl>,
 }
 
@@ -97,16 +99,29 @@ impl FormReading {
         }
         for row in form.rows.iter().filter(|r| r.get(&words.rule).is_none()) {
             let from = key_of(&row.key)?;
-            for text in row.all(&words.links) {
+            let starts = row.all(&words.from_anchors);
+            let finishes = row.all(&words.to_anchors);
+            for (index, text) in row.all(&words.links).into_iter().enumerate() {
                 let to = key_of(text)?;
                 if !reading.items.iter().any(|seen| seen.key == to) {
                     return Err(refused("link-to-nothing"));
                 }
-                reading.edges.push(Edge {
+                let anchor = |held: &[&str]| {
+                    AnchorRules::shared()
+                        .parse_anchor(held.get(index).copied())
+                        .ok_or_else(|| refused("bad-anchor"))
+                };
+                let edge = Edge {
                     from: from.clone(),
                     to,
                     kind: link_kind.clone(),
-                });
+                };
+                let ends = Ends {
+                    from: anchor(&starts)?,
+                    to: anchor(&finishes)?,
+                };
+                reading.ends.push((edge.clone(), ends));
+                reading.edges.push(edge);
             }
         }
         Ok(reading)
@@ -131,6 +146,12 @@ impl FormReading {
     #[must_use]
     pub fn edges(&self) -> &[Edge] {
         &self.edges
+    }
+
+    /// The ends of every connector (both `Auto` where the form names no anchor).
+    #[must_use]
+    pub fn ends(&self) -> &[(Edge, Ends)] {
+        &self.ends
     }
 
     /// The frame kinds the module serves (none = no frame tools).

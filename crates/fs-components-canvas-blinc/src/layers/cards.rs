@@ -5,9 +5,12 @@
 //! what lies under the pointer.
 
 use blinc_layout::div::{Div, div};
-use fs_components_canvas::{Canvas, Target};
+use fs_components_canvas::{Band, Canvas, FitRules, Target, TextRole};
 use fs_components_fields::Look;
+use fs_components_form::capability::Viewport;
 
+use super::lines;
+use crate::BlincMeasure;
 use crate::look::DrawLook;
 use crate::rect::{ScreenRect, Spot};
 use crate::shapes::{Shape, layer};
@@ -22,34 +25,101 @@ fn ground(look: &Look, face: &Face, selected: bool) -> blinc_core::Color {
     })
 }
 
-fn card(rect: &ScreenRect, face: &Face, selected: bool, look: &Look, draw: &DrawLook) -> Div {
+/// The text lines of an item at the scale of the view: padding, gap and font sizes grow and shrink with the zoom; what does
+/// not fit is cut with the ellipsis, text too small to read is left out.
+fn card(
+    rect: &ScreenRect,
+    face: &Face,
+    selected: bool,
+    scale: f32,
+    way: &Ways<'_>,
+    draw: &DrawLook,
+) -> Div {
+    let look = way.look;
     let palette = look.palette();
     let edge = if selected {
         palette.accent_text
     } else {
         palette.border
     };
-    let space = look.style.spacing;
-    let text = &look.style.text;
+    let (pad, gap) = way.rules.spacing();
+    let (pad, gap) = (px_of(pad.get()) * scale, px_of(gap.get()) * scale);
     let mut inner = div()
         .absolute()
         .left(rect.x)
         .top(rect.y)
         .w(rect.w)
         .h(rect.h)
-        .p(space.s)
+        .min_w(rect.w)
+        .max_w(rect.w)
+        .min_h(rect.h)
+        .max_h(rect.h)
+        .p_px(pad)
         .flex_col()
-        .gap(space.xs)
+        .gap_px(gap)
         .overflow_clip()
         .rounded(look.style.radii.card)
         .bg(ground(look, face, selected))
         .border(draw.border(selected), Look::color(edge))
-        .pointer_events_none()
-        .child(look.text(face.title(), text.body, palette.text));
-    if let Some(body) = face.body() {
-        inner = inner.child(look.text(body, text.caption, palette.text_weak));
+        .pointer_events_none();
+    let room = ((rect.w - 2.0 * pad).max(0.0), (rect.h - 2.0 * pad).max(0.0));
+    let min_font = px_of(way.rules.min_font().get());
+    let ellipsis = way.rules.ellipsis();
+    let title_size = way.measure.size(TextRole::Title) * scale;
+    let caption_size = way.measure.size(TextRole::Caption) * scale;
+    let (title_h, caption_h) = (
+        lines::line_height(title_size, way.measure.line()),
+        lines::line_height(caption_size, way.measure.line()),
+    );
+    let mut left = room.1;
+    if title_size >= min_font {
+        // with a line below, one line of it stays reserved
+        let reserve = if face.body().is_some() && caption_size >= min_font {
+            caption_h + gap
+        } else {
+            0.0
+        };
+        let most = rows(left - reserve, title_h, gap).max(usize::from(left >= title_h));
+        for line in lines::fitted(face.title(), title_size, room.0, most, ellipsis) {
+            inner = inner.child(look.text(line, title_size, palette.text));
+            left -= title_h + gap;
+        }
+    }
+    if let Some(body) = face.body().filter(|_| caption_size >= min_font) {
+        for line in lines::fitted(
+            body,
+            caption_size,
+            room.0,
+            rows(left, caption_h, gap),
+            ellipsis,
+        ) {
+            inner = inner.child(look.text(line, caption_size, palette.text_weak));
+        }
     }
     inner
+}
+
+/// How many lines of `height` with `gap` between them fit `room`.
+fn rows(room: f32, height: f32, gap: f32) -> usize {
+    if height <= 0.0 || room < height {
+        return 0;
+    }
+    #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+    {
+        ((room + gap) / (height + gap)).floor() as usize
+    }
+}
+
+#[allow(clippy::cast_possible_truncation)]
+fn px_of(value: f64) -> f32 {
+    value as f32
+}
+
+/// What the item layer needs besides the model: the style, the rules of the text and the measure.
+pub(crate) struct Ways<'a> {
+    pub look: &'a Look,
+    pub rules: &'a FitRules,
+    pub measure: &'a BlincMeasure,
 }
 
 /// A plain drawn box: the border only.
@@ -133,18 +203,18 @@ fn handle(rect: &ScreenRect, look: &Look, draw: &DrawLook) -> Div {
         .pointer_events_none()
 }
 
-/// The items of `canvas`, lowest layer first, `width` x `height`.
+/// The items of `canvas` that lie in `band`, back to front, `width` x `height`.
 pub(crate) fn cards(
     canvas: &Canvas,
     source: &dyn CanvasSource,
-    look: &Look,
+    way: &Ways<'_>,
     draw: &DrawLook,
-    width: f32,
-    height: f32,
+    band: Band,
+    (width, height): (f32, f32),
 ) -> Div {
+    let look = way.look;
     let selected = canvas.selected();
-    let mut items = canvas.items().all();
-    items.sort_by_key(|(_, placement)| placement.layer());
+    let scale = px_of(canvas.view().scale().get());
     let mut stack = div()
         .absolute()
         .left(0.0)
@@ -152,16 +222,16 @@ pub(crate) fn cards(
         .w(width)
         .h(height)
         .pointer_events_none();
-    for (key, placement) in items {
-        let rect = ScreenRect::of(canvas, &placement.bounds());
-        let chosen = selected.contains(&Target::Item(key.clone()));
-        let face = source.face(&key);
+    for entry in canvas.stacked().into_iter().filter(|e| e.band == band) {
+        let rect = ScreenRect::of(canvas, &entry.placement.bounds());
+        let chosen = selected.contains(&Target::Item(entry.key.clone()));
+        let face = source.face(&entry.key);
         stack = stack.child(match face.surface() {
             Surface::Box => outline(&rect, chosen, look, draw),
             Surface::Segment { rising } => {
                 segment(&rect, rising, chosen, look, draw, (width, height))
             }
-            _ => card(&rect, &face, chosen, look, draw),
+            _ => card(&rect, &face, chosen, scale, way, draw),
         });
         if chosen {
             stack = stack.child(handle(&rect, look, draw));

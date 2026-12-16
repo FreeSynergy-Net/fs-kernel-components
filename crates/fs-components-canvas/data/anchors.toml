@@ -1,0 +1,10 @@
+# The anchors of a connector end (CLAUDE.md 7a.10: data, not code). `auto` = the engine picks the border point toward the other
+# end; the eight fixed points have a name word each, in this order: the four corners and the four middles of the sides,
+# clockwise from the top-left. The words are what a saved connector stores (`from-anchor`, `to-anchor`).
+[words]
+auto = "auto"
+points = ["top-left", "top", "top-right", "right", "bottom-right", "bottom", "bottom-left", "left"]
+
+[zone]
+# How near (pixels) a drop must be to one of the eight points to fix the end there; elsewhere on the item it stays auto.
+reach_pixels = 12.0

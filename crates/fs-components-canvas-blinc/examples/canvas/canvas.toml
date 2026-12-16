@@ -48,6 +48,30 @@ y = 70.0
 width = 200.0
 height = 80.0
 
+# Four cases of the canvas: a note that lies over a card and behind a connector, a card without a size (it gets the size of its
+# text), a card with a size too small for its text (the text ends with "..."), and links straight down.
+[[note]]
+id = "stack"
+text = "Notes lie behind the links."
+x = -120.0
+y = -75.0
+
+[[card]]
+id = "release-notes"
+title = "Write and publish the release notes for every package"
+body = "A long line below the title that goes on"
+x = 260.0
+y = -250.0
+
+[[card]]
+id = "tight"
+title = "A card whose title is too long for its box"
+body = "and so is the line below it"
+x = -330.0
+y = -30.0
+width = 120.0
+height = 60.0
+
 [[link]]
 from = "plan"
 to = "build"
@@ -76,3 +100,7 @@ rule = "box"
 kind = "line"
 icon = "draw-line"
 rule = "segment"
+
+[[link]]
+from = "release-notes"
+to = "ship"

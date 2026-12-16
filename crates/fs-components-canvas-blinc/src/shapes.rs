@@ -19,6 +19,12 @@ pub(crate) enum Shape {
         width: f32,
         color: Color,
     },
+    /// A path through several points (a curve already cut into short pieces).
+    Path {
+        points: Vec<Spot>,
+        width: f32,
+        color: Color,
+    },
     /// A box, filled, outlined, or both.
     Frame {
         rect: ScreenRect,
@@ -98,6 +104,11 @@ fn paint(ctx: &mut dyn DrawContext, shapes: &[Shape]) {
                 &Stroke::new(*width),
                 Brush::Solid(*color),
             ),
+            Shape::Path {
+                points,
+                width,
+                color,
+            } => ctx.stroke_path(&open(points), &Stroke::new(*width), Brush::Solid(*color)),
             Shape::Frame { rect, fill, edge } => {
                 let path = open(&corners(rect)).close();
                 if let Some(color) = fill {

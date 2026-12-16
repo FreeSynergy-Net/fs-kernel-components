@@ -1,0 +1,6 @@
+# The draw order of a canvas, back to front (CLAUDE.md 7a.10: data, not code). Every band must stand once.
+# backdrop = the grid or what lies behind everything; notes = free texts; edges = the connectors; items = cards and
+# frames; chosen = the selected or dragged items (they come to the front while they are selected); overlay = the rubber
+# band, the shadows and the handles. What is drawn on top is found first under the pointer.
+[stack]
+order = ["backdrop", "notes", "edges", "items", "chosen", "overlay"]

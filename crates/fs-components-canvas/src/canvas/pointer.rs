@@ -6,7 +6,7 @@
 use std::sync::Arc;
 
 use fs_components_form::capability::{Told, Viewport};
-use fs_components_form::view2d::Pixel;
+use fs_components_form::view2d::{Pixel, Span};
 
 use super::{Canvas, Direction};
 use crate::lock::lock;
@@ -38,6 +38,10 @@ impl Canvas {
             slots: &self.slots,
             limits: &self.limits,
             selected: &selected,
+            items: &self.items,
+            anchors: &self.anchors,
+            anchor_reach: Span::new(self.anchors.reach().get() / view.scale().get())
+                .unwrap_or_else(|_| self.anchors.reach()),
         };
         tool.pointer(&event, &context)
     }

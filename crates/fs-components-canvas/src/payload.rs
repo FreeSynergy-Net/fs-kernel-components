@@ -7,7 +7,7 @@ use fs_components_form::capability::Edge;
 use fs_components_form::component::ItemKey;
 use fs_components_form::view2d::{Bounds, Offset};
 
-use crate::{Frame, Placement, Stacking, Target};
+use crate::{Ends, Frame, Placement, Stacking, Target};
 
 /// Pattern: Value Object – the content of a [`crate::CanvasCommand`].
 #[derive(Clone, Debug, PartialEq)]
@@ -44,9 +44,16 @@ pub enum Payload {
         from: ItemKey,
         /// To.
         to: ItemKey,
+        /// Where the two ends are held (`Auto` = the engine picks).
+        ends: Ends,
     },
     /// Change a connector (label, arrow end).
-    Connector(Edge),
+    Connector {
+        /// The connector.
+        edge: Edge,
+        /// Where its ends are held.
+        ends: Ends,
+    },
     /// A new note here (the module creates the value and answers its key).
     Note(Placement),
     /// A new shape drawn with a frame tool (the module creates the value and answers its key).

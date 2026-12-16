@@ -5,7 +5,7 @@
 use fs_components_form::component::ItemKey;
 use fs_components_form::view2d::{Bounds, Offset, Point};
 
-use crate::Frame;
+use crate::{Anchor, Frame};
 
 /// Pattern: Value Object – the overlay of the active tool.
 #[derive(Clone, Debug, PartialEq)]
@@ -27,5 +27,17 @@ pub enum Overlay {
         from: ItemKey,
         /// Where the pointer is.
         to: Point,
+    },
+    /// A connector being drawn with the anchors it would get: from an item (at `from_anchor`) to the pointer, or, over an
+    /// item, to the snap point of its anchor (the preview).
+    Link {
+        /// Where it starts.
+        from: ItemKey,
+        /// How it is held at the start.
+        from_anchor: Anchor,
+        /// Where the pointer is.
+        to: Point,
+        /// The item the pointer is over (not the start item) and the anchor a drop there would give.
+        over: Option<(ItemKey, Anchor)>,
     },
 }
