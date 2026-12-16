@@ -182,6 +182,49 @@ reads = ["max-content-width", "max-content-height", "min-content-width", "part-s
 sets = ["width", "min-width", "max-width", "order", "opacity", "hidden"]
 defaults = {}
 
+[block.row-table]
+mark = "drawn"
+# Gestures as at `table`; `sort` = a press on a head (args `column`, `state` = the word of the cycle none, ascending, descending): the component REPORTS, the source sorts
+# (the host asks first: a refused sort shows no arrow). The person's choice of columns is kept by a column store of the host (`ColumnStore`), keyed by the view, not by a slot of this
+# block (a value slot needs a records slot to sit in; no new interfaces form, none is needed now). `row-table` extends `table` (H-2, CUT-table-kinds): sort, the choice of columns, no cell border (style data).
+accepts = [
+  { slot = "activate", kind = "command" },
+  { slot = "menu", kind = "command", repeat = 8 },
+  { slot = "sort", kind = "command", args = ["column", "state"] },
+]
+reports = ["choice"]
+forms = ["rows@^1.0.0"]
+extends = ["table"]
+has = ["shows-many", "pages", "sorts"]
+naming = "own"
+reason = "Rows with several information columns the person sorts, chooses, orders and resizes (the Files look); neither ARIA nor Open UI names that table."
+scope = "general"
+widget = "RowTable"
+summary = "A table of rows with several information columns: a press on a head sorts (up, down, none), the person chooses, orders and resizes the columns."
+summary_de = "Eine Tabelle aus Zeilen mit mehreren Informationsspalten: ein Druck auf den Kopf sortiert (auf, ab, aus), die Spalten wählt, ordnet und verbreitert man selbst."
+parts = ["root", "head", "head-cell", "sort-arrow", "edge", "chooser", "row", "cell", "empty", "failed"]
+states = ["hover", "selected", "focus", "busy", "sorted"]
+
+[block.grid-table]
+mark = "drawn"
+# A table whose cell the keyboard stands on and that opens for edit (a spreadsheet); extends `table` (H-2, CUT-table-kinds). The edit goes by the channel `change` of the capability `edits`.
+accepts = [
+  { slot = "activate", kind = "command" },
+  { slot = "menu", kind = "command", repeat = 8 },
+]
+reports = ["choice"]
+forms = ["rows@^1.0.0"]
+extends = ["table"]
+has = ["shows-many", "pages", "edits"]
+naming = "own"
+reason = "A spreadsheet-like table where every cell is data and opens for edit; the nearest ARIA role is `grid`, which the block `grid` already names."
+scope = "general"
+widget = "GridTable"
+summary = "A table like a spreadsheet: every cell is data, the keyboard stands on a cell and Enter opens it for edit."
+summary_de = "Eine Tabelle wie eine Tabellenkalkulation: jede Zelle ist ein Wert, die Tastatur steht auf einer Zelle und Enter öffnet sie zum Bearbeiten."
+parts = ["root", "head", "head-cell", "row", "cell", "cell-mark", "empty", "failed"]
+states = ["hover", "selected", "focus", "current", "open", "busy"]
+
 [block.tile-grid]
 mark = "drawn"
 # Gestures as at `card` (see there): `activate` = click on a tile; `menu` = right click or Menu key on a tile, one entry per `[[action]]`; the

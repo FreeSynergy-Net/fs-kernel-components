@@ -229,7 +229,7 @@ fn c10_real_contract() {
         .collect();
     let c = BlockCatalog::read(&read("contract.toml"), &refs).expect("the contract reads");
     // 120 blocks (`calendar-view` dropped in B7) + the three small components (`field-shortcut`, `swatch`, `swatch-grid`) + `code-editor` + the frames `split`, `tabs` + `command-dialog` and `select` (0.8) + `field-groups` (0.10) + `scene` (0.12) + `actor-mark` (0.18) + `when-input` (release 0.5.6) + `list` (0.19) + `canvas` (H-3 block description)
-    assert_eq!(c.len(), 134);
+    assert_eq!(c.len(), 136);
     assert!(c.need("when-input").unwrap().renders.is_none());
     // `field-shortcut` has no `renders` until the basic type `shortcut` exists in fs-types
     assert!(c.need("field-shortcut").unwrap().renders.is_none());
