@@ -59,7 +59,7 @@ enum Parse {
 }
 
 #[derive(Clone)]
-enum Body {
+pub(super) enum Body {
     Field(FieldInput),
     Choice(ChoiceInput),
     Swatch(Segmented),
@@ -72,7 +72,7 @@ enum Body {
 /// The input of one value.
 #[derive(Clone)]
 pub(super) struct ValueInput {
-    body: Body,
+    pub(super) body: Body,
     parse: Parse,
     /// The least and the greatest value (a number, a whole number) or length (text), and the step of a number, from the field.
     bounds: Steps,

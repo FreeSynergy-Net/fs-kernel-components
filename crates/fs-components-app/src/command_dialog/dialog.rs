@@ -10,12 +10,17 @@ use std::sync::Arc;
 use blinc_cn::components::button::ButtonVariant;
 use blinc_layout::div::{Div, div};
 use blinc_layout::prelude::{scroll, text};
+use blinc_layout::selector::{ScrollRef, query};
 use fs_components_form::ask::{AskKind, AskRefused, CommandAsk};
 use fs_components_form::form_write::WriteArg;
 use fs_components_widgets::dialogs::{Act, Parts, button, frame};
 
 use crate::field_groups::Env;
 use crate::field_groups::FieldGroups;
+
+/// The room left above a field that was scrolled to, and the height of a sentence that is drawn under it only afterwards (pixels).
+const AIR: f32 = 8.0;
+const SENTENCE: f32 = 32.0;
 
 /// What the host does with the values: `Err` keeps the dialog open.
 pub type OnSubmit = Arc<dyn Fn(Vec<WriteArg>) -> Result<(), AskRefused> + Send + Sync>;
@@ -35,6 +40,8 @@ pub struct CommandDialog {
     on_cancel: Option<Act>,
     on_close: Option<Act>,
     max_body: Option<f32>,
+    /// The scrolled body, to bring a field at fault into view.
+    scroll: ScrollRef,
 }
 
 impl CommandDialog {
@@ -47,13 +54,14 @@ impl CommandDialog {
             message: ask.confirm.as_ref().map(|c| c.message.clone()),
             danger: ask.confirm.as_ref().is_some_and(|c| c.danger),
             multiline: ask.fields().iter().any(|f| f.kind == AskKind::Multiline),
-            groups: FieldGroups::new(&ask.items, env),
+            groups: FieldGroups::new(&ask.items, env).general_apart(),
             save: words.save,
             cancel: words.cancel,
             on_submit: None,
             on_cancel: None,
             on_close: None,
             max_body: None,
+            scroll: fs_components_primitives::scroll_ref(),
         }
     }
 
@@ -105,6 +113,8 @@ impl CommandDialog {
     pub fn submit(&self) -> bool {
         self.groups.clear_refusals();
         if !self.groups.problems().is_empty() {
+            self.groups.say_missing();
+            self.reveal();
             return false;
         }
         let args = self.groups.values();
@@ -114,12 +124,33 @@ impl CommandDialog {
             && let Err(refused) = handler(args)
         {
             self.groups.refuse(&refused);
+            self.reveal();
             return false;
         }
         if let Some(done) = &self.on_close {
             done();
         }
         true
+    }
+
+    /// A refused submit shows where: the first field at fault gets the keyboard and is scrolled into view. The sentence for the
+    /// whole dialog stands above the scrolled body and is always in sight.
+    fn reveal(&self) {
+        let Some(field) = self.groups.reveal_first() else {
+            return;
+        };
+        // Not `ScrollRef::scroll_to`: it reads places relative to the parent, so it misses a field inside a group. The places asked
+        // here were measured together, so their difference holds however far the body is scrolled now.
+        let at = |id: &str| query(id).and_then(|element| element.bounds());
+        if let (Some(field), Some(content), Some(view)) = (
+            at(&field),
+            at(&format!("{}-scrolled", self.id)),
+            at(&format!("{}-scroll", self.id)),
+        ) {
+            let end = (content.height - view.height + SENTENCE).max(0.0);
+            self.scroll
+                .set_scroll_offset(0.0, (field.y - content.y - AIR).clamp(0.0, end));
+        }
     }
 
     /// Leave without writing anything.
@@ -141,7 +172,14 @@ impl CommandDialog {
                         .id(format!("{}-scroll", self.id))
                         .w_full()
                         .h(max)
-                        .child(div().w_full().class("fs-ask-scrolled").child(body)),
+                        .bind(&self.scroll)
+                        .child(
+                            div()
+                                .id(format!("{}-scrolled", self.id))
+                                .w_full()
+                                .class("fs-ask-scrolled")
+                                .child(body),
+                        ),
                 )
             }
             _ => body,
@@ -185,7 +223,11 @@ impl CommandDialog {
             describe: false,
             states,
             title: self.title.clone(),
-            body: self.scrolled(body.child(self.groups.build())),
+            body: div()
+                .w_full()
+                .flex_col()
+                .child(self.groups.general_line())
+                .child(self.scrolled(body.child(self.groups.build()))),
             footer: vec![
                 button(
                     &self.id,

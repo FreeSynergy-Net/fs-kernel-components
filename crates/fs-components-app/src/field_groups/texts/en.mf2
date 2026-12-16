@@ -8,6 +8,7 @@ ask-choose = Choose a person
 ask-nobody = Nobody chosen
 ask-locked = Locked
 ask-ok = OK
+ask-missing = Please fill in: {$names}
 ask-delete = Delete
 ask-color-0 = Red
 ask-color-1 = Orange

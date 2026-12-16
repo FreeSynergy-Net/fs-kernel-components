@@ -25,13 +25,15 @@ use super::state::{Entry, Node, entries, is_hidden, lock, nodes, reason, refuse}
 /// The tree of groups and fields. Cheap to clone; clones share the inputs.
 #[derive(Clone)]
 pub struct FieldGroups {
-    nodes: Arc<Vec<Node>>,
-    ctx: Ctx,
-    id: String,
+    pub(super) nodes: Arc<Vec<Node>>,
+    pub(super) ctx: Ctx,
+    pub(super) id: String,
     /// A submit was tried: problems show now, not before.
-    checked: Arc<AtomicBool>,
-    /// A refusal that belongs to no field.
-    general: Arc<Mutex<Option<String>>>,
+    pub(super) checked: Arc<AtomicBool>,
+    /// The sentence for the whole dialog: a refusal that belongs to no field, or the required fields left empty.
+    pub(super) general: Arc<Mutex<Option<String>>>,
+    /// The sentence for the whole dialog is drawn by the owner ([`FieldGroups::general_line`]), not above the groups.
+    pub(super) apart: bool,
 }
 
 impl FieldGroups {
@@ -56,6 +58,7 @@ impl FieldGroups {
             id: env.id,
             checked: Arc::new(AtomicBool::new(false)),
             general: Arc::new(Mutex::new(None)),
+            apart: false,
         }
     }
 
@@ -148,12 +151,8 @@ impl FieldGroups {
         // a source that was still loading at the last draw answers now
         reload(&entries(&self.nodes), &self.ctx);
         let mut column = div().w_full().flex_col().gap_px(12.0);
-        if let Some(word) = self.said_general() {
-            column = column.child(
-                text(word)
-                    .class("fs-ask-problem")
-                    .id(format!("{}-general", self.id)),
-            );
+        if let Some(line) = self.said_general().filter(|_| !self.apart) {
+            column = column.child(self.general_text(line));
         }
         for node in self.nodes.iter().filter(|n| !is_hidden(n)) {
             column = column.child(self.node(node));

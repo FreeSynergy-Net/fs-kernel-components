@@ -177,11 +177,18 @@ impl Entry {
         if self.field.locked.is_some() || self.field.hidden {
             return None;
         }
-        let inputs = lock(&self.inputs);
-        if self.field.required && inputs.iter().all(ValueInput::is_blank) {
+        if self.is_missing() {
             return Some(ctx.words.required.clone());
         }
-        inputs.iter().find_map(|i| i.problem(ctx))
+        lock(&self.inputs).iter().find_map(|i| i.problem(ctx))
+    }
+
+    /// Is this a required field the reader can fill and has left empty?
+    pub fn is_missing(&self) -> bool {
+        self.field.required
+            && self.field.locked.is_none()
+            && !self.field.hidden
+            && lock(&self.inputs).iter().all(ValueInput::is_blank)
     }
 
     /// Is this a choice or a switch whose input draws the label as its caption? A locked field has no input, so the groups draw its label.
