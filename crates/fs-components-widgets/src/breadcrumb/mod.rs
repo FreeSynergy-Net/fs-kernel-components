@@ -8,6 +8,7 @@
 //! WAI-ARIA APG, breadcrumb: the row is a `navigation` landmark with a name (`aria-label`, words in `labels.rs`), a step you can
 //! press is a `link`, the last one carries `aria-current="page"`, the separators are not read (`aria-hidden`).
 
+pub mod form_view;
 mod labels;
 mod widget;
 

@@ -2,6 +2,10 @@
 
 Version = tag.
 
+## Unreleased
+
+- **fs-components-widgets: the view of the block `breadcrumb`, `breadcrumb::form_view::View` (additive; registered in `fs_components::views()`, feature `views`).** The block `breadcrumb` has its view (widget `Breadcrumb`, a `BlincFormView`): the form `rows` gives the steps (the channel `label` of each row, in the order of the host; the last row is the place itself), a press on a step (pointer, Enter, Space) is the gesture `activate` for the key of that row through the host's write port (`FireRow`, so the host's question comes first and a page binds it to an `[[action]]`, e.g. `path.open` of the files program); a step the host refuses (`may_fire`) or a refused call does nothing and says why as a toast. The words of the navigation come from `Labels` in the language of the reader; no colour or text of its own. Contract (additive; stays 0.19.0): `[block.breadcrumb]` now names `forms = ["rows@^1.0.0"]`, `widget = "Breadcrumb"` and the command slot `activate`; the catalog test counts 28 blocks with a form. Test `breadcrumb_form_view` (a path of three steps, a press on the middle one) with pictures in light and dark. Working version, only lightly tested, may change. Written with AI help, Claude Sonnet 5.5.
+
 ## 0.9.1
 
 - Working version, only lightly tested, may change.

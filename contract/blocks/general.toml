@@ -329,7 +329,11 @@ states = ["default", "online", "away", "offline"]
 variants = ["small", "large", "color-0", "color-1", "color-2", "color-3", "color-4", "color-5", "color-6"]
 
 [block.breadcrumb]
-accepts = []
+# The steps are the rows of `rows` (the channel `label` is the step, the last row is the place itself); a press on a step is the gesture
+# `activate` for that row (the page binds it to an `[[action]]`, e.g. a folder of the files program).
+accepts = [{ slot = "activate", kind = "command" }]
+forms = ["rows@^1.0.0"]
+widget = "Breadcrumb"
 naming = "open-ui"
 ref = "breadcrumb"
 scope = "general"
