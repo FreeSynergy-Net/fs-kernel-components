@@ -16,6 +16,7 @@
 mod action;
 mod face;
 mod form_painter;
+pub mod form_view;
 mod host;
 mod layers;
 mod look;

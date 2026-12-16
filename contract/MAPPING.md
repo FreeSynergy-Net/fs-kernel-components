@@ -8,7 +8,7 @@ Generated from `contract/mapping/*.toml` by `contract/render`. Do not edit. Stat
 | coming | 0 | 0 | 0 |
 | external | 0 | 45 | 45 |
 
-Test-only names (outside the contract): 58. Exceptions: 28.
+Test-only names (outside the contract): 58. Exceptions: 29.
 
 ## here
 
@@ -1184,6 +1184,7 @@ Test-only names (outside the contract): 58. Exceptions: 28.
 | `fs-board` | id of a widget handle (`id: ..`), prefix of the ids of the board workbench, not a class |
 | `fs-columns` | id of a widget handle (`id: ..`), prefix of the ids of the column table, not a class |
 | `fs-components` | crate name in a string of fs-components-render |
+| `fs-components-canvas` | name of the widget a form mounts (`WIDGET`), not an element |
 | `fs-components-kanban` | name of the widget a form mounts (`WIDGET`), not an element |
 | `fs-components-render` | crate name at the start of a message of fs-components-render |
 | `fs-dropdown` | key of a widget instance (`InstanceKey::new(..)`) and prefix of ids and state keys, not a class |

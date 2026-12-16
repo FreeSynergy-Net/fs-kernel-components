@@ -60,8 +60,8 @@ const DRAWN: &[&str] = &[
 /// The attribute whose value is the id of another element, not a text.
 const ID_REFERENCE: &str = "aria-describedby=";
 
-/// The widgets that draw no value of a record: they have no records to name; `List` draws its parts through the primitives of the host catalog, which this view has not (card: the host catalog for the `list` view).
-const NO_TEXT: &[&str] = &["List", "QuickAdd", "Toolbar"];
+/// The widgets that draw no value of a record: they have no records to name; `List` draws its parts through the primitives of the host catalog, which this view has not (card: the host catalog for the `list` view); the canvas draws items by their placement (x, y, width, height), which this input does not carry, so the form is refused and nothing is drawn.
+const NO_TEXT: &[&str] = &["List", "QuickAdd", "Toolbar", "fs-components-canvas"];
 
 fn input(form: &str, look: &Referent) -> FormInput {
     let mut pairs: Vec<(&str, &str)> = DRAWN.iter().map(|c| (*c, ID)).collect();

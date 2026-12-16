@@ -1,0 +1,53 @@
+# Sample data of the canvas_form example: what a drawing module would serve through the forms `cards-on-canvas` and `frame-kinds`
+# (made up; no store behind it). One [[item]] is one record, one [[kind]] one row of the channel `frame-kinds`.
+icon_theme = "breeze"
+
+[[item]]
+id = "https://example.org/drawing/title"
+x = -330.0
+y = -170.0
+width = 220.0
+height = 80.0
+label = "Site plan"
+body = "Garden, north side"
+
+[[item]]
+id = "https://example.org/drawing/shed"
+x = 20.0
+y = -170.0
+width = 200.0
+height = 80.0
+label = "Shed"
+body = "3 x 2 m"
+links = ["https://example.org/drawing/title"]
+
+[[item]]
+id = "https://example.org/drawing/bed"
+x = -330.0
+y = 20.0
+width = 160.0
+height = 100.0
+shape = "rect"
+
+[[item]]
+id = "https://example.org/drawing/pond"
+x = -110.0
+y = 40.0
+width = 120.0
+height = 90.0
+shape = "ellipse"
+
+[[kind]]
+label = "rect"
+rule = "box"
+icon = "draw-rectangle"
+
+[[kind]]
+label = "ellipse"
+rule = "box"
+icon = "draw-ellipse"
+
+[[kind]]
+label = "line"
+rule = "segment"
+icon = "draw-line"

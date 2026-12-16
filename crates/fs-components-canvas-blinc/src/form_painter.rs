@@ -14,7 +14,14 @@ use fs_components_form::form_view::DrawCtx;
 use crate::{CanvasSource, CanvasWidget, Face, Reading};
 
 /// Pattern: Adapter – what the widget reads from the form of the canvas.
-struct FormSource(SharedReading);
+pub(crate) struct FormSource(SharedReading);
+
+impl FormSource {
+    /// The source over the shared reading.
+    pub(crate) fn of(reading: SharedReading) -> Self {
+        Self(reading)
+    }
+}
 
 impl FormSource {
     fn face_of(&self, item: &FormItem) -> Face {

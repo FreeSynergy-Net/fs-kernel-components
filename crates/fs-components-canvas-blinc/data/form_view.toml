@@ -1,0 +1,5 @@
+# What a canvas mounted over a form starts with (CLAUDE.md 7a.10: data, not code). The first drawing gives the real size.
+[start]
+# The size of the view (pixels) before the first drawing.
+width = 800.0
+height = 600.0
