@@ -2,7 +2,9 @@
 //!
 //! Pattern: Extension Object – a host that holds only the mounted handle reaches every capability from here.
 
-use super::{ChoosesFrom, Edits, Groups, Links, OnTimeline, Orders, Pages, ShowsMany, Viewport};
+use super::{
+    ChoosesFrom, Edits, Groups, Links, OnTimeline, Orders, Pages, ShowsMany, Sorts, Viewport,
+};
 use super::{Listing, Told, both, done};
 use crate::component::CapabilityName;
 use fs_types::contract_name::CheckedName;
@@ -31,6 +33,8 @@ pub struct Capabilities<'a> {
     pub edits: Option<&'a dyn Edits>,
     /// A pannable, zoomable view.
     pub viewport: Option<&'a dyn Viewport>,
+    /// Sorting by a column head.
+    pub sorts: Option<&'a dyn Sorts>,
 }
 
 impl<'a> Capabilities<'a> {
@@ -98,6 +102,15 @@ impl<'a> Capabilities<'a> {
     }
 }
 
+impl<'a> Capabilities<'a> {
+    /// With the capability `sorts` reported.
+    #[must_use]
+    pub const fn with_sorts(mut self, capability: &'a dyn Sorts) -> Self {
+        self.sorts = Some(capability);
+        self
+    }
+}
+
 impl Capabilities<'_> {
     /// No capability (honest: only `None`s).
     pub const NONE: Capabilities<'static> = Capabilities {
@@ -110,6 +123,7 @@ impl Capabilities<'_> {
         pages: None,
         edits: None,
         viewport: None,
+        sorts: None,
     };
 
     /// The capabilities this handle reports, by the words of the fields (`shows-many`, `pages` ...), in field order: the ONE
@@ -125,6 +139,7 @@ impl Capabilities<'_> {
             (self.chooses_from.is_some(), "chooses-from"),
             (self.pages.is_some(), "pages"),
             (self.edits.is_some(), "edits"),
+            (self.sorts.is_some(), "sorts"),
         ]
         .into_iter()
         .filter(|(there, _)| *there)
