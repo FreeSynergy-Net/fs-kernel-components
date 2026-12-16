@@ -749,7 +749,7 @@ Test-only names (outside the contract): 58. Exceptions: 29.
 | `fs-range` | `range.root` | general | mapped |
 | `fs-row-table-edge` | `row-table.edge` | general | mapped |
 | `fs-row-table-head-cell` | `row-table.head-cell` | general | mapped |
-| `fs-row-table-head-cell-sortable` | `row-table.head-cell` | general | mapped |
+| `fs-row-table-head-cell-sortable` | `row-table.head-cell:sortable` | general | mapped |
 | `fs-row-table` | `row-table.root` | general | mapped |
 | `fs-row-table-head-cell-sorted` | `row-table:sorted` | general | mapped |
 | `fs-rd-hit-path` | `search-hit.path` | general | mapped |

@@ -26,6 +26,7 @@ mod store;
 mod stored;
 mod styles;
 mod view;
+pub mod words;
 
 pub use column_default::ColumnDefault;
 pub use component::RowTableComponent;
@@ -35,7 +36,7 @@ pub use head_metrics::HeadMetrics;
 pub use keeper::LayoutKeeper;
 pub use kind::{MountedRowTable, RowTable};
 pub use layout::ColumnLayout;
-pub use legacy_store::FileColumnStore;
+pub use legacy_store::{LegacyColumnSource, MigratingStore};
 pub use limits::WidthLimits;
 pub use place::Place;
 pub use problem::{LayoutProblem, StoreProblem};
