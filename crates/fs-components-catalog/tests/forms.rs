@@ -71,7 +71,10 @@ fn nineteen_blocks_name_their_form_and_the_rest_none() {
     // contract 0.19: the base of the list kinds reads rows like the table
     assert_eq!(forms_of(&c, "list"), ["rows@^1.0.0"]);
     // the canvas shows the items of a whiteboard or a drawing at their places (H-3)
-    assert_eq!(forms_of(&c, "canvas"), ["cards-on-canvas@^1.0.0"]);
+    assert_eq!(
+        forms_of(&c, "canvas"),
+        ["cards-on-canvas@^1.0.0", "frame-kinds@^1.0.0"]
+    );
     let named = c.iter().filter(|b| !b.forms.is_empty()).count();
     assert_eq!(
         named, 27,
