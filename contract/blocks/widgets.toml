@@ -330,6 +330,7 @@ accepts = [
   { slot = "activate", kind = "command", within = "items" },
   { slot = "menu", kind = "command", within = "items", repeat = 8 },
   { slot = "view", kind = "command", args = ["x", "y", "zoom"] },
+  { slot = "create", kind = "command", args = ["kind", "rule", "x1", "y1", "x2", "y2"] },
 ]
 forms = ["cards-on-canvas@^1.0.0"]
 naming = "own"
