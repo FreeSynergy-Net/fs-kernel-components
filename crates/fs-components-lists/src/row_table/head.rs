@@ -10,11 +10,13 @@ use blinc_cn::components::context_menu::context_menu;
 use blinc_layout::div::{Div, div};
 use blinc_layout::text;
 use fs_components_core::form_view::DrawCtx;
+use fs_components_core::icon::Tone;
+use fs_components_core::icon_named::icon_named;
 use fs_components_form::capability::Told;
 use fs_components_form::sorting::{ColumnKey, SortDirection, SortState};
 use fs_types::contract_name::CheckedName;
 
-use super::{ColumnLayout, HeadMetrics, Place, RowTableState};
+use super::{ColumnLayout, HeadMetrics, LayoutProblem, Place, RowTableState, words};
 use crate::keys::{Key, KeyEvent, bind_keys};
 use crate::table::kind::ColumnWidth;
 
@@ -41,9 +43,9 @@ impl HeadParts {
             .map_or_else(|| key.as_str().to_owned(), |(_, t)| t.clone())
     }
 
-    /// Say a refusal to the person, then draw again.
-    fn refused(&self, why: &impl std::fmt::Display) {
-        self.ctx.overlays.toast(&why.to_string(), false);
+    /// Say the text named `code` to the person (a named text object, never a literal).
+    fn said(&self, code: &str) {
+        self.ctx.overlays.toast(&words::say(&self.ctx, code), false);
     }
 
     fn done(&self) {
@@ -52,25 +54,26 @@ impl HeadParts {
 
     fn pressed(&self, key: &ColumnKey) {
         if let Ok(Told::No(reason)) = self.state.press(key) {
-            self.refused(&(self.ctx.say)(reason.text().as_str()));
+            self.said(reason.text().as_str());
         }
         self.done();
     }
 
-    fn change<T, E: std::fmt::Display>(&self, did: Result<T, E>) {
+    fn change<T>(&self, did: Result<T, LayoutProblem>) {
         if let Err(why) = did {
-            self.refused(&why);
+            self.said(why.code());
         }
         self.done();
     }
 }
 
-fn arrow(metrics: &HeadMetrics, state: SortState) -> &str {
-    match state.direction() {
-        Some(SortDirection::Ascending) => &metrics.arrow_ascending,
-        Some(SortDirection::Descending) => &metrics.arrow_descending,
-        None => "",
-    }
+/// The icon of a sorted column, by its freedesktop name (data); none for an unsorted one.
+fn arrow(metrics: &HeadMetrics, state: SortState) -> Option<Div> {
+    let name = match state.direction()? {
+        SortDirection::Ascending => &metrics.icon_ascending,
+        SortDirection::Descending => &metrics.icon_descending,
+    };
+    Some(icon_named(name, metrics.icon_px, Tone::Normal))
 }
 
 /// The head row: one cell per shown column of the layout, `widths` in the same order.
@@ -84,7 +87,6 @@ pub fn head_row(parts: &HeadParts, widths: &[(ColumnKey, f32)]) -> Div {
         .h(metrics.height);
     for (key, width) in widths {
         let state = parts.state.sorting().state_of(key);
-        let label = format!("{} {}", parts.title(key), arrow(metrics, state));
         let mut cell = div()
             .id(format!("{}-head-{key}", parts.id))
             .class("fs-row-table-head-cell")
@@ -99,7 +101,10 @@ pub fn head_row(parts: &HeadParts, widths: &[(ColumnKey, f32)]) -> Div {
             )
             .w(*width)
             .relative()
-            .child(text(label.trim_end().to_owned()).no_wrap().no_cursor());
+            .child(text(parts.title(key)).no_wrap().no_cursor());
+        if let Some(mark) = arrow(metrics, state) {
+            cell = cell.child(mark);
+        }
         if state.direction().is_some() {
             cell = cell.class("fs-row-table-head-cell-sorted");
         }
@@ -171,19 +176,20 @@ fn keyed(cell: Div, parts: &HeadParts, key: &ColumnKey, width: f32, sortable: bo
 
 fn chooser(parts: &HeadParts, x: f32, y: f32) {
     let layout = parts.state.keeper().layout();
+    let (hide, show) = (
+        words::say(&parts.ctx, "row-table.hide-column"),
+        words::say(&parts.ctx, "row-table.show-column"),
+    );
     let mut menu = context_menu().at(x, y);
     for key in layout.order() {
-        let tick = if layout.is_shown(key) {
-            "\u{2713}  "
-        } else {
-            "     "
-        };
-        let label = format!("{tick}{}", parts.title(key));
-        if layout.is_shown(key) && !layout.can_hide(key) {
-            menu = menu.item_disabled(label);
+        let shown = layout.is_shown(key);
+        let title = parts.title(key);
+        if shown && !layout.can_hide(key) {
+            let kept = words::say(&parts.ctx, "row-table.always-shown");
+            menu = menu.item_disabled(format!("{title} ({kept})"));
         } else {
             let (parts, key) = (parts.clone(), key.clone());
-            let shown = layout.is_shown(&key);
+            let label = format!("{} {title}", if shown { &hide } else { &show });
             menu = menu.item(label, move || {
                 let keeper = parts.state.keeper();
                 parts.change(if shown {
@@ -194,10 +200,11 @@ fn chooser(parts: &HeadParts, x: f32, y: f32) {
             });
         }
     }
+    let reset_label = words::say(&parts.ctx, "row-table.reset-columns");
     let parts = parts.clone();
     let _ = menu
         .separator()
-        .item("Reset columns", move || {
+        .item(reset_label, move || {
             parts.change(parts.state.keeper().reset());
         })
         .show();

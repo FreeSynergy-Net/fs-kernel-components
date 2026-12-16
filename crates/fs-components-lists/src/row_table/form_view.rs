@@ -19,7 +19,7 @@ use fs_types::contract_name::CheckedName;
 
 use super::{
     ColumnDefault, ColumnDefaults, ColumnStore, HeadParts, LayoutKeeper, MemoryStore,
-    RowTableState, WidthLimits, head_row,
+    RowTableState, WidthLimits, head_row, words,
 };
 use crate::grid::Column;
 use crate::list::ListBinding;
@@ -143,7 +143,8 @@ impl BlincMounted for MountedRowTable {
                 return div().class("fs-row-table").w(width).child(table.build());
             };
             if state.keeper().take_not_read().is_some() {
-                ctx.overlays.toast(&not_read_words(&ctx), false);
+                ctx.overlays
+                    .toast(&words::say(&ctx, "row-table.layout-not-read"), false);
             }
             let layout = state.keeper().layout();
             let chosen: Vec<(usize, ColumnKey)> = layout
@@ -195,17 +196,6 @@ impl BlincMounted for MountedRowTable {
                 .head_with(Arc::new(move || head_row(&parts, &widths)));
             div().class("fs-row-table").w(width).child(table.build())
         })
-    }
-}
-
-/// "The layout could not be read": the host's sentence, else the words of the data file.
-fn not_read_words(ctx: &DrawCtx) -> String {
-    let key = "row-table.layout-not-read";
-    let said = (ctx.say)(key);
-    if said == key {
-        super::HeadMetrics::not_read_words().to_owned()
-    } else {
-        said
     }
 }
 

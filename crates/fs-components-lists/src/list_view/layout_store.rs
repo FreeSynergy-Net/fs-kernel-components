@@ -51,6 +51,21 @@ impl FileStore {
     }
 }
 
+impl FileStore {
+    /// The text kept for this view; a file that is not there is `Ok(None)`, a file that is there and cannot be read is the error (the
+    /// migration source of the row-table reports it; `LayoutStore::load` still answers `None` for both).
+    ///
+    /// # Errors
+    /// The `io` error of a file that exists and cannot be read.
+    pub fn try_load(&self, view: &str) -> std::io::Result<Option<String>> {
+        match std::fs::read_to_string(self.file(view)) {
+            Ok(text) => Ok(Some(text)),
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
+            Err(e) => Err(e),
+        }
+    }
+}
+
 impl LayoutStore for FileStore {
     fn load(&self, view: &str) -> Option<String> {
         std::fs::read_to_string(self.file(view)).ok()

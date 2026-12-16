@@ -13,31 +13,15 @@ pub struct HeadMetrics {
     pub edge: f32,
     /// The step of a width key, in logical pixels.
     pub step: f32,
-    /// The arrow of an ascending column.
-    pub arrow_ascending: String,
-    /// The arrow of a descending column.
-    pub arrow_descending: String,
+    /// The icon name of an ascending column (`view-sort-ascending`).
+    pub icon_ascending: String,
+    /// The icon name of a descending column (`view-sort-descending`).
+    pub icon_descending: String,
+    /// The size of the arrow icon in logical pixels.
+    pub icon_px: f32,
 }
 
 impl HeadMetrics {
-    /// The words shown when the layout of the person could not be read (a host text wins).
-    ///
-    /// # Panics
-    /// Never for the shipped file (a test reads it).
-    #[must_use]
-    pub fn not_read_words() -> &'static str {
-        static ONCE: OnceLock<String> = OnceLock::new();
-        ONCE.get_or_init(|| {
-            let table: toml::Table = include_str!("../../data/columns.toml")
-                .parse()
-                .expect("data/columns.toml is valid");
-            table["texts"]["layout_not_read"]
-                .as_str()
-                .expect("data/columns.toml: texts.layout_not_read")
-                .to_owned()
-        })
-    }
-
     /// The shipped data, read once.
     ///
     /// # Panics
@@ -64,8 +48,9 @@ impl HeadMetrics {
                 height: number("height"),
                 edge: number("edge"),
                 step: number("step"),
-                arrow_ascending: word("arrow_ascending"),
-                arrow_descending: word("arrow_descending"),
+                icon_ascending: word("icon_ascending"),
+                icon_descending: word("icon_descending"),
+                icon_px: number("icon_px"),
             }
         })
     }

@@ -203,7 +203,7 @@ widget = "RowTable"
 summary = "A table of rows with several information columns: a press on a head sorts (up, down, none), the person chooses, orders and resizes the columns."
 summary_de = "Eine Tabelle aus Zeilen mit mehreren Informationsspalten: ein Druck auf den Kopf sortiert (auf, ab, aus), die Spalten wählt, ordnet und verbreitert man selbst."
 parts = ["root", "head", "head-cell", "sort-arrow", "edge", "chooser", "row", "cell", "empty", "failed"]
-states = ["hover", "selected", "focus", "busy", "sorted"]
+states = ["hover", "selected", "focus", "busy", "sorted", "sortable"]
 
 [block.grid-table]
 mark = "drawn"

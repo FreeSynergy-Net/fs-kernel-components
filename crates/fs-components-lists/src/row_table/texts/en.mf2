@@ -1,0 +1,19 @@
+# The words of the row-table, English (ADR 0057: MessageFormat 2). Every id needs a German twin in de.mf2. A host text of the same id wins.
+row-table.layout-not-read = The saved column layout could not be read; the default columns are shown.
+row-table.layout-no-columns = The view has no columns.
+row-table.layout-duplicate-column = Two columns have the same key.
+row-table.layout-nothing-shown = No column is shown by default.
+row-table.layout-unknown-column = There is no such column.
+row-table.layout-column-kept = This column cannot be hidden.
+row-table.layout-last-column = This is the last column shown; one must stay.
+row-table.layout-bad-limits = The least width is above the most.
+row-table.layout-bad-data = The column limits are not valid.
+row-table.layout-not-kept = The choice of columns could not be kept.
+row-table.store-read-only = This store is read-only; use the settings store.
+row-table.store-unreadable = The saved layout could not be read.
+row-table.store-not-written = The layout could not be written.
+row-table.reset-columns = Reset columns
+row-table.hide-column = Hide
+row-table.show-column = Show
+row-table.always-shown = always shown
+state.refused.sorted-by-column = The list is sorted by a column; sort by none to move items by hand.

@@ -1,0 +1,19 @@
+# Die Texte der Zeilentabelle, Deutsch (ADR 0057: MessageFormat 2). Jede Kennung hat ein englisches Gegenstück in en.mf2. Ein Text des Hosts mit derselben Kennung gilt vorrangig.
+row-table.layout-not-read = Die gespeicherte Spaltenwahl konnte nicht gelesen werden; es werden die Standardspalten gezeigt.
+row-table.layout-no-columns = Die Ansicht hat keine Spalten.
+row-table.layout-duplicate-column = Zwei Spalten haben denselben Schlüssel.
+row-table.layout-nothing-shown = Standardmäßig ist keine Spalte sichtbar.
+row-table.layout-unknown-column = Diese Spalte gibt es nicht.
+row-table.layout-column-kept = Diese Spalte kann nicht ausgeblendet werden.
+row-table.layout-last-column = Das ist die letzte sichtbare Spalte; eine muss bleiben.
+row-table.layout-bad-limits = Die kleinste Breite ist größer als die größte.
+row-table.layout-bad-data = Die Spaltengrenzen sind nicht gültig.
+row-table.layout-not-kept = Die Spaltenwahl konnte nicht gespeichert werden.
+row-table.store-read-only = Dieser Speicher ist nur lesbar; nimm den Einstellungsspeicher.
+row-table.store-unreadable = Die gespeicherte Anordnung konnte nicht gelesen werden.
+row-table.store-not-written = Die Anordnung konnte nicht geschrieben werden.
+row-table.reset-columns = Spalten zurücksetzen
+row-table.hide-column = Ausblenden
+row-table.show-column = Einblenden
+row-table.always-shown = immer sichtbar
+state.refused.sorted-by-column = Die Liste ist nach einer Spalte sortiert; stelle die Sortierung auf „keine“, um Einträge von Hand zu verschieben.

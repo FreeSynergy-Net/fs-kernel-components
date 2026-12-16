@@ -47,15 +47,58 @@ impl fmt::Display for LayoutProblem {
     }
 }
 
+impl LayoutProblem {
+    /// The name of the text object that says this to the person.
+    #[must_use]
+    pub fn code(&self) -> &'static str {
+        match self {
+            Self::NoColumns => "row-table.layout-no-columns",
+            Self::DuplicateKey(_) => "row-table.layout-duplicate-column",
+            Self::NothingShown => "row-table.layout-nothing-shown",
+            Self::UnknownColumn(_) => "row-table.layout-unknown-column",
+            Self::KeptShown(_) => "row-table.layout-column-kept",
+            Self::LastShown(_) => "row-table.layout-last-column",
+            Self::BadLimits => "row-table.layout-bad-limits",
+            Self::BadData(_) => "row-table.layout-bad-data",
+            Self::NotKept(_) => "row-table.layout-not-kept",
+        }
+    }
+}
+
 impl std::error::Error for LayoutProblem {}
 
-/// Pattern: Value Object – a store could not keep a layout. The reason is the store's own words (an edge: a file, a setting).
+/// Pattern: Value Object – why a store could not give or keep a layout. A closed set; the detail is the store's own words (an edge: a
+/// file, a setting) and is never shown to the person: the person reads the text named by [`StoreProblem::code`].
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub struct StoreProblem(pub String);
+#[non_exhaustive]
+pub enum StoreProblem {
+    /// The store only reads (a migration source): new writes go to another store.
+    ReadOnly,
+    /// Something is kept and could not be read.
+    Unreadable(String),
+    /// A layout could not be written.
+    NotWritten(String),
+}
+
+impl StoreProblem {
+    /// The name of the text object that says this to the person.
+    #[must_use]
+    pub fn code(&self) -> &'static str {
+        match self {
+            Self::ReadOnly => "row-table.store-read-only",
+            Self::Unreadable(_) => "row-table.store-unreadable",
+            Self::NotWritten(_) => "row-table.store-not-written",
+        }
+    }
+}
 
 impl fmt::Display for StoreProblem {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(&self.0)
+        match self {
+            Self::ReadOnly => f.write_str("read-only store"),
+            Self::Unreadable(why) => write!(f, "unreadable: {why}"),
+            Self::NotWritten(why) => write!(f, "not written: {why}"),
+        }
     }
 }
 
