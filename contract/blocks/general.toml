@@ -207,7 +207,7 @@ states = ["hover", "selected", "focus", "busy", "sorted"]
 
 [block.grid-table]
 mark = "drawn"
-# A table whose cell the keyboard stands on and that opens for edit (a spreadsheet); extends `table` (H-2, CUT-table-kinds). The edit goes by the channel `change` of the capability `edits`.
+# A table whose cell the keyboard stands on (a spreadsheet); extends `table` (H-2, CUT-table-kinds). It mounts the old `grid` view (Strangler Fig); the cell edit (the capability `edits`) is added to `has` when it is wired.
 accepts = [
   { slot = "activate", kind = "command" },
   { slot = "menu", kind = "command", repeat = 8 },
@@ -215,7 +215,7 @@ accepts = [
 reports = ["choice"]
 forms = ["rows@^1.0.0"]
 extends = ["table"]
-has = ["shows-many", "pages", "edits"]
+has = ["shows-many", "pages"]
 naming = "own"
 reason = "A spreadsheet-like table where every cell is data and opens for edit; the nearest ARIA role is `grid`, which the block `grid` already names."
 scope = "general"
