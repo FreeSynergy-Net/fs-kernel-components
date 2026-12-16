@@ -42,3 +42,7 @@ word_name!(
     /// A kind of frame the owner declares (`rect`, `ellipse`, `line`): data of the bound module, never a list of the canvas.
     FrameKind
 );
+word_name!(
+    /// A named argument of a slot report (`kind`, `x1`, `item`): the word the form action receives.
+    ArgName
+);

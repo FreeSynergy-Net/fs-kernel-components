@@ -10,3 +10,14 @@ pub enum Stacking {
     /// Behind all others.
     Back,
 }
+
+impl Stacking {
+    /// The data word (the `to` argument on the wire).
+    #[must_use]
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::Front => "front",
+            Self::Back => "back",
+        }
+    }
+}

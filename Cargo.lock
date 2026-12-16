@@ -1881,7 +1881,12 @@ dependencies = [
 name = "fs-components-canvas"
 version = "0.8.1"
 dependencies = [
+ "blinc_layout",
+ "fs-components-catalog",
+ "fs-components-core",
  "fs-components-form",
+ "fs-components-styles",
+ "fs-components-words",
  "fs-kernel-decision",
  "fs-types",
  "toml",

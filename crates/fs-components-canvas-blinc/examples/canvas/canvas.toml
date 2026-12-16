@@ -64,12 +64,15 @@ to = "ship"
 # `segment` = a line from the start point to the end point.
 [[frame_kind]]
 kind = "rect"
+icon = "draw-rectangle"
 rule = "box"
 
 [[frame_kind]]
 kind = "ellipse"
+icon = "draw-ellipse"
 rule = "box"
 
 [[frame_kind]]
 kind = "line"
+icon = "draw-line"
 rule = "segment"

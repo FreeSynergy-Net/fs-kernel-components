@@ -6,8 +6,8 @@
 use std::sync::{Mutex, PoisonError};
 
 use fs_components_canvas::{
-    Binding, CanvasCommand, CanvasLimits, Frame, FrameKind, FrameKindDecl, FrameRule, Layer,
-    Payload, Placement, Stacking,
+    Binding, CanvasCommand, CanvasLimits, Frame, FrameKind, FrameKindDecl, FrameRule, IconName,
+    Layer, Payload, Placement, Stacking,
 };
 use fs_components_canvas_blinc::{CanvasSource, Face, Reading};
 use fs_components_form::capability::{Done, Edge, Told};
@@ -102,7 +102,13 @@ impl Board {
             .map(|row| {
                 let rule = FrameRule::parse(text(row, "rule")).expect("a rule word in the sample");
                 let word = FrameKind::parse(text(row, "kind")).expect("a kind word in the sample");
-                FrameKindDecl::new(word, rule)
+                let decl = FrameKindDecl::new(word, rule);
+                match row.get("icon").and_then(toml::Value::as_str) {
+                    Some(icon) => {
+                        decl.with_icon(IconName::parse(icon).expect("an icon name in the sample"))
+                    }
+                    None => decl,
+                }
             })
             .collect();
         Self {

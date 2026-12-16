@@ -1,0 +1,27 @@
+# Pattern: Registry (data) - the words of the form channels a canvas reads. The module serves its form under these channel
+# names (a layout may rename them in the module's map); the canvas knows no field of a module.
+#
+# One row of the form is ONE of two things: an item of the canvas (it has the channels x, y, width, height) or a frame kind the
+# module serves (it has the channel `frame-kind-rule`; the kind word is its channel `kind`).
+[item]
+x = "x"
+y = "y"
+width = "width"
+height = "height"
+layer = "layer"
+# The channel `links`: the values are the keys of the items this one is linked to (a connector each).
+links = "links"
+label = "label"
+body = "body"
+# The kind word of a drawn shape; no value = a card.
+shape = "shape"
+# `true` = the segment runs upward to the right.
+rising = "rising"
+
+# A record of the form `frame-kinds@1.0.0` (interfaces 0.7.5; one per drawable kind): `label` = the kind word, `rule` = `box` |
+# `segment`, `icon` = a freedesktop icon NAME (optional; missing = the default frame icon of data/tools.toml). A row with a
+# `rule` channel is a kind row (it is no item).
+[kind]
+word = "label"
+rule = "rule"
+icon = "icon"

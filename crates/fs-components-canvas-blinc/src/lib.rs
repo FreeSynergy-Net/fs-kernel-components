@@ -15,6 +15,7 @@
 
 mod action;
 mod face;
+mod form_painter;
 mod host;
 mod layers;
 mod look;
@@ -26,6 +27,7 @@ mod toolbar_look;
 mod widget;
 
 pub use face::{Face, Surface};
+pub use form_painter::BlincPainter;
 pub use shell::{Options, Picture, ShellError, Step, launch, snapshot};
 pub use source::{CanvasSource, Reading};
 pub use widget::CanvasWidget;

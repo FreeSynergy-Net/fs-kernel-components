@@ -33,7 +33,7 @@ impl FrameTool {
     #[must_use]
     pub fn new(decl: FrameKindDecl) -> Self {
         Self {
-            identity: ToolIdentity::frame(decl.kind()),
+            identity: ToolIdentity::frame(&decl),
             decl,
             drawing: Mutex::new(None),
         }

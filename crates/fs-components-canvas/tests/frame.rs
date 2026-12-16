@@ -8,8 +8,8 @@ use std::sync::Arc;
 
 use fs_components_canvas::tool::{Button, Overlay, Phase};
 use fs_components_canvas::{
-    Binding, Canvas, CanvasCommand, FrameKind, FrameKindDecl, FrameRule, Payload, Slots, ToolName,
-    frame_arg, slot,
+    Binding, Canvas, CanvasCommand, FrameKind, FrameKindDecl, FrameRule, IconName, Payload, Slots,
+    ToolName, frame_arg, slot,
 };
 use fs_components_form::capability::Told;
 use fs_components_form::state::{Allowed, Aspect, HasState};
@@ -26,10 +26,16 @@ impl Binding for Drawer {
     }
 
     fn frame_kinds(&self) -> Vec<FrameKindDecl> {
-        [("rect", FrameRule::Box), ("line", FrameRule::Segment)]
-            .into_iter()
-            .map(|(word, rule)| FrameKindDecl::new(FrameKind::parse(word).unwrap(), rule))
-            .collect()
+        [
+            ("rect", FrameRule::Box, "draw-rectangle"),
+            ("line", FrameRule::Segment, "draw-line"),
+        ]
+        .into_iter()
+        .map(|(word, rule, icon)| {
+            FrameKindDecl::new(FrameKind::parse(word).unwrap(), rule)
+                .with_icon(IconName::parse(icon).unwrap())
+        })
+        .collect()
     }
 }
 
@@ -54,7 +60,7 @@ fn gesture(c: &Canvas, from: (f64, f64), to: (f64, f64)) -> Vec<CanvasCommand> {
 }
 
 #[test]
-fn the_declared_kinds_become_tools_with_names_and_icons_from_data() {
+fn the_declared_kinds_become_tools_with_names_from_data_and_icons_from_the_owner() {
     let c = canvas(&Owner::saying(yes));
     let names: Vec<String> = c
         .toolbox()

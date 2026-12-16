@@ -12,13 +12,8 @@ icon = "draw-connector"
 name = "tool.note"
 icon = "note"
 
-# One frame tool per kind the bound module declares. The name is the prefix and the kind word; the icon is the one of the
-# kind in [frame_icons], or the default here (the module may declare a kind this file does not know).
+# One frame tool per kind the bound module declares. The name is the prefix and the kind word; the icon NAME comes from the
+# module's declaration of the kind (the canvas holds no list of kinds); this default is used when the module names none.
 [frame]
 name_prefix = "tool.frame."
 icon = "draw-polyline"
-
-[frame_icons]
-rect = "draw-rectangle"
-ellipse = "draw-ellipse"
-line = "draw-line"
