@@ -333,6 +333,8 @@ accepts = [
   { slot = "create", kind = "command", args = ["kind", "rule", "x1", "y1", "x2", "y2"] },
   { slot = "frame-kinds", kind = "records" },
   { slot = "frame-kind-name", kind = "value", basic = ["text"], role = "display", within = "frame-kinds" },
+  { slot = "frame-kind-rule", kind = "value", basic = ["text"], role = "compact", within = "frame-kinds" },
+  { slot = "frame-kind-icon", kind = "value", basic = ["text"], role = "compact", within = "frame-kinds" },
 ]
 forms = ["cards-on-canvas@^1.0.0"]
 naming = "own"
