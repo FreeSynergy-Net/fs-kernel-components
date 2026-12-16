@@ -11,7 +11,9 @@ use fs_components_lists::row_table::fake::{FakeRowTable, key, sample_defaults, s
 use fs_components_lists::row_table::kit::{
     check_layout, check_row_table, check_sort_cycle, check_sorting, check_store,
 };
-use fs_components_lists::row_table::{MemoryStore, NoStore, RowTableView, WidthLimits};
+use fs_components_lists::row_table::{
+    ColumnStore, FileColumnStore, MemoryStore, NoStore, RowTableView, WidthLimits,
+};
 use fs_components_lists::table::kind::ColumnWidth;
 use fs_types::contract_name::CheckedName;
 
@@ -72,4 +74,23 @@ fn a_fake_row_table_holds_and_its_choice_survives_a_reopen() {
         again.sorted_by().is_none(),
         "the sort is not kept, only the columns"
     );
+}
+
+#[test]
+fn the_file_store_kind_holds_the_store_rows_and_reads_what_the_old_view_kept() {
+    let dir = std::env::temp_dir().join(format!("fs-row-table-store-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let (a, b) = (sample_view(), ViewName::parse("other").expect("a word"));
+    let store = FileColumnStore::in_dir(&dir);
+    assert_eq!(check_store(&store, &a, &b), []);
+    // what the old `list_view` kept (its text words) reads through the new kind
+    let old = fs_components_lists::list_view::FileStore::new(&dir);
+    fs_components_lists::list_view::LayoutStore::save(
+        &old,
+        "files-list",
+        "order=name,size;width.name=250",
+    );
+    let kept = store.load(&a).expect("read").expect("kept");
+    assert_eq!(kept.as_text(), "order=name,size;width.name=250");
+    let _ = std::fs::remove_dir_all(dir);
 }

@@ -13,8 +13,11 @@ use super::{StoreProblem, StoredLayout};
 
 /// Pattern: Strategy – keeps and gives back the layout of a view.
 pub trait ColumnStore: Send + Sync {
-    /// What is kept for this view, if anything.
-    fn load(&self, view: &ViewName) -> Option<StoredLayout>;
+    /// What is kept for this view: `Ok(None)` = nothing kept yet.
+    ///
+    /// # Errors
+    /// [`StoreProblem`] when something is kept and could not be read (never a silent fallback).
+    fn load(&self, view: &ViewName) -> Result<Option<StoredLayout>, StoreProblem>;
 
     /// Keep this for this view.
     ///
@@ -28,8 +31,8 @@ pub trait ColumnStore: Send + Sync {
 pub struct NoStore;
 
 impl ColumnStore for NoStore {
-    fn load(&self, _view: &ViewName) -> Option<StoredLayout> {
-        None
+    fn load(&self, _view: &ViewName) -> Result<Option<StoredLayout>, StoreProblem> {
+        Ok(None)
     }
 
     fn save(&self, _view: &ViewName, _layout: &StoredLayout) -> Result<(), StoreProblem> {
@@ -42,12 +45,12 @@ impl ColumnStore for NoStore {
 pub struct MemoryStore(Mutex<BTreeMap<ViewName, StoredLayout>>);
 
 impl ColumnStore for MemoryStore {
-    fn load(&self, view: &ViewName) -> Option<StoredLayout> {
+    fn load(&self, view: &ViewName) -> Result<Option<StoredLayout>, StoreProblem> {
         let kept = self
             .0
             .lock()
             .unwrap_or_else(std::sync::PoisonError::into_inner);
-        kept.get(view).cloned()
+        Ok(kept.get(view).cloned())
     }
 
     fn save(&self, view: &ViewName, layout: &StoredLayout) -> Result<(), StoreProblem> {

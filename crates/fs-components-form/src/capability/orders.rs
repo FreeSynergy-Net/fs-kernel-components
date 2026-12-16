@@ -10,6 +10,7 @@ use crate::component::{ItemKey, Mounted, ViewState};
 use crate::form_write::{FormWrite, Gesture, WriteArg, WriteValue, arg, trigger};
 use crate::key::{Key, KeyEvent};
 use crate::roving;
+use crate::sorting::{Sorting, order_locked};
 use crate::state::Reason;
 
 /// Pattern: Value Object – where a carried item would go.
@@ -46,6 +47,8 @@ fn args(to: &Destination) -> Vec<WriteArg> {
 pub struct Order {
     sink: Arc<dyn FormWrite>,
     carry: Mutex<Carry>,
+    /// The sort of the same view: while a column sort is active, nothing is carried (the order is the sort's).
+    sorting: Option<Arc<Sorting>>,
 }
 
 /// What [`Order`] keeps.
@@ -62,7 +65,23 @@ impl Order {
         Self {
             sink,
             carry: Mutex::new(Carry::default()),
+            sorting: None,
         }
+    }
+
+    /// An order that is locked while `sorting` has a column sorted (the sort and the manual order never both rule one set).
+    #[must_use]
+    pub fn locked_while_sorted(mut self, sorting: Arc<Sorting>) -> Self {
+        self.sorting = Some(sorting);
+        self
+    }
+
+    /// The refusal while the set is sorted by a column.
+    fn sorted_refusal(&self) -> Option<Told> {
+        self.sorting
+            .as_ref()
+            .filter(|sorting| sorting.current().is_some())
+            .map(|_| Told::No(order_locked()))
     }
 
     /// Take the items of `listing`: a carried item that vanished is dropped (carry cancelled, nothing sent).
@@ -89,6 +108,9 @@ impl Order {
 
     /// Start carrying `item`.
     pub fn lift(&self, item: &ItemKey) -> Told {
+        if let Some(refused) = self.sorted_refusal() {
+            return refused;
+        }
         let mut carry = lock(&self.carry);
         let Some(at) = carry.items.iter().position(|held| held == item) else {
             return Told::No(Reason::refused(404, "item-not-here"));
@@ -103,6 +125,9 @@ impl Order {
 
     /// May the carried item go to `to`? A `No` is what the refusal shows.
     pub fn may_go(&self, to: &Destination) -> Told {
+        if let Some(refused) = self.sorted_refusal() {
+            return refused;
+        }
         let Some(item) = self.carried() else {
             return Told::Nothing;
         };
@@ -118,6 +143,10 @@ impl Order {
 
     /// Put it there.
     pub fn put(&self, to: &Destination) -> Told {
+        if let Some(refused) = self.sorted_refusal() {
+            lock(&self.carry).held = None;
+            return refused;
+        }
         let Some(item) = self.carried() else {
             return Told::Nothing;
         };

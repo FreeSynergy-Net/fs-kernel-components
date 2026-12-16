@@ -7,6 +7,7 @@ mod column_key;
 mod column_sort;
 mod direction;
 mod held;
+mod lock;
 mod problem;
 mod state;
 
@@ -14,5 +15,6 @@ pub use column_key::ColumnKey;
 pub use column_sort::ColumnSort;
 pub use direction::SortDirection;
 pub use held::Sorting;
+pub use lock::order_locked;
 pub use problem::SortProblem;
 pub use state::SortState;

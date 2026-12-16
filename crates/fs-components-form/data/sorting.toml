@@ -1,0 +1,5 @@
+# The words of sorting (CLAUDE.md 7a.10: data, not code).
+# While a column sort is active the manual order (drag) is locked: the refusal says why, by a code word of the text `state.refused.<word>`.
+[order_locked]
+status = 409
+word = "sorted-by-column"
