@@ -13,7 +13,7 @@ use fs_components_core::form_view::BlincFormView;
 use crate::linked_package::LinkedPackage;
 
 /// One line per component that draws a form (Blinc family): how its view is made.
-const LINKED: [fn() -> Box<dyn BlincFormView>; 20] = [
+const LINKED: [fn() -> Box<dyn BlincFormView>; 21] = [
     || Box::new(fs_components_kanban::View),
     || Box::new(fs_components_workbenches::people::View),
     || Box::new(fs_components_workbenches::code_editor::View),
@@ -34,6 +34,7 @@ const LINKED: [fn() -> Box<dyn BlincFormView>; 20] = [
     || Box::new(fs_components_timeline::form_view::View),
     || Box::new(fs_components_app::FieldGroupsView),
     || Box::new(fs_components_canvas_blinc::form_view::View),
+    || Box::new(fs_components_widgets::breadcrumb::form_view::View),
 ];
 
 /// The source of the components compiled in: the one list, as packages.
