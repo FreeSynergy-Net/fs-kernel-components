@@ -30,7 +30,7 @@ fn embedded_triggers_parse() {
         let word = TriggerWord::parse(w).expect("kebab");
         assert!(words.contains(&word), "{w}");
     }
-    assert_eq!(words.len(), 15);
+    assert_eq!(words.len(), 16);
 }
 
 #[test]

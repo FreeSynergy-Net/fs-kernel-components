@@ -77,7 +77,7 @@ fn nineteen_blocks_name_their_form_and_the_rest_none() {
     );
     let named = c.iter().filter(|b| !b.forms.is_empty()).count();
     assert_eq!(
-        named, 29,
+        named, 30,
         "only these blocks name a form (SQ-2, timeline, A2, the two blocks of the views, the code editor, the tablist, the calendar block, the task row, the quick add, the select, the field groups, the scene, the lightbox, the toolbar and the list)"
     );
 }
