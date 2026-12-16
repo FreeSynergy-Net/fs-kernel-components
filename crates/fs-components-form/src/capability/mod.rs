@@ -17,6 +17,7 @@ mod on_timeline;
 mod orders;
 mod pages;
 mod shows_many;
+mod sorts;
 mod told;
 mod viewport;
 
@@ -30,6 +31,7 @@ pub use on_timeline::{NoWatch, OnTimeline, SpanWatch, TimeWindow, Zoom};
 pub use orders::{Destination, Order, Orders};
 pub use pages::{PageSource, Pages, Paging, Total};
 pub use shows_many::{Picked, Report, ScopeName, Selection, ShowsMany};
+pub use sorts::Sorts;
 pub use told::{Done, Told};
 pub(crate) use told::{both, done, lock};
 pub use viewport::{Viewing, Viewport};

@@ -2091,6 +2091,7 @@ dependencies = [
  "fs-kernel-registry",
  "fs-types",
  "proptest",
+ "toml",
 ]
 
 [[package]]
