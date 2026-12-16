@@ -2,6 +2,8 @@
 //!
 //! Pattern: Object Mother (see `kit_support`).
 
+#![allow(dead_code)]
+
 mod kit_support;
 
 use std::sync::Arc;

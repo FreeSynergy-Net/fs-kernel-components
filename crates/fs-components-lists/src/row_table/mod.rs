@@ -5,8 +5,12 @@
 //! toolkit; drawing belongs to the kind.
 
 mod column_default;
+mod component;
 mod defaults;
 pub mod fake;
+pub mod form_view;
+mod head;
+mod head_metrics;
 mod keeper;
 mod kind;
 pub mod kit;
@@ -14,14 +18,20 @@ mod layout;
 mod layout_text;
 mod legacy_store;
 mod limits;
+mod mounted;
 mod place;
 mod problem;
+mod state;
 mod store;
 mod stored;
+mod styles;
 mod view;
 
 pub use column_default::ColumnDefault;
+pub use component::RowTableComponent;
 pub use defaults::ColumnDefaults;
+pub use head::{HeadParts, head_row};
+pub use head_metrics::HeadMetrics;
 pub use keeper::LayoutKeeper;
 pub use kind::{MountedRowTable, RowTable};
 pub use layout::ColumnLayout;
@@ -29,6 +39,8 @@ pub use legacy_store::FileColumnStore;
 pub use limits::WidthLimits;
 pub use place::Place;
 pub use problem::{LayoutProblem, StoreProblem};
+pub use state::RowTableState;
 pub use store::{ColumnStore, MemoryStore, NoStore};
 pub use stored::StoredLayout;
+pub use styles::STYLES;
 pub use view::RowTableView;
