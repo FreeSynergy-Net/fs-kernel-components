@@ -236,6 +236,7 @@
 "fs-toolbar" = "toolbar.root"
 "fs-toolbar-vertical" = "toolbar/vertical"
 "fs-tool" = "toolbar.action"
+"fs-tool-live" = "toolbar.action"
 "fs-tool-label" = "toolbar.action"
 "fs-tool-on" = "toolbar.action:on"
 "fs-tool-current" = "toolbar.action:current"

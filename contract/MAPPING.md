@@ -4,7 +4,7 @@ Generated from `contract/mapping/*.toml` by `contract/render`. Do not edit. Stat
 
 | Origin | mapped | provisional | remove |
 |---|---|---|---|
-| here | 626 | 373 | 65 |
+| here | 627 | 373 | 65 |
 | coming | 0 | 0 | 0 |
 | external | 0 | 45 | 45 |
 
@@ -941,6 +941,7 @@ Test-only names (outside the contract): 58. Exceptions: 29.
 | `fs-toast-warning` | `toast/warning` | general | mapped |
 | `fs-tool` | `toolbar.action` | general | mapped |
 | `fs-tool-label` | `toolbar.action` | general | mapped |
+| `fs-tool-live` | `toolbar.action` | general | mapped |
 | `fs-tool-current` | `toolbar.action:current` | general | mapped |
 | `fs-tool-disabled` | `toolbar.action:disabled` | general | mapped |
 | `fs-tool-on` | `toolbar.action:on` | general | mapped |
