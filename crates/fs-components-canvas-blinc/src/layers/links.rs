@@ -33,10 +33,9 @@ pub(crate) fn drawn(
 ) -> Vec<Shape> {
     let points = path_of(canvas, course);
     let (length, half) = draw.head();
-    let (Some(first), Some(last)) = (points.first().copied(), points.last().copied()) else {
+    let (Some(_), Some(last)) = (points.first().copied(), points.last().copied()) else {
         return Vec::new();
     };
-    let _ = first;
     vec![
         Shape::Path {
             points,

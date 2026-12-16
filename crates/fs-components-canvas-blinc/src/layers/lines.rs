@@ -17,6 +17,36 @@ fn clipped(line: &str, ellipsis: &str, size: f32, width: f32) -> String {
     if width_of(line, size) <= width {
         return line.to_owned();
     }
+    let chars: Vec<char> = line.chars().collect();
+    let cut = |count: usize| {
+        chars[..count]
+            .iter()
+            .collect::<String>()
+            .trim_end()
+            .to_owned()
+            + ellipsis
+    };
+    // The most letters that still fit: a binary search (a longer cut is never narrower).
+    let (mut low, mut high) = (0, chars.len());
+    let mut best = None;
+    while low < high {
+        let mid = low + (high - low) / 2;
+        if width_of(&cut(mid), size) <= width {
+            best = Some(mid);
+            low = mid + 1;
+        } else {
+            high = mid;
+        }
+    }
+    best.map_or_else(String::new, cut)
+}
+
+/// The simple way, one measure per letter from the end: what the search must equal.
+#[cfg(test)]
+fn clipped_by_loop(line: &str, ellipsis: &str, size: f32, width: f32) -> String {
+    if width_of(line, size) <= width {
+        return line.to_owned();
+    }
     let mut kept: Vec<char> = line.chars().collect();
     while !kept.is_empty() {
         kept.pop();
@@ -77,6 +107,18 @@ mod tests {
         assert_eq!(clipped("Plan", "…", 14.0, 500.0), "Plan");
         let cut = clipped("Plan the release of everything", "…", 14.0, 60.0);
         assert!(cut.ends_with('…') && cut.len() < 30, "{cut}");
+    }
+
+    #[test]
+    fn the_binary_search_gives_what_the_simple_loop_gives() {
+        let line = "Write and publish the release notes for every package";
+        for width in [0.0, 5.0, 12.0, 40.0, 75.0, 120.0, 200.0, 400.0, 900.0] {
+            assert_eq!(
+                clipped(line, "…", 14.0, width),
+                super::clipped_by_loop(line, "…", 14.0, width),
+                "{width}"
+            );
+        }
     }
 
     #[test]

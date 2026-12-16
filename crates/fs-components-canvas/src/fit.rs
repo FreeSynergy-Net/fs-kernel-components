@@ -84,6 +84,9 @@ impl FitRules {
             min_font: span(&t, "text", "min_font_pixels")?,
             ellipsis: word(&t, "text", "ellipsis")?.to_owned(),
         };
+        if rules.max_width.get() <= 2.0 * rules.padding.get() {
+            return Err(bad("node.max_width must be above twice node.padding"));
+        }
         if rules.max_width < rules.min_width {
             return Err(bad("node.max_width is below node.min_width"));
         }
@@ -196,5 +199,10 @@ mod tests {
         let text = include_str!("../data/node.toml");
         assert!(FitRules::parse(&text.replace("\"wrap\"", "\"spill\"")).is_err());
         assert!(FitRules::parse(&text.replace("max_width = 260.0", "max_width = 20.0")).is_err());
+        // no room left for text: the widest is not above twice the padding
+        let tight = text
+            .replace("max_width = 260.0", "max_width = 20.0")
+            .replace("min_width = 80.0", "min_width = 10.0");
+        assert!(FitRules::parse(&tight).is_err());
     }
 }
