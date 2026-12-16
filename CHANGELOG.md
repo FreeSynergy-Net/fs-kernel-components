@@ -2,7 +2,11 @@
 
 Version = tag.
 
-## Unreleased
+## 0.9.1
+
+- Working version, only lightly tested, may change.
+
+- **Release 0.9.1 (patch, additive).** The block `canvas` is in the contract (C7, H-3) and the canvas has its view: `fs_components_canvas_blinc::form_view::View` is registered in `fs_components::views()` (the host can now draw the block `canvas`). Both are additive; nothing of 0.9.0 changes. Written with AI help, Claude Sonnet 5.5.
 
 - **fs-components-canvas-blinc: the view of the block `canvas`, `form_view::View` (additive; registered in `fs_components::views()`, feature `views`).** The block `canvas` has its view: `View` (widget `fs-components-canvas`, a `BlincFormView`) mounts the `CanvasFormBinding` over the form (items, links, frame kinds) with the Blinc widget as the painter (`KeptPainter`: it keeps its `CanvasWidget` while the look stays, so a rebuild draws the same widget) and, as the sending side, `WriteSender`, an adapter of the port `SlotSender` over the host's `FormWrite`: the slot word of a report is the gesture (`FormWrite::fire`, `may_fire_with` first), the named text arguments are the arguments, the item of a single-item report is the record; a locked gesture is `No` (403, the host's code) and nothing is fired, a refused call is `No` (409, the host's code), an accepted call reads the form again (`DrawCtx::reread`) and renews the canvas. The view names no module command (the layout's `[[action]]` rows map the slot). `View::assemble` also hands out the painter (for a picture); a form the binding refuses leaves an empty view. Start size and the gesture lists are data (`data/form_view.toml`). The view TELLS the canvas its states from what the host allows (`Permits`, told after the mount and after every re-read): shown = mounted and read, usable = the host's `may_fire` lets one gesture of the canvas fire, writable = it lets one gesture that changes the form fire; else `No` with the host's code (403). The view decides nothing itself. `fs-components` (feature `views`) now depends on `fs-components-canvas-blinc` (layer 90 over 60; both `publish = false`); `tests/views.rs` no longer lists `canvas` as a block without a view. Example `canvas_form` over a fake drawing module (`-- --snapshot out.png`). Working version, only lightly tested, may change. Written with AI help, Claude Sonnet 5.5.
 
