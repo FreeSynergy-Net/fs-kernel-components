@@ -56,6 +56,7 @@ pub fn styles() -> String {
         tree::STYLES,
         grid::STYLES,
         table::STYLES,
+        fs_components_lists::row_table::STYLES,
         feed::STYLES,
         states::STYLES,
         fs_components_core::actor_mark::STYLES,

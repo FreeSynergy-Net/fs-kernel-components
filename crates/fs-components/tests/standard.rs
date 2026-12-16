@@ -20,7 +20,7 @@ fn standard_holds_the_same_widgets_as_the_deprecated_list() {
         .widgets()
         .map(|w| w.as_str().to_owned())
         .collect();
-    assert_eq!(old.len(), 21);
+    assert_eq!(old.len(), 23);
     assert_eq!(new, old);
 }
 
