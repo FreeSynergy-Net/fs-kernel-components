@@ -7,7 +7,9 @@
 
 pub mod form_view;
 mod model;
+mod reference_actions;
 mod view;
 
 pub use model::{Field, FieldKind, Section, Sheet};
-pub use view::{FACE, STYLES, page};
+pub use reference_actions::{NO_LINES, ReferenceActions};
+pub use view::{FACE, STYLES, page, page_at};
