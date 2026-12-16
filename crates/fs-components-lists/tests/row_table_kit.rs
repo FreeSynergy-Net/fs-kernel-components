@@ -12,7 +12,8 @@ use fs_components_lists::row_table::kit::{
     check_layout, check_row_table, check_sort_cycle, check_sorting, check_store,
 };
 use fs_components_lists::row_table::{
-    ColumnStore, FileColumnStore, MemoryStore, NoStore, RowTableView, WidthLimits,
+    ColumnStore, LegacyColumnSource, MemoryStore, MigratingStore, NoStore, RowTableView,
+    StoreProblem, WidthLimits,
 };
 use fs_components_lists::table::kind::ColumnWidth;
 use fs_types::contract_name::CheckedName;
@@ -76,21 +77,145 @@ fn a_fake_row_table_holds_and_its_choice_survives_a_reopen() {
     );
 }
 
-#[test]
-fn the_file_store_kind_holds_the_store_rows_and_reads_what_the_old_view_kept() {
-    let dir = std::env::temp_dir().join(format!("fs-row-table-store-{}", std::process::id()));
+fn folder(tag: &str) -> std::path::PathBuf {
+    let dir = std::env::temp_dir().join(format!("fs-row-table-{tag}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
-    let (a, b) = (sample_view(), ViewName::parse("other").expect("a word"));
-    let store = FileColumnStore::in_dir(&dir);
-    assert_eq!(check_store(&store, &a, &b), []);
-    // what the old `list_view` kept (its text words) reads through the new kind
+    dir
+}
+
+#[test]
+fn the_legacy_source_reads_what_the_old_view_kept_and_refuses_to_write() {
+    let dir = folder("legacy");
     let old = fs_components_lists::list_view::FileStore::new(&dir);
     fs_components_lists::list_view::LayoutStore::save(
         &old,
         "files-list",
         "order=name,size;width.name=250",
     );
-    let kept = store.load(&a).expect("read").expect("kept");
+    let source = LegacyColumnSource::in_dir(&dir);
+    let kept = source.load(&sample_view()).expect("read").expect("kept");
     assert_eq!(kept.as_text(), "order=name,size;width.name=250");
+    assert_eq!(
+        source.load(&ViewName::parse("none-kept").expect("word")),
+        Ok(None)
+    );
+    assert_eq!(
+        source.save(&sample_view(), &kept),
+        Err(StoreProblem::ReadOnly),
+        "a component kind never writes layout files"
+    );
     let _ = std::fs::remove_dir_all(dir);
+}
+
+#[test]
+fn an_unreadable_old_file_is_reported_not_taken_for_nothing() {
+    let dir = folder("unreadable");
+    // a folder where the file should be: it exists and cannot be read
+    std::fs::create_dir_all(dir.join("columns-files-list.txt")).expect("folder");
+    let source = LegacyColumnSource::in_dir(&dir);
+    assert!(matches!(
+        source.load(&sample_view()),
+        Err(StoreProblem::Unreadable(_))
+    ));
+    let _ = std::fs::remove_dir_all(dir);
+}
+
+#[test]
+fn a_migrating_store_reads_the_old_layout_and_writes_only_to_the_new_store() {
+    let dir = folder("migrate");
+    let old = fs_components_lists::list_view::FileStore::new(&dir);
+    fs_components_lists::list_view::LayoutStore::save(
+        &old,
+        "files-list",
+        "order=name,modified,size;width.name=250",
+    );
+    let fresh = Arc::new(MemoryStore::default());
+    let store: Arc<dyn ColumnStore> = Arc::new(MigratingStore::new(
+        fresh.clone(),
+        Arc::new(LegacyColumnSource::in_dir(&dir)),
+    ));
+    let handle = FakeRowTable::over(store.clone());
+    // the old layout is in force
+    assert_eq!(
+        handle
+            .columns()
+            .layout()
+            .order()
+            .first()
+            .map(ToString::to_string),
+        Some("name".to_owned())
+    );
+    assert_eq!(
+        handle
+            .columns()
+            .layout()
+            .width_of(&key("name"))
+            .map(ColumnWidth::pixels),
+        Some(250)
+    );
+    // a change goes to the memory store, the old file is not touched, and the view remembers it within the session
+    assert!(
+        handle
+            .columns()
+            .resize(&key("size"), ColumnWidth::of(300).expect("w"))
+            .is_ok()
+    );
+    assert!(fresh.load(&sample_view()).expect("read").is_some());
+    let again = FakeRowTable::over(store);
+    assert_eq!(
+        again
+            .columns()
+            .layout()
+            .width_of(&key("size"))
+            .map(ColumnWidth::pixels),
+        Some(300)
+    );
+    assert_eq!(
+        fs_components_lists::list_view::LayoutStore::load(&old, "files-list").as_deref(),
+        Some("order=name,modified,size;width.name=250")
+    );
+    let _ = std::fs::remove_dir_all(dir);
+}
+
+#[test]
+fn every_text_of_the_row_table_has_both_languages_and_the_codes_have_texts() {
+    use fs_components_form::sorting::ColumnKey;
+    use fs_components_lists::row_table::LayoutProblem;
+    use fs_components_mf2::{Mf2Texts, check_pairs};
+    use fs_components_words::Locale;
+    assert_eq!(
+        check_pairs(fs_components_lists::row_table::words::TEXTS),
+        Vec::<String>::new()
+    );
+    let k = ColumnKey::parse("a").expect("key");
+    let codes = [
+        LayoutProblem::NoColumns.code(),
+        LayoutProblem::DuplicateKey(k.clone()).code(),
+        LayoutProblem::NothingShown.code(),
+        LayoutProblem::UnknownColumn(k.clone()).code(),
+        LayoutProblem::KeptShown(k.clone()).code(),
+        LayoutProblem::LastShown(k).code(),
+        LayoutProblem::BadLimits.code(),
+        LayoutProblem::BadData(String::new()).code(),
+        LayoutProblem::NotKept(StoreProblem::ReadOnly).code(),
+        StoreProblem::ReadOnly.code(),
+        StoreProblem::Unreadable(String::new()).code(),
+        StoreProblem::NotWritten(String::new()).code(),
+        "row-table.layout-not-read",
+        "row-table.reset-columns",
+        "row-table.hide-column",
+        "row-table.show-column",
+        "row-table.always-shown",
+        "state.refused.sorted-by-column",
+    ];
+    for locale in [Locale::english(), Locale::parse("de").expect("de")] {
+        let texts = Mf2Texts::new(fs_components_lists::row_table::words::TEXTS, &locale);
+        for code in codes {
+            let said = texts.plain(code);
+            assert!(
+                said != code && !said.is_empty(),
+                "{code} has no text in {locale:?}"
+            );
+        }
+    }
 }

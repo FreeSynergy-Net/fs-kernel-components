@@ -3,6 +3,6 @@
 [map.mapped]
 "fs-row-table" = "row-table.root"
 "fs-row-table-head-cell" = "row-table.head-cell"
-"fs-row-table-head-cell-sortable" = "row-table.head-cell"
+"fs-row-table-head-cell-sortable" = "row-table.head-cell:sortable"
 "fs-row-table-head-cell-sorted" = "row-table:sorted"
 "fs-row-table-edge" = "row-table.edge"

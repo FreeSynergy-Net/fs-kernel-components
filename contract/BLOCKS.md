@@ -55,7 +55,7 @@ Contract version: **0.19.0**
 | `popover` | own name | `host`, `root`, `head`, `close` | `default`, `open`, `hover`, `focus` | none | A small panel next to its trigger with a little content; Escape or the close mark closes it and the keyboard returns to the trigger. |
 | `progressbar` | aria `progressbar` | `root`, `track`, `bar`, `label` | `busy`, `complete`, `failed` | none | How far something is: a track and a bar, optional label. |
 | `range` | own name | `root` | `default` | none | Two values on one scale, each with its own thumb; the low thumb never passes the high one. |
-| `row-table` | own name | `root`, `head`, `head-cell`, `sort-arrow`, `edge`, `chooser`, `row`, `cell`, `empty`, `failed` | `hover`, `selected`, `focus`, `busy`, `sorted` | none | A table of rows with several information columns: a press on a head sorts (up, down, none), the person chooses, orders and resizes the columns. |
+| `row-table` | own name | `root`, `head`, `head-cell`, `sort-arrow`, `edge`, `chooser`, `row`, `cell`, `empty`, `failed` | `hover`, `selected`, `focus`, `busy`, `sorted`, `sortable` | none | A table of rows with several information columns: a press on a head sorts (up, down, none), the person chooses, orders and resizes the columns. |
 | `search-hit` | own name | `root`, `title`, `path`, `snippet` | `selected`, `hover`, `focus` | none | One hit of a search: title, path, snippet. |
 | `searchbox` | aria `searchbox` | `root`, `input`, `icon`, `clear` | `focus`, `busy`, `disabled` | none | A text box that filters or finds; the one search field of every program. |
 | `section` | own name | `root`, `head`, `title`, `body`, `actions`, `footer` | `expanded`, `collapsed` | none | A titled group inside a page (title, content, actions at the end). |
