@@ -10,18 +10,18 @@ publish = false
 
 [dependencies]
 # The model this widget draws and drives.
-fs-components-canvas = { path = "../fs-components-canvas", version = "0.9.1" }
+fs-components-canvas = { path = "../fs-components-canvas", version = "0.10.0" }
 # The view, the pixels, the capabilities, the keys.
-fs-components-form = { path = "../fs-components-form", version = "0.9.1" }
+fs-components-form = { path = "../fs-components-form", version = "0.10.0" }
 # The look (colours, sizes, fonts of a style).
-fs-components-fields = { path = "../fs-components-fields", version = "0.9.1" }
-fs-components-styles = { path = "../fs-components-styles", version = "0.9.1" }
+fs-components-fields = { path = "../fs-components-fields", version = "0.10.0" }
+fs-components-styles = { path = "../fs-components-styles", version = "0.10.0" }
 # The live area, the icon by name, the keys.
-fs-components-core = { path = "../fs-components-core", version = "0.9.1" }
+fs-components-core = { path = "../fs-components-core", version = "0.10.0" }
 # The picture without a window and the theme bundle.
-fs-components-render = { path = "../fs-components-render", version = "0.9.1" }
+fs-components-render = { path = "../fs-components-render", version = "0.10.0" }
 # The block `canvas` of the contract (the binding is made from it).
-fs-components-catalog = { path = "../fs-components-catalog", version = "0.9.1" }
+fs-components-catalog = { path = "../fs-components-catalog", version = "0.10.0" }
 fs-kernel-decision.workspace = true
 fs-types.workspace = true
 blinc_app = { workspace = true, features = ["windowed"] }
@@ -32,6 +32,6 @@ blinc_theme.workspace = true
 toml = "0.8"
 
 [dev-dependencies]
-fs-components-words = { path = "../fs-components-words", version = "0.9.1" }
+fs-components-words = { path = "../fs-components-words", version = "0.10.0" }
 toml = "0.8"
 fs-types = { workspace = true, features = ["conformance"] }
