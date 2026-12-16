@@ -99,9 +99,17 @@ impl FormReading {
         }
         for row in form.rows.iter().filter(|r| r.get(&words.rule).is_none()) {
             let from = key_of(&row.key)?;
+            let links = row.all(&words.links);
             let starts = row.all(&words.from_anchors);
             let finishes = row.all(&words.to_anchors);
-            for (index, text) in row.all(&words.links).into_iter().enumerate() {
+            // Parallel to `links` by index: absent, or exactly one value per link; anything else refuses the whole form.
+            if [&starts, &finishes]
+                .iter()
+                .any(|held| !held.is_empty() && held.len() != links.len())
+            {
+                return Err(refused(&words.bad_anchor));
+            }
+            for (index, text) in links.into_iter().enumerate() {
                 let to = key_of(text)?;
                 if !reading.items.iter().any(|seen| seen.key == to) {
                     return Err(refused("link-to-nothing"));
@@ -109,7 +117,7 @@ impl FormReading {
                 let anchor = |held: &[&str]| {
                     AnchorRules::shared()
                         .parse_anchor(held.get(index).copied())
-                        .ok_or_else(|| refused("bad-anchor"))
+                        .ok_or_else(|| refused(&words.bad_anchor))
                 };
                 let edge = Edge {
                     from: from.clone(),

@@ -15,6 +15,8 @@ links = "links"
 # word (see data/anchors.toml). No value, an empty one or `auto` = the engine picks the border point (auto).
 from_anchors = "from-anchor"
 to_anchors = "to-anchor"
+# The typed refusal word when an anchor channel does not fit `links` (a different number of values than links, or an unknown word).
+bad_anchor = "bad-anchor"
 label = "label"
 body = "body"
 # The kind word of a drawn shape; no value = a card.

@@ -113,3 +113,69 @@ fn the_connector_tool_gives_the_anchors_of_where_the_press_and_the_drop_were() {
     let up = c.pointer(Phase::Up, Button::Primary, at(50.0, 25.0));
     assert!(matches!(up[0].payload(), Payload::Connect { ends, .. } if *ends == Ends::default()));
 }
+
+/// Item `a` with two links (both to `b`) and the given anchor values per channel.
+fn two_links(from: &[&str], to: &[&str]) -> Result<FormReading, fs_components_form::state::Reason> {
+    let b = "https://example.org/b";
+    let mut row = FormRow::of(
+        "https://example.org/a",
+        &[("x", "10"), ("y", "20"), ("width", "100"), ("height", "50")],
+    )
+    .with_values("links", &[("links", b), ("links", b)]);
+    if !from.is_empty() {
+        let pairs: Vec<(&str, &str)> = from.iter().map(|v| ("from-anchor", *v)).collect();
+        row = row.with_values("from-anchor", &pairs);
+    }
+    if !to.is_empty() {
+        let pairs: Vec<(&str, &str)> = to.iter().map(|v| ("to-anchor", *v)).collect();
+        row = row.with_values("to-anchor", &pairs);
+    }
+    let mut input = form_support::form(false);
+    input.rows[0] = row;
+    FormReading::of(&input, &ChannelWords::standard())
+}
+
+#[test]
+fn anchor_channels_absent_mean_all_auto() {
+    let reading = two_links(&[], &[]).expect("fits");
+    assert_eq!(reading.ends().len(), 2);
+    assert!(
+        reading
+            .ends()
+            .iter()
+            .all(|(_, ends)| *ends == Ends::default())
+    );
+}
+
+#[test]
+fn an_anchor_channel_with_too_few_values_refuses_the_form() {
+    let refused = two_links(&["left"], &[]).expect_err("one value for two links");
+    assert!(format!("{refused:?}").contains("bad-anchor"));
+    assert!(two_links(&[], &["left"]).is_err());
+}
+
+#[test]
+fn an_anchor_channel_with_too_many_values_refuses_the_form() {
+    let refused =
+        two_links(&["left", "top", "right"], &[]).expect_err("three values for two links");
+    assert!(format!("{refused:?}").contains("bad-anchor"));
+}
+
+#[test]
+fn an_empty_value_inside_an_anchor_channel_is_auto() {
+    let reading = two_links(&["", "bottom"], &["left", ""]).expect("fits");
+    assert_eq!(
+        reading.ends()[0].1,
+        Ends {
+            from: Anchor::Auto,
+            to: Anchor::Fixed(AnchorPoint::Left)
+        }
+    );
+    assert_eq!(
+        reading.ends()[1].1,
+        Ends {
+            from: Anchor::Fixed(AnchorPoint::Bottom),
+            to: Anchor::Auto
+        }
+    );
+}
