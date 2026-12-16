@@ -145,6 +145,7 @@ fn the_trigger_list_is_the_data_file_the_catalog_reads_too() {
         trigger::NOTE,
         trigger::VIEW,
         trigger::OPEN,
+        trigger::SORT,
     ] {
         let word = trigger::TriggerWord::parse(t).expect("kebab case");
         assert!(data.contains(&word), "{t}");
