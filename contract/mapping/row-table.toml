@@ -1,0 +1,8 @@
+# The names of the row-table kind (CUT-table-kinds part 2): the class of its root, the cells of its head and the edge that is dragged.
+
+[map.mapped]
+"fs-row-table" = "row-table.root"
+"fs-row-table-head-cell" = "row-table.head-cell"
+"fs-row-table-head-cell-sortable" = "row-table.head-cell"
+"fs-row-table-head-cell-sorted" = "row-table:sorted"
+"fs-row-table-edge" = "row-table.edge"
