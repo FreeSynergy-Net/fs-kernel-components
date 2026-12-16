@@ -1969,6 +1969,7 @@ dependencies = [
  "fs-components-styles",
  "fs-components-words",
  "fs-kernel-registry",
+ "fs-types",
  "image",
  "proptest",
 ]
