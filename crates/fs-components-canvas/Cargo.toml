@@ -10,11 +10,11 @@ publish = false
 
 [dependencies]
 # The capabilities (Viewport, Links), the view, the projection and the backdrop of a canvas, and the answers (`Told`).
-fs-components-form = { path = "../fs-components-form", version = "0.8.1" }
+fs-components-form = { path = "../fs-components-form", version = "0.9.0" }
 # The FormBinding standard and the flat family it mounts into (`FormBinding`, `MountedForm`).
-fs-components-core = { path = "../fs-components-core", version = "0.8.1" }
+fs-components-core = { path = "../fs-components-core", version = "0.9.0" }
 # The block and its forms (`BlockSpec`, `FormRef`).
-fs-components-catalog = { path = "../fs-components-catalog", version = "0.8.1" }
+fs-components-catalog = { path = "../fs-components-catalog", version = "0.9.0" }
 # The element a painter returns (`Div`); the model itself draws nothing.
 blinc_layout.workspace = true
 # The `CommandSlot` word of a slot, the words of data files (`CheckedName`).
@@ -25,6 +25,6 @@ fs-kernel-decision.workspace = true
 toml = "0.8"
 
 [dev-dependencies]
-fs-components-styles = { path = "../fs-components-styles", version = "0.8.1" }
-fs-components-words = { path = "../fs-components-words", version = "0.8.1" }
+fs-components-styles = { path = "../fs-components-styles", version = "0.9.0" }
+fs-components-words = { path = "../fs-components-words", version = "0.9.0" }
 fs-types = { workspace = true, features = ["conformance"] }
