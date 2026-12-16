@@ -10,7 +10,6 @@ use fs_components_canvas::{Canvas, IconName};
 use fs_components_core::icon::Tone;
 use fs_components_core::icon_named::icon_named;
 use fs_components_fields::Look;
-use fs_types::contract_name::CheckedName;
 
 use crate::action::Action;
 use crate::look::DrawLook;

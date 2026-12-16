@@ -5,6 +5,9 @@
 use fs_types::TypeProblem;
 use fs_types::contract_name::{CheckedName, KindKey};
 
+/// An icon by its freedesktop name (`edit-select`): the one `IconName` of fs-types, looked up in fs-icons, never drawn by the canvas.
+pub use fs_types::IconName;
+
 /// One name object: the shape is the same for all, and so is the word rule (the one of `KindKey`).
 macro_rules! word_name {
     ($(#[$doc:meta])* $name:ident) => {
@@ -33,10 +36,6 @@ macro_rules! word_name {
 word_name!(
     /// A tool by name (`tool.select`): the shared name, used only as a name object.
     ToolName
-);
-word_name!(
-    /// An icon by its freedesktop name (`edit-select`): looked up in fs-icons, never drawn by the canvas.
-    IconName
 );
 word_name!(
     /// A kind of frame the owner declares (`rect`, `ellipse`, `line`): data of the bound module, never a list of the canvas.
