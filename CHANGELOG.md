@@ -4,6 +4,8 @@ Version = tag.
 
 ## Unreleased
 
+- **Row-table: the sort words are text objects (additive, advisor N1/N2).** `row_table::sorted_text(state)` hands out a `TextId` (new name); `sorted_words` (a bare `&str`) stays as a `#[deprecated(since = "0.10.1")]` adapter. The accessible name of a sorted head is now ONE message `row-table.head-sorted = {$title}, {$direction}` (en + de) filled through `words::head_label`, not string concatenation; it is the component's own message (the host `say` takes no arguments). Written with AI help, Claude Sonnet 5.5.
+
 ## 0.10.0
 
 - Working version, only lightly tested, may change.

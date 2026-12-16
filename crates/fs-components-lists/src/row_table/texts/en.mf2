@@ -19,3 +19,4 @@ row-table.hide-column = Hide
 row-table.show-column = Show
 row-table.always-shown = always shown
 state.refused.sorted-by-column = The list is sorted by a column; sort by none to move items by hand.
+row-table.head-sorted = {$title}, {$direction}

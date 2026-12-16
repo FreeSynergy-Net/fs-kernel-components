@@ -14,6 +14,7 @@ use fs_components_core::icon::Tone;
 use fs_components_core::icon_named::icon_named;
 use fs_components_form::capability::Told;
 use fs_components_form::sorting::{ColumnKey, SortDirection, SortState};
+use fs_components_words::TextId;
 use fs_types::contract_name::CheckedName;
 
 use super::{ColumnLayout, HeadMetrics, LayoutProblem, Place, RowTableState, words};
@@ -76,7 +77,17 @@ fn arrow(metrics: &HeadMetrics, state: SortState) -> Option<Div> {
     Some(icon_named(name, metrics.icon_px, Tone::Normal))
 }
 
+/// The text object that says a sorted state in words; none for an unsorted column (no sentence).
+#[must_use]
+pub fn sorted_text(state: SortState) -> Option<TextId> {
+    match state.direction()? {
+        SortDirection::Ascending => Some(TextId::new("row-table.sorted-ascending")),
+        SortDirection::Descending => Some(TextId::new("row-table.sorted-descending")),
+    }
+}
+
 /// The name of the text that says a sorted state in words; none for an unsorted column (no sentence).
+#[deprecated(since = "0.10.1", note = "a bare name string; use `sorted_text`, which hands out a `TextId`")]
 #[must_use]
 pub fn sorted_words(state: SortState) -> Option<&'static str> {
     match state.direction()? {
@@ -115,11 +126,8 @@ pub fn head_row(parts: &HeadParts, widths: &[(ColumnKey, f32)]) -> Div {
             cell = cell.child(mark);
         }
         // the direction in WORDS too, so it never rests on an icon alone: the accessible name of the head
-        if let Some(code) = sorted_words(state) {
-            cell = cell.attr(
-                "aria-label",
-                format!("{}, {}", parts.title(key), words::say(&parts.ctx, code)),
-            );
+        if let Some(label) = words::head_label(&parts.ctx, &parts.title(key), state) {
+            cell = cell.attr("aria-label", label);
         }
         if state.direction().is_some() {
             cell = cell.class("fs-row-table-head-cell-sorted");

@@ -19,3 +19,4 @@ row-table.hide-column = Ausblenden
 row-table.show-column = Einblenden
 row-table.always-shown = immer sichtbar
 state.refused.sorted-by-column = Die Liste ist nach einer Spalte sortiert; stelle die Sortierung auf „keine“, um Einträge von Hand zu verschieben.
+row-table.head-sorted = {$title}, {$direction}
