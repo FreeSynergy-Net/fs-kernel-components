@@ -41,6 +41,10 @@ pub struct Table {
     records: Option<Records>,
     marks: Vec<Option<Mark>>,
     fitted: Option<Columns>,
+    /// A width per column (the person's), when the caller has them.
+    widths: Vec<f32>,
+    /// A head row of the caller's (a row-table draws its own: arrows, chooser, edges).
+    head: Option<Arc<dyn Fn() -> Div + Send + Sync>>,
 }
 
 impl Table {
@@ -58,6 +62,8 @@ impl Table {
             records: None,
             marks: Vec::new(),
             fitted: None,
+            widths: Vec::new(),
+            head: None,
         }
     }
 
@@ -88,6 +94,18 @@ impl Table {
     /// The table shows a part of a larger one of `rows` rows and `cols` columns (`aria-rowcount`, `aria-colcount`).
     pub fn of(mut self, rows: usize, cols: usize) -> Self {
         self.of = Some((rows, cols));
+        self
+    }
+
+    /// One width per column, in pixels (a column without one has [`Table::column_width`]).
+    pub fn widths(mut self, widths: Vec<f32>) -> Self {
+        self.widths = widths;
+        self
+    }
+
+    /// The head row is the caller's (`role=row`, cells `columnheader`): it is called at every `build`.
+    pub fn head_with(mut self, head: Arc<dyn Fn() -> Div + Send + Sync>) -> Self {
+        self.head = Some(head);
         self
     }
 
@@ -181,14 +199,18 @@ impl Table {
             );
         }
         let mut head = div().class("fs-table-head").attr("role", "row");
-        for (c, col) in self.cols.iter().enumerate() {
-            head = head.child(self.cell(
-                format!("{}-head-{c}", self.id),
-                &col.label,
-                "columnheader",
-                "fs-table-headcell-text",
-                c,
-            ));
+        if let Some(own) = &self.head {
+            head = own();
+        } else {
+            for (c, col) in self.cols.iter().enumerate() {
+                head = head.child(self.cell(
+                    format!("{}-head-{c}", self.id),
+                    &col.label,
+                    "columnheader",
+                    "fs-table-headcell-text",
+                    c,
+                ));
+            }
         }
         root = root.child(div().attr("role", "rowgroup").child(head));
         let mut body = div().attr("role", "rowgroup").flex_col();
@@ -234,7 +256,11 @@ impl Table {
             .id(id)
             .class("fs-table-cell")
             .attr("role", role)
-            .w(self.fitted.as_ref().map_or(self.width, |f| f.width(c)));
+            .w(self
+                .widths
+                .get(c)
+                .copied()
+                .unwrap_or_else(|| self.fitted.as_ref().map_or(self.width, |f| f.width(c))));
         if self.of.is_some() {
             cell = cell.attr("aria-colindex", (c + 1).to_string());
         }
