@@ -40,6 +40,16 @@ pub fn page(
     empty: &str,
     actions: &dyn Fn(&Field, &str) -> Vec<CardAction>,
 ) -> Div {
+    page_at(sheet, name, empty, &|field, _, value| actions(field, value))
+}
+
+/// [`page`] whose `actions` also learn the place of the value in `Field::values` (a reference finds its record by it).
+pub fn page_at(
+    sheet: &Sheet,
+    name: &str,
+    empty: &str,
+    actions: &dyn Fn(&Field, usize, &str) -> Vec<CardAction>,
+) -> Div {
     let mut cards = div().class("fs-detail-cards").flex_col().w_full();
     let mut shown = 0usize;
     for (s, section) in sheet.sections.iter().enumerate() {
@@ -101,7 +111,7 @@ fn section_element(
     section: &Section,
     name: &str,
     number: usize,
-    actions: &dyn Fn(&Field, &str) -> Vec<CardAction>,
+    actions: &dyn Fn(&Field, usize, &str) -> Vec<CardAction>,
 ) -> Option<Div> {
     let fields: Vec<&Field> = section
         .fields
@@ -120,11 +130,11 @@ fn section_element(
         );
     }
     for (f, field) in fields.into_iter().enumerate() {
-        for (v, value) in field.shown().enumerate() {
+        for (v, (at, value)) in field.shown_at().enumerate() {
             // several values of one field: ONE label, on the first card
             let label = if v == 0 { field.label.as_str() } else { "" };
             let mut card = FieldCard::new(field.kind.glyph(), label, value.trim());
-            for action in actions(field, value.trim()) {
+            for action in actions(field, at, value.trim()) {
                 card = card.action(action);
             }
             let id = if v == 0 {

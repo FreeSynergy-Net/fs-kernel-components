@@ -10,4 +10,4 @@ mod model;
 mod view;
 
 pub use model::{Field, FieldKind, Section, Sheet};
-pub use view::{FACE, STYLES, page};
+pub use view::{FACE, STYLES, page, page_at};
