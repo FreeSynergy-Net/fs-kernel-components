@@ -12,6 +12,7 @@
 pub mod contact_input;
 pub mod field_data;
 pub mod search_field;
+pub mod single_line;
 #[cfg(all(feature = "test-access", not(debug_assertions)))]
 compile_error!(
     "the feature `test-access` reads the text of the fields and is for test builds only: it is refused in a build without debug assertions (a release build)"
@@ -31,3 +32,4 @@ pub use search_field::{
     FIELD_FONT_CLASS, FieldSize, STYLES as SEARCH_FIELD_STYLES, SearchField, TITLE_PX,
     with_field_font,
 };
+pub use single_line::keep_single_line;

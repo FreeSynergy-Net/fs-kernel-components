@@ -49,7 +49,7 @@ pub(super) fn form(
                 Arc::new(move |value: &str| typed(&key, value))
             };
             section = section.child(
-                div()
+                fs_components_primitives::keep_single_line(div())
                     .id(format!("{name}-field-{}", field.key))
                     .class("fs-people-input")
                     .w_full()

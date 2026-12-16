@@ -270,6 +270,12 @@ impl FieldInput {
         if !caption.is_empty() {
             root = root.child(look.text(caption, s.text.caption, pal.text_weak));
         }
+        // a one-line field takes no new line (Ctrl+Enter, Shift+Enter); a many-line one has its own
+        let root = if field.multiline() {
+            root
+        } else {
+            fs_components_primitives::keep_single_line(root)
+        };
         root.child(row)
             .child(inner.live.region("hint", move || hint(&on)))
     }
