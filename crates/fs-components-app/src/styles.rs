@@ -75,6 +75,9 @@ pub(crate) const STYLES: &str = r"
 .fs-app-title-box { display: flex; flex-direction: row; flex-shrink: 1; min-width: 0; overflow: hidden; }
 .fs-app-title { font-weight: 600; }
 .fs-app-menus { display: flex; flex-direction: row; align-items: center; flex-shrink: 0; gap: var(--space-1); margin-left: var(--space-3); }
+.cn-menubar-trigger { padding: var(--space-1) var(--space-2); border-radius: var(--radius-default); }
+.cn-menubar-trigger:hover { background: var(--control-hover-bg); }
+.cn-menubar-trigger:active { background: var(--control-pressed-bg); }
 .fs-app-row { display: flex; flex-direction: row; flex-grow: 1; min-height: 0; }
 .fs-app-nav { display: flex; flex-direction: column; flex-shrink: 0; gap: var(--space-1); padding: var(--space-2); border-right-width: 1px; border-right-color: var(--border); background: var(--surface); }
 .fs-app-main { display: flex; flex-direction: column; min-width: 0; }

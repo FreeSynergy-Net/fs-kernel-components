@@ -206,7 +206,9 @@ impl Toolbar {
                 continue;
             }
             let (this, key) = (self.clone(), item.key.clone());
-            one = one.on_click(move |_| this.click(&key));
+            one = one
+                .class("fs-tool-live")
+                .on_click(move |_| this.click(&key));
             row = row.child(one.child(label));
         }
         row
