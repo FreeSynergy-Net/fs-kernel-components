@@ -11,6 +11,7 @@ shell-head = Window buttons
 shell-about = About
 shell-undo = Undo
 shell-redo = Redo
+shell-open-row = Open the row
 shell-cut = Cut
 shell-copy = Copy
 shell-paste = Paste

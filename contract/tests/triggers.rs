@@ -58,7 +58,10 @@ fn a_malformed_file_is_refused_with_a_typed_error() {
 
 #[test]
 fn a_trigger_word_is_checked_once_when_it_is_made() {
-    assert_eq!(TriggerWord::parse("quick-add").unwrap().as_str(), "quick-add");
+    assert_eq!(
+        TriggerWord::parse("quick-add").unwrap().as_str(),
+        "quick-add"
+    );
     assert_eq!("open".parse::<TriggerWord>().unwrap().to_string(), "open");
     assert_eq!(TriggerWord::parse(""), Err(TriggerWordError::Empty));
     for bad in ["Open", "a b", "-a", "a-", "a1", "ä"] {

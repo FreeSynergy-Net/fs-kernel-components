@@ -189,7 +189,7 @@ impl Grid {
 
     /// A press of the keyboard.
     pub fn press(&self, event: KeyEvent) -> Handled {
-        if self.menu_key(&event) {
+        if self.menu_key(&event) || self.open_key(&event) {
             return true;
         }
         let (outcome, told) = {
@@ -234,7 +234,7 @@ impl Grid {
         };
         self.live.refresh_now();
         if told.is_some() {
-            self.activate_record(row);
+            self.click_record(row);
         }
         self.said(told);
     }

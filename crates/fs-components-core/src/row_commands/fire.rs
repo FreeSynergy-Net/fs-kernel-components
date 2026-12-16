@@ -12,7 +12,7 @@
 
 use std::sync::Arc;
 
-use crate::form_write::trigger::{ACTIVATE, MENU, QUICK_ADD};
+use crate::form_write::trigger::{ACTIVATE, MENU, OPEN, QUICK_ADD};
 use crate::form_write::{
     FormWrite, GESTURE_AMBIGUOUS, GESTURE_UNBOUND, Gesture, WriteArg, WriteRefused,
 };
@@ -157,6 +157,22 @@ impl RowEvents for FireRow {
         self.result(
             self.write
                 .fire(Gesture::new(ACTIVATE), Some(key), &[])
+                .map(drop),
+        )
+    }
+
+    fn open(&self, key: &str) -> Result<(), Reason> {
+        self.open_from(key, "")
+    }
+
+    fn open_from(&self, key: &str, origin: &str) -> Result<(), Reason> {
+        if let Some(flow) = self.flow() {
+            flow.run_as(OPEN, Some(key), origin, None, false);
+            return Ok(());
+        }
+        self.result(
+            self.write
+                .fire(Gesture::new(OPEN), Some(key), &[])
                 .map(drop),
         )
     }

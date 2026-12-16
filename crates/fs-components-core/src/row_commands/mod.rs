@@ -14,16 +14,20 @@
 
 mod choosing;
 mod commands;
+mod double_click;
 mod events;
 mod fire;
 mod flow;
+mod open_key;
 
 pub use choosing::ChoosingRows;
 pub use commands::{RowCommands, below};
+pub use double_click::{ClickClock, ClickInterval, DoubleClick, IntervalError, SystemClickClock};
 pub use events::{NoRowEvents, RowEvents};
 pub use fire::{FireRow, OpenMenu, SaidTo};
+pub use open_key::is_open;
 
-pub use crate::form_write::trigger::{ACTIVATE, MENU};
+pub use crate::form_write::trigger::{ACTIVATE, MENU, OPEN};
 
 use crate::answer::Reason;
 
@@ -36,6 +40,8 @@ pub enum Outcome {
     Activated,
     /// The trigger `menu` was told to the owner.
     Menu,
+    /// The trigger `open` was told to the owner (a double click, or Ctrl+Enter).
+    Opened,
     /// Not done, and why (a locked row, a refusal).
     Refused(Reason),
 }

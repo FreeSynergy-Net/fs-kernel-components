@@ -29,6 +29,11 @@ pub const UNDO: &str = "app.undo";
 /// One step forward again (Primary+Shift+Z, and Primary+Y for Windows; the host answers).
 pub const REDO: &str = "app.redo";
 
+/// Open the record of the row the cursor is on (Primary+Enter): the key of the gesture `open`, the double click's twin. Not
+/// Alt+Enter: that is "Properties" in Windows Explorer and GNOME Files. The rows answer it themselves (`fs-components-core`), so it
+/// stands in no menu.
+pub const OPEN_ROW: &str = "app.open-row";
+
 /// The fixed commands, in the order of the menu.
 ///
 /// # Panics
@@ -72,6 +77,11 @@ pub fn standard_commands() -> Commands {
                 .icon("edit-redo")
                 .shortcut(key("Primary+Shift+Z"))
                 .shortcut(key("Primary+Y")),
+        )
+        .with(
+            Command::new(OPEN_ROW, "shell-open-row")
+                .icon("document-open")
+                .shortcut(key("Primary+Enter")),
         )
 }
 

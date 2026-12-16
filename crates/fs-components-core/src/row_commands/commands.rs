@@ -4,8 +4,9 @@
 
 use std::sync::Arc;
 
-use super::{ACTIVATE, MENU};
-use super::{Outcome, RowEvents};
+use super::{ACTIVATE, MENU, OPEN};
+use super::{ClickInterval, Outcome, RowEvents};
+use super::{DoubleClick, is_open};
 use crate::answer::Reason;
 use crate::keys::is_menu;
 use crate::keys::{Key, KeyEvent};
@@ -17,6 +18,7 @@ pub struct RowCommands {
     key: String,
     locked: Option<Reason>,
     events: Arc<dyn RowEvents>,
+    clicks: DoubleClick,
 }
 
 impl RowCommands {
@@ -27,6 +29,7 @@ impl RowCommands {
             key: key.into(),
             locked: None,
             events,
+            clicks: DoubleClick::shared(),
         }
     }
 
@@ -35,6 +38,46 @@ impl RowCommands {
     pub fn locked(mut self, reason: Option<Reason>) -> Self {
         self.locked = reason;
         self
+    }
+
+    /// The interval of a double click on this row (a person's setting); the default is the data file of the crate.
+    #[must_use]
+    pub fn with_double_click(mut self, within: ClickInterval) -> Self {
+        self.clicks = self.clicks.within(within);
+        self
+    }
+
+    /// The whole counter of double clicks (its clock, interval and memory): what a test sets, and what views share when they must
+    /// not lose the last click.
+    #[must_use]
+    pub fn with_clicks(mut self, clicks: DoubleClick) -> Self {
+        self.clicks = clicks;
+        self
+    }
+
+    /// A left click on the row: the first click of a double click is `activate` at once (nothing waits); the second click on the same
+    /// row within the interval is `open` and not `activate` again.
+    pub fn click(&self) -> Outcome {
+        if self.second_click() {
+            self.open()
+        } else {
+            self.activate()
+        }
+    }
+
+    /// Count a click on this row: whether it is the second click of a double click. For a view that does more with a click than
+    /// tell `activate` (a tree opens its node): it tells [`RowCommands::open`] for a second click and goes on as before otherwise.
+    pub fn second_click(&self) -> bool {
+        self.clicks.click(&self.id)
+    }
+
+    /// The trigger `open`: a double click on the row, or Ctrl+Enter. A place without an `[[action]]` for it does nothing.
+    pub fn open(&self) -> Outcome {
+        self.send(
+            OPEN,
+            |events, key| events.open_from(key, &self.id),
+            Outcome::Opened,
+        )
     }
 
     /// The trigger `activate`: a click on the row, or Enter.
@@ -55,9 +98,12 @@ impl RowCommands {
         )
     }
 
-    /// A key on the row: Enter = `activate`; the Menu key and Shift+F10 = `menu` at [`RowCommands::anchor`]. `Outcome::Nothing` = not
+    /// A key on the row: Enter = `activate`; Ctrl+Enter (the shared key of `open`) = `open`; the Menu key and Shift+F10 = `menu` at [`RowCommands::anchor`]. `Outcome::Nothing` = not
     /// the row's (Space, arrows and the rest stay with the owner).
     pub fn key_press(&self, event: &KeyEvent) -> Outcome {
+        if is_open(event) {
+            return self.open();
+        }
         if event.ctrl || event.alt {
             return Outcome::Nothing;
         }

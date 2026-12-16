@@ -4,7 +4,7 @@
 
 use std::sync::Arc;
 
-use fs_components_core::row_commands::{RowCommands, RowEvents};
+use fs_components_core::row_commands::{RowCommands, RowEvents, is_open};
 
 use super::view::Grid;
 use crate::keys::{Handled, KeyEvent, is_menu};
@@ -32,6 +32,27 @@ impl Grid {
             let _ = commands.activate();
             self.live.refresh_now();
         }
+    }
+
+    /// A left click on a cell of the row: `activate`, or `open` for the second click of a double click on the same row.
+    pub(super) fn click_record(&self, row: &str) {
+        if let Some(commands) = self.commands(row) {
+            let _ = commands.click();
+            self.live.refresh_now();
+        }
+    }
+
+    /// The key of `open` (Ctrl+Enter): `open` of the row the cursor is on.
+    pub(super) fn open_key(&self, event: &KeyEvent) -> Handled {
+        if !is_open(event) {
+            return false;
+        }
+        let Some(commands) = self.cursor().and_then(|(row, _)| self.commands(&row)) else {
+            return false;
+        };
+        let _ = commands.open();
+        self.live.refresh_now();
+        true
     }
 
     /// The right button on a cell: the cursor goes there and the menu of its row opens at the pointer.

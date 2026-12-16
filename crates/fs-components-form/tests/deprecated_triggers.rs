@@ -10,7 +10,10 @@ use fs_components_form::form_write::trigger;
 fn the_old_five_are_in_the_data_file() {
     let five: [&str; 5] = trigger::ALL;
     assert_eq!(five.len(), 5);
-    let new: Vec<&str> = trigger::all().iter().map(trigger::TriggerWord::as_str).collect();
+    let new: Vec<&str> = trigger::all()
+        .iter()
+        .map(trigger::TriggerWord::as_str)
+        .collect();
     for word in trigger::ALL {
         assert!(
             new.contains(&word),

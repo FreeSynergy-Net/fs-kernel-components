@@ -25,7 +25,8 @@ fn the_standard_commands_are_valid_and_fixed() {
             "app.help",
             "app.about",
             "app.undo",
-            "app.redo"
+            "app.redo",
+            "app.open-row"
         ]
     );
     assert!(list.iter().all(|c| c.icon.is_some()), "each has a symbol");
@@ -86,6 +87,7 @@ fn the_program_commands_come_after_the_fixed_ones() {
             "app.about",
             "app.undo",
             "app.redo",
+            "app.open-row",
             "list"
         ]
     );
@@ -163,6 +165,7 @@ fn with_standard_keeps_the_shell_menu_and_the_notification_commands_join_beside_
             "app.about",
             "app.undo",
             "app.redo",
+            "app.open-row",
             "list"
         ],
         "the menu is unchanged"

@@ -36,6 +36,12 @@ pub trait CardEvents: Send + Sync {
     /// A click without a carry, or Enter.
     fn activate(&self, _card: &CardRef) {}
 
+    /// A click without a carry (not Enter): the default is [`CardEvents::activate`]. A card that is a record row overrides it so that a
+    /// double click can be told from a single one.
+    fn clicked(&self, card: &CardRef) {
+        self.activate(card);
+    }
+
     /// The context menu was asked for (right click, Shift+F10, the Menu key) at `at` (window coordinates).
     fn menu(&self, _card: &CardRef, _at: (f32, f32)) {}
 

@@ -11,6 +11,7 @@ shell-head = Fensterknöpfe
 shell-about = Über
 shell-undo = Rückgängig
 shell-redo = Wiederholen
+shell-open-row = Zeile öffnen
 shell-cut = Ausschneiden
 shell-copy = Kopieren
 shell-paste = Einfügen

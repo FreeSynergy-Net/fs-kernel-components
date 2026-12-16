@@ -113,7 +113,8 @@ fn other_keys_are_not_the_rows() {
     ] {
         assert_eq!(r.key_press(&e), Outcome::Nothing);
     }
-    let mut ctrl = KeyEvent::new(Key::Enter);
+    // Ctrl+Enter is the key of `open` (tested in fs-components-core `row_open`); Ctrl with another key is not the row's
+    let mut ctrl = KeyEvent::new(Key::Space);
     ctrl.ctrl = true;
     assert_eq!(r.key_press(&ctrl), Outcome::Nothing);
     assert_eq!(log(&owner), Vec::<String>::new());

@@ -1967,6 +1967,7 @@ dependencies = [
  "blinc_theme",
  "freedesktop_entry_parser",
  "fs-components-catalog",
+ "fs-components-commands",
  "fs-components-form",
  "fs-components-mf2",
  "fs-components-render",
@@ -1977,6 +1978,7 @@ dependencies = [
  "fs-types",
  "image",
  "proptest",
+ "toml",
 ]
 
 [[package]]

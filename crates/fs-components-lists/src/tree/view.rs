@@ -7,7 +7,7 @@ use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use blinc_layout::div::div;
 use fs_components_core::actor_mark::Marks;
-use fs_components_core::row_commands::{RowCommands, RowEvents};
+use fs_components_core::row_commands::{RowCommands, RowEvents, is_open};
 
 use super::intent::{TreeEvents, TreeIntent, from_outcome};
 use super::model::{Outcome, State};
@@ -173,6 +173,9 @@ impl Tree {
     pub fn press(&self, event: KeyEvent) -> Handled {
         // `*` arrives as code 56 with Shift (Blinc maps the logical `*` of every layout to it); the numpad `*` arrives as 56 without
         // Shift at the pin fs-blinc-3.3, like the digit 8, and is not told apart (card). Ctrl or Alt held: not a `*`.
+        if is_open(&event) {
+            return self.open_key();
+        }
         let key = event.key;
         let star = key == Key::Other(56) && event.shift && !event.ctrl && !event.alt;
         let (outcome, key, intents) = {
@@ -199,6 +202,16 @@ impl Tree {
         true
     }
 
+    /// The key of `open` (Ctrl+Enter): `open` of the item the cursor is on.
+    fn open_key(&self) -> Handled {
+        let Some(commands) = self.cursor_key().and_then(|key| self.commands(&key)) else {
+            return false;
+        };
+        let _ = commands.open();
+        self.live.refresh_now();
+        true
+    }
+
     fn tell(&self, intents: &[TreeIntent]) {
         if let Some(events) = &self.events {
             for i in intents {
@@ -208,6 +221,11 @@ impl Tree {
     }
 
     pub(super) fn click(&self, node: usize) {
+        let second = {
+            let state = self.slot();
+            self.commands(state.key_of(node))
+                .is_some_and(|c| c.second_click())
+        };
         let key = {
             let mut state = self.slot();
             state.pick(node);
@@ -217,7 +235,14 @@ impl Tree {
             }
             state.key_of(node).to_owned()
         };
-        self.record_intent(&TreeIntent::Activate(key.clone()));
+        if second {
+            // the second click of a double click: `open`, instead of `activate` once more
+            if let Some(commands) = self.commands(&key) {
+                let _ = commands.open();
+            }
+        } else {
+            self.record_intent(&TreeIntent::Activate(key.clone()));
+        }
         self.live.refresh_now();
         self.tell(&[TreeIntent::Select(key.clone())]);
         self.said(Some(key));
