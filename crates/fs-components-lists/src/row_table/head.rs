@@ -76,6 +76,15 @@ fn arrow(metrics: &HeadMetrics, state: SortState) -> Option<Div> {
     Some(icon_named(name, metrics.icon_px, Tone::Normal))
 }
 
+/// The name of the text that says a sorted state in words; none for an unsorted column (no sentence).
+#[must_use]
+pub fn sorted_words(state: SortState) -> Option<&'static str> {
+    match state.direction()? {
+        SortDirection::Ascending => Some("row-table.sorted-ascending"),
+        SortDirection::Descending => Some("row-table.sorted-descending"),
+    }
+}
+
 /// The head row: one cell per shown column of the layout, `widths` in the same order.
 pub fn head_row(parts: &HeadParts, widths: &[(ColumnKey, f32)]) -> Div {
     let metrics = HeadMetrics::standard();
@@ -104,6 +113,13 @@ pub fn head_row(parts: &HeadParts, widths: &[(ColumnKey, f32)]) -> Div {
             .child(text(parts.title(key)).no_wrap().no_cursor());
         if let Some(mark) = arrow(metrics, state) {
             cell = cell.child(mark);
+        }
+        // the direction in WORDS too, so it never rests on an icon alone: the accessible name of the head
+        if let Some(code) = sorted_words(state) {
+            cell = cell.attr(
+                "aria-label",
+                format!("{}, {}", parts.title(key), words::say(&parts.ctx, code)),
+            );
         }
         if state.direction().is_some() {
             cell = cell.class("fs-row-table-head-cell-sorted");

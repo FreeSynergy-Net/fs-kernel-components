@@ -206,6 +206,8 @@ fn every_text_of_the_row_table_has_both_languages_and_the_codes_have_texts() {
         "row-table.hide-column",
         "row-table.show-column",
         "row-table.always-shown",
+        "row-table.sorted-ascending",
+        "row-table.sorted-descending",
         "state.refused.sorted-by-column",
     ];
     for locale in [Locale::english(), Locale::parse("de").expect("de")] {
@@ -218,4 +220,25 @@ fn every_text_of_the_row_table_has_both_languages_and_the_codes_have_texts() {
             );
         }
     }
+}
+
+#[test]
+fn the_direction_is_said_in_words_in_both_languages_and_an_unsorted_head_says_nothing() {
+    use fs_components_form::sorting::{SortDirection, SortState};
+    use fs_components_lists::row_table::sorted_words;
+    use fs_components_mf2::Mf2Texts;
+    use fs_components_words::Locale;
+    let texts = |tag: &str| {
+        Mf2Texts::new(
+            fs_components_lists::row_table::words::TEXTS,
+            &Locale::parse(tag).expect("tag"),
+        )
+    };
+    let asc = sorted_words(SortState::Sorted(SortDirection::Ascending)).expect("a sentence");
+    let desc = sorted_words(SortState::Sorted(SortDirection::Descending)).expect("a sentence");
+    assert_eq!(texts("en").plain(asc), "sorted ascending");
+    assert_eq!(texts("en").plain(desc), "sorted descending");
+    assert_eq!(texts("de").plain(asc), "aufsteigend sortiert");
+    assert_eq!(texts("de").plain(desc), "absteigend sortiert");
+    assert_eq!(sorted_words(SortState::Unsorted), None);
 }
