@@ -1,7 +1,9 @@
 //! The trigger file: the embedded one parses, a malformed one is refused with its typed error.
 //!
 //! Pattern: none (tests).
-use fs_components_contract::{TriggerFileError, TriggerWords, trigger_words};
+use fs_components_contract::{
+    TriggerFileError, TriggerWord, TriggerWordError, TriggerWords, trigger_words,
+};
 
 #[test]
 fn embedded_triggers_parse() {
@@ -22,10 +24,12 @@ fn embedded_triggers_parse() {
         "connector-edit",
         "note",
         "view",
+        "open",
     ] {
-        assert!(words.contains(w), "{w}");
+        let word = TriggerWord::parse(w).expect("kebab");
+        assert!(words.contains(&word), "{w}");
     }
-    assert_eq!(words.len(), 14);
+    assert_eq!(words.len(), 15);
 }
 
 #[test]
@@ -50,4 +54,27 @@ fn a_malformed_file_is_refused_with_a_typed_error() {
         p("[triggers]\nwords = [\"a\", \"a\"]"),
         TriggerFileError::Twice("a".into())
     );
+}
+
+#[test]
+fn a_trigger_word_is_checked_once_when_it_is_made() {
+    assert_eq!(TriggerWord::parse("quick-add").unwrap().as_str(), "quick-add");
+    assert_eq!("open".parse::<TriggerWord>().unwrap().to_string(), "open");
+    assert_eq!(TriggerWord::parse(""), Err(TriggerWordError::Empty));
+    for bad in ["Open", "a b", "-a", "a-", "a1", "ä"] {
+        assert_eq!(
+            TriggerWord::parse(bad),
+            Err(TriggerWordError::NotKebab(bad.into())),
+            "{bad}"
+        );
+    }
+}
+
+#[test]
+fn the_words_hand_out_checked_words_not_text() {
+    let words = trigger_words();
+    let open = TriggerWord::parse("open").unwrap();
+    assert!(words.contains(&open));
+    assert!(!words.contains(&TriggerWord::parse("spin").unwrap()));
+    assert!(words.iter().any(|w| w == &open));
 }

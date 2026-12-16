@@ -16,4 +16,5 @@ words = [
     "connector-edit",
     "note",
     "view",
+    "open",
 ]

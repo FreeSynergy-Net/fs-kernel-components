@@ -10,6 +10,7 @@ fn every_canvas_slot_word_is_a_trigger_word() {
     assert_ne!(names.as_slice(), []);
     for n in names {
         let word = n.as_str().expect("text");
-        assert!(trigger::all().contains(word), "{word}");
+        let checked = trigger::TriggerWord::parse(word).expect("kebab case");
+        assert!(trigger::all().contains(&checked), "{word}");
     }
 }

@@ -4,6 +4,7 @@
 
 /// The trigger words: the names of the command slots (`kind = "command"`) of the blocks, one list for the contract and the host.
 pub mod trigger {
+    pub use fs_components_contract::TriggerWord;
     use fs_components_contract::{TriggerWords, trigger_words};
 
     /// A click without a carry, Enter or Space.
@@ -16,6 +17,9 @@ pub mod trigger {
     pub const QUICK_ADD: &str = "quick-add";
     /// A new record from a choice list (the offer "New ..." of a `select`, also when it is empty).
     pub const CREATE: &str = "create";
+    /// A double click on a row, or the key of `open` (Ctrl+Enter): open the record (edit it). Enter and a single click stay
+    /// `activate`.
+    pub const OPEN: &str = "open";
     /// Select an item or connector (canvas).
     pub const SELECT: &str = "select";
     /// Move one item (canvas).

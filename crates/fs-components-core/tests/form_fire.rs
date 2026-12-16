@@ -74,7 +74,7 @@ impl FormWrite for DropOnly {
 #[test]
 fn the_default_refuses_every_gesture_as_unbound_with_its_trigger() {
     for w in [&NoWrite as &dyn FormWrite, &ChannelsOnly] {
-        for t in trigger::all().iter() {
+        for t in trigger::all().iter().map(trigger::TriggerWord::as_str) {
             let unbound = WriteRefused {
                 code: GESTURE_UNBOUND.into(),
                 params: vec![("trigger".into(), t.into())],
@@ -107,7 +107,7 @@ fn may_fire_and_fire_agree_and_fire_gets_its_input_unchanged() {
         WriteArg::text("column", "doing"),
         WriteArg::number("after", 2.0),
     ];
-    for t in trigger::all().iter() {
+    for t in trigger::all().iter().map(trigger::TriggerWord::as_str) {
         let may = w.may_fire(Gesture::new(t), Some("c-1"));
         let done = w.fire(Gesture::new(t), Some("c-1"), &args);
         assert_eq!(may.is_ok(), done.is_ok(), "{t}");
@@ -144,8 +144,10 @@ fn the_trigger_list_is_the_data_file_the_catalog_reads_too() {
         trigger::CONNECTOR_EDIT,
         trigger::NOTE,
         trigger::VIEW,
+        trigger::OPEN,
     ] {
-        assert!(data.contains(t), "{t}");
+        let word = trigger::TriggerWord::parse(t).expect("kebab case");
+        assert!(data.contains(&word), "{t}");
     }
-    assert_eq!(data.len(), 14);
+    assert_eq!(data.len(), 15);
 }
