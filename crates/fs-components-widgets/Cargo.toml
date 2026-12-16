@@ -40,4 +40,6 @@ fs-components-render = { path = "../fs-components-render", version = "0.10.0" }
 blinc_app.workspace = true
 wgpu = "26"
 blinc_animation.workspace = true
+# The window pipeline without a window (build, incremental update, frames): the redraw tests.
+blinc_recorder = { workspace = true, features = ["headless"] }
 serde_json = "1"

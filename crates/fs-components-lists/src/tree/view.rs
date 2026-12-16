@@ -120,6 +120,19 @@ impl Tree {
         }
     }
 
+    /// This tree, made from new data, in the place of `old`, which may still be on screen: from here on the two are ONE tree
+    /// (one state, one live area), so what is drawn and its handlers show the new items. The cursor stays on its item when
+    /// that is still there.
+    pub(crate) fn in_place_of(mut self, old: &Tree) -> Self {
+        if let Some(key) = old.cursor_key() {
+            self.go_to(&key);
+        }
+        std::mem::swap(&mut *old.slot(), &mut *self.slot());
+        self.state = Arc::clone(&old.state);
+        self.live = old.live;
+        self
+    }
+
     /// The cursor of the item with this key, kept over new data; false when the item is not there.
     pub(crate) fn go_to(&self, key: &str) -> bool {
         let mut state = self.slot();

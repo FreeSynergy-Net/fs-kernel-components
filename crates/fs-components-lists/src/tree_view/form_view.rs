@@ -93,10 +93,7 @@ impl Mounted for MountedTree {
                 .map(|r| r.key.clone())
                 .collect();
             let fresh = make(&input, &held.0, &closed);
-            if let Some(key) = held.1.cursor_key() {
-                fresh.go_to(&key);
-            }
-            held.1 = fresh;
+            held.1 = fresh.in_place_of(&held.1);
             let before = std::mem::replace(&mut held.2, input.rows.clone());
             (ChoosingRows::in_window(&held.0), before)
         };

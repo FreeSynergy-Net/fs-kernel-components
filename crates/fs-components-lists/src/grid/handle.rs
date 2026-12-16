@@ -2,10 +2,34 @@
 //!
 //! Pattern: Facade — the calls of the program on the handle `Grid`, apart from building it and from the person's input (`view.rs`).
 
+use std::sync::Arc;
+
 use super::model::State;
 use super::view::Grid;
 
 impl Grid {
+    /// This grid, made from new data, in the place of `old`, which may still be on screen: from here on the two are ONE grid
+    /// (one state, one live area), so what is drawn and its handlers show the new rows and columns. The cursor stays on its
+    /// cell and a parent stays open or closed when it is still there; the grid still knows that it has the keyboard.
+    #[must_use]
+    pub fn in_place_of(mut self, old: &Grid) -> Self {
+        if Arc::ptr_eq(&self.state, &old.state) {
+            return self;
+        }
+        let cursor = old.cursor();
+        {
+            let (mut fresh, held) = (self.slot(), old.slot());
+            fresh.keep_of(&held);
+        }
+        if let Some((row, col)) = cursor {
+            self.go_to(&row, &col);
+        }
+        std::mem::swap(&mut *old.slot(), &mut *self.slot());
+        self.state = Arc::clone(&old.state);
+        self.live = old.live;
+        self
+    }
+
     /// The id of the cell of a row and a column (`<id>-cell-<row>-<column>`; a spanning cell has the id of the first column).
     pub fn cell_id(&self, row: &str, col: &str) -> String {
         format!("{}-cell-{row}-{col}", self.id)
@@ -76,6 +100,19 @@ impl Grid {
         };
         if changed {
             self.live.refresh_now();
+        }
+    }
+}
+
+impl State {
+    /// Take over what the reader and the window made of `old`: the open marks of the parents still there and whether the
+    /// grid has the keyboard (the cursor goes over by its keys, after this).
+    fn keep_of(&mut self, old: &State) {
+        self.focused = old.focused;
+        for node in &mut self.nodes {
+            if let Some(was) = old.nodes.iter().find(|n| n.key == node.key) {
+                node.open = was.open && !node.children.is_empty();
+            }
         }
     }
 }
