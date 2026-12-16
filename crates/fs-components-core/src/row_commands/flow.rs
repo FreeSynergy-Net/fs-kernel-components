@@ -24,9 +24,9 @@ use crate::answer::Reason;
 
 type Say = Arc<dyn Fn(&str) -> String + Send + Sync>;
 
-/// The gesture of a menu line, or `activate` without one.
-fn gesture_of(entry: Option<&str>) -> Gesture<'_> {
-    entry.map_or_else(|| Gesture::new(ACTIVATE), Gesture::menu_entry)
+/// The gesture of a menu line, or the `trigger` (`activate`, `open`) without one.
+fn gesture_of<'a>(trigger: &'a str, entry: Option<&'a str>) -> Gesture<'a> {
+    entry.map_or_else(|| Gesture::new(trigger), Gesture::menu_entry)
 }
 
 /// The field of the refusal, if the host named one (the parameter `field`), for the dialog that stays open.
@@ -114,12 +114,24 @@ impl Flow {
         entry: Option<&str>,
         undoable: bool,
     ) {
-        let gesture = gesture_of(entry);
+        self.run_as(ACTIVATE, record, origin, entry, undoable);
+    }
+
+    /// The same, with `trigger` as the gesture when there is no `entry` (`open` for a double click).
+    pub(super) fn run_as(
+        &self,
+        trigger: &'static str,
+        record: Option<&str>,
+        origin: &str,
+        entry: Option<&str>,
+        undoable: bool,
+    ) {
+        let gesture = gesture_of(trigger, entry);
         let key = record.unwrap_or_default();
         match self.write.ask_of(gesture, record) {
             Err(refused) => self.say_reason(key, &refused),
             Ok(None) => match self.write.fire(gesture, record, &[]) {
-                Ok(_) => self.after(entry.unwrap_or(ACTIVATE), undoable),
+                Ok(_) => self.after(entry.unwrap_or(trigger), undoable),
                 Err(refused) => self.say_reason(key, &refused),
             },
             Ok(Some(ask)) => {
@@ -132,10 +144,10 @@ impl Flow {
                     origin: origin.to_owned(),
                     ask,
                     on_submit: Arc::new(move |args| {
-                        let answered = gesture_of(name.as_deref()).answered();
+                        let answered = gesture_of(trigger, name.as_deref()).answered();
                         match flow.write.fire(answered, row.as_deref(), &args) {
                             Ok(_) => {
-                                flow.after(name.as_deref().unwrap_or(ACTIVATE), undoable);
+                                flow.after(name.as_deref().unwrap_or(trigger), undoable);
                                 Ok(())
                             }
                             Err(refused) => Err(refused_at(refused)),

@@ -194,7 +194,7 @@ impl Card {
         match done {
             Release::Nothing => Outcome::Nothing,
             Release::Click(_) => {
-                self.events.activate(&self.key);
+                self.events.clicked(&self.key);
                 Outcome::Activated
             }
             Release::Back => {

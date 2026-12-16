@@ -36,6 +36,11 @@ impl CardEvents for RowCard {
         let _ = self.commands.activate();
     }
 
+    fn clicked(&self, _card: &CardRef) {
+        // the second click of a double click on the same tile is `open`, the first one `activate`
+        let _ = self.commands.click();
+    }
+
     fn menu(&self, _card: &CardRef, at: (f32, f32)) {
         let _ = self.commands.menu_at(at);
     }

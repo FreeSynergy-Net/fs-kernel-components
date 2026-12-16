@@ -59,8 +59,8 @@ impl TriggerWords {
         let mut words: Vec<TriggerWord> = Vec::with_capacity(list.len());
         for item in list {
             let text = item.as_str().ok_or(TriggerFileError::NoWords)?;
-            let word = TriggerWord::parse(text)
-                .map_err(|_| TriggerFileError::BadWord(text.to_owned()))?;
+            let word =
+                TriggerWord::parse(text).map_err(|_| TriggerFileError::BadWord(text.to_owned()))?;
             if words.contains(&word) {
                 return Err(TriggerFileError::Twice(text.to_owned()));
             }

@@ -1,0 +1,6 @@
+# Pattern: Registry (data) - the defaults of the record rows (`fs-components-core::row_commands`); a person's own value comes later
+# through the settings profile and replaces this one with `RowCommands::with_double_click`.
+#
+# The longest time between two clicks on the same row that make a double click (milliseconds). The OS value is not offered by the
+# toolkit; this is the default (the common 500 ms of the desktops).
+double_click_ms = 500

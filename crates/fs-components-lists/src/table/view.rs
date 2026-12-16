@@ -147,7 +147,7 @@ impl Table {
         };
         row.on_click(move |ctx| {
             if ctx.mouse_button != 2 {
-                let _ = commands.activate();
+                let _ = commands.click();
                 live.refresh_now();
             }
         })

@@ -40,6 +40,22 @@ pub trait RowEvents: Send + Sync {
         self.activate(key)
     }
 
+    /// A double click, or the key of `open` (Ctrl+Enter), on the row `key` (the trigger `open`): open the record.
+    ///
+    /// # Errors
+    /// The owner did not do it: the reason is said.
+    fn open(&self, _key: &str) -> Result<(), Reason> {
+        Ok(())
+    }
+
+    /// The same, told with the id of the row's element. The default is [`RowEvents::open`].
+    ///
+    /// # Errors
+    /// The owner did not do it: the reason is said.
+    fn open_from(&self, key: &str, _origin: &str) -> Result<(), Reason> {
+        self.open(key)
+    }
+
     /// The context menu of the row `key` was asked for (right click, Shift+F10, the Menu key) at `at` (window coordinates).
     ///
     /// # Errors

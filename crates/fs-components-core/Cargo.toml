@@ -17,6 +17,9 @@ fs-components-styles = { path = "../fs-components-styles", version = "0.9.1" }
 fs-components-words = { path = "../fs-components-words", version = "0.9.1" }
 fs-components-mf2 = { path = "../fs-components-mf2", version = "0.9.1" }
 fs-components-form = { path = "../fs-components-form", version = "0.9.1" }
+# `standard_commands()`: the key of the gesture `open` is a command of the shared set.
+fs-components-commands = { path = "../fs-components-commands", version = "0.9.1" }
+toml = { version = "0.8", default-features = false, features = ["parse"] }
 fs-kernel-registry.workspace = true
 # The std-only half of the component registry (widget name, registry, source, kit); this crate adds the Blinc package.
 fs-kernel-components = { path = "../fs-kernel-components", version = "0.9.1", registry = "freesynergy" }
