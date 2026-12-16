@@ -25,6 +25,7 @@ fn embedded_triggers_parse() {
         "note",
         "view",
         "open",
+        "sort",
     ] {
         let word = TriggerWord::parse(w).expect("kebab");
         assert!(words.contains(&word), "{w}");
