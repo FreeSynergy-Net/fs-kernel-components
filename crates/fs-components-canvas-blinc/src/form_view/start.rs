@@ -37,4 +37,16 @@ impl Start {
             Limits::standard(),
         )
     }
+
+    /// The gesture slots listed under `[<section>] slots` of the data.
+    pub(crate) fn slots(&self, section: &str) -> Vec<String> {
+        self.table
+            .get(section)
+            .and_then(|t| t.get("slots"))
+            .and_then(toml::Value::as_array)
+            .expect("a slot list in data/form_view.toml")
+            .iter()
+            .filter_map(|v| v.as_str().map(str::to_owned))
+            .collect()
+    }
 }

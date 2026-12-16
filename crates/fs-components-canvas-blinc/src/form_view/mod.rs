@@ -5,6 +5,7 @@
 
 mod kept;
 mod mounted;
+mod permits;
 mod sender;
 mod start;
 mod view;

@@ -16,6 +16,8 @@ use fs_components_form::state::Reason;
 use fs_kernel_decision::Ruling;
 use fs_types::contract_name::CheckedName;
 
+use super::permits::Permits;
+
 /// The status of a refusal by the lock of the host (no right, unbound), and by the host or module when asked to do it.
 const LOCKED: u16 = 403;
 const REFUSED: u16 = 409;
@@ -25,6 +27,7 @@ pub(crate) struct WriteSender {
     write: Arc<dyn FormWrite>,
     reread: Arc<dyn Fn() -> FormInput + Send + Sync>,
     mounted: Arc<OnceLock<Arc<dyn MountedForm>>>,
+    permits: Arc<Permits>,
 }
 
 impl WriteSender {
@@ -34,11 +37,13 @@ impl WriteSender {
         write: Arc<dyn FormWrite>,
         reread: Arc<dyn Fn() -> FormInput + Send + Sync>,
         mounted: Arc<OnceLock<Arc<dyn MountedForm>>>,
+        permits: Arc<Permits>,
     ) -> Self {
         Self {
             write,
             reread,
             mounted,
+            permits,
         }
     }
 
@@ -47,6 +52,7 @@ impl WriteSender {
     fn renew(&self) {
         if let Some(mounted) = self.mounted.get() {
             let _told = mounted.refresh_form((self.reread)());
+            self.permits.tell(mounted.as_ref());
         }
     }
 }

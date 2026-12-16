@@ -3,3 +3,11 @@
 # The size of the view (pixels) before the first drawing.
 width = 800.0
 height = 600.0
+
+[use]
+# The gestures of the canvas: it is usable while the host lets at least one of them fire.
+slots = ["select", "move", "resize", "order", "move-many", "connect", "connector-edit", "note", "create", "activate", "menu", "view"]
+
+[write]
+# The gestures that change the form: the canvas is writable while the host lets at least one of them fire.
+slots = ["move", "resize", "order", "move-many", "connect", "connector-edit", "note", "create"]
