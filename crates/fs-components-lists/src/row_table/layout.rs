@@ -74,6 +74,24 @@ impl ColumnLayout {
         self.order.contains(key) && !self.hidden.contains(key)
     }
 
+    /// May this column be hidden now? Not a kept one, not the last one shown.
+    #[must_use]
+    pub fn can_hide(&self, key: &ColumnKey) -> bool {
+        self.clone().hide(key).is_ok()
+    }
+
+    /// The least a column can be made wide.
+    #[must_use]
+    pub fn least_width(&self) -> ColumnWidth {
+        self.limits.least()
+    }
+
+    /// The width a column is drawn with: the person's, the description's, else the fallback of the data.
+    #[must_use]
+    pub fn drawn_width(&self, key: &ColumnKey) -> ColumnWidth {
+        self.width_of(key).unwrap_or_else(|| self.limits.fallback())
+    }
+
     /// Has the view such a column at all?
     #[must_use]
     pub fn knows(&self, key: &ColumnKey) -> bool {

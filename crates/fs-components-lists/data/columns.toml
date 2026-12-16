@@ -8,3 +8,11 @@ fallback = 140
 # The words a row-table shows when the layout of the person could not be read (a text key `row-table.layout-not-read` of the host wins).
 [texts]
 layout_not_read = "The saved column layout could not be read; the default columns are shown."
+
+# The measures and glyphs of the head of a row-table (data, so a theme or a host can change them).
+[head]
+height = 28
+edge = 6
+step = 12
+arrow_ascending = "▲"
+arrow_descending = "▼"
