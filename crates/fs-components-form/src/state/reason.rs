@@ -114,7 +114,7 @@ impl Reason {
     }
 
     /// The reason of a write port that did not do it.
-    pub(crate) fn of_write(refused: &WriteRefused) -> Self {
+    pub fn of_write(refused: &WriteRefused) -> Self {
         let unsupported = [UNSUPPORTED, GESTURE_UNBOUND].contains(&refused.code.as_str());
         Self::refused(if unsupported { 501 } else { 409 }, &refused.code)
     }
