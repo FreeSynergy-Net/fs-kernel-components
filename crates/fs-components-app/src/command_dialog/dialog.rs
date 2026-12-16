@@ -135,7 +135,14 @@ impl CommandDialog {
     fn scrolled(&self, body: Div) -> Div {
         match self.max_body {
             Some(max) if self.groups.estimated_height() > max => {
-                div().w_full().child(scroll().w_full().h(max).child(body))
+                // the line above and below says that the body goes on there; the inner gap keeps the scroll bar off the fields
+                div().w_full().class("fs-ask-scroll").child(
+                    scroll()
+                        .id(format!("{}-scroll", self.id))
+                        .w_full()
+                        .h(max)
+                        .child(div().w_full().class("fs-ask-scrolled").child(body)),
+                )
             }
             _ => body,
         }
