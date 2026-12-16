@@ -4,7 +4,7 @@ Erzeugt aus `contract/blocks/*.toml` mit `contract/render`. Nicht von Hand ände
 
 Vertragsversion: **0.19.0**
 
-## Allgemeine Bausteine (71)
+## Allgemeine Bausteine (73)
 
 | Baustein | Name nach | Teile | Zustände | Varianten | Kurzbeschreibung |
 |---|---|---|---|---|---|
@@ -38,6 +38,7 @@ Vertragsversion: **0.19.0**
 | `field-groups` | eigener Name | `root`, `group`, `group-title`, `field`, `label`, `hint`, `value`, `fixed`, `problem` | `default`, `focus`, `locked`, `readonly`, `unsupported`, `disabled`, `hidden` | keine | Felder eines Moduls in Gruppen mit Titel: Beschriftung, Wert, Hinweis; ein gesperrtes Feld sagt warum, ein noch nicht änderbares Feld sagt es im Tooltip. |
 | `form-field` | eigener Name | `root`, `label`, `value`, `input`, `choices`, `hint`, `cell` | `required`, `invalid`, `disabled`, `focus`, `checked` | `display` | Eine Zeile eines Formulars oder einer Detailansicht: Beschriftung, Wert oder Eingabe, Auswahl, Hinweis. Die Variante display ist eine Schlüssel-und-Wert-Zeile (Liste von Angaben: die Beschriftung ist der Schlüssel). |
 | `grid` | aria `grid` | `root`, `head`, `row`, `row-head`, `cell`, `mark`, `edge`, `empty`, `failed` | `selected`, `hover`, `focus`, `current`, `open`, `busy` | `sortable`, `cells-hold`, `headless` | Zeilen und Spalten, durch die man mit Tasten geht: die Listenansicht mit Kopf, Zeilen und Zellen. |
+| `grid-table` | eigener Name | `root`, `head`, `head-cell`, `row`, `cell`, `cell-mark`, `empty`, `failed` | `hover`, `selected`, `focus`, `current`, `open`, `busy` | keine | Eine Tabelle wie eine Tabellenkalkulation: jede Zelle ist ein Wert, die Tastatur steht auf einer Zelle und Enter öffnet sie zum Bearbeiten. |
 | `help` | eigener Name | `root`, `text`, `note`, `action` | `default` | `found`, `missing`, `unavailable` | Die Hilfe eines Fensters zu einem Thema: der Text des Eintrags, ein Hinweis, wenn er in einer anderen Sprache gezeigt wird oder älter ist als das Original, oder ein sichtbarer Satz und der Weg zur Dokumentation, wenn es keinen Eintrag gibt. |
 | `input-dialog` | eigener Name | `root`, `text`, `field` | `default`, `focus` | keine | Ein Dialog, der nach einer Textzeile fragt: ein Titel, eine optionale Meldung, das Feld, Abbrechen und der bestätigende Knopf. |
 | `landmark` | eigener Name | `root` | `default` | keine | Ein Bereich einer Seite, zu dem ein Screenreader springen kann: Rolle und Name. |
@@ -54,6 +55,7 @@ Vertragsversion: **0.19.0**
 | `popover` | eigener Name | `host`, `root`, `head`, `close` | `default`, `open`, `hover`, `focus` | keine | Ein kleines Feld neben seinem Auslöser mit wenig Inhalt; Escape oder das Schließen-Zeichen schließt es und die Tastatur kehrt zum Auslöser zurück. |
 | `progressbar` | aria `progressbar` | `root`, `track`, `bar`, `label` | `busy`, `complete`, `failed` | keine | Wie weit etwas ist: Spur und Balken, optional Beschriftung. |
 | `range` | eigener Name | `root` | `default` | keine | Zwei Werte auf einer Skala, jeder mit eigenem Griff; der untere Griff geht nie über den oberen. |
+| `row-table` | eigener Name | `root`, `head`, `head-cell`, `sort-arrow`, `edge`, `chooser`, `row`, `cell`, `empty`, `failed` | `hover`, `selected`, `focus`, `busy`, `sorted` | keine | Eine Tabelle aus Zeilen mit mehreren Informationsspalten: ein Druck auf den Kopf sortiert (auf, ab, aus), die Spalten wählt, ordnet und verbreitert man selbst. |
 | `search-hit` | eigener Name | `root`, `title`, `path`, `snippet` | `selected`, `hover`, `focus` | keine | Ein Treffer einer Suche: Titel, Pfad, Textauszug. |
 | `searchbox` | aria `searchbox` | `root`, `input`, `icon`, `clear` | `focus`, `busy`, `disabled` | keine | Ein Textfeld, das filtert oder sucht; das eine Suchfeld jedes Programms. |
 | `section` | eigener Name | `root`, `head`, `title`, `body`, `actions`, `footer` | `expanded`, `collapsed` | keine | Eine Gruppe mit Titel innerhalb einer Seite (Titel, Inhalt, Aktionen am Ende). |

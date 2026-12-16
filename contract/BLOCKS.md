@@ -4,7 +4,7 @@ Generated from `contract/blocks/*.toml` by `contract/render`. Do not edit.
 
 Contract version: **0.19.0**
 
-## General blocks (71)
+## General blocks (73)
 
 | Block | Name from | Parts | States | Variants | Summary |
 |---|---|---|---|---|---|
@@ -38,6 +38,7 @@ Contract version: **0.19.0**
 | `field-groups` | own name | `root`, `group`, `group-title`, `field`, `label`, `hint`, `value`, `fixed`, `problem` | `default`, `focus`, `locked`, `readonly`, `unsupported`, `disabled`, `hidden` | none | Fields of a module in titled groups: label, value, hint; a locked field says why, a field that cannot be changed yet says so in a tooltip. |
 | `form-field` | own name | `root`, `label`, `value`, `input`, `choices`, `hint`, `cell` | `required`, `invalid`, `disabled`, `focus`, `checked` | `display` | One row of a form or detail view: label, value or input, choices, a hint. The variant display is a key and value row (a list of facts: the label is the key). |
 | `grid` | aria `grid` | `root`, `head`, `row`, `row-head`, `cell`, `mark`, `edge`, `empty`, `failed` | `selected`, `hover`, `focus`, `current`, `open`, `busy` | `sortable`, `cells-hold`, `headless` | Rows and columns the person moves through with keys: the list view with head, rows and cells. |
+| `grid-table` | own name | `root`, `head`, `head-cell`, `row`, `cell`, `cell-mark`, `empty`, `failed` | `hover`, `selected`, `focus`, `current`, `open`, `busy` | none | A table like a spreadsheet: every cell is data, the keyboard stands on a cell and Enter opens it for edit. |
 | `help` | own name | `root`, `text`, `note`, `action` | `default` | `found`, `missing`, `unavailable` | The help of a window for one topic: the text of the entry, a note when it is shown in another language or is older than its original, or a visible sentence and the way to the documentation when there is no entry. |
 | `input-dialog` | own name | `root`, `text`, `field` | `default`, `focus` | none | A dialog that asks for one line of text: a title, an optional message, the field, Cancel and the confirming button. |
 | `landmark` | own name | `root` | `default` | none | A region of a page a screen reader can jump to: role and name. |
@@ -54,6 +55,7 @@ Contract version: **0.19.0**
 | `popover` | own name | `host`, `root`, `head`, `close` | `default`, `open`, `hover`, `focus` | none | A small panel next to its trigger with a little content; Escape or the close mark closes it and the keyboard returns to the trigger. |
 | `progressbar` | aria `progressbar` | `root`, `track`, `bar`, `label` | `busy`, `complete`, `failed` | none | How far something is: a track and a bar, optional label. |
 | `range` | own name | `root` | `default` | none | Two values on one scale, each with its own thumb; the low thumb never passes the high one. |
+| `row-table` | own name | `root`, `head`, `head-cell`, `sort-arrow`, `edge`, `chooser`, `row`, `cell`, `empty`, `failed` | `hover`, `selected`, `focus`, `busy`, `sorted` | none | A table of rows with several information columns: a press on a head sorts (up, down, none), the person chooses, orders and resizes the columns. |
 | `search-hit` | own name | `root`, `title`, `path`, `snippet` | `selected`, `hover`, `focus` | none | One hit of a search: title, path, snippet. |
 | `searchbox` | aria `searchbox` | `root`, `input`, `icon`, `clear` | `focus`, `busy`, `disabled` | none | A text box that filters or finds; the one search field of every program. |
 | `section` | own name | `root`, `head`, `title`, `body`, `actions`, `footer` | `expanded`, `collapsed` | none | A titled group inside a page (title, content, actions at the end). |

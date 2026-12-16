@@ -15,8 +15,10 @@ fn the_real_contract_names_the_blocks_that_report_a_choice() {
         reporting,
         [
             "grid",
+            "grid-table",
             "lightbox",
             "list",
+            "row-table",
             "select",
             "table",
             "tile-grid",
