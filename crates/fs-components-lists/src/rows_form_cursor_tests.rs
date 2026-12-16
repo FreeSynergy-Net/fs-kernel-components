@@ -5,7 +5,7 @@
 use fs_components_core::form_view::prelude::*;
 use fs_components_core::keys::Key;
 
-use crate::grid::form_view::{View, keep_cursor};
+use crate::grid::form_view::View;
 use crate::grid::{Column, Grid, Row};
 use crate::rows_form_tests::{ctx, input};
 
@@ -33,7 +33,7 @@ fn a_refresh_keeps_the_cursor_on_its_row() {
 fn the_cursor_follows_its_row_when_rows_come_before_it() {
     let old = grid(&["a", "b"]);
     assert!(old.press(fs_components_core::keys::KeyEvent::new(Key::Down)));
-    let kept = keep_cursor(&old, grid(&["x", "a", "b"]));
+    let kept = grid(&["x", "a", "b"]).in_place_of(&old);
     assert_eq!(kept.cursor(), Some(("b".to_owned(), "label".to_owned())));
 }
 
@@ -41,6 +41,6 @@ fn the_cursor_follows_its_row_when_rows_come_before_it() {
 fn a_row_that_is_gone_leaves_the_cursor_at_the_top() {
     let old = grid(&["a", "b"]);
     old.press(fs_components_core::keys::KeyEvent::new(Key::Down));
-    let kept = keep_cursor(&old, grid(&["a"]));
+    let kept = grid(&["a"]).in_place_of(&old);
     assert_eq!(kept.cursor(), Some(("a".to_owned(), "label".to_owned())));
 }

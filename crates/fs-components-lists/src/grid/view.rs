@@ -30,7 +30,7 @@ pub struct Grid {
     lead: f32,
     fitted: Option<Columns>,
     pub(super) headless: bool,
-    state: Arc<Mutex<State>>,
+    pub(super) state: Arc<Mutex<State>>,
     pub(super) live: Live,
     pub(super) view: Arc<dyn CellView>,
     on_activate: Option<OnActivate>,

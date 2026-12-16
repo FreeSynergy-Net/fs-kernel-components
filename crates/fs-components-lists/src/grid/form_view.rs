@@ -49,16 +49,7 @@ fn make(input: &FormInput, ctx: &DrawCtx) -> Grid {
         .rows_of(Arc::new(ChoosingRows::in_window(ctx)))
 }
 
-/// The grid `fresh` with the cursor of `old` on the same cell when that cell is still there (`Mounted::refresh`: a state the reader
-/// made stays where it still makes sense); else the cursor starts at the top.
-pub(crate) fn keep_cursor(old: &Grid, fresh: Grid) -> Grid {
-    if let Some((row, col)) = old.cursor() {
-        fresh.go_to(&row, &col);
-    }
-    fresh
-}
-
-/// The context, the grid and the records it shows; a rebuild shares the state of the grid, so the cursor stays.
+/// The context, the grid and the records it shows; new data takes the place of the drawn grid (`Grid::in_place_of`).
 struct MountedGrid(Mutex<(DrawCtx, Grid, Vec<FormRow>)>);
 
 impl BlincMounted for MountedGrid {
@@ -81,7 +72,7 @@ impl Mounted for MountedGrid {
         let (choosing, before) = {
             let mut held = self.0.lock().unwrap_or_else(PoisonError::into_inner);
             let fresh = make(&input, &held.0);
-            held.1 = keep_cursor(&held.1, fresh);
+            held.1 = fresh.in_place_of(&held.1);
             let before = std::mem::replace(&mut held.2, input.rows.clone());
             (ChoosingRows::in_window(&held.0), before)
         };

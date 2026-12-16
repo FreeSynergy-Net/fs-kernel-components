@@ -119,10 +119,10 @@ impl BlincMounted for MountedTiles {
             Some((Some(room), grid)) if (room - width).abs() < f32::EPSILON => grid.clone(),
             old => {
                 let fresh = held.grid.grid(width);
-                if let Some((row, col)) = old.as_ref().and_then(|(_, g)| g.cursor()) {
-                    fresh.go_to(&row, &col);
+                match old {
+                    Some((_, grid)) => fresh.in_place_of(grid),
+                    None => fresh,
                 }
-                fresh
             }
         };
         held.drawn = Some((Some(width), fresh.clone()));
