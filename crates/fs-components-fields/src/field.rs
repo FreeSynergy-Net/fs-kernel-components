@@ -8,8 +8,12 @@
 
 use fs_components_styles::Glyph;
 
+use fs_components_words::TextId;
+
 use crate::count::Counting;
+use crate::keyboard::KeyboardKind;
 use crate::problem::Problem;
+use crate::variant::Variant;
 
 /// One part of a value (the local part of an address, the day of a date).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -83,6 +87,21 @@ pub trait BasicField: Send + Sync {
 
     /// The address a person opens when they activate the displayed value (a link); `None`: the value is not one.
     fn href(&self, _parts: &[String]) -> Option<String> {
+        None
+    }
+
+    /// The keyboard the system shows for a one-line entry of this type; the toolkit adapter maps it (the trait knows no toolkit).
+    fn keyboard(&self) -> KeyboardKind {
+        KeyboardKind::default()
+    }
+
+    /// The text object (by NAME, never the sentence) of an example value shown while the entry is empty; `None`: none.
+    fn example(&self) -> Option<TextId> {
+        None
+    }
+
+    /// The same type in another entry variant (the rule is the same one); `None`: the type has no such variant.
+    fn variant(&self, _variant: Variant) -> Option<&'static dyn BasicField> {
         None
     }
 

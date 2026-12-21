@@ -21,6 +21,7 @@
 pub mod controls;
 pub mod count;
 pub mod field;
+pub mod keyboard;
 pub mod kinds;
 pub mod limit;
 pub mod measure;
@@ -30,12 +31,14 @@ pub mod problem;
 pub mod slot;
 pub mod suggest;
 pub mod table_edit;
+pub mod variant;
 pub mod view;
 pub mod words;
 pub mod zone;
 
 pub use count::{Counting, Steps};
 pub use field::{BasicField, Entry, Segment};
+pub use keyboard::KeyboardKind;
 pub use kinds::Kind;
 pub use limit::{Limit, LimitSetting};
 pub use measure::{
@@ -51,9 +54,11 @@ pub use table_edit::{
     CellEdited, CellKind, CellState, CellValue, EditColumn, EditRow, EditableTable,
     RowAddRequested, RowRef, TableEvents,
 };
+pub use variant::Variant;
 pub use view::{
     Candidate, ChoiceInput, FieldInput, Follow, KeysAsText, KeywordsInput, LINK_CONTRAST, Look,
     ReferenceInput, ReferenceSource, SEGMENTS_UP_TO, Say, area_styles, cell, compact, compact_text,
-    compact_width, compact_with, display, display_with, field_styles, link_ink, text_width,
+    compact_width, compact_with, display, display_with, field_styles, input_type, link_ink,
+    text_width,
 };
 pub use words::FieldWords;

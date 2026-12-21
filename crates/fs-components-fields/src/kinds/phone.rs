@@ -10,8 +10,13 @@ use fs_components_styles::Glyph;
 use fs_types::values::{ContactValue, PhoneNumber};
 
 use super::email::padded;
+use fs_components_words::TextId;
+
+use super::phone_line::PhoneLine;
 use crate::field::{BasicField, Segment, is_blank};
+use crate::keyboard::KeyboardKind;
 use crate::problem::Problem;
+use crate::variant::Variant;
 
 /// The phone type.
 #[derive(Debug, Clone, Copy)]
@@ -56,6 +61,18 @@ impl BasicField for Phone {
 
     fn segments(&self) -> &'static [Segment] {
         &SEGMENTS
+    }
+
+    fn keyboard(&self) -> KeyboardKind {
+        KeyboardKind::Tel
+    }
+
+    fn example(&self) -> Option<TextId> {
+        Some(TextId::new("hint.phone.line"))
+    }
+
+    fn variant(&self, variant: Variant) -> Option<&'static dyn BasicField> {
+        (variant == Variant::Line).then_some(&PhoneLine)
     }
 
     fn problem(&self, parts: &[String]) -> Option<Problem> {
