@@ -25,15 +25,27 @@ fn the_grounds_of_a_card_are_opaque() {
         (".fs-card-ghost", "--surface-elevated"),
     ] {
         let r = rule(selector);
-        assert!(r.contains(&format!("background: var({token})")), "{selector} has not {token}: {r}");
-        assert!(!r.contains("accent-subtle") && !r.contains("opacity"), "{selector} is see-through: {r}");
+        assert!(
+            r.contains(&format!("background: var({token})")),
+            "{selector} has not {token}: {r}"
+        );
+        assert!(
+            !r.contains("accent-subtle") && !r.contains("opacity"),
+            "{selector} is see-through: {r}"
+        );
     }
 }
 
 #[test]
 fn the_tokens_are_given_by_the_styles_crate() {
     for name in ["card-hover-bg", "card-held-bg", "card-slot-bg"] {
-        assert!(fs_components_styles::styles::control_tokens::NAMES.contains(&name), "{name}");
-        assert!(fs_components_styles::styles::control_tokens::TOKENS.contains(&format!("--{name}:")), "{name}");
+        assert!(
+            fs_components_styles::styles::control_tokens::NAMES.contains(&name),
+            "{name}"
+        );
+        assert!(
+            fs_components_styles::styles::control_tokens::TOKENS.contains(&format!("--{name}:")),
+            "{name}"
+        );
     }
 }

@@ -43,7 +43,8 @@ fn picture(under: &str, name: &str) -> Option<(image::RgbaImage, (f32, f32, f32,
         ((tx - cw / 2.0, ty - ch / 2.0, cw, ch), ())
     };
     let _g = serial();
-    let path = std::path::PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join(format!("fs-board-opaque-{}-{name}.png", std::process::id()));
+    let path = std::path::PathBuf::from(env!("CARGO_TARGET_TMPDIR"))
+        .join(format!("fs-board-opaque-{}-{name}.png", std::process::id()));
     let canvas = Canvas::new(1100, 640, fs_components_kanban::styles()).without_motion_promotion();
     let b2 = bench.clone();
     match draw_to_png(&canvas, move |w, h| b2.build(w, h), || {}, &path) {
@@ -77,5 +78,8 @@ fn nothing_under_the_carried_card_shines_through_in_a_window() {
             }
         }
     }
-    assert_eq!(differs, 0, "{differs} pixels of the carried card show what is under it");
+    assert_eq!(
+        differs, 0,
+        "{differs} pixels of the carried card show what is under it"
+    );
 }

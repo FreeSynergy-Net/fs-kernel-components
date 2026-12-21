@@ -51,7 +51,10 @@ fn scheme() -> &'static str {
 fn shoot(bench: &BoardBench, name: &str) {
     let _g = serial();
     let dir = std::env::var_os("FS_COMP_SHOTS").map_or_else(
-        || std::path::PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join(format!("fs-board-{}", std::process::id())),
+        || {
+            std::path::PathBuf::from(env!("CARGO_TARGET_TMPDIR"))
+                .join(format!("fs-board-{}", std::process::id()))
+        },
         PathBuf::from,
     );
     std::fs::create_dir_all(&dir).unwrap();
@@ -167,7 +170,11 @@ fn picture_lanes() {
         c
     };
     let mut todo = fs_components_kanban::Column::new("todo", "To do");
-    todo.cards = vec![card("a", &["ada"]), card("b", &["ada", "carl"]), card("n", &[])];
+    todo.cards = vec![
+        card("a", &["ada"]),
+        card("b", &["ada", "carl"]),
+        card("n", &[]),
+    ];
     let mut done = fs_components_kanban::Column::new("done", "Done");
     done.cards = vec![card("c", &["carl"])];
     let b = MemoryBoard::new(vec![todo, done]).with_lanes(fs_components_kanban::LanePlan::On {

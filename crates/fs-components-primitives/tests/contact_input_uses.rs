@@ -33,6 +33,7 @@ fn count(dir: &Path, own: &Path, found: &mut Vec<String>) {
 }
 
 #[test]
+#[allow(clippy::absurd_extreme_comparisons)] // the baseline is a counter that may only go down; today it is 0
 fn the_deprecated_contact_input_is_not_used_more_than_at_its_deprecation() {
     let crates = Path::new(env!("CARGO_MANIFEST_DIR")).join("..");
     let own = Path::new(file!()).canonicalize().unwrap_or_default();
