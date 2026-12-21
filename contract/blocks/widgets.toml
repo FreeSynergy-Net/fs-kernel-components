@@ -309,7 +309,7 @@ summary = "One column of a board: head with name and count, the cards, an add ro
 summary_de = "Eine Spalte eines Bretts: Kopf mit Name und Zahl, die Karten, eine Zeile zum Hinzuf\u00fcgen."
 parts = ["root", "head", "name", "count", "cards", "add", "add-text", "entry", "wip", "wip-text", "wip-symbol", "hidden", "head-menu", "empty", "foot", "entry-notice"]
 states = ["hover", "selected", "over-limit", "disabled", "unsupported"]
-variants = ["drop-target"]
+variants = ["drop-target", "lane"]
 
 [block.canvas]
 accepts = [

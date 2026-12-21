@@ -4,11 +4,11 @@ Generated from `contract/mapping/*.toml` by `contract/render`. Do not edit. Stat
 
 | Origin | mapped | provisional | remove |
 |---|---|---|---|
-| here | 630 | 373 | 65 |
+| here | 630 | 374 | 65 |
 | coming | 0 | 0 | 0 |
 | external | 0 | 45 | 45 |
 
-Test-only names (outside the contract): 58. Exceptions: 29.
+Test-only names (outside the contract): 58. Exceptions: 31.
 
 ## here
 
@@ -70,6 +70,7 @@ Test-only names (outside the contract): 58. Exceptions: 29.
 | `fs-plan-column-name` | `board-column.name` | block | provisional |
 | `fs-board-cell` | `board-column.root` | block | provisional |
 | `fs-plan-column` | `board-column.root` | block | provisional |
+| `fs-board-lane-cell` | `board-column.root/lane` | block | provisional |
 | `fs-board-wip` | `board-column.wip` | block | provisional |
 | `fs-board-wip-symbol` | `board-column.wip-symbol` | block | provisional |
 | `fs-board-wip-text` | `board-column.wip-text` | block | provisional |
@@ -1194,6 +1195,7 @@ Test-only names (outside the contract): 58. Exceptions: 29.
 | `fs-columns` | id of a widget handle (`id: ..`), prefix of the ids of the column table, not a class |
 | `fs-components` | crate name in a string of fs-components-render |
 | `fs-components-canvas` | name of the widget a form mounts (`WIDGET`), not an element |
+| `fs-components-fields` | crate name inside the `note` text of a `#[deprecated]` attribute of fs-components-primitives (contact_input), not an element |
 | `fs-components-kanban` | name of the widget a form mounts (`WIDGET`), not an element |
 | `fs-components-render` | crate name at the start of a message of fs-components-render |
 | `fs-dropdown` | key of a widget instance (`InstanceKey::new(..)`) and prefix of ids and state keys, not a class |
@@ -1202,6 +1204,7 @@ Test-only names (outside the contract): 58. Exceptions: 29.
 | `fs-lightbox` | id of a widget handle (`id: ..`), not a class |
 | `fs-map-tile` | name of a worker thread (`.name(..)`) |
 | `fs-map-watchdog` | name of a worker thread (`.name(..)`) |
+| `fs-person` | scheme of an IRI (`urn:fs-person:<id>`) that names a person as an item key in the person picker, not an element |
 | `fs-pick` | id of a widget handle (`id: ..`), not a class |
 | `fs-settings` | crate name: file label of the shell catalog in fs-settings |
 | `fs-share` | id of a widget handle (`id: ..`), not a class |

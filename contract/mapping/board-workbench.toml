@@ -16,6 +16,7 @@
 "fs-board-wip" = "board-column.wip"
 "fs-board-wip-text" = "board-column.wip-text"
 "fs-board-wip-symbol" = "board-column.wip-symbol"
+"fs-board-lane-cell" = "board-column.root/lane"
 "fs-board-wip-over" = "board-column:over-limit"
 "fs-board-hidden" = "board-column.hidden"
 "fs-board-head-menu" = "board-column.head-menu"
