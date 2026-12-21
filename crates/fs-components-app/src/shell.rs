@@ -76,6 +76,11 @@ impl Shell {
         &self.title
     }
 
+    /// Replace the title of the program (a language change words it again).
+    pub fn set_title(&mut self, title: impl Into<String>) {
+        self.title = title.into();
+    }
+
     /// All screens, in the order of the navigation.
     pub fn screens(&self) -> &[Screen] {
         &self.screens

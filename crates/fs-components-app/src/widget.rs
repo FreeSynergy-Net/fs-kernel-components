@@ -43,7 +43,12 @@ pub struct AppWidget {
     pub(crate) standard: crate::standard::Slot,
     /// The open context menu, if any (see `context_menu.rs`).
     pub(crate) context: crate::context_menu::ContextSlot,
+    /// Asked at the start of every build (see [`AppWidget::set_before_build`]); shared by the clones.
+    before_build: Arc<Mutex<Option<BeforeBuild>>>,
 }
+
+/// What a host wants to do before the shell is built again.
+pub type BeforeBuild = Arc<dyn Fn(&AppWidget) + Send + Sync>;
 
 impl AppWidget {
     /// A shell with this title and these screens, showing the first.
@@ -57,7 +62,25 @@ impl AppWidget {
             quit: crate::quit::QuitSlot::default(),
             standard: crate::standard::Slot::default(),
             context: crate::context_menu::ContextSlot::default(),
+            before_build: Arc::default(),
         })
+    }
+
+    /// Replace the title of the program and draw again.
+    pub fn set_title(&self, title: impl Into<String>) {
+        locked(&self.shell).set_title(title);
+        if BlincContextState::is_initialized() {
+            BlincContextState::get().request_rebuild();
+        }
+    }
+
+    /// `hook` runs at the start of EVERY build of the shell, with the widget (it holds none, so no cycle widget - hook - widget). A host
+    /// that must word the title, the menus or the status again when its language changed does it here. One hook; a second replaces it.
+    pub fn set_before_build(&self, hook: BeforeBuild) {
+        *self
+            .before_build
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner) = Some(hook);
     }
 
     /// Read the state. Change it through [`AppWidget::select`] and [`AppWidget::set_status`], which
@@ -117,6 +140,14 @@ impl AppWidget {
     /// The shell filling `width` x `height`, with a live status line. Call it inside the window's
     /// build function.
     pub fn build(&self, width: f32, height: f32) -> impl Element + use<> {
+        let hook = self
+            .before_build
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .clone();
+        if let Some(hook) = hook {
+            hook(self);
+        }
         let (bar, side, surface, with_nav, chrome) =
             self.parts(&self.on_select(), &self.on_trigger(), width);
         if self.with_shell(Shell::open_menu).is_some() {
