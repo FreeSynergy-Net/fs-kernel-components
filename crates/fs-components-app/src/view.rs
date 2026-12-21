@@ -146,6 +146,7 @@ pub(crate) type OnCopy = Arc<dyn Fn() + Send + Sync>;
 /// `acts` are what a press on the line, a press on the zone, and the name of the zone (its tooltip) are.
 pub(crate) fn status_line(
     status: Option<&Status>,
+    copyable: bool,
     width: f32,
     (on_status, on_copy, copy_label): (&OnStatus, &OnCopy, &str),
 ) -> Div {
@@ -154,7 +155,6 @@ pub(crate) fn status_line(
         Some(status) => (status.text(), false),
         None => ("", false),
     };
-    let copyable = status.is_some_and(Status::copyable);
     let zone = if copyable { COPY_ZONE } else { 0.0 };
     let room = (width - STATUS_PADDING - zone).max(0.0);
     let fitted = fit_cell(message, room);

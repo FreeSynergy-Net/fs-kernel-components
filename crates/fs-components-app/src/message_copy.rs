@@ -4,13 +4,14 @@
 //! Pattern: Adapter (a [`Status`] to the port [`ClipSurface`] of `fs-components-commands`), run by the same [`EditCommand::Copy`]
 //! as every other copy, so there is one implementation. A person who presses the copy zone of the status line is the person the
 //! command waits for; nothing else calls it. What leaves is the plain text as the program said it in the active language, whole
-//! (also what the line cuts with an ellipsis). A [`Status::Private`] message is never offered and never copied. The toolkit has no
+//! (also what the line cuts with an ellipsis). A message whose [`Privacy`] is private is never offered and never copied. The toolkit has no
 //! read-only selectable text (`text_area` has only `disabled`), so selecting by dragging waits for that (see `CHECKLIST.md`).
 
 use fs_components_commands::{Clip, ClipRefused, ClipSurface, Clipboard, EditCommand};
 
 use fs_components_words::{Locale, Words};
 
+use crate::privacy::Privacy;
 use crate::shell::Status;
 use crate::texts::shell_texts;
 use crate::view::OnCopy;
@@ -36,18 +37,18 @@ pub(crate) fn in_copy_zone(local_x: f32, width: f32) -> bool {
 }
 
 /// One message as a surface: its whole text is the selection; it cannot be changed.
-pub(crate) struct MessageSurface<'a>(&'a Status);
+pub(crate) struct MessageSurface<'a>(&'a Status, Privacy);
 
 impl<'a> MessageSurface<'a> {
     /// The surface of `status`.
-    pub(crate) fn of(status: &'a Status) -> Self {
-        Self(status)
+    pub(crate) fn of(status: &'a Status, privacy: Privacy) -> Self {
+        Self(status, privacy)
     }
 }
 
 impl ClipSurface for MessageSurface<'_> {
     fn copy(&self) -> Result<Clip, ClipRefused> {
-        if self.0.copyable() {
+        if self.1.allows_copy() && self.0.has_words() {
             Ok(Clip::plain(self.0.text()))
         } else {
             Err(ClipRefused::NothingSelected)
@@ -71,8 +72,12 @@ impl ClipSurface for MessageSurface<'_> {
 ///
 /// # Errors
 /// The refusal of the surface (a private or empty message) or of the clipboard.
-pub(crate) fn copy_of(status: &Status, clipboard: &dyn Clipboard) -> Result<(), ClipRefused> {
-    EditCommand::Copy.run(&mut MessageSurface::of(status), clipboard)
+pub(crate) fn copy_of(
+    status: &Status,
+    privacy: Privacy,
+    clipboard: &dyn Clipboard,
+) -> Result<(), ClipRefused> {
+    EditCommand::Copy.run(&mut MessageSurface::of(status, privacy), clipboard)
 }
 
 impl AppWidget {
@@ -91,7 +96,10 @@ impl AppWidget {
     /// # Errors
     /// The refusal of the message or of the clipboard.
     pub fn copy_status(&self) -> Result<(), ClipRefused> {
-        let status = locked(&self.shell).status().cloned();
+        let (status, privacy) = {
+            let shell = locked(&self.shell);
+            (shell.status().cloned(), shell.status_privacy())
+        };
         let clipboard = Arc::clone(
             &self
                 .clipboard
@@ -99,7 +107,7 @@ impl AppWidget {
                 .unwrap_or_else(PoisonError::into_inner),
         );
         match status {
-            Some(status) => copy_of(&status, clipboard.as_ref()),
+            Some(status) => copy_of(&status, privacy, clipboard.as_ref()),
             None => Err(ClipRefused::NothingSelected),
         }
     }
@@ -143,7 +151,7 @@ mod tests {
     #[test]
     fn the_whole_message_is_the_selection_and_it_cannot_be_changed() {
         let status = Status::Problem("Import failed: line 3".to_owned());
-        let mut surface = MessageSurface::of(&status);
+        let mut surface = MessageSurface::of(&status, Privacy::Open);
         surface.select_all().unwrap();
         assert_eq!(
             surface.copy().unwrap().text().unwrap(),
@@ -156,13 +164,16 @@ mod tests {
 
     #[test]
     fn a_private_or_empty_message_has_nothing_to_copy() {
-        for status in [
-            Status::Private("secret words".to_owned()),
-            Status::Info(String::new()),
+        for (status, privacy) in [
+            (Status::Info("secret words".to_owned()), Privacy::Private),
+            (
+                Status::Problem("secret problem".to_owned()),
+                Privacy::Private,
+            ),
+            (Status::Info(String::new()), Privacy::Open),
         ] {
-            assert!(!status.copyable());
             assert_eq!(
-                MessageSurface::of(&status).copy().unwrap_err(),
+                MessageSurface::of(&status, privacy).copy().unwrap_err(),
                 ClipRefused::NothingSelected
             );
         }

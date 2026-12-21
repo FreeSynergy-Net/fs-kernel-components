@@ -8,7 +8,7 @@ mod menu_common;
 
 use std::sync::{Arc, Mutex};
 
-use fs_components_app::{SharedClipboard, Status};
+use fs_components_app::{Privacy, SharedClipboard, Status};
 use fs_components_commands::{Clip, ClipRefused, Clipboard, NoClipboard};
 use menu_common::Harness;
 use menu_common::fixture::harness;
@@ -34,9 +34,13 @@ impl Clipboard for Port {
 }
 
 fn with(status: Status, clipboard: SharedClipboard) -> Harness {
+    with_privacy(status, Privacy::Open, clipboard)
+}
+
+fn with_privacy(status: Status, privacy: Privacy, clipboard: SharedClipboard) -> Harness {
     let (mut h, _, _) = harness(&["a"]);
     h.app.set_clipboard(clipboard);
-    h.app.set_status(Some(status));
+    h.app.set_status_with(Some(status), privacy);
     h.rebuild();
     h.frame();
     h
@@ -83,7 +87,11 @@ fn an_info_message_is_copied_as_it_is_worded() {
 #[test]
 fn a_private_message_has_no_copy_zone_and_nothing_reaches_the_clipboard() {
     let (kept, port) = kept();
-    let mut h = with(Status::Private("the token is abc".to_owned()), port);
+    let mut h = with_privacy(
+        Status::Info("the token is abc".to_owned()),
+        Privacy::Private,
+        port,
+    );
     assert!(!h.has(ZONE));
     press_zone(&mut h);
     assert!(kept.0.lock().unwrap().is_empty());
@@ -113,7 +121,7 @@ fn the_panel_with_the_whole_text_has_its_own_copy_symbol() {
 #[test]
 fn the_panel_of_a_private_message_has_no_copy_symbol() {
     let (_, port) = kept();
-    let mut h = with(Status::Private(long()), port);
+    let mut h = with_privacy(Status::Problem(long()), Privacy::Private, port);
     h.click(LINE);
     assert!(h.has(PANEL));
     assert!(!h.has(PANEL_ZONE));

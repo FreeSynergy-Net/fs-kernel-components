@@ -34,6 +34,7 @@ mod new_file;
 mod overlays;
 #[cfg(feature = "play")]
 mod play;
+mod privacy;
 mod quit;
 mod setting_states;
 mod shell;
@@ -75,6 +76,7 @@ pub use fs_settings::{
 };
 pub use new_file::{write_new_file, write_new_private_file};
 pub use overlays::{BlincOverlays, OverlayStyle, PANEL_ID as OVERLAY_MENU_PANEL_ID};
+pub use privacy::Privacy;
 pub use setting_states::TellStates;
 pub use shell::{Shell, Status};
 pub use standard::{FrontendItem, StandardCallbacks, StandardMenus};

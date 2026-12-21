@@ -23,6 +23,7 @@ use crate::error::AppError;
 use crate::head::{head_slot, settings_head};
 use crate::menu_overlay;
 use crate::menu_view::{OnTrigger, menu_bar};
+use crate::privacy::Privacy;
 use crate::shell::{Shell, Status};
 use crate::status_panel;
 use crate::styles::STYLES;
@@ -126,9 +127,15 @@ impl AppWidget {
     /// Replace what the status line says; `None` empties it. Call it on the interface thread: there
     /// is no way yet to post from a worker thread (`DESIGN.md`).
     pub fn set_status(&self, status: Option<Status>) {
+        self.set_status_with(status, Privacy::Open);
+    }
+
+    /// Like [`AppWidget::set_status`], with the privacy of the words: a private message of any kind (also a problem) offers no
+    /// copy and copies nothing.
+    pub fn set_status_with(&self, status: Option<Status>, privacy: Privacy) {
         // A panel with the whole text must not go on showing the text that was replaced.
         status_panel::close(&self.shell);
-        locked(&self.shell).set_status(status);
+        locked(&self.shell).set_status_with(status, privacy);
         if BlincContextState::is_initialized() {
             status_signal(self.id).update(|v| v + 1);
         }
@@ -184,8 +191,16 @@ impl AppWidget {
             stateful::<NoState>()
                 .deps([status_signal(self.id).id()])
                 .on_state(move |_| {
-                    let message = locked(&shell).status().cloned();
-                    status_line(message.as_ref(), width, (&on_status, &on_copy, &label))
+                    let (message, copyable) = {
+                        let shell = locked(&shell);
+                        (shell.status().cloned(), shell.status_copyable())
+                    };
+                    status_line(
+                        message.as_ref(),
+                        copyable,
+                        width,
+                        (&on_status, &on_copy, &label),
+                    )
                 })
         });
         let main = main_area(surface.as_ref(), with_nav, (width, height), chrome);
@@ -211,9 +226,10 @@ impl AppWidget {
         let build = |w: f32, h: f32| {
             let (bar, side, surface, with_nav, chrome) = self.parts(&on_select, &on_trigger, w);
             let main = main_area(surface.as_ref(), with_nav, (w, h), chrome);
-            let message = self.with_shell(|shell| shell.status().cloned());
+            let (message, copyable) =
+                self.with_shell(|shell| (shell.status().cloned(), shell.status_copyable()));
             let status = (chrome.status > 0.0)
-                .then(|| status_line(message.as_ref(), w, (&on_status, &on_copy, "")));
+                .then(|| status_line(message.as_ref(), copyable, w, (&on_status, &on_copy, "")));
             frame(bar, side, main, status, (w, h), chrome)
         };
         draw_to_png(&canvas, build, || {}, path).map_err(AppError::Picture)

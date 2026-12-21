@@ -10,6 +10,7 @@ use crate::error::AppError;
 use fs_components_commands::FocusContext;
 
 use crate::menu::{Menu, MenuHandler};
+use crate::privacy::Privacy;
 use crate::shortcuts::Shortcuts;
 use crate::surface::{Screen, Surface};
 
@@ -21,9 +22,6 @@ pub enum Status {
     Info(String),
     /// Something failed; drawn so that it stands out, and it stays until replaced or cleared.
     Problem(String),
-    /// Like [`Status::Info`], but the words are not for the clipboard (they name something private): the copy
-    /// affordance is never offered for it.
-    Private(String),
 }
 
 impl Status {
@@ -31,14 +29,14 @@ impl Status {
     #[must_use]
     pub fn text(&self) -> &str {
         match self {
-            Self::Info(message) | Self::Problem(message) | Self::Private(message) => message,
+            Self::Info(message) | Self::Problem(message) => message,
         }
     }
 
-    /// Whether the copy affordance is offered for these words.
+    /// Whether there are any words at all.
     #[must_use]
-    pub fn copyable(&self) -> bool {
-        !matches!(self, Self::Private(_)) && !self.text().is_empty()
+    pub fn has_words(&self) -> bool {
+        !self.text().is_empty()
     }
 }
 
@@ -48,6 +46,7 @@ pub struct Shell {
     screens: Vec<Screen>,
     current: usize,
     status: Option<Status>,
+    status_privacy: Privacy,
     menus: Vec<Menu>,
     handler: Option<MenuHandler>,
     open_menu: Option<usize>,
@@ -77,6 +76,7 @@ impl Shell {
             screens,
             current: 0,
             status: None,
+            status_privacy: Privacy::Open,
             menus: Vec::new(),
             handler: None,
             open_menu: None,
@@ -128,7 +128,23 @@ impl Shell {
 
     /// Replace what the status line says; `None` empties it.
     pub fn set_status(&mut self, status: Option<Status>) {
+        self.set_status_with(status, Privacy::Open);
+    }
+
+    /// Replace what the status line says, with the privacy of the words (a private problem is a `Problem` that is `Private`).
+    pub fn set_status_with(&mut self, status: Option<Status>, privacy: Privacy) {
         self.status = status;
+        self.status_privacy = privacy;
+    }
+
+    /// Who may take the words of the status line away.
+    pub fn status_privacy(&self) -> Privacy {
+        self.status_privacy
+    }
+
+    /// Whether the copy affordance is offered for the status line: it has words and they are not private.
+    pub fn status_copyable(&self) -> bool {
+        self.status_privacy.allows_copy() && self.status.as_ref().is_some_and(Status::has_words)
     }
 
     /// Replace the menus and the handler that receives the id of a chosen entry. An open menu closes.

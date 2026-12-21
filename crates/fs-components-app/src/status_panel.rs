@@ -80,14 +80,16 @@ fn toggle(
     if open {
         return;
     }
-    let Some(status) = locked(shell).status().cloned() else {
+    let (status, copyable) = {
+        let shell = locked(shell);
+        (shell.status().cloned(), shell.status_copyable())
+    };
+    let Some(status) = status else {
         return;
     };
     let message = status.text().to_owned();
     // A private message has no copy symbol; the panel then shows the words only.
-    let copy = status
-        .copyable()
-        .then(|| (Arc::clone(copy.0), copy.1.to_owned()));
+    let copy = copyable.then(|| (Arc::clone(copy.0), copy.1.to_owned()));
     let width = STATUS_PANEL_WIDTH.min(window_width - 2.0 * MARGIN).max(1.0);
     let footer = if copy.is_some() { COPY_ROW } else { 0.0 };
     let height = (height_of(&message, width) + footer).min((line_top - 2.0 * MARGIN).max(1.0));
