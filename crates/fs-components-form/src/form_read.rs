@@ -20,7 +20,7 @@ mod row_shown;
 mod value;
 
 pub use field_info::FieldInfo;
-pub use lane_choice::{FieldName, LaneChoice};
+pub use lane_choice::LaneChoice;
 pub use value::FieldValue;
 
 /// One record: a key and its values by channel (a channel may have several values; a record may leave a channel out).
