@@ -2,6 +2,13 @@
 
 These are the open items for this repo, moved here from the program checklist.
 
+- [ ] 21.12. K1 (advisor, list columns): when `Table` drops a column, set `aria-colcount` on the table to the number of ALL columns (`cols.len()`), so a screen reader knows columns are hidden (`fs-components-lists`, `fit.rs`).
+- [ ] 21.12. K2 (advisor, list columns): a visible "more columns" control on a table that dropped columns (the values stay in the record; a person sees that something is hidden and can open it); text object, workflow for the action (§7a.15).
+- [ ] 21.12. K4 (advisor, list columns): a test that the line count after `wrapped()` matches the toolkit's own wrap of the same words at the same width (today the fit counts lines by its own rule).
+- [ ] 21.12. M1 (advisor, secret field): the log cap works only inside `fs_components_render::diag::log_wanted`; a host with another logger bypasses it. Make the cap a security FLOOR no profile or setting may weaken (settings may make it stricter only) and say in the host guide that a host with its own logger must apply `LogCaps` itself.
+- [ ] 21.12. Upstream drafts: the drafts in `.scratch/ideas/UPSTREAM-blinc-*.md` (secret mode of the text entry, read-only selectable text, no value logging at DEBUG) go to the strategy and the user for the upstream issues/PRs (§10: never changed here).
+- [ ] 21.12. The copy line of a warning or error toast that is refused by the clipboard is silent (the toast offers no word about it); say it once (text object) like the status line does (`shell-copy-refused`).
+- [x] 21.12. Privacy of a status message is its own value (`Privacy`, `AppWidget::set_status_with`) beside the kind (`Info`/`Problem`), so a private problem can be said (advisor card, `Status::Private` was never released and is gone). Done 21.12.
 - [x] 21.12.2026 Email and phone field kinds: `keyboard()` (`KeyboardKind`), `example()` (a text object name) and the single-line `Variant::Line` inside `Kind::Email`/`Kind::Phone`; the people form uses them (branch `unreviewed/contact-input-once`).
 - [ ] 21.12.2026 Delete `fs-components-primitives::contact_input` (`email_input`, `phone_input`, `email_problem`, `phone_problem`, `ContactOnChange`) at the next breaking release; deprecated since 0.11.1, uses outside the definition today: 0 (counter test `crates/fs-components-primitives/tests/contact_input_uses.rs`, baseline 0, may only go down).
 - [ ] Dock frame and dock area (oxui-dock 0.6.0 without ui) with tab/split/close/focus layout; measure build time and Windows first, stop if foreign weight is too large.
