@@ -14,6 +14,8 @@ pub type PackageSource = dyn fs_kernel_components::ComponentSource<Arc<dyn Compo
 
 /// Pattern: Extension trait – what forms ask the registry about the sheets and words of its packages (the registry type itself
 /// lives in the std-only crate and knows no sheet).
+///
+/// CSS order is the cascade: a package sheet must not depend on its place among the sheets, so its selectors are scoped by its widget.
 pub trait PackageAssets {
     /// The sheets of the packages of these widgets, each once, in the order of the registry (widget name order); a widget with no
     /// package or a package with no sheet adds nothing.
