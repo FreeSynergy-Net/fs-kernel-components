@@ -135,8 +135,13 @@ impl Table {
         let lead = if marked { FIRST_CELL_MARK_ROOM } else { 0.0 };
         let heads = self.cols.iter().map(|c| c.label.as_str());
         let rows: Vec<&[String]> = self.rows.iter().map(Vec::as_slice).collect();
-        self.fitted = Some(Columns::of(heads, &rows, lead, room));
+        self.fitted = Some(Columns::of_dropping(heads, &rows, lead, room));
         self
+    }
+
+    /// Column `c` is left out because the table is too narrow (its values stay in the record).
+    fn dropped(&self, c: usize) -> bool {
+        self.fitted.as_ref().is_some_and(|f| f.dropped(c))
     }
 
     /// `words` as column `c` shows them.
@@ -202,7 +207,12 @@ impl Table {
         if let Some(own) = &self.head {
             head = own();
         } else {
-            for (c, col) in self.cols.iter().enumerate() {
+            for (c, col) in self
+                .cols
+                .iter()
+                .enumerate()
+                .filter(|(c, _)| !self.dropped(*c))
+            {
                 head = head.child(self.cell(
                     format!("{}-head-{c}", self.id),
                     &col.label,
@@ -219,7 +229,7 @@ impl Table {
                 .id(format!("{}-row-{r}", self.id))
                 .class("fs-table-row")
                 .attr("role", "row");
-            for c in 0..self.cols.len() {
+            for c in (0..self.cols.len()).filter(|c| !self.dropped(*c)) {
                 let words = cells.get(c).map_or("", String::as_str);
                 let id = format!("{}-cell-{r}-{c}", self.id);
                 let (role, class) = if c == 0 && self.row_headers {

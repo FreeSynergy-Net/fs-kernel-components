@@ -3,10 +3,16 @@
 //! Pattern: Value Object (made once from the words of the table, then asked per column). The arithmetic is the automatic table layout
 //! of CSS 2.1 §17.5.2.2: a column needs its longest word and would like its longest line; room beyond the needs goes where the most
 //! text is. The words of the records come before the words of the head: where not all fit, a head is cut first. Where even the words of
-//! the records do not all fit, the narrow columns stay whole, the wide ones share what is left. A cut word ends in an ellipsis.
+//! the records do not all fit, the ORDER OF PRIORITY decides ([`FitRules`], data `data/columns.toml`, section `fit`): the column with the most
+//! text (the flexible one, e.g. a short description) takes what is left and wraps at word boundaries in at most `max_lines` lines
+//! (only then an ellipsis, at a word end); every other column keeps its natural width up to `keep_up_to`; when the flexible column
+//! would get less than `flex_least`, the last columns (never the first `keep_first`) are dropped, a table without them still has
+//! their values in the record. A word is cut only where no column can give width; a cut word ends in an ellipsis.
 
 use blinc_theme::{SpacingToken, SpacingTokens, ThemeState};
 
+use crate::fit_priority::{by_priority, wrapped};
+use crate::fit_rules::FitRules;
 use crate::list_view::{FONT_SIZE, fit_weighted, width_of};
 
 /// The edge of the cursor of a grid cell (both sides, as its style sheet says it) and a little air.
@@ -16,12 +22,13 @@ const ROUNDING: f32 = 0.5;
 /// The words are measured as the chosen row draws them (the heaviest of the body cells), so choosing a row breaks no word.
 const WEIGHT: u16 = 600;
 
-/// The widths of the columns of one table, in pixels.
+/// The widths of the columns of one table, in pixels (`0` = the column is dropped).
 #[derive(Clone, Debug, PartialEq)]
 pub(crate) struct Columns {
     widths: Vec<f32>,
     lead: f32,
     edges: f32,
+    rules: FitRules,
 }
 
 impl Columns {
@@ -33,6 +40,27 @@ impl Columns {
         lead: f32,
         room: f32,
     ) -> Self {
+        Self::made(heads, rows, lead, room, false)
+    }
+
+    /// The same, but a column that cannot get its place by the priority rule may be dropped ([`Columns::dropped`]).
+    pub(crate) fn of_dropping<'a>(
+        heads: impl Iterator<Item = &'a str>,
+        rows: &[&[String]],
+        lead: f32,
+        room: f32,
+    ) -> Self {
+        Self::made(heads, rows, lead, room, true)
+    }
+
+    fn made<'a>(
+        heads: impl Iterator<Item = &'a str>,
+        rows: &[&[String]],
+        lead: f32,
+        room: f32,
+        may_drop: bool,
+    ) -> Self {
+        let rules = FitRules::standard();
         let edges = cell_edges();
         let asks: Vec<Ask> = heads
             .enumerate()
@@ -46,10 +74,16 @@ impl Columns {
         let needs: Vec<f32> = asks.iter().map(|a| a.need).collect();
         let wishes: Vec<f32> = asks.iter().map(|a| a.wish).collect();
         Self {
-            widths: share(&floors, &needs, &wishes, room),
+            widths: shared(&floors, &needs, &wishes, room, &rules, may_drop),
             lead,
             edges,
+            rules,
         }
+    }
+
+    /// Column `c` is dropped (it has no width): its values are in the record, not in this table.
+    pub(crate) fn dropped(&self, c: usize) -> bool {
+        self.widths.get(c).is_some_and(|w| *w <= 0.0)
     }
 
     /// The width of column `c`.
@@ -61,9 +95,11 @@ impl Columns {
     /// beside them.
     pub(crate) fn words(&self, c: usize, words: &str, marked: bool) -> String {
         let room = self.width(c) - if marked { self.lead } else { 0.0 };
+        let text_room = room - self.edges + ROUNDING;
         words
             .split('\n')
             .map(|line| {
+                let line = &wrapped(line, text_room, self.rules.max_lines);
                 line.split_inclusive(breaks)
                     .map(|piece| {
                         let word = piece.trim_end_matches(breaks);
@@ -91,7 +127,7 @@ fn cell_edges() -> f32 {
 
 /// Where a line may be broken: white space, but not the spaces that forbid it (Unicode line breaking, class GL). The ONE rule of
 /// what a word is, for measuring and for cutting.
-fn breaks(c: char) -> bool {
+pub(crate) fn breaks(c: char) -> bool {
     c.is_whitespace() && !matches!(c, '\u{a0}' | '\u{2007}' | '\u{202f}')
 }
 
@@ -129,12 +165,24 @@ fn longest_word(line: &str) -> f32 {
     line.split(breaks).map(wide).fold(0.0, f32::max)
 }
 
-fn wide(text: &str) -> f32 {
+pub(crate) fn wide(text: &str) -> f32 {
     width_of(text, FONT_SIZE, WEIGHT)
 }
 
 /// `room` shared among columns with these floors, needs and wishes (one of each per column; floor <= need <= wish).
+#[cfg(test)]
 pub(crate) fn share(floors: &[f32], needs: &[f32], wishes: &[f32], room: f32) -> Vec<f32> {
+    shared(floors, needs, wishes, room, &FitRules::standard(), false)
+}
+
+fn shared(
+    floors: &[f32],
+    needs: &[f32],
+    wishes: &[f32],
+    room: f32,
+    rules: &FitRules,
+    may_drop: bool,
+) -> Vec<f32> {
     let [floor, need, wish]: [f32; 3] = [floors, needs, wishes].map(|w| w.iter().sum());
     if wish <= room {
         // what is left over goes where the most text is
@@ -146,7 +194,7 @@ pub(crate) fn share(floors: &[f32], needs: &[f32], wishes: &[f32], room: f32) ->
     if floor <= room {
         return between(floors, needs, (room - floor) / (need - floor));
     }
-    narrow_whole(floors, room)
+    by_priority(floors, wishes, room, rules, may_drop)
 }
 
 /// The widths `part` (0 to 1) of the way from `low` to `high`.
@@ -158,7 +206,7 @@ fn between(low: &[f32], high: &[f32], part: f32) -> Vec<f32> {
 }
 
 /// Not even the floors fit: the narrow columns stay whole, the wide ones share what is left.
-fn narrow_whole(floors: &[f32], room: f32) -> Vec<f32> {
+pub(crate) fn narrow_whole(floors: &[f32], room: f32) -> Vec<f32> {
     let mut order: Vec<usize> = (0..floors.len()).collect();
     order.sort_by(|&a, &b| floors[a].total_cmp(&floors[b]));
     let mut widths = vec![0.0; floors.len()];

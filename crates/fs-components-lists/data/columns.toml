@@ -14,3 +14,13 @@ step = 12
 icon_ascending = "view-sort-ascending"
 icon_descending = "view-sort-descending"
 icon_px = 12
+
+
+# The priority rule of a table that is too narrow for its words (changeable data, never code), in logical pixels.
+# The column with the most text takes what is left and wraps in at most `max_lines` lines; the others keep their natural width up to
+# `keep_up_to`; when the flexible column would get less than `flex_least`, the last columns are dropped (never the first `keep_first`).
+[fit]
+keep_up_to = 150
+flex_least = 150
+max_lines = 3
+keep_first = 1
