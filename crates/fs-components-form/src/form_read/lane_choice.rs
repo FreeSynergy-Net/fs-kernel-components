@@ -58,7 +58,10 @@ mod tests {
             PartName::parse("assignee").expect("a name"),
             vec![HeadRow::new("a", "")],
         );
-        assert_eq!(c.grouping().map(|n| n.as_str()), Some("assignee"));
+        assert_eq!(
+            c.grouping().map(fs_types::CheckedName::as_str),
+            Some("assignee")
+        );
         assert!(matches!(c.heads(), Heads::Rows(r) if r.len() == 1));
         assert!(LaneChoice::off().grouping().is_none());
     }
