@@ -21,8 +21,8 @@ pub use base::{Component, Family, Mounted, MountedValue, Serves};
 pub use choose::{ChooseComponent, ComponentChoice};
 pub use item_key::ItemKey;
 pub use kit::{
-    CapabilityName, KitFault, check_backdrop, check_capabilities, check_projection, check_renew,
-    check_states, check_switch, check_viewport, check_withheld,
+    CapabilityName, KitFault, check_backdrop, check_capabilities, check_chooses_from,
+    check_projection, check_renew, check_states, check_switch, check_viewport, check_withheld,
 };
 pub(crate) use names::word_name;
 pub use names::{BodyWord, CommandSlot, ComponentName, ComponentRole, ModeName, PlaceName};

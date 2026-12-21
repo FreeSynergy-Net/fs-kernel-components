@@ -221,3 +221,47 @@ fn every_label_is_asked_through_say_with_the_label_key_and_the_entry() {
 fn a_split_keeps_the_trimmed_key_only() {
     assert_eq!(Kind::Choice.field().split("\t k1 \n"), ["k1"]);
 }
+
+fn named(key: &str) -> String {
+    match key {
+        "color.k3" => "Blue".to_owned(),
+        "color.k7" => "Light blue".to_owned(),
+        other => other.to_owned(),
+    }
+}
+
+#[test]
+fn a_long_list_is_searched_by_typing_and_the_chosen_value_is_shown() {
+    let _g = serial();
+    let say: Arc<dyn Say> = Arc::new(|key: &str| named(key));
+    let c = ChoiceInput::new(Look::new(StyleId::Admin, false), say, "color", keys(40))
+        .name("ch")
+        .page(7);
+    let mut tree = layout(c.build(), 600.0, 400.0);
+    let mut input = Input::new();
+    input.click(&mut tree, "ch-trigger");
+    frame(&mut tree, 600.0, 400.0);
+    assert!(
+        tree.query_by_id("ch-list-opt-k39").is_some(),
+        "no text typed: every page is there"
+    );
+    c.search("blue");
+    frame(&mut tree, 600.0, 400.0);
+    assert!(tree.query_by_id("ch-list-opt-k3").is_some());
+    assert!(tree.query_by_id("ch-list-opt-k7").is_some());
+    assert!(
+        tree.query_by_id("ch-list-opt-k0").is_none(),
+        "typing narrows the entries"
+    );
+    input.click(&mut tree, "ch-list-opt-k7");
+    frame(&mut tree, 600.0, 400.0);
+    assert_eq!(c.text(), "k7");
+    c.search("");
+    frame(&mut tree, 600.0, 400.0);
+    input.click(&mut tree, "ch-trigger");
+    frame(&mut tree, 600.0, 400.0);
+    assert!(
+        tree.query_by_id("ch-list-opt-k0").is_some(),
+        "an empty text brings all entries back"
+    );
+}

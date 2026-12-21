@@ -10,6 +10,7 @@
 mod capabilities;
 mod chooses_from;
 mod edits;
+mod fixed_candidates;
 mod groups;
 mod links;
 mod listing;
@@ -24,6 +25,7 @@ mod viewport;
 pub use capabilities::Capabilities;
 pub use chooses_from::{Candidates, ChoosesFrom, Pick, Picks};
 pub use edits::{Draft, DraftAt, Edits};
+pub use fixed_candidates::FixedCandidates;
 pub use groups::{GroupCount, GroupKey, Grouping, Groups};
 pub use links::{Edge, Edges, LinkKind, Links};
 pub use listing::{Listed, Listing};

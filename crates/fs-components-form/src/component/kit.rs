@@ -9,6 +9,7 @@ use super::word_name;
 use crate::state::StateName;
 
 mod backdrop;
+mod chooses;
 mod projection;
 mod renew;
 mod states;
@@ -16,6 +17,7 @@ mod switch;
 mod viewport;
 
 pub use backdrop::check_backdrop;
+pub use chooses::check_chooses_from;
 pub use projection::check_projection;
 pub use renew::check_renew;
 pub use states::{check_states, check_withheld};
@@ -49,4 +51,6 @@ pub enum KitFault {
     ProjectionRow(&'static str),
     /// A row of the backdrop kit failed (the row's name).
     BackdropRow(&'static str),
+    /// A row of the chooses-from kit failed (the row's name).
+    ChoosesRow(&'static str),
 }

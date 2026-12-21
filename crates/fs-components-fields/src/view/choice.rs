@@ -2,19 +2,27 @@
 //! for more (the same block `field-choice`, the count is a state of it, not a second building block).
 //!
 //! Pattern: Adapter over our own `Segmented` (up to [`SEGMENTS_UP_TO`] entries) and `Listbox` in a `Popover` (more); Observer
-//! (`Live`) for the question under it. The labels are `<label>.<key>` through [`Say`] (ADR 0057); a list with no entry is NOT
+//! (`Live`) for the question under it. What is chosen and what was typed live in ONE `Picks` of the capability `ChoosesFrom`
+//! (CV-15) over a fixed-list `Candidates`: typing in the search field of the list narrows the entries, the inside (segments,
+//! list) only draws what `Picks` answers and tells it what was chosen, so it can be swapped. The labels are `<label>.<key>` through [`Say`] (ADR 0057); a list with no entry is NOT
 //! drawn as a greyed control: the field says so in words (ADR 0097: no silent grey).
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
 
+use fs_types::Choice;
+use fs_types::value_kind::Written;
+
 use blinc_layout::div::{Div, div};
+use fs_components_form::capability::{FixedCandidates, Pick, Picks};
+use fs_components_form::component::ItemKey;
+use fs_components_primitives::SearchField;
 use fs_components_widgets::Element;
-use fs_components_widgets::listbox::{Listbox, Opt};
 use fs_components_widgets::live::Live;
-use fs_components_widgets::popover::{Labels as PopoverLabels, Popover};
 
 use super::{Look, Say};
+
+mod list;
 use crate::controls::Segmented;
 use crate::kinds::check_choice;
 
@@ -29,6 +37,8 @@ struct Inner {
     label: String,
     keys: Vec<String>,
     value: Mutex<String>,
+    picks: Arc<Picks>,
+    search: Option<SearchField>,
     touched: AtomicBool,
     live: Live,
     name: String,
@@ -44,6 +54,9 @@ pub struct ChoiceInput {
 impl ChoiceInput {
     /// A choice of `keys` (the entries, in order) for the field whose label key is `label`; entry `k` is called `<label>.<k>`.
     pub fn new(look: Look, say: Arc<dyn Say>, label: &str, keys: Vec<String>) -> Self {
+        let live = Live::new();
+        let page = keys.len().max(1);
+        let (picks, search) = Self::chooser(&say, label, &keys, page, live);
         Self {
             inner: Arc::new(Inner {
                 look,
@@ -51,12 +64,66 @@ impl ChoiceInput {
                 label: label.to_owned(),
                 keys,
                 value: Mutex::new(String::new()),
+                picks,
+                search,
                 touched: AtomicBool::new(false),
-                live: Live::new(),
+                live,
                 name: "choice".to_owned(),
                 on_change: None,
             }),
         }
+    }
+
+    /// The state of the choice over the fixed list, and the search field of the list (only a list that is not drawn as segments has one).
+    fn chooser(
+        say: &Arc<dyn Say>,
+        label: &str,
+        keys: &[String],
+        page: usize,
+        live: Live,
+    ) -> (Arc<Picks>, Option<SearchField>) {
+        let entries = keys
+            .iter()
+            .filter_map(|key| {
+                let item = Self::item(keys, key)?;
+                Some((item, Written::new(&say.say(&format!("{label}.{key}")))))
+            })
+            .collect();
+        let picks = Arc::new(Picks::new(
+            Pick::One,
+            Arc::new(FixedCandidates::new(entries, page)),
+        ));
+        let search = (keys.len() > SEGMENTS_UP_TO).then(|| {
+            let typing = Arc::clone(&picks);
+            SearchField::new(&say.say("field.choice.search")).on_change(Arc::new(move |typed| {
+                let _told = typing.narrow(&Written::new(typed));
+                live.refresh_now();
+            }))
+        });
+        (picks, search)
+    }
+
+    /// The item of `key` among `keys` (none for an empty key).
+    fn item(keys: &[String], key: &str) -> Option<ItemKey> {
+        Choice::pick(key, keys).ok().map(ItemKey::Choice)
+    }
+
+    /// Show this many entries to a page of the candidates (default: all in one page).
+    #[must_use]
+    pub fn page(self, entries: usize) -> Self {
+        let value = self.text();
+        let (picks, search) = Self::chooser(
+            &self.inner.say,
+            &self.inner.label,
+            &self.inner.keys,
+            entries,
+            self.inner.live,
+        );
+        let this = self.edit(|i| {
+            i.picks = picks;
+            i.search = search;
+        });
+        this.value(&value)
     }
 
     fn edit(self, f: impl FnOnce(&mut Inner)) -> Self {
@@ -71,6 +138,9 @@ impl ChoiceInput {
     /// Start with this key (not checked here: a key that is not in the list is a problem to be shown, see [`ChoiceInput::problem`]).
     #[must_use]
     pub fn value(self, key: &str) -> Self {
+        if let Some(item) = Self::item(&self.inner.keys, key) {
+            let _told = self.inner.picks.choose(&item);
+        }
         key.trim().clone_into(
             &mut self
                 .inner
@@ -107,6 +177,13 @@ impl ChoiceInput {
         self.inner.keys.len() <= SEGMENTS_UP_TO
     }
 
+    /// Type `typed` into the search of the list: the entries are narrowed to the ones whose label holds it (a list drawn as
+    /// segments has no search and shows all).
+    pub fn search(&self, typed: &str) {
+        let _told = self.inner.picks.narrow(&Written::new(typed));
+        self.inner.live.refresh_now();
+    }
+
     /// What is wrong with the key now: it is not an entry of the list.
     pub fn problem(&self) -> Option<crate::Problem> {
         check_choice(&self.text(), &self.inner.keys)
@@ -117,6 +194,9 @@ impl ChoiceInput {
     }
 
     fn chosen(&self, key: &str) {
+        if let Some(item) = Self::item(&self.inner.keys, key) {
+            let _told = self.inner.picks.choose(&item);
+        }
         key.clone_into(
             &mut self
                 .inner
@@ -170,60 +250,6 @@ impl ChoiceInput {
         }
         let on = self.clone();
         div().child(seg.on_change(move |k| on.chosen(k)).build())
-    }
-
-    fn list(&self) -> Div {
-        let (name, on) = (self.inner.name.clone(), self.clone());
-        let pop = Popover::new(
-            &PopoverLabels::default(),
-            &self.inner.say.say("field.choice"),
-        )
-        .id(&name);
-        let opts: Vec<Opt> = self
-            .inner
-            .keys
-            .iter()
-            .map(|k| Opt::new(k.clone(), self.label_of(k)))
-            .collect();
-        let trigger_on = self.clone();
-        let list = Listbox::new(opts)
-            .id(&format!("{name}-list"))
-            .name(&self.inner.say.say("field.choice"));
-        let closer = pop.clone();
-        let list = list.on_change(move |picked| {
-            if let Some(k) = picked.first() {
-                on.chosen(k);
-            }
-            closer.close();
-        });
-        div().child(pop.build(
-            move || {
-                let text = trigger_on.text();
-                let label = if text.is_empty() {
-                    String::new()
-                } else {
-                    trigger_on.label_of(&text)
-                };
-                let look = trigger_on.inner.look;
-                let (s, pal) = (look.style, look.palette());
-                div()
-                    .id(format!("{}-trigger", trigger_on.inner.name))
-                    .attr("tabindex", "0")
-                    .attr("role", "button")
-                    .flex_row()
-                    .items_center()
-                    .justify_between()
-                    .w(260.0)
-                    .h(s.heights.control)
-                    .px(s.spacing.s)
-                    .rounded(s.radii.control)
-                    .border(1.0, Look::color(pal.border))
-                    .bg(Look::color(pal.field))
-                    .child(look.text(label, s.text.body, pal.text))
-                    .child(look.text("\u{25BE}", s.text.body, pal.text_weak))
-            },
-            move || div().child(list.build()),
-        ))
     }
 
     fn hint(&self) -> Div {
