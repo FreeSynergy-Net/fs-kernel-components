@@ -113,3 +113,707 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] 16.12. (from C6) block `code-editor` cannot draw the AI mark, so starter 0.9.0 locks it (`mark-not-drawn`) and the editor of fs-writers shows no document: draw the mark in the block.
 - [ ] L-4: done by forms ReferencedActions; later forms may put its actions on the cards through page_at
 - [ ] 16.12. Command dialog, refused submit: choice, person and time inputs are scrolled to but take no keyboard focus; give each `FieldInput` a `focus` so the first field at fault gets the keyboard whatever its kind.
+- [ ] 21.12. 2D gallery and 3D room as views · Two views call the shown-value function and draw a placeholder for missing forms; 3D waits for the 3D person figure component
+- [ ] 21.12. Accessor tests for fs-kernel-components settings access.rs · see Context accessors line above
+- [ ] 21.12. Add an optional branch rule to main of fs-kernel-components so only commits with a green check land · A trial on this one repo; it would have stopped one unreviewed push, but it is untested whether a fast-forward of an already green head still passes; undo by deleting the ruleset in repo settings
+- [ ] 21.12. Add tree block version 1.0 and expandable and open channels · tree 1.0 with optional channels expandable and open; forms= added to tree, breadcrumb, tile-grid and file-tile (step 5e-2)
+- [ ] 21.12. Admin frontend crate moves out of the kernel repo · the admin frontend crate gets the new name in the components repo but moving it out of the kernel is its own card
+- [ ] 21.12. Admin frontend reads the resolved description · a test module with a kind that is only a sheet shows list, detail and its commands without any frontend change
+- [ ] 21.12. Admin theme values not all in the CSS file · Block values of the twelve blocks are not in the file yet; overlay radius is 12, the style rule says 8
+- [ ] 21.12. Adoption gap: one implementor on the new shape · Only the when-input primitive uses the new shape; 18 legacy form views are still on the old trait (started)
+- [ ] 21.12. Agenda menu and row colour check · verify that menu entries hide per record and that colour comes from the slot; a legend of source labels
+- [ ] 21.12. All-day date control follows a flag on branch · Date control with a flag built on an unreviewed branch (started)
+- [ ] 21.12. Animation and timer literals in crates · Crates hold 28 hard-coded timer and debounce durations (debounce, double-click, settle, timeouts); none is an animation duration; they should be data per the no-hard-coded rule
+- [ ] 21.12. Architecture gate rows for components · Grain equals implemented trait; no component imports `FormInput` outside a `FormBinding`; stopgap list only shrinks; copies of selection, drag, grouping and paging only shrink; a capability with fewer than two implementors is red (CV-11, gate in fs-tool-release)
+- [ ] 21.12. AskField.context for the whole dialog (P2, partly built) · Built as 4426a63a; the dialog refuses the whole context. (started)
+- [ ] 21.12. Assert the not-set-up text by its object · The test of common.not-set-up-yet uses literal words; at the next fs-interfaces pin (0.6.17 or later) it should assert against Notice::not_set_up_yet().text() instead.
+- [ ] 21.12. At-start select and wrapper combobox suggestion · wrapper combobox suggestion 6248f671 and select-at-start d854a034 reviewed; components 0.2.4 tagged; wrapper real-window proof still open (started)
+- [ ] 21.12. Background image paths relative to the theme folder · Needs a per-layer folder and URL resolution in the bundle; no set uses a url yet
+- [ ] 21.12. Base branch for list work · Whether the list work starts from the 0.7.3 main line or from the 0.8.0 release head; the list version ships in 0.8.1 or 0.9.0 (decision needed)
+- [ ] 21.12. Bevy menu spike not landed · Bevy spike S1 to S4 and S6 built with an image, not landed; its status needs a decision (decision needed)
+- [ ] 21.12. Bevy S2–S6 onto the registry, not landed yet · shm-switch, orbit, scene-block and scene-input are built; Windows test a_cube_arrives_through_the_fake_sink is red; rebase onto main and get a delta review first
+- [ ] 21.12. Bevy scene model, shape, generated, physics and clips still unsupported · scene.model with the Models port, scene.shape, scene.generated, physics and clips are all unsupported today
+- [ ] 21.12. Bevy surface inside a Blinc window · how it works (graphics versions, own process, window or texture) is not proven; a spike must be named
+- [ ] 21.12. Bevy: ray-test visibility for anchors, camera for portrait, back row hidden · Anchor::in_sight by ray test (design rules section F 6); the default camera also for portrait; the back row is covered by the front row
+- [ ] 21.12. Bind keys: pressed state lost on rebuild · The armed state of key binding lives in a closure and is lost when the tree is rebuilt between key down and key up, so the key silently does nothing; add a test and maybe use a stable node id
+- [ ] 21.12. Blinc 3.3 screen-reader support in components · Use the new Blinc 3.3 screen-reader roles, live regions and the AccessKit tree in the G2, G3 and field components, after the running field bundles.
+- [ ] 21.12. Blinc 3.4 pin change reviewed YES, not merged · Review YES for the exact head; merge only after the approval in the release tool is in place and CI at the head is green (started)
+- [ ] 21.12. Blinc 3.4 review must-have list (signal dead after build) · known trap: a signal created during a build and kept is silently dead; test harness does not show it
+- [ ] 21.12. Blinc combo wrapper input behaviour bug · in the form field and block editor, the text and style input did not show signals in the build; repeated rebuilds break the block editor
+- [ ] 21.12. Blinc pin differs between origin and local checkouts · The origin pins the graphics library at 3.4 while the local checkouts still show 3.1; verify pins
+- [ ] 21.12. Blinc pins differ by revision · The kits pin an older Blinc revision that is an ancestor of our pin, 1312 commits behind; bumping our pin to theirs would go backwards
+- [ ] 21.12. Blinc primary stylesheet read once · child stylesheets must be in the page styles from the start; check with a short spike first
+- [ ] 21.12. Blinc upstream update to b734e54d · Pin fs-components is at fs-blinc-3.3 (unchanged upstream d47854e6, no own commits); upstream main is 25 commits ahead; next small step fs-blinc-3.4 (b734e54d) brings our requested fixes (combobox multiple, placeholder text) and resize and layout work; all our Blinc requests are closed, so the local lists (katalog-plan/blinc-prs, upstream-liste) should be emptied; wgpu upstream stays at 26.0.1; local checkout branch fix-non-us-key-text landed upstream, 3 uncommitted files to sort
+- [ ] 21.12. Blinc-free components crates only to registry · Only crates whose dependency closure has no Blinc go to the registry; crates reaching Blinc are not published until an upstream Blinc release matches our pin (decision needed)
+- [ ] 21.12. Block key has unread · The list block declares a has key that no reader reads yet; a gate row must compare declared and implemented capabilities
+- [ ] 21.12. Block key mark not set for list · The list block has no mark key; a mark drawn beside the name needs a contract change to 0.20.0 and a decision whether the list draws a mark (decision needed)
+- [ ] 21.12. Block parser: read extends and refuse unknown keys (W8) · The block parser ignores unknown keys silently and nobody reads extends; add the reader, a gate that extends names an existing block and has no cycle, refuse unknown keys, and bump the contract.
+- [ ] 21.12. Block states not realised · The block declares default, busy and invalid states but emits only one class; emit mapped classes or declare only default
+- [ ] 21.12. Block token replacement not done · The replacement of the old block token test part is not done
+- [ ] 21.12. Blocks with capabilities and forms · The components base needs a block list with capabilities and a forms attribute, so a description can be checked without compiling.
+- [ ] 21.12. Blue line under every dialog and the due date shown as a raw ISO string · Show the date in the locale format.
+- [ ] 21.12. Board lanes and columns need a real drawn area · Lanes are drawn only as a 1 px top border and columns have no own background; give lanes a frame and a background token from the theme, with a separated header; interim CSS df47e17a not landed
+- [ ] 21.12. Bound the summed displacement like Span · Also limit the summed displacement (absolute value up to 1e6, like Span); test with 1e38 and a nested sum; today a broken image, no crash
+- [ ] 21.12. Branching places outside the cut · admin frontend (list, value, inputs, kinds); field group Parse enum (text, time, number, whole, flag) as a second mirror of the type
+- [ ] 21.12. Breaking change: the scene description kind is now a typed kind name · dependants (starter and forms) must check their uses
+- [ ] 21.12. Breeze theme branch kept as input · the Breeze look branch is not on main and is kept as input for icon and style data; do not delete
+- [ ] 21.12. Buffer release between devices · No synchronisation crosses the devices; check that three buffers are enough so the engine never overwrites one the GPU still reads
+- [ ] 21.12. Bulk actions and multi-select in row views · MT item from 08.12.
+- [ ] 21.12. Cache mounted list cells and report page failures (W2 follow-up) · The mounted list mounts a primitive per cell on every frame (no cache), and RowPages ends a page silently when the old RowSource::rows fails, because PageSource has no failure channel.
+- [ ] 21.12. Calculator component on number fields · formulas inside the field, take values from other fields by click, conversion per target type (age can be number or date); the calculation core is the lib fs-lib-formula; a small "Rechner" program is the same component as a form
+- [ ] 21.12. Calendar "+N" overflow and colour items open · The calendar "+N" overflow item is open, and the colour variants a to f and the format legacy list are on the features list
+- [ ] 21.12. Calendar agenda view fixes · Agenda misses the say keys for all-day and empty, does not scroll to the selection, uses UTC "today" and a fixed 48 px notice height
+- [ ] 21.12. Calendar cards from the calendar words cut · remaining words cut: calendar view replaced by calendar grid, B6 timeline month axis, B7 calendar-view and workbench removal, calendar-grid contract (view agenda and week start) to follow
+- [ ] 21.12. Calendar cards KG0 to KG3, CV1 and TI1 · colour and compact variants, UTC today via the drawing context clock, hint height, datetime mix, the calendar-view module move (ADR 0005 and 0050)
+- [ ] 21.12. Calendar catalog check against quality principles · Calendar grid, calendar view and timeline catalog must be checked for special cases and heuristics; remove them as cards; build with test data without a module
+- [ ] 21.12. Calendar compact variant and week numbers (KG5) · Compact variant without header (depends on KG6); no week number in week and day views; the view.week-numbers switch exists only in code, no contract field for options and default; week number 2 px too high; toolbar title "November 2026" overlaps
+- [ ] 21.12. Calendar grid review follow-ups · Fix the week-cell text check, the duplicated row sizing, harden the public type and make column width a theme token; the settings suite formatting item belongs to the settings crate, not here.
+- [ ] 21.12. Calendar grid takes its views from the view state · Month, week and day come from the view state; the time window keeps only the range
+- [ ] 21.12. Calendar grid: narrow weekday names missing · The width setting has no narrow form, so the mini month takes the first two letters of short names; a CLDR narrow form is missing in the words crate; needed before non-Latin languages
+- [ ] 21.12. Calendar header height estimated · The header bar height is estimated from letters, not measured; measure it or use a column layout (CJK risk)
+- [ ] 21.12. Calendar item id collision · An id built from key x-1 can collide; add a separator or a test
+- [ ] 21.12. Calendar Kalenderwoerter and calendar block variants · the month, week, work-week, three-day and day variants go as a parameter on the calendar block, not one block per view
+- [ ] 21.12. Calendar month and week duplicated · The calendar grid and calendar view both show month and week; merge later
+- [ ] 21.12. Calendar month view deviations from reference · The header shows raw keys instead of text, mode buttons are cut off, no menu, sidebar or mini calendar, no week numbers, multi-day bars without color (color is done, see next card), "today" uses the UTC clock, and the notice height is fixed at 48 px
+- [ ] 21.12. Calendar quick-add passes arguments label, start, end, all-day, but the event create field is called title · Check and align so the title preset reaches the event; test with a picture.
+- [ ] 21.12. Calendar review A5/K1 follow-ups: grid wired to the row commands; flag switch invisible in the all-day field; quiet detects the flag by text key; notice text through the overlay; board activate without ask; compact mini month opens quick-add; focus ID; keyboard path; menu key; FireRow fires without overlays; picture with real words; 1440 becomes minutes per day; duration as a setting · Many small follow-ups from the calendar review.
+- [ ] 21.12. Calendar review of four variants and date handling · Variants color 0 to 5 and compact are not drawn; date and date-time mix differs in both directions; all-day with end at 00:00; the day and moment code sits in a module being removed; "today" from the draw context clock and zone; notice height flexible; two item models in a row
+- [ ] 21.12. Calendar symbol buttons lack tooltip and accessible name · Symbol buttons in the calendar header have no tooltip or accessible name
+- [ ] 21.12. Calendar tab order, weekday names, tooltips, now-line in UTC and scroll versus rebuild · open calendar cards for the views
+- [ ] 21.12. Calendar view and variant from place to component · The calendar view and variant should come from the component, not the place; the host part of the draw-place feature is done, the component part is open (started)
+- [ ] 21.12. Calendar view mode, file manager command, place and sort column grow
+- [ ] 21.12. Calendar views and zoom steps as objects (family F8) · one object per view and per zoom step
+- [ ] 21.12. Calendar week and day views start at 00:00 and toolbar issues · Week and day views start at 00:00 so 10 am events are not visible without scrolling; the grid toolbar is not switched off (who navigates?); English weekday word tables are copied in calendar-grid and calendar-view/charts/workbenches, to be one calendar word module; the view contract cannot declare a value list
+- [ ] 21.12. Calendar week start from setting · The week start is fixed to Monday; it must follow the setting
+- [ ] 21.12. Calendar week view and menus as reference · Take the week view and menus of the GNOME Calendar 47 reference locally into the pictures
+- [ ] 21.12. Calendar week-start and rules adapter · variant compact, options passed through, rules adapter version 0.7.0, date-time declared, empty-means-keep
+- [ ] 21.12. Calendar words shared module and DateNames decision · Calendar view shows raw keys (calendar.weekday.N, month.N) without host text; one shared calendar word module instead of copies in calendar-grid, view, charts and workbenches; decision of 26.11.: CLDR and ICU4X behind a DateNames object, build steps B0 to B8
+- [ ] 21.12. Calendars standalone: week/month reopened picture
+- [ ] 21.12. Canvas anchors become fields of link values · Anchors are parallel channels to links by index; later make them fields of each link value object.
+- [ ] 21.12. Canvas binding dependencies move to the Blinc crate · Dependencies of the canvas binding on core, catalog and blinc_layout move to the canvas Blinc crate with the theme split
+- [ ] 21.12. Canvas binding for reading the canvas · Canvas implements the read binding; frame kinds come from a module form channel
+- [ ] 21.12. Canvas block (Forms block canvas) · the canvas block for the whiteboard and draw programs; the candidate is on r11 (868f1013) and waits for landing; a probe starter is needed after the landing (started)
+- [ ] 21.12. Canvas block gets a create slot and frame-kinds value slot · Block description changes; description check accepts the slot words
+- [ ] 21.12. Canvas cards N1 to N4 · N1 draw gap into data; N2 parse test for draw.toml and toolbar.toml; N3 one real-window run of the demo (user); N4 window options as data
+- [ ] 21.12. Canvas component shared by whiteboard and drawing editor · Pan and zoom plus positioned child components; take the pan and zoom code path from the map component without copying it
+- [ ] 21.12. Canvas create-slot replay · the create-slot shape must be replayed onto components main after the frame tool lands, with a range-diff line
+- [ ] 21.12. Canvas drawings stay on the fast row path (Blinc 3.5) · Canvases that draw a gradient or sit under a moving node should stay on the fast row path; use the canvas for the planned canvas, draw and node-editor components, and re-measure the chart and map canvases on a big data set.
+- [ ] 21.12. Canvas fixes anchor count must fail closed · anchor count must fail closed and the contract must be declared first
+- [ ] 21.12. Canvas fixes round 1: anchors and sizes · Open: link handles show while a link is dragged (needs pointer-move events from the host); a form row without a size gets no measured size (the form refuses bad-size; the owner should send no size); the owner learns the measured size only on resize; the edge style should be a profile value (today Canvas::with_edge_route); text measure is an estimate until the app installs a real measurer. The anchor contract names are in the cross-repo section (lines 107-108).
+- [ ] 21.12. Canvas host maps surface to band as data · host.rs maps surface to band (note = Class::Note, everything else an item); when a third surface needs its own band, make that mapping data.
+- [ ] 21.12. Canvas slice 2 cards (H-3) · N1: Placed.from and Placed.to are only the screen points of min and max, so a y-flipping projection swaps them (normalise the pixels or rename to min_corner and max_corner); N2/N3: counts like max_lines read as integers; N4: once most growths run out, take(most) per axis lets two times max_lines through, so cap the total; N5: Grid draws straight lines through any projection, so Projection must say whether lines stay straight, before a non-linear projection arrives; N6: Point and Extent switch to the fs-types ones when they exist.
+- [ ] 21.12. Canvas slice 4: Map extends Canvas · The Map kind extends the Canvas (slice 4 of the H-3 plan)
+- [ ] 21.12. Canvas starter and components version resolution · the components version 0.10.0 needs fs-settings 0.8.1 while the forms require older, so a canvas cannot open in a starter yet
+- [ ] 21.12. Canvas trigger words · the canvas words are added to the trigger list (data file in the components contract); one source for the forms words (started)
+- [ ] 21.12. Canvas viewport from the upstream kit · Pan, zoom and hit regions come from the upstream canvas kit through our wrapper; no own viewport code
+- [ ] 21.12. CanvasFormBinding: refuse a stale second resize · A second resize before the re-read must be refused as stale, with a typed conflict reason and the word frame-kinds-changed
+- [ ] 21.12. Capabilities break (H-3 slice 1) · Capabilities is non-exhaustive and built only through Capabilities::NONE with-builders; next components release is 0.9.0 (started)
+- [ ] 21.12. Capability traits: kit row for view state moving between components (A→B→A switch) · Switching a component for the same value must not lose data or shared view state; kit row compares module data, shared view state and parked state after a switch (Addendum 2.5, package CV-17 in the forms repo)
+- [ ] 21.12. Card facts fit the width with the real font · Measure with the real font of the look, a shortened link loses color and click, changelog for fields and lists, two tests are weaker than before, and pictures in dark mode
+- [ ] 21.12. Cargo publish dry run not run · Dry-run publish against the registry was not run (no network); only the offline package build ran; the verify build is unverified
+- [ ] 21.12. Catalog contract export (fs-components-contract, new crate) must be in allowed-sources
+- [ ] 21.12. Change-style dialog text wraps letter by letter · When the change-style dialog opens, the text wraps letter by letter because there is no minimum width; the minimum-width and wrap card applies.
+- [ ] 21.12. Changelog and unicode-width small cards · changelog revision lines and the unicode-width crate card
+- [ ] 21.12. Changelog sentence about sortable list open key · The changelog sentence on the open key of the sortable list is imprecise: open is not bound by default, but can be bound to Enter
+- [ ] 21.12. Channel keeps Encoding field for new variant · A channel keeps its Encoding field; the new variant needs a change there too
+- [ ] 21.12. Chart marks, aggregates and channels grow with the subset
+- [ ] 21.12. Charts and map need a block and an extension base · Charts and map crates must get the block and form view base; large, deferred
+- [ ] 21.12. Charts as objects · charts marks, aggregates and channels as objects; design reviewed YES, build steps not started
+- [ ] 21.12. Charts gaps: network plan, risk matrix, seat distribution, Sankey, treemap · Extend fs-components-charts with these chart types; Vega-Lite JSON only as an import
+- [ ] 21.12. Check node-editor crates before building the box view · Look for existing node-editor crates before building the box view as a component
+- [ ] 21.12. Check standard commands against the base command file · The standard command list must match the base commands file; the duplicate names app.undo and edit-undo must be resolved, and the key notation in the layouts (for example ctrl+n written as Primary+N) must be unified.
+- [ ] 21.12. Checklist chip width is guessed · The chip width is computed from character count times 7.5 plus 20, which fails for other fonts, themes and CJK text; use real text measurement or grid columns
+- [ ] 21.12. Choice in list views is reported to the shared page scope · grid, table and tree views report choice and send activate and menu, sort and multi-select excluded
+- [ ] 21.12. Chooser unit: frontend key (extends plus frontend name) as parameter of the existing frontend command, not a new command · Lean: frontend, because that is already the contract; module-by-form only a later fallback (decision needed)
+- [ ] 21.12. Clean up "logic in the object" stock (components about 6 items; tool Art and Mode off/warn/block into profiles)
+- [ ] 21.12. Clear and remove mapping in the components (WriteValue::Clear) · The component side of cleared fields is in the form crate; see the cross-repo card for the rest
+- [ ] 21.12. Clipboard wiring into the host menu needs its own security review · the commit that puts the clipboard commands into the host Edit menu needs its own full review and a test that picture, steps and bot windows use no clipboard
+- [ ] 21.12. Clipped bubble in menu and dropdown panels · The menu and panel code clips overflow, cutting the bubble; add a side option for the tooltip overlay and check it in a picture.
+- [ ] 21.12. Cluster refactor waves RF-5, RF-6, R-1, R-2, R-3 · after tasks 0.0.16 tag: service helpers planning and board, fs-rank one crate, components and forms refactors
+- [ ] 21.12. Code editor AI mark blocks editing · The code editor component is locked by the missing AI mark, which also blocks writers and wiki editing; recommended as the next component job before the code cut
+- [ ] 21.12. Code editor build, steps E0 to E5 · Build the code editor component: language contract, syntax highlighting first through the Blinc code editor (engine decision: tree-sitter, not the older engine), a source editor and an editor view, a picture; order E0 and E1 in parallel, then E2 and E3 in parallel, then E4 and E5.
+- [ ] 21.12. Code editor preview and drafts · preview shows plain text only; drafts are stubs and are lost on close
+- [ ] 21.12. Coded workbenches replaced by templates · People, tasks, file manager, wiki and reader are coded workbenches; each becomes a template fill with widgets, and variants become profiles (CV-7; the variant part is its own card)
+- [ ] 21.12. Collapsed entries with long keys skipped · Collapsed entries with non-printable or long item keys are skipped by the local typed push
+- [ ] 21.12. Colour of the imported sRGB texture · Sample through a non-sRGB view, otherwise the picture is too dark; not tested
+- [ ] 21.12. Column channel name is hard-coded · the block contract does not say which channel of the form the heads go into; a slot attribute in the contract would replace the hard-coded name
+- [ ] 21.12. Column layout, store and keeper · column defaults, width limits (48 to 4000 as data), person's layout with move, show, hide and resize, store with keyed load and save, keeper that tells layout then store; part one is built (started)
+- [ ] 21.12. Column menu and column add slots per ADR 0103 · Column-menu and column-add slots follow the column source of ADR 0103; until then special-case column buttons
+- [ ] 21.12. Column menu tooltip covers content and the assignee column shows a raw sample ID · Tooltip placement and the sample data display.
+- [ ] 21.12. Combobox wrapper is clipped at the right edge · the side column cuts off the wrapper (screenshot 02a-probe-combobox-open.png); add the sentence to the starter 0.0.13 release notes
+- [ ] 21.12. Command facts and type registry for components commands · move the components command set over the type registry and the dispatch
+- [ ] 21.12. Commands and menus for components: a list of attributes per command, a command table, a target list per component, gaps visible · Cross-cutting; this is the component side of the menu work.
+- [ ] 21.12. Common dialog words replace local copies (overlays and file picker) · Cancel (7 times) and OK (4 times) in dialogs, overlays and the file picker become references to the common words
+- [ ] 21.12. Compact and zoom as one scale object (look keys) · Compact and zoom are two inputs of one scale; the compact key exists only as a test fixture and zoom and mode have no reader
+- [ ] 21.12. Compact picture test ink check · Compare marker rectangles against drawn ink, as the week picture test does
+- [ ] 21.12. Component for a ruler with tab stops · The contract has no ruler block (for the reference word processor's measure with tab stops).
+- [ ] 21.12. Component names and command names in the shared catalog · New block names (list, table, tree, tiles, message-list, record-view, canvas, media-view, picture-view, drawing-view, player, video-player, drawing-editor, overlay, dialog) and proposed command names (media.play, view.zoom-in, tool.pen and others), checked against the catalog first
+- [ ] 21.12. Component package trait: widget name, view, and defaults for sheet and words; each component brings its own style sheet and words · Removes the style table in the forms block styles
+- [ ] 21.12. Component registry: one registry filled only by component sources (built-in list, directory source later, wasm after V1) · Missing view is a null object; two sources for one widget refused; widget the catalog does not name refused
+- [ ] 21.12. Component release 0.7.0 with breaking field target · the field-target change is breaking and goes into 0.7.0 after the CV-3 step
+- [ ] 21.12. Component review follow-ups (not blocking) · Review of the first three component batches left items: the port documentation for overlays (cancel now also synchronous from ask), a kanban test with a wrongly attached mutant, a repeat path without test in the bench guard, a move-soon test that tests only itself, calendar-grid boundary tests for 1 and 366 days, empty days in the agenda view without test, a summary in the widget file that does not name the agenda days, place options still to pass from the catalog to the host, and a long title cut off in week and day views.
+- [ ] 21.12. Component states trait HasState (CV Addendum 3, CV-3e, CV-18) · WAI-ARIA states told by a ruling, never disabled without reason; move the state flags onto HasState
+- [ ] 21.12. Components 0.10.0 release queue · steps: re-export replay as r4, version commit (CHANGELOG fold, Unreleased to 0.10.0), icon gate for both sort names, publish dry run for the new crate, tag
+- [ ] 21.12. Components 0.4.0 break for variant traits · RF-15/16: traits of variants stay crate-private until a second crate needs them; RF-15/16 is a break, bundled with the rename stage 2 and TS-4 into components 0.4.0; lands after tag v0.3.0; CHANGELOG names both
+- [ ] 21.12. Components 0.7.1 cards · the cards for the 0.7.1 line
+- [ ] 21.12. Components 0.7.3 check run pending · CI check and windows on head 08da111 were still running; the land and tag steps wait for them
+- [ ] 21.12. Components b8c4e29c red only on doors gate (old_save.rs Surface::own) · fix via fs-tool-release doors-old-save 12869ab1, YES; then bump pin in check.yml on both component heads and range-diff (started)
+- [ ] 21.12. Components cards for the 0.10.0 and 0.9.x line · NumberSymbols cache per tag (OnceLock); own_bar test made deterministic (never ignore); two blue picture tests relative to theme primary; form example red on base
+- [ ] 21.12. Components catalog exports its own contract files (K-B1) · Built 08.12.; branch kernel-components catalog-contract-export (40db48ec); review and landing open (started)
+- [ ] 21.12. Components clone has an unbranched local change · A staged local change in the settings access code is needed against the interfaces revision; it must land on a components branch with review before the bundle
+- [ ] 21.12. Components contract 0.18.0 (renders kind, grain, family, stopgap list, scene file) · Adds renders kind, grain and family fields, the stopgap list and the scene contract file (CV-4)
+- [ ] 21.12. Components for the browser build: Blinc app with default features off; web-time or port for the clock; thread spawn in live.rs:97 behind a port · Cargo.toml line 15 and fs-components-core live.rs:97
+- [ ] 21.12. Components for the canvas: new component fs-components-canvas (blinc canvas kit unchanged), and a colour choice component · Part of the draw plan.
+- [ ] 21.12. Components H-2 work · Reader extension W8 with gate row and contract bump; Grid table with FocusShape card
+- [ ] 21.12. Components key for blocks that report a choice · The forms choosers need a key in the components contract for which blocks report a choice; before the components 0.4.0 tag
+- [ ] 21.12. Components lock file and missing publish gate · The components repo commits a lock file and runs no source or publish gate in its check workflow
+- [ ] 21.12. Components must start every action as a workflow · Find what the workflow modules offer, build the one missing piece, then add a gate that rejects direct action calls (old-stock list may only shrink), per CLAUDE.md section 7a.15
+- [ ] 21.12. Components refactors · remove copied bind_keys code and go through the 18 findings in the components stock; cargo check only
+- [ ] 21.12. Components release queue for release 0.6.0 and forms pins · forms pin to components 0.6.0 and interfaces 0.6.3 after settings work
+- [ ] 21.12. Components show the mode and reason · Status shows the active mode by key; a locked control says why and offers switch; no mode enum in components
+- [ ] 21.12. Components stale lines and binding cards · Remove four stale duplicate lines; refused binding shows a failed notice; binding parsed once; three copies of full_key become one function; host catalog for List blocks fs-draw and fs-paint
+- [ ] 21.12. Components tooltip and overlays: fix the notice text shown through the overlay after Blinc text pass · Same overlay issue; check upstream first.
+- [ ] 21.12. Components-bau test run for new contract version · When a new contract version comes, also test fs-components-styles (version literal in tests/block_tokens.rs; CI was red)
+- [ ] 21.12. Components: decision D9 rest (no port to 0.7.0) · D1 to D8 pushed (95417741); the port to 0.7.0 is declined; once the decision crate is on the interfaces main as 0.6.x, point the branch at it before the 0.5.0 tag; bodies also lack intake methods
+- [ ] 21.12. Components: registry of drawing fields by key; old kind and widget enums removed; gap report for keys without field · the rename of the block for multi-line text, the parse table, the two input enums and the basic-key table go
+- [ ] 21.12. Composite components as form descriptions · Composite components are described as forms (loadable without compiling); only primitives stay in Rust.
+- [ ] 21.12. Conditions before forms and starter raise to Blinc 3.4 · Before those raises: the menu and dialog state must survive re-mounts and look changes; a drawn run covers resize, typing, menus and dialogs; the block editor must still type after two rebuilds
+- [ ] 21.12. Conformance kit "compatible" for components · each component is checked headless against each form shape it claims to fit, with a mutant that ignores cardinality
+- [ ] 21.12. Conformance rows must catch leaked ids · every block that reads a reference must draw no id text, tooltip, initials or accessible name, in the waiting, withheld and gone looks
+- [ ] 21.12. Contact row draws no mark · The contact-row component draws no mark and shows mark-not-drawn
+- [ ] 21.12. Containers hold any component of their family · Remove the `takes` allow-list from every place in the contract (contract 0.18.0), make accordion, disclosure and sidebar real frame kinds with a `places` entry, and add a whole-catalog container kit row (Addendum 4, packages CV-4 and CV-20)
+- [ ] 21.12. Contract bump for the list block · Adding the list block needs a contract bump from 0.18.0 to 0.19.0 instead of a patch; a reviewer must flag it, and programs pinning the catalog need the matching version (decision needed)
+- [ ] 21.12. Contract changes for row table and grid table · two new blocks extending the table block, a sort command slot and trigger, a column-layout slot, an edit slot and cell report, the capability name in the has list
+- [ ] 21.12. Contract check fails on main · the contract check returns code 1 with three failures on main; do not make it worse
+- [ ] 21.12. Contract checklist cards for list · Gate row for list (generic check of declared and implemented block keys) and the ViewState tasks are open cards
+- [ ] 21.12. Contract rework plan lists the kanban crate · the rework table and start file list the kanban crate with counts; no decision recorded
+- [ ] 21.12. Copy full menu trees of reference programs, with a "not finished yet" mode · Menus (main, context, toolbar) are copied from the reference programs in structure, names, order, shortcuts and behaviour, not left empty. Unfinished menu items and buttons stay visible; the tooltip says they are unfinished, and the meaning is explained once. No extra text on the element itself, because that breaks the layout.
+- [ ] 21.12. Copy, cut, paste and select-all commands · The shared commands `app.cut`, `app.copy`, `app.paste`, `app.select-all` with shortcuts are planned only, not on main; a focused surface answers copy and paste in its media type (CR-5, clipboard crate to check first)
+- [ ] 21.12. CR-3 toolbar view and CR-11 Viewport (creator template)
+- [ ] 21.12. Craft and special style cases still in Rust · Windows, Apple, simple and craft styles remain Rust code; craft special cases unchanged
+- [ ] 21.12. Craft dark and light mismatch in the forms picture path · Craft is forced dark by StyleFollows::set_style but not in the forms picture path, where a light colour scheme draws it light; decide which is right and make both paths agree (look_pictures versus look_live).
+- [ ] 21.12. Create appointment in the window on branch · Preset date-time as two parts, a dialog layout with one line for When, keyboard menu key and item ids; built on branch, not reviewed (started)
+- [ ] 21.12. Dark dialog has two colour sources (window CSS and look); make one source for the whole dialog and a picture of a fully dark window · Also check that the dark style picture test does not end green silently without a graphics adapter.
+- [ ] 21.12. Dark picture of the all-day switch · The all-day switch must be confirmed in a real window; the dark picture only colours fields
+- [ ] 21.12. Date output as text first, calendar later · The first alternative for a date output is text from the `Shows` trait; a calendar output is a card only (AV-6)
+- [ ] 21.12. Date pickers cannot be reached by the dialog · Pickers live in the calendar grid library with no block and no callers; the dialog cannot reach them
+- [ ] 21.12. Day-start option and compact mini month on branch · Contract 0.6.0 to 0.7.0 with a day-start view option, week scroll start and a compact mini month; built on a branch (started)
+- [ ] 21.12. Decide how legacy rows the binding refuses are shown (W4 follow-up) · Legacy rows the binding refuses (a key that is no item, one key on two rows, a cell the kind text refuses) show as plain cells; decide whether the old views refuse them too (a visible change for programs); the binding also drops empty lines inside a multi-value cell, which the old code kept. (decision needed)
+- [ ] 21.12. Decide whether unsafe link schemes are refused, or kept as text that cannot be activated (reading shows everything) (decision needed)
+- [ ] 21.12. Declarations use value kinds and text names · the settings declarations take the value kind from the type library, texts as names, and a by-nature field
+- [ ] 21.12. Default table of (value kind, role) to component · One data table in the contract catalog beside `renders`, checked against the fit list, with a later settings override (V6 changed AV-2)
+- [ ] 21.12. Dependent-choice components and AskSource / ChoiceSource (P3) · Part of the Param.source chain: AskSource, ChoiceSource and dialog reload.
+- [ ] 21.12. Deprecate column helper after binding is sole caller · The old column and cell helper is marked superseded in documentation; it gets a deprecation once the binding is its only caller; list view engine still open
+- [ ] 21.12. Deprecated trigger constants must become adapters · the old trigger word list and the trigger-all constant must become deprecated adapters with a Changed (behaviour) line before the next components tag
+- [ ] 21.12. Detail page draws the actions of a reference field · enabled or disabled with a reason; kit row only if already there
+- [ ] 21.12. Development patch on the interfaces line ends when interfaces 0.7.0 is in the registry · then pin by version instead of by revision
+- [ ] 21.12. Diagnostic missing on the real window path · Blinc does not hand its device out of the windowed context, so the error handler cannot be installed for a real window start; this needs an upstream hook
+- [ ] 21.12. Dialog chooses the input by value kind · Dialog asks the registry for the input of each field's kind; the list of kinds still on the old drawing may only shrink
+- [ ] 21.12. Dialog field needs a date-while switch · The field type needs a date-while name so the control switches between date and date-time when the all-day flag changes; not built yet
+- [ ] 21.12. Dialog row: selected row size, dialog layout, scroll to bad field · branch dialog-row-r1 rebases on the button-state branch; the dialog has no scroll, no focus and no general message
+- [ ] 21.12. Dialog see-through: text of the page shows through the edit and delete dialogs in the real window; not reproduced in the harness (pixel tests green, incremental tests green, motion promotion fixed one path) · Still open: measure in the real window with per-frame tracing, check the board as a real form view in the harness, try foreground placement.
+- [ ] 21.12. Dialog windows on Wayland need a newer window library (BLINC-WINIT-31) · The graphics library pins an old window library version, which blocks dialog windows on Wayland; update to the newer breaking version as a separate task
+- [ ] 21.12. Divider width and pane sizes exported by components (K-S2) · Components export divider width and pane sizes so the host drops its own copy
+- [ ] 21.12. Doc line in window/more.rs:54 "same styles as launch" is false
+- [ ] 21.12. Dock frame and dock area · Build a dock frame and dock area (tab, split, close and focus layout) on the external crate oxui-dock 0.6.0 without its ui part; measure build time and Windows first and stop if the foreign weight is too large.
+- [ ] 21.12. Double click check in a live window with a real pointer · The grid fix is proven only in picture mode; a live check with a real pointer on fs-files and fs-people is due at the next starter tag
+- [ ] 21.12. Drag does not end when released outside the block · Check that a drag ends on pointer release outside the block; today only pointer leave or focus loss ends it
+- [ ] 21.12. Draw the scene picture as a GPU texture inside a layer · Alternative draw path: a custom pass samples the imported texture inside a layer so menus lie above it; needs a second import object and a texture-based inlet
+- [ ] 21.12. Draw-to-png first-image deviation · the first image in the offscreen render is off by 159 pixels; a card in the offscreen render crate; main CI red at 9bb93e1c
+- [ ] 21.12. Drawer registry for map kinds missing · every kind with a record needs a drawer; the map components repo does not exist yet, so the card belongs to the kernel components
+- [ ] 21.12. Drawing fields missing for ten rule kinds · image, place, key, object id, language, time zone, name, colour, time, local date-time have a rule but no drawing field; one object each as a card; drawn as text and reported until then
+- [ ] 21.12. Drawing view, drawing editor and tools trait · After the drawing engine moves into the drawing module (H-7)
+- [ ] 21.12. Drift and silent fallback to text (bug) · one type has three spellings; five mapping functions fall silently to text for unknown kinds; the key table knows 20 of 25 words, so time, colour, time zone and object id become "unknown"
+- [ ] 21.12. Drop the total from the list model; the paging object is the one source of the total; a known-ahead total becomes a page fact (card at the types crate)
+- [ ] 21.12. Due date shown in the viewer's time zone · The due date is shown as raw UTC; show it in the viewer's zone with a date format
+- [ ] 21.12. Duplicate full-key function · The function that builds a full setting key is written three times in the look readers; one function in the settings crate should replace them
+- [ ] 21.12. Editor components extendable by modules · SourceEditor, BlockEditor and RichTextEditor are different and each can be extended by modules (ADR 0084)
+- [ ] 21.12. Element states for settings rows · locked, global only, shipped read-only, invalid, hidden: one ruling per state with a reason text
+- [ ] 21.12. Ellipse renderer and canvas refusal texts · Add an ellipse renderer and the canvas.refused texts as text objects
+- [ ] 21.12. Email and phone field kinds · defaults for keyboard, example and check on the base field, overrides in the kinds; the copy in fs-components-primitives is deleted in the same go
+- [ ] 21.12. Email as its own component, not a text input · The e-mail address gets its own component in all four forms, and the catalog must choose it; the same rule applies to every basic data type
+- [ ] 21.12. Email field in three parts · One input with three parts (local part, at sign, server with top-level domain); suggestions for servers and address book; web address is its own basic type
+- [ ] 21.12. Empty lines in multi-value cells dropped · Reading back the cell text drops empty lines inside multi-value cells; the old views kept them; no test shows it, whether any program needs it is open
+- [ ] 21.12. Empty-state rule belongs in the description check, not the component · The empty-state block already takes action buttons; the rule that an empty state must carry a required action goes into the description check as a warning with an old-stock list, not into the component
+- [ ] 21.12. Enum match candidates to objects · 90 kind-A lines, 5 kind-B, 6 kind-C; the largest are charts, calendar grid, admin frontend, styles and workbenches; the file lists each with file and line
+- [ ] 21.12. Factory pattern line in the parts file · The parts file header lacks the factory-method pattern line
+- [ ] 21.12. Failed submit in a command dialog must focus the first bad field and show a general message · After a failed submit the dialog should scroll to and focus the first bad field and show a general message in the fixed head or footer (command_dialog/dialog.rs line 105); the error colour class is not applied; one sighting of a red line appearing only after Save was not reproduced
+- [ ] 21.12. Field-compare table component · three-column compare of two profiles with masked sensitive fields and conflicts marked
+- [ ] 21.12. File column store part 2c · FileColumnStore is done; open: the SortedRows helper, the file manager head cycle with "none", and the row menu and open of the row table (open waits for trigger-open-r1 in main).
+- [ ] 21.12. File path fields show the current path and offer a file picker · Wherever a path is needed, the field shows the current path and offers a file picker, using the files workbench as a dialog through the desktop file-chooser portal (xdg-desktop-portal FileChooser).
+- [ ] 21.12. File tile block lacks a form view · needed only if a fill wants the icon look
+- [ ] 21.12. File tile thumbnail check · The file tile has only an icon; check first whether the icon takes a picture; only if not, a card for a thumbnail part.
+- [ ] 21.12. File type to icon by the standard · glyph_of uses three hand-written match blocks over media types; replace with the shared-mime-info rule (media type to icon name, then generic icon) plus a small data table; remove IconKind
+- [ ] 21.12. Filter bar component for tasks · The contract has no filter-bar block (field, operator and value row, like the reference task filter); card in the missing-components file.
+- [ ] 21.12. First component in both families (chart) · A chart is both a flat widget and a 3D group; needs a chart block first (CV-16, card)
+- [ ] 21.12. First own 3D component for Person (figure) · A `figure` component for the person value in the 3D family (CV-12)
+- [ ] 21.12. Five built-in styles become shipped sets · StyleId (Admin, Simple, Apple, Windows, Craft) is matched in six places; move each style into data sets and remove the enum, which is needed before a sixth style can be added
+- [ ] 21.12. Flag rows as shared helper · The done flag is read as text and built by hand; add a flag helper on the row and on the write argument in core
+- [ ] 21.12. Flaky double init of own bar · the Blinc 3.5 run hit a double-initialisation flake; make it deterministic before the next components tag
+- [ ] 21.12. Flaky shell test seen once · The settings button test in the app crate failed once during parallel runs and passed on a clean rerun; a card if it returns
+- [ ] 21.12. Flat-on-thing adapter · A 2D component (a screen, a book page, a sign) shown as the texture of a 3D thing; needs a picture path from the host to the engine (CV-14, own cut, not now)
+- [ ] 21.12. Focus card and open cards S1 to S13 · cards in the components checklist from the review, including the focus card
+- [ ] 21.12. Focus for the quick-add question view · Keyboard focus on the yes button and back to the row needs a focus call in the draw context and host wiring; only the quick form has it now
+- [ ] 21.12. Focus shape and list focus not built · List focus and the one-column focus shape for the selection key are not built
+- [ ] 21.12. Folder, list and grid icons drawn differently · The plan icons draw folder, list and grid differently from the set; decide the picture and the name
+- [ ] 21.12. Font choices fixed and installed fonts not offered · The font choices are a fixed list; offering really installed fonts needs an installed-fonts source in the settings and font packages; only sans follows the choice
+- [ ] 21.12. Form and sound split from Blinc · Forms and sound crates are only transitively Blinc-dependent and need a split; the earlier stock listing marked them free, which was wrong
+- [ ] 21.12. Form example red on base · The `form` example is red on the base theme
+- [ ] 21.12. Formats for font, motion and sound resources · Each non-style resource is a folder with an index file; formats for font, motion and sound are not decided (decision needed)
+- [ ] 21.12. Formatted reading view with clickable links (document form and text view) · needs the document form version 1 and a view; the form contract in the interfaces without a toolkit is in the checklist
+- [ ] 21.12. Forms-line: the components "forms" lines (program card, program row, program detail, install job, file tile, table to rows, grid, search hit, detail page) are not landed; wait for the A1 step; second check at branch forms-attr-scaffold-r2 (started)
+- [ ] 21.12. Four copies of key logic fire on click instead of release · Calendar grid, timeline, map and people workbench each have a copy of the key code that fires on click; switch them to the shared bind-keys function
+- [ ] 21.12. Fractional seconds and locale dates in the date field · Fractional seconds are lost on edit; a locale date entry (for example 27.11.2026) needs ICU
+- [ ] 21.12. Frame N2: frame arguments as decimal text · Frame::arguments should carry f64 as exact decimal text; the consumer parses it once
+- [ ] 21.12. Frontend item names become a line (FrontendItem.names to Line) · Change the names of frontend items from a list of pairs to a line object when the component is touched
+- [ ] 21.12. fs-components-fields: Problem::key is a const fn with the prefix problem.; it is not a one-to-one replacement by ::code(); add it to the K-5 breakage list
+- [ ] 21.12. G1 and G3 review cards · Card target and args should be container-neutral (G7, calendar drag); derived_from in contract.toml does not name 0.5; CHANGELOG names unreviewed branches (tag version at release); TRIGGERS and trigger::ALL coupled only by a test (accepted)
+- [ ] 21.12. G3 bundle follow-ups · B: form_ports must check GESTURE_AMBIGUOUS; C: CHANGELOG 0.5.0 summarised at release; D: host test for entry resolution in fs-forms-run (unknown entry gives gesture-unbound)
+- [ ] 21.12. Gantt and other chart components for planning and help · Components needed for the planning view and the workflow display; the workflow display from Blinc can be taken over
+- [ ] 21.12. Gantt timeline hardening before V1 · Today-line crosses labels; label keeps distance GAP+pad even without arrow; month header cut ("Oktober 20"); text width measured with the style's font (now the default font); mutant and reference-picture tests deliberately missing (user 24.11.)
+- [ ] 21.12. Gantt vocabulary as contract data · Kind names and value paths of the Gantt renderer live in one contract data file beside the renderer trait in the interfaces crate, read as typed names by both sides, with a kit row
+- [ ] 21.12. Gaps named only, nothing built before the first user questions · Timeline bar drag and dependency, calendar appointment drag, map drag, wheel and zoom per panel, narrow board display and long press, type-ahead in tree and listbox, touch everywhere
+- [ ] 21.12. Gate "doors" 111 is red on the kernel components repo (run 47896875254) · Clarify the cause before any pin is raised in the check workflow.
+- [ ] 21.12. Gate check-neutral: block mode (G3) · The neutral-check gate moves from warn to block after G1 and G2; G3 open
+- [ ] 21.12. Gate: a block's declared has matches its component (H-1 gate row) · A block's declared has list (and later extends) must equal what its component implements; the reader reads has and List compares it with the handle, but the generic gate for every block is still open.
+- [ ] 21.12. Git-tag component crates appear next to registry copies of the same version · the patch must point at the components core in the registry or by tag; decision needed (decision needed)
+- [ ] 21.12. Glass tokens not read · The backdrop-filter token is not read; surfaces are always solid and overlays inherit the base
+- [ ] 21.12. Graph form for workflows and the media graph: one form, one component wrapping the node editor library · Media effects go into the media graph, a workflow starts it through a job command
+- [ ] 21.12. Grid as table with two-dimensional focus · Whether the grid is a table kind with two-dimensional focus, and whether tiles are the same focus object (decision needed)
+- [ ] 21.12. Grid cursor lost on refresh · The grid cursor is lost on refresh, on_activate is not wired to open, and the grid needs the rows contract from the module; check test data build without the module
+- [ ] 21.12. Grid goes empty on a second click · the file, group and person lists go empty on a second click; the cause is in the components crate and the next starter release pins the patch once tagged
+- [ ] 21.12. Grid reads its view once at mount (bug) · The grid reads its view only when mounted and has no event for a view change
+- [ ] 21.12. Grid table cell editing part 2d · grid-table is registered as an adapter over the old grid view (done); open: cell editing (Edits, EditableTable), edits in the block's has, and the cell column as parked state.
+- [ ] 21.12. Grid: Table (keyboard on the cell) · A table whose cell the keyboard stands on, using the same FocusShape; needs the cell column as parked state, row-bound left and right keys, and a cell mark in the draw; then grid/cursor.rs (tied to tree rows, holds and spans) moves onto it.
+- [ ] 21.12. Group components into family crates · Families (editors, tables, trees, dialogs, menus and frame, cards) each get their own crate
+- [ ] 21.12. Hard-coded kanban values to become data · the contract's list of hard-coded values names the kanban controls
+- [ ] 21.12. Harness gaps: steps have no right-click by coordinate, no key-up, menu entries and dialog buttons have no IDs; not tried: left click on a card, prefill with non-empty fields · Extend the picture harness.
+- [ ] 21.12. HasState capability and its state table · `HasState` must tell each state with a reason (no disabled or readonly state without a reason), the decision table maps rulings to aspects Show, Use, Write and Value, and a kit row checks it (Addendum 3, package CV-3e and CV-18); the trait exists today in state/has_state.rs, the table and kit row are open (started)
+- [ ] 21.12. Header bar with arrow keys · The header bar needs arrow-key navigation, after the Blinc fix number 82.
+- [ ] 21.12. Headless replay cannot send Enter or Space · The headless recorder sends key press without key release and the replay refuses key-up, so Enter and Space do not work in replay with the play feature; fix in the Blinc fork or the replay driver
+- [ ] 21.12. Heads-input follow-ups · Form heads-input review: the pattern heading lacks the sentence part, test docs mix up the band without value with the lane with unknown value, the changelog names a branch without its revision suffix, the reference picture for lanes from the form source is missing, and the key for none can collide with a real value.
+- [ ] 21.12. Hide fields when space is narrow · A panel with many input fields (for example a person) merges and shrinks fields; when even narrower, low-priority fields move behind a "more fields" expander; required and error fields are never hidden (proposal, not yet confirmed)
+- [ ] 21.12. Hint words for date and time in the field module · Move the hint words into the field module texts, not only the command dialog
+- [ ] 21.12. Home key and Today button differ · The Home key does not reset the start position in the same week; unify
+- [ ] 21.12. Host cards for menu lines and actions · menu entries are not handed to the host yet; the task row still binds an open channel; people and tasks descriptions must bind edit and delete; steps test is ignored; side list pixel assumption; Shift and F10 in the task row; program row and page-tree row without line widget; revision row without slots; the reason key without prefix; takes-any schema needs block names
+- [ ] 21.12. Host catalog for the List view (blocks fs-draw and fs-paint) · The host catalog for the List view (block list) is needed by the descriptions of fs-draw (D1) and fs-paint (P1); it must exist before any description naming list runs with the starter.
+- [ ] 21.12. Host scene block with a root asks for a tree · A scene block with a root asks for the tree; a scene with only a scope asks for a page and builds its own grouping node; after a change the host asks for the changed subtree
+- [ ] 21.12. Host sends empty lane on drop (G8 review) · S2: lane on drop is empty, args_of leaves Lane out (check at K5b); carried_channels only in send path (removed with G8b); COLUMN docs wording; card::Target::ARGS should move to kanban; "locked" shows host code, check whether it stays a standard word
+- [ ] 21.12. Icon and glyph tables grow with every icon; media type to glyph is a nested match
+- [ ] 21.12. Icon contract review at level three · Icon name type, icon port, icon kit and theme adapter need a level-three trait review; the embedded set and folder port are not built (started)
+- [ ] 21.12. Icon missing for the vault (taken from the icon set) · A missing icon is a card for the icon set.
+- [ ] 21.12. Icon names in the frame tool · icon names go into the frame-kind declaration and decimals are converted at the consumer edge
+- [ ] 21.12. Icon set embedded per pin, not copied · Open line: embed the set per pin and never copy it
+- [ ] 21.12. Icon set listing from system folders · Decide whether the registry lists freedesktop icon sets found only under the system icon folder (decision needed)
+- [ ] 21.12. Icon set reader not connected (bug) · The icon-set key has a ready function but no caller outside its test; the key is declared without a reader
+- [ ] 21.12. Icon set, font, motion and sound keys undeclared until readers exist · Look keys twelve to fifteen stay undeclared until each has a reader; no reader exists for the icon-set, font, motion or sound keys
+- [ ] 21.12. Icons and sounds move onto the variants base · Icon and sound lookups answer found, disabled or not found; they are cards to move onto the variants base, so the gallery adds no third shape
+- [ ] 21.12. Icons from one icon name list · One icon name list; icons replaceable one by one or as a set; uniform naming for programs, file types and toolbar; reuse existing icons instead of creating new ones
+- [ ] 21.12. Import and rename of profiles are not atomic · A failure in the middle leaves a partial state; use one database transaction with the database adapter
+- [ ] 21.12. Import the picture into the UI's GPU device · Not tried: importing the engine's texture into the UI device, which is known only after the first paint
+- [ ] 21.12. In-process settings doors and storage ports are unguarded · No outside caller of the in-process doors was found, but the layer is unguarded; the service must lead every connection through the guarded door
+- [ ] 21.12. Index for list item lookup (N1) · ListModel::item(key) is a linear search; add an index for big windows.
+- [ ] 21.12. Index-file reader adapter · Built on branch using the freedesktop entry parser without defaults; open: an empty group fails the whole file, a line without equals sign is glued to the next key; upstream card needed (started)
+- [ ] 21.12. Input, display and table cell for quantity fields · Unit chooser filtered by dimension, preferred unit from settings, stored value unchanged
+- [ ] 21.12. Installer buttons show no hover or pressed state · Buttons in the installer show no hover or pressed state
+- [ ] 21.12. Installer follow-up cards: free table width to text column; long head never breaks; detail page summary wraps; letter avatar by record kind; raw enabled/true values (find owner) (started)
+- [ ] 21.12. Installer: clicked row text changes size · After a click the row text changes size
+- [ ] 21.12. Interim: first fix the settings-place ownership by checking the dependency tree (does fs-settings pull Blinc or the UI in?), then cut the library out · Three lines to report back.
+- [ ] 21.12. Kanban as its own element (plus its forms adapter) · The kanban element takes an array and always shows it, with lanes and work-in-progress limits inside the component; the forms link is a thin outer adapter; the state machine is one place for mouse and keys; status: the kernel steps K0 to K3, K2c, F1 and K4 are landed; open: K5a and K5b (lanes, after the column-limit change), and F2 (branch board-f2a). (started)
+- [ ] 21.12. Kanban card reader must read assignee and facts by name · card_of in form/read.rs reads the assignee channel (several values, the card takes one) and reads facts by position; a repeated value shifts the facts; P9 in fs-forms main 2b6e3f15 is invisible otherwise
+- [ ] 21.12. Kanban defects from report · (a) auto-scroll at the edge only works on mouse movement, not with a held pointer; (b) a board with lanes has no quick-add per cell; (c) task create in an empty column without a board cannot know its lane (the board must be a channel or setting of the form); (d) real drag in a real window via the live probe and a picture test missing
+- [ ] 21.12. Kanban double click · Kanban double click behaviour is still open
+- [ ] 21.12. Kanban grouping axis is fixed to assignee · The grouping axis is a constant in the lane code; the axis must come from the heads contract, and the constant is removed
+- [ ] 21.12. Kanban hint without selection should name the board · The hint should name the board; needs the kanban component to pass the refusal parameters into its message; also day.toml quick-add must be locked (trigger send).
+- [ ] 21.12. Kanban lane additions (P5) · (1) fixed collector lane for cards without lane done 30.11.; (2) counter in the collapsed lane header; (3) keyboard alternative to drag (WCAG 2.5.7), not using aria-grabbed and aria-dropeffect (deprecated in ARIA 1.1); nothing before P5
+- [ ] 21.12. Kanban move semantics (V-3 and SW-2): built and landed on 23.11 after a delta review; open: the meaning of can(move, None) with SW-4a (SOLL-1) and the pointer-end rule (SOLL-2) (started)
+- [ ] 21.12. Kanban: Alt+Up and Alt+Down need a modifier key in the frontend; the remove gesture in the kanban is still missing
+- [ ] 21.12. Keep and take-over of the view for storing it · The view state can be saved and taken over later so a view record keeps the window's view (from 0.5.0)
+- [ ] 21.12. Keep own icon lookup, no icon crate · Decided: the project keeps its own icon lookup (none of four probed crates builds for Windows); the embedded set plus folders are its two adapters (decision needed)
+- [ ] 21.12. Keep the first picture of a process identical to later ones · The first picture drawn in a process differs by 159 pixels from later ones (search-field border, Blinc process state); fixing it removes the warm-up workaround in the task front end picture code
+- [ ] 21.12. Key bindings copied in three widgets · Calendar grid, timeline and map copy the key bindings and have drifted from the core Enter and Space behaviour; use one object
+- [ ] 21.12. Key table knows 20 of 25 words · The basic key table misses time, colour, time zone, local date-time and object id, which become "unknown"
+- [ ] 21.12. Key walk for table and plain list rows · Table and plain list rows have no key walk; Ctrl+Enter (open) works only on grid, tree and tile grid.
+- [ ] 21.12. Keys move by FocusShape (K-list-5) · List keys move by FocusShape (line: up and down; tiles later: grid rows); List::focus() and FocusShape in fs-components-form, beside roving, are added with it.
+- [ ] 21.12. KG6 review points · is_mini() also queried in grid.rs and week_numbers.rs; trait CellPainter lacks a Pattern line; public Variant::name unused and "full" not in contract; compact test does not check the selected day and lacks a font guard; snapshot taken several times per draw; has_items is O(42 times n); contract check fails with three groups on main
+- [ ] 21.12. KG7 pictures and CHANGELOG wording · Regenerate pictures in bilder/kg7-farbe (old hint text, kg7_sound.png twice); fix German CHANGELOG paragraph KG7-2 that says colours; rest of review SOLL 4 to 10 open
+- [ ] 21.12. Kinds of text blocks · no new variants of the text block until the document form version 1 exists (decision needed)
+- [ ] 21.12. Kit checks both mount paths report the same capabilities
+- [ ] 21.12. Kit rows for the fit list · Rows K1 to K6: serves equals block data; exactly one default per (kind, role); every declared kind has a default or a listed stopgap; fit list superset of choose; override refused when not listed; package widget name equals component name (AV-5)
+- [ ] 21.12. Kit rows K-list-1 to K-list-5 for list handle, renew, load-more and key movement
+- [ ] 21.12. Labels of icons as text objects under icon.<name> · only when a caller speaks an icon name
+- [ ] 21.12. Lanes follow-ups for the board · Board lanes: the key of the lane header (IRI) and the card value (name) must be matched by an adapter; the LanePlan missing case differs from the design draft and must be written into the design; a CSS rule for the unheaded lane is missing; the add-card and no-cards texts per empty lane column; a key collision between the none marker and real values in element ids; the board state is cloned per drawing; and the band height is estimated.
+- [ ] 21.12. Layer order: system first or user first · The new rule makes the system layer win, which changes today's user-wins behaviour; align with forms and starter (decision needed)
+- [ ] 21.12. Leftover text duplicates not folded · the select form view and the rest of the label struct remain; the word tables are per crate
+- [ ] 21.12. Legacy grid fallback to be removed · The grid reads through the binding with a fallback to plain cells; the fallback goes once old views may refuse forms
+- [ ] 21.12. Legacy grid view windowing and cursor (W4c) · The legacy grid view has its thin adapter over ListBinding::legacy_rows (done 15.12.), but list_view windowing as the drawing engine of the list and moving grid/cursor.rs into the shared FocusShape (W7) are open. (started)
+- [ ] 21.12. Level 3 declaration: set FORM_SOURCE_LEVEL to 3 and fix the "declared only with the field-type words" sentence (doc and CHANGELOG), tag with the kernel-formats line · waits for fs-rpc 0.5.1 level-1 work and a starter card
+- [ ] 21.12. Lightbox and closable mutant list; lightbox.* words card
+- [ ] 21.12. Lightbox form view · the lightbox block needs a form view over the tile form with preview, caption and count
+- [ ] 21.12. Limits as data · Zoom steps, toast timeout and seek step are data in the block or a settings profile
+- [ ] 21.12. Line width and caps for icon sets · Icon set files carry no stroke width, cap or join; the adapter must write the style values into the root element so pictures stay the same
+- [ ] 21.12. List block for the cards-in-columns form · Add a list block to the cards-in-columns form so the two-window picture shows both board and list.
+- [ ] 21.12. List mark and rows_form shape (W3 follow-up) · Set the block key mark of list (the state channel is shown as text today; mark = "drawn" needs a mark beside the name and a contract bump), and decide whether rows_form leaves the string shape when W4 (replacing the legacy views) lands.
+- [ ] 21.12. List widget as the parent of five kinds · The list gets the new shape first: its three legacy form-view implementations go behind the form binding (H-1, Strangler Fig); table, tree, tiles, message list and board extend it (H-2)
+- [ ] 21.12. LIST: old design mistakes R1 closed view list · Closed list of 19–20 views replaced by a component registry, source, and package in a new std-only crate; views deprecated (started)
+- [ ] 21.12. Listing value object: one read of a set tells every capability · A `Listing` value (items, groups, times, edges, picked choice) is told to a handle, and each capability renews its own state with a fixed rule; a kit row `check_renew` tests it (Addendum 6.1)
+- [ ] 21.12. Lists, kanban, calendar and timeline move onto the widget and capability traits · Each widget keeps its own model and deletes its copies of selection, drag, grouping and paging code (CV-6a1 to CV-6a3, CV-6b; the copies are listed by method name in Addendum 2.2)
+- [ ] 21.12. Local Blinc workarounds that may be replaced by Blinc functions · six workarounds in the components crates may be replaced by upstream Blinc functions (click-outside overlay, numpad keys, accesskit delivery, italic text, auto-width table, motion promotion no-op); unverified
+- [ ] 21.12. Local components checkout is 391 commits behind · the working copy of the components repo sits on an old branch 391 commits behind origin main, so agents read old code
+- [ ] 21.12. Locale for number format · The host should pass the reader's locale to Say::number_format(); today a Say without an override (for example the app's closure Say) defaults to English; a person's own number format later becomes a settings profile entry on top of the CLDR symbols (Unicode locale data).
+- [ ] 21.12. Lock hygiene for registry crates · The workspace pins one version line of each interfaces 0.7.0-family crate; the two `fs-kernel-registry` versions in the lock must become one before the 0.5.0 tag; the later decision moves the pins to 0.6.3 and removes the local patch entries
+- [ ] 21.12. Locked empty-state action shows its reason · A locked action in the empty-state block should show a hint with the reason, like a locked card action
+- [ ] 21.12. Locked rows set aria-disabled by hand · Menu, toolbar, dropdown, list box, disclosure and tabs set the disabled attribute by hand when locked without reason; all must go through the disabled module, with a quality test.
+- [ ] 21.12. Look follows the setting live · The follow_look behaviour on AppWidget (StyleFollows on Settings::observe) sits on an unreviewed branch; it needs a pixel proof per style in a real window and a release before the starter can pin it. (started)
+- [ ] 21.12. Look keys merged to two readers · Look keys style and scheme are the only survivors; theme and color-scheme are dropped; the starter must delete its copies of the dropped keys (started)
+- [ ] 21.12. Look settings readers: icon set, font, scale, motion · each look setting gets an observer reader over the existing settings change hook, with a declared key and test; four visible settings answer "settings is poor"
+- [ ] 21.12. Machine translation later (not in this cut) · Machine translation runs (ADR 0053) read the missing-translation list later; not built now
+- [ ] 21.12. Manual check of Enter, Space and yes-no buttons before release · Check Enter, Space, Shift plus Enter and the yes and no buttons by hand in a real Blinc window (picture or recording) before the release
+- [ ] 21.12. Map and charts have no component block yet · The map needs a form and a binding; charts need a block (findings 17 and 18 of the component stock)
+- [ ] 21.12. Map component reads tiles through the tile source trait · the old tile-bytes port is replaced by the new source trait via a temporary adapter, and the mercator copy moves to the coverage type
+- [ ] 21.12. Map layer paint has its own standard · map styles follow the MapLibre style spec and belong to the maps cut, not here
+- [ ] 21.12. Map reduction in guard tests · Reduce the 250,000-iteration loops in map/guard.rs after the planning brute-force follow-up
+- [ ] 21.12. Map style and data layers need separate standard per layer kind · drawers per layer kind in the component, with a test that every stored kind has a drawer
+- [ ] 21.12. Map widget with markers and tile source port · Map becomes a widget that shows many markers; tiles through a source port given by the host
+- [ ] 21.12. Mark kinds in charts become objects (low priority) · MarkKind is matched in alt.rs (magic numbers), legend.rs and cartesian.rs; make one object per kind
+- [ ] 21.12. Markdown block kinds, editor node kinds and editor operations grow · a new block or editor operation touches every editor
+- [ ] 21.12. Markers above three per day not tested · The plus-N overflow marker in the full grid is not tested
+- [ ] 21.12. Masked input component (show and rotate a value) for the vault · Needed before the vault view can mask values.
+- [ ] 21.12. Media type to icon by the standard, glyph_of and IconKind removed · local lookup per media type through a port, Linux via the system mime database, our own small table inside the set
+- [ ] 21.12. Menu and dialog SOLL from review A1 to A4: tests for "cleared gives Clear" for date and person; no control to remove a chosen person (A5); email and address fields cut off in the picture; choice as {value, label}; busy state; danger word per command; kanban card; row IDs with prefix; key modifiers · Review follow-ups for the menu work.
+- [ ] 21.12. Menu and tree components for people, groups and tasks · Menu model, shortcut labels, context menu, person picker dialog, command bar "more", tree, a direct-or-effective switch and invitation cards; first a check of what exists (menu model, shortcuts, context menu, key map, tree), then only the real gaps.
+- [ ] 21.12. Mini month today circle fixed on branch · The today circle and marks fit the window; fix and test on the second branch, not yet reviewed (started)
+- [ ] 21.12. Minimum width per component · Each component has a minimum width; it shrinks to that width and then wraps like text to the next line, taking the full width
+- [ ] 21.12. Missing component for empty-column lane · Empty board columns without a lane: the form should provide the lane per column rather than per card; until then a rule: one board is used, else an error with a reason.
+- [ ] 21.12. Missing component replaced by the nearest existing one · The nearest existing component stands in, marked provisional on the gap list; no picture placeholder; the real component is built in the background
+- [ ] 21.12. Missing components go to fs-components · Frontends are built from components and themes only; a missing component becomes a card for fs-components
+- [ ] 21.12. Missing pictures for quick-add states · Pictures are missing for the question view with real buttons, the locked checkbox and the cursor line
+- [ ] 21.12. Missing release and tag pieces of the release gate · release gate says "check green on tag" but does not wait; a pre-tag probe; a gap in run start on push to unreviewed branches; a flaky pin self-test
+- [ ] 21.12. Missing-icon rule · A missing icon or token must draw a visible gap and be reported once, never silently disappear
+- [ ] 21.12. Mixing theme layers · A user soft.css combined with system light and dark files: document it in the design text or load a theme from one layer only (decision needed)
+- [ ] 21.12. Mode status and switch words in components · status shows the active mode by key, locked controls explain the reason and offer to switch; no enum of modes in components
+- [ ] 21.12. Mode switch command app.mode · One standard command switches the mode of the focused scope, reachable from menu, tool bar and keys; key bindings are settings data
+- [ ] 21.12. Motion guard fixes · Gap BLINC_NODE_TABLE=1 (K1); misleading message at BLINC_MOTION_PROMOTION=0 (K2); tests K3 to K6
+- [ ] 21.12. Motion guard tests: reader launch has no refusal test; the llm_chat example bypasses the guard via WindowedApp; the guard-off test fails through a winit panic instead of the assertion · Add the missing tests and fix the example path.
+- [ ] 21.12. Motion port with profiles none, subtle, normal · port answers animation per event class with a Null adapter for reduce-motion; old-stock list for literal durations
+- [ ] 21.12. Motion promotion test variable: the offscreen helper should read the setting from the environment or a window config field, not hard-code it on · Part of the motion-promotion follow-ups.
+- [ ] 21.12. Motion-guard rollout to twelve program repos · the motion-guard card must be written into the twelve program repos before their pins
+- [ ] 21.12. Mouse drag for the kanban board · Kanban has no mouse drag-and-drop yet (only pick, grab and click); the reference programs drag; deferred, no build now.
+- [ ] 21.12. Move Answer, Reason and Question into the kernel · Move Answer, Reason and Question from fs-components-core into the kernel before the second column source (B-1 item 5)
+- [ ] 21.12. Move quick-add tests into a tests folder · Tests inline in the quick-add module move to the tests folder
+- [ ] 21.12. Move the replay crate behind a test-only path · fs-components-replay is used by fs-forms-run non-test code behind the feature play (off by default); move it behind a test-only path when play mode gets its own module.
+- [ ] 21.12. Moving labels rebuild the whole tree every frame · Label changes call the rebuild request on every frame while labels move; labels need a way to move without a new tree before scenes with labels reach people
+- [ ] 21.12. Multi-layer shadows read only the first layer · Only the first shadow layer is read; a shadow with two lengths is refused until the reader can read it; a test pins the refusal
+- [ ] 21.12. Narrow dialog columns wrap letter by letter · The form has no width rule, so narrow columns in dialogs break per letter; the column fit needs a minimum width stored as data plus a visual proof.
+- [ ] 21.12. Neutral component contract K1 (mounted and form view) built, not merged · Part of the neutral component contract (M1 and M2 in key.rs and load_state.rs plus the fs-components-form crate) is built on branch neutral-k1 and waits for merge (started)
+- [ ] 21.12. Neutral component contract K2 to K4 · K2 waits for Mounted::measure (A9) and PanelRef, K3 and K4 follow; none started
+- [ ] 21.12. New person dialog: group boxes run under the scrollbar and content is cut at the top · Group boxes run under the scrollbar and past the right padding; content is cut hard at the top edge
+- [ ] 21.12. New public field counts as breaking · The new public field for the empty state is a breaking change unless the block spec is marked non-exhaustive; name it as breaking
+- [ ] 21.12. Nine component branches classed obsolete · the owner classed nine component branches obsolete, because main has the content; one kept as input
+- [ ] 21.12. No bare String in list public signatures (K-list-4) · The public signatures of the list module must not take a bare String (a gate row); ListModel, PartSpec and ListItem are already clean.
+- [ ] 21.12. No picture proves that each theme style draws differently · only log lines confirm the decision; a screenshot pair per style is needed
+- [ ] 21.12. No text view, search hit or reader in the registry · The component registry has no text view, search hit or reader view
+- [ ] 21.12. Notification cut for weather reminders · Weather reminders and alerts need a notification standard (freedesktop and Windows toast); no module yet
+- [ ] 21.12. Notification follow-ups from review r2b: fix the doc sentence at lib.rs line 17 and the with_number warning (a number on the lock screen shows as text), fix the CHANGELOG heading of wave 0.0.35 and restore A1, correct delivery.rs line 17 ("no loss of an answer" is only half true), do S7 before A2, and give read command notification.outcome with A4 (S10)
+- [ ] 21.12. NumberSymbols cache per tag before the next tag · Cache the number symbols per tag (OnceLock) before the next components tag
+- [ ] 21.12. Offer installed fonts for the font setting · The font setting's choices are a fixed list of five open-licence families; offer the fonts really installed (a fonts:installed choice source in ShellSettings, fed from the system font database) and let fs-software's font packages add choices; only the sans family follows, not Craft's mono face or the emoji font.
+- [ ] 21.12. Offscreen image tests use their own runtime directory · rule from 8 Aug: offscreen image runs use their own runtime directory under the scratch folder; check the offscreen runs once
+- [ ] 21.12. Old answer, reason and question types become a deprecated adapter (if-072-e) · keep the old types for one release as a deprecated adapter with conversions both ways to the decision request types; every component switches; the old types are deleted in the next release; the codes and numbered statuses of the canvas components become catalog data
+- [ ] 21.12. Old fork name in the design text · The design text still names the old fork and tag in its first lines
+- [ ] 21.12. Old glyph and icon code to deprecate later · Glyph enum mapping, the svg icon set builder, colour role icon kinds, facades and the one-off export are replaced once the set is the only source
+- [ ] 21.12. Old grid name becomes a deprecated alias · The old `grid` name should become a deprecated alias of grid-table
+- [ ] 21.12. Old list view deprecated later · the old list view with its column layout stays as adapter and is deprecated at the next breaking release
+- [ ] 21.12. Old named settings profiles not yet in the one profile store · The named settings profiles of the older model still live beside the new store; one source is needed before the first tag and before any program reads both
+- [ ] 21.12. Old views refuse forms the binding refuses? · Whether the old table, tree and grid views should also refuse forms the new binding refuses (a visible change), or stay tolerant (decision needed)
+- [ ] 21.12. One Blinc through a patch in our workspace · Probe first: compile the canvas kit, node editor and portal under a patch to our pin, with one example per kit on Linux and Windows; list errors
+- [ ] 21.12. One board element for every program (plan) · the plan is one board for every program, built from the board bench
+- [ ] 21.12. One dialog component with answers as data (default, cancel, danger); the four old dialog structs become adapters, then deleted · Alert, confirm, choice and input become the one dialog
+- [ ] 21.12. One full_key function · The helper full_key exists three times (style_follows.rs, scale.rs, font_follows.rs in fs-components-render); make it one function in fs-settings when touched.
+- [ ] 21.12. One motion key or two · Decide: one key for a level (none, subtle, normal) or two keys for level and speed; reader proposes one profile key (decision needed)
+- [ ] 21.12. one ProgramName type and typed refusals · Use one ProgramName type (fs_interfaces::module::ProgramName) and convert once at the edge; the 0.7 line must use typed Refusal accessors; Refusal::from_wire is acceptable only as a labelled stopgap (decision needed)
+- [ ] 21.12. One shared test helper for enter and space release · The release broadcast for Enter and Space is copied in six test harnesses; use one shared test helper
+- [ ] 21.12. One view state object per window · A struct holding the views, the current view and listeners, shared by menu, toolbar and components; a fixed-view null object for places that pin a view; a separate branch after the date-input bundle
+- [ ] 21.12. One yes-no state for quick add and kanban · Two yes-no flows ("N entries?") exist; move the state into quick_add and let the kanban use it
+- [ ] 21.12. on_screen hook for the host menu after a screen change · the selected-line state stays on the old screen until the next choice; the app component needs an on_screen hook that fires the after step (review host-menu-selected r2, item 1)
+- [ ] 21.12. Open test card: depth test inside the RPC envelope and scaleMilli bound (scene.capnp)
+- [ ] 21.12. Opener allowlist for activating links and contact addresses, covering Windows handlers ms-msdt:, search-ms: and file:
+- [ ] 21.12. Optional: bind settings answers to app.settings in the starter host; texts setting-group-*; fixture drift check against the starter; owned_by_kind for the scaffold file · Nice to have after 0.1.3.
+- [ ] 21.12. Order: list component first, viewport and canvas in parallel
+- [ ] 21.12. Origin lines for admin theme values · The source lines per value from the old admin module must be carried into the admin CSS files
+- [ ] 21.12. Overlay branches waiting · branches overlay-incr-r1, overlay-board-r1 and overlay-text-r2 wait for the cause of the see-through bug or a request (started)
+- [ ] 21.12. Overlay text picture header describes the mutant wrongly (correct: dialog without backdrop); real-window check still needs a screenshot · Without a real-window screenshot the see-through result is "not reproduced", not "fixed".
+- [ ] 21.12. Overlay text probe waits for the next wave · the overlay probe branch lands only after the next pin wave
+- [ ] 21.12. Own code highlighters and icon set · Syntax highlighters for TOML, Markdown and YAML are ours; icons come from our set by freedesktop name, and the Blinc tabler icons are banned in our workspaces by a deny-list gate
+- [ ] 21.12. Own components for stopgap kinds, starting with Person · Person needs its own cell and compact component (contact row, person face, avatar) as the first whole-kind primitive
+- [ ] 21.12. Own narrow representation per element · Elements such as Kanban need their own narrow view, and tiles wrap inside the element
+- [ ] 21.12. Own state types replaced by existing types · Delete own `Cursor` (use `PageCursor`), `CandidatePage` (use `Page<T>`), `Span`/`SpanKind` (use `TimeSpan`), `ItemKey` and `GroupKey` (use `Reference`/`Choice` and `Canonical`), `word_name!` (use `KindKey`), `Choice<C>` (rename `ComponentChoice`), `Placement.body` (use `BodyWord`)
+- [ ] 21.12. Own-bar test must be deterministic · The own_bar test is flaky (one failure in a full run, accepted once); it must be made deterministic before the next components tag, never #[ignore]
+- [ ] 21.12. Own-leftover cleanup after landing (wt-conf, wt-conf-b, r2 logs, target dir)
+- [ ] 21.12. Paging versus selection: known keys held by selection, drawn window only, load more when the window reaches the last known item · Jumping to a key not loaded is not supported; search is a read filter
+- [ ] 21.12. Paint editor on a raster surface · Card only: there is no raster value kind or module yet
+- [ ] 21.12. Parked aim uses the text kind · The aim column of tiles is parked as a text-kind value; a card for the typed push is open
+- [ ] 21.12. Part two bodies of the row table · row table body, head draw with arrow, chooser, drag reorder, resize, cell border off by style data, store adapter over the old layout store, sort helper, file manager head with a none step
+- [ ] 21.12. Partial notice overlaps title in narrow sidebar · A partial-data notice in a 220 px sidebar overlaps the title and the rows
+- [ ] 21.12. Partial theme file from another folder · The part-elsewhere rule for the theme index file is useful only after the index is read
+- [ ] 21.12. Patch does not travel to published crates · Kit-based wrappers live in an unpublished crate or behind a feature off by default, and a program gets the patch line from fs-blueprint data; probe proves one Blinc in a program built the way users build it
+- [ ] 21.12. People B and C tiles: hover does nothing · Tile highlights on hover but does nothing: add "not finished" tooltip (dependency decision: Disabled::wrap is in overlays, the widgets crate has no dependency); transition rules (empty block equals face, kind or time without label, fixed 240 px) become removals; name clash tile_grid::TileGrid versus file_tile::TileGrid; property test reuse; person-face rendering per person as own step; contract/render Python legacy
+- [ ] 21.12. People blockers (Sheet.marks, list mark, CR-3, phone component) · people-blockers 38ca4e07 YES on green CI, contract 0.18.0 (started)
+- [ ] 21.12. People column head changes from "Phone numbers" to raw "phones" after refresh · After a refresh the column head of the people table shows the raw key phones instead of the readable title Phone numbers
+- [ ] 21.12. People review cards in kanban · kanban DESIGN.md:27 describes old fact rule; merge two fallback rules (fact_label and shown); ADR 0057 fallback plus "not finished" tooltip for heads without label; picture test also for grid, not only table; CHANGELOG names old branch; status column reads via get not field; check raw head label in host
+- [ ] 21.12. Per-person double-click interval · RowCommands::with_double_click(ClickInterval) exists; the settings profile must hand the value in (default 500 ms in data/row_commands.toml; the toolkit offers no OS value).
+- [ ] 21.12. Per-program layer over global value (question) · Assumed that a program's own value overrides the global value and delete returns to global; to confirm (decision needed)
+- [ ] 21.12. Person-adjustable width and per-element maximum width · The person can make a component wider or narrower; each element also gets a wish or maximum width for very wide monitors
+- [ ] 21.12. Person-not-allowed drawn as "not finished yet" · when the person may not do something, the control is drawn with the wording for unfinished features; wrong words today
+- [ ] 21.12. Picker offers "new place" from typed text · The reference picker creates a place through the owner's create command
+- [ ] 21.12. Picture profile missing in branch CI · The CI of the branch does not run the picture profile, only the landing head does; add it or write the reason into the workflow
+- [ ] 21.12. Picture tests for play_picture in CI · Comment "tolerance of one row" does not match the ink sum; a wrong card with a similar long title can rank first undetected; pixel areas should come from bounds; "doing" column not compared with fresh picture; new test file to run once in own profile before push; texts check R1 to R3 legacy
+- [ ] 21.12. Picture view component not built · The picture view component with decoding, zoom and pan is not built
+- [ ] 21.12. Pictures inside animated layers · A new picture may not refresh inside a promoted animated layer; test a scene inside an animated panel
+- [ ] 21.12. Pictures stop when the root is asked again · A root re-ask stops frames until the module answers; gate on the stream being attached and let re-asks go through the show path without stopping frames
+- [ ] 21.12. Pinned records: pin channels and capability · Form rows get pinned, pinned-order and pinned-label channels, a Pins capability in the list base, and a max-pinned value slot
+- [ ] 21.12. Placement: list module in the lists crate; focus shape object in the form crate beside the roving rule · Grid is a kind of table; tiles are a kind of list; one shared focus-shape object
+- [ ] 21.12. Platform checks (Mac versus others) and ask-kind checks become objects · Platform == Mac is checked in 4 places and AskKind in 3; move them behind a PlatformRules trait and one object per ask kind
+- [ ] 21.12. Playback state stays inside the player until a second holder exists; tools belong to canvas · Keep the playback capability out for now; move the tools capability to canvas
+- [ ] 21.12. Player serves every playable media object · The player covers audio and video media families of the media kit, and the video player extends the player (R3)
+- [ ] 21.12. Player, video player and playback decode · Needs a media stream port and a decode library behind a sort trait; crates to check first: symphonia for audio, a video crate (H-6)
+- [ ] 21.12. Popup opening blanks all other texts of a dialog until a pick (repaint, maybe software rendering)
+- [ ] 21.12. Precondition check for look readers · confirm fs-icons sets install with an index file in a searched base dir, Blinc can load a font family by name at runtime, count literal animation durations, whether components report events
+- [ ] 21.12. Prerequisites for P4 from the P0 report · Force layout after autoscroll and test the scroll offset; zoom across layout sizes; check DPI not equal 1 and release cost
+- [ ] 21.12. Primitive cache per cell · Whether a cache of mounted primitives per cell should come before the strangler step (decision needed)
+- [ ] 21.12. Primitive per basic kind · Replace `BasicField` and its keyed enum by one primitive per basic kind, with `person-face` as the first whole-kind primitive (CV-5)
+- [ ] 21.12. Profile names compared by lower case only · Names are compared with lower-case folding only; add a Unicode normal form and a look-alike check
+- [ ] 21.12. Profile store with one write guard and conformance rule · the profile kind stored once, subjects as objects, every write refuses a run seat before changing anything, plus five acceptance tests for shipped profiles
+- [ ] 21.12. Quick-add focus target is the wrapper · The focus target is the wrapping div, not the input field, and no host calls the focus hook yet
+- [ ] 21.12. Quick-add remainder after refusal · After a refusal the quick-add form returns the rest with newlines into a one-line field; the test checks neither the rest nor the note; decide how multi-line rest is handled
+- [ ] 21.12. Raw view component: show control characters visibly, no bidi text reordering, no active links; one read-only component for all programs
+- [ ] 21.12. Read the block catalog once · binding() parses the block catalog on every mount; read it once (review N2).
+- [ ] 21.12. Readable texts, shared common texts and the common text file · Add the readable text kind (message, sentence, common reference, override), replace the old per-component label structs by it, and create one shared file of about 30 common UI words (OK, Cancel, Save, New, Delete …) with one owner
+- [ ] 21.12. README names an old tag · README says latest tag v0.0.28, but the tag is v0.8.1
+- [ ] 21.12. Real chooser over the catalog and component packages · The two tables (block `renders` and component `serves`) are not joined, `when-input` is chosen in code, and a package does not say what it serves (gaps a, c and d)
+- [ ] 21.12. Real-engine picture test with a form-driven menu · The scene block still needs a reproducible picture test with the real engine (software GPU), a menu built from the form pipeline, and a window-surface picture; only an offscreen target was measured
+- [ ] 21.12. ReasonCode words for refused 404 and 409 · Reason::refused answers for 404 and 409 need ReasonCode words in components
+- [ ] 21.12. Record the GPU backend in picture runs · Record whether Vulkan or the new OpenGL fallback drew each picture so comparisons are like with like
+- [ ] 21.12. Records and components: crates from the words and settings library move into the components repo (no separate repos) · Step 5 of the versions plan.
+- [ ] 21.12. Refactor R-1/R-2 built, in review · Built bbf434c4, CI green, review with a2 pending. (started)
+- [ ] 21.12. Reference picker replaces the person-only picker · the chooser stops special-casing the Person target; one generic reference picker with the same candidate source
+- [ ] 21.12. Reference value look in every reader · card, table cell, detail line and lane head draw the referenced name (or a placeholder or reason sentence) through one call, never the id; initials are moved into the value object
+- [ ] 21.12. Registry closure for forms needs forty-plus crates · Forms 0.9.0 can only resolve from the registry if the twenty-six crates of its closure are published; twenty-three are not on the registry yet
+- [ ] 21.12. Registry naming rule for the widget name · A naming rule for `widget` is needed in the registry (decision needed)
+- [ ] 21.12. Release 0.5.0 for people blockers (release-people 4e6c2b84, breaking, #[non_exhaustive] on growing public types) · only changed crates go 0.5.0; settings/words/mf2 stay 0.4.x; version split impossible so all 0.5.0 (started) (decision needed)
+- [ ] 21.12. Release 0.8.1 CI pending · Check and windows runs on the 0.8.1 head were in progress; no result read (started)
+- [ ] 21.12. Release base: next components version, additive; nothing removed until the legacy views go
+- [ ] 21.12. Release fs-components 0.2.0 for the param-source step P3 · semver-checks are red (constructible struct adds a field); AskField is now non_exhaustive with AskField::new and 8 test places changed (started)
+- [ ] 21.12. release run v0.2.1 stuck at GitHub · The release run 46931437798 for v0.2.1 is stuck at GitHub (409 on cancel and rerun); check tomorrow, then rerun; a card describes the release.yml retry path
+- [ ] 21.12. Release steps: registry patch, forms patch, starter patch, then delete the old list in the next breaking release · Additive behind a deprecated adapter; no next line needed
+- [ ] 21.12. Remove duplicate board CSS lines for current and open cells · Our own duplicate CSS lines for grid-cell-current and grid-cell-open have no effect and must be removed; check board picture after the styles fix
+- [ ] 21.12. Remove fixed colours from components · Remove 36 fixed colour values from the components and add a test that no colour is set outside the styles; check whether step S1 already covers it.
+- [ ] 21.12. Remove fs.look.scheme and fs.time.zone settings names still in code (card)
+- [ ] 21.12. Remove the bundled JetBrains Mono font · The 550 KB font built in with include_bytes in fs-components-render (feature craft-font) goes out; fonts come through the software catalog, fallback is the system monospace font
+- [ ] 21.12. Remove the fs-components duplicate time-zone database (Z0-K1) · Move the time-zone field from the chrono-tz copy to the shared TimeZoneName type so there is one module for all
+- [ ] 21.12. Rename component board to kanban · Rename component board to kanban and add the catalog line board/standard; part of the board package (see fs-packages)
+- [ ] 21.12. Rename fs-components to fs-kernel-components · Rename component crates to the kernel prefix; the fs-admin-frontend inside it is undecided
+- [ ] 21.12. Rename the picture-comparison test library · `fs-components-pictures` is test support and its name collides with the picture components; new name such as snapshots
+- [ ] 21.12. Renames agreed in the trait review · `Held` becomes `Holding`, `Chosen` becomes `Picked`, `family()` becomes `families()`, and `Primitive::kind/roles` is dropped in favour of `serves()`
+- [ ] 21.12. Replace the Glyph enum with icon names · Components should ask for an icon by freedesktop name through one port, instead of a closed enum of 50+ hand-drawn variants that must be edited in four places
+- [ ] 21.12. Replace the hand-written list of twenty views with the registry · Step R1
+- [ ] 21.12. Replay crate is not publishable but used by forms · The replay crate is publish off and forms' shipped code uses its parser; either forms stops using the play feature in shipped code or replay is published with Blinc (decision needed)
+- [ ] 21.12. Reset confirm button says "Loeschen": ConfirmAsk has no button word; needs an additive contract field and a shared text name such as common.reset · card written
+- [ ] 21.12. Reset option for the "system" look setting · Going back to "system" means removing the value fs.look.scheme, so the settings form must offer a reset.
+- [ ] 21.12. Resize while the stream is open but no picture yet · The stream can stay at the old size until the next resize; decide by whether the stream is attached, not by the board state
+- [ ] 21.12. Result charts for quorum, parliament and ranking missing · Charts for quorum, parliament seats and ranking votes are missing in fs-components charts; first check whether Blinc or another crate already has them, then build
+- [ ] 21.12. Retention overview form and toast · Retention overview form with a toast, after the components 0.0.35 release and the notification step
+- [ ] 21.12. Reusable lock component · A lock component (for settings and other things) lives in fs-components and is used everywhere
+- [ ] 21.12. Review cards from fields-in-groups: overflow without scroll, tooltip lost on refresh, Time to text, pattern line mixes German, tooltip covers the next row, the views feature pulls the app component in · Follow-ups from the fields-in-groups review.
+- [ ] 21.12. Review items before V1 for the components scaffold branch: a schema comment names an old tiles version; the record-to-items wording should read records; a test does not check the count per channel; the install job lacks the required label part; the program detail lacks actions and content parts; the program row contains list parts that belong elsewhere
+- [ ] 21.12. Review of the bundle a89351b5 (not accepted) · Must: merge the double task row into one line, keep the grid cursor on refresh. Should: separate Enter and Space, remove the board card widget, move quick-add tests to their own file, mark the contract check as red in CI
+- [ ] 21.12. Rich text signal kept across builds · The version signal of the rich surface is created in the build's scope but kept in a long-lived object; move it under a detached owner and extend the one-way guard test
+- [ ] 21.12. Right-to-left and bidi text is an open point · ADR 0057 leaves right-to-left and bidi handling open; nothing in the cut covers it (decision needed)
+- [ ] 21.12. Route the missing-font notice to the app log · A missing font family is printed once to stderr because the render crate has no other log path; route it to the shell's notice or log once the app has one.
+- [ ] 21.12. Row binding still string adapter · The old row-to-columns adapter still returns strings and is used inside the binding; a later step decides when it goes
+- [ ] 21.12. Row commands and widgets branch rows-commands-widgets-r2 · landed on the components main after review (b2ab7e03 per the note) (started)
+- [ ] 21.12. Row table block with sorting and person's column choice · a row-based table: sort on head click, columns chosen, added, reordered and resized by the person (started)
+- [ ] 21.12. Rust rule: new Surface::own-like guarded use needs a doors entry before push
+- [ ] 21.12. S4 build: Windows and Linux review items (duplicate handle numbers must be refused; read-only test checks the wrong thing; resize and root edge cases; Windows full access and Linux seal; reading through a reference is a data race in split mode; block states are never sent) · Review of step S4 says no until these are fixed
+- [ ] 21.12. S4 remainder: frame pacing for the window shell is missing for SceneHost::step; one pixel edge in Blinc picture drawing (three steps darker)
+- [ ] 21.12. S6 raw input from Blinc to SceneInput with W3C codes, orbit camera as first user · Step S6 built and pushed with pictures; open: review, full gates run on heads, landing (started)
+- [ ] 21.12. S6-2 The step function runs on the UI thread (painting up to 250 ms, 5 s after open): measure with a real window first, then add a ready poll in the frame source
+- [ ] 21.12. S6-3 Check mouse-wheel sign and drag direction with a real window and mouse, also on Windows
+- [ ] 21.12. S6-5 Pointer released outside the block: check that dragging ends
+- [ ] 21.12. Same meaning repeated under many keys (bug) · Across 41 English text files the same word is repeated under different keys (Cancel 7 times, OK 4, Close 4, Save 3, Edit 3, Delete 3), so every change must be made several times
+- [ ] 21.12. Sample picture of the people card (P-F2): replacement characters in address, English field labels, a second value without label, text cut off at the bottom, phone cards with an info icon instead of a phone icon · Frontend work for the people view.
+- [ ] 21.12. Saving a profile refuses bots and runs (behaviour change) · Surface save now refuses every bot and every run; the reviewer accepted it, and the "remember" action of the notification crate no longer works as a bot; decide whether to offer it with a claimed actor or refuse (decision needed)
+- [ ] 21.12. Scale setting combining compact and zoom · one Scale object with density factor and zoom percent as data; zoom per window is a later card
+- [ ] 21.12. Scene adapter inside a flat screen · `SceneInFlat` as a 2D widget that hosts one 3D space; the existing `scene` block is the adapter (CV-8); the 3D generic renderer stays the Null Object (started)
+- [ ] 21.12. Scene block not mounted by the forms runner · The forms runner does not mount the scene block from a form description; the block is listed as having no view and must leave that list when mounted
+- [ ] 21.12. Scene block package fs-components-scene: Blinc frame sink (custom render pass before paint), import of shared pictures, scene block, form scene 1.0.0 · Stage 2 work; not yet built as its own repo
+- [ ] 21.12. Scene block S4 follow-up: forms.txt scene@1.0.0 entry, colour renamed to color in S1, SceneMount calls step per picture, menu from form description, committed live Bevy example
+- [ ] 21.12. Scene block transport dependency blocked packaging · The components crate depended on a non-publishable in-workspace transport crate; the transport moved to its own repo and the components side is switched on the branch (started)
+- [ ] 21.12. Scene colour bug · colours in the Bevy picture are too dark because linear and sRGB are mixed
+- [ ] 21.12. Scene crate not published by the index · the scene crate has no allowed-sources line and no publish line, so the components tag does not publish it; needs the line and a publish marker if wanted (decision needed)
+- [ ] 21.12. Scene step can hold a paint for up to 250 ms · The step runs on the UI thread; the planned fix is a ready poll in the frame source; measure in a real window first
+- [ ] 21.12. Scratch picture package and test-built menu to remove · The scratch package is uncommitted and the menu is built by test code; remove both when the forms runner mounts the block
+- [ ] 21.12. Second sort level and sort kept across switches · a second sort key with shift, and sort state parked across a component switch
+- [ ] 21.12. Secondary window cannot be grouped with its parent (CHILD-WINDOW) · The graphics library ignores the parent setting on Windows and macOS; upstream pull request drafted; overlay dialog meanwhile (started)
+- [ ] 21.12. Secret input and reveal components · Add secret input and secret reveal components (show once, then only replace)
+- [ ] 21.12. Select at-start fix for two boards · the at-start chain (components select-at-start, forms-blinc-3.4, tasks-at-start) had not landed
+- [ ] 21.12. Select component: after a board is deleted, the first remaining board is chosen (adjustable, default first); additive change in fs-components select, comes with the dialog label and planning 0.2.1; not in the tags starter 0.0.12 or tasks 0.0.15; select-reset-r2 may land before
+- [ ] 21.12. Select scope bugs · after_removal must run before scope (view.rs:105), duplicate DEFAULT fallback (after_removal.rs:62), stale scope when entries are set during load (view.rs:184), outside scope on a non-option select keeps the old choice (view.rs:263)
+- [ ] 21.12. Selected row in people table is bold and larger; focus frame too narrow · In the people table the selected row becomes bold and larger (its size must not change), and the cell focus frame is only as wide as the first column
+- [ ] 21.12. Semver baseline job for three crates · Add a semver baseline job (checks breaking API changes against the last release) for the published crates fs-components-words, fs-components-mf2 and fs-settings; the repo has only the check and windows jobs.
+- [ ] 21.12. Set repo and pins: doors gate pin bump in release.yml (started)
+- [ ] 21.12. Settings access button and settings grouping · Add a settings access button at the app bar end, run four screen checks, add an owner parameter for answers, group settings by owner and remove the old settings command path.
+- [ ] 21.12. Settings button cards K1 to K8 · tooltip overlay with a flip, dimming, the settings variable to canvas scheme
+- [ ] 21.12. Settings change-style dropdown opens only by keyboard · In the change-style dialog the dropdown opens only by keyboard, not by mouse, and the Save button jumps when the list opens; the choice field is built by the component, not declared by the settings module.
+- [ ] 21.12. Settings core crate and rule objects · the settings crate gets rule objects for writable checks (lock, program may override, fits kind, shipped read-only), a stack object for the layer walk, a program-rule value, and an owner-kind registry
+- [ ] 21.12. Settings entry kinds: an eleventh enum and a fifth vocabulary · settings catalog declares JSON-schema shapes; a time zone cannot be declared in a file; language and other both end as text
+- [ ] 21.12. Settings keys stock: keys with no production reader · Keys without a production reader: single-user ask, MCP enabled (reader not in the eight repos), font, motion, sound, frontend picker (bench only), language (write only), week start, time zone, kanban card facts, board detail elements
+- [ ] 21.12. Settings keys used in code but not declared · Keys used in code but not declared: compact, nothing, zoom, mode, open title, recent, language, ask again, shell style and scheme, tasks board and exe, mcp secret
+- [ ] 21.12. Settings package 0.1.3: one head commit on main (workspace version 0.1.3, Cargo.lock, changelog section 0.1.3); without it the release workflow breaks · Then tag it.
+- [ ] 21.12. Settings place and select follow-ups (select-b2b and b5) merged to main with the changelog conflict resolved by keeping both blocks · Part of the 0.1.3 release.
+- [ ] 21.12. Settings profile component.for.<shape> · a person's per-shape component choice, with precedence rules (place op, settings profile, described block, module prefers, catalog order)
+- [ ] 21.12. Settings review small doc points open · Error documentation of parse does not name enum-from on other kinds; the changelog line is German and lacks the breaking and schema notes; one code doc comment is too long
+- [ ] 21.12. Settings SN-8 and IO-2 wait for CV-3 head; DC-4b, DC-5b, CV-4 later
+- [ ] 21.12. Settings status bar says the entry is described but nothing is connected, even after a successful save
+- [ ] 21.12. Settings stock caveats · The stock is grep based; partial rows for the frontend and language keys were not fully traced
+- [ ] 21.12. Settings store rules file split and format · the store rules file must be split to 300 lines or less before formatting fs-settings; formatting debt in the settings crate
+- [ ] 21.12. Settings table narrow columns wrap letter by letter: needs minimum column width as data of the table block plus a picture proof · card written
+- [ ] 21.12. Settings tasks (b) and (d) still open · the settings finish round did items (a) and (c) on branches; (b) and (d) are cards
+- [ ] 21.12. Settings value types and owner kinds grow
+- [ ] 21.12. Settings wish list has no declared keys for people, data places, accounts and updates · Four planned setting groups (people and privacy, data places, accounts, updates) have no keys declared yet
+- [ ] 21.12. Settings-profile store for columns · the column choice moves into a settings profile store later
+- [ ] 21.12. Several modules in one window: port Records by source · Ports must address every question by source number, not by form name or command key, so two modules can share a form name without collision
+- [ ] 21.12. SH-2 lightbox, SH-3 tile-grid reports choice, SH-4 text-view over fs-lib-document (shower template) · SH sh-template 5f3862ca reviewed YES; SH-4 Lane B only on request (started)
+- [ ] 21.12. Shadow reader is a partial parser · A small own parser for shadows requires exactly four lengths; use the Blinc shadow parser or read the variable through Blinc, and delete the own code
+- [ ] 21.12. Shared draw trait for all components before V1 · Adapters for the remaining widgets (avatar group, timeline, card and others) plus one shared draw trait, so a new component is drawn in the host without a separate adapter.
+- [ ] 21.12. Shipped sets location decision · Whether shipped icon and style sets stay in fs-kernel-components or move to resource repos is undecided, to be decided with the themes repo (decision needed)
+- [ ] 21.12. Shrink the Blinc patch list · Trim the collection of Blinc patches to what version 3.3 still does not solve.
+- [ ] 21.12. Silent fallback to English in the words crate (bug) · The fallback wrapper falls back to English without telling the caller, so a German window can show English without any sign
+- [ ] 21.12. Silent fallback to text in mapping functions · Five mapping functions fall back to plain text for any kind nobody listed (language, time zone, name, colour in some paths); the target is a visible gap report
+- [ ] 21.12. Single icon set rule and icon names · no icon in code crates; freedesktop names only; missing icon becomes card (decision needed)
+- [ ] 21.12. Sink holds one buffer longer than needed · The picture is copied at once, so the sink could return the buffer immediately; optional throughput gain
+- [ ] 21.12. Slides form and presenting component · form slides@1.0.0 (ordered entries, target, form, title, layout, notes) and a component that fills the area, arrows and escape; placeholder when no right
+- [ ] 21.12. Small review leftovers · Locale test for the bubble text; tooltip at toolbar cursor via arrow key; the priority field drops when the facts field is empty; decide who translates and shows the fact keys; the documentation sentence about the Windows key chord is inaccurate (applies everywhere).
+- [ ] 21.12. Soll list S0: contract data files for the components and five blocks · Data only in TOML for SOURCES, _all, board, timeline, calendar-grid, map and grid, plus claims of the five blocks
+- [ ] 21.12. Soll list S1: Rust behaviour check in fs-components-catalog · Seven rules, a gaps() function, a generated BEHAVIOUR.md, and an expect field on the block; the existing Python check stays untouched
+- [ ] 21.12. Soll list S2: remaining ARIA pattern kinds as data · Kinds such as tree, listbox, tabs, toolbar, menu, dialog, slider and splitter from the ARIA Authoring Practices Guide, written as data
+- [ ] 21.12. Soll lists (target lists) for components, umbrella item · Draft list of what each component must do (components-plan SOLL-LISTEN.md), sub-items S0 to S2 below
+- [ ] 21.12. SortedRows and file-manager head cycle · Cycle between SortedRows and the file-manager head needs a card and a fix
+- [ ] 21.12. Sorting objects · sort direction, sort state with ascending, descending and none cycle, column key, column sort report, one sorted column; part one is built, neutral and without a toolkit (started)
+- [ ] 21.12. Sound theme setting for look · not declared now; needs events from components, an installed sound theme, and a player
+- [ ] 21.12. Source of the mf2 date library not re-verified · The mf2 date library (icu feature) was not found in the top-level crate file; verify by build
+- [ ] 21.12. Stacked theme reader · Built on branch: theme stack reader and stack notes with pictures; the checklist line to tick after review (started)
+- [ ] 21.12. Stamp formatting uses its own format · Use the standard local date-time parser instead of a home-made format
+- [ ] 21.12. Standard display component for each data kind · Each data kind has a standard display component
+- [ ] 21.12. Standard-to-component mapping · Each component names the standards it can show; the catalog maps standard to possible components automatically; the most specific standard wins
+- [ ] 21.12. Start and end pins, line and distance on the map · Draw two pins, the line and the distance
+- [ ] 21.12. Status line always shows "Locked: main"; refusals show raw keys (kanban.refused.form-source-bad-arguments); card panel shows "set" for empty fields
+- [ ] 21.12. Stock of components not yet on any component trait · Map, charts, measures, overlays, primitives (search field), rich text, editor and fields have no component trait; 18 widgets still use the legacy form view
+- [ ] 21.12. Stopgap generic view for whole value kinds · A whole kind without its own component is drawn by the generic record view and marked "generic view"; the stopgap list is listed in the gate and may only get shorter
+- [ ] 21.12. Stored run conditions must go through the parser before use · Stored conditions are read through the about step before the make step; nobody asks them yet, so a profile with a where clause clears nothing
+- [ ] 21.12. Stray lint allowance on a host function · An allowance sits on a function that returns nothing; remove it
+- [ ] 21.12. Style identifier enum to be replaced by names · The style enum is still used for look, style setting and tests in the forms, starter and render code; replace with name-based functions
+- [ ] 21.12. Style migration split into small packages · icon step 4 (five styles, six StyleId matches, four styles still in Rust, missing CSS tokens) must be cut into packages of at most 60 minutes and done together with the themes cut
+- [ ] 21.12. Style tokens for table kinds · border and focus tokens live in each kind's style data, not in code
+- [ ] 21.12. Styles use the theme name type (if-072-must) · the styles crate uses the theme name type of the catalogs crate instead of the style name; the deprecated key adapters may stay until its next breaking release
+- [ ] 21.12. Surface wrap text resize follows font size · Minimum width is tied to font size so that zoom and wrap work together (proposal, not yet confirmed)
+- [ ] 21.12. System layer for time zone and language (Z0-system) · There is no system source except NoSystem, also not for language or scheme; iana-time-zone must sit in the shell system source before the system zone default is true
+- [ ] 21.12. Tab bar: reason for locked tab not shown · A locked tab shows no reason (no tooltip hook); the row-form helper is private in the lists crate and the tab bar has its own mapping; move the shared part to a shared crate when a third user comes
+- [ ] 21.12. Tab list block for the board frontend · The board frontend uses a tab list block that is not built; a component card is needed (check first whether one exists).
+- [ ] 21.12. Table and split layout problems · Table and split give the list only half the window, narrow columns break words, and the split divider is drawn as a thick bar.
+- [ ] 21.12. Table chain follow-up names: TextId and one message for aria text · Two follow-ups from the table review: sorted_words should use a TextId, and the aria text should be one message with arguments; do at the next touch
+- [ ] 21.12. Table columns collapse after a click; header "reason" untranslated · Found on the settings page (09.12).
+- [ ] 21.12. Table columns collapse and text wraps letter by letter after a click (not proven; suspected live rebuild measuring before CSS class)
+- [ ] 21.12. Table head drawing part 2b · The head is drawn (sort arrow, press, column chooser, drag reorder, resize, no cell border by style data) and ported onto the new objects; open: the chooser menu has no picture, and its refusal texts are English strings (card). (started)
+- [ ] 21.12. Table kind (W5) · Table extends List (trait Table, TableComponent, ColumnWidths as parked view state; block table declares extends and has); still open: the new kind draws no head and no widths, and the old view stays until replaced step by step (Strangler Fig pattern). (started)
+- [ ] 21.12. Table kind row-table in main and drawn by a starter · Waits for the table kinds branch; the file list then switches (see the files card). (started)
+- [ ] 21.12. Tabs frame record names unmarked (card)
+- [ ] 21.12. Tag v0.2.0 points at a different commit · the local tag v0.2.0 differs from the origin tag; the registry entry matches the origin commit and is yanked; the local commit was never published (decision needed)
+- [ ] 21.12. Target lists per component kind (what a component must support) · sources WAI-ARIA Authoring Practices, Open UI, GNOME, KDE, Apple and Microsoft guidelines; one target list per existing component kind with mouse, keyboard, touch and states, marked can / cannot where the contract or tests show it; Kanban, Gantt and calendar from the reference dossiers
+- [ ] 21.12. Task row review points and wrong field after rename · Delta review of the task row: the task front end still uses a renamed field (chip, now facts) and breaks the next components pin; root element lacks the checked and selected classes; the more-button id lacks the id prefix; the checkbox role wraps the open target; open points S1, S2, S5 to S7 from the bundle review
+- [ ] 21.12. Templates for index.yml and README · template nits: the head line "three jobs", the yank and sources gate text in the README
+- [ ] 21.12. Test harnesses still model the old window · Harnesses always keep the scope and restyle the whole tree on child changes; mirror the new window mapping so tests cover discard and keep-until-next
+- [ ] 21.12. Test of run writes to a file source · A run writing a file by other means is not stopped in this crate; belongs to the step that decides where a run may write
+- [ ] 21.12. Test remains in fs-components-app · Remains in tests of fs-app-lang, m1, m3, menu, fs-dropdown and fs-frame-log to harden
+- [ ] 21.12. Test the error path of the change watcher · The test for the error path of the change watcher's read function is missing; a mutant that swallows the error survives; the wake in the real window waits for picture step 2; all windows of a process share one flag
+- [ ] 21.12. Text fields not reachable with Tab · Keyboard path to the note field is not proven; add a focus attribute and a test (WCAG 2.1.1)
+- [ ] 21.12. Text objects TX-0/1/2/3a/10/11 and TA-6/TA-8 (PO format round-trip with polib first)
+- [ ] 21.12. Text view block has no form · The text-view block declares no form, and the code editor only accepts one record form version
+- [ ] 21.12. Text view form view for pages · the text view gets a form view over the single record content; markdown through the document library, plain text as paragraphs, other types refused visibly
+- [ ] 21.12. Text-field clipboard keys under headless runs · Blinc text fields handle clipboard keys themselves; a card today, becomes a must once the driver holds modifiers (decision needed)
+- [ ] 21.12. Theme checks still open · Open checks: whether Blinc resolves var and color-mix everywhere, whether any reader reads the internal variables, the syntax of shadow values in the root, whether Blinc reads color-scheme, and the effect of overriding a Blinc scale step.
+- [ ] 21.12. Theme colour mapping written per crate · the same role-to-theme colour mapping is written in each crate
+- [ ] 21.12. Theme layer palette too narrow · Style palettes have three to four tones each, the seven colour names have no values, and the settings have no colour type; conditions: attribution for the palette source with its licence notice, and a contrast of at least 4.5 to 1 for every style in light and dark, with deviations noted.
+- [ ] 21.12. Theme names move to the catalogs crate (if-072-e) · re-export the catalog themes under the old paths; the name check becomes a theme function; names return typed theme names; the theme reference parse becomes fallible; the kind key becomes a word function; the local style name wraps the theme reference
+- [ ] 21.12. Theme reader and theme stack · the theme stack reader r4 waits for the CI at its head; resolver design for theme sets with a test against the real theme repository
+- [ ] 21.12. Theme reader review follow-ups · Windows system directory per OS and reject colon in names; shadow reader instead of a separate parser; the Blinc CSS binding behind a feature or adapter crate; full pin test for admin CSS (colours and shadows); origin comments for admin CSS; image test without title text; clarify the index file format for font, motion and sound (standard?); own font setting; header comments in the admin CSS files; the directory crate as a workspace dependency.
+- [ ] 21.12. Theme reader step K2 (reader and registry) · The CSS reader and registry landed on main (commit 457a9299); the enum replacement is still open. (started)
+- [ ] 21.12. Theme reader step K3 (read test) · A read test for minimum content, contrast and unknown tokens (replacing the old block token reader) is still to write.
+- [ ] 21.12. Theme reader step K4 (admin as CSS with equality test) · Admin theme as CSS: partly landed; the equality test against the old build function still has to carry the twelve block values and the overlay radius. (started)
+- [ ] 21.12. Theme reader step K5 (windows, apple, simple, craft as CSS) · Convert the other Rust style themes to CSS and remove the special craft rules.
+- [ ] 21.12. Theme registry bug: the folder-based style lookup in fs-components-styles looks for flat style files, while the theme package ships one folder per theme with a theme.toml that is never read; the installer copy is not checked
+- [ ] 21.12. Theme resolver with names and origins · Resolver built on branch for the first two parts (name with origin, per-set folder layout); later parts open; the rust-rules check was not run here (started)
+- [ ] 21.12. Theme stack German table and notes · The German messages for the theme stack must move into the host's language package; notes should use a say method, not raw strings
+- [ ] 21.12. Theme stack later parts · Parts seven to twelve of the theme stack are open; a picture of the frost theme with the stack is open
+- [ ] 21.12. Theme stack: forms must use read_stack, not own code · the forms side should read the theme stack through read_stack instead of its own reader; the stack must ship with the 23b pin
+- [ ] 21.12. ThemeKind as one record per kind in a registry · removes five matches over the kind enum
+- [ ] 21.12. Three missing components named by shape · Three components are missing from the contract, named by their look: first a key-value list (one component for the detail pages, reading records in groups, checked against the field card), second an address-book panel with actions (compose rows, header toolbar and detail from existing blocks; only the missing part such as a master-detail splitter becomes a component), third an owner role badge (a generic badge with a meaning on one row; check whether status or tag already cover it); first show the scaffold, then these.
+- [ ] 21.12. Three-state field in forms · inherit checkbox, own and empty as a capability of field components
+- [ ] 21.12. Tile block name tiles or tile-grid · The task named the block tiles, but the existing test says tile-grid is the tiles kind; the code follows the test; a decision is needed (decision needed)
+- [ ] 21.12. Tile columns come only from the host · Tiles count one per row until the host gives columns; the old tile grid view does not use the new focus shape yet
+- [ ] 21.12. Tile grid draws only person faces · screenshot previews are not drawn; facts without a field show the raw word "facts"
+- [ ] 21.12. Tile grid module doc line wrong · tile_grid/form_view.rs: module doc "chosen by the catalog from the contract" to become "block empty equals face (transition)"
+- [ ] 21.12. Tile grid reports its choice to the page scope · the tile grid reports the chosen item to the page scope, as the manager template needs
+- [ ] 21.12. Tile grid wraps values in the middle of a word (an email breaks as "amara@example.o|rg") · Wrap only at spaces, @ or dots, or use an ellipsis with tooltip, or widen the fact column; min-width wrap rule.
+- [ ] 21.12. Tiles kind (W7) · Tiles extends List with TilesComponent on the block tile-grid and the 2D focus FocusShape in fs-components-form; open: no row layout yet (the host tells arrange), the old tile-grid view stays, and Grid: Table with the same FocusShape is not built (card below). (started)
+- [ ] 21.12. Tiles kind dropped if only a look · The tiles kind is built only if it brings more than a style over the list; otherwise it becomes a look (decision needed)
+- [ ] 21.12. Tiles mark channel for AI · Tiles have no mark channel, so AI actors are marked only in sample data
+- [ ] 21.12. Time window moves through a span watch port · `span_of` reads spans from the last listing, and a `SpanWatch` port tells the host when the shown span changed (Addendum 6.2, replaces the navigation and zoom events)
+- [ ] 21.12. Time zone of the now line · Add the zone to the drawing context and use it for today and now
+- [ ] 21.12. Time-bar chart for forecasts · A time-bar or chart component for temperature and precipitation, if none exists
+- [ ] 21.12. Timeline and menus: the menu slot on grid, detail page and tile grid (components contract) · Contract for menu slots.
+- [ ] 21.12. Timeline block accepts no slots (accepts is empty), so every gesture there is an unknown slot · Add command slots for the timeline (menu and activate).
+- [ ] 21.12. Timeline component source fed from the Gantt tree (G8 glue) · selecting a bar sends task.edit with the row id
+- [ ] 21.12. Timeline milestone special case and zoom · A milestone is a special case (start equals end) and the zoom is fixed to week; UTC "today", fixed 48 px notice, no test for dependencies or progress
+- [ ] 21.12. Timeline month header overlap and raw key · Timeline: month header overlaps, raw key timeline.month.12 2026 shown; agenda shows one day instead of the span; mini month shows +27 over day 24
+- [ ] 21.12. Timeline range bars extension · Gantt bars, time axis and dependencies extend the existing timeline component on Blinc primitives, independent of the kit probe
+- [ ] 21.12. Tool risk levels in two enums · the risk of a tool call is an enum in components and another in the MCP crate; both read one list as profiles
+- [ ] 21.12. Toolbar view over the arrangement · A view of the arrangement's toolbar place with on and current for the chosen tool and the disabled reason shown; the toolbar block has no form view yet (CR-3, after the components port)
+- [ ] 21.12. Tooltip and overflow items from the 25.11 review still listed · Tooltip not finished; overflow M7, actions M6 and kanban board wording were open as of 25.11 and have no later evidence either way
+- [ ] 21.12. Trait review binding decisions D1–D9 before the component bodies · Capability and state objects become concrete structs with ports as traits, the capability query uses an extension object, refresh moves to a separate value trait, containers receive mounted children, and the states are a closed table; the interface commit must come before bodies (Addendum 5, D1–D9) (started) (decision needed)
+- [ ] 21.12. Twenty-three unmerged branches to check · Most are probably replaced by later merges; compare each branch's diff before any deletion
+- [ ] 21.12. Two blue picture tests relative to theme primary · Two picture tests expect blue; they must be relative to the theme primary colour
+- [ ] 21.12. Two different wasm32 config conditions (mf2 and gpu.rs) must be explained or aligned once wasi counts · Not a blocker (finding 32)
+- [ ] 21.12. Two language-tag types in the words crate (bug) · The words crate has its own hand-written language tag type next to the shared language type; one of them must go
+- [ ] 21.12. Two owners of one view state (bug) · The host and the calendar grid each hold the view; the grid is never told when the host changes it, so the menu and the grid can disagree
+- [ ] 21.12. Typed push for view state · The view state push is not public, so table and tree write widths and collapsed entries through a local helper; a public typed push would remove the duplicate
+- [ ] 21.12. Umlauts in de.mf2 for fields-in-groups and optional closed-group entries not on disk · Fix the German texts; optional entries are a clean-up.
+- [ ] 21.12. Undo and redo menu rows not distinguishable · In the form image of work package E, the undo and redo menu rows look the same whether locked or free; the redo branch and status line after new write are not shown; the picture step is not ticked
+- [ ] 21.12. Value input as trait instead of two enums · Admin frontend and components app keep two enums for value input; replace with one value-input trait; needs a word list on the basic type in the types crate
+- [ ] 21.12. Vector surface with tools over kurbo · Select, pen, rectangle, ellipse, line and text tools over the kurbo geometry crate, with the form view of the shapes shape (CR-12)
+- [ ] 21.12. Video player is a player of any playable media object, not of audio only · Value type of the player changes; video player adds the viewport only
+- [ ] 21.12. View name uses the one word rule; contract lists the views · View names use the shared word parser; the grid's views list in the block contract must equal its registry (kit row)
+- [ ] 21.12. View swap command view.swap with overlay op Set block · lets a person replace a component at one place, stored as a person overlay
+- [ ] 21.12. Virtual scrolling of very large lists · Whether the list holds all keys of a hundred-thousand-row list and how virtual scrolling meets selection is unverified
+- [ ] 21.12. Visible notice for a refused binding · A refused binding mounts an empty div silently; show a failed or partial notice instead (review N1).
+- [ ] 21.12. Wake rebuilds every window of a process · Each wake rebuilds all windows of the process because they share one flag; correct but extra work, deliberately not changed now (per-window wake hook in Blinc is an idea)
+- [ ] 21.12. Weak picture test assertion · The picture comparison is true from the title text alone; compare the same title or a crop
+- [ ] 21.12. Week view scroll start overwritten by double build · Two builds before a frame overwrite the scroll start; scroll state must survive rebuilds
+- [ ] 21.12. Wheel direction and drag untested on a device · Wheel sign and drag direction were not tried with a real window and mouse, also not on Windows
+- [ ] 21.12. Where the target list lives and how a gap becomes visible · open decision: component contract or widgets.toml; how fs-conformance checks it (decision needed)
+- [ ] 21.12. Whiteboard and publisher surfaces extend the vector surface · Whiteboard adds sticky note and connector tools; publisher adds fixed pages and a text frame embedding a text record
+- [ ] 21.12. Whiteboard binding for canvas
+- [ ] 21.12. Widget person special case · the person special in the widget table must move into the widget data
+- [ ] 21.12. Window small cleanups from review S6 SOLL 5 to 7: a doc link launch in window/more.rs lines 40 and 42 to super::launch, close tests share the builder with open_more, small doc items
+- [ ] 21.12. Windows AltGr check and soft wrap in the code editor · Check whether AltGr works in Blinc text input on Windows (the Ctrl plus Alt discard at line 1862), and add soft line wrap in the code editor.
+- [ ] 21.12. Windows target in the release caller · add the windows target field to the release caller and an honest release note with the next version of the module
+- [ ] 21.12. Withheld values tell the states · A value the door hides (`Content::Withheld`) decides the `withheld` state with its reason; it is not inherited by children (Addendum 6.3)
+- [ ] 21.12. Work through 57 unchecked checklist lines · Checklist on main holds 57 open lines that are not copied into the wiki; they need a triage
+- [ ] 21.12. Workaround register cleanup and still-needed workarounds · Delete the numpad key-events entry after review; still needed: svg stroke (measured defect), italic, ellipsis, table width, overlay click, field data scope; input tracking is unclear
+- [ ] 21.12. Workbench theme preview · preview of the theme in the workbench, approved on 30.11 (question 84b yes), after the layout work
+- [ ] 21.12. Workbench variants become profiles · The workbench full, picker and compact enum should become profiles in the 0.7.0 release; a larger breaking change, separate bundle
+- [ ] 21.12. Workspace dependency for dirs · Keep the dirs crate version as a workspace dependency
+- [ ] 21.12. Wrapper combobox real-window proof and CI · needs real window test (sealed), Windows and check CI on exact head; upstream limits (No results found English, ghost text case-sensitive, no new line)
+- [ ] 21.12. Wrapper for choose-from-source and text-with-suggestion fields · Wrappers now hold the simple Blinc parts (dropdown, checkboxes, input field); only the inside is swapped later, when Blinc offers ghost text and multi-select
+- [ ] 21.12. Yanked serde version in lock · The lock file pins a yanked serde version; cargo warns on packaging; a card was added
+- [ ] 21.12. Zoom as percent object instead of quantity · Zoom is a percent value object, not the shared quantity type, because the dimension registry is too heavy for the render crate; is that acceptable (decision needed)
+- [ ] 21.12. Zoom per window is view state · Zoom (card LR-3) should belong to each window as view state, not to the process; fixed-pixel control sizes in style sheets do not follow the scale until they read tokens, and a window with no chosen style takes the scale only after the first style change.
