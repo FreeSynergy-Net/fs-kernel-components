@@ -1,0 +1,101 @@
+//! The row of action buttons of a kind or a record.
+//!
+//! Pattern: Result Object over the `Offers` of the resolved kind - built once from the answer, drawn from it, pressed through the
+//! starter. Tell, don't ask: a caller presses a word and gets what came of it; a locked or absent word does nothing at all.
+
+use fs_kernel_interfaces::module::Refusal;
+use fs_kernel_interfaces::object::{Locked, Offer, Offers, OffersScope, OffersSource};
+use fs_types::contract_name::CommandWord;
+
+use crate::button::{ActionButton, ButtonState};
+use crate::starter::{ActionStarter, Outcome, Start};
+use crate::words::ActionWords;
+
+/// The buttons for one scope.
+#[derive(Clone, Debug)]
+pub struct ActionBar {
+    scope: OffersScope,
+    buttons: Vec<ActionButton>,
+    unlabelled: Vec<CommandWord>,
+}
+
+impl ActionBar {
+    /// Ask `source` what may be done in `scope` and make the buttons, in the order of `words`.
+    ///
+    /// # Errors
+    /// The refusal of the source (the bar then draws nothing).
+    #[allow(clippy::result_large_err)] // the refusal is the contract's own error type, as in `Reply`
+    pub async fn read(
+        source: &dyn OffersSource,
+        scope: OffersScope,
+        words: &ActionWords,
+    ) -> Result<Self, Refusal> {
+        let offers = source.offers(&scope).await?;
+        Ok(Self::of(scope, &offers, words))
+    }
+
+    /// The buttons of an answer already read. A word without a row in `words` has no label and is not drawn (see
+    /// [`ActionBar::unlabelled`]); a word the kind does not carry is not in the answer.
+    #[must_use]
+    pub fn of(scope: OffersScope, offers: &Offers, words: &ActionWords) -> Self {
+        let mut buttons = Vec::new();
+        for known in words.all() {
+            let state = match (
+                offers.workflow_of(known.word()),
+                offers.reason_of(known.word()),
+            ) {
+                (Some(workflow), _) => ButtonState::Free(workflow.clone()),
+                (None, Some(reason)) => ButtonState::Locked(reason.clone()),
+                (None, None) => continue,
+            };
+            buttons.push(ActionButton::new(
+                known.word().clone(),
+                known.label(),
+                known.icon().clone(),
+                state,
+            ));
+        }
+        let unlabelled = offers
+            .offered()
+            .map(Offer::word)
+            .chain(offers.locked().map(Locked::word))
+            .filter(|word| words.find(word).is_none())
+            .cloned()
+            .collect();
+        Self {
+            scope,
+            buttons,
+            unlabelled,
+        }
+    }
+
+    /// The buttons to draw, in order; empty when nothing is offered.
+    #[must_use]
+    pub fn buttons(&self) -> &[ActionButton] {
+        &self.buttons
+    }
+
+    /// What the buttons are about.
+    #[must_use]
+    pub fn scope(&self) -> &OffersScope {
+        &self.scope
+    }
+
+    /// Offered or locked words that have no row in the words file: not drawn, listed so a host can say so.
+    #[must_use]
+    pub fn unlabelled(&self) -> &[CommandWord] {
+        &self.unlabelled
+    }
+
+    /// Press the button of `word`: a free one starts its workflow through `starter` and answers what came of it; a locked one, or a
+    /// word that is not drawn, does nothing (`None`, the starter is not called).
+    pub fn press(&self, word: &CommandWord, starter: &dyn ActionStarter) -> Option<Outcome> {
+        let button = self.buttons.iter().find(|button| button.word() == word)?;
+        match button.state() {
+            ButtonState::Free(workflow) => {
+                Some(starter.start(&Start::new(workflow.clone(), self.scope.clone())))
+            }
+            ButtonState::Locked(_) => None,
+        }
+    }
+}
