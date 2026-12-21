@@ -47,6 +47,8 @@ group = "system"
 place = "device"
 
 # The first day of the week; `auto` follows the region. The days are the list of the words crate, which applies them.
+# READER: `fs-forms-run` (fs-kernel-forms, `week_read.rs`) hangs the effective value on the locale of every window (`with_week_start`), so the
+# calendar grid and the date picker start the week there. Used by: fs-calendars, fs-tasks, every program with a date field.
 [[setting]]
 owner = "fs.shell"
 key = "fs.shell.week-start"

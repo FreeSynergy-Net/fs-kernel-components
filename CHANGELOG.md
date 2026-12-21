@@ -4,6 +4,8 @@ Version = tag.
 
 ## Unreleased
 
+- fs-settings (ST-3, comment only): the declaration of `fs.shell.week-start` names its reader (`fs-forms-run`, `week_read.rs`). Written with AI help (Claude Sonnet 5.5).
+
 ## 0.11.0
 
 - Working version, only lightly tested, may change.
