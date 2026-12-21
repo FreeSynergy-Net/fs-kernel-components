@@ -67,8 +67,8 @@ pub use detail::{DetailContent, DetailFrame, Fill};
 #[cfg(feature = "form")]
 pub use form::{
     COLUMN_CREATE, COLUMN_LIMIT, COLUMN_RENAME, FormDetail, FormEvents, FormSource, LANE, LIMIT,
-    NAME, REFUSED_CODES, View, WORD_KEYS, WORD_TEXTS, carried_channels, columns_of, columns_said,
-    word_id,
+    NAME, REFUSED_CODES, View, WIDGET, WORD_KEYS, WORD_TEXTS, carried_channels, columns_of,
+    columns_said, word_id,
 };
 pub use fs_components_fields::{FieldSlot, Limit, SlotReason, SlotState};
 pub use labels::{Labels, TEXTS};
@@ -82,6 +82,7 @@ pub use requests::{
 pub use source::{BoardEvents, BoardSource, NoEvents};
 pub use state::{Action, BoardState, Head, Notice};
 pub use styles::styles;
+mod lane_plan;
 pub use swimlanes::{Lane, LaneCard, LaneHead, LanePlan, lanes_of};
 pub use view::DETAIL_W;
 pub use wip::{WipMark, wip_mark};

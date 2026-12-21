@@ -59,3 +59,41 @@ fn a_widget_nobody_brings_has_no_package() {
 fn the_kit_is_green_for_the_linked_source() {
     assert_eq!(check_component_registry(&linked()), Vec::new());
 }
+
+#[test]
+fn kanban_and_detail_page_ship_their_sheets_and_the_board_its_words() {
+    use fs_components_core::components::PackageAssets;
+    let registry = standard();
+    let kanban = WidgetName::parse(fs_components_kanban::WIDGET).expect("a name");
+    let detail = WidgetName::parse("DetailPage").expect("a name");
+    let package = registry.package_of(&kanban).expect("kanban");
+    assert!(
+        package
+            .sheet()
+            .expect("a sheet")
+            .css()
+            .contains(".fs-board-root")
+    );
+    let keys: Vec<&str> = package.words().iter().map(|k| k.as_str()).collect();
+    assert_eq!(keys, fs_components_kanban::WORD_KEYS);
+    assert!(
+        registry
+            .package_of(&detail)
+            .expect("detail")
+            .sheet()
+            .is_some()
+    );
+    let table = WidgetName::parse("Table").expect("a name");
+    assert!(
+        registry
+            .package_of(&table)
+            .expect("table")
+            .sheet()
+            .is_none()
+    );
+    assert_eq!(registry.sheets_of(&[kanban, detail, table]).len(), 2);
+    assert_eq!(
+        registry.word_keys().len(),
+        fs_components_kanban::WORD_KEYS.len()
+    );
+}
