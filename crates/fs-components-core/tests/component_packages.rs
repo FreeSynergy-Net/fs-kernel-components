@@ -5,8 +5,8 @@ use std::sync::Arc;
 
 use blinc_layout::div::{Div, div};
 use fs_components_core::components::{
-    Component, ComponentPackage, ComponentRegistry, LinkedComponents, PackageSource, WidgetName,
-    check_component_registry,
+    Component, ComponentPackage, ComponentRegistry, LinkedComponents, PackageAssets, PackageSource,
+    StyleSheet, WidgetName, WordKey, check_component_registry,
 };
 use fs_components_core::form_read::FormInput;
 use fs_components_core::form_view::{BlincFormView, BlincMounted, DrawCtx, FormView, Mounted};
@@ -78,4 +78,66 @@ fn the_kit_is_green_for_the_linked_source() {
         check_component_registry(&linked(&["Table", "Kanban"])),
         Vec::new()
     );
+}
+
+/// A package that ships a sheet and words (the default ones ship none).
+struct Rich(&'static str, StyleSheet, Vec<WordKey>);
+
+impl Component for Rich {
+    fn widget(&self) -> WidgetName {
+        WidgetName::parse(self.0).expect("a widget name")
+    }
+}
+
+impl ComponentPackage for Rich {
+    fn view(&self) -> Box<dyn BlincFormView> {
+        Box::new(View(self.0))
+    }
+    fn sheet(&self) -> Option<&StyleSheet> {
+        Some(&self.1)
+    }
+    fn words(&self) -> &[WordKey] {
+        &self.2
+    }
+}
+
+#[test]
+fn a_package_ships_no_sheet_and_no_words_by_default() {
+    let p = Package("Table");
+    assert!(p.sheet().is_none());
+    assert!(p.words().is_empty());
+}
+
+#[test]
+fn the_registry_hands_out_each_sheet_once_and_the_words_of_every_package() {
+    let rich = |w: &'static str, css: &str, keys: &[&str]| {
+        Arc::new(Rich(
+            w,
+            StyleSheet::new(css),
+            keys.iter().map(|k| WordKey::new(*k)).collect(),
+        )) as Arc<dyn ComponentPackage>
+    };
+    let source = LinkedComponents::new(vec![
+        rich("Alpha", ".a {}", &["a.one", "shared.key"]),
+        rich("Beta", ".b {}", &["shared.key"]),
+        rich("Gamma", ".a {}", &[]),
+        Arc::new(Package("Plain")) as Arc<dyn ComponentPackage>,
+    ]);
+    let registry = ComponentRegistry::from_sources(&[&source as &PackageSource]).expect("fills");
+    let name = |n: &str| WidgetName::parse(n).expect("a name");
+    let sheets = registry.sheets_of(&[
+        name("Beta"),
+        name("Alpha"),
+        name("Gamma"),
+        name("Plain"),
+        name("Nope"),
+    ]);
+    let css: Vec<&str> = sheets.iter().map(|s| s.css()).collect();
+    assert_eq!(
+        css,
+        [".a {}", ".b {}"],
+        "each once, registry order, none for plain or unknown"
+    );
+    let keys: Vec<&str> = registry.word_keys().iter().map(|k| k.as_str()).collect();
+    assert_eq!(keys, ["a.one", "shared.key"]);
 }

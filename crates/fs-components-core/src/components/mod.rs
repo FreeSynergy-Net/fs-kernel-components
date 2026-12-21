@@ -6,11 +6,14 @@
 mod linked;
 mod package;
 mod registry;
+mod style_sheet;
 
+pub use fs_components_commands::TextKey as WordKey;
 pub use fs_kernel_components::{
     Component, ComponentFault, ComponentRefused, ComponentSource, WidgetName,
     check_component_registry,
 };
 pub use linked::LinkedComponents;
 pub use package::ComponentPackage;
-pub use registry::{ComponentRegistry, PackageSource};
+pub use registry::{ComponentRegistry, PackageAssets, PackageSource};
+pub use style_sheet::StyleSheet;

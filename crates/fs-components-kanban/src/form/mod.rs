@@ -20,5 +20,5 @@ pub use detail::FormDetail;
 pub use events::{COLUMN_CREATE, COLUMN_LIMIT, COLUMN_RENAME, FormEvents, LANE, LIMIT, NAME};
 pub use read::{columns_of, columns_said};
 pub use source::FormSource;
-pub use view::View;
+pub use view::{View, WIDGET};
 pub use words::{KEYS as WORD_KEYS, REFUSED_CODES, TEXTS as WORD_TEXTS, id_of as word_id};
