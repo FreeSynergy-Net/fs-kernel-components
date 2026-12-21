@@ -105,7 +105,7 @@ impl ComponentPackage for Rich {
 fn a_package_ships_no_sheet_and_no_words_by_default() {
     let p = Package("Table");
     assert!(p.sheet().is_none());
-    assert!(p.words().is_empty());
+    assert_eq!(p.words(), []);
 }
 
 #[test]
