@@ -12,7 +12,9 @@ use blinc_layout::div::{Div, div};
 use blinc_layout::prelude::ElementBuilder;
 use blinc_layout::text;
 use fs_components_widgets::list_view::fit_cell;
+use fs_components_widgets::{Tone, icon_named_stroked};
 
+use crate::message_copy::{COPY_ICON, COPY_ID, COPY_SYMBOL, COPY_ZONE, in_copy_zone};
 use crate::shell::{Shell, Status};
 use crate::status_panel::STATUS_ID;
 use crate::styles::{BAR_HEIGHT, NAV_WIDTH, STATUS_HEIGHT};
@@ -132,20 +134,33 @@ pub(crate) fn main_area(
 /// What a press on a cut status line does: the left and the top of the line.
 pub(crate) type OnStatus = Arc<dyn Fn(f32, f32) + Send + Sync>;
 
+/// What a press on the copy zone of the status line does.
+pub(crate) type OnCopy = Arc<dyn Fn() + Send + Sync>;
+
 /// The status line; empty but present when there is nothing to say. The kind of message sits on an
 /// inner element: a live area's own node keeps the classes of its first drawing (`DESIGN.md`). A text
 /// that does not fit ends in an ellipsis, and a press or Enter shows it whole. The press handler is always
 /// there: a child without one could keep the handler of the one it replaces (`DESIGN.md`).
-pub(crate) fn status_line(status: Option<&Status>, width: f32, on_status: &OnStatus) -> Div {
-    let room = (width - STATUS_PADDING).max(0.0);
+///
+/// A message that may be copied has a copy zone at the right end (a press there copies the WHOLE text, also what the line cuts);
+/// `acts` are what a press on the line, a press on the zone, and the name of the zone (its tooltip) are.
+pub(crate) fn status_line(
+    status: Option<&Status>,
+    width: f32,
+    (on_status, on_copy, copy_label): (&OnStatus, &OnCopy, &str),
+) -> Div {
     let (message, problem) = match status {
-        Some(Status::Info(message)) => (message.as_str(), false),
         Some(Status::Problem(message)) => (message.as_str(), true),
+        Some(status) => (status.text(), false),
         None => ("", false),
     };
+    let copyable = status.is_some_and(Status::copyable);
+    let zone = if copyable { COPY_ZONE } else { 0.0 };
+    let room = (width - STATUS_PADDING - zone).max(0.0);
     let fitted = fit_cell(message, room);
     let cut = fitted != message;
     let on_status = Arc::clone(on_status);
+    let on_copy = Arc::clone(on_copy);
     let mut inner = div()
         .id(STATUS_ID)
         .class("fs-app-status")
@@ -155,7 +170,9 @@ pub(crate) fn status_line(status: Option<&Status>, width: f32, on_status: &OnSta
         .h_full()
         .w_full()
         .on_click(move |ctx| {
-            if cut {
+            if copyable && in_copy_zone(ctx.local_x, ctx.bounds_width) {
+                on_copy();
+            } else if cut {
                 on_status(ctx.bounds_x, ctx.bounds_y);
             }
         });
@@ -168,11 +185,29 @@ pub(crate) fn status_line(status: Option<&Status>, width: f32, on_status: &OnSta
     if !fitted.is_empty() {
         inner = inner.child(text(fitted).no_wrap().no_cursor());
     }
+    if copyable {
+        inner = inner.child(copy_zone(copy_label));
+    }
     div()
         .class("fs-app-status-line")
         .w(width)
         .h(STATUS_HEIGHT)
         .child(inner)
+}
+
+/// The symbol at the right end of a copyable message. The press itself is read by the line (a child's click would also reach the line's).
+fn copy_zone(label: &str) -> Div {
+    div()
+        .id(COPY_ID)
+        .class("fs-app-status-copy")
+        .attr("title", label)
+        .attr("aria-label", label)
+        .child(icon_named_stroked(
+            COPY_ICON,
+            COPY_SYMBOL,
+            Tone::Normal,
+            None,
+        ))
 }
 
 fn body_height(height: f32, chrome: Chrome) -> f32 {

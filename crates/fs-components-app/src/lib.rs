@@ -29,6 +29,7 @@ mod menu_overlay;
 mod menu_view;
 #[cfg(test)]
 mod menu_view_tests;
+mod message_copy;
 mod new_file;
 mod overlays;
 #[cfg(feature = "play")]
@@ -81,7 +82,7 @@ pub use styles::{MIN_WINDOW, min_surface};
 pub use surface::{Screen, Surface};
 pub use system_clipboard::SystemClipboard;
 pub use texts::TEXTS;
-pub use widget::{AppWidget, BeforeBuild};
+pub use widget::{AppWidget, BeforeBuild, SharedClipboard};
 #[allow(deprecated)]
 pub use window::{
     WindowOptions, enable_motion_promotion, follow_look, follow_settings, launch, open_more,

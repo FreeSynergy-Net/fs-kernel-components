@@ -14,6 +14,7 @@ shell-redo = Wiederholen
 shell-open-row = Zeile öffnen
 shell-cut = Ausschneiden
 shell-copy = Kopieren
+shell-copy-refused = Es konnte nichts kopiert werden.
 shell-paste = Einfügen
 shell-select-all = Alles auswählen
 shell-language = Sprache

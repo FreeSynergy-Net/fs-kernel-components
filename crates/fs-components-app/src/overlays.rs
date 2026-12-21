@@ -59,6 +59,8 @@ pub struct BlincOverlays {
     focus: Arc<dyn Fn(&str) + Send + Sync>,
     env: Option<Env>,
     undo: Option<Arc<dyn Fn() + Send + Sync>>,
+    /// Where the copy of a warning or an error toast goes; `None`: no copy line is offered.
+    clipboard: Option<crate::SharedClipboard>,
     toasts: Toasts,
     toast_raw: Arc<Mutex<Option<u64>>>,
     style: Option<Arc<dyn Fn() -> OverlayStyle + Send + Sync>>,
@@ -80,6 +82,7 @@ impl BlincOverlays {
             focus: Arc::new(focus),
             env: None,
             undo: None,
+            clipboard: None,
             toasts: Toasts::new(&ToastLabels::default()),
             toast_raw: Arc::default(),
             style: None,
@@ -112,6 +115,14 @@ impl BlincOverlays {
     #[must_use]
     pub fn with_undo(mut self, undo: Arc<dyn Fn() + Send + Sync>) -> Self {
         self.undo = Some(undo);
+        self
+    }
+
+    /// Where the line "Copy" of a warning or an error toast puts its text (the whole message, plain, as it is shown). Without it no
+    /// such line is offered. Give it ONLY to a window a person works in.
+    #[must_use]
+    pub fn with_clipboard(mut self, clipboard: crate::SharedClipboard) -> Self {
+        self.clipboard = Some(clipboard);
         self
     }
 
@@ -242,13 +253,23 @@ impl BlincOverlays {
         self.toasts.count()
     }
 
-    fn show_toast(&self, severity: Severity, text: &str, undo: bool) {
+    fn show_toast(&self, severity: Severity, text: &str, undo: bool) -> u64 {
         let mut toast = Toast::new(severity, text).lasts(TOAST_MS);
         if let (true, Some(run)) = (undo, self.undo.clone()) {
             let key = "toast.undo";
             toast = toast.action(&said_or((self.say)(key), key, "Undo"), move || run());
+        } else if let (true, Some(clipboard)) = (
+            matches!(severity, Severity::Warn | Severity::Error),
+            self.clipboard.clone(),
+        ) {
+            // A message a person may want to keep (to report it, to search for it): one line puts the whole text on the clipboard.
+            let key = "common.copy";
+            let words = text.to_owned();
+            toast = toast.action(&said_or((self.say)(key), key, "Copy"), move || {
+                let _ = clipboard.put(&fs_components_commands::Clip::plain(words.as_str()));
+            });
         }
-        self.toasts.push(toast);
+        let id = self.toasts.push(toast);
         let mut raw = self
             .toast_raw
             .lock()
@@ -268,6 +289,7 @@ impl BlincOverlays {
                     .raw(),
             );
         }
+        id
     }
 }
 

@@ -21,6 +21,25 @@ pub enum Status {
     Info(String),
     /// Something failed; drawn so that it stands out, and it stays until replaced or cleared.
     Problem(String),
+    /// Like [`Status::Info`], but the words are not for the clipboard (they name something private): the copy
+    /// affordance is never offered for it.
+    Private(String),
+}
+
+impl Status {
+    /// The words, whatever the kind.
+    #[must_use]
+    pub fn text(&self) -> &str {
+        match self {
+            Self::Info(message) | Self::Problem(message) | Self::Private(message) => message,
+        }
+    }
+
+    /// Whether the copy affordance is offered for these words.
+    #[must_use]
+    pub fn copyable(&self) -> bool {
+        !matches!(self, Self::Private(_)) && !self.text().is_empty()
+    }
 }
 
 /// Title, screens, the selected screen, the status line and the menus.

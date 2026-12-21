@@ -66,7 +66,7 @@ Contract version: **0.19.0**
 | `slider` | open-ui `slider` | `root`, `track`, `rail`, `fill`, `thumb`, `keys`, `value` | `hover`, `focus`, `active` | none | One value on a scale, set with the keys or the pointer; the thumb is the slider (value, minimum, maximum, words). |
 | `split` | own name | `root`, `pane`, `divider` | `default`, `focus` | none | A frame that divides its area into two or more panes along one axis (row or column); the frame sets the sizes. |
 | `splitter` | own name | `root`, `pane`, `bar` | `hover`, `focus`, `active` | `horizontal` | A movable divider between two panes (window splitter): a focusable separator with the size of the first pane. |
-| `status` | aria `status` | `root`, `line`, `more`, `panel`, `text`, `problem` | `busy`, `open`, `invalid` | none | The status line of a window with its more-panel: what the program does now and what went wrong. |
+| `status` | aria `status` | `root`, `line`, `more`, `panel`, `text`, `problem`, `copy`, `panel-copy` | `busy`, `open`, `invalid` | none | The status line of a window with its more-panel: what the program does now and what went wrong. |
 | `switch` | aria `switch` | `root`, `track`, `thumb`, `label` | `default`, `checked`, `mixed`, `hover`, `focus`, `disabled` | none | An on/off setting that takes effect at once; also undetermined (some on, some off) and disabled. |
 | `tab` | aria `tab` | `root`, `label`, `close` | `selected`, `hover`, `focus`, `current`, `disabled` | none | One tab of a tab list (a file tab, a view switch, a filter chip that switches). |
 | `table` | aria `table` | `root`, `caption`, `head`, `row`, `cell`, `rowhead` | `hover`, `selected` | none | Static rows and columns for reading (a table in a text, a table of packages). |

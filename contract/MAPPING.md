@@ -4,7 +4,7 @@ Generated from `contract/mapping/*.toml` by `contract/render`. Do not edit. Stat
 
 | Origin | mapped | provisional | remove |
 |---|---|---|---|
-| here | 630 | 374 | 65 |
+| here | 632 | 374 | 65 |
 | coming | 0 | 0 | 0 |
 | external | 0 | 45 | 45 |
 
@@ -835,9 +835,11 @@ Test-only names (outside the contract): 58. Exceptions: 31.
 | `fs-splitter-pane` | `splitter.pane` | general | mapped |
 | `fs-splitter` | `splitter.root` | general | mapped |
 | `fs-splitter-horizontal` | `splitter/horizontal` | general | mapped |
+| `fs-app-status-copy` | `status.copy` | general | mapped |
 | `fs-app-status-line` | `status.line` | general | mapped |
 | `fs-app-status-more` | `status.more` | general | mapped |
 | `fs-app-status-panel` | `status.panel` | general | mapped |
+| `fs-app-status-panel-copy` | `status.panel-copy` | general | mapped |
 | `fs-app-status-problem` | `status.problem` | general | mapped |
 | `craft-footer` | `status.root` | general | remove |
 | `fs-app-status` | `status.root` | general | mapped |

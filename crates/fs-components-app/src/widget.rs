@@ -15,6 +15,7 @@ use blinc_core::{BlincContextState, Signal};
 use blinc_layout::div::Div;
 use blinc_layout::prelude::NoState;
 use blinc_layout::stateful::stateful;
+
 use fs_components_render::{Canvas, draw_to_png};
 
 use crate::Element;
@@ -26,9 +27,11 @@ use crate::shell::{Shell, Status};
 use crate::status_panel;
 use crate::styles::STYLES;
 use crate::surface::{Screen, Surface};
+use crate::system_clipboard::SystemClipboard;
 use crate::view::{
-    Chrome, OnSelect, OnStatus, frame, has_nav, main_area, nav, status_line, title_bar,
+    Chrome, OnCopy, OnSelect, OnStatus, frame, has_nav, main_area, nav, status_line, title_bar,
 };
+use fs_components_commands::Clipboard;
 
 static NEXT_ID: AtomicU64 = AtomicU64::new(1);
 
@@ -45,7 +48,12 @@ pub struct AppWidget {
     pub(crate) context: crate::context_menu::ContextSlot,
     /// Asked at the start of every build (see [`AppWidget::set_before_build`]); shared by the clones.
     before_build: Arc<Mutex<Option<BeforeBuild>>>,
+    /// Where the copy of a message goes (see [`AppWidget::set_clipboard`]); shared by the clones.
+    pub(crate) clipboard: Arc<Mutex<SharedClipboard>>,
 }
+
+/// The clipboard a window's messages are copied to.
+pub type SharedClipboard = Arc<dyn Clipboard + Send + Sync>;
 
 /// What a host wants to do before the shell is built again.
 pub type BeforeBuild = Arc<dyn Fn(&AppWidget) + Send + Sync>;
@@ -63,6 +71,7 @@ impl AppWidget {
             standard: crate::standard::Slot::default(),
             context: crate::context_menu::ContextSlot::default(),
             before_build: Arc::default(),
+            clipboard: Arc::new(Mutex::new(Arc::new(SystemClipboard))),
         })
     }
 
@@ -169,12 +178,14 @@ impl AppWidget {
         }
         let status = (chrome.status > 0.0).then(|| {
             let shell = Arc::clone(&self.shell);
-            let on_status = status_panel::on_status(&self.shell, width);
+            let on_copy = self.on_copy();
+            let label = self.copy_label();
+            let on_status = status_panel::on_status(&self.shell, width, &on_copy, &label);
             stateful::<NoState>()
                 .deps([status_signal(self.id).id()])
                 .on_state(move |_| {
                     let message = locked(&shell).status().cloned();
-                    status_line(message.as_ref(), width, &on_status)
+                    status_line(message.as_ref(), width, (&on_status, &on_copy, &label))
                 })
         });
         let main = main_area(surface.as_ref(), with_nav, (width, height), chrome);
@@ -196,12 +207,13 @@ impl AppWidget {
         let on_select: OnSelect = Arc::new(|_| {});
         let on_trigger: OnTrigger = Arc::new(|_, _, _| {});
         let on_status: OnStatus = Arc::new(|_, _| {});
+        let on_copy: OnCopy = Arc::new(|| {});
         let build = |w: f32, h: f32| {
             let (bar, side, surface, with_nav, chrome) = self.parts(&on_select, &on_trigger, w);
             let main = main_area(surface.as_ref(), with_nav, (w, h), chrome);
             let message = self.with_shell(|shell| shell.status().cloned());
-            let status =
-                (chrome.status > 0.0).then(|| status_line(message.as_ref(), w, &on_status));
+            let status = (chrome.status > 0.0)
+                .then(|| status_line(message.as_ref(), w, (&on_status, &on_copy, "")));
             frame(bar, side, main, status, (w, h), chrome)
         };
         draw_to_png(&canvas, build, || {}, path).map_err(AppError::Picture)

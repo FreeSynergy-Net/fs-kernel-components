@@ -274,7 +274,7 @@ ref = "status"
 scope = "general"
 summary = "The status line of a window with its more-panel: what the program does now and what went wrong."
 summary_de = "Die Statuszeile eines Fensters mit Detail-Panel: was das Programm gerade tut und was schiefging."
-parts = ["root", "line", "more", "panel", "text", "problem"]
+parts = ["root", "line", "more", "panel", "text", "problem", "copy", "panel-copy"]
 states = ["busy", "open", "invalid"]
 
 [block.alert]

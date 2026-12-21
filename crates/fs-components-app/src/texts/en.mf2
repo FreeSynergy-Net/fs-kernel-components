@@ -14,6 +14,7 @@ shell-redo = Redo
 shell-open-row = Open the row
 shell-cut = Cut
 shell-copy = Copy
+shell-copy-refused = Nothing could be copied.
 shell-paste = Paste
 shell-select-all = Select all
 shell-language = Language

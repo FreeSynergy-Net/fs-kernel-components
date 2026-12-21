@@ -59,3 +59,56 @@ fn ask_without_dialogs_is_said_and_answered_not_silent() {
         "the asker is answered"
     );
 }
+
+/// A clipboard that keeps what was put, so no test touches the real one.
+#[derive(Default)]
+struct Kept(Mutex<Vec<String>>);
+
+impl fs_components_commands::Clipboard for Kept {
+    fn put(
+        &self,
+        clip: &fs_components_commands::Clip,
+    ) -> Result<(), fs_components_commands::ClipRefused> {
+        self.0.lock().unwrap().push(clip.text()?.to_owned());
+        Ok(())
+    }
+    fn take(&self) -> Result<fs_components_commands::Clip, fs_components_commands::ClipRefused> {
+        Err(fs_components_commands::ClipRefused::Empty)
+    }
+}
+
+/// A shared clipboard that several clones of a test can read.
+struct Shared(Arc<Kept>);
+
+impl fs_components_commands::Clipboard for Shared {
+    fn put(
+        &self,
+        clip: &fs_components_commands::Clip,
+    ) -> Result<(), fs_components_commands::ClipRefused> {
+        self.0.put(clip)
+    }
+    fn take(&self) -> Result<fs_components_commands::Clip, fs_components_commands::ClipRefused> {
+        self.0.take()
+    }
+}
+
+#[test]
+fn the_copy_line_of_an_error_toast_puts_exactly_its_text_on_the_clipboard() {
+    let kept = Arc::new(Kept::default());
+    let o = overlays().with_clipboard(Arc::new(Shared(Arc::clone(&kept))));
+    let id = o.show_toast(Severity::Error, "Import failed: line 3", false);
+    assert!(o.toasts.run_action(id), "the toast has a line");
+    assert_eq!(*kept.0.lock().unwrap(), ["Import failed: line 3"]);
+}
+
+#[test]
+fn a_toast_that_is_neither_warning_nor_error_and_a_window_without_clipboard_offer_no_copy_line() {
+    let kept = Arc::new(Kept::default());
+    let o = overlays().with_clipboard(Arc::new(Shared(Arc::clone(&kept))));
+    let id = o.show_toast(Severity::Ok, "Saved", false);
+    assert!(!o.toasts.run_action(id));
+    let bare = overlays();
+    let id = bare.show_toast(Severity::Error, "Failed", false);
+    assert!(!bare.toasts.run_action(id), "no clipboard, no line");
+    assert!(kept.0.lock().unwrap().is_empty());
+}
