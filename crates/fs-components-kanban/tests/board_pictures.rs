@@ -51,7 +51,7 @@ fn scheme() -> &'static str {
 fn shoot(bench: &BoardBench, name: &str) {
     let _g = serial();
     let dir = std::env::var_os("FS_COMP_SHOTS").map_or_else(
-        || std::env::temp_dir().join(format!("fs-board-{}", std::process::id())),
+        || std::path::PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join(format!("fs-board-{}", std::process::id())),
         PathBuf::from,
     );
     std::fs::create_dir_all(&dir).unwrap();
@@ -105,7 +105,7 @@ fn picture_carried_and_blocked() {
     );
     let bench = bench(&b);
     board_common::hold(&bench, "a", "B-col-done", board_common::Spot::End);
-    shoot(&bench, "ziehen-gesperrt");
+    shoot(&bench, "drag-locked");
 }
 
 #[test]
@@ -113,7 +113,7 @@ fn picture_carried_in_the_middle() {
     let b = sample();
     let bench = bench(&b);
     board_common::hold(&bench, "a", "B-col-doing", board_common::Spot::Top);
-    shoot(&bench, "ziehen-mitte");
+    shoot(&bench, "drag-middle");
 }
 
 #[test]
@@ -123,7 +123,7 @@ fn picture_keyboard_holds() {
     bench.press_key(&fs_components_widgets::keys::KeyEvent::new(
         fs_components_widgets::keys::Key::Space,
     ));
-    shoot(&bench, "tastatur-greifen");
+    shoot(&bench, "keyboard-grab");
 }
 
 #[test]
@@ -131,7 +131,7 @@ fn picture_quick_entry_open() {
     let b = sample();
     let bench = bench(&b);
     bench.open_quick("todo");
-    shoot(&bench, "schnelleingabe-offen");
+    shoot(&bench, "quick-entry-open");
 }
 
 #[test]
@@ -139,7 +139,7 @@ fn picture_detail_frame() {
     let b = sample();
     let bench = bench(&b);
     bench.open("b");
-    shoot(&bench, "details-seitenfeld");
+    shoot(&bench, "details-side-panel");
 }
 
 #[test]
@@ -147,7 +147,7 @@ fn picture_notice_with_undo() {
     let b = sample();
     let bench = bench(&b);
     bench.run("board.to:done", "a");
-    shoot(&bench, "rueckgaengig-meldung");
+    shoot(&bench, "undo-notice");
 }
 
 #[test]
@@ -155,7 +155,7 @@ fn picture_question() {
     let b = sample().asking_about("a");
     let bench = bench(&b);
     bench.run("board.to:done", "a");
-    shoot(&bench, "frage-claim");
+    shoot(&bench, "claim-question");
 }
 
 #[test]
