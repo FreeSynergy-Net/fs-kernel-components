@@ -2014,6 +2014,7 @@ dependencies = [
  "fs-types",
  "image",
  "wgpu",
+ "zeroize",
 ]
 
 [[package]]

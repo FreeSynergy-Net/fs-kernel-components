@@ -57,8 +57,8 @@ pub use table_edit::{
 pub use variant::Variant;
 pub use view::{
     Candidate, ChoiceInput, FieldInput, Follow, KeysAsText, KeywordsInput, LINK_CONTRAST, Look,
-    ReferenceInput, ReferenceSource, SEGMENTS_UP_TO, Say, area_styles, cell, compact, compact_text,
-    compact_width, compact_with, display, display_with, field_styles, input_type, link_ink,
-    text_width,
+    OnTyped, ReferenceInput, ReferenceSource, SEGMENTS_UP_TO, Say, SecretInput, area_styles, cell,
+    compact, compact_text, compact_width, compact_with, display, display_with, field_styles,
+    input_type, link_ink, text_width,
 };
 pub use words::FieldWords;

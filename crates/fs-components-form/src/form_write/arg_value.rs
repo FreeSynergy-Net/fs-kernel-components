@@ -19,6 +19,8 @@ pub enum WriteValue {
     Flag(bool),
     /// A point in time, as the form writes it (RFC 3339).
     Time(String),
+    /// A secret that is in the vault: only its id travels (the field kind `Secret`), never the text.
+    Secret(fs_types::SecretId),
     /// No value any more (see the type): the field is cleared, whatever its kind.
     Clear,
 }

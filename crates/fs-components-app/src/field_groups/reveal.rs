@@ -84,7 +84,11 @@ impl ValueInput {
         match &self.body {
             Body::Field(f) => f.focus(),
             Body::Plain(line) => line.focus(),
-            Body::Choice(_) | Body::Swatch(_) | Body::Person(_) | Body::When(_) => {}
+            Body::Choice(_)
+            | Body::Swatch(_)
+            | Body::Person(_)
+            | Body::When(_)
+            | Body::Secret(_) => {}
         }
     }
 }

@@ -75,3 +75,4 @@ hint.dateTime.date = Date YYYY-MM-DD
 hint.dateTime.time = Time HH:MM
 hint.email.line = name@example.org
 hint.phone.line = +49 30 1234567
+secret.no-copy = A secret is never copied.

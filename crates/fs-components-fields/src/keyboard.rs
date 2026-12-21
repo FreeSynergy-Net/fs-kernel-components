@@ -18,6 +18,8 @@ pub enum KeyboardKind {
     Url,
     /// Digits (HTML `inputmode="numeric"`).
     Numeric,
+    /// A secret (HTML `type="password"`, `autocomplete="off"`): masked, no spellcheck, no autofill, no learning of the typed words.
+    Password,
 }
 
 impl KeyboardKind {
@@ -29,6 +31,7 @@ impl KeyboardKind {
             Self::Tel => "tel",
             Self::Url => "url",
             Self::Numeric => "numeric",
+            Self::Password => "password",
         }
     }
 }

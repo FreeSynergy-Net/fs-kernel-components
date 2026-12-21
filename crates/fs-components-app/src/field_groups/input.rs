@@ -13,6 +13,7 @@ use fs_components_fields::{ChoiceInput, FieldInput, Kind, Look, Say, Steps};
 use fs_components_form::ask::{AskField, AskKind};
 use fs_components_form::choice_source::ChoiceSource;
 use fs_components_form::form_write::WriteValue;
+use fs_components_form::secret::SecretSink;
 use fs_components_primitives::{FieldSize, SearchField};
 use fs_components_when::WhenFace;
 use fs_components_widgets::disabled::Labels;
@@ -20,8 +21,10 @@ use fs_components_widgets::live::Live;
 use fs_components_widgets::person_picker::CandidateSource;
 use fs_components_words::DateNames;
 
-use super::input_parts::{choice, palette_of, quiet};
+pub(super) use super::input_parts::text_of;
+use super::input_parts::{choice, count, palette_of, quiet};
 use super::person::PersonInput;
+use super::secret::SecretBody;
 use super::sourced::Changed;
 use super::timed;
 use super::words::Words;
@@ -39,6 +42,8 @@ pub(crate) struct Ctx {
     pub people: Option<Arc<dyn CandidateSource>>,
     /// Where the options of a field with a source come from.
     pub choices: Arc<dyn ChoiceSource>,
+    /// Where the text of a secret field goes.
+    pub secrets: Arc<dyn SecretSink>,
     /// Told when the reader changed a value (the options that depend on it are asked again).
     pub changed: Changed,
     /// The dialog's area; an input that changes what is drawn (the person choice) draws it again.
@@ -67,6 +72,8 @@ pub(super) enum Body {
     Person(Box<PersonInput>),
     /// A kind of time: the block `when-input`.
     When(Arc<dyn WhenFace>),
+    /// A secret: the text never leaves the entry except to the sink.
+    Secret(SecretBody),
 }
 
 /// The input of one value.
@@ -79,27 +86,9 @@ pub(super) struct ValueInput {
     id: String,
 }
 
-/// The length of `text` in characters, as a number (the bounds of a text are lengths).
-#[allow(clippy::cast_precision_loss)] // a text is far shorter than 2^52 characters
-fn count(text: &str) -> f64 {
-    text.chars().count() as f64
-}
-
 /// The declared range of a field (bounds and step).
 pub(super) fn steps_of(field: &AskField) -> Steps {
     Steps::new(field.min, field.max, field.step)
-}
-
-/// The text of a value as an input takes it.
-pub(super) fn text_of(value: &WriteValue) -> String {
-    match value {
-        WriteValue::Text(t) | WriteValue::Time(t) => t.clone(),
-        WriteValue::Flag(f) => f.to_string(),
-        WriteValue::Number(n) if n.fract() == 0.0 && n.abs() < 1e15 => format!("{n:.0}"),
-        WriteValue::Number(n) => n.to_string(),
-        // `Clear` (and any value a later version adds) shows as an empty input
-        _ => String::new(),
-    }
 }
 
 impl ValueInput {
@@ -167,6 +156,13 @@ impl ValueInput {
             AskKind::Address => field(Kind::Address, Parse::Text),
             AskKind::Link => field(Kind::Link, Parse::Text),
             AskKind::Keywords => field(Kind::Keywords, Parse::Text),
+            AskKind::Secret => (
+                Body::Secret(SecretBody::new(id, ctx, {
+                    let hook = Arc::clone(&hook);
+                    Arc::new(move || hook(""))
+                })),
+                Parse::Text,
+            ),
             AskKind::Color { palette } => (
                 Body::Swatch(swatch_grid(&palette_of(palette, &ctx.words), &text).id(id)),
                 Parse::Text,
@@ -220,6 +216,8 @@ impl ValueInput {
             Body::Plain(p) => p.text(),
             Body::Person(p) => p.text(),
             Body::When(w) => w.text(),
+            // never the text: the entry gives it only to the sink
+            Body::Secret(_) => String::new(),
         }
     }
 
@@ -234,6 +232,9 @@ impl ValueInput {
 
     /// Nothing is given. A flag is always answered (off is an answer).
     pub fn is_blank(&self) -> bool {
+        if let Body::Secret(s) = &self.body {
+            return s.is_blank();
+        }
         !matches!(self.parse, Parse::Flag) && self.text().trim().is_empty()
     }
 
@@ -266,6 +267,9 @@ impl ValueInput {
 
     /// The value for the argument; `None` when blank or not readable.
     pub fn value(&self) -> Option<WriteValue> {
+        if let Body::Secret(s) = &self.body {
+            return s.value();
+        }
         if self.is_blank() {
             return None;
         }
@@ -288,6 +292,7 @@ impl ValueInput {
             Body::Plain(p) => div().id(&self.id).w_full().child(p.build()),
             Body::Person(p) => div().w_full().child(p.build()),
             Body::When(w) => div().w_full().child(w.build()),
+            Body::Secret(s) => div().w_full().child(s.entry.build()),
         }
     }
 }
