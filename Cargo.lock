@@ -2206,6 +2206,7 @@ dependencies = [
  "fontdb",
  "fs-components-styles",
  "fs-settings",
+ "fs-types",
  "image",
  "log",
  "toml",

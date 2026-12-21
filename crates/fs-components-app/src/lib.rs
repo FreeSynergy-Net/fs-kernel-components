@@ -83,4 +83,6 @@ pub use system_clipboard::SystemClipboard;
 pub use texts::TEXTS;
 pub use widget::AppWidget;
 #[allow(deprecated)]
-pub use window::{WindowOptions, enable_motion_promotion, follow_look, launch, open_more};
+pub use window::{
+    WindowOptions, enable_motion_promotion, follow_look, follow_settings, launch, open_more,
+};

@@ -11,11 +11,14 @@
 
 mod diag;
 mod error;
+mod follow_all;
 mod font;
 mod font_follows;
+mod language_follows;
 mod mono;
 mod offscreen;
 mod scale;
+mod session_surroundings;
 mod setup;
 mod style_follows;
 mod style_theme;
@@ -25,13 +28,16 @@ pub use diag::{
     report_gpu_log, report_uncaptured_errors, stage as gpu_stage, uncaptured_error_line,
 };
 pub use error::RenderError;
+pub use follow_all::follow_all;
 pub use font::{
     FontChoice, FontRules, InstalledFonts, STYLE_OWN, SystemFonts, current_font, use_font,
 };
 pub use font_follows::FontFollows;
+pub use language_follows::LanguageFollows;
 pub use mono::{MonoFace, installed_mono_face};
 pub use offscreen::{Canvas, draw_to_png, picture_scheme};
 pub use scale::{Percent, Scale, ScaleFollows, ScaleRules, current_scale, use_scale};
+pub use session_surroundings::SessionSurroundings;
 pub use setup::{bundle, ensure_context_state, host_theme_bundle, init_host_theme, register_fonts};
 pub use style_follows::StyleFollows;
 pub use style_theme::{
