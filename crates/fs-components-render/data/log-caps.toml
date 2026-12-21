@@ -1,0 +1,4 @@
+# The most a log target may say, whatever the host asks for (`src/diag.rs`): data, not code (CLAUDE.md 7a.10).
+# `blinc_layout` logs the whole typed value of a text entry at DEBUG on every character (text_input/handlers.rs); a secret entry
+# is typed there. The cap stays until upstream fixes it (card: UPSTREAM-blinc-text-input-masked-copy.md). Levels: error, warn, info.
+blinc_layout = "info"
