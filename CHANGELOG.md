@@ -5,8 +5,7 @@ Version = tag.
 ## Unreleased
 
 - fs-settings (ST-3, comment only): the declaration of `fs.shell.week-start` names its reader (`fs-forms-run`, `week_read.rs`). Written with AI help (Claude Sonnet 5.5).
-
-## 0.11.1
+- **kanban-look-1, `fs-components-kanban` and `fs-components-styles` (behaviour: the look of lanes and columns changes):** lanes and columns are drawn areas: a column has the ground `--board-column-bg`, a lane the ground `--board-lane-bg` (class `fs-board-lane-cell`), the head of a lane its own ground `--board-lane-head-bg` with padding, and all have the frame `--board-lane-frame`. The four tokens are new in `styles::control_tokens` (`TOKENS`, `NAMES` 4 -> 8), shares of the text colour over the surface, so they follow light and dark. New tests: `board_drag_opaque.rs` (the carried card shows nothing of what lies under it, drawn as a window draws), `board_look_tokens.rs`, a picture `lanes`. Written with AI help (Claude Sonnet 5.5, worker).
 
 - Working version, only lightly tested, may change.
 
