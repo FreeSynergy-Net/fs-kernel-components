@@ -77,6 +77,10 @@ impl BoardBench {
             .padding_y_px(PAD)
             .attr("role", "group")
             .child(cards);
+        if lane.is_some() {
+            // a lane has a ground of its own, apart from the plain column (theme tokens, `control_tokens`)
+            cell = cell.class("fs-board-lane-cell");
+        }
         if lane.is_none() {
             cell = cell.child(self.foot(state, key));
         } else if n == 0 {

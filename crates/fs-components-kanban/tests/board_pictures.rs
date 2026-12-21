@@ -157,3 +157,25 @@ fn picture_question() {
     bench.run("board.to:done", "a");
     shoot(&bench, "frage-claim");
 }
+
+#[test]
+fn picture_lanes() {
+    // lanes: a frame and a ground of their own, a separate head; a plain column has its ground too
+    let card = |k: &str, who: &[&str]| {
+        let mut c = fs_components_kanban::Card::new(k, &format!("Card {k}"));
+        c.assignees = who.iter().map(|w| (*w).to_owned()).collect();
+        c
+    };
+    let mut todo = fs_components_kanban::Column::new("todo", "To do");
+    todo.cards = vec![card("a", &["ada"]), card("b", &["ada", "carl"]), card("n", &[])];
+    let mut done = fs_components_kanban::Column::new("done", "Done");
+    done.cards = vec![card("c", &["carl"])];
+    let b = MemoryBoard::new(vec![todo, done]).with_lanes(fs_components_kanban::LanePlan::On {
+        grouping: "assignee".into(),
+        heads: vec![
+            fs_components_kanban::LaneHead::new("ada", "Ada Lovelace"),
+            fs_components_kanban::LaneHead::new("bob", "Bob Empty"),
+        ],
+    });
+    shoot(&bench(&b), "lanes");
+}

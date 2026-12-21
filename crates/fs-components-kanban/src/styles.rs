@@ -21,7 +21,8 @@ const LAYOUT: &str = r"
 .fs-board-head-menu { padding: var(--space-1) var(--space-2); border-radius: var(--radius-default); color: var(--text-secondary); font-size: 18px; }
 .fs-board-head-menu:hover { background: var(--accent-subtle); }
 .fs-board-card { padding: var(--space-3); }
-.fs-board-cell { border-width: 1px; border-color: var(--border); border-radius: var(--radius-default); background: var(--surface); }
+.fs-board-cell { border-width: 1px; border-color: var(--board-lane-frame); border-radius: var(--radius-default); background: var(--board-column-bg); }
+.fs-board-lane-cell { background: var(--board-lane-bg); }
 .fs-board-card-title { font-size: 15px; font-weight: 600; }
 .fs-board-card-line { margin-top: var(--space-1); }
 .fs-board-card-meta { color: var(--text-secondary); font-size: 13px; }
@@ -59,5 +60,5 @@ const OVERRIDES: &str = r"
 .fs-board-grid .fs-grid { border-width: 0px; border-radius: 0px; background: var(--background); }
 .fs-board-grid .fs-grid-cell { padding: 0px; border-width: 0px; }
 .fs-board-grid .fs-grid-head { background: var(--accent-subtle); }
-.fs-board-grid .fs-grid-rowhead { background: var(--surface); border-top-width: 1px; border-top-color: var(--border); }
+.fs-board-grid .fs-grid-rowhead { padding: var(--space-2) var(--space-3); border-width: 1px; border-color: var(--board-lane-frame); border-radius: var(--radius-default); background: var(--board-lane-head-bg); }
 ";
