@@ -74,7 +74,11 @@ fn kanban_and_detail_page_ship_their_sheets_and_the_board_its_words() {
             .css()
             .contains(".fs-board-root")
     );
-    let keys: Vec<&str> = package.words().iter().map(|k| k.as_str()).collect();
+    let keys: Vec<&str> = package
+        .words()
+        .iter()
+        .map(fs_components_core::components::WordKey::as_str)
+        .collect();
     assert_eq!(keys, fs_components_kanban::WORD_KEYS);
     assert!(
         registry
