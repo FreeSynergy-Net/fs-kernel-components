@@ -27,7 +27,7 @@ const LAYOUT: &str = r"
 .fs-board-card-meta { color: var(--text-secondary); font-size: 13px; }
 .fs-board-card-more { padding-left: var(--space-2); }
 .fs-board-card-cursor { border-width: 2px; border-color: var(--primary); }
-.fs-board-card-held { border-width: 2px; border-color: var(--primary); background: var(--accent-subtle); }
+.fs-board-card-held { border-width: 2px; border-color: var(--primary); background: var(--card-held-bg); }
 .fs-board-lanes-missing { flex-shrink: 0; padding: var(--space-2) var(--space-5); color: var(--text-secondary); font-size: 14px; background: var(--warning-bg); }
 .fs-board-empty { padding: var(--space-3); color: var(--text-secondary); font-size: 14px; }
 .fs-board-foot { padding: 0 var(--space-1); }

@@ -4,6 +4,8 @@ Version = tag.
 
 ## Unreleased
 
+- **Changed (behaviour), kanban-drag-opaque-2, `fs-components-widgets`, `fs-components-kanban`, `fs-components-styles` (`control_tokens::NAMES` is `[&str; 7]` now, was 4: minor):** a card under the pointer, a held card and a card in the carried state no longer take `--accent-subtle` (a 6 percent wash: the cell and the text beside showed through) or `opacity: 0.4`; they take the opaque tokens `--card-hover-bg`, `--card-held-bg`, `--card-slot-bg`. New tests `card_grounds_opaque.rs` and `replay_drag_opaque.rs` (carried card opaque through a window-like surface with pointer events, light and dark, also with the board offset in a window). Written with AI help (Claude Sonnet 5.5, worker).
+
 ## 0.11.0
 
 - Working version, only lightly tested, may change.

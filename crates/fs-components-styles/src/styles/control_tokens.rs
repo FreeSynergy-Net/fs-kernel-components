@@ -1,6 +1,6 @@
 //! Tokens that the theme contract names beyond the set Blinc's theme has: `--control-border` (the edge of a box a person ticks),
 //! `--code-bg` (the ground of a code block), `--control-hover-bg` and `--control-pressed-bg` (the ground of a button under the
-//! pointer and while it is held down).
+//! pointer and while it is held down), and the three grounds of a card (`--card-held-bg`, `--card-hover-bg`, `--card-slot-bg`: a held card, a card under the pointer and the empty place a carried card left; always opaque, never the 6 percent wash of `--accent-subtle`, through which the cell and the text beside it shone).
 //! Plain CSS text over the theme variables, so a token follows the scheme of the theme (light, dark) without a second table.
 //!
 //! Pattern: none (constants). The shares are measured: the tests of `fs-components-workbenches` (`wiki_tokens*.rs`) draw the
@@ -17,17 +17,23 @@ pub const TOKENS: &str = r"
     --code-bg: color-mix(in srgb, var(--text-primary) 5%, var(--surface));
     --control-hover-bg: color-mix(in srgb, var(--text-primary) 12%, var(--surface));
     --control-pressed-bg: color-mix(in srgb, var(--text-primary) 24%, var(--surface));
+    --card-held-bg: color-mix(in srgb, var(--primary) 14%, var(--surface-elevated));
+    --card-hover-bg: color-mix(in srgb, var(--primary) 8%, var(--surface-elevated));
+    --card-slot-bg: color-mix(in srgb, var(--text-primary) 8%, var(--surface));
 }
 .cn-checkbox { border-color: var(--control-border); }
 .cn-checkbox:hover:not(:checked) { border-color: var(--text-primary); }
 ";
 
 /// The names of the variables of [`TOKENS`] (without the leading `--`).
-pub const NAMES: [&str; 4] = [
+pub const NAMES: [&str; 7] = [
     "control-border",
     "code-bg",
     "control-hover-bg",
     "control-pressed-bg",
+    "card-held-bg",
+    "card-hover-bg",
+    "card-slot-bg",
 ];
 
 /// Craft is dark with a ground of almost the same grey as the panel: the code ground needs more of the text colour to stand off.
