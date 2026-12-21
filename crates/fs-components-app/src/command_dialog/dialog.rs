@@ -117,6 +117,11 @@ impl CommandDialog {
             self.reveal();
             return false;
         }
+        if let Err(refused) = self.groups.deposit_secrets() {
+            self.groups.refuse(&refused);
+            self.reveal();
+            return false;
+        }
         let args = self.groups.values();
         // An edit the reader did not change closes without writing (nothing to send, no call of the host).
         let unchanged = args.is_empty() && self.groups.prefilled();
@@ -155,6 +160,7 @@ impl CommandDialog {
 
     /// Leave without writing anything.
     pub fn cancel(&self) {
+        self.groups.discard_secrets();
         if let Some(handler) = &self.on_cancel {
             handler();
         }

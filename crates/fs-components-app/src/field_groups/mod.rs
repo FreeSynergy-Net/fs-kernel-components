@@ -15,6 +15,7 @@ mod kinds;
 mod layout;
 mod person;
 mod reveal;
+mod secret;
 mod shown;
 mod sourced;
 mod state;

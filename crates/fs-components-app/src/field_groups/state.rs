@@ -7,7 +7,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use fs_components_form::ask::{AskField, AskItem, AskKind, AskRefused};
-use fs_components_form::form_write::{WriteArg, WriteValue};
+use fs_components_form::form_write::{WriteArg, WriteRefused, WriteValue};
 
 use super::input::{Ctx, ValueInput, steps_of, text_of};
 use super::shown::Reasons;
@@ -82,7 +82,12 @@ impl Entry {
     }
 
     /// The inputs the field starts with: one per value, at least one.
-    fn start(field: AskField, id: String, ctx: &Ctx) -> Self {
+    fn start(mut field: AskField, id: String, ctx: &Ctx) -> Self {
+        if field.kind.is_secret() {
+            // a secret has no value and no default: what a module declares is neither shown nor kept
+            field.values.clear();
+            field.default.clear();
+        }
         let values = if field.values.is_empty() {
             &field.default
         } else {
@@ -165,6 +170,13 @@ impl Entry {
                 value,
             })
             .collect()
+    }
+
+    /// Hand every typed secret of this field to the vault's port (the ids stay in the inputs); the first refusal stops it.
+    pub fn deposit(&self, ctx: &Ctx) -> Result<(), WriteRefused> {
+        lock(&self.inputs)
+            .iter()
+            .try_for_each(|i| i.deposit(&*ctx.secrets))
     }
 
     /// Did the field come with values (the dialog edits a record)?

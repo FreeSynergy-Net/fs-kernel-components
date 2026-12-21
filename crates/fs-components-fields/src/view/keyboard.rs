@@ -15,5 +15,6 @@ pub fn input_type(kind: KeyboardKind) -> InputType {
         KeyboardKind::Tel => InputType::Tel,
         KeyboardKind::Url => InputType::Url,
         KeyboardKind::Numeric => InputType::Integer,
+        KeyboardKind::Password => InputType::Password,
     }
 }

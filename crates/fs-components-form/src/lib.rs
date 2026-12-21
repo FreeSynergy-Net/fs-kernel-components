@@ -31,6 +31,7 @@ pub mod place_info;
 pub mod projection;
 pub mod referent;
 pub mod roving;
+pub mod secret;
 pub mod sorting;
 pub mod state;
 mod unit_view;

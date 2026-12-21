@@ -60,6 +60,18 @@ pub enum AskKind {
         /// The options, value first, then the word; empty = the default palette.
         palette: Vec<(String, String)>,
     },
+    /// A secret (a password, a token): a masked entry whose text goes straight to the vault through a
+    /// [`SecretSink`](crate::secret::SecretSink). It is NEVER a plain command argument (the argument is the `SecretId`), has no value,
+    /// no default and no example; a value or default a module declares for it is not shown and not kept.
+    Secret,
+}
+
+impl AskKind {
+    /// Is this the secret kind (its input never gives text)?
+    #[must_use]
+    pub fn is_secret(&self) -> bool {
+        matches!(self, Self::Secret)
+    }
 }
 
 /// One field of the dialog.
@@ -108,6 +120,12 @@ pub struct AskField {
 }
 
 impl AskField {
+    /// A secret field: masked, no value, no default (see [`AskKind::Secret`]).
+    #[must_use]
+    pub fn secret(name: &str, label: &str) -> Self {
+        Self::new(name, AskKind::Secret, label)
+    }
+
     /// A field of `kind` with the word `label`: not required, one value, empty, not locked.
     #[must_use]
     pub fn new(name: &str, kind: AskKind, label: &str) -> Self {

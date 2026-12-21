@@ -2,6 +2,7 @@
 //!
 //! Pattern: Factory functions over `fs-components-fields` (one place for what `ValueInput` hands to the components).
 
+use fs_components_form::form_write::WriteValue;
 use std::sync::Arc;
 
 use fs_components_fields::controls::SWATCH_PALETTE;
@@ -63,4 +64,22 @@ pub(super) fn choice(
         .name(id)
         .value(text)
         .on_change(move |k| hook(k))
+}
+
+/// The length of `text` in characters, as a number (the bounds of a text are lengths).
+#[allow(clippy::cast_precision_loss)] // a text is far shorter than 2^52 characters
+pub(super) fn count(text: &str) -> f64 {
+    text.chars().count() as f64
+}
+
+/// The text of a value as an input takes it.
+pub(super) fn text_of(value: &WriteValue) -> String {
+    match value {
+        WriteValue::Text(t) | WriteValue::Time(t) => t.clone(),
+        WriteValue::Flag(f) => f.to_string(),
+        WriteValue::Number(n) if n.fract() == 0.0 && n.abs() < 1e15 => format!("{n:.0}"),
+        WriteValue::Number(n) => n.to_string(),
+        // `Clear` (and any value a later version adds) shows as an empty input
+        _ => String::new(),
+    }
 }

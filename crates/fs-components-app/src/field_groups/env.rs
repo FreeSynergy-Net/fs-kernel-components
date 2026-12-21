@@ -6,6 +6,7 @@ use std::sync::Arc;
 
 use fs_components_fields::{KeysAsText, Look, Say};
 use fs_components_form::choice_source::{ChoiceSource, NoChoices};
+use fs_components_form::secret::{NoSecretSink, SecretSink};
 use fs_components_mf2::NeutralDateNames;
 use fs_components_widgets::disabled::Labels;
 use fs_components_widgets::live::Live;
@@ -35,6 +36,7 @@ impl Env {
                 labels: Labels::default(),
                 people: None,
                 choices: Arc::new(NoChoices),
+                secrets: Arc::new(NoSecretSink),
                 changed: Changed::default(),
                 live: Live::new(),
             },
@@ -100,6 +102,14 @@ impl Env {
     #[must_use]
     pub fn choices(mut self, source: Arc<dyn ChoiceSource>) -> Self {
         self.ctx.choices = source;
+        self
+    }
+
+    /// Where the text of a secret field goes (the vault's input port); without it a secret is refused (`unsupported`). The text goes
+    /// there and nowhere else: the dialog keeps only the `SecretId` it gets back.
+    #[must_use]
+    pub fn secrets(mut self, sink: Arc<dyn SecretSink>) -> Self {
+        self.ctx.secrets = sink;
         self
     }
 
