@@ -66,12 +66,22 @@ impl AppWidget {
         })
     }
 
-    /// Replace the title of the program and draw again.
-    pub fn set_title(&self, title: impl Into<String>) {
-        locked(&self.shell).set_title(title);
+    /// Replace the title of the program and draw again, but only when the title really changed: a hook that words the title at the
+    /// start of every build (`set_before_build`) must not ask for the next build on every build (an endless rebuild loop). Tells whether
+    /// it changed.
+    pub fn set_title(&self, title: impl Into<String>) -> bool {
+        let title = title.into();
+        {
+            let mut shell = locked(&self.shell);
+            if shell.title() == title {
+                return false;
+            }
+            shell.set_title(title);
+        }
         if BlincContextState::is_initialized() {
             BlincContextState::get().request_rebuild();
         }
+        true
     }
 
     /// `hook` runs at the start of EVERY build of the shell, with the widget (it holds none, so no cycle widget - hook - widget). A host

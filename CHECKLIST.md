@@ -825,3 +825,4 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] 21.12.2026 (LA-1 limits) Texts loaded from description files (`FileLink` language, `from_layout`, `lines_of(kind, lang)`) stay in the language they were loaded in; a live change needs a reload of the description.
 - [ ] 21.12.2026 (LA-1 limits) Page labels of multi-screen windows, the OS window title and the first-window title are fixed at creation; menu-click dialogs and the mounts made at window creation keep the old `Ctx`; open toasts are dropped at a language change.
 - [ ] 21.12.2026 (LA-1 limits) No real-window or picture proof of the live language switch (headless tests only).
+- [ ] 21.12.2026 (advisor 1) The title of a program as a text object (today a plain string set through `AppWidget::set_title`).
