@@ -29,10 +29,10 @@ impl PackageAssets for ComponentRegistry {
     fn sheets_of(&self, widgets: &[WidgetName]) -> Vec<&StyleSheet> {
         let mut out: Vec<&StyleSheet> = Vec::new();
         for package in self.packages().filter(|p| widgets.contains(&p.widget())) {
-            if let Some(sheet) = package.sheet() {
-                if !out.contains(&sheet) {
-                    out.push(sheet);
-                }
+            if let Some(sheet) = package.sheet()
+                && !out.contains(&sheet)
+            {
+                out.push(sheet);
             }
         }
         out
