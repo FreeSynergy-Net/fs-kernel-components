@@ -1,8 +1,9 @@
 //! Tokens that the theme contract names beyond the set Blinc's theme has: `--control-border` (the edge of a box a person ticks),
 //! `--code-bg` (the ground of a code block), `--control-hover-bg` and `--control-pressed-bg` (the ground of a button under the
-//! pointer and while it is held down), and the four grounds of the board (`--board-column-bg`, `--board-lane-bg`, `--board-lane-head-bg`,
+//! pointer and while it is held down), the four grounds of the board (`--board-column-bg`, `--board-lane-bg`, `--board-lane-head-bg`,
 //! `--board-lane-frame`: a column, a lane, the head of a lane and the frame of both; each a share of the text colour over the surface, so
-//! the board has drawn areas in light and in dark and a style may set its own).
+//! the board has drawn areas in light and in dark and a style may set its own), and the three grounds of a card (`--card-held-bg`, `--card-hover-bg`, `--card-slot-bg`: a held card, a card under
+//! the pointer and the empty place a carried card left; always opaque, never the 6 percent wash of `--accent-subtle`).
 //! Plain CSS text over the theme variables, so a token follows the scheme of the theme (light, dark) without a second table.
 //!
 //! Pattern: none (constants). The shares are measured: the tests of `fs-components-workbenches` (`wiki_tokens*.rs`) draw the
@@ -23,13 +24,16 @@ pub const TOKENS: &str = r"
     --board-lane-bg: color-mix(in srgb, var(--text-primary) 7%, var(--surface));
     --board-lane-head-bg: color-mix(in srgb, var(--text-primary) 14%, var(--surface));
     --board-lane-frame: color-mix(in srgb, var(--text-primary) 40%, var(--surface));
+    --card-held-bg: color-mix(in srgb, var(--primary) 14%, var(--surface-elevated));
+    --card-hover-bg: color-mix(in srgb, var(--primary) 8%, var(--surface-elevated));
+    --card-slot-bg: color-mix(in srgb, var(--text-primary) 8%, var(--surface));
 }
 .cn-checkbox { border-color: var(--control-border); }
 .cn-checkbox:hover:not(:checked) { border-color: var(--text-primary); }
 ";
 
 /// The names of the variables of [`TOKENS`] (without the leading `--`).
-pub const NAMES: [&str; 8] = [
+pub const NAMES: [&str; 11] = [
     "control-border",
     "code-bg",
     "control-hover-bg",
@@ -38,6 +42,9 @@ pub const NAMES: [&str; 8] = [
     "board-lane-bg",
     "board-lane-head-bg",
     "board-lane-frame",
+    "card-held-bg",
+    "card-hover-bg",
+    "card-slot-bg",
 ];
 
 /// Craft is dark with a ground of almost the same grey as the panel: the code ground needs more of the text colour to stand off.

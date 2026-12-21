@@ -22,8 +22,9 @@ const ELEMENT: &str = "element-6066-11e4-a52e-4f735466cecf";
 static ONE: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
 fn board(under: &str) -> BoardBench {
+    let carried = "Write the spec";
     let mut todo = Column::new("todo", "To do");
-    todo.cards = vec![Card::new("a", "Write the spec"), Card::new("b", under)];
+    todo.cards = vec![Card::new("a", carried), Card::new("b", under)];
     let h = Arc::new(MemoryBoard::new(vec![todo, Column::new("done", "Done")]));
     BoardBench::new(h.clone(), Labels::default())
         .events(h)
@@ -106,4 +107,46 @@ fn picture_over_the_head() {
     for (scheme, tag) in [(ColorScheme::Light, "light"), (ColorScheme::Dark, "dark")] {
         let _ = mid_drag_at("Review", scheme, &format!("head-{tag}"), "B-card-a", -70.0);
     }
+}
+
+/// The board is not at the corner of the window (a menu bar above, a side list left, as in a program): the carried card is still under the pointer.
+#[test]
+fn the_ghost_is_under_the_pointer_when_the_board_is_offset() {
+    let _one = ONE.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+    if !Headless::available() {
+        return;
+    }
+    fs_components_widgets::live::set_min_gap_ms(0);
+    let mut ui = Headless::new(W as u32, H as u32).unwrap();
+    ui.theme(
+        fs_components_render::host_theme_bundle().with_css(fs_components_kanban::styles()),
+        ColorScheme::Light,
+    );
+    let b = board("Review");
+    ui.mount(move |_| {
+        use blinc_layout::div::div;
+        div().flex_col().w(W).h(H).child(div().h(44.0).w(W)).child(
+            div().flex_row().child(div().w(220.0).h(100.0)).child(b.build(W - 220.0 - 200.0, H - 44.0)),
+        )
+    });
+    ui.settle();
+    let actions = format!(
+        r#"{{"type":"pointerMove","origin":{{"{ELEMENT}":"B-card-a"}},"x":0,"y":0}},{{"type":"pointerDown","button":0}},{{"type":"pointerMove","origin":{{"{ELEMENT}":"B-card-a"}},"x":0,"y":20}},{{"type":"pointerMove","origin":{{"{ELEMENT}":"B-card-b"}},"x":0,"y":0}},{{"type":"pause","duration":100}}"#
+    );
+    let body = format!(
+        r#"{{"actions":[{{"type":"pointer","id":"mouse","parameters":{{"pointerType":"mouse"}},"actions":[{actions}]}}]}}"#
+    );
+    {
+        let mut driver = HeadlessDriver::new(&mut ui);
+        perform(&parse(&body).expect("valid"), &mut driver).expect("played");
+    }
+    ui.settle();
+    let (px, py) = ui.centre("#B-card-b");
+    let g = ui.centre("#B-ghost");
+    if let Some(dir) = std::env::var_os("FS_COMP_SHOTS") {
+        let dir = PathBuf::from(dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        blinc_recorder::ScreenshotExporter::save_png(&ui.snapshot().unwrap(), dir.join("offset.png")).unwrap();
+    }
+    assert!((g.0 - px).abs() < 3.0 && (g.1 - py).abs() < 3.0, "the ghost is at {g:?}, the pointer at {:?}", (px, py));
 }
