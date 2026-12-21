@@ -4,6 +4,7 @@ Version = tag.
 
 ## Unreleased
 
+- **`AppWidget::set_title` and `AppWidget::set_before_build` (additive, LA-1 round 2).** A host words the title, menus and status line of an open window again when its language changed: the hook runs at the start of every build and is given the widget (it holds none, so no cycle). Working version, only lightly tested, may change. Written with AI help, Claude Sonnet 5.5.
 - **Live language: `LanguageFollows`, `SessionSurroundings`, `follow_all`, `follow_settings` (additive, LA-1).** A running window follows `fs.shell.language` through the ONE observer path beside style and scheme: `fs_components_render::LanguageFollows` (Observer) turns the setting value into a `LanguageChain` (the language, then English; an unusable value keeps the old chain) and replaces the languages of the session's `SessionSurroundings` (a cell holding one `Arc<fs_types::variants::Surroundings>`, replaced whole, read at each build; an instance, never a global). `follow_all` is the one registration of all followers (style, scheme, language, scale, font); `fs_components_app::follow_settings(app, settings, &around)` is it for a window. `follow_look` stays as a `#[deprecated(since = "0.11.1")]` thin alias (its language goes to a cell nobody reads). Region formats stay a separate axis. Test `fs-components-render/tests/language_live.rs` (language, theme and scheme through the same registration). Working version, only lightly tested, may change. Written with AI help, Claude Sonnet 5.5.
 
 ## 0.11.0
