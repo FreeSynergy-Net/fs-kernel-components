@@ -821,3 +821,7 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] 21.12. Yanked serde version in lock · The lock file pins a yanked serde version; cargo warns on packaging; a card was added
 - [ ] 21.12. Zoom as percent object instead of quantity · Zoom is a percent value object, not the shared quantity type, because the dimension registry is too heavy for the render crate; is that acceptable (decision needed)
 - [ ] 21.12. Zoom per window is view state · Zoom (card LR-3) should belong to each window as view state, not to the process; fixed-pixel control sizes in style sheets do not follow the scale until they read tokens, and a window with no chosen style takes the scale only after the first style change.
+- [ ] 21.12.2026 (LA-1 limits, language follows live) Widgets already mounted keep the texts they were built with until mounted again (`mounts.frame`).
+- [ ] 21.12.2026 (LA-1 limits) Texts loaded from description files (`FileLink` language, `from_layout`, `lines_of(kind, lang)`) stay in the language they were loaded in; a live change needs a reload of the description.
+- [ ] 21.12.2026 (LA-1 limits) Page labels of multi-screen windows, the OS window title and the first-window title are fixed at creation; menu-click dialogs and the mounts made at window creation keep the old `Ctx`; open toasts are dropped at a language change.
+- [ ] 21.12.2026 (LA-1 limits) No real-window or picture proof of the live language switch (headless tests only).

@@ -97,7 +97,7 @@ pub fn follow_settings(
 
 /// The look only, the language of a session of its own that nobody reads.
 #[deprecated(
-    since = "0.11.1",
+    since = "0.12.1",
     note = "use `follow_settings`, which also follows `fs.shell.language`"
 )]
 pub fn follow_look(app: &AppWidget, settings: &Settings) -> Arc<StyleFollows> {
