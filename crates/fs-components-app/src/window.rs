@@ -6,7 +6,7 @@ use blinc_app::prelude::WindowConfig;
 use blinc_app::windowed::WindowedApp;
 use std::sync::Arc;
 
-use fs_components_render::{FontFollows, ScaleFollows, StyleFollows, bundle, register_fonts};
+use fs_components_render::{SessionSurroundings, StyleFollows, bundle, follow_all, register_fonts};
 use fs_settings::Settings;
 
 mod more;
@@ -77,39 +77,32 @@ pub fn launch(options: WindowOptions, app: AppWidget) -> Result<(), AppError> {
     .map_err(|e| AppError::Window(e.to_string()))
 }
 
-/// Makes the window of `app` follow the look settings (`fs.look.style`, `fs.look.scheme`, `fs.look.compact`, `fs.look.zoom`) of `settings` while it runs: a change
-/// re-styles the window (`set_style`) with the style sheet of the shell and its surfaces, the appearance it started with held until
-/// the scheme setting says otherwise. Call it before [`launch`]; whoever owns `settings` calls `Settings::refresh` now and then
-/// (at the pace of `fs.shell.refresh-ms`), which is what tells the observer.
+/// Makes the window of `app` follow the settings while it runs: the look (`fs.look.style`, `fs.look.scheme`, `fs.look.compact`,
+/// `fs.look.zoom`, `fs.look.font`) and the language (`fs.shell.language`). A look change re-styles the window (`set_style`) with
+/// the style sheet of the shell and its surfaces, the appearance it started with held until the scheme setting says otherwise; a
+/// language change REPLACES the languages in `around` (the session's surroundings; whoever builds reads them again at the next
+/// build). Call it before [`launch`]; whoever owns `settings` calls `Settings::refresh` now and then (at the pace of
+/// `fs.shell.refresh-ms`), which is what tells the observers.
 ///
-/// Pattern: Observer (`StyleFollows` is the observer of `Settings::observe`; nothing new is built here, the sheet and the start
-/// appearance are the ones `launch` takes).
-pub fn follow_look(app: &AppWidget, settings: &Settings) -> Arc<StyleFollows> {
+/// Pattern: Observer (every follower is an observer of `Settings::observe`, all registered by `fs_components_render::follow_all`;
+/// the sheet and the start appearance are the ones `launch` takes).
+pub fn follow_settings(
+    app: &AppWidget,
+    settings: &Settings,
+    around: &SessionSurroundings,
+) -> Arc<StyleFollows> {
     let dark = color_scheme() == blinc_theme::ColorScheme::Dark;
-    let follows = Arc::new(StyleFollows::new(&app.styles(), dark));
-    settings.observe(follows.clone());
-    // the scale (`fs.look.compact`, `fs.look.zoom`): the values the window starts with, then every change
-    let zoom_key = fs_settings::ShellSettings::key(fs_settings::ZOOM).ok();
-    let zoom = zoom_key.and_then(|k| settings.catalog().get(&k).map(|d| d.kind.clone()));
-    let scale = Arc::new(ScaleFollows::new(&app.styles(), zoom));
-    for which in [fs_settings::COMPACT, fs_settings::ZOOM] {
-        let key = fs_settings::ShellSettings::key(which).ok();
-        if let Some(effective) = key.and_then(|k| settings.get(&k)) {
-            scale.start(&format!("fs.{}.{}", which.0, which.1), &effective.value);
-        }
-    }
-    settings.observe(scale);
-    // the font (`fs.look.font`): the declared kind is the one source of the choices; the value the window starts with, then every change
-    let font_key = fs_settings::ShellSettings::key(fs_settings::FONT).ok();
-    let declared = font_key
-        .as_ref()
-        .and_then(|k| settings.catalog().get(k).map(|d| d.kind.clone()));
-    let font = Arc::new(FontFollows::new(&app.styles(), declared));
-    if let Some(effective) = font_key.and_then(|k| settings.get(&k)) {
-        font.start("fs.look.font", &effective.value);
-    }
-    settings.observe(font);
-    follows
+    follow_all(&app.styles(), dark, settings, around)
+}
+
+/// The look only, the language of a session of its own that nobody reads.
+#[deprecated(
+    since = "0.11.1",
+    note = "use `follow_settings`, which also follows `fs.shell.language`"
+)]
+pub fn follow_look(app: &AppWidget, settings: &Settings) -> Arc<StyleFollows> {
+    let alone = SessionSurroundings::new(fs_types::variants::LanguageChain::new(Vec::new()));
+    follow_settings(app, settings, &alone)
 }
 
 /// The colour scheme the window starts with, named explicitly instead of left to Blinc's detection:

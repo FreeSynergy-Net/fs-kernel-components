@@ -12,7 +12,7 @@ use fs_components_styles::{StyleId, current_style};
 use fs_settings::{Change, OnChange, SCHEME, STYLE, Value};
 
 /// The full key (`fs.look.style`) of a `(block, name)` pair the settings crate declares; the names are defined there once.
-fn full_key((block, name): (&str, &str)) -> String {
+pub(crate) fn full_key((block, name): (&str, &str)) -> String {
     format!("fs.{block}.{name}")
 }
 
