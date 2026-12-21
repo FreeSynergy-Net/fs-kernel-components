@@ -118,6 +118,8 @@ impl CommandDialog {
             return false;
         }
         if let Err(refused) = self.groups.deposit_secrets() {
+            // a part may be deposited already: nothing stays in the vault for a dialog that did not send
+            self.groups.discard_secrets();
             self.groups.refuse(&refused);
             self.reveal();
             return false;
@@ -128,10 +130,13 @@ impl CommandDialog {
         if let (false, Some(handler)) = (unchanged, &self.on_submit)
             && let Err(refused) = handler(args)
         {
+            // the host refused and the dialog stays open: the deposited secrets are removed, the reader types them again
+            self.groups.discard_secrets();
             self.groups.refuse(&refused);
             self.reveal();
             return false;
         }
+        self.groups.release_secrets();
         if let Some(done) = &self.on_close {
             done();
         }

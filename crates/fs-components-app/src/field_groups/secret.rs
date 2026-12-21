@@ -17,11 +17,39 @@ use super::groups::FieldGroups;
 use super::input::Ctx;
 use super::state::{entries, lock};
 
+/// The vault entry a secret input handed its text to, and the sink that has to remove it again.
+///
+/// Pattern: Guard (RAII) - when the last holder is dropped while the id is still held (the dialog was closed by any way that does
+/// not hand the id on), the sink is told to `discard` it. A hand-over to the host (`release`) empties the guard first.
+struct Held {
+    id: Mutex<Option<SecretId>>,
+    sink: Arc<dyn SecretSink>,
+}
+
+impl Held {
+    fn slot(&self) -> std::sync::MutexGuard<'_, Option<SecretId>> {
+        self.id.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+}
+
+impl Drop for Held {
+    fn drop(&mut self) {
+        if let Some(id) = self
+            .id
+            .get_mut()
+            .unwrap_or_else(PoisonError::into_inner)
+            .take()
+        {
+            self.sink.discard(id);
+        }
+    }
+}
+
 /// A secret input: the entry and the vault entry it was handed to.
 #[derive(Clone)]
 pub(super) struct SecretBody {
     pub(super) entry: SecretInput,
-    held: Arc<Mutex<Option<SecretId>>>,
+    held: Arc<Held>,
 }
 
 impl SecretBody {
@@ -29,7 +57,10 @@ impl SecretBody {
     pub(super) fn new(id: &str, ctx: &Ctx, typed: OnTyped) -> Self {
         Self {
             entry: SecretInput::new(ctx.look, Arc::clone(&ctx.say), Some(id), Some(typed)),
-            held: Arc::default(),
+            held: Arc::new(Held {
+                id: Mutex::new(None),
+                sink: Arc::clone(&ctx.secrets),
+            }),
         }
     }
 
@@ -39,7 +70,7 @@ impl SecretBody {
     }
 
     fn id(&self) -> Option<SecretId> {
-        *self.held.lock().unwrap_or_else(PoisonError::into_inner)
+        *self.held.slot()
     }
 
     /// The value for the argument: the id, when the text was handed over.
@@ -53,12 +84,7 @@ impl SecretBody {
             return Ok(());
         };
         let id = sink.submit(typed)?;
-        if let Some(old) = self
-            .held
-            .lock()
-            .unwrap_or_else(PoisonError::into_inner)
-            .replace(id)
-        {
+        if let Some(old) = self.held.slot().replace(id) {
             sink.discard(old);
         }
         Ok(())
@@ -66,14 +92,14 @@ impl SecretBody {
 
     /// The dialog is left: the sink may remove what it took.
     pub(super) fn discard(&self, sink: &dyn SecretSink) {
-        if let Some(id) = self
-            .held
-            .lock()
-            .unwrap_or_else(PoisonError::into_inner)
-            .take()
-        {
+        if let Some(id) = self.held.slot().take() {
             sink.discard(id);
         }
+    }
+
+    /// The host took the id: it owns the vault entry now, nothing is discarded any more (the entry is empty and blank again).
+    pub(super) fn release(&self) {
+        self.held.slot().take();
     }
 }
 
@@ -83,6 +109,13 @@ impl super::input::ValueInput {
         match &self.body {
             super::input::Body::Secret(s) => s.deposit(sink),
             _ => Ok(()),
+        }
+    }
+
+    /// The host took the ids: the input lets go of them without a discard.
+    pub(super) fn release(&self) {
+        if let super::input::Body::Secret(s) = &self.body {
+            s.release();
         }
     }
 
@@ -111,6 +144,15 @@ impl FieldGroups {
         Ok(())
     }
 
+    /// The host took the values: it owns the vault entries now (the dialog lets go without a discard).
+    pub fn release_secrets(&self) {
+        for e in entries(&self.nodes) {
+            lock(&e.inputs)
+                .iter()
+                .for_each(super::input::ValueInput::release);
+        }
+    }
+
     /// The dialog is left without sending: the sink may remove the secrets it took.
     pub fn discard_secrets(&self) {
         for e in entries(&self.nodes) {
@@ -118,5 +160,51 @@ impl FieldGroups {
                 .iter()
                 .for_each(|i| i.discard(&*self.ctx.secrets));
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::sync::atomic::{AtomicUsize, Ordering};
+
+    use fs_components_form::form_write::WriteRefused;
+    use fs_components_form::secret::TypedSecret;
+    use fs_types::ObjectId;
+
+    use super::*;
+
+    #[derive(Default)]
+    struct Counting(AtomicUsize);
+
+    impl SecretSink for Counting {
+        fn submit(&self, _typed: TypedSecret) -> Result<SecretId, WriteRefused> {
+            Ok(SecretId::new(ObjectId([1; 16])))
+        }
+        fn discard(&self, _id: SecretId) {
+            self.0.fetch_add(1, Ordering::SeqCst);
+        }
+    }
+
+    fn held(sink: &Arc<Counting>) -> Held {
+        Held {
+            id: Mutex::new(Some(SecretId::new(ObjectId([1; 16])))),
+            sink: Arc::clone(sink) as Arc<dyn SecretSink>,
+        }
+    }
+
+    #[test]
+    fn a_dropped_guard_discards_what_it_still_holds() {
+        let sink = Arc::new(Counting::default());
+        drop(held(&sink));
+        assert_eq!(sink.0.load(Ordering::SeqCst), 1);
+    }
+
+    #[test]
+    fn a_released_guard_discards_nothing() {
+        let sink = Arc::new(Counting::default());
+        let guard = held(&sink);
+        guard.slot().take();
+        drop(guard);
+        assert_eq!(sink.0.load(Ordering::SeqCst), 0);
     }
 }

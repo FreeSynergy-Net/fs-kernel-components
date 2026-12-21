@@ -145,6 +145,11 @@ pub fn say() -> Arc<dyn Say> {
 }
 
 pub fn rig() -> Rig {
+    rig_with(true)
+}
+
+/// The window with the dialog; `host_takes` false: the host refuses every submit.
+pub fn rig_with(host_takes: bool) -> Rig {
     // one subscriber for the whole test binary: the first test sets it, the others share it
     static LOGS: std::sync::OnceLock<Arc<Logs>> = std::sync::OnceLock::new();
     let logs = LOGS
@@ -163,7 +168,14 @@ pub fn rig() -> Rig {
     let keep = Arc::clone(&sent);
     let dialog = CommandDialog::from_ask(&ask(), env).on_submit(move |args| {
         keep.lock().unwrap().push(args);
-        Ok(())
+        if host_takes {
+            Ok(())
+        } else {
+            Err(fs_components_form::ask::AskRefused {
+                field: None,
+                reason: "host-refused".to_owned(),
+            })
+        }
     });
     let sheet = fs_components_styles::styles::block_tokens::sheet(fs_components_styles::style(
         StyleId::Admin,

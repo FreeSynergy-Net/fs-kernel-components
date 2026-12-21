@@ -16,7 +16,7 @@ use std::sync::atomic::Ordering;
 
 use fs_components_form::form_write::WriteValue;
 use fs_types::{ObjectId, SecretId};
-use secret_common::{CANARY, PLANT, bullets, rig};
+use secret_common::{CANARY, PLANT, bullets, rig, rig_with};
 
 #[test]
 fn the_canary_is_nowhere_but_at_the_vault() {
@@ -136,6 +136,55 @@ fn leaving_the_dialog_lets_the_vault_drop_what_it_took() {
     r.type_into("ask-f-token-0", "abc");
     assert!(r.dialog.groups().deposit_secrets().is_ok());
     r.dialog.cancel();
+    assert_eq!(r.vault.discarded.load(Ordering::SeqCst), 1);
+}
+
+/// Cancel, host refusal and success, one test each (one window per test); the drop is the guard `Held` (unit tests in
+/// `field_groups/secret.rs`: the toolkit keeps the built tree alive past the test, so a drop of the whole dialog cannot be watched).
+#[test]
+fn a_host_refusal_removes_the_deposited_secret_at_once() {
+    let mut r = rig_with(false);
+    r.type_into("ask-f-name-0", "x");
+    r.type_into("ask-f-token-0", "abc");
+    r.h.click("ask-ok");
+    r.h.settle();
+    assert_eq!(r.sent.lock().unwrap().len(), 1, "the host was asked");
+    assert_eq!(r.vault.discarded.load(Ordering::SeqCst), 1, "host refusal");
+    assert!(
+        r.dialog.groups().values().iter().all(|a| a.name != "token"),
+        "no stale id is sent on the next submit"
+    );
+    r.dialog.cancel();
+    assert_eq!(
+        r.vault.discarded.load(Ordering::SeqCst),
+        1,
+        "no double discard"
+    );
+}
+
+#[test]
+fn a_hand_over_to_the_host_is_not_discarded_by_a_later_close() {
+    let mut r = rig();
+    r.type_into("ask-f-name-0", "x");
+    r.type_into("ask-f-token-0", "abc");
+    r.h.click("ask-ok");
+    r.h.settle();
+    assert_eq!(r.sent.lock().unwrap().len(), 1);
+    assert_eq!(r.vault.discarded.load(Ordering::SeqCst), 0, "success");
+    r.dialog.cancel();
+    assert_eq!(r.vault.discarded.load(Ordering::SeqCst), 0, "later close");
+}
+
+#[test]
+fn a_refusal_after_a_part_was_deposited_discards_the_part() {
+    // a replaced id is discarded, and a later refusal of the vault discards the one deposited before
+    let mut r = rig();
+    r.type_into("ask-f-token-0", "abc");
+    assert!(r.dialog.groups().deposit_secrets().is_ok());
+    *r.vault.refuse.lock().unwrap() = true;
+    r.type_into("ask-f-token-0", "def");
+    r.type_into("ask-f-name-0", "x");
+    assert!(!r.dialog.submit());
     assert_eq!(r.vault.discarded.load(Ordering::SeqCst), 1);
 }
 
