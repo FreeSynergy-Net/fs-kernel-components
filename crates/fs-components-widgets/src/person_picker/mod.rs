@@ -12,6 +12,7 @@ mod fake;
 mod handle;
 mod labels;
 mod model;
+mod picking_copy;
 mod source;
 mod state;
 mod styles;
