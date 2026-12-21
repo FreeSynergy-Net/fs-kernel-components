@@ -29,6 +29,7 @@ views = [
     "dep:fs-components-canvas-blinc",
     "dep:fs-components-core",
     "dep:fs-components-kanban",
+    "dep:fs-components-styles",
     "dep:fs-components-timeline",
     "fs-components-kanban/form",
     "dep:fs-components-lists",
@@ -87,6 +88,11 @@ fs-components-render = { path = "../fs-components-render", version = "0.11.0" }
 fs-components-catalog = { path = "../fs-components-catalog", version = "0.11.0" }
 fs-components-styles = { path = "../fs-components-styles", version = "0.11.0" }
 fs-components-words = { path = "../fs-components-words", version = "0.11.0" }
+
+[dependencies.fs-components-styles]
+path = "../fs-components-styles"
+version = "0.11.0"
+optional = true
 
 [dependencies.fs-components-timeline]
 path = "../fs-components-timeline"

@@ -6,9 +6,11 @@
 use std::sync::Arc;
 
 use fs_components_core::components::{
-    ComponentPackage, ComponentRegistry, LinkedComponents, PackageSource,
+    Component, ComponentPackage, ComponentRegistry, LinkedComponents, PackageSource, StyleSheet,
+    WordKey,
 };
 use fs_components_core::form_view::BlincFormView;
+use fs_types::CheckedName;
 
 use crate::linked_package::LinkedPackage;
 
@@ -39,6 +41,25 @@ const LINKED: [fn() -> Box<dyn BlincFormView>; 23] = [
     || Box::new(fs_components_widgets::breadcrumb::form_view::View),
 ];
 
+/// The sheet and the words a compiled-in component ships, by the widget its view names (the one place that says which do).
+fn assets_of(package: LinkedPackage) -> LinkedPackage {
+    let widget = package.widget();
+    match widget.as_str() {
+        fs_components_kanban::WIDGET => package
+            .with_sheet(StyleSheet::new(fs_components_kanban::styles()))
+            .with_words(
+                fs_components_kanban::WORD_KEYS
+                    .iter()
+                    .map(|k| WordKey::new(*k))
+                    .collect(),
+            ),
+        fs_components_widgets::detail_page::form_view::WIDGET => package.with_sheet(
+            StyleSheet::new(fs_components_styles::styles::craft_sheet::SHEET),
+        ),
+        _ => package,
+    }
+}
+
 /// The source of the components compiled in: the one list, as packages.
 ///
 /// # Panics
@@ -49,6 +70,7 @@ pub fn linked() -> LinkedComponents {
         .iter()
         .map(|make| {
             let package = LinkedPackage::of(*make).expect("a linked view names its widget");
+            let package = assets_of(package);
             Arc::new(package) as Arc<dyn ComponentPackage>
         })
         .collect();
