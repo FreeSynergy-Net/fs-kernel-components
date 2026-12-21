@@ -3,6 +3,7 @@
 //! Pattern: Adapter – the neutral `LaneChoice` of the form side becomes the `LanePlan` the board draws from.
 
 use fs_components_form::form_read::{HeadRow, Heads, LaneChoice};
+use fs_types::CheckedName;
 
 use crate::swimlanes::{LaneHead, LanePlan};
 
@@ -32,7 +33,7 @@ impl From<LaneChoice> for LanePlan {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use fs_components_form::form_read::FieldName;
+    use fs_types::PartName;
 
     #[test]
     fn no_grouping_is_off() {
@@ -41,14 +42,17 @@ mod tests {
 
     #[test]
     fn missing_heads_are_missing() {
-        let c = LaneChoice::new(Some(FieldName::new("assignee")), Heads::Missing);
+        let c = LaneChoice::new(
+            Some(PartName::parse("assignee").expect("a name")),
+            Heads::Missing,
+        );
         assert_eq!(LanePlan::from(c), LanePlan::Missing);
     }
 
     #[test]
     fn heads_become_lane_heads_and_an_empty_label_is_the_key() {
         let c = LaneChoice::on(
-            FieldName::new("assignee"),
+            PartName::parse("assignee").expect("a name"),
             vec![HeadRow::new("a", "Ada"), HeadRow::new("b", "")],
         );
         assert_eq!(
