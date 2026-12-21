@@ -77,6 +77,12 @@ impl FieldInput {
         Self::of(&Decimal, look, say)
     }
 
+    /// An empty input of `kind` in the entry `variant` (a kind without it is entered as usual).
+    pub fn variant(kind: Kind, variant: crate::Variant, look: Look, say: Arc<dyn Say>) -> Self {
+        let field = kind.field();
+        Self::of(field.variant(variant).unwrap_or(field), look, say)
+    }
+
     fn of(field: &'static dyn BasicField, look: Look, say: Arc<dyn Say>) -> Self {
         let n = field.segments().len();
         let many = field.multiline();
@@ -235,6 +241,10 @@ impl FieldInput {
                 input = input
                     .input_type(typed)
                     .on_step(move |delta| step.step(i, delta));
+            }
+            // the system keyboard only where the entry is the whole value (one part), not a part of one
+            if field.counting().is_none() && field.segments().len() == 1 {
+                input = input.input_type(super::keyboard::input_type(field.keyboard()));
             }
             if let Some(name) = &inner.name {
                 input = input.id(&format!("{name}-{}", segment.key));

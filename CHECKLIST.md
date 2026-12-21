@@ -2,6 +2,8 @@
 
 These are the open items for this repo, moved here from the program checklist.
 
+- [x] 21.12.2026 Email and phone field kinds: `keyboard()` (`KeyboardKind`), `example()` (a text object name) and the single-line `Variant::Line` inside `Kind::Email`/`Kind::Phone`; the people form uses them (branch `unreviewed/contact-input-once`).
+- [ ] 21.12.2026 Delete `fs-components-primitives::contact_input` (`email_input`, `phone_input`, `email_problem`, `phone_problem`, `ContactOnChange`) at the next breaking release; deprecated since 0.11.1, uses outside the definition today: 0 (counter test `crates/fs-components-primitives/tests/contact_input_uses.rs`, baseline 0, may only go down).
 - [ ] Dock frame and dock area (oxui-dock 0.6.0 without ui) with tab/split/close/focus layout; measure build time and Windows first, stop if foreign weight is too large.
 - [ ] Add a list block for the cards-in-columns form, so the two-window picture shows board and list.
 - [ ] Theme fallback per block: coverage check and theme lookup in Rust, scoped sheet measurement, theme-fallback line, and the history setting.

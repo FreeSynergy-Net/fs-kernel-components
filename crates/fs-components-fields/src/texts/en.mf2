@@ -72,3 +72,5 @@ notice.choice.empty = There is nothing to choose.
 notice.reference.no-source = There is nothing to search here.
 hint.dateTime.date = Date YYYY-MM-DD
 hint.dateTime.time = Time HH:MM
+hint.email.line = name@example.org
+hint.phone.line = +49 30 1234567

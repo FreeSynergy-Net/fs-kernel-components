@@ -4,6 +4,8 @@ Version = tag.
 
 ## Unreleased
 
+- **Email and phone field kinds take over the contact input (additive; deprecation).** `fs-components-fields`: `BasicField::keyboard()` (new `KeyboardKind`, the words of the HTML `inputmode`; Blinc's `InputType` only in the adapter `input_type`), `BasicField::example()` (a `TextId`, never a sentence) and `BasicField::variant(Variant)` (new `Variant::{Parts, Line}`), all with defaults; `Kind::Email` and `Kind::Phone` override them and have a single-line variant (`EmailLine`, `PhoneLine`; same rule as the two-part one; the two-part entry stays the default); texts `hint.email.line`, `hint.phone.line` (en + de); `FieldInput::variant`. The people form uses the kinds in the single-line variant (no visible change). `fs-components-primitives`: `email_input`, `phone_input`, `email_problem`, `phone_problem`, `ContactOnChange` are `#[deprecated]` (fields depends on primitives, so they keep their body); deleted at the next breaking release; counter test `contact_input_uses.rs`. Tests: `fs-components-fields/tests/contact_line.rs` (both variants accept and refuse the same). Working version, only lightly tested, may change. Written with AI help, Claude Sonnet 5.5.
+
 ## 0.11.0
 
 - Working version, only lightly tested, may change.

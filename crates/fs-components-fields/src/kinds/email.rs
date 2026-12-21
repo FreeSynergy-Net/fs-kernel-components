@@ -9,8 +9,13 @@
 use fs_components_styles::Glyph;
 use fs_types::values::{ContactValue, EmailAddress};
 
+use fs_components_words::TextId;
+
+use super::email_line::EmailLine;
 use crate::field::{BasicField, Segment, is_blank};
+use crate::keyboard::KeyboardKind;
 use crate::problem::Problem;
+use crate::variant::Variant;
 
 /// The e-mail type.
 #[derive(Debug, Clone, Copy)]
@@ -40,6 +45,18 @@ impl BasicField for Email {
 
     fn segments(&self) -> &'static [Segment] {
         &SEGMENTS
+    }
+
+    fn keyboard(&self) -> KeyboardKind {
+        KeyboardKind::Email
+    }
+
+    fn example(&self) -> Option<TextId> {
+        Some(TextId::new("hint.email.line"))
+    }
+
+    fn variant(&self, variant: Variant) -> Option<&'static dyn BasicField> {
+        (variant == Variant::Line).then_some(&EmailLine)
     }
 
     fn joiner(&self, after: usize) -> Option<&'static str> {

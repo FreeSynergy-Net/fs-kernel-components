@@ -17,7 +17,7 @@ use crate::input_slots::InputSlots;
 use crate::people::edit::PersonEdit;
 use crate::people::labels::PeopleLabels;
 use crate::people::model::FieldCheck;
-use fs_components_primitives::{ContactOnChange, email_input, phone_input};
+use fs_components_fields::{FieldWords, Kind, Say, Variant, input_type};
 
 /// The form for `edit`, added to `page`.
 pub(super) fn form(
@@ -44,39 +44,23 @@ pub(super) fn form(
             let problem = problems(field.key.as_str());
             let data = slots.line(edit.id, &field.key, &field.value);
             let (typed, key) = (Arc::clone(&actions.typed), field.key.clone());
-            let on_change: ContactOnChange = {
-                let (typed, key) = (Arc::clone(&typed), key.clone());
-                Arc::new(move |value: &str| typed(&key, value))
-            };
             section = section.child(
                 div()
                     .id(format!("{name}-field-{}", field.key))
                     .class("fs-people-input")
                     .w_full()
-                    .child(match field.check {
-                        FieldCheck::Email => email_input(
-                            &data,
-                            &field.label,
-                            &labels.email_placeholder,
-                            problem,
-                            on_change,
-                        ),
-                        FieldCheck::Phone => phone_input(
-                            &data,
-                            &field.label,
-                            &labels.phone_placeholder,
-                            problem,
-                            on_change,
-                        ),
-                        _ => with_problem(
+                    .child(with_problem(
+                        entry_of(
                             paired(input(&data))
                                 .size(InputSize::Small)
                                 .label(field.label.clone())
                                 .w_full()
                                 .on_change(move |value| typed(&key, value)),
-                            problem,
+                            contact_kind(field.check),
+                            labels,
                         ),
-                    }),
+                        problem,
+                    )),
             );
         }
         if group.can_add {
@@ -100,4 +84,36 @@ fn with_problem(field: InputBuilder, problem: Option<String>) -> InputBuilder {
         Some(message) => field.error(message),
         None => field,
     }
+}
+
+/// The kind of a contact check: the e-mail and phone field kinds, in their single-line variant; `None`: a plain text field.
+fn contact_kind(check: FieldCheck) -> Option<Kind> {
+    match check {
+        FieldCheck::Email => Some(Kind::Email),
+        FieldCheck::Phone => Some(Kind::Phone),
+        _ => None,
+    }
+}
+
+/// `field` with what the kind says about its single-line entry: the keyboard (mapped by the fields' Blinc adapter) and the
+/// example while empty (the host's own words in `labels` first, else the named text object of the fields).
+fn entry_of(field: InputBuilder, kind: Option<Kind>, labels: &PeopleLabels) -> InputBuilder {
+    let Some(kind) = kind else {
+        return field;
+    };
+    let line = kind.field().variant(Variant::Line).unwrap_or(kind.field());
+    let host = match kind {
+        Kind::Email => &labels.email_placeholder,
+        _ => &labels.phone_placeholder,
+    };
+    let example = if host.is_empty() {
+        line.example()
+            .map(|id| FieldWords::default().say(id.as_str()))
+            .unwrap_or_default()
+    } else {
+        host.clone()
+    };
+    field
+        .input_type(input_type(line.keyboard()))
+        .placeholder(example)
 }

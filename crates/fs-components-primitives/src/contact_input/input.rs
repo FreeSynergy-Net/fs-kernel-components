@@ -11,14 +11,26 @@ use blinc_theme::{ColorToken, ThemeState};
 use fs_types::values::{ContactValue, EmailAddress, PhoneNumber, ValueProblem};
 
 /// Called with the whole text after every change.
+#[deprecated(
+    since = "0.11.1",
+    note = "use the email/phone field kind, single-line variant (fs-components-fields: Kind::Email / Kind::Phone, Variant::Line)"
+)]
 pub type OnChange = Arc<dyn Fn(&str) + Send + Sync>;
 
 /// What is wrong with `typed` as an e-mail address; `None` if it is fine or empty (empty means no value).
+#[deprecated(
+    since = "0.11.1",
+    note = "use the email/phone field kind, single-line variant (fs-components-fields: Kind::Email / Kind::Phone, Variant::Line)"
+)]
 pub fn email_problem(typed: &str) -> Option<ValueProblem> {
     problem_of::<EmailAddress>(typed)
 }
 
 /// What is wrong with `typed` as a phone number; `None` if it is fine or empty.
+#[deprecated(
+    since = "0.11.1",
+    note = "use the email/phone field kind, single-line variant (fs-components-fields: Kind::Email / Kind::Phone, Variant::Line)"
+)]
 pub fn phone_problem(typed: &str) -> Option<ValueProblem> {
     problem_of::<PhoneNumber>(typed)
 }
@@ -33,6 +45,11 @@ fn problem_of<V: ContactValue>(typed: &str) -> Option<ValueProblem> {
 /// An e-mail field over `data`, showing `placeholder` while empty (like `name@example.org`).
 /// `problem` is the sentence to show under it now: the program asks [`email_problem`], words the
 /// answer, and decides when a value is judged (it judges only what the person changed).
+#[allow(deprecated)]
+#[deprecated(
+    since = "0.11.1",
+    note = "use the email/phone field kind, single-line variant (fs-components-fields: Kind::Email / Kind::Phone, Variant::Line)"
+)]
 pub fn email_input(
     data: &SharedTextInputData,
     label: &str,
@@ -52,6 +69,11 @@ pub fn email_input(
 
 /// A phone field over `data`, showing `placeholder` while empty (like `+49 30 1234567`); see
 /// [`email_input`].
+#[allow(deprecated)]
+#[deprecated(
+    since = "0.11.1",
+    note = "use the email/phone field kind, single-line variant (fs-components-fields: Kind::Email / Kind::Phone, Variant::Line)"
+)]
 pub fn phone_input(
     data: &SharedTextInputData,
     label: &str,
@@ -64,6 +86,7 @@ pub fn phone_input(
 
 /// Text, placeholder and ground come from the theme of this build, as a pair (the layer's input
 /// default set no text colour in 0.6.0).
+#[allow(deprecated)]
 fn field(
     data: &SharedTextInputData,
     label: &str,
@@ -90,6 +113,7 @@ fn field(
 }
 
 #[cfg(test)]
+#[allow(deprecated)]
 mod tests {
     use super::*;
 

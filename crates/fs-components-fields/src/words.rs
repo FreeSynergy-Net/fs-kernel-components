@@ -10,7 +10,7 @@ use fs_components_words::{Locale, Localized};
 
 use crate::kinds::Decimal;
 use crate::number_format::{CldrNumberFormats, NumberFormat, NumberFormatSource};
-use crate::{BasicField, Entry, Kind, Problem, Say};
+use crate::{BasicField, Entry, Kind, Problem, Say, Variant};
 
 /// The two language files of the fields; every key of [`FieldWords::keys`] is in both (`tests/own_words.rs`).
 pub const TEXTS: &[Source] = language_files!("texts/en.mf2", "texts/de.mf2");
@@ -35,6 +35,8 @@ impl FieldWords {
         let hints = Kind::ALL
             .into_iter()
             .map(Kind::field)
+            .flat_map(|field| [Some(field), field.variant(Variant::Line)])
+            .flatten()
             .chain([&Decimal as &dyn BasicField])
             .filter(|field| field.entry() != Entry::Switch)
             .flat_map(|field| {
