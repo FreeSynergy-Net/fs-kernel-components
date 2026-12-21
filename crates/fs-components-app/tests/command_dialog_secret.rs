@@ -219,15 +219,16 @@ fn a_cut_or_copy_finds_nothing_selected() {
 fn a_cut_during_a_held_mouse_drag_finds_nothing() {
     let mut r = rig();
     r.type_into("ask-f-token-0", "keep-me");
-    let (x, y, w, h) = r.h.bounds("ask-f-token-0");
-    r.h.hold_at((x + 2.0, y + h / 2.0));
-    r.h.drag_to((x + w - 4.0, y + h / 2.0));
+    let (left, top, width, height) = r.h.bounds("ask-f-token-0");
+    let (mid, end) = (top + height / 2.0, left + width - 4.0);
+    r.h.hold_at((left + 2.0, mid));
+    r.h.drag_to((end, mid));
     r.key(88, true);
     assert!(
         r.tree_dump().contains(&bullets(7)),
         "a cut during the drag found something selected"
     );
-    r.h.release_at((x + w - 4.0, y + h / 2.0));
+    r.h.release_at((end, mid));
 }
 
 /// The toolkit's entry logs the whole text at DEBUG on every character (`blinc_layout` `text_input/handlers.rs`: "`TextInput` received
