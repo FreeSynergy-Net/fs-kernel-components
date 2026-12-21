@@ -6,13 +6,16 @@
 //!
 //! What the toolkit does not let us close (told to the reviewers, see the checklist): its entry keeps the text in its own state and in
 //! its own undo history while typing, and it writes the selection to the system clipboard on Primary+C/X. This entry therefore drops
-//! the selection on every key and every pointer release (nothing is selected when a copy comes) and tells the reader why (`secret.no-copy`);
+//! the selection on every key and every pointer event (press, move, drag, release), cancels the touch long-press and hides the edit menu (nothing is selected when a copy comes) and tells the reader why (`secret.no-copy`);
 //! `take` wipes the value and pushes the undo history out with empty entries.
 
 use std::sync::{Arc, Mutex, PoisonError};
 
 use blinc_layout::div::div;
-use blinc_layout::widgets::text_input::{SharedTextInputData, refresh_text_input, text_input};
+use blinc_layout::widgets::text_edit::hide_edit_menu;
+use blinc_layout::widgets::text_input::{
+    SharedTextInputData, cancel_long_press_timer, refresh_text_input, text_input,
+};
 use fs_components_primitives::{FieldData, with_field_font};
 use fs_components_widgets::Element;
 use fs_components_widgets::live::Live;
@@ -107,6 +110,14 @@ impl SecretInput {
         }
     }
 
+    /// A press, a move or a drag on the entry: nothing stays selected (a Primary+C or +X during a held mouse drag finds nothing), the
+    /// touch long-press that would show the edit menu (Cut, Copy) is cancelled, and an edit menu already shown is hidden.
+    fn pointer(inner: &Arc<Inner>) {
+        inner.lock().selection_start = None;
+        cancel_long_press_timer();
+        hide_edit_menu();
+    }
+
     /// The element to place in a layout.
     pub fn build(&self) -> impl Element + use<> {
         let inner = &self.inner;
@@ -135,9 +146,16 @@ impl SecretInput {
         }
         let on = Arc::clone(inner);
         let (up, key) = (Arc::clone(inner), Arc::clone(inner));
+        let (down, over, drag) = (Arc::clone(inner), Arc::clone(inner), Arc::clone(inner));
         let guarded = div()
             .w_full()
-            .on_mouse_up(move |_| Self::guard(&up, false))
+            .on_mouse_down(move |_| Self::pointer(&down))
+            .on_mouse_move(move |_| Self::pointer(&over))
+            .on_drag(move |_| Self::pointer(&drag))
+            .on_mouse_up(move |_| {
+                Self::guard(&up, false);
+                Self::pointer(&up);
+            })
             .on_key_down(move |ctx| {
                 Self::guard(
                     &key,

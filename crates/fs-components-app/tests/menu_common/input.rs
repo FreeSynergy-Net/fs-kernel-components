@@ -68,6 +68,30 @@ impl Harness {
         self.send(up, x, y);
     }
 
+    /// Press the left button at a point and keep it down (no release, no frame).
+    pub fn hold_at(&mut self, (x, y): (f32, f32)) {
+        let moved = self.router.on_mouse_move(&self.tree, x, y);
+        self.send(moved, x, y);
+        let down = self
+            .router
+            .on_mouse_down(&self.tree, x, y, MouseButton::Left);
+        self.send(down, x, y);
+    }
+
+    /// Move the pointer to a point with the button held (a drag), then run a frame.
+    pub fn drag_to(&mut self, (x, y): (f32, f32)) {
+        let moved = self.router.on_mouse_move(&self.tree, x, y);
+        self.send(moved, x, y);
+        self.frame();
+    }
+
+    /// Release the left button at a point, then run a frame.
+    pub fn release_at(&mut self, (x, y): (f32, f32)) {
+        let up = self.router.on_mouse_up(&self.tree, x, y, MouseButton::Left);
+        self.send(up, x, y);
+        self.frame();
+    }
+
     /// As the window does: each element gets its own bounds, which is where a panel opens.
     fn send(&mut self, events: Vec<(LayoutNodeId, u32)>, x: f32, y: f32) {
         for (node, event) in events {
