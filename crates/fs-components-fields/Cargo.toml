@@ -15,6 +15,7 @@ fs-components-styles = { path = "../fs-components-styles", version = "0.11.0" }
 # the fields say their own keys (`words.rs`); both are below this crate already (through `fs-components-widgets`)
 fs-components-mf2 = { path = "../fs-components-mf2", version = "0.11.0" }
 fs-components-words = { path = "../fs-components-words", version = "0.11.0" }
+fs-components-form = { path = "../fs-components-form", version = "0.11.0" }
 fs-components-widgets = { path = "../fs-components-widgets", version = "0.11.0" }
 fs-components-primitives = { path = "../fs-components-primitives", version = "0.11.0" }
 fs-types.workspace = true

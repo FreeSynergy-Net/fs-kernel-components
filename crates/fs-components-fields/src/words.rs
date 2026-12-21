@@ -18,6 +18,7 @@ pub const TEXTS: &[Source] = language_files!("texts/en.mf2", "texts/de.mf2");
 /// The keys the views and kinds write out themselves (notices, words of a value). The test reads the sources for one missing here.
 const SAID: &[&str] = &[
     "field.measure",
+    "field.choice.search",
     "notice.choice.empty",
     "notice.reference.no-source",
     "value.flag.true",

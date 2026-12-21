@@ -5,8 +5,57 @@
 
 use std::sync::Arc;
 
+use fs_components_form::capability::{Candidates, Pick, Picks};
+use fs_components_form::component::ItemKey;
+use fs_types::value_kind::Written;
+use fs_types::{BasicValue, Page, PageCursor, Reference};
+
 use super::model::{CandidatePage, Outcome, PersonRef, PickerError, Refusal, Selection};
 use super::source::CandidateSource;
+
+/// How a person's opaque reference is written as the IRI of an [`ItemKey`] (the id after it, as given).
+const PERSON_IRI: &str = "urn:fs-person:";
+
+/// The item of `person`; none for an id that is no valid IRI tail.
+fn item_of(person: &PersonRef) -> Option<ItemKey> {
+    Reference::parse(&format!("{PERSON_IRI}{}", person.as_str()))
+        .ok()
+        .map(ItemKey::Record)
+}
+
+/// The person of `item`, if it is one written by [`item_of`].
+fn person_of(item: &ItemKey) -> Option<PersonRef> {
+    match item {
+        ItemKey::Record(record) => record
+            .canonical()
+            .strip_prefix(PERSON_IRI)
+            .map(PersonRef::new),
+        ItemKey::Choice(_) => None,
+    }
+}
+
+/// Pattern: Adapter – a [`CandidateSource`] as the `Candidates` of the capability `ChoosesFrom`. It answers from what the source
+/// has now: "not there yet" and a failure are an empty page (the picker draws those states from its own `Phase`).
+struct PeopleCandidates {
+    source: Arc<dyn CandidateSource>,
+    limit: usize,
+}
+
+impl Candidates for PeopleCandidates {
+    fn find(&self, typed: &Written, _from: Option<&PageCursor>) -> Page<ItemKey> {
+        let found = self
+            .source
+            .search(typed.as_str(), self.limit)
+            .ok()
+            .flatten()
+            .map(|page| page.items)
+            .unwrap_or_default();
+        Page {
+            items: found.iter().filter_map(|c| item_of(&c.reference)).collect(),
+            next: None,
+        }
+    }
+}
 
 /// What the list shows.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -29,12 +78,15 @@ pub enum Notice {
 }
 
 /// Query, answer, choice and cursor.
-#[derive(Clone)]
+///
+/// What is chosen and what was typed are kept by the [`Picks`] of the capability `ChoosesFrom` (the same state every chooser has).
 pub struct Picking {
     pub(super) source: Arc<dyn CandidateSource>,
-    pub(super) query: String,
+    pub(super) picks: Picks,
+    /// What `picks` holds, read back as people and text after every step (the accessors hand out borrows).
+    pub(super) people: Vec<PersonRef>,
+    pub(super) typed: String,
     pub(super) phase: Phase,
-    pub(super) chosen: Vec<PersonRef>,
     pub(super) cursor: Option<PersonRef>,
     pub(super) selection: Selection,
     pub(super) require_choice: bool,
@@ -45,15 +97,24 @@ pub struct Picking {
 impl Picking {
     /// A picker over `source`: asks it at once for the first candidates.
     pub fn new(source: Arc<dyn CandidateSource>, limit: usize) -> Self {
+        let limit = limit.clamp(1, 50);
+        let picks = Picks::new(
+            Pick::Many,
+            Arc::new(PeopleCandidates {
+                source: Arc::clone(&source),
+                limit,
+            }),
+        );
         let mut me = Self {
             source,
-            query: String::new(),
+            picks,
+            people: Vec::new(),
+            typed: String::new(),
             phase: Phase::Loading,
-            chosen: Vec::new(),
             cursor: None,
             selection: Selection::Multiple,
             require_choice: false,
-            limit: limit.clamp(1, 50),
+            limit,
             notice: None,
         };
         me.ask();
@@ -61,7 +122,7 @@ impl Picking {
     }
 
     fn ask(&mut self) {
-        self.phase = match self.source.search(&self.query, self.limit) {
+        self.phase = match self.source.search(&self.typed, self.limit) {
             Ok(None) => Phase::Loading,
             Ok(Some(page)) => Phase::Ready(page),
             Err(e) => Phase::Failed(e),
@@ -70,22 +131,23 @@ impl Picking {
 
     /// Start with these people chosen (kept as given, in order, without doubles).
     pub fn choose(&mut self, people: Vec<PersonRef>) {
-        for p in people {
-            if !self.chosen.contains(&p) {
-                self.chosen.push(p);
+        for item in people.into_iter().filter_map(|person| item_of(&person)) {
+            let _told = self.picks.choose(&item);
+            if self.selection == Selection::Single && !self.picks.chosen().0.is_empty() {
+                break;
             }
         }
-        if self.selection == Selection::Single {
-            self.chosen.truncate(1);
-        }
+        self.sync();
     }
 
     /// One person or several.
     pub fn set_selection(&mut self, selection: Selection) {
         self.selection = selection;
-        if selection == Selection::Single {
-            self.chosen.truncate(1);
-        }
+        self.picks.set_pick(match selection {
+            Selection::Single => Pick::One,
+            Selection::Multiple => Pick::Many,
+        });
+        self.sync();
     }
 
     /// Confirm only with somebody chosen.
@@ -100,12 +162,18 @@ impl Picking {
 
     /// The text typed.
     pub fn query(&self) -> &str {
-        &self.query
+        &self.typed
     }
 
     /// The people chosen, in order.
     pub fn chosen(&self) -> &[PersonRef] {
-        &self.chosen
+        &self.people
+    }
+
+    /// Read what `picks` holds back into the borrows of [`Picking::chosen`] and [`Picking::query`].
+    fn sync(&mut self) {
+        self.people = self.picks.chosen().0.iter().filter_map(person_of).collect();
+        self.picks.typed().as_str().clone_into(&mut self.typed);
     }
 
     /// The line from "assign to me", if there is one.
@@ -138,7 +206,8 @@ impl Picking {
 
     /// Narrow the list: a new query, a new ask.
     pub fn set_query(&mut self, text: &str) -> Outcome {
-        self.query = text.to_string();
+        let _told = self.picks.narrow(&Written::new(text));
+        self.sync();
         self.notice = None;
         self.ask();
         Outcome::Changed
@@ -146,21 +215,23 @@ impl Picking {
 
     /// Choose or unchoose. A person who is chosen but not among the rows (an earlier choice, "assign to me") can be taken away.
     pub fn toggle(&mut self, person: &PersonRef) -> Outcome {
-        let held = self.chosen.iter().position(|p| p == person);
+        let held = self.people.contains(person);
         let shown = self.rows().contains(&person);
         self.notice = None;
+        let Some(item) = item_of(person) else {
+            return Outcome::Refused(Refusal::NoSuchCandidate);
+        };
         match (held, shown) {
-            (Some(i), _) => {
-                self.chosen.remove(i);
+            (true, _) => {
+                let _told = self.picks.unchoose(&item);
             }
-            (None, true) => {
-                if self.selection == Selection::Single {
-                    self.chosen.clear();
-                }
-                self.chosen.push(person.clone());
+            // choosing in one-mode replaces the choice: that rule lives in the state
+            (false, true) => {
+                let _told = self.picks.choose(&item);
             }
-            (None, false) => return Outcome::Refused(Refusal::NoSuchCandidate),
+            (false, false) => return Outcome::Refused(Refusal::NoSuchCandidate),
         }
+        self.sync();
         if shown {
             self.cursor = Some(person.clone());
         }
@@ -173,13 +244,14 @@ impl Picking {
         match self.source.me() {
             Ok(Some(me)) => {
                 self.notice = None;
-                if self.selection == Selection::Single {
-                    self.chosen.clear();
+                match item_of(&me) {
+                    Some(item) => {
+                        let _told = self.picks.choose(&item);
+                        self.sync();
+                        Outcome::Changed
+                    }
+                    None => Outcome::Refused(Refusal::NoMe),
                 }
-                if !self.chosen.contains(&me) {
-                    self.chosen.push(me);
-                }
-                Outcome::Changed
             }
             Ok(None) => {
                 self.notice = Some(Notice::NoMe);
@@ -212,9 +284,9 @@ impl Picking {
 
     /// Done: the references chosen, also those the query hides.
     pub fn confirm(&self) -> Outcome {
-        if self.require_choice && self.chosen.is_empty() {
+        if self.require_choice && self.people.is_empty() {
             return Outcome::Refused(Refusal::NothingChosen);
         }
-        Outcome::Confirmed(self.chosen.clone())
+        Outcome::Confirmed(self.people.clone())
     }
 }

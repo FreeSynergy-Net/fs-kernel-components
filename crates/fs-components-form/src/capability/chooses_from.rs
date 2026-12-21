@@ -63,6 +63,14 @@ impl Picks {
         done(changed)
     }
 
+    /// Change between one and many; going to one keeps the first of what is chosen.
+    pub fn set_pick(&mut self, pick: Pick) {
+        self.pick = pick;
+        if pick == Pick::One {
+            lock(&self.chosen).picked.0.truncate(1);
+        }
+    }
+
     /// One or many.
     pub fn pick(&self) -> Pick {
         self.pick
@@ -98,6 +106,11 @@ impl Picks {
     /// What is chosen.
     pub fn chosen(&self) -> Picked {
         lock(&self.chosen).picked.clone()
+    }
+
+    /// What was typed to narrow the candidates.
+    pub fn typed(&self) -> Written {
+        lock(&self.chosen).typed.clone()
     }
 
     /// Narrow the candidates by typing.

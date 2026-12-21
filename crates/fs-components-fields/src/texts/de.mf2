@@ -68,6 +68,7 @@ hint.phone.number = Nummer
 hint.reference.iri = Verweis (Adresse)
 hint.choice.key = Wählen
 field.measure = Menge
+field.choice.search = Tippen, um die Auswahl einzugrenzen
 notice.choice.empty = Es gibt nichts zu wählen.
 notice.reference.no-source = Hier gibt es nichts zu suchen.
 hint.dateTime.date = Datum JJJJ-MM-TT
