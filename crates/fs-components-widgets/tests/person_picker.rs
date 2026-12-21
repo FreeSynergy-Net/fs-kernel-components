@@ -256,3 +256,19 @@ fn the_cursor_moves_over_the_rows_and_stops_at_the_ends() {
     p.set_query("zzz");
     assert_eq!(p.move_cursor(1), Outcome::Refused(Refusal::Empty));
 }
+
+#[test]
+fn a_copy_of_a_picker_keeps_what_was_chosen_and_is_independent() {
+    let fake = FakeSource::new(people());
+    let mut one = picking(&fake);
+    one.choose(vec![r("urn:fs-person:1")]);
+    let mut two = one.clone();
+    assert_eq!(chosen(&two), chosen(&one));
+    two.choose(vec![r("urn:fs-person:2")]);
+    assert_eq!(
+        chosen(&one).len(),
+        1,
+        "the copy does not write into the original"
+    );
+    assert_eq!(chosen(&two).len(), 2);
+}
