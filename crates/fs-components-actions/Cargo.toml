@@ -10,7 +10,7 @@ publish = false
 
 [dependencies]
 fs-types.workspace = true
-# The offers (`OffersSource`, `Offers`, `OffersScope`): NEXT release 0.7.17, not out yet (the committed state is not buildable from the registry until then).
+# The offers (`OffersSource`, `Offers`, `OffersScope`): released in 0.7.17 (kit cards 0.7.18).
 fs-kernel-interfaces = { version = "0.7.17", registry = "freesynergy" }
 # `Common`: the one reference to a shared text object.
 fs-components-words = { path = "../fs-components-words", version = "0.13.0" }
