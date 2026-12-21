@@ -35,6 +35,42 @@ pub fn uncaptured_error_line(error: &wgpu::Error) -> String {
 /// The start of every log line this module prints; stable, searched for in logs.
 pub const LOG_PREFIX: &str = "wgpu-log:";
 
+/// The most a target may log, shipped as data (`data/log-caps.toml`): a target that starts with a name there never gets a level above
+/// its cap, not even with `FS_GPU_LOG=trace` (the toolkit's text entry logs the typed value at DEBUG; a secret is typed there).
+#[derive(Debug)]
+pub struct LogCaps(Vec<(String, log::LevelFilter)>);
+
+impl LogCaps {
+    /// The shipped caps.
+    ///
+    /// # Panics
+    /// When the shipped file is not what it says it is (a test reads it).
+    pub fn shipped() -> &'static Self {
+        static CAPS: std::sync::OnceLock<LogCaps> = std::sync::OnceLock::new();
+        CAPS.get_or_init(|| {
+            let table: toml::Table = include_str!("../data/log-caps.toml")
+                .parse()
+                .expect("data/log-caps.toml is TOML");
+            Self(
+                table
+                    .iter()
+                    .map(|(name, level)| {
+                        let level = level.as_str().and_then(|l| l.parse().ok());
+                        (name.clone(), level.expect("a level"))
+                    })
+                    .collect(),
+            )
+        })
+    }
+
+    /// Is `level` from `target` above what the caps allow?
+    pub fn exceeds(&self, target: &str, level: log::Level) -> bool {
+        self.0
+            .iter()
+            .any(|(name, cap)| target.starts_with(name.as_str()) && level > *cap)
+    }
+}
+
 /// Whether a log record of `level` from `target` is wanted: warnings and errors of wgpu, naga and blinc (the driver's reason for a
 /// lost device is logged there), and the information lines of blinc (the adapter it chose). With `verbose` every level of those
 /// three families (`FS_GPU_LOG=trace`: to find which step lost the device).
@@ -42,9 +78,10 @@ pub fn log_wanted(target: &str, level: log::Level, verbose: bool) -> bool {
     let ours = ["wgpu", "naga", "blinc"]
         .iter()
         .any(|p| target.starts_with(p));
-    ours && (verbose
-        || level <= log::Level::Warn
-        || (level == log::Level::Info && target.starts_with("blinc")))
+    ours && !LogCaps::shipped().exceeds(target, level)
+        && (verbose
+            || level <= log::Level::Warn
+            || (level == log::Level::Info && target.starts_with("blinc")))
 }
 
 /// The environment variable that asks for every level: `FS_GPU_LOG=debug` or `trace`.
@@ -136,6 +173,26 @@ mod tests {
         assert!(!log_wanted("wgpu_core", log::Level::Info, false));
         assert!(log_wanted("wgpu_core", log::Level::Trace, true));
         assert!(!log_wanted("hyper", log::Level::Error, true));
+    }
+
+    #[test]
+    fn the_toolkit_text_entry_never_logs_above_info() {
+        // blinc_layout logs the typed value at DEBUG: capped in code even when every level is asked for
+        for verbose in [false, true] {
+            assert!(!log_wanted(
+                "blinc_layout::widgets::text_input",
+                log::Level::Debug,
+                verbose
+            ));
+            assert!(!log_wanted("blinc_layout", log::Level::Trace, verbose));
+        }
+        assert!(log_wanted("blinc_layout", log::Level::Info, false));
+        assert!(
+            log_wanted("blinc_gpu", log::Level::Debug, true),
+            "other targets keep the asked level"
+        );
+        assert!(LogCaps::shipped().exceeds("blinc_layout::x", log::Level::Debug));
+        assert!(!LogCaps::shipped().exceeds("blinc_gpu", log::Level::Trace));
         assert_eq!(
             verbose_level(Some(" Trace ")),
             Some(log::LevelFilter::Trace)
