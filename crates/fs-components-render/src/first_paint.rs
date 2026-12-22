@@ -8,7 +8,12 @@
 //! weight is final and in ONE family. Foreign code stays untouched (CLAUDE.md 10): this only calls the toolkit's own public functions
 //! in the right order.
 
+use std::sync::{Mutex, PoisonError};
+
 use blinc_text::{GenericFont, global_font_registry, use_fontconfig_sans};
+
+/// The stack the faces were settled for, and the family chosen for `system-ui`.
+static SETTLED: Mutex<Option<(String, Option<String>)>> = Mutex::new(None);
 
 /// The weights the UI draws, shipped as data (`data/first-paint.toml`).
 ///
@@ -66,6 +71,12 @@ pub fn family_base(name: &str) -> &str {
 /// Returns the family chosen for `system-ui`, `None` where the platform list stays in place.
 pub fn settle_faces() -> Option<String> {
     let stack = window_stack();
+    let mut done = SETTLED.lock().unwrap_or_else(PoisonError::into_inner);
+    if let Some((same, chosen)) = done.as_ref()
+        && *same == stack
+    {
+        return chosen.clone();
+    }
     let shared = global_font_registry();
     let first = shared
         .lock()
@@ -92,5 +103,18 @@ pub fn settle_faces() -> Option<String> {
             let _ = registry.load_generic_with_style(generic, weight, false);
         }
     }
+    *done = Some((stack, chosen.clone()));
     chosen
+}
+
+/// A style was chosen: when the faces were settled for another stack (the style's own sans), settle them again, so the window still has
+/// ONE family. Before `register_fonts` nothing is settled and nothing is done here (no font scan in a program that draws no window).
+pub(crate) fn resettle_if_settled() {
+    let settled = SETTLED
+        .lock()
+        .unwrap_or_else(PoisonError::into_inner)
+        .is_some();
+    if settled {
+        settle_faces();
+    }
 }

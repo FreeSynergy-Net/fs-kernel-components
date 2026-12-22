@@ -56,8 +56,8 @@ pub fn register_fonts() {
     static ONCE: Once = Once::new();
     ONCE.call_once(|| {
         blinc_noto_emoji::register();
-        crate::first_paint::settle_faces();
     });
+    crate::first_paint::settle_faces();
     if crate::chosen_style() == Some(fs_components_styles::StyleId::Craft) {
         crate::mono::warn_when_missing();
     }
