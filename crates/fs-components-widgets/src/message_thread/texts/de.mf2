@@ -1,0 +1,24 @@
+# Die Wörter des Bausteins message-thread, deutsch. Zwilling von en.mf2.
+message-thread-empty = Noch keine Nachrichten hier.
+message-thread-busy = Nachrichten werden geladen.
+message-thread-partial = Einige Nachrichten konnten nicht geladen werden.
+message-thread-failed = Die Nachrichten konnten nicht geladen werden.
+message-thread-missing = Die Nachricht, auf die sich das bezieht, wird hier nicht gezeigt.
+message-thread-unknown-author = Unbekannter Absender
+message-thread-unread = Neue Nachrichten
+message-thread-reply = Antworten
+message-thread-react = Reagieren
+message-thread-retry = Noch einmal versuchen
+message-thread-show-more = Mehr zeigen
+message-thread-body-cut = Der Rest dieser Nachricht wird nicht gezeigt.
+message-thread-body-html-refused = Diese Nachricht ist in einer Form gesetzt, die hier nicht gezeigt wird.
+message-thread-body-unsupported = Diese Nachricht hat ein Format, das hier nicht gezeigt wird.
+message-thread-image = Das Bild zeigen
+message-thread-image-missing = Zu dieser Nachricht gibt es kein Bild.
+message-thread-image-refused = Dieses Bild wird hier nicht gezeigt.
+message-thread-image-too-large = Das Bild ist zu groß zum Zeigen.
+message-thread-image-unavailable = Das Bild lässt sich hier nicht laden.
+message-thread-image-unreadable = Dieser Inhalt lässt sich nicht als Bild zeigen.
+message-thread-delivery-sent = Gesendet
+message-thread-delivery-delivered = Zugestellt
+message-thread-delivery-failed = Nicht zugestellt

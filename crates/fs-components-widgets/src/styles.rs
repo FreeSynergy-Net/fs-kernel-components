@@ -6,9 +6,9 @@ use crate::{
     agent_tree, avatar_group, badge, banner, breadcrumb, card, carousel, checklist, chip,
     column_table, detail_page, dialogs, disclosure, drop_zone, feed, field_card, file_preview,
     file_tile, grid, head_bar, help, lightbox, list_view, listbox, message_composer, message_list,
-    meter, name_dialog, participant, person_face, person_picker, picture_view, plan, popover,
-    progress, select, share_dialog, slider, sortable_list, splitter, states, table, tabs,
-    task_card, text_view, tile_grid, toast, tool_call, toolbar, tooltip, transfer_list, tree,
+    message_thread, meter, name_dialog, participant, person_face, person_picker, picture_view,
+    plan, popover, progress, select, share_dialog, slider, sortable_list, splitter, states, table,
+    tabs, task_card, text_view, tile_grid, toast, tool_call, toolbar, tooltip, transfer_list, tree,
     tree_view,
 };
 
@@ -32,6 +32,7 @@ pub fn styles() -> String {
         sortable_list::STYLES,
         lightbox::STYLES,
         picture_view::STYLES,
+        message_thread::STYLES,
         share_dialog::STYLES,
         person_picker::STYLES,
         name_dialog::STYLES,

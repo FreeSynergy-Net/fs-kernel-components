@@ -34,6 +34,11 @@ fs-components-styles = { path = "../fs-components-styles", version = "0.15.1" }
 fs-components-words = { path = "../fs-components-words", version = "0.15.1" }
 fs-components-mf2 = { path = "../fs-components-mf2", version = "0.15.1" }
 base64 = "0.22"
+# `message-thread`: a message in markdown is drawn by the reading view of the rich-text component (its blocks are `fs-components-editor`'s).
+fs-components-rich = { path = "../fs-components-rich", version = "0.15.0" }
+fs-components-editor = { path = "../fs-components-editor", version = "0.15.0" }
+# `message-thread`: the day of a message (RFC 3339 `sent`) in the zone of the reader.
+chrono = { version = "0.4", default-features = false, features = ["alloc"] }
 # The limits of a picture are data (`data/picture-limits.toml`).
 toml = "0.8"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp"] }

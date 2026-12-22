@@ -1,0 +1,9 @@
+# What `message-thread` draws of a message before it asks the reader (CLAUDE.md 7a.10: data, not code). The code holds a CEILING (a
+# security floor) above which no value of this file counts: a stricter value is used, a weaker one is cut down to the ceiling.
+[message]
+# The most characters of one body drawn before "show more".
+collapsed_chars = 1200
+# The most characters of one body drawn at all, also after "show more" (the rest is said to be cut).
+shown_chars = 20000
+# The most characters of the excerpt of a quoted message.
+excerpt_chars = 120

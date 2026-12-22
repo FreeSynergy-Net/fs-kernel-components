@@ -1,0 +1,24 @@
+# The words of the block message-thread, English (ADR 0057: MessageFormat 2). Every id needs a German twin in de.mf2.
+message-thread-empty = No messages here yet.
+message-thread-busy = Loading messages.
+message-thread-partial = Some messages could not be loaded.
+message-thread-failed = The messages could not be loaded.
+message-thread-missing = The message this answers is not shown here.
+message-thread-unknown-author = Unknown sender
+message-thread-unread = New messages
+message-thread-reply = Reply
+message-thread-react = React
+message-thread-retry = Try again
+message-thread-show-more = Show more
+message-thread-body-cut = The rest of this message is not shown.
+message-thread-body-html-refused = This message is formatted in a way that is not shown here.
+message-thread-body-unsupported = This message has a format that is not shown here.
+message-thread-image = Show the picture
+message-thread-image-missing = There is no picture for this message.
+message-thread-image-refused = This picture is not shown here.
+message-thread-image-too-large = The picture is too large to show.
+message-thread-image-unavailable = The picture cannot be loaded here.
+message-thread-image-unreadable = This content cannot be shown as a picture.
+message-thread-delivery-sent = Sent
+message-thread-delivery-delivered = Delivered
+message-thread-delivery-failed = Not delivered

@@ -10,7 +10,7 @@ mod draw;
 pub mod form_view;
 mod limits;
 mod reading;
-mod sniff;
+pub(crate) mod sniff;
 mod styles;
 mod words;
 
