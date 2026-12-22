@@ -130,6 +130,13 @@ impl Grid {
             .map_or_else(|| words.to_owned(), |f| f.words(c, words, marked))
     }
 
+    /// The head `label` of column `c` as it is drawn: one line.
+    pub(super) fn head_in(&self, c: usize, label: &str) -> String {
+        self.fitted
+            .as_ref()
+            .map_or_else(|| label.to_owned(), |f| f.head(c, label))
+    }
+
     /// The variant `headless`: no head row (the cells say themselves what they are, as the tiles of a tile grid do).
     #[must_use]
     pub fn headless(mut self) -> Self {

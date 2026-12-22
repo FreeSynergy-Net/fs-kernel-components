@@ -88,7 +88,9 @@ impl Grid {
             cell = match self.view.head(&col.key) {
                 Some(own) => cell.child(own),
                 None => cell.child(
-                    text(self.shown_in(c, &col.label, false)).class("fs-grid-headcell-text"),
+                    text(self.head_in(c, &col.label))
+                        .class("fs-grid-headcell-text")
+                        .no_wrap(),
                 ),
             };
             head = head.child(cell);

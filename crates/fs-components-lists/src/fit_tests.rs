@@ -197,3 +197,12 @@ fn a_text_of_more_lines_than_allowed_ends_in_an_ellipsis_at_a_word_end() {
     // a text that fits is untouched
     assert_eq!(columns.words(0, "alpha beta", false), "alpha beta");
 }
+
+#[test]
+fn the_measured_weights_are_those_the_style_sheets_draw() {
+    // the head: 700 in both sheets; the chosen row: 600 in both (the weights are measured, never copied apart from the sheets)
+    for sheet in [crate::table::STYLES, crate::grid::STYLES] {
+        assert!(sheet.contains(&format!("font-weight: {}", crate::fit::HEAD_WEIGHT)));
+        assert!(sheet.contains("font-weight: 600"));
+    }
+}

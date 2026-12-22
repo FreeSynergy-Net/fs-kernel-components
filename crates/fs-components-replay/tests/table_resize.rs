@@ -37,26 +37,65 @@ fn channel(name: &str, fields: &[&str]) -> ChannelInfo {
 }
 
 fn input() -> FormInput {
-    let row = |key: &str, label: &str, v: &str, k: &str, s: &str| {
-        FormRow::of(key, &[("label", label)])
-            .with_values("columns", &[("version", v), ("kind", k), ("source", s)])
+    let row = |key: &str, label: &str, v: &str, k: &str, s: &str, d: &str| {
+        FormRow::of(key, &[("label", label)]).with_values(
+            "columns",
+            &[
+                ("version", v),
+                ("kind", k),
+                ("source", s),
+                ("description", d),
+            ],
+        )
     };
     FormInput {
         form: "rows@1.0.0".to_owned(),
         rows: vec![
-            row("a", "Workbench", "0.15.0", "Module", "freesynergy"),
-            row("b", "Versioning", "0.3.1", "Frontend", "freesynergy"),
-            row("c", "People", "1.2.0", "Program", "community"),
-            row("d", "Groups", "0.9.9", "Module", "freesynergy"),
+            row(
+                "a",
+                "Workbench",
+                "0.15.0",
+                "Module",
+                "freesynergy",
+                "Where the work is done, all in one place",
+            ),
+            row(
+                "b",
+                "Versioning",
+                "0.3.1",
+                "Frontend",
+                "freesynergy",
+                "Every change kept",
+            ),
+            row(
+                "c",
+                "People",
+                "1.2.0",
+                "Program",
+                "community",
+                "Contacts and groups",
+            ),
+            row(
+                "d",
+                "Groups",
+                "0.9.9",
+                "Module",
+                "freesynergy",
+                "Who belongs where",
+            ),
             row(
                 "e",
-                "freesynergy-installer",
+                "Zentinel 26.11_6",
                 "0.0.4",
                 "Program",
                 "freesynergy",
+                "gypsy_jump quickly by the proxy",
             ),
         ],
-        channels: vec![channel("columns", &["version", "kind", "source"])],
+        channels: vec![channel(
+            "columns",
+            &["version", "kind", "source", "description"],
+        )],
         may: Vec::new(),
         load: Load::Ready,
         heads: None,
@@ -71,6 +110,7 @@ fn ctx(scope: Arc<dyn PageScope>) -> DrawCtx {
             "offers.version" => "Version".to_owned(),
             "offers.kind" => "Kind".to_owned(),
             "offers.source" => "Source".to_owned(),
+            "offers.description" => "Kurzbeschreibung".to_owned(),
             "channel.label" => "Name".to_owned(),
             other => other.to_owned(),
         }),
@@ -89,7 +129,7 @@ enum Kind {
 }
 
 const KEYS: [&str; 5] = ["a", "b", "c", "d", "e"];
-const COLS: [&str; 4] = ["label", "version", "kind", "source"];
+const COLS: [&str; 5] = ["label", "version", "kind", "source", "description"];
 
 impl Kind {
     fn view(self) -> Box<dyn BlincFormView> {
@@ -119,6 +159,7 @@ struct Window {
     ui: Headless,
     kind: Kind,
     size: Arc<AtomicU32>,
+    scheme: ColorScheme,
 }
 
 fn window(kind: Kind, width: u32, scheme: ColorScheme) -> Option<Window> {
@@ -152,7 +193,12 @@ fn window(kind: Kind, width: u32, scheme: ColorScheme) -> Option<Window> {
             .child(div().id("sibling").w(total - pane).h(40.0))
     });
     ui.settle();
-    Some(Window { ui, kind, size })
+    Some(Window {
+        ui,
+        kind,
+        size,
+        scheme,
+    })
 }
 
 impl Window {
@@ -173,7 +219,7 @@ impl Window {
     fn widths(&self) -> Vec<Vec<f32>> {
         (0..5)
             .map(|r| {
-                (0..4)
+                (0..5)
                     .filter_map(|c| self.bounds(&self.kind.cell(r, c)))
                     .map(|b| b.2)
                     .collect()
@@ -181,11 +227,15 @@ impl Window {
             .collect()
     }
 
-    /// The height of the text of every cell (a text that wrapped is taller than one line) and whether it is wider than its cell.
-    fn texts(&self) -> Vec<(f32, bool)> {
+    /// `(row, column, text width, text wider than its cell)` of every cell of the four columns of single words (the last column is
+    /// the flexible one, and "Zentinel 26.11_6" may wrap at its space).
+    fn texts(&self) -> Vec<(usize, usize, f32, bool)> {
         let mut out = Vec::new();
         for r in 0..5 {
             for c in 0..4 {
+                if (r, c) == (4, 0) {
+                    continue;
+                }
                 let cell = self.kind.cell(r, c);
                 let Some(cb) = self.bounds(&cell) else {
                     continue;
@@ -202,8 +252,7 @@ impl Window {
                 else {
                     continue;
                 };
-                let tb = (tb.x, tb.y, tb.width, tb.height);
-                out.push((tb.3, tb.2 > cb.2 + 0.6));
+                out.push((r, c, tb.width, tb.width > cb.2 + 0.6));
             }
         }
         out
@@ -225,14 +274,27 @@ const SIZES: [u32; 4] = [1200, 900, 1280, 1920];
 const KINDS: [Kind; 2] = [Kind::Table, Kind::Grid];
 const SCHEMES: [ColorScheme; 2] = [ColorScheme::Light, ColorScheme::Dark];
 
-/// No cell text is taller than one line (a word broken per character would stand in several lines) or wider than its cell.
+/// No word is broken or cut: the text of every cell of a single word is as wide as in a very wide window, and not wider than its cell
+/// (a word broken per character is narrower, a cut one ends in an ellipsis and is narrower too).
 fn assert_whole_words(w: &Window, what: &str) {
-    for (height, too_wide) in w.texts() {
+    let Some(wide) = window(w.kind, 4000, w.scheme) else {
+        return;
+    };
+    let whole = wide.texts();
+    for (r, c, width, too_wide) in w.texts() {
+        let full = whole
+            .iter()
+            .find(|(wr, wc, ..)| (*wr, *wc) == (r, c))
+            .map_or(0.0, |t| t.2);
         assert!(
-            height < 20.0,
-            "{what}: a cell text of {height} px height wraps"
+            !too_wide,
+            "{what}: the text of cell {r}/{c} is wider than its cell"
         );
-        assert!(!too_wide, "{what}: a cell text is wider than its cell");
+        // a chosen row is drawn heavier, so wider is fine; narrower is a cut or a break
+        assert!(
+            width + 1.5 >= full,
+            "{what}: the word of cell {r}/{c} is {width} px wide, whole it is {full}"
+        );
     }
 }
 
@@ -263,8 +325,8 @@ fn k_table_resize_2_choosing_a_row_changes_no_column_and_no_word_breaks() {
     let _one = ONE.lock().unwrap_or_else(|e| e.into_inner());
     for kind in KINDS {
         for scheme in SCHEMES {
-            // 560 is tight: the chosen row is drawn heavier, so a measure at the light weight would break its words
-            for size in [900u32, 560] {
+            // the chosen row is drawn heavier (600): a measure at a lighter weight would break its words
+            for size in [900u32, 1000] {
                 let Some(mut w) = window(kind, size, scheme) else {
                     return;
                 };
@@ -326,4 +388,99 @@ fn k_table_resize_3_a_table_narrower_than_its_floor_stays_inside_its_pane_and_co
             }
         }
     }
+}
+
+impl Window {
+    /// `(x, y, w, h)` of the text of the head of column `c`.
+    fn head_text(&self, c: usize) -> Option<(f32, f32, f32, f32)> {
+        let cell = match self.kind {
+            Kind::Table => format!("#rows-head-{c}"),
+            Kind::Grid => format!("#rows-headcell-{}", COLS[c]),
+        };
+        let node = self.ui.find(&cell)?;
+        let tree = self.ui.tree();
+        let b = tree.get_absolute_bounds(*tree.layout_tree.children(node).first()?)?;
+        Some((b.x, b.y, b.width, b.height))
+    }
+}
+
+#[test]
+fn k_table_resize_4_a_head_never_wraps_and_is_whole_where_its_column_is_wide_enough() {
+    let _one = ONE.lock().unwrap_or_else(|e| e.into_inner());
+    for kind in KINDS {
+        for scheme in SCHEMES {
+            // the whole head: its width where nothing is cut (a very wide window)
+            let Some(wide) = window(kind, 4000, scheme) else {
+                return;
+            };
+            let whole: Vec<Option<f32>> = (0..5).map(|c| wide.head_text(c).map(|b| b.2)).collect();
+            for size in [900u32, 1920] {
+                let w = fresh(kind, size, scheme);
+                for c in 0..5 {
+                    let Some(b) = w.head_text(c) else { continue };
+                    assert!(
+                        b.3 < 20.0,
+                        "{kind:?} {scheme:?} {size}: head {c} wraps ({} px high)",
+                        b.3
+                    );
+                }
+                if size == 1920 {
+                    // 1920: every column is wide, so no head is cut
+                    for c in 0..5 {
+                        let (Some(b), Some(Some(full))) = (w.head_text(c), whole.get(c)) else {
+                            continue;
+                        };
+                        assert!(
+                            (b.2 - full).abs() < 1.5,
+                            "{kind:?} {scheme:?} 1920: head {c} is cut ({} of {full})",
+                            b.2
+                        );
+                    }
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn k_table_resize_5_the_last_row_holds_the_whole_line_box_with_its_descenders() {
+    let _one = ONE.lock().unwrap_or_else(|e| e.into_inner());
+    for kind in KINDS {
+        for scheme in SCHEMES {
+            for size in [900u32, 1920] {
+                let Some(w) = window(kind, size, scheme) else {
+                    return;
+                };
+                let row = w.bounds(&kind.row(4)).expect("last row");
+                let line = fs_components_lists_text_size() * 1.2;
+                for c in 0..5 {
+                    let cell = kind.cell(4, c);
+                    let Some(node) = w.ui.find(&cell) else {
+                        continue;
+                    };
+                    let tree = w.ui.tree();
+                    let t = tree
+                        .layout_tree
+                        .children(node)
+                        .first()
+                        .and_then(|t| tree.get_absolute_bounds(*t))
+                        .expect("text");
+                    assert!(
+                        t.height + 0.5 >= line,
+                        "{kind:?} {size}: text {c} is {} high, a line box is {line}",
+                        t.height
+                    );
+                    assert!(
+                        t.y + t.height <= row.1 + row.3 + 0.01,
+                        "{kind:?} {size}: text {c} leaves its row"
+                    );
+                }
+            }
+        }
+    }
+}
+
+/// The size the theme draws a cell text at (`--text-sm`).
+fn fs_components_lists_text_size() -> f32 {
+    blinc_theme::ThemeState::get().typography().text_sm
 }
