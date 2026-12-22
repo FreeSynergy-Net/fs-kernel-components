@@ -14,6 +14,7 @@ use super::codes::{AcceptsCode, keys};
 use super::forms::FormRef;
 use super::layout::{Empty, PlaceSpec, Sizing, UserAct};
 use super::mark::MarkRule;
+use super::role::BlockRole;
 use super::parse::read_blocks_in;
 use super::renders::Renders;
 use super::reports::Report;
@@ -25,10 +26,10 @@ use semver::Version;
 
 /// The block contract version that carries `accepts` and `renders` (0.2 has neither, 0.3 only `accepts`; 0.5 names the gesture slots by the triggers, 0.6 drops the variants `color-0` to `color-5` of `calendar-grid`, 0.7 adds the place option `view.day-start` and the block key `empty = "keep"` of `calendar-grid`): three parts, read as
 /// a `semver::Version` (VERSION-EINE-QUELLE), never compared as text.
-pub const CONTRACT_VERSION: &str = "0.19.0";
+pub const CONTRACT_VERSION: &str = "0.20.0";
 
 /// The same version as a `semver::Version`; `CONTRACT_VERSION` is its text (a test holds them together).
-const WANT: Version = Version::new(0, 19, 0);
+const WANT: Version = Version::new(0, 20, 0);
 
 /// One block and the slots it accepts (`[]` for a frame without data).
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -44,6 +45,8 @@ pub struct BlockSpec {
     pub reports: Vec<Report>,
     /// What it does with the channel `mark` (key `mark`, since 0.18); not said = a source that fills it is refused.
     pub mark: MarkRule,
+    /// What part of a window it is (key `role`, since 0.20); not said = `element`.
+    pub role: BlockRole,
     /// The views its component can draw (key `views`); empty = it has none.
     pub views: Vec<KindKey>,
     /// The capabilities its component declares (key `has`, words of the fields of `Capabilities`); empty = none said.

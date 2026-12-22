@@ -2,7 +2,7 @@
 
 Erzeugt aus `contract/blocks/*.toml` mit `contract/render`. Nicht von Hand ändern.
 
-Vertragsversion: **0.19.0**
+Vertragsversion: **0.20.0**
 
 ## Allgemeine Bausteine (73)
 

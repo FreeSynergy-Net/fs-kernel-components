@@ -7,7 +7,7 @@ mod support;
 use fs_components_catalog::{AcceptsCode, BlockCatalog, Empty};
 use support::util::*;
 
-const VOCAB: &str = "[contract]\nversion = \"0.19.0\"\n[vocabulary]\nstates = [\"default\"]\n";
+const VOCAB: &str = "[contract]\nversion = \"0.20.0\"\n[vocabulary]\nstates = [\"default\"]\n";
 
 fn read(extra: &str) -> Result<BlockCatalog, Vec<fs_types::coded::Coded<AcceptsCode>>> {
     BlockCatalog::read(
