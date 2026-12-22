@@ -17,6 +17,7 @@ use crate::form_write::FormWrite;
 use crate::overlays::{NoOverlays, Overlays};
 use crate::page_scope::{NoScope, PageScope};
 use crate::view_choice::{ViewChoice, ViewName};
+use crate::viewer::Viewer;
 use fs_types::CheckedName;
 
 pub use crate::place_info::PlaceInfo;
@@ -63,6 +64,9 @@ pub struct DrawCtx {
     /// The content a record refers to (a picture by its reference): resolved by the host, never fetched by a block.
     /// [`DrawCtx::new`] gives [`NoContents`] (nothing resolves); the host replaces it ([`DrawCtx::with_contents`]).
     pub contents: Arc<dyn Contents>,
+    /// Who reads the page and in which zone ([`DrawCtx::with_viewer`]): what "mine" and "midnight" mean. [`DrawCtx::new`] gives none
+    /// (nothing is mine, days are cut at UTC midnight); the host replaces it.
+    pub viewer: Option<Viewer>,
 }
 
 impl DrawCtx {
@@ -90,6 +94,7 @@ impl DrawCtx {
             scope: Arc::new(NoScope),
             window_views: None,
             contents: Arc::new(NoContents),
+            viewer: None,
         }
     }
 
@@ -133,6 +138,13 @@ impl DrawCtx {
     #[must_use]
     pub fn with_contents(mut self, contents: Arc<dyn Contents>) -> Self {
         self.contents = contents;
+        self
+    }
+
+    /// The same context with the reader of the page (Dependency Injection: the host passes them in).
+    #[must_use]
+    pub fn with_viewer(mut self, viewer: Viewer) -> Self {
+        self.viewer = Some(viewer);
         self
     }
 

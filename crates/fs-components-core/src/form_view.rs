@@ -6,6 +6,7 @@
 
 pub use fs_components_form::form_view::{DrawCtx, FormView, Mounted, PlaceInfo, said_or};
 pub use fs_components_form::unit_view;
+pub use fs_components_form::viewer::{UtcOffset, Viewer};
 
 pub use crate::form_view_blinc::{BlincFormView, BlincMounted};
 
