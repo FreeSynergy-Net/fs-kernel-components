@@ -81,6 +81,11 @@ impl BlincMounted for MountedThread {
 
 impl Mounted for MountedThread {
     fn refresh(&self, input: FormInput) {
-        *self.held.lock().unwrap_or_else(PoisonError::into_inner) = input;
+        let before = std::mem::replace(
+            &mut *self.held.lock().unwrap_or_else(PoisonError::into_inner),
+            input.clone(),
+        );
+        // A chosen message that left the source is taken back from the page (what `reports = ["choice"]` promises).
+        ChoosingRows::in_window(&self.ctx).drop_removed(&before.rows, &input);
     }
 }
