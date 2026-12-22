@@ -151,6 +151,13 @@ impl Table {
             .map_or_else(|| words.to_owned(), |f| f.words(c, words, marked))
     }
 
+    /// The head `label` of column `c` as it is drawn: one line.
+    fn head_shown(&self, c: usize, label: &str) -> String {
+        self.fitted
+            .as_ref()
+            .map_or_else(|| label.to_owned(), |f| f.head(c, label))
+    }
+
     /// Row `row` as a record, when the table was given records.
     fn record(&self, r: usize, row: Div) -> Div {
         let Some(records) = &self.records else {
@@ -217,13 +224,14 @@ impl Table {
                 .enumerate()
                 .filter(|(c, _)| !self.dropped(*c))
             {
-                head = head.child(self.cell(
-                    format!("{}-head-{c}", self.id),
-                    &col.label,
-                    "columnheader",
-                    "fs-table-headcell-text",
-                    c,
-                ));
+                head = head.child(
+                    self.frame(format!("{}-head-{c}", self.id), "columnheader", c)
+                        .child(
+                            text(self.head_shown(c, &col.label))
+                                .class("fs-table-headcell-text")
+                                .no_wrap(),
+                        ),
+                );
             }
         }
         root = root.child(div().attr("role", "rowgroup").child(head));

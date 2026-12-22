@@ -21,6 +21,9 @@ const EDGE_AND_AIR: f32 = 6.0;
 const ROUNDING: f32 = 0.5;
 /// The words are measured as the chosen row draws them (the heaviest of the body cells), so choosing a row breaks no word.
 const WEIGHT: u16 = 600;
+/// The words of a head are measured as the head draws them (`font-weight: 700` of `.fs-table-headcell-text` and `.fs-grid-headcell-text`;
+/// a test holds both style sheets to this number), so a head wraps or is cut by its own width and not by a lighter one.
+pub(crate) const HEAD_WEIGHT: u16 = 700;
 
 /// The widths of the columns of one table, in pixels (`0` = the column is dropped).
 #[derive(Clone, Debug, PartialEq)]
@@ -101,6 +104,16 @@ impl Columns {
         self.widths.get(c).copied().unwrap_or_default()
     }
 
+    /// The head `label` as column `c` shows it: one line, as it is when it fits, else cut with an ellipsis (a head never wraps).
+    pub(crate) fn head(&self, c: usize, label: &str) -> String {
+        fit_weighted(
+            label,
+            self.width(c) - self.edges + ROUNDING,
+            text_size(),
+            HEAD_WEIGHT,
+        )
+    }
+
     /// `words` as column `c` shows them: every word that is wider than the column ends in an ellipsis; `marked` = a mark stands
     /// beside them.
     pub(crate) fn words(&self, c: usize, words: &str, marked: bool) -> String {
@@ -165,8 +178,9 @@ impl Ask {
             ask.floor = ask.floor.max(longest_word(line));
             ask.wish = ask.wish.max(wide(line));
         }
-        ask.need = ask.floor.max(longest_word(head));
-        ask.wish = ask.wish.max(wide(head)).max(ask.need);
+        // a head never wraps (one line, cut by an ellipsis only when its column is truly too narrow): its whole width is its need
+        ask.need = ask.floor.max(wide_in(head, HEAD_WEIGHT));
+        ask.wish = ask.wish.max(ask.need);
         ask
     }
 
@@ -185,7 +199,11 @@ fn longest_word(line: &str) -> f32 {
 }
 
 pub(crate) fn wide(text: &str) -> f32 {
-    width_of(text, text_size(), WEIGHT)
+    wide_in(text, WEIGHT)
+}
+
+fn wide_in(text: &str, weight: u16) -> f32 {
+    width_of(text, text_size(), weight)
 }
 
 /// `room` shared among columns with these floors, needs and wishes (one of each per column; floor <= need <= wish).
