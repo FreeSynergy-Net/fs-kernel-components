@@ -11,6 +11,7 @@ use fs_components_styles::{Style, StyleId};
 use fs_components_words::{DateNames, Locale};
 
 use crate::clock::{Clock, SystemClock};
+use crate::contents::{Contents, NoContents};
 use crate::form_read::FormInput;
 use crate::form_write::FormWrite;
 use crate::overlays::{NoOverlays, Overlays};
@@ -59,6 +60,9 @@ pub struct DrawCtx {
     /// The view choice of the window, when the host has one ([`DrawCtx::with_view_choice`]); read it through
     /// [`DrawCtx::view_choice`], which knows whether this place follows it.
     window_views: Option<Arc<ViewChoice>>,
+    /// The content a record refers to (a picture by its reference): resolved by the host, never fetched by a block.
+    /// [`DrawCtx::new`] gives [`NoContents`] (nothing resolves); the host replaces it ([`DrawCtx::with_contents`]).
+    pub contents: Arc<dyn Contents>,
 }
 
 impl DrawCtx {
@@ -85,6 +89,7 @@ impl DrawCtx {
             overlays: Arc::new(NoOverlays),
             scope: Arc::new(NoScope),
             window_views: None,
+            contents: Arc::new(NoContents),
         }
     }
 
@@ -121,6 +126,13 @@ impl DrawCtx {
     #[must_use]
     pub fn with_page_scope(mut self, scope: Arc<dyn PageScope>) -> Self {
         self.scope = scope;
+        self
+    }
+
+    /// The same context with the content accessor of the host (Dependency Injection: how a reference becomes bytes).
+    #[must_use]
+    pub fn with_contents(mut self, contents: Arc<dyn Contents>) -> Self {
+        self.contents = contents;
         self
     }
 

@@ -54,6 +54,7 @@ pub mod page_title;
 pub mod participant;
 pub mod person_face;
 pub mod person_picker;
+pub mod picture_view;
 pub mod plan;
 pub mod quick_add;
 pub mod row_commands;

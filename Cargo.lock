@@ -2371,6 +2371,7 @@ dependencies = [
 name = "fs-components-widgets"
 version = "0.15.0"
 dependencies = [
+ "base64",
  "blinc_animation",
  "blinc_app",
  "blinc_cn",
