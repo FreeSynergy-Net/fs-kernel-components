@@ -4,7 +4,7 @@
 //! them the one after the first pointer event). OFF unless the variable is set: one environment check per call, nothing printed, no
 //! file. Two kinds of text are asked, as the toolkit asks for them: `family-text` (the theme's own sans stack: table cells, headers) and
 //! `generic-text` (no family of its own: `system-ui`, e.g. a detail pane body). Line shape:
-//! `fs-font-dump moment=<m> text=<kind> weight=<w> id=<id> family=<name> style=<style> variation=<wght|none> generation=<n>`.
+//! `FONT_DUMP moment=<m> text=<kind> weight=<w> id=<id> family=<name> style=<style> variation=<wght|none> generation=<n>`.
 
 use std::sync::atomic::{AtomicUsize, Ordering};
 
@@ -38,7 +38,7 @@ pub fn lines(moment: &str) -> Vec<String> {
             let generation = registry.generation();
             let line = match face {
                 Some(f) => format!(
-                    "fs-font-dump moment={moment} text={kind} weight={weight} id={} family={} style={:?} variation={} generation={generation}",
+                    "FONT_DUMP moment={moment} text={kind} weight={weight} id={} family={} style={:?} variation={} generation={generation}",
                     f.id(),
                     f.family_name().replace(' ', "_"),
                     f.weight(),
@@ -46,7 +46,7 @@ pub fn lines(moment: &str) -> Vec<String> {
                         .map_or_else(|| "none".to_owned(), |w| w.to_string()),
                 ),
                 None => format!(
-                    "fs-font-dump moment={moment} text={kind} weight={weight} id=none generation={generation}"
+                    "FONT_DUMP moment={moment} text={kind} weight={weight} id=none generation={generation}"
                 ),
             };
             out.push(line);
