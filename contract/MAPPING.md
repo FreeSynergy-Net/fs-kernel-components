@@ -4,7 +4,7 @@ Generated from `contract/mapping/*.toml` by `contract/render`. Do not edit. Stat
 
 | Origin | mapped | provisional | remove |
 |---|---|---|---|
-| here | 633 | 374 | 65 |
+| here | 634 | 374 | 65 |
 | coming | 0 | 0 | 0 |
 | external | 0 | 45 | 45 |
 
