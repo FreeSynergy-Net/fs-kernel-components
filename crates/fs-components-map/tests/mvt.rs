@@ -4,15 +4,14 @@
 //! it did not make.
 
 mod common;
+mod loading_support;
 
 use std::sync::{Arc, Mutex};
-use std::time::{Duration, Instant};
 
 use common::serial;
 use fs_components_app::Surface;
-use fs_components_map::{
-    MapData, MapPosition, MapSurface, MapViewLabels, Marker, TileBytes, TileId, decode_tile,
-};
+use fs_components_map::{MapData, MapPosition, MapSurface, MapViewLabels, Marker, decode_tile};
+use loading_support::{ManualDrive, Mode, Scripted, run_all};
 use mvt::{GeomEncoder, GeomType, Tile};
 
 fn fixture() -> Vec<u8> {
@@ -72,41 +71,24 @@ impl MapData for Pins {
     }
 }
 
-struct Slow(Mutex<Vec<TileId>>, Vec<u8>);
-impl TileBytes for Slow {
-    fn tile(&self, id: TileId) -> Result<Option<Vec<u8>>, String> {
-        std::thread::sleep(Duration::from_millis(30));
-        self.0.lock().unwrap().push(id);
-        Ok(Some(self.1.clone()))
-    }
-    fn zoom_range(&self) -> (u8, u8) {
-        (0, 2)
-    }
-}
-
 #[test]
 fn the_surface_draws_at_once_and_keeps_the_tiles_that_arrive_later() {
     let _g = serial();
-    let source = Arc::new(Slow(Mutex::default(), fixture()));
-    let surface = MapSurface::new(
+    let source = Scripted::new(Mode::Answer);
+    let surface = MapSurface::from_source(
         "map",
         MapViewLabels::default(),
         Arc::new(Pins(Mutex::default())),
         Some(source.clone()),
+        Arc::new(ManualDrive),
         MapPosition::new(7.44, 46.95, 1.0),
     );
-    let started = Instant::now();
     let _ = surface.build(600.0, 400.0);
-    assert!(
-        started.elapsed() < Duration::from_millis(25),
-        "the draw does not wait for a tile"
-    );
-    let limit = Instant::now() + Duration::from_secs(10);
-    while surface.tiles_kept() == 0 && Instant::now() < limit {
-        std::thread::sleep(Duration::from_millis(10));
-    }
+    assert_eq!(source.asked(), 0, "the draw does not wait for a tile");
+    assert_eq!(surface.tiles_kept(), 0);
+    run_all();
     assert!(surface.tiles_kept() > 0, "a tile arrived and was kept");
     surface.go_to(MapPosition::new(8.0, 47.0, 1.0));
     assert!((surface.position().lon() - 8.0).abs() < 1e-9);
-    assert!(!source.0.lock().unwrap().is_empty());
+    assert!(source.asked() > 0);
 }

@@ -8,7 +8,7 @@ Generated from `contract/mapping/*.toml` by `contract/render`. Do not edit. Stat
 | coming | 0 | 0 | 0 |
 | external | 0 | 45 | 45 |
 
-Test-only names (outside the contract): 58. Exceptions: 40.
+Test-only names (outside the contract): 58. Exceptions: 38.
 
 ## here
 
@@ -1262,8 +1262,6 @@ Test-only names (outside the contract): 58. Exceptions: 40.
 | `fs-filepicker` | name of a worker thread (`.name(..)`) |
 | `fs-files-job` | name of a worker thread (`.name(..)`) |
 | `fs-lightbox` | id of a widget handle (`id: ..`), not a class |
-| `fs-map-tile` | name of a worker thread (`.name(..)`) |
-| `fs-map-watchdog` | name of a worker thread (`.name(..)`) |
 | `fs-person` | scheme of an IRI (`urn:fs-person:<id>`) that names a person as an item key in the person picker, not an element |
 | `fs-pick` | id of a widget handle (`id: ..`), not a class |
 | `fs-settings` | crate name: file label of the shell catalog in fs-settings |
