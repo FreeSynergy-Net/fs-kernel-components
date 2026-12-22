@@ -33,3 +33,4 @@ pub use place::place;
 pub use query::Landing;
 pub use styles::STYLES;
 pub use surface::{RichSurface, key_of_code};
+pub use view::still;

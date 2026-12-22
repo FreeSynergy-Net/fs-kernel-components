@@ -12,6 +12,7 @@ use blinc_layout::stateful::stateful;
 use blinc_layout::svg::svg;
 use blinc_layout::text;
 use blinc_layout::widgets::text_input::set_focused_editable_node;
+use fs_components_editor::Doc;
 use fs_components_styles::{Glyph, Rgba, StyleId, style};
 
 use crate::geometry::{Geometry, Leaf, Marker, Shape, Sort};
@@ -149,6 +150,17 @@ fn draw(g: &Geometry, look: &Look, caret: Option<(f32, f32, f32)>) -> Div {
         root = root.child(at(x - CARET / 2.0, y).w(CARET).h(h).class("fs-re-caret"));
     }
     root
+}
+
+/// `doc` drawn to be READ, `width` px wide: the same blocks, lines and marks as the surface, with no caret and no handler of the
+/// mouse or the keyboard, so nothing can be typed into it or focused. A reader of a message uses this and never a surface.
+///
+/// Pattern: View function (the one `draw` of the surface, called on a surface that is never mounted).
+#[must_use]
+pub fn still(doc: &Doc, style: StyleId, width: f32) -> Div {
+    let surface = RichSurface::with_style(doc, style);
+    surface.set_width(width);
+    draw(&surface.geometry(), &Look::of(style), None)
 }
 
 impl RichSurface {
