@@ -15,8 +15,8 @@ use common::{Input, layout, serial};
 use fs_components_core::form_read::{FormInput, FormRow};
 use fs_components_core::form_view::prelude::*;
 use fs_components_core::states::Load;
-use fs_components_widgets::answer::Reason;
 use fs_components_widgets::detail_page::form_view::View as PageView;
+use fs_components_widgets::refusal::Refusal;
 use fs_components_widgets::row_commands::RowEvents;
 use fs_components_widgets::tile_grid::{Tile, TileGrid};
 
@@ -25,11 +25,11 @@ type Log = Arc<Mutex<Vec<String>>>;
 struct Owner(Log);
 
 impl RowEvents for Owner {
-    fn activate(&self, key: &str) -> Result<(), Reason> {
+    fn activate(&self, key: &str) -> Result<(), Refusal> {
         self.0.lock().unwrap().push(format!("activate {key}"));
         Ok(())
     }
-    fn menu(&self, key: &str, _at: (f32, f32)) -> Result<(), Reason> {
+    fn menu(&self, key: &str, _at: (f32, f32)) -> Result<(), Refusal> {
         self.0.lock().unwrap().push(format!("menu {key}"));
         Ok(())
     }

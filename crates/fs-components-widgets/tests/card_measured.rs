@@ -10,8 +10,8 @@ use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 
 use card_support::{at, card};
-use fs_components_widgets::answer::Reason;
 use fs_components_widgets::card::{Bounds, DropTargets, MeasuredTargets, Rect, Scrolled};
+use fs_components_widgets::refusal::refusal;
 
 /// Fixed rectangles by element id, as the laid-out tree would say them.
 #[derive(Default)]
@@ -167,7 +167,7 @@ fn what_is_not_laid_out_is_left_out_and_the_rule_of_the_container_is_asked() {
     let b = layout(1.0, 0.0);
     let t = targets(b.clone()).rule(Arc::new(|c, to| {
         if to.column == "doing" && c.iri_text().ends_with("/a") {
-            Err(Reason::new("wip", "Doing is full."))
+            Err(refusal("wip", "Doing is full."))
         } else {
             Ok(())
         }
@@ -175,7 +175,8 @@ fn what_is_not_laid_out_is_left_out_and_the_rule_of_the_container_is_asked() {
     assert_eq!(
         t.can_drop(&card("a"), &at("doing", None, None))
             .unwrap_err()
-            .code,
+            .code()
+            .to_string(),
         "wip"
     );
     assert!(t.can_drop(&card("b"), &at("doing", None, None)).is_ok());

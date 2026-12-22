@@ -19,16 +19,17 @@ use crate::form_write::{
 
 use super::RowEvents;
 use super::flow::Flow;
-use crate::answer::Reason;
 use crate::form_view::DrawCtx;
 use crate::menu::{Asks, MenuLine};
 use crate::overlays::Overlays;
+use crate::refusal::refusal;
+use fs_kernel_decision::Refusal;
 
 type Say = Arc<dyn Fn(&str) -> String + Send + Sync>;
 /// Opens the menu of a row: the key, the position (window coordinates) and the lines to offer.
 pub type OpenMenu = Arc<dyn Fn(&str, (f32, f32), &[String]) + Send + Sync>;
 /// Shows why a row did nothing: the key and the reason.
-pub type SaidTo = Arc<dyn Fn(&str, &Reason) + Send + Sync>;
+pub type SaidTo = Arc<dyn Fn(&str, &Refusal) + Send + Sync>;
 
 /// Row events that fire gestures of `write`; `say` words a refusal (a code in, the sentence out).
 pub struct FireRow {
@@ -82,7 +83,7 @@ impl FireRow {
     ///
     /// # Errors
     /// The host or the module refused: the reason in the reader's words.
-    pub fn choose(&self, key: &str, entry: &str) -> Result<(), Reason> {
+    pub fn choose(&self, key: &str, entry: &str) -> Result<(), Refusal> {
         self.result(
             self.write
                 .fire(Gesture::menu_entry(entry), Some(key), &[])
@@ -124,11 +125,11 @@ impl FireRow {
         })
     }
 
-    fn reason(&self, refused: &WriteRefused) -> Reason {
-        Reason::new(refused.code.clone(), (self.say)(&refused.code))
+    fn reason(&self, refused: &WriteRefused) -> Refusal {
+        refusal(&refused.code, &(self.say)(&refused.code))
     }
 
-    fn result(&self, r: Result<(), WriteRefused>) -> Result<(), Reason> {
+    fn result(&self, r: Result<(), WriteRefused>) -> Result<(), Refusal> {
         match r {
             Err(r) if r.code != GESTURE_UNBOUND => Err(self.reason(&r)),
             _ => Ok(()),
@@ -137,7 +138,7 @@ impl FireRow {
 }
 
 impl RowEvents for FireRow {
-    fn allowed(&self, trigger: &str, key: &str) -> Result<(), Reason> {
+    fn allowed(&self, trigger: &str, key: &str) -> Result<(), Refusal> {
         match self.write.may_fire(Gesture::new(trigger), Some(key)) {
             // several lines at the menu are the host's business (the entry decides), not a lock
             Err(r) if trigger == MENU && r.code == GESTURE_AMBIGUOUS => Ok(()),
@@ -145,11 +146,11 @@ impl RowEvents for FireRow {
         }
     }
 
-    fn activate(&self, key: &str) -> Result<(), Reason> {
+    fn activate(&self, key: &str) -> Result<(), Refusal> {
         self.activate_from(key, "")
     }
 
-    fn activate_from(&self, key: &str, origin: &str) -> Result<(), Reason> {
+    fn activate_from(&self, key: &str, origin: &str) -> Result<(), Refusal> {
         if let Some(flow) = self.flow() {
             flow.run(Some(key), origin, None, false);
             return Ok(());
@@ -161,11 +162,11 @@ impl RowEvents for FireRow {
         )
     }
 
-    fn open(&self, key: &str) -> Result<(), Reason> {
+    fn open(&self, key: &str) -> Result<(), Refusal> {
         self.open_from(key, "")
     }
 
-    fn open_from(&self, key: &str, origin: &str) -> Result<(), Reason> {
+    fn open_from(&self, key: &str, origin: &str) -> Result<(), Refusal> {
         if let Some(flow) = self.flow() {
             flow.run_as(OPEN, Some(key), origin, None, false);
             return Ok(());
@@ -177,7 +178,7 @@ impl RowEvents for FireRow {
         )
     }
 
-    fn menu_from(&self, key: &str, origin: &str, at: (f32, f32)) -> Result<(), Reason> {
+    fn menu_from(&self, key: &str, origin: &str, at: (f32, f32)) -> Result<(), Refusal> {
         let lines = self.write.menu_lines(Some(key));
         if let (false, Some(flow)) = (lines.is_empty(), self.flow()) {
             flow.open_menu(lines, key, origin, at);
@@ -186,7 +187,7 @@ impl RowEvents for FireRow {
         self.menu(key, at)
     }
 
-    fn menu(&self, key: &str, at: (f32, f32)) -> Result<(), Reason> {
+    fn menu(&self, key: &str, at: (f32, f32)) -> Result<(), Refusal> {
         let entries = self.write.menu_entries(Some(key));
         if let (false, Some(open)) = (entries.is_empty(), &self.open_menu) {
             open(key, at, &entries);
@@ -194,7 +195,7 @@ impl RowEvents for FireRow {
         Ok(())
     }
 
-    fn refused(&self, key: &str, reason: &Reason) {
+    fn refused(&self, key: &str, reason: &Refusal) {
         if let Some(said) = &self.said {
             said(key, reason);
         }

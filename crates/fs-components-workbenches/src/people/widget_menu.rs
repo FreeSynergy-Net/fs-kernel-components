@@ -42,8 +42,8 @@ impl PeopleWidget {
     }
 
     /// A row did nothing: the reason shows as the notice of the detail area, never silent.
-    fn say_refusal(&self, reason: &fs_components_widgets::answer::Reason) {
-        locked(&self.state).notice = Some(reason.said().to_owned());
+    fn say_refusal(&self, reason: &fs_components_widgets::refusal::Refusal) {
+        locked(&self.state).notice = Some(fs_components_widgets::refusal::sentence(reason));
         rebuild();
     }
 

@@ -7,16 +7,16 @@ use std::sync::Arc;
 use super::{ACTIVATE, MENU, OPEN};
 use super::{ClickInterval, Outcome, RowEvents};
 use super::{DoubleClick, is_open};
-use crate::answer::Reason;
 use crate::keys::is_menu;
 use crate::keys::{Key, KeyEvent};
+use fs_kernel_decision::Refusal;
 
 /// The two words of one row. Cheap to clone.
 #[derive(Clone)]
 pub struct RowCommands {
     id: String,
     key: String,
-    locked: Option<Reason>,
+    locked: Option<Refusal>,
     events: Arc<dyn RowEvents>,
     clicks: DoubleClick,
 }
@@ -35,7 +35,7 @@ impl RowCommands {
 
     /// The row is locked: nothing is sent, the reason is said.
     #[must_use]
-    pub fn locked(mut self, reason: Option<Reason>) -> Self {
+    pub fn locked(mut self, reason: Option<Refusal>) -> Self {
         self.locked = reason;
         self
     }
@@ -127,7 +127,7 @@ impl RowCommands {
     fn send(
         &self,
         trigger: &str,
-        call: impl FnOnce(&dyn RowEvents, &str) -> Result<(), Reason>,
+        call: impl FnOnce(&dyn RowEvents, &str) -> Result<(), Refusal>,
         done: Outcome,
     ) -> Outcome {
         self.events.choose(&self.key);

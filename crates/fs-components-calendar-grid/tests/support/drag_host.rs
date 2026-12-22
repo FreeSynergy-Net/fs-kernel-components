@@ -14,7 +14,7 @@ use fs_components_calendar_grid::{
     CalendarGrid, Day, DragIntent, DragKind, GridEvents, GridItem, GridState, Mode, NoEvents, Slot,
     VecSource,
 };
-use fs_components_core::answer::{Answer, Reason};
+use fs_components_core::refusal::{Refusal, RequestAnswer, accepted, refusal, sentence};
 use fs_components_fields::{KeysAsText, Look};
 use fs_components_styles::StyleId;
 use fs_components_widgets::Key;
@@ -34,7 +34,7 @@ pub fn whole(day: Day) -> Slot {
 pub struct Host {
     pub heard: Mutex<Vec<String>>,
     pub allow: bool,
-    pub answer: Option<Answer>,
+    pub answer: Option<RequestAnswer>,
 }
 
 impl Host {
@@ -50,14 +50,14 @@ impl GridEvents for Host {
     fn select_slot(&self, s: Slot) {
         self.say(format!("slot {:?}", s.minute));
     }
-    fn may_drag(&self, _kind: DragKind, _key: Option<&str>) -> Result<(), Reason> {
+    fn may_drag(&self, _kind: DragKind, _key: Option<&str>) -> Result<(), Refusal> {
         if self.allow {
             Ok(())
         } else {
-            Err(Reason::new("no-right", "You may not add here."))
+            Err(refusal("no-right", "You may not add here."))
         }
     }
-    fn drag(&self, intent: &DragIntent) -> Answer {
+    fn drag(&self, intent: &DragIntent) -> RequestAnswer {
         if let DragIntent::Create(c) = intent {
             self.say(format!(
                 "create {} -> {} all-day={} zone={:?}",
@@ -85,10 +85,10 @@ impl GridEvents for Host {
                 m.all_day
             ));
         }
-        self.answer.clone().unwrap_or(Answer::Accepted)
+        self.answer.clone().unwrap_or(accepted())
     }
-    fn drag_refused(&self, reason: &Reason) {
-        self.say(format!("refused {} / {}", reason.code, reason.text));
+    fn drag_refused(&self, reason: &Refusal) {
+        self.say(format!("refused {} / {}", reason.code(), sentence(reason)));
     }
 }
 

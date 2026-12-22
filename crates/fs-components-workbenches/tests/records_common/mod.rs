@@ -2,11 +2,11 @@
 //! to answer from the test thread through a shared script, and it counts the calls.
 #![allow(dead_code, clippy::pedantic)]
 
+use fs_components_widgets::refusal::{Refusal, refusal};
 use std::rc::Rc;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use std::time::{Duration, Instant};
 
-use fs_components_fields::SlotReason;
 use fs_components_workbenches::records::{
     Fault, FieldValue, Group, GroupSet, Hidden, HiddenReason, Judge, LockKind, Page, Pending,
     RecordQuery, RecordRow, RecordsBinding, RecordsRead, Shown, Slot, Worker, block_on_std,
@@ -134,16 +134,16 @@ pub fn hide(mut r: RecordRow, field: &str, why: HiddenReason) -> RecordRow {
 pub struct TestJudge;
 
 impl Judge for TestJudge {
-    fn admit(&self, rows: &[RecordRow]) -> Result<(), SlotReason> {
+    fn admit(&self, rows: &[RecordRow]) -> Result<(), Refusal> {
         for r in rows {
             if let Some(h) = r
                 .hidden
                 .iter()
                 .find(|h| r.values.iter().any(|v| v.field == h.field))
             {
-                return Err(SlotReason::new(
+                return Err(refusal(
                     "bind-error-page-refused",
-                    format!("hidden-has-value {}", h.field),
+                    &format!("hidden-has-value {}", h.field),
                 ));
             }
         }
@@ -156,9 +156,9 @@ impl Judge for TestJudge {
                 HiddenReason::NoRight => "no-right",
                 HiddenReason::Sensitive => "sensitive",
             };
-            return Shown::Hidden(SlotReason::new(
+            return Shown::Hidden(refusal(
                 "bind-error-field-hidden",
-                format!("hidden: {why}"),
+                &format!("hidden: {why}"),
             ));
         }
         match row.values_of(field) {
@@ -167,18 +167,18 @@ impl Judge for TestJudge {
         }
     }
 
-    fn locked(&self, row: &RecordRow) -> Option<SlotReason> {
+    fn locked(&self, row: &RecordRow) -> Option<Refusal> {
         let l = row.lock.as_ref()?;
         let (code, text) = match l.kind {
             LockKind::Claimed => ("locked-claimed", "claimed"),
             LockKind::ReadOnly => ("locked-read-only", "read only"),
             LockKind::Admin => ("locked-admin", "admin"),
         };
-        Some(SlotReason::new(code, l.reason.as_deref().unwrap_or(text)))
+        Some(refusal(code, l.reason.as_deref().unwrap_or(text)))
     }
 
-    fn stale(&self, code: &str) -> SlotReason {
-        SlotReason::new("records-stale", format!("stale: {code}"))
+    fn stale(&self, code: &str) -> Refusal {
+        refusal("records-stale", &format!("stale: {code}"))
     }
 }
 

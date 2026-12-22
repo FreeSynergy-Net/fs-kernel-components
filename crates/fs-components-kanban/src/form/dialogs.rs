@@ -3,6 +3,7 @@
 //!
 //! Pattern: Adapter (`Events` is the `BoardEvents` of the element over the write port) + Strategy (one dialog per gesture).
 
+use crate::requests::RequestAnswer;
 use std::sync::Arc;
 
 use fs_components_core::form_write::WriteArg;
@@ -11,7 +12,7 @@ use fs_components_widgets::dialogs::{ChoiceDialog, ChoiceOption};
 use super::ask::{Text, Words};
 use super::events::{COLUMN_CREATE, COLUMN_LIMIT, COLUMN_RENAME, LIMIT, NAME};
 use super::view::Wiring;
-use crate::{Answer, BoardEvents, ColumnAction, MoveRequest, NewCard};
+use crate::{BoardEvents, ColumnAction, MoveRequest, NewCard};
 
 /// The gestures of the board: the cards through [`FormEvents`], the columns through dialogs.
 pub(crate) struct Events(pub(crate) Arc<Wiring>);
@@ -124,11 +125,11 @@ impl Events {
 }
 
 impl BoardEvents for Events {
-    fn moved(&self, request: &MoveRequest) -> Answer {
+    fn moved(&self, request: &MoveRequest) -> RequestAnswer {
         self.0.done(self.0.cards.moved(request))
     }
 
-    fn new_card(&self, card: &NewCard) -> Answer {
+    fn new_card(&self, card: &NewCard) -> RequestAnswer {
         self.0.done(self.0.cards.new_card(card))
     }
 

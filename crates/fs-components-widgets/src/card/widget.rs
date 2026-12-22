@@ -9,8 +9,8 @@ use super::gesture::{Gesture, Moved, Release};
 use super::keys::{Mode, Step, step};
 use super::refs::{CardRef, Carry, Target};
 use super::targets::{CardEvents, DropTargets, NoEvents, Via};
-use crate::answer::{Answer, Reason};
 use crate::keys::KeyEvent;
+use crate::refusal::{Refusal, RequestAnswer};
 use crate::sortable_list::Command;
 
 /// What a gesture or a key came to.
@@ -27,19 +27,19 @@ pub enum Outcome {
     /// A held card is to go to the next place in this direction: the container walks and says the place with [`Card::choose`].
     Walk(Command),
     /// Put down; the owner's answer.
-    Dropped(Answer),
+    Dropped(RequestAnswer),
     /// Given up or put down over no place: the card stays where it was.
     Back,
     /// Not done, and why (a locked card, a place that does not take it).
-    Refused(Reason),
+    Refused(Refusal),
 }
 
 pub(super) struct Inner {
     gesture: Gesture<CardRef, Target, Target>,
     held: Option<Target>,
     is_held: bool,
-    locked: Option<Reason>,
-    blocked: Option<Reason>,
+    locked: Option<Refusal>,
+    blocked: Option<Refusal>,
 }
 
 /// A card. Clones share the state.
@@ -101,7 +101,7 @@ impl Card {
 
     /// The card may not be lifted: the reason is said when somebody tries.
     #[must_use]
-    pub fn locked(self, reason: Reason) -> Self {
+    pub fn locked(self, reason: Refusal) -> Self {
         self.lock().locked = Some(reason);
         self
     }
@@ -130,7 +130,7 @@ impl Card {
     }
 
     /// Why the place under the pointer (or the card itself) does not take it; shown at once.
-    pub fn blocked(&self) -> Option<Reason> {
+    pub fn blocked(&self) -> Option<Refusal> {
         self.lock().blocked.clone()
     }
 

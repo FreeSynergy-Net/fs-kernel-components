@@ -4,7 +4,7 @@
 //! withdrawn right); the rules stay in `place`, so a click, the mouse and a menu command give the same [`MoveRequest`]. No column
 //! count is assumed: a column is named by its key, wherever the view put it (the wrap is the view's).
 
-use crate::requests::Reason;
+use crate::requests::refusal;
 use crate::source::BoardSource;
 use crate::state::{Action, BoardState};
 
@@ -19,7 +19,7 @@ impl BoardState {
             self.sorter.cancel();
             self.grab_origin = None;
         }
-        Some(self.refuse(&Reason::new("locked", "Moving cards is not possible now.")))
+        Some(self.refuse(&refusal("locked", "Moving cards is not possible now.")))
     }
 
     /// A click on column `column` while a card is held: the card is put down at the end of it. Nothing held: nothing happens.

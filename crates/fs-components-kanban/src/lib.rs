@@ -70,14 +70,15 @@ pub use form::{
     NAME, REFUSED_CODES, View, WIDGET, WORD_KEYS, WORD_TEXTS, carried_channels, columns_of,
     columns_said, word_id,
 };
-pub use fs_components_fields::{FieldSlot, Limit, SlotReason, SlotState};
+pub use fs_components_fields::{FieldSlot, Limit, SlotState};
 pub use labels::{Labels, TEXTS};
 pub use limits::{DEFAULT_ELEMENTS, DEFAULT_FACTS, ELEMENTS_SETTING, FACTS_SETTING};
 pub use memory::MemoryBoard;
 pub use meta::{card_meta, card_more};
 pub use model::{Card, Column, Due, DueState, Operation};
 pub use requests::{
-    Answer, ColumnAction, ContextTarget, FilterState, MoveRequest, NewCard, Question, Reason,
+    ColumnAction, ContextTarget, FilterState, MoveRequest, NewCard, Refusal, RequestAnswer, Ruling,
+    accepted, asking, question_of, refusal, refused, sentence,
 };
 pub use source::{BoardEvents, BoardSource, NoEvents};
 pub use state::{Action, BoardState, Head, Notice};

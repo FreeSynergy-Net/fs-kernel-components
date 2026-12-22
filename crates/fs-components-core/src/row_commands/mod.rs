@@ -29,7 +29,7 @@ pub use open_key::is_open;
 
 pub use crate::form_write::trigger::{ACTIVATE, MENU, OPEN};
 
-use crate::answer::Reason;
+use fs_kernel_decision::Refusal;
 
 /// What a key or a gesture on a row came to.
 #[derive(Clone, Debug, PartialEq)]
@@ -43,5 +43,5 @@ pub enum Outcome {
     /// The trigger `open` was told to the owner (a double click, or Ctrl+Enter).
     Opened,
     /// Not done, and why (a locked row, a refusal).
-    Refused(Reason),
+    Refused(Refusal),
 }

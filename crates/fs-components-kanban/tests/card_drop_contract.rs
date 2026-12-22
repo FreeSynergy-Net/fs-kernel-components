@@ -85,7 +85,7 @@ fn the_arguments_of_a_move_are_declared_by_the_drop_of_the_board() {
         Arc::new(KeysAsText),
     );
     // between two neighbours: column, after and before are all sent
-    ev.moved(&MoveRequest::new(
+    let _ = ev.moved(&MoveRequest::new(
         "c1",
         "todo",
         "doing",

@@ -9,15 +9,16 @@
 
 mod board_common;
 
+use fs_components_kanban::{Refusal, refusal};
 use std::sync::Arc;
 
 use board_common::{Rig, sample};
 use fs_components_kanban::{
-    BoardBench, Card, DetailContent, DetailFrame, FieldSlot, Labels, SlotReason, card_meta,
+    BoardBench, Card, DetailContent, DetailFrame, FieldSlot, Labels, card_meta,
 };
 
-fn why(t: &str) -> SlotReason {
-    SlotReason::new("bind-error-field-hidden", t)
+fn why(t: &str) -> Refusal {
+    refusal("bind-error-field-hidden", t)
 }
 
 #[test]
@@ -82,7 +83,7 @@ fn the_state_decides_not_the_text() {
         .fact(FieldSlot::hidden(
             "field-integer",
             "l",
-            SlotReason::new("bind-error-field-hidden", ""),
+            refusal("bind-error-field-hidden", ""),
         ))
         .unwrap()
         .fact(FieldSlot::new("field-integer", "l", ""))

@@ -2,12 +2,13 @@
 //!
 //! Pattern: Test double (Fake): a [`BoardSource`] and [`BoardEvents`] over plain data. Split from `source.rs`.
 
+use crate::requests::{Refusal, RequestAnswer, Ruling, accepted, asking, refusal};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
 
 use crate::{Card, Column, Operation};
 
-use crate::requests::{Answer, ContextTarget, MoveRequest, NewCard, Reason};
+use crate::requests::{ContextTarget, MoveRequest, NewCard};
 use crate::source::{BoardEvents, BoardSource};
 use crate::swimlanes::LanePlan;
 
@@ -21,10 +22,10 @@ pub struct MemoryBoard {
 struct Memory {
     columns: Vec<Column>,
     hidden: Vec<(String, usize)>,
-    refuse_into: Vec<(String, Reason)>,
-    locked: Vec<(String, Reason)>,
+    refuse_into: Vec<(String, Refusal)>,
+    locked: Vec<(String, Refusal)>,
     ask_for: Vec<String>,
-    refuse_moves: Option<Reason>,
+    refuse_moves: Option<Refusal>,
     off: Vec<Operation>,
     no_menu: bool,
     lanes: LanePlan,
@@ -71,14 +72,14 @@ impl MemoryBoard {
 
     /// Nothing may be dropped into `column`.
     #[must_use]
-    pub fn refusing(self, column: &str, reason: Reason) -> Self {
+    pub fn refusing(self, column: &str, reason: Refusal) -> Self {
         self.lock().refuse_into.push((column.to_owned(), reason));
         self
     }
 
     /// `card` cannot be picked up.
     #[must_use]
-    pub fn locking(self, card: &str, reason: Reason) -> Self {
+    pub fn locking(self, card: &str, reason: Refusal) -> Self {
         self.lock().locked.push((card.to_owned(), reason));
         self
     }
@@ -92,7 +93,7 @@ impl MemoryBoard {
 
     /// Every move is refused with this reason (the store says no after the board has already drawn the card at its new place).
     #[must_use]
-    pub fn refusing_moves(self, reason: Reason) -> Self {
+    pub fn refusing_moves(self, reason: Refusal) -> Self {
         self.lock().refuse_moves = Some(reason);
         self
     }
@@ -152,13 +153,13 @@ impl BoardSource for MemoryBoard {
             .find(|(c, _)| c == column)
             .map_or(0, |(_, n)| *n)
     }
-    fn can_drop(&self, _card: &str, column: &str, _lane: Option<&str>) -> Result<(), Reason> {
+    fn can_drop(&self, _card: &str, column: &str, _lane: Option<&str>) -> Result<(), Refusal> {
         match self.lock().refuse_into.iter().find(|(c, _)| c == column) {
             Some((_, reason)) => Err(reason.clone()),
             None => Ok(()),
         }
     }
-    fn locked(&self, card: &str) -> Option<Reason> {
+    fn locked(&self, card: &str) -> Option<Refusal> {
         self.lock()
             .locked
             .iter()
@@ -180,7 +181,7 @@ impl BoardSource for MemoryBoard {
 }
 
 impl BoardEvents for MemoryBoard {
-    fn moved(&self, r: &MoveRequest) -> Answer {
+    fn moved(&self, r: &MoveRequest) -> RequestAnswer {
         let mut m = self.lock();
         m.log.push(format!(
             "moved:{}:{}>{}@{}{}",
@@ -191,12 +192,10 @@ impl BoardEvents for MemoryBoard {
             if r.confirmed { ":yes" } else { "" }
         ));
         if let Some(reason) = m.refuse_moves.clone() {
-            return Answer::Refused(reason);
+            return Ruling::No(reason);
         }
         if !r.confirmed && m.ask_for.contains(&r.card) {
-            return Answer::Ask(crate::requests::Question::new(
-                "Held by an agent - move anyway?",
-            ));
+            return asking("Held by an agent - move anyway?");
         }
         let mut card = None;
         for c in &mut m.columns {
@@ -205,10 +204,10 @@ impl BoardEvents for MemoryBoard {
             }
         }
         let Some(card) = card else {
-            return Answer::Refused(Reason::new("gone", "The card is gone."));
+            return Ruling::No(refusal("gone", "The card is gone."));
         };
         let Some(to) = m.columns.iter_mut().find(|c| c.key == r.to) else {
-            return Answer::Refused(Reason::new("no-column", "No such column."));
+            return Ruling::No(refusal("no-column", "No such column."));
         };
         let at = r
             .after
@@ -218,19 +217,19 @@ impl BoardEvents for MemoryBoard {
         to.cards.insert(at, card);
         drop(m);
         self.generation.fetch_add(1, Ordering::Relaxed);
-        Answer::Accepted
+        accepted()
     }
 
     fn opened(&self, card: &str) {
         self.lock().log.push(format!("opened:{card}"));
     }
 
-    fn new_card(&self, n: &NewCard) -> Answer {
+    fn new_card(&self, n: &NewCard) -> RequestAnswer {
         let mut m = self.lock();
         m.log
             .push(format!("new:{}:{}:{}", n.column, n.title, n.top));
         let Some(column) = m.columns.iter_mut().find(|c| c.key == n.column) else {
-            return Answer::Refused(Reason::new("no-column", "No such column."));
+            return Ruling::No(refusal("no-column", "No such column."));
         };
         let card = Card::new(&format!("n{}", column.cards.len()), &n.title);
         if n.top {
@@ -240,7 +239,7 @@ impl BoardEvents for MemoryBoard {
         }
         drop(m);
         self.generation.fetch_add(1, Ordering::Relaxed);
-        Answer::Accepted
+        accepted()
     }
 
     fn context(&self, target: &ContextTarget, _at: (f32, f32)) -> Vec<String> {

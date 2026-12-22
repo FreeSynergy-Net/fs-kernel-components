@@ -12,7 +12,7 @@ use std::sync::{Arc, Mutex, PoisonError};
 use super::hit::{Line, Placed, Rect, Zone, line_at, target_at};
 use super::refs::{CardRef, Target};
 use super::targets::DropTargets;
-use crate::answer::Reason;
+use crate::refusal::Refusal;
 
 /// Pattern: Strategy - where an element is, in window coordinates; `None` = not laid out.
 pub trait Bounds: Send + Sync {
@@ -39,7 +39,7 @@ pub trait Scrolled: Send + Sync {
     fn offset(&self) -> (f32, f32);
 }
 
-type Rule = Arc<dyn Fn(&CardRef, &Target) -> Result<(), Reason> + Send + Sync>;
+type Rule = Arc<dyn Fn(&CardRef, &Target) -> Result<(), Refusal> + Send + Sync>;
 
 /// The places of a container: cells and cards by element id, read at every movement.
 #[derive(Clone)]
@@ -166,7 +166,7 @@ impl DropTargets for MeasuredTargets {
         target_at(&zones, &cards, window, Some(carried))
     }
 
-    fn can_drop(&self, carried: &CardRef, to: &Target) -> Result<(), Reason> {
+    fn can_drop(&self, carried: &CardRef, to: &Target) -> Result<(), Refusal> {
         self.rule.as_ref().map_or(Ok(()), |r| r(carried, to))
     }
 }

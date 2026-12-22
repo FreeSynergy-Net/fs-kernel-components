@@ -20,7 +20,7 @@ use crate::menu::{Asks, MenuLine};
 use crate::overlays::{AskRequest, MenuRequest, Overlays};
 
 use super::fire::SaidTo;
-use crate::answer::Reason;
+use crate::refusal::refusal;
 
 type Say = Arc<dyn Fn(&str) -> String + Send + Sync>;
 
@@ -212,10 +212,7 @@ impl Flow {
             return;
         }
         if let Some(said) = &self.said {
-            said(
-                key,
-                &Reason::new(refused.code.clone(), (self.say)(&refused.code)),
-            );
+            said(key, &refusal(&refused.code, &(self.say)(&refused.code)));
         }
     }
 }

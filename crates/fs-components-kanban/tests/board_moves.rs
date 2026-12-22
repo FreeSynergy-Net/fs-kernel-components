@@ -7,10 +7,11 @@
 mod board_common;
 
 use board_common::{Spot, carry};
+use fs_components_kanban::{question_of, refusal};
 use std::sync::Arc;
 
 use fs_components_kanban::{
-    Action, BoardBench, BoardState, Card, Column, Labels, MemoryBoard, Reason, wip_mark,
+    Action, BoardBench, BoardState, Card, Column, Labels, MemoryBoard, wip_mark,
 };
 use fs_components_widgets::keys::{Key, KeyEvent};
 
@@ -76,7 +77,7 @@ fn after_is_the_shown_card_before_never_a_hidden_one() {
 
 #[test]
 fn a_column_that_refuses_gets_no_request_and_a_reason() {
-    let b = board().refusing("done", Reason::new("no-right", "You may not finish cards."));
+    let b = board().refusing("done", refusal("no-right", "You may not finish cards."));
     let bench = bench(&b);
     carry(&bench, "a", "B-col-done", Spot::End);
     assert!(b.log().is_empty(), "the program was not asked to move");
@@ -89,7 +90,7 @@ fn a_column_that_refuses_gets_no_request_and_a_reason() {
 
 #[test]
 fn a_locked_card_is_not_carried() {
-    let b = board().locking("a", Reason::new("claimed", "Held by an agent."));
+    let b = board().locking("a", refusal("claimed", "Held by an agent."));
     let bench = bench(&b);
     carry(&bench, "a", "B-col-doing", Spot::End);
     assert!(b.log().is_empty());
@@ -132,7 +133,7 @@ fn the_limit_counts_the_cards_a_filter_hides() {
 
 #[test]
 fn a_refused_move_puts_the_card_back_and_says_why() {
-    let b = board().refusing_moves(Reason::new("changed", "Someone else moved it first."));
+    let b = board().refusing_moves(refusal("changed", "Someone else moved it first."));
     let bench = bench(&b);
     carry(&bench, "a", "B-col-doing", Spot::End);
     assert_eq!(b.log().len(), 1, "the program was asked");
@@ -157,7 +158,7 @@ fn a_question_waits_for_the_reader_and_asks_again_confirmed() {
     let bench = bench(&b);
     carry(&bench, "a", "B-col-doing", Spot::End);
     assert_eq!(b.log(), ["moved:a:todo>doing@d"]);
-    let asked = bench.read(|s| s.question().map(|(_, q)| q.text.clone()));
+    let asked = bench.read(|s| s.question().map(|(_, q)| question_of(q)));
     assert!(asked.is_some(), "the board shows the question");
     assert_eq!(b.snapshot()[0].cards.len(), 3, "nothing moved yet");
     bench.answer_question(true);

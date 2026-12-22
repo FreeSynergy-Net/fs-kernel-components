@@ -7,6 +7,7 @@
 //!
 //! Pattern: Abstract Factory (`View`) + Adapter (rows by channel in, [`Crumb`]s out, a press out as a gesture through the port).
 
+use crate::refusal::sentence;
 use std::sync::{Arc, Mutex, PoisonError};
 
 use blinc_layout::div::{Div, div};
@@ -50,7 +51,7 @@ pub fn crumbs(input: &FormInput, say: &dyn Fn(&str) -> String) -> Vec<Crumb> {
 fn make(ctx: &DrawCtx, crumbs: Vec<Crumb>) -> Breadcrumb {
     let overlays = Arc::clone(&ctx.overlays);
     let fire = FireRow::in_window(ctx).said_to(Arc::new(move |_, reason| {
-        overlays.toast(&reason.text, false);
+        overlays.toast(&sentence(reason), false);
     }));
     Breadcrumb::new(crumbs, ID)
         .labels(&Labels::for_locale(&ctx.locale))

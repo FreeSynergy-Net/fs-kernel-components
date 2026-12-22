@@ -4,6 +4,7 @@
 //! Pattern: Ports and Adapters (the adapter side of the port `BoardSource`): the board is the core and owns the port; this
 //! is the one source that knows channel names. It is an object adapter: it holds the rows and the write port and translates.
 
+use crate::requests::{Refusal, refusal};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
 
@@ -14,16 +15,16 @@ use fs_components_fields::Say;
 
 use super::events::{COLUMN_CREATE, COLUMN_LIMIT, COLUMN_RENAME};
 use super::read::columns_said;
+use crate::BoardSource;
 use crate::model::{Column, Operation};
 use crate::swimlanes::{LaneHead, LanePlan};
-use crate::{BoardSource, Reason};
 
 /// The only grouping the board knows today: the cards stand in the lane of their `assignee` values.
 const LANE_GROUPING: &str = "assignee";
 
 /// The sentence for a refusal code of the host (`kanban.refused.<code>`), as a reason the board shows.
-pub fn reason(say: &dyn Say, code: &str) -> Reason {
-    Reason::new(code, say.say(&format!("kanban.refused.{code}")))
+pub fn reason(say: &dyn Say, code: &str) -> Refusal {
+    refusal(code, &say.say(&format!("kanban.refused.{code}")))
 }
 
 /// The columns of the form as a [`BoardSource`]; the rows are replaced by [`FormSource::set`] when the form is read again.
@@ -75,7 +76,7 @@ impl BoardSource for FormSource {
         )
     }
 
-    fn locked(&self, card: &str) -> Option<Reason> {
+    fn locked(&self, card: &str) -> Option<Refusal> {
         self.write
             .may_fire(Gesture::new(DROP), Some(card))
             .err()

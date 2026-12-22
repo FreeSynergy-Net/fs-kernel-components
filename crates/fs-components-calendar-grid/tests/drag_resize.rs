@@ -15,7 +15,7 @@ use fs_components_calendar_grid::{
     CalendarGrid, Day, DragIntent, DragKind, GridEvents, GridItem, GridState, Mode, NoEvents, Slot,
     VecSource,
 };
-use fs_components_core::answer::{Answer, Reason};
+use fs_components_core::refusal::{Refusal, RequestAnswer, accepted, refusal};
 use fs_components_fields::{KeysAsText, Look};
 use fs_components_styles::StyleId;
 use fs_components_widgets::Key;

@@ -13,10 +13,11 @@
 
 mod board_common;
 
+use fs_components_kanban::refusal;
 use std::sync::Arc;
 
 use board_common::{Rig, Spot, carry, sample};
-use fs_components_kanban::{BoardBench, DetailContent, DetailFrame, Labels, MemoryBoard, Reason};
+use fs_components_kanban::{BoardBench, DetailContent, DetailFrame, Labels, MemoryBoard};
 use fs_components_widgets::keys::{Key, KeyEvent};
 
 const SIZE: (f32, f32) = (1100.0, 640.0);
@@ -135,7 +136,7 @@ fn a_card_carried_by_arrows_and_put_down_by_a_click_names_its_true_origin() {
 
 #[test]
 fn a_click_on_a_column_that_refuses_says_why() {
-    let b = sample().refusing("done", Reason::new("no", "Not done yet."));
+    let b = sample().refusing("done", refusal("no", "Not done yet."));
     let mut rig = Rig::new(bench(&b), SIZE.0, SIZE.1);
     rig.bench.press_key(&key(Key::Space));
     rig.click("B-cards-done");
@@ -165,7 +166,7 @@ fn the_keyboard_picks_up_moves_and_puts_down() {
 
 #[test]
 fn the_detail_buttons_move_a_card_and_a_refusal_is_shown() {
-    let b = sample().refusing("done", Reason::new("no", "Not done yet."));
+    let b = sample().refusing("done", refusal("no", "Not done yet."));
     let mut rig = Rig::new(bench(&b), SIZE.0, SIZE.1);
     rig.bench.open("a");
     rig.rebuild();

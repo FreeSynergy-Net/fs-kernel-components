@@ -9,10 +9,11 @@
 
 mod board_common;
 
+use fs_components_kanban::refusal;
 use std::sync::Arc;
 
 use board_common::{Rig, sample};
-use fs_components_kanban::{BoardBench, Labels, MemoryBoard, Reason};
+use fs_components_kanban::{BoardBench, Labels, MemoryBoard};
 
 fn bench(b: &MemoryBoard) -> BoardBench {
     BoardBench::new(Arc::new(b.clone()), Labels::default())
@@ -68,7 +69,7 @@ fn inside_a_cell_the_board_keys_work_and_escape_comes_back_out() {
 
 #[test]
 fn escape_over_a_refusing_place_leaves_no_notice() {
-    let b = sample().refusing("done", Reason::new("no-right", "You may not finish cards."));
+    let b = sample().refusing("done", refusal("no-right", "You may not finish cards."));
     let bench = bench(&b);
     board_common::hold(&bench, "a", "B-col-done", board_common::Spot::End);
     let mut rig = Rig::new(bench.clone(), 1500.0, 900.0);

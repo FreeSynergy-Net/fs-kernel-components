@@ -9,7 +9,7 @@ ONE board element (ADR 0066: the program gives data, ports and words; this crate
 | Where | Pattern | Why |
 |---|---|---|
 | `model.rs` | Value object | `Card`, `Column`, `Due`, `Operation`: plain data, texts already in the reader's language |
-| `requests.rs` | Value object + Command | `MoveRequest`, `NewCard`, `Answer`, `Reason`, `Question`, `ColumnAction`, `ContextTarget`, `FilterState` |
+| `requests.rs` | Value object + Command | `MoveRequest`, `NewCard`, `RequestAnswer`, `Refusal` (re-exports of the standard), `ColumnAction`, `ContextTarget`, `FilterState` |
 | `source.rs` | Port (Strategy) + Null object | `BoardSource` (what is shown, what is supported), `BoardEvents` (what the person wants), `NoEvents` |
 | `state.rs`, `state_*.rs` | State machine (enum) + Command | `BoardState`: cursor, held card, notice, undo; EVERY way (mouse, key, click, menu command, undo) ends in `place` and yields the same `MoveRequest` |
 | `board_grid.rs`, `view_cell.rs`, `bands.rs` | Strategy (`CellView` of the `grid`) + Template method | the columns are the grid's columns, a plain board is one row, lanes are a treegrid (a spanning row per lane); the cell holds the cards and the foot |

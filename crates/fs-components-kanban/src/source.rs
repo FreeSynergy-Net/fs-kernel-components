@@ -2,16 +2,15 @@
 //!
 //! Pattern: Strategy (`BoardSource`, `BoardEvents`) + Adapter (the program puts its store behind them) + Null object (`NoEvents`).
 //! The workbench knows no program and no store: a column key can be a status or a stage, a card key a task or a picture. It
-//! writes nothing, ranks nothing: every change is a request that the program answers (`Answer`), and the board draws the
+//! writes nothing, ranks nothing: every change is a request that the program answers (`RequestAnswer`), and the board draws the
 //! next `columns()`. The test double is `MemoryBoard` (`memory.rs`).
 
 use crate::Column;
+use crate::requests::{Refusal, RequestAnswer, Ruling, refusal};
 use crate::swimlanes::LanePlan;
 
 use crate::Operation;
-use crate::requests::{
-    Answer, ColumnAction, ContextTarget, FilterState, MoveRequest, NewCard, Reason,
-};
+use crate::requests::{ColumnAction, ContextTarget, FilterState, MoveRequest, NewCard};
 
 /// Pattern: Adapter - the program's data behind one read port; the board never stores a card of its own.
 ///
@@ -29,13 +28,13 @@ pub trait BoardSource: Send + Sync {
     /// A work-in-progress limit is **not** a reason: it warns, it never locks.
     ///
     /// # Errors
-    /// The [`Reason`] it may not.
-    fn can_drop(&self, _card: &str, _column: &str, _lane: Option<&str>) -> Result<(), Reason> {
+    /// The [`Refusal`] it may not.
+    fn can_drop(&self, _card: &str, _column: &str, _lane: Option<&str>) -> Result<(), Refusal> {
         Ok(())
     }
 
     /// Why `card` cannot be picked up at all (it is locked), if it cannot.
-    fn locked(&self, _card: &str) -> Option<Reason> {
+    fn locked(&self, _card: &str) -> Option<Refusal> {
         None
     }
 
@@ -74,16 +73,16 @@ pub trait BoardSource: Send + Sync {
 /// What the board tells the program. Every method has a default that does nothing (or refuses).
 pub trait BoardEvents: Send + Sync {
     /// A card was moved.
-    fn moved(&self, _request: &MoveRequest) -> Answer {
-        Answer::Refused(Reason::new("unsupported", "Moving is not supported here."))
+    fn moved(&self, _request: &MoveRequest) -> RequestAnswer {
+        Ruling::No(refusal("unsupported", "Moving is not supported here."))
     }
 
     /// A card is to be opened (click, or Enter).
     fn opened(&self, _card: &str) {}
 
     /// A card is to be made from what was typed at the foot of a column.
-    fn new_card(&self, _card: &NewCard) -> Answer {
-        Answer::Refused(Reason::new("unsupported", "Adding is not supported here."))
+    fn new_card(&self, _card: &NewCard) -> RequestAnswer {
+        Ruling::No(refusal("unsupported", "Adding is not supported here."))
     }
 
     /// The commands the context menu of `target` offers (ids of the command model, `board.*` and the program's own), at most 8 of the

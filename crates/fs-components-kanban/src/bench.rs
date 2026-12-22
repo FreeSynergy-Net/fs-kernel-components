@@ -3,9 +3,10 @@
 //!
 //! Pattern: Facade + Observer (+ Template method for the view: head, columns, frame, line under the board; Strategy for what
 //! the program decides). Every gesture, key and command ends in a method here; a finished move is a request to the program, its
-//! [`Answer`] becomes the line under the board (and the question or the undo). The workbench never writes, ranks or stores:
+//! [`RequestAnswer`] becomes the line under the board (and the question or the undo). The workbench never writes, ranks or stores:
 //! after an answer it reads the source again. The program is asked (`columns`, `can_drop`, `locked`, `generation`, `supports`) through `with_source`, never with the state lock held (see DESIGN.md).
 
+use crate::requests::RequestAnswer;
 use std::collections::HashMap;
 use std::sync::atomic::AtomicBool;
 use std::sync::{Arc, Mutex, PoisonError};
@@ -19,7 +20,7 @@ use fs_components_widgets::plan::Entry;
 
 use crate::detail::DetailContent;
 use crate::labels::Labels;
-use crate::requests::{Answer, ContextTarget, FilterState, MoveRequest, NewCard};
+use crate::requests::{ContextTarget, FilterState, MoveRequest, NewCard};
 use crate::source::{BoardEvents, BoardSource, NoEvents};
 use crate::state::{Action, BoardState};
 
@@ -57,7 +58,7 @@ pub struct BoardBench {
     /// The card being carried: its element id and itself.
     pub(crate) active: Arc<Mutex<Option<(String, fs_components_widgets::card::Card)>>>,
     /// The reason of the place the carried card is over, if it refuses (becomes the notice when the card is let go there).
-    pub(crate) pending: Arc<Mutex<Option<crate::requests::Reason>>>,
+    pub(crate) pending: Arc<Mutex<Option<crate::requests::Refusal>>>,
     /// The measured places of the board as drawn last.
     pub(crate) places: Arc<Mutex<Option<Arc<fs_components_widgets::card::MeasuredTargets>>>>,
     /// The grid (its cursor and its open lanes stay over every redraw of the board), with the shape it was made for.
@@ -230,7 +231,7 @@ impl BoardBench {
             Action::Redraw => self.refresh(),
             Action::Open(card) => self.open(&card),
             Action::Move(request, undo) => {
-                self.move_to(&request, Some(&undo));
+                let _ = self.move_to(&request, Some(&undo));
             }
             Action::QuickOpen(column) => self.open_quick(&column),
             Action::Undo => self.undo(),
@@ -251,7 +252,11 @@ impl BoardBench {
     }
 
     /// Ask the program to carry out a move (the card is already at its new place on the screen) and keep or set back by its answer.
-    pub(crate) fn move_to(&self, request: &MoveRequest, undo: Option<&MoveRequest>) -> Answer {
+    pub(crate) fn move_to(
+        &self,
+        request: &MoveRequest,
+        undo: Option<&MoveRequest>,
+    ) -> RequestAnswer {
         let answer = self.events.moved(request);
         self.with_source(|s| {
             s.answered(
@@ -271,7 +276,7 @@ impl BoardBench {
         let asked = self.lock().take_question();
         if let (true, Some((mut request, _))) = (yes, asked) {
             request.confirmed = true;
-            self.move_to(&request, None);
+            let _ = self.move_to(&request, None);
         } else {
             self.refresh();
         }
@@ -283,7 +288,7 @@ impl BoardBench {
         match undo {
             Some(request) => {
                 self.lock().clear_notice();
-                self.move_to(&request, None);
+                let _ = self.move_to(&request, None);
             }
             None => self.refresh(),
         }

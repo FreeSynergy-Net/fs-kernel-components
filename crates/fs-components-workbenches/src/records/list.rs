@@ -12,6 +12,7 @@ use super::map::{self, Note};
 use super::shape::RecordsBinding;
 use super::snapshot::Status;
 use fs_components_widgets::list_view::{Row, RowSource};
+use fs_components_widgets::refusal::sentence;
 
 /// The rows over records.
 #[derive(Clone)]
@@ -49,7 +50,7 @@ impl RowSource for RecordsRows {
             // never answered: say so in place of the rows; answered before: the old rows stay and the board's notes say they are old
             if !self.worker.loaded() {
                 let r = self.judge.stale(&f.code);
-                return Err(format!("{} ({})", r.said(), r.code));
+                return Err(format!("{} ({})", sentence(&r), r.code()));
             }
         }
         Ok(self.worker.read(|s| {
@@ -60,7 +61,7 @@ impl RowSource for RecordsRows {
                 .map(|r| {
                     let row = Row::new(r.id.clone(), map::cells(r, &self.binding, &*self.judge));
                     match map::lock_reason(r, &*self.judge) {
-                        Some(reason) => row.with_mark(reason.said().to_owned()),
+                        Some(reason) => row.with_mark(sentence(&reason)),
                         None => row,
                     }
                 })

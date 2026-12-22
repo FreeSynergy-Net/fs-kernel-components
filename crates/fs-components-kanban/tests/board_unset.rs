@@ -13,12 +13,11 @@
 
 mod board_common;
 
+use fs_components_kanban::refusal;
 use std::sync::Arc;
 
 use board_common::Rig;
-use fs_components_kanban::{
-    BoardBench, Card, Column, FieldSlot, Labels, Limit, MemoryBoard, SlotReason,
-};
+use fs_components_kanban::{BoardBench, Card, Column, FieldSlot, Labels, Limit, MemoryBoard};
 
 fn rig(card: Card) -> Rig {
     let mut col = Column::new("todo", "To do");
@@ -81,7 +80,7 @@ fn a_card_with_only_unset_facts_has_no_facts_line_and_keeps_its_height() {
 
 #[test]
 fn a_hidden_fact_is_drawn_as_its_reason() {
-    let why = SlotReason::new("bind-error-field-hidden", "hidden: sensitive");
+    let why = refusal("bind-error-field-hidden", "hidden: sensitive");
     let card = with(vec![
         unset(),
         FieldSlot::hidden("field-integer", "label.count", why),

@@ -15,7 +15,7 @@ use fs_components_calendar_grid::{
     CalendarGrid, Day, DragIntent, DragKind, GridEvents, GridItem, GridState, Mode, NoEvents, Slot,
     VecSource,
 };
-use fs_components_core::answer::{Answer, Reason};
+use fs_components_core::refusal::{Refusal, RequestAnswer, Ruling, accepted, refusal, sentence};
 use fs_components_fields::{KeysAsText, Look};
 use fs_components_styles::StyleId;
 use fs_components_widgets::Key;
@@ -83,7 +83,7 @@ fn a_host_that_does_not_take_the_gesture_ends_the_drag_with_its_reason() {
 fn a_host_that_refuses_at_the_end_is_heard_and_the_range_was_still_reported() {
     let host = Arc::new(Host {
         allow: true,
-        answer: Some(Answer::Refused(Reason::new("busy", ""))),
+        answer: Some(Ruling::No(refusal("busy", ""))),
         ..Host::default()
     });
     let g = week(host.clone());
@@ -118,9 +118,9 @@ fn escape_cancels_and_the_host_hears_nothing() {
 
 #[test]
 fn a_host_that_built_nothing_says_unsupported_by_default() {
-    struct Said(Mutex<Vec<Reason>>);
+    struct Said(Mutex<Vec<Refusal>>);
     impl GridEvents for Said {
-        fn drag_refused(&self, r: &Reason) {
+        fn drag_refused(&self, r: &Refusal) {
             self.0.lock().unwrap().push(r.clone());
         }
     }
@@ -131,7 +131,7 @@ fn a_host_that_built_nothing_says_unsupported_by_default() {
             Span::between(whole(d(2026, 12, 1)), whole(d(2026, 12, 1)), 30),
             None
         ))),
-        Answer::Refused(r) if r.code == DRAG_UNSUPPORTED
+        Ruling::No(r) if r.code().to_string() == DRAG_UNSUPPORTED
     ));
     let said = Arc::new(Said(Mutex::default()));
     let g = week(said.clone());
@@ -141,9 +141,10 @@ fn a_host_that_built_nothing_says_unsupported_by_default() {
     g.drag_end();
     let all = said.0.lock().unwrap();
     assert_eq!(all.len(), 1);
-    assert_eq!(all[0].code, DRAG_UNSUPPORTED);
+    assert_eq!(all[0].code().to_string(), DRAG_UNSUPPORTED);
     assert_eq!(
-        all[0].text, "That does not work here.",
+        sentence(&all[0]),
+        "That does not work here.",
         "worded by the catalog"
     );
 }

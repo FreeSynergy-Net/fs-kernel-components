@@ -6,12 +6,13 @@
 //! [`MoveRequest`] and meet the same rules (the program's `can_drop`, a locked card, the counted index and `after`). The state writes
 //! nothing: it draws optimistically (the card is at its new place at once) and the program's answer keeps it or sets it back.
 
+use crate::requests::{Refusal, RequestAnswer};
 use std::collections::HashMap;
 
 use crate::{Card, Column};
 use fs_components_widgets::sortable_list::{Item, Lane, Sorter};
 
-use crate::requests::{MoveRequest, Question, Reason};
+use crate::requests::MoveRequest;
 use crate::source::BoardSource;
 use crate::swimlanes::LanePlan;
 use crate::wip::{WipMark, wip_mark};
@@ -64,10 +65,10 @@ pub enum Action {
 pub struct BoardState {
     pub(crate) heads: Vec<Head>,
     pub(crate) cards: HashMap<String, Card>,
-    pub(crate) reasons: HashMap<String, Reason>,
+    pub(crate) reasons: HashMap<String, Refusal>,
     pub(crate) sorter: Sorter,
     pub(crate) notice: Option<Notice>,
-    pub(crate) question: Option<(MoveRequest, Question)>,
+    pub(crate) question: Option<(MoveRequest, RequestAnswer)>,
     pub(crate) quick: Option<String>,
     pub(crate) open: Option<String>,
     pub(crate) generation: u64,
@@ -159,7 +160,7 @@ impl BoardState {
     }
 
     /// Why a card is locked, if it is.
-    pub fn locked(&self, key: &str) -> Option<&Reason> {
+    pub fn locked(&self, key: &str) -> Option<&Refusal> {
         self.reasons.get(key)
     }
 
@@ -191,7 +192,7 @@ impl BoardState {
     }
 
     /// The program's question and the request it is about.
-    pub fn question(&self) -> Option<&(MoveRequest, Question)> {
+    pub fn question(&self) -> Option<&(MoveRequest, RequestAnswer)> {
         self.question.as_ref()
     }
 

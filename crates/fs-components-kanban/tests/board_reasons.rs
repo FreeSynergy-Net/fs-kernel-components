@@ -9,10 +9,11 @@
 
 mod board_common;
 
+use fs_components_kanban::{RequestAnswer, Ruling, refusal};
 use std::sync::Arc;
 
 use board_common::{Rig, Spot, carry, hold, sample};
-use fs_components_kanban::{Answer, BoardBench, BoardEvents, Labels, MemoryBoard, NewCard, Reason};
+use fs_components_kanban::{BoardBench, BoardEvents, Labels, MemoryBoard, NewCard};
 
 fn bench(b: &MemoryBoard) -> BoardBench {
     BoardBench::new(Arc::new(b.clone()), Labels::default())
@@ -26,7 +27,7 @@ fn notice(bench: &BoardBench) -> Option<(String, bool)> {
 
 #[test]
 fn a_refusal_without_a_sentence_says_its_code() {
-    let b = sample().refusing("done", Reason::new("no-right", ""));
+    let b = sample().refusing("done", refusal("no-right", ""));
     let bench = bench(&b);
     carry(&bench, "a", "B-col-done", Spot::End);
     assert_eq!(notice(&bench), Some(("no-right".into(), true)));
@@ -34,7 +35,7 @@ fn a_refusal_without_a_sentence_says_its_code() {
 
 #[test]
 fn a_refused_move_without_a_sentence_says_its_code() {
-    let b = sample().refusing_moves(Reason::new("changed", ""));
+    let b = sample().refusing_moves(refusal("changed", ""));
     let bench = bench(&b);
     carry(&bench, "a", "B-col-doing", Spot::End);
     assert_eq!(b.log().len(), 1, "the program was asked");
@@ -43,7 +44,7 @@ fn a_refused_move_without_a_sentence_says_its_code() {
 
 #[test]
 fn the_carried_card_blocked_without_a_sentence_says_the_code() {
-    let b = sample().refusing("done", Reason::new("no-right", ""));
+    let b = sample().refusing("done", refusal("no-right", ""));
     let bench = bench(&b);
     hold(&bench, "a", "B-col-done", Spot::End);
     let rig = Rig::new(bench, 1500.0, 900.0);
@@ -65,8 +66,8 @@ fn the_carried_card_blocked_without_a_sentence_says_the_code() {
 struct Refuses;
 
 impl BoardEvents for Refuses {
-    fn new_card(&self, _card: &NewCard) -> Answer {
-        Answer::Refused(Reason::new("no-room", ""))
+    fn new_card(&self, _card: &NewCard) -> RequestAnswer {
+        Ruling::No(refusal("no-room", ""))
     }
 }
 

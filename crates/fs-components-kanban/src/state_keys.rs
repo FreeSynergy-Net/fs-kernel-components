@@ -5,7 +5,7 @@
 //!
 //! Pattern: State + Command (the keys of `BoardState`; split from `state.rs`).
 
-use crate::requests::Reason;
+use crate::requests::refusal;
 use crate::source::BoardSource;
 use crate::state::{Action, BoardState};
 use fs_components_widgets::card::keys::{Mode, Step, step};
@@ -140,7 +140,7 @@ impl BoardState {
                     .sorter
                     .cursor_key()
                     .and_then(|k| self.reasons.get(k).cloned())
-                    .unwrap_or_else(|| Reason::new("locked", "This card cannot be moved."));
+                    .unwrap_or_else(|| refusal("locked", "This card cannot be moved."));
                 self.refuse(&reason)
             }
             Outcome::Unchanged | Outcome::Cancelled | Outcome::Carried => Action::Redraw,

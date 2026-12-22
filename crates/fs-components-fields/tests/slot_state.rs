@@ -14,11 +14,12 @@ mod common;
 use blinc_layout::div::div;
 use blinc_layout::prelude::ElementBuilder;
 use common::{layout, serial};
-use fs_components_fields::{FieldSlot, KeysAsText, Look, SlotReason, SlotState};
+use fs_components_fields::{FieldSlot, KeysAsText, Look, SlotState};
 use fs_components_styles::StyleId;
+use fs_components_widgets::refusal::{Refusal, refusal, sentence};
 
-fn reason(text: &str) -> SlotReason {
-    SlotReason::new("bind-error-field-hidden", text)
+fn reason(text: &str) -> Refusal {
+    refusal("bind-error-field-hidden", text)
 }
 
 #[test]
@@ -28,7 +29,7 @@ fn hidden_and_missing_carry_no_value() {
     assert_eq!((h.value.as_str(), m.value.as_str()), ("", ""));
     assert!(matches!(h.state, SlotState::Hidden(_)) && matches!(m.state, SlotState::Missing(_)));
     assert_eq!(
-        h.reason().map(|r| r.code.as_str()),
+        h.reason().map(|r| r.code().to_string()).as_deref(),
         Some("bind-error-field-hidden")
     );
 }
@@ -111,8 +112,8 @@ fn a_slot_stays_small_enough_to_come_back_in_an_err() {
 #[test]
 fn a_reason_without_a_sentence_is_said_by_its_code() {
     // mutant: `said` returns the text as it is -> an empty line, the reason vanishes
-    let r = SlotReason::new("bind-error-field-hidden", "");
-    assert_eq!(r.said(), "bind-error-field-hidden");
+    let r = refusal("bind-error-field-hidden", "");
+    assert_eq!(sentence(&r), "bind-error-field-hidden");
     assert_eq!(
         FieldSlot::hidden("field-email", "l", r.clone()).line(),
         "bind-error-field-hidden"
@@ -121,5 +122,5 @@ fn a_reason_without_a_sentence_is_said_by_its_code() {
         FieldSlot::missing("field-email", "l", r).line(),
         "bind-error-field-hidden"
     );
-    assert_eq!(SlotReason::new("c", "sentence").said(), "sentence");
+    assert_eq!(sentence(&refusal("c", "sentence")), "sentence");
 }

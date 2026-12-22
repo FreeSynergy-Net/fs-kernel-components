@@ -15,7 +15,7 @@ mod people_common;
 use std::sync::{Arc, Mutex};
 
 use fs_components_commands::{Area, Point, Trigger};
-use fs_components_widgets::answer::Reason;
+use fs_components_widgets::refusal::{Refusal, refusal};
 use fs_components_widgets::row_commands::RowEvents;
 use fs_components_workbenches::people::{MenuFor, PeopleLabels, PeopleWidget};
 use people_common::{Book, harness::Harness};
@@ -28,29 +28,29 @@ struct Owner {
 }
 
 impl RowEvents for Owner {
-    fn allowed(&self, _trigger: &str, key: &str) -> Result<(), Reason> {
+    fn allowed(&self, _trigger: &str, key: &str) -> Result<(), Refusal> {
         if self.deny == Some(key) {
-            Err(Reason::new("row-locked", "This person is locked."))
+            Err(refusal("row-locked", "This person is locked."))
         } else {
             Ok(())
         }
     }
-    fn activate(&self, key: &str) -> Result<(), Reason> {
+    fn activate(&self, key: &str) -> Result<(), Refusal> {
         self.log.lock().unwrap().push(format!("activate {key}"));
         Ok(())
     }
-    fn menu(&self, key: &str, at: (f32, f32)) -> Result<(), Reason> {
+    fn menu(&self, key: &str, at: (f32, f32)) -> Result<(), Refusal> {
         self.log
             .lock()
             .unwrap()
             .push(format!("menu {key} {} {}", at.0, at.1));
         Ok(())
     }
-    fn refused(&self, key: &str, reason: &Reason) {
+    fn refused(&self, key: &str, reason: &Refusal) {
         self.log
             .lock()
             .unwrap()
-            .push(format!("refused {key} {}", reason.code));
+            .push(format!("refused {key} {}", reason.code()));
     }
 }
 

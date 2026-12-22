@@ -3,7 +3,7 @@
 //! Pattern: Adapter (split from `view.rs`); the move buttons of the frame are `view_move.rs`.
 
 use crate::bench::BoardBench;
-use crate::requests::ColumnAction;
+use crate::requests::{ColumnAction, question_of};
 use crate::state::BoardState;
 use crate::view::DETAIL_W;
 use blinc_cn::cn;
@@ -31,7 +31,9 @@ impl BoardBench {
                     .class("fs-board-line")
                     .flex_row()
                     .items_center()
-                    .child(text(question.text.clone()).class("fs-board-line-text"))
+                    .child(
+                        text(question_of(question).unwrap_or_default()).class("fs-board-line-text"),
+                    )
                     .child(button(
                         "yes",
                         &self.labels.yes,

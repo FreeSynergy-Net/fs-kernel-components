@@ -7,7 +7,7 @@
 
 use super::gesture::Over;
 use super::refs::{CardRef, Carry, Target};
-use crate::answer::{Answer, Reason};
+use crate::refusal::{Refusal, RequestAnswer, Ruling, refusal};
 
 /// The trigger of a click without a carry and of Enter (slot `activate` of the block `card`); one word, defined in the core.
 pub use fs_components_core::form_write::trigger::ACTIVATE;
@@ -26,7 +26,7 @@ pub trait DropTargets: Send + Sync {
     ///
     /// # Errors
     /// The place does not take the card: the reason in the reader's words.
-    fn can_drop(&self, _carried: &CardRef, _to: &Target) -> Result<(), Reason> {
+    fn can_drop(&self, _carried: &CardRef, _to: &Target) -> Result<(), Refusal> {
         Ok(())
     }
 }
@@ -45,10 +45,10 @@ pub trait CardEvents: Send + Sync {
     /// The context menu was asked for (right click, Shift+F10, the Menu key) at `at` (window coordinates).
     fn menu(&self, _card: &CardRef, _at: (f32, f32)) {}
 
-    /// The card was put down at `to`. The program says yes, no with a reason, or asks first (`Answer::Ask`, the same request comes
+    /// The card was put down at `to`. The program says yes, no with a reason, or asks first (`asking`, the same request comes
     /// again once the reader said yes).
-    fn dropped(&self, _carry: &Carry, _to: &Target) -> Answer {
-        Answer::Refused(Reason::new(
+    fn dropped(&self, _carry: &Carry, _to: &Target) -> RequestAnswer {
+        Ruling::No(refusal(
             "card-drop-unsupported",
             "This place does not take cards.",
         ))

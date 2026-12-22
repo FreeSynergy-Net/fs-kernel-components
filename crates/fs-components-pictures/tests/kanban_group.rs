@@ -9,7 +9,7 @@ use std::sync::Arc;
 use fs_components_fields::Look;
 use fs_components_kanban::{
     BoardBench, Card, Column, DetailContent, DetailFrame, Due, DueState, Labels, MemoryBoard,
-    Operation, Reason,
+    Operation, refusal,
 };
 use fs_components_pictures::{Group, Tolerance};
 use fs_components_styles::StyleId;
@@ -50,8 +50,8 @@ fn board(without: &[Operation], menu: bool, locked: bool) -> BoardBench {
     }
     if locked {
         host = host
-            .locking("a", Reason::new("claimed", "Held by an agent."))
-            .refusing("done", Reason::new("closed", "The column is closed."));
+            .locking("a", refusal("claimed", "Held by an agent."))
+            .refusing("done", refusal("closed", "The column is closed."));
     }
     let host = Arc::new(host);
     let bench = BoardBench::new(host.clone(), Labels::default())

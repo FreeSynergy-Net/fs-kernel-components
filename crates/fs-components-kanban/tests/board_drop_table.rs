@@ -8,20 +8,21 @@
 
 mod board_common;
 
+use fs_components_kanban::{RequestAnswer, accepted};
 use std::sync::{Arc, Mutex};
 
 use board_common::{Rig, Spot, card_id, carry_in};
 use fs_components_kanban::{
-    Answer, BoardBench, BoardEvents, Card, Column, Labels, MemoryBoard, MoveRequest,
+    BoardBench, BoardEvents, Card, Column, Labels, MemoryBoard, MoveRequest,
 };
 
 #[derive(Default)]
 struct Recorder(Mutex<Vec<MoveRequest>>);
 
 impl BoardEvents for Recorder {
-    fn moved(&self, r: &MoveRequest) -> Answer {
+    fn moved(&self, r: &MoveRequest) -> RequestAnswer {
         self.0.lock().unwrap().push(r.clone());
-        Answer::Accepted
+        accepted()
     }
 }
 

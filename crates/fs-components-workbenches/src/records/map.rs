@@ -8,7 +8,7 @@ use super::judge::{Judge, Shown};
 use super::mirror::RecordRow;
 use super::shape::RecordsBinding;
 use super::snapshot::{Snapshot, Status};
-use fs_components_fields::SlotReason as Reason;
+use fs_components_widgets::refusal::{Refusal, sentence};
 
 /// One thing the host says next to the data: a code (for tests and logs) and what goes with it. The sentence is the host's (the
 /// plan's words), not ours.
@@ -25,7 +25,7 @@ fn line_of(row: &RecordRow, field: &str, judge: &dyn Judge) -> Option<String> {
     match judge.shown(row, field) {
         Shown::Value(v) => Some(v),
         Shown::Empty => None,
-        Shown::Hidden(r) | Shown::Missing(r) => Some(r.said().to_owned()),
+        Shown::Hidden(r) | Shown::Missing(r) => Some(sentence(&r)),
     }
 }
 
@@ -36,7 +36,7 @@ pub(super) fn cells(row: &RecordRow, b: &RecordsBinding, judge: &dyn Judge) -> V
         .collect()
 }
 
-pub(super) fn lock_reason(row: &RecordRow, judge: &dyn Judge) -> Option<Reason> {
+pub(super) fn lock_reason(row: &RecordRow, judge: &dyn Judge) -> Option<Refusal> {
     judge.locked(row)
 }
 

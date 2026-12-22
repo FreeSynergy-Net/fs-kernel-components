@@ -12,13 +12,14 @@
 #[macro_use]
 mod common;
 
+use fs_components_kanban::{Ruling, accepted, sentence};
 use std::sync::{Arc, Mutex};
 
 use fs_components_core::form_read::{FormInput, FormRow};
 use fs_components_core::form_write::{FormWrite, WriteArg, WriteDone, WriteRefused};
 use fs_components_core::states::Load;
 use fs_components_fields::KeysAsText;
-use fs_components_kanban::{Answer, BoardEvents, BoardSource, MemoryBoard, MoveRequest, NewCard};
+use fs_components_kanban::{BoardEvents, BoardSource, MemoryBoard, MoveRequest, NewCard};
 use fs_components_kanban::{Card, Column, FormEvents, FormSource, Operation, columns_of};
 
 struct Fake {
@@ -89,7 +90,7 @@ fn request(to: &str, index: usize, after: Option<&str>) -> MoveRequest {
 fn sent_args(to: &str, index: usize, after: Option<&str>) -> String {
     let f = fake(true);
     let ev = events(&f, board());
-    assert_eq!(ev.moved(&request(to, index, after)), Answer::Accepted);
+    assert_eq!(ev.moved(&request(to, index, after)), accepted());
     let sent = f.sent.lock().unwrap();
     sent[0].clone()
 }
@@ -156,7 +157,7 @@ fn a_reorder_in_its_own_column_leaves_the_card_out_of_the_neighbours() {
         todo.cards.push(Card::new(k, k));
     }
     let f = fake(true);
-    events(&f, MemoryBoard::new(vec![todo])).moved(&request("todo", 1, Some("x")));
+    let _ = events(&f, MemoryBoard::new(vec![todo])).moved(&request("todo", 1, Some("x")));
     // without c1 the column is x, y: place 1 is between them
     assert_eq!(
         f.sent.lock().unwrap()[0],
@@ -168,14 +169,14 @@ fn a_reorder_in_its_own_column_leaves_the_card_out_of_the_neighbours() {
 fn nothing_is_sent_while_the_channel_may_not_be_used() {
     let f = fake(false);
     let ev = events(&f, board());
-    let Answer::Refused(why) = ev.moved(&request("doing", 0, None)) else {
+    let Ruling::No(why) = ev.moved(&request("doing", 0, None)) else {
         panic!("a move without the channel must be refused");
     };
-    assert_eq!(why.code, "locked");
-    assert_eq!(why.said(), "kanban.refused.locked");
+    assert_eq!(why.code().to_string(), "locked");
+    assert_eq!(sentence(&why), "kanban.refused.locked");
     assert!(matches!(
         ev.new_card(&NewCard::new("todo", "x", false)),
-        Answer::Refused(r) if r.code == "locked"
+        Ruling::No(r) if r.code().to_string() == "locked"
     ));
     assert!(f.sent.lock().unwrap().is_empty());
     let src = FormSource::new(input(vec![]), f, Arc::new(KeysAsText));
@@ -185,7 +186,10 @@ fn nothing_is_sent_while_the_channel_may_not_be_used() {
             && !src.columns_editable(),
         "the host's `can` decides"
     );
-    assert!(src.locked("c1").is_some_and(|r| r.code == "locked"));
+    assert!(
+        src.locked("c1")
+            .is_some_and(|r| r.code().to_string() == "locked")
+    );
 }
 
 #[test]
@@ -195,11 +199,11 @@ fn a_refusal_comes_back_as_its_code_and_create_sends_title_and_column() {
     let bad = MoveRequest::new("bad", "a", "b", 0, None);
     assert!(matches!(
         ev.moved(&bad),
-        Answer::Refused(r) if r.code == "conflict" && r.said() == "kanban.refused.conflict"
+        Ruling::No(r) if r.code().to_string() == "conflict" && sentence(&r) == "kanban.refused.conflict"
     ));
     assert_eq!(
         ev.new_card(&NewCard::new("todo", "Probe", false)),
-        Answer::Accepted
+        accepted()
     );
     assert!(f.sent.lock().unwrap()[1].starts_with("create None"));
     let src = FormSource::new(input(vec![]), f, Arc::new(KeysAsText));
@@ -234,8 +238,8 @@ fn a_new_card_carries_the_lane_of_its_column() {
         MemoryBoard::new(vec![todo, Column::new("free", "Free")]),
     );
     let new = |c: &str| ev.new_card(&NewCard::new(c, "Probe", false));
-    assert_eq!(new("todo"), Answer::Accepted);
-    assert_eq!(new("free"), Answer::Accepted);
+    assert_eq!(new("todo"), accepted());
+    assert_eq!(new("free"), accepted());
     let sent = f.sent.lock().unwrap();
     assert!(
         sent[0].contains("\"title\"")
@@ -257,10 +261,7 @@ fn a_column_of_two_lanes_sends_no_lane() {
     let columns = columns_of(&input(vec![row("a", "b1"), row("b", "b2")]));
     let f = fake(true);
     let ev = events(&f, MemoryBoard::new(columns));
-    assert_eq!(
-        ev.new_card(&NewCard::new("x", "Probe", false)),
-        Answer::Accepted
-    );
+    assert_eq!(ev.new_card(&NewCard::new("x", "Probe", false)), accepted());
     assert!(!f.sent.lock().unwrap()[0].contains("lane"));
 }
 
@@ -274,9 +275,9 @@ fn a_drop_into_no_lane_sends_an_empty_lane() {
         Some("ada".into()),
         Some(fs_components_kanban::NONE_KEY.into()),
     );
-    assert_eq!(ev.moved(&r), Answer::Accepted);
+    assert_eq!(ev.moved(&r), accepted());
     let r = request("doing", 1, Some("a")).lanes(Some("ada".into()), Some("bob".into()));
-    assert_eq!(ev.moved(&r), Answer::Accepted);
+    assert_eq!(ev.moved(&r), accepted());
     let sent = f.sent.lock().unwrap();
     assert!(
         sent[0].contains("WriteArg { name: \"lane\", value: Text(\"\") }"),

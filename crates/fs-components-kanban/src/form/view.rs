@@ -7,6 +7,7 @@
 //! Pattern: Abstract Factory (`View`) + Ports and Adapters (the port is `BoardSource` / `BoardEvents`, the adapters
 //! are [`FormSource`] and [`FormEvents`]); the dialogs are Strategy objects of `ask.rs`. The host must put `styles()` in the theme.
 
+use crate::requests::{RequestAnswer, accepted, sentence};
 use std::sync::{Arc, OnceLock};
 
 use blinc_layout::div::{Div, div};
@@ -23,7 +24,7 @@ use super::detail::FormDetail;
 use super::dialogs::Events;
 use super::events::FormEvents;
 use super::source::{FormSource, reason};
-use crate::{Answer, BoardBench, Labels as BoardLabels};
+use crate::{BoardBench, Labels as BoardLabels};
 
 /// The least height of the board, in pixels.
 pub const MIN_H: f32 = 380.0;
@@ -141,8 +142,8 @@ pub(crate) struct Wiring {
 impl Wiring {
     /// After an accepted call: the form is read again and the board drawn anew (a moved card finds its place itself, a changed
     /// column does not: the board reads its source again, which is what `sync` does when the generation moved).
-    pub(crate) fn done(&self, answer: Answer) -> Answer {
-        if answer == Answer::Accepted {
+    pub(crate) fn done(&self, answer: RequestAnswer) -> RequestAnswer {
+        if answer == accepted() {
             self.source.set((self.reread)());
             if let Some(board) = self.board.get() {
                 board.sync();
@@ -161,10 +162,10 @@ impl Wiring {
     ) -> Result<(), String> {
         match self.write.send(channel, record, args) {
             Ok(_) => {
-                self.done(Answer::Accepted);
+                let _ = self.done(accepted());
                 Ok(())
             }
-            Err(refused) => Err(reason(self.say.as_ref(), &refused.code).text),
+            Err(refused) => Err(sentence(&reason(self.say.as_ref(), &refused.code))),
         }
     }
 

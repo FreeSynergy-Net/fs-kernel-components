@@ -104,7 +104,7 @@ fn picture_wip_over() {
 fn picture_carried_and_blocked() {
     let b = sample().refusing(
         "done",
-        fs_components_kanban::Reason::new("no-right", "You may not finish cards."),
+        fs_components_kanban::refusal("no-right", "You may not finish cards."),
     );
     let bench = bench(&b);
     board_common::hold(&bench, "a", "B-col-done", board_common::Spot::End);

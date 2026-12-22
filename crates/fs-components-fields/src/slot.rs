@@ -11,9 +11,7 @@ use fs_components_widgets::Element;
 use crate::kinds::Kind;
 use crate::view::{Look, Say, compact, display};
 
-/// Why a slot shows no value: the ONE reason type of the building blocks, defined in `fs-components-core` (`answer`) because the card
-/// (a widget below this crate) says "why not" with the same type. Re-exported under its old name: no second type, no conversion.
-pub use fs_components_widgets::answer::Reason as SlotReason;
+use fs_components_widgets::refusal::{Refusal, sentence};
 
 /// What a slot stands for. The state is said by the plan; the slot draws it.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -24,9 +22,9 @@ pub enum SlotState {
     /// The field has no value (an invitation to fill it, where the frame allows it).
     Unset,
     /// The reader may not see the field: the reason, never the value (the slot carries none).
-    Hidden(Box<SlotReason>),
+    Hidden(Box<Refusal>),
     /// The field or its building block is not there: the reason.
-    Missing(Box<SlotReason>),
+    Missing(Box<Refusal>),
 }
 
 /// A value for a slot of a card or a frame.
@@ -62,7 +60,7 @@ impl FieldSlot {
     }
 
     /// A slot of a field the reader may not see. It carries NO value, so none can be drawn.
-    pub fn hidden(block: &str, label: &str, reason: SlotReason) -> Self {
+    pub fn hidden(block: &str, label: &str, reason: Refusal) -> Self {
         Self {
             state: SlotState::Hidden(Box::new(reason)),
             ..Self::new(block, label, "")
@@ -70,7 +68,7 @@ impl FieldSlot {
     }
 
     /// A slot of a field or block that is not there. It carries no value.
-    pub fn missing(block: &str, label: &str, reason: SlotReason) -> Self {
+    pub fn missing(block: &str, label: &str, reason: Refusal) -> Self {
         Self {
             state: SlotState::Missing(Box::new(reason)),
             ..Self::new(block, label, "")
@@ -78,7 +76,7 @@ impl FieldSlot {
     }
 
     /// The reason, when the slot is hidden or missing.
-    pub fn reason(&self) -> Option<&SlotReason> {
+    pub fn reason(&self) -> Option<&Refusal> {
         match &self.state {
             SlotState::Hidden(r) | SlotState::Missing(r) => Some(r),
             _ => None,
@@ -101,7 +99,7 @@ impl FieldSlot {
     /// The value in one line, as the compact component says it (the value itself for a block without a component).
     pub fn line(&self) -> String {
         if let Some(reason) = self.reason() {
-            return reason.said().to_owned();
+            return sentence(reason);
         }
         match self.kind() {
             Some(kind) => kind.field().compact(&self.parts()),

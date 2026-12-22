@@ -14,8 +14,8 @@ use blinc_layout::prelude::text;
 use super::chip::{Chip, chip_element};
 use super::events::{Events, tell};
 use super::model::Detail;
-use crate::answer::Reason;
 use crate::keys::{Handled, Key, KeyEvent, bind_keys};
+use crate::refusal::Refusal;
 use crate::row_commands::{Outcome, RowCommands};
 
 /// Whether the box of a line may be ticked.
@@ -64,7 +64,7 @@ pub struct TaskLine {
     /// The keyboard cursor of a list is on this line.
     pub cursor: Cursor,
     /// The whole line is locked (not only its box): click, Enter and the menu do nothing and say this reason.
-    pub disabled: Option<Reason>,
+    pub disabled: Option<Refusal>,
     /// Widths of the fact slots (pixels): with them the facts stand in columns, the same in every line of a list; an empty fact
     /// leaves its slot empty. Without them the facts follow each other.
     pub slots: Vec<f32>,

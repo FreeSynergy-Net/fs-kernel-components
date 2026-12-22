@@ -41,7 +41,10 @@ impl ThemeDefaults {
             .get("fonts")?
             .as_array()?
             .iter()
-            .map(|f| f.as_str().map(|s| &*Box::leak(s.to_owned().into_boxed_str())))
+            .map(|f| {
+                f.as_str()
+                    .map(|s| &*Box::leak(s.to_owned().into_boxed_str()))
+            })
             .collect::<Option<_>>()?;
         let icons = doc.get("icons")?.as_table()?;
         #[allow(clippy::cast_possible_truncation)]
@@ -79,7 +82,10 @@ mod tests {
         assert_eq!(d.fonts, ["Inter", "Noto Sans", "DejaVu Sans"]);
         assert_eq!(d.icons.cap, Cap::Butt);
         assert_eq!(d.icons.join, Join::Miter);
-        assert!((d.icons.stroke - 1.2).abs() < f32::EPSILON && (d.icons.size - 20.0).abs() < f32::EPSILON);
+        assert!(
+            (d.icons.stroke - 1.2).abs() < f32::EPSILON
+                && (d.icons.size - 20.0).abs() < f32::EPSILON
+        );
     }
 
     #[test]

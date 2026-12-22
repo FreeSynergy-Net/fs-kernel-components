@@ -6,9 +6,9 @@
 //! `CardRef` (a reference to an object) and a `Target` (lane, column, the neighbours); the key of a card (an opaque text of the
 //! program) is put into an IRI `urn:fs-board:<board>:<key>` and taken out again here, nowhere else.
 
+use crate::requests::{RequestAnswer, accepted, refusal};
 use std::sync::{Arc, PoisonError};
 
-use fs_components_widgets::answer::{Answer, Reason};
 use fs_components_widgets::card::{
     BlincBounds, CardEvents, CardRef, Carry, MeasuredTargets, Scrolled, Target,
 };
@@ -108,7 +108,7 @@ impl CardEvents for Events {
             .context(&crate::ContextTarget::Card(key_of(card)), at);
     }
 
-    fn dropped(&self, carry: &Carry, to: &Target) -> Answer {
+    fn dropped(&self, carry: &Carry, to: &Target) -> RequestAnswer {
         self.0.drop_at(carry, to)
     }
 
@@ -137,7 +137,7 @@ impl BoardBench {
         let rule = move |card: &CardRef, to: &Target| {
             // Without the right to move every place says so (the card is still clickable); else the program decides.
             if !source.supports(crate::Operation::Move) {
-                return Err(Reason::new("unsupported", &soon));
+                return Err(refusal("unsupported", &soon));
             }
             source.can_drop(&key_of(card), &to.column, to.lane.as_deref())
         };
@@ -173,7 +173,7 @@ impl BoardBench {
     }
 
     /// A card was put down at `to`: the same road as every move (`place_in`), the program's answer.
-    fn drop_at(&self, carry: &Carry, to: &Target) -> Answer {
+    fn drop_at(&self, carry: &Carry, to: &Target) -> RequestAnswer {
         self.sync_rights();
         let (key, after, before) = (
             key_of(&carry.key),
@@ -189,7 +189,7 @@ impl BoardBench {
             Action::Move(request, undo) => self.move_to(&request, Some(&undo)),
             other => {
                 self.perform(other);
-                Answer::Accepted
+                accepted()
             }
         }
     }

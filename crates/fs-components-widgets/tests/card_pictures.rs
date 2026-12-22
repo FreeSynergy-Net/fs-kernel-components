@@ -23,12 +23,12 @@ use blinc_layout::prelude::{RenderTree, text};
 use card_support::{at, card};
 use common::serial;
 use fs_components_styles::StyleId;
-use fs_components_widgets::answer::Reason;
 use fs_components_widgets::card::BlincBounds;
 use fs_components_widgets::card::layer::{drop_line, ghost, within};
 use fs_components_widgets::card::{
     Bounds, Card, DropTargets, MeasuredTargets, Mode, Outcome, Rect, Target,
 };
+use fs_components_widgets::refusal::{Refusal, refusal};
 use fs_components_widgets::{Key, KeyEvent};
 use styled::{STRIP, SWATCH, draw_styled_tree, ground_of, layout_styled};
 
@@ -81,7 +81,7 @@ fn make(state: &str) -> Card {
             c.pointer((50.0, 50.0));
             c
         }
-        "locked" => c.locked(Reason::new("agent", "An agent is working on it.")),
+        "locked" => c.locked(refusal("agent", "An agent is working on it.")),
         _ => c,
     }
 }
@@ -173,7 +173,7 @@ fn cell(id: &str, cards: &[&str]) -> Div {
 }
 
 /// The board: two cells side by side, and (second pass) the layer with the line and the ghost, in the board's coordinates.
-fn board(layer: Option<(Target, Reason, Rect)>, measured: &MeasuredTargets) -> Div {
+fn board(layer: Option<(Target, Refusal, Rect)>, measured: &MeasuredTargets) -> Div {
     let mut b = div()
         .id("board")
         .relative()
@@ -203,7 +203,7 @@ fn measured() -> MeasuredTargets {
         .zone(None, "doing", "c-doing")
         .rule(Arc::new(|_, to| {
             if to.column == "doing" {
-                Err(Reason::new("wip-full", "Doing is full."))
+                Err(refusal("wip-full", "Doing is full."))
             } else {
                 Ok(())
             }

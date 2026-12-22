@@ -6,6 +6,7 @@
 use super::judge::Judge;
 use super::mirror::{Fault, Group, RecordQuery, RecordRow, RecordsRead};
 use super::shape::RecordsBinding;
+use fs_components_widgets::refusal::sentence;
 
 /// Something that did not go as the description wants; the code is for tests and the host's `partial-notice`.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -123,8 +124,10 @@ async fn read(
         if let Err(reason) = judge.admit(&page.items) {
             // the plan refused the page as a whole (a hidden value came with it, it was too long): no row of it is drawn, the
             // reason the plan gave is kept as it came
-            snap.problems
-                .push(Problem::new(&reason.code, Some(reason.text)));
+            snap.problems.push(Problem::new(
+                &reason.code().to_string(),
+                Some(sentence(&reason)),
+            ));
         } else {
             for row in page.items {
                 let placed = row

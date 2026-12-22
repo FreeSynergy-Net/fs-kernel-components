@@ -9,9 +9,9 @@
 #![allow(clippy::many_single_char_names)]
 mod records_common;
 
+use fs_components_widgets::refusal::{Refusal, refusal};
 use std::sync::Arc;
 
-use fs_components_fields::SlotReason;
 use fs_components_widgets::list_view::RowSource;
 use fs_components_workbenches::records::{Judge, RecordRow, RecordsRows, Shown};
 use records_common::*;
@@ -23,9 +23,9 @@ struct Says {
 }
 
 impl Judge for Says {
-    fn admit(&self, _rows: &[RecordRow]) -> Result<(), SlotReason> {
+    fn admit(&self, _rows: &[RecordRow]) -> Result<(), Refusal> {
         if self.refuse {
-            Err(SlotReason::new("x-refused", "the plan refuses this page"))
+            Err(refusal("x-refused", "the plan refuses this page"))
         } else {
             Ok(())
         }
@@ -33,20 +33,20 @@ impl Judge for Says {
     fn shown(&self, _row: &RecordRow, field: &str) -> Shown {
         (self.shown)(field)
     }
-    fn locked(&self, _row: &RecordRow) -> Option<SlotReason> {
-        Some(SlotReason::new("x-locked", "the plan locks every record"))
+    fn locked(&self, _row: &RecordRow) -> Option<Refusal> {
+        Some(refusal("x-locked", "the plan locks every record"))
     }
-    fn stale(&self, code: &str) -> SlotReason {
-        SlotReason::new("x-stale", format!("the plan says: no answer ({code})"))
+    fn stale(&self, code: &str) -> Refusal {
+        refusal("x-stale", &format!("the plan says: no answer ({code})"))
     }
 }
 
 fn hidden(_: &str) -> Shown {
-    Shown::Hidden(SlotReason::new("x-hidden", "no way"))
+    Shown::Hidden(refusal("x-hidden", "no way"))
 }
 
 fn missing(_: &str) -> Shown {
-    Shown::Missing(SlotReason::new("x-missing", "block not built"))
+    Shown::Missing(refusal("x-missing", "block not built"))
 }
 
 fn list_with(j: Says) -> RecordsRows {

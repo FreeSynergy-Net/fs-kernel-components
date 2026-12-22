@@ -9,13 +9,14 @@
 
 mod board_common;
 
+use fs_components_kanban::Refusal;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, OnceLock, mpsc};
 use std::time::Duration;
 
 use board_common::sample;
 use fs_components_kanban::{
-    BoardBench, BoardSource, Column, Labels, MemoryBoard, Operation, Reason, commands,
+    BoardBench, BoardSource, Column, Labels, MemoryBoard, Operation, commands,
 };
 
 /// A program whose every answer first reads the board it is asked by (`snapshot`, `read`).
@@ -41,11 +42,11 @@ impl BoardSource for Reading {
         self.peek();
         self.inner.columns()
     }
-    fn can_drop(&self, card: &str, column: &str, lane: Option<&str>) -> Result<(), Reason> {
+    fn can_drop(&self, card: &str, column: &str, lane: Option<&str>) -> Result<(), Refusal> {
         self.peek();
         self.inner.can_drop(card, column, lane)
     }
-    fn locked(&self, card: &str) -> Option<Reason> {
+    fn locked(&self, card: &str) -> Option<Refusal> {
         self.peek();
         self.inner.locked(card)
     }

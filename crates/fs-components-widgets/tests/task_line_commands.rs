@@ -14,8 +14,8 @@ use std::sync::{Arc, Mutex};
 
 use blinc_core::events::event_types::KEY_DOWN;
 use common::{Input, frame, layout_with, serial};
-use fs_components_widgets::answer::Reason;
 use fs_components_widgets::plan::{Events, STYLES, TaskLine};
+use fs_components_widgets::refusal::{Refusal, refusal};
 use fs_components_widgets::row_commands::RowEvents;
 
 type Log = Arc<Mutex<Vec<String>>>;
@@ -23,20 +23,20 @@ type Log = Arc<Mutex<Vec<String>>>;
 struct Owner(Log);
 
 impl RowEvents for Owner {
-    fn activate(&self, key: &str) -> Result<(), Reason> {
+    fn activate(&self, key: &str) -> Result<(), Refusal> {
         self.0.lock().unwrap().push(format!("activate {key}"));
         Ok(())
     }
-    fn menu(&self, key: &str, at: (f32, f32)) -> Result<(), Reason> {
+    fn menu(&self, key: &str, at: (f32, f32)) -> Result<(), Refusal> {
         let moved = at != (0.0, 0.0);
         self.0.lock().unwrap().push(format!("menu {key} {moved}"));
         Ok(())
     }
-    fn refused(&self, key: &str, reason: &Reason) {
+    fn refused(&self, key: &str, reason: &Refusal) {
         self.0
             .lock()
             .unwrap()
-            .push(format!("refused {key} {}", reason.code));
+            .push(format!("refused {key} {}", reason.code()));
     }
 }
 
@@ -108,7 +108,7 @@ fn a_locked_line_does_nothing_and_says_why() {
     let _g = serial();
     let log = Log::default();
     let mut line = TaskLine::new("t1", "Letter");
-    line.disabled = Some(Reason::new("task-locked", "Not now."));
+    line.disabled = Some(refusal("task-locked", "Not now."));
     let mut tree = show(&line, &events(&log));
     let mut input = Input::new();
     assert!(input.tab_to(&mut tree, "L-t1-head"));
@@ -138,7 +138,7 @@ fn space_does_not_tick_a_locked_line() {
     let mut line = TaskLine::new("t1", "Letter");
     assert!(line.press(KeyEvent::new(Key::Space), &ev));
     assert_eq!(seen(&log), ["tick t1"]);
-    line.disabled = Some(Reason::new("task-locked", "Not now."));
+    line.disabled = Some(refusal("task-locked", "Not now."));
     assert!(line.press(KeyEvent::new(Key::Space), &ev));
     assert_eq!(
         seen(&log),

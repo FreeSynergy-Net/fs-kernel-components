@@ -6,6 +6,7 @@
 //! the port). The state a reader made (the keyboard cursor) stays over `refresh` where its row still exists. A command the
 //! host does not allow is not offered: a box that may not be ticked is drawn locked, and `open` without the right does nothing.
 
+use crate::refusal::sentence;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use blinc_layout::div::{Div, div};
@@ -137,7 +138,7 @@ impl MountedRows {
         FireRow::new(write, say)
             .with_overlays(overlays)
             .said_to(Arc::new(move |key, reason| {
-                me.held().refusal = Some((key.to_owned(), reason.said().to_owned()));
+                me.held().refusal = Some((key.to_owned(), sentence(reason)));
                 redraw();
             }))
     }

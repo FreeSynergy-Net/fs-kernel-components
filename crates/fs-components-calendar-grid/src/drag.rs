@@ -2,7 +2,7 @@
 //!
 //! Pattern: Command + State - an intent ([`DragIntent`]) is a request the host may refuse, as the board's `MoveRequest` is: the grid
 //! never writes and never decides, it names what the reader meant and the host (the write port, the module) answers with an
-//! [`Answer`]. [`Drag`] is the state machine of one gesture (press, move, release, Escape), pure and testable without a window.
+//! [`RequestAnswer`]. [`Drag`] is the state machine of one gesture (press, move, release, Escape), pure and testable without a window.
 //! Deviation: the intents are three value objects under one enum, not one trait, because the host matches on them.
 //!
 //! The three gestures, all built: **create** (drag over free time or days), **move** (drag an item to another slot or day) and
@@ -19,7 +19,7 @@
 //! all-day range ends on its LAST day (inclusive), as the reader of `bars-in-time` takes a date `end`.
 
 use crate::Moment;
-use fs_components_core::answer::Reason;
+use fs_components_core::refusal::{Refusal, refusal};
 
 pub use crate::drag_carried::Carried;
 pub use crate::drag_machine::{Drag, Moved, Outcome};
@@ -29,8 +29,8 @@ pub use crate::drag_span::{Piece, Span, day_slot, month_cell, month_rows, timed_
 pub const DRAG_UNSUPPORTED: &str = "calendar-drag-unsupported";
 
 /// The reason of a gesture the host does not offer (no sentence: the grid words the code from its catalog).
-pub fn unsupported() -> Reason {
-    Reason::new(DRAG_UNSUPPORTED, "")
+pub fn unsupported() -> Refusal {
+    refusal(DRAG_UNSUPPORTED, "")
 }
 
 /// Which of the three gestures.
@@ -175,7 +175,7 @@ impl ResizeIntent {
     }
 }
 
-/// What the reader meant by a drag. The host answers with an [`fs_components_core::answer::Answer`].
+/// What the reader meant by a drag. The host answers with an [`fs_components_core::refusal::RequestAnswer`].
 #[non_exhaustive]
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum DragIntent {

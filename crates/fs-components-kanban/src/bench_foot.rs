@@ -4,7 +4,8 @@
 
 use crate::bench::BoardBench;
 use crate::quick::{Quick, submit};
-use crate::requests::{Answer, ColumnAction, NewCard};
+use crate::requests::{ColumnAction, NewCard};
+use crate::requests::{Ruling, sentence};
 use fs_components_widgets::plan::Entry;
 use std::sync::PoisonError;
 impl BoardBench {
@@ -48,9 +49,9 @@ impl BoardBench {
     pub(crate) fn create(&self, column: &str, text: &str, cards: &[NewCard]) {
         let entry = self.entry(column);
         for card in cards {
-            if let Answer::Refused(reason) = self.events.new_card(card) {
+            if let Ruling::No(reason) = self.events.new_card(card) {
                 entry.set(text);
-                entry.set_notice(Some(reason.said()));
+                entry.set_notice(Some(&sentence(&reason)));
                 self.refresh();
                 return;
             }
@@ -107,13 +108,13 @@ mod tests {
     //! `a_card_in_one_column_leaves_the_text_of_another`.
     use std::sync::Arc;
 
-    use crate::requests::{Answer, NewCard, Reason};
+    use crate::requests::{NewCard, RequestAnswer, Ruling, refusal};
     use crate::{BoardBench, BoardEvents, Card, Column, Labels, MemoryBoard};
 
     struct Refuses;
     impl BoardEvents for Refuses {
-        fn new_card(&self, _c: &NewCard) -> Answer {
-            Answer::Refused(Reason::new("no-room", "No room here."))
+        fn new_card(&self, _c: &NewCard) -> RequestAnswer {
+            Ruling::No(refusal("no-room", "No room here."))
         }
     }
 

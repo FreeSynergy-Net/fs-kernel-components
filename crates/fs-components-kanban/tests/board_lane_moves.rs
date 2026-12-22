@@ -8,13 +8,13 @@
 
 mod board_common;
 
+use fs_components_kanban::{RequestAnswer, accepted, refusal};
 use std::sync::{Arc, Mutex};
 
 use board_common::{Rig, Spot, carry, hold, serial};
 use fs_components_fields::Look;
 use fs_components_kanban::{
-    Answer, BoardBench, BoardEvents, Card, Column, Labels, LaneHead, LanePlan, MemoryBoard,
-    MoveRequest, Reason,
+    BoardBench, BoardEvents, Card, Column, Labels, LaneHead, LanePlan, MemoryBoard, MoveRequest,
 };
 use fs_components_styles::StyleId;
 
@@ -22,9 +22,9 @@ use fs_components_styles::StyleId;
 struct Recorder(Mutex<Vec<MoveRequest>>);
 
 impl BoardEvents for Recorder {
-    fn moved(&self, r: &MoveRequest) -> Answer {
+    fn moved(&self, r: &MoveRequest) -> RequestAnswer {
         self.0.lock().unwrap().push(r.clone());
-        Answer::Accepted
+        accepted()
     }
 }
 
@@ -103,7 +103,7 @@ fn the_lane_alone_is_a_move() {
 #[test]
 fn a_place_that_refuses_gets_no_request_and_says_why() {
     let rec = Arc::new(Recorder::default());
-    let b = board().refusing("done", Reason::new("no-right", "You may not finish cards."));
+    let b = board().refusing("done", refusal("no-right", "You may not finish cards."));
     let bench = bench(&b, rec.clone(), StyleId::Admin);
     carry(&bench, "ada/a", "B-lane-ada-col-done", Spot::End);
     assert!(rec.0.lock().unwrap().is_empty());
@@ -176,7 +176,7 @@ fn pictures_of_the_lanes_and_the_carry() {
             let carried = bench(&board(), rec.clone(), style);
             hold(&carried, "ada/a", "B-lane-bob-col-doing", Spot::End);
             shoot(&carried, "carry-foreign-lane", style, dark);
-            let b = board().refusing("done", Reason::new("no-right", "You may not finish cards."));
+            let b = board().refusing("done", refusal("no-right", "You may not finish cards."));
             let refused = bench(&b, rec.clone(), style);
             hold(&refused, "ada/a", "B-lane-ada-col-done", Spot::End);
             shoot(&refused, "carry-refused", style, dark);

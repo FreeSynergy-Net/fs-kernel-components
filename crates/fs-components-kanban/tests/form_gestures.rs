@@ -10,6 +10,7 @@
 //! Pattern: none (tests; the double records, it is the Spy of the port `FormWrite`).
 #![allow(clippy::pedantic)]
 
+use fs_components_kanban::{Ruling, accepted, sentence};
 use std::sync::{Arc, Mutex};
 
 use fs_components_core::form_read::{FormInput, FormRow};
@@ -19,7 +20,7 @@ use fs_components_core::form_write::{
 };
 use fs_components_core::states::Load;
 use fs_components_fields::KeysAsText;
-use fs_components_kanban::{Answer, BoardEvents, BoardSource, MemoryBoard, MoveRequest, NewCard};
+use fs_components_kanban::{BoardEvents, BoardSource, MemoryBoard, MoveRequest, NewCard};
 use fs_components_kanban::{Card, Column, FormEvents, FormSource, Operation};
 
 /// One call of the port as the board made it: `ask` / `fire`, the trigger, the entry, the record, the names of the arguments.
@@ -106,7 +107,7 @@ fn call(what: &'static str, trigger: &str, record: Option<&str>, args: &[&str]) 
 fn a_move_fires_the_gesture_drop_for_the_card() {
     let spy = Arc::new(Spy::default());
     let req = MoveRequest::new("c1", "todo", "doing", 0, None);
-    assert_eq!(events(&spy).moved(&req), Answer::Accepted);
+    assert_eq!(events(&spy).moved(&req), accepted());
     assert_eq!(
         spy.calls(),
         vec![
@@ -120,7 +121,7 @@ fn a_move_fires_the_gesture_drop_for_the_card() {
 fn a_new_card_fires_the_gesture_quick_add_without_a_record() {
     let spy = Arc::new(Spy::default());
     let card = NewCard::new("todo", "Probe", false);
-    assert_eq!(events(&spy).new_card(&card), Answer::Accepted);
+    assert_eq!(events(&spy).new_card(&card), accepted());
     assert_eq!(
         spy.calls(),
         vec![
@@ -151,16 +152,16 @@ fn a_host_without_gestures_locks_the_board_with_its_own_sentence() {
     let src = FormSource::new(input(), Arc::new(NoWrite), Arc::new(KeysAsText));
     assert!(!src.supports(Operation::Move) && !src.supports(Operation::AddCard));
     let why = src.locked("c1").expect("a host without gestures locks");
-    assert_eq!(why.code, "gesture-unbound");
-    assert_eq!(why.said(), "kanban.refused.gesture-unbound");
+    assert_eq!(why.code().to_string(), "gesture-unbound");
+    assert_eq!(sentence(&why), "kanban.refused.gesture-unbound");
     let ev = FormEvents::new(Arc::new(NoWrite), Arc::new(board()), Arc::new(KeysAsText));
     let req = MoveRequest::new("c1", "todo", "doing", 0, None);
     assert!(matches!(
         ev.moved(&req),
-        Answer::Refused(r) if r.said() == "kanban.refused.gesture-unbound"
+        Ruling::No(r) if sentence(&r) == "kanban.refused.gesture-unbound"
     ));
     assert!(matches!(
         ev.new_card(&NewCard::new("todo", "x", false)),
-        Answer::Refused(r) if r.said() == "kanban.refused.gesture-unbound"
+        Ruling::No(r) if sentence(&r) == "kanban.refused.gesture-unbound"
     ));
 }

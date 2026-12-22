@@ -3,9 +3,11 @@
 //! Pattern: Value objects. No program type appears here: a column key and a card key are opaque texts (a status, a stage,
 //! a task id are the program's), and every sentence is already in the reader's language (the program's data).
 
-/// Why something is not possible, a question first, what the program answers: the types of `fs-components-core` (`answer`), the same
-/// for every component, re-exported here under the names the board always had.
-pub use fs_components_widgets::answer::{Answer, Question, Reason};
+/// What the program answers, and why it refuses: the standard's `RequestAnswer` and `Refusal` (through `fs-components-core`), the same
+/// for every component.
+pub use fs_components_widgets::refusal::{
+    Refusal, RequestAnswer, Ruling, accepted, asking, question_of, refusal, refused, sentence,
+};
 
 /// A card to move: where from, where to, and after which visible card.
 #[non_exhaustive]
@@ -26,7 +28,7 @@ pub struct MoveRequest {
     pub index: usize,
     /// The shown card it comes right after; `None` = the top of the column.
     pub after: Option<String>,
-    /// The reader said yes to the program's question (`Answer::Ask`).
+    /// The reader said yes to the program's question (`asking`).
     pub confirmed: bool,
 }
 

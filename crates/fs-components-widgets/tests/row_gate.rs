@@ -25,6 +25,7 @@ use fs_components_core::states::Load;
 use fs_components_styles::StyleId;
 use fs_components_widgets::plan::STYLES;
 use fs_components_widgets::plan::form_view::View;
+use fs_components_widgets::refusal::sentence;
 use fs_components_widgets::row_commands::{FireRow, Outcome, RowCommands};
 use fs_components_words::Locale;
 
@@ -109,7 +110,7 @@ fn a_locked_record_says_why_and_a_single_activate_fires() {
     let sink = Arc::clone(&said);
     let fire = Arc::new(
         FireRow::new(Arc::new(Gate(Arc::clone(&log))), say()).said_to(Arc::new(move |k, r| {
-            sink.lock().unwrap().push(format!("{k}: {}", r.said()))
+            sink.lock().unwrap().push(format!("{k}: {}", sentence(r)))
         })),
     );
     assert_eq!(

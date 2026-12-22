@@ -8,11 +8,11 @@ mod card_support;
 use std::sync::{Arc, Mutex};
 
 use card_support::{at, card, stack, zones};
-use fs_components_widgets::answer::{Answer, Reason};
 use fs_components_widgets::card::gesture::Moved;
 use fs_components_widgets::card::{
     Card, CardEvents, CardRef, Carry, DropTargets, Mode, Outcome, Target, target_at,
 };
+use fs_components_widgets::refusal::{Refusal, RequestAnswer, Ruling, accepted, refusal};
 
 type Line = (String, Option<Carry>, Option<Target>);
 #[derive(Default)]
@@ -30,12 +30,12 @@ impl CardEvents for Owner {
             .unwrap()
             .push((format!("menu {at:?}"), None, None));
     }
-    fn dropped(&self, carry: &Carry, to: &Target) -> Answer {
+    fn dropped(&self, carry: &Carry, to: &Target) -> RequestAnswer {
         self.0
             .lock()
             .unwrap()
             .push(("drop".into(), Some(carry.clone()), Some(to.clone())));
-        Answer::Accepted
+        accepted()
     }
 }
 
@@ -50,9 +50,9 @@ impl DropTargets for Board {
         .concat();
         target_at(&zones(None), &cards, window, Some(carried))
     }
-    fn can_drop(&self, _: &CardRef, to: &Target) -> Result<(), Reason> {
+    fn can_drop(&self, _: &CardRef, to: &Target) -> Result<(), Refusal> {
         if to.column == "doing" {
-            Err(Reason::new("wip-full", "Doing is full."))
+            Err(refusal("wip-full", "Doing is full."))
         } else {
             Ok(())
         }
@@ -79,7 +79,7 @@ fn a_click_activates_once_and_the_click_after_a_carry_does_nothing() {
     c.press((10.0, 10.0));
     assert_eq!(c.pointer((250.0, 30.0)), Moved::Started);
     assert_eq!(c.mode(), Mode::Carried);
-    assert!(matches!(c.release(), Outcome::Dropped(Answer::Accepted)));
+    assert!(matches!(c.release(), Outcome::Dropped(Ruling::Yes(_))));
     assert_eq!(c.release(), Outcome::Nothing);
     assert_eq!(owner.0.lock().unwrap().len(), 2);
 }
@@ -123,14 +123,14 @@ fn the_refusal_shows_while_over_the_place_and_nothing_is_sent() {
     let c = card_a(&owner);
     c.press((10.0, 10.0));
     c.pointer((130.0, 30.0));
-    assert_eq!(c.blocked().unwrap().code, "wip-full");
+    assert_eq!(c.blocked().unwrap().code().to_string(), "wip-full");
     let (over, pointer) = c.over().unwrap();
     assert_eq!(over.unwrap().column, "doing");
     assert_eq!(pointer, (130.0, 30.0));
     c.pointer((250.0, 30.0));
     assert!(c.blocked().is_none(), "the next place takes it");
     c.pointer((130.0, 30.0));
-    assert!(matches!(c.release(), Outcome::Refused(r) if r.code == "wip-full"));
+    assert!(matches!(c.release(), Outcome::Refused(r) if r.code().to_string() == "wip-full"));
     assert!(owner.0.lock().unwrap().is_empty());
     assert_eq!(c.mode(), Mode::Rest);
 }
@@ -158,10 +158,10 @@ fn over_no_place_the_card_goes_back_and_escape_gives_up() {
 #[test]
 fn a_locked_card_is_not_carried_and_says_why_and_a_card_without_targets_is_only_clickable() {
     let owner = Arc::new(Owner::default());
-    let l = card_a(&owner).locked(Reason::new("agent", "An agent holds it."));
+    let l = card_a(&owner).locked(refusal("agent", "An agent holds it."));
     l.press((10.0, 10.0));
     assert_eq!(l.pointer((250.0, 30.0)), Moved::Nothing);
-    assert_eq!(l.blocked().unwrap().code, "agent");
+    assert_eq!(l.blocked().unwrap().code().to_string(), "agent");
     assert_eq!(l.release(), Outcome::Nothing);
     assert!(owner.0.lock().unwrap().is_empty());
     let plain = Card::new("p", card("p")).events(owner.clone());

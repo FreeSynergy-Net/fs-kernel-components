@@ -8,7 +8,7 @@ use std::sync::Arc;
 use fs_components_calendar_grid::{
     CalendarGrid, GridEvents, GridItem, GridState, Mode, Slot, VecSource,
 };
-use fs_components_core::answer::Reason;
+use fs_components_core::refusal::{Refusal, refusal};
 use fs_components_fields::{KeysAsText, Look};
 use fs_components_styles::StyleId;
 
@@ -24,7 +24,7 @@ impl GridEvents for Yes {
         &self,
         _: fs_components_calendar_grid::DragKind,
         _: Option<&str>,
-    ) -> Result<(), Reason> {
+    ) -> Result<(), Refusal> {
         Ok(())
     }
 }
@@ -35,8 +35,8 @@ impl GridEvents for No {
         &self,
         _: fs_components_calendar_grid::DragKind,
         _: Option<&str>,
-    ) -> Result<(), Reason> {
-        Err(Reason::new("no-right", "no"))
+    ) -> Result<(), Refusal> {
+        Err(refusal("no-right", "no"))
     }
 }
 

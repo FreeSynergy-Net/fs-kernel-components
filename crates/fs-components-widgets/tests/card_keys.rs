@@ -8,9 +8,9 @@ mod card_support;
 use std::sync::{Arc, Mutex};
 
 use card_support::{at, card};
-use fs_components_widgets::answer::{Answer, Reason};
 use fs_components_widgets::card::keys::{Mode, Step, step};
 use fs_components_widgets::card::{Card, CardEvents, CardRef, Carry, DropTargets, Outcome, Target};
+use fs_components_widgets::refusal::{Refusal, RequestAnswer, accepted, refusal, sentence};
 use fs_components_widgets::sortable_list::Command;
 use fs_components_widgets::{Key, KeyEvent};
 
@@ -106,12 +106,12 @@ impl CardEvents for Log {
     fn menu(&self, _: &CardRef, _: (f32, f32)) {
         self.0.lock().unwrap().push("menu".into());
     }
-    fn dropped(&self, carry: &Carry, to: &Target) -> Answer {
+    fn dropped(&self, carry: &Carry, to: &Target) -> RequestAnswer {
         self.0
             .lock()
             .unwrap()
             .push(format!("drop {}->{}", carry.from.column, to.column));
-        Answer::Accepted
+        accepted()
     }
     fn changed(&self, _: &CardRef) {
         self.0.lock().unwrap().push("changed".into());
@@ -122,11 +122,11 @@ impl DropTargets for OnlyDoing {
     fn target_at(&self, _: (f32, f32), _: &CardRef) -> Option<Target> {
         None
     }
-    fn can_drop(&self, _: &CardRef, to: &Target) -> Result<(), Reason> {
+    fn can_drop(&self, _: &CardRef, to: &Target) -> Result<(), Refusal> {
         if to.column == "doing" {
             Ok(())
         } else {
-            Err(Reason::new("wip", "Doing is the only place."))
+            Err(refusal("wip", "Doing is the only place."))
         }
     }
 }
@@ -154,10 +154,7 @@ fn enter_activates_space_lifts_the_container_walks_enter_puts_down() {
     c.choose(at("doing", None, None));
     assert_eq!(c.over().unwrap().0, Some(at("doing", None, None)));
     assert!(c.blocked().is_none());
-    assert_eq!(
-        c.key_press(&k(Key::Enter)),
-        Outcome::Dropped(Answer::Accepted)
-    );
+    assert_eq!(c.key_press(&k(Key::Enter)), Outcome::Dropped(accepted()));
     assert_eq!(c.mode(), Mode::Rest);
     assert!(log.lines().contains(&"drop todo->doing".to_owned()));
     assert_eq!(
@@ -176,9 +173,9 @@ fn a_place_that_does_not_take_the_card_is_said_at_once_and_nothing_is_sent() {
     let c = held_card(&log);
     c.key_press(&k(Key::Space));
     c.choose(at("done", None, None));
-    assert_eq!(c.blocked().unwrap().said(), "Doing is the only place.");
+    assert_eq!(sentence(&c.blocked().unwrap()), "Doing is the only place.");
     match c.key_press(&k(Key::Space)) {
-        Outcome::Refused(r) => assert_eq!(r.code, "wip"),
+        Outcome::Refused(r) => assert_eq!(r.code().to_string(), "wip"),
         other => panic!("{other:?}"),
     }
     assert!(
@@ -201,11 +198,11 @@ fn escape_gives_the_hold_up_and_a_locked_card_says_why() {
     );
     let l = Card::new("l", card("b"))
         .events(log.clone())
-        .locked(Reason::new("agent", "An agent is working on it."));
+        .locked(refusal("agent", "An agent is working on it."));
     assert_eq!(l.mode(), Mode::Locked);
     assert_eq!(
         l.key_press(&k(Key::Space)),
-        Outcome::Refused(Reason::new("agent", "An agent is working on it."))
+        Outcome::Refused(refusal("agent", "An agent is working on it."))
     );
     assert_eq!(l.mode(), Mode::Locked, "not lifted");
     assert_eq!(l.key_press(&k(Key::Enter)), Outcome::Activated);

@@ -8,7 +8,7 @@ use blinc_layout::div::{Div, div};
 use blinc_layout::prelude::text;
 
 use super::hit::Line;
-use crate::answer::Reason;
+use crate::refusal::{Refusal, sentence};
 
 /// The top left corner of a ghost of `size` centred under `pointer`.
 pub fn ghost_origin(pointer: (f32, f32), size: (f32, f32)) -> (f32, f32) {
@@ -47,7 +47,7 @@ pub fn ghost(
     parts: Vec<Div>,
     pointer: (f32, f32),
     size: (f32, f32),
-    blocked: Option<&Reason>,
+    blocked: Option<&Refusal>,
 ) -> Div {
     let (x, y) = ghost_origin(pointer, size);
     let mut d = div()
@@ -65,7 +65,7 @@ pub fn ghost(
     }
     if let Some(reason) = blocked {
         d = d.class("fs-card-ghost-blocked").child(
-            text(reason.said().to_owned())
+            text(sentence(reason))
                 .class("fs-card-ghost-reason")
                 .id(format!("{id}-reason")),
         );

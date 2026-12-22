@@ -3,11 +3,11 @@
 //! `field_shown`, `admit_page`); the host implements [`Judge`] over it. fs-components renders the state it is
 //! given and decides nothing (rule "frontend only components"): there is no default judge and no sentence of ours here.
 //!
-//! Pattern: Strategy (the host hands in the rules) + Value objects (`Shown`, `SlotReason`). The adapter calls the judge on the
+//! Pattern: Strategy (the host hands in the rules) + Value objects (`Shown`, `Refusal`). The adapter calls the judge on the
 //! worker thread and on the interface thread, hence `Send + Sync`.
 
 use super::mirror::RecordRow;
-use fs_components_fields::SlotReason;
+use fs_components_widgets::refusal::Refusal;
 
 /// What a field shows for one record, said by the plan.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -17,9 +17,9 @@ pub enum Shown {
     /// No value.
     Empty,
     /// Hidden for this reader: the reason, never a value.
-    Hidden(SlotReason),
+    Hidden(Refusal),
     /// The field or its block is not there: the reason.
-    Missing(SlotReason),
+    Missing(Refusal),
 }
 
 /// Pattern: Strategy - the rules of the plan are asked, never copied into the adapter.
@@ -31,14 +31,14 @@ pub trait Judge: Send + Sync {
     ///
     /// # Errors
     /// The reason the page is refused.
-    fn admit(&self, rows: &[RecordRow]) -> Result<(), SlotReason>;
+    fn admit(&self, rows: &[RecordRow]) -> Result<(), Refusal>;
 
     /// What `field` shows for `row`.
     fn shown(&self, row: &RecordRow, field: &str) -> Shown;
 
     /// Why `row` cannot be picked up (it is locked), if it cannot.
-    fn locked(&self, row: &RecordRow) -> Option<SlotReason>;
+    fn locked(&self, row: &RecordRow) -> Option<Refusal>;
 
     /// What the reader is told when the source does not answer (`code` is the code of the provider's fault).
-    fn stale(&self, code: &str) -> SlotReason;
+    fn stale(&self, code: &str) -> Refusal;
 }

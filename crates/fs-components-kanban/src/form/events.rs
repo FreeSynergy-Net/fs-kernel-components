@@ -8,6 +8,7 @@
 //! place in the target column (none = at that end, both none = an empty column). `order` is only read; the fractional key is made
 //! by the module, never here. A refusal of the host is handed on as its code (the reason carries the code and a sentence).
 
+use crate::requests::{RequestAnswer, Ruling, accepted};
 use std::sync::Arc;
 
 use fs_components_core::form_write::trigger::{DROP, QUICK_ADD};
@@ -15,7 +16,7 @@ use fs_components_core::form_write::{FormWrite, Gesture, WriteArg, WriteDone, Wr
 use fs_components_fields::Say;
 
 use super::source::reason;
-use crate::{Answer, BoardEvents, BoardSource, MoveRequest, NewCard};
+use crate::{BoardEvents, BoardSource, MoveRequest, NewCard};
 
 /// The gesture "a new column" (the host decides whether it may be used), carrying the name `name`.
 pub const COLUMN_CREATE: &str = "column.create";
@@ -53,18 +54,18 @@ impl FormEvents {
         Self { write, source, say }
     }
 
-    fn answer(&self, r: Result<WriteDone, WriteRefused>) -> Answer {
+    fn answer(&self, r: Result<WriteDone, WriteRefused>) -> RequestAnswer {
         match r {
-            Ok(_) => Answer::Accepted,
-            Err(refused) => Answer::Refused(reason(self.say.as_ref(), &refused.code)),
+            Ok(_) => accepted(),
+            Err(refused) => Ruling::No(reason(self.say.as_ref(), &refused.code)),
         }
     }
 }
 
 impl BoardEvents for FormEvents {
-    fn moved(&self, r: &MoveRequest) -> Answer {
+    fn moved(&self, r: &MoveRequest) -> RequestAnswer {
         if let Err(refused) = self.write.may_fire(Gesture::new(DROP), Some(&r.card)) {
-            return Answer::Refused(reason(self.say.as_ref(), &refused.code));
+            return Ruling::No(reason(self.say.as_ref(), &refused.code));
         }
         let mut args = vec![WriteArg::text(COLUMN, &r.to)];
         let cards = self.source.columns().into_iter().find(|c| c.key == r.to);
@@ -91,9 +92,9 @@ impl BoardEvents for FormEvents {
         self.answer(self.write.fire(Gesture::new(DROP), Some(&r.card), &args))
     }
 
-    fn new_card(&self, card: &NewCard) -> Answer {
+    fn new_card(&self, card: &NewCard) -> RequestAnswer {
         if let Err(refused) = self.write.may_fire(Gesture::new(QUICK_ADD), None) {
-            return Answer::Refused(reason(self.say.as_ref(), &refused.code));
+            return Ruling::No(reason(self.say.as_ref(), &refused.code));
         }
         let mut args = vec![
             WriteArg::text(TITLE, &card.title),

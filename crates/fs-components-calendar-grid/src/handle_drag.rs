@@ -9,7 +9,7 @@ use crate::drag::{
 use crate::handle::CalendarGrid;
 use crate::model::Slot;
 use crate::view::preview::PreviewGeo;
-use fs_components_core::answer::{Answer, Reason};
+use fs_components_core::refusal::{Refusal, Ruling, question_of, refusal, sentence};
 use std::sync::{MutexGuard, PoisonError};
 
 impl CalendarGrid {
@@ -86,12 +86,14 @@ impl CalendarGrid {
                 all_day,
             } => DragIntent::Resize(ResizeIntent::new(key, start, end, all_day, zone)),
         };
-        match self.events.drag(&intent) {
-            Answer::Accepted => self.live.refresh(),
-            Answer::Refused(reason) => self.say_refused(&reason),
+        let answer = self.events.drag(&intent);
+        match answer {
+            Ruling::Yes(_) => self.live.refresh(),
+            Ruling::No(reason) => self.say_refused(&reason),
             // The grid has no dialog of its own: a host that asks first does it through its overlays and answers `Accepted`.
-            Answer::Ask(question) => {
-                self.say_refused(&Reason::new("calendar-drag-question", question.text));
+            Ruling::NotYet(_) | Ruling::Nothing => {
+                let asked = question_of(&answer).unwrap_or_default();
+                self.say_refused(&refusal("calendar-drag-question", &asked));
             }
         }
     }
@@ -142,9 +144,10 @@ impl CalendarGrid {
     }
 
     /// Tell the host why a drag did nothing, with a sentence (the grid's catalog words a code the host left without one).
-    fn say_refused(&self, reason: &Reason) {
-        let worded = if reason.text.is_empty() {
-            Reason::new(reason.code.clone(), self.say.say(&reason.code))
+    fn say_refused(&self, reason: &Refusal) {
+        let (code, said) = (reason.code().to_string(), sentence(reason));
+        let worded = if said == code {
+            refusal(&code, &self.say.say(&code))
         } else {
             reason.clone()
         };

@@ -6,11 +6,11 @@
 use std::sync::Arc;
 
 use super::{FireRow, RowEvents};
-use crate::answer::Reason;
 use crate::form_read::{FormInput, FormRow};
 use crate::form_view::DrawCtx;
 use crate::page_scope::PageScope;
 use crate::states::Load;
+use fs_kernel_decision::Refusal;
 
 /// Row events that report the chosen record to the page. Cheap to clone.
 #[derive(Clone)]
@@ -69,27 +69,27 @@ impl RowEvents for ChoosingRows {
         self.scope.chosen(&self.name).as_deref() == Some(key)
     }
 
-    fn allowed(&self, trigger: &str, key: &str) -> Result<(), Reason> {
+    fn allowed(&self, trigger: &str, key: &str) -> Result<(), Refusal> {
         self.inner.allowed(trigger, key)
     }
 
-    fn activate(&self, key: &str) -> Result<(), Reason> {
+    fn activate(&self, key: &str) -> Result<(), Refusal> {
         self.inner.activate(key)
     }
 
-    fn activate_from(&self, key: &str, origin: &str) -> Result<(), Reason> {
+    fn activate_from(&self, key: &str, origin: &str) -> Result<(), Refusal> {
         self.inner.activate_from(key, origin)
     }
 
-    fn menu(&self, key: &str, at: (f32, f32)) -> Result<(), Reason> {
+    fn menu(&self, key: &str, at: (f32, f32)) -> Result<(), Refusal> {
         self.inner.menu(key, at)
     }
 
-    fn menu_from(&self, key: &str, origin: &str, at: (f32, f32)) -> Result<(), Reason> {
+    fn menu_from(&self, key: &str, origin: &str, at: (f32, f32)) -> Result<(), Refusal> {
         self.inner.menu_from(key, origin, at)
     }
 
-    fn refused(&self, key: &str, reason: &Reason) {
+    fn refused(&self, key: &str, reason: &Refusal) {
         self.inner.refused(key, reason);
     }
 }

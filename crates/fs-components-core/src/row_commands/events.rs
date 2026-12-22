@@ -2,7 +2,7 @@
 //!
 //! Pattern: Observer (see `mod.rs`).
 
-use crate::answer::Reason;
+use fs_kernel_decision::Refusal;
 
 /// What a row tells its owner. Every method has a default: nothing happens.
 pub trait RowEvents: Send + Sync {
@@ -10,7 +10,7 @@ pub trait RowEvents: Send + Sync {
     ///
     /// # Errors
     /// The reason in the reader's words.
-    fn allowed(&self, _trigger: &str, _key: &str) -> Result<(), Reason> {
+    fn allowed(&self, _trigger: &str, _key: &str) -> Result<(), Refusal> {
         Ok(())
     }
 
@@ -27,7 +27,7 @@ pub trait RowEvents: Send + Sync {
     ///
     /// # Errors
     /// The owner did not do it: the reason is said.
-    fn activate(&self, _key: &str) -> Result<(), Reason> {
+    fn activate(&self, _key: &str) -> Result<(), Refusal> {
         Ok(())
     }
 
@@ -36,7 +36,7 @@ pub trait RowEvents: Send + Sync {
     ///
     /// # Errors
     /// The owner did not do it: the reason is said.
-    fn activate_from(&self, key: &str, _origin: &str) -> Result<(), Reason> {
+    fn activate_from(&self, key: &str, _origin: &str) -> Result<(), Refusal> {
         self.activate(key)
     }
 
@@ -44,7 +44,7 @@ pub trait RowEvents: Send + Sync {
     ///
     /// # Errors
     /// The owner did not do it: the reason is said.
-    fn open(&self, _key: &str) -> Result<(), Reason> {
+    fn open(&self, _key: &str) -> Result<(), Refusal> {
         Ok(())
     }
 
@@ -52,7 +52,7 @@ pub trait RowEvents: Send + Sync {
     ///
     /// # Errors
     /// The owner did not do it: the reason is said.
-    fn open_from(&self, key: &str, _origin: &str) -> Result<(), Reason> {
+    fn open_from(&self, key: &str, _origin: &str) -> Result<(), Refusal> {
         self.open(key)
     }
 
@@ -60,7 +60,7 @@ pub trait RowEvents: Send + Sync {
     ///
     /// # Errors
     /// The owner did not do it: the reason is said.
-    fn menu(&self, _key: &str, _at: (f32, f32)) -> Result<(), Reason> {
+    fn menu(&self, _key: &str, _at: (f32, f32)) -> Result<(), Refusal> {
         Ok(())
     }
 
@@ -69,12 +69,12 @@ pub trait RowEvents: Send + Sync {
     ///
     /// # Errors
     /// The owner did not do it: the reason is said.
-    fn menu_from(&self, key: &str, _origin: &str, at: (f32, f32)) -> Result<(), Reason> {
+    fn menu_from(&self, key: &str, _origin: &str, at: (f32, f32)) -> Result<(), Refusal> {
         self.menu(key, at)
     }
 
     /// The row did nothing, and why (a locked row, a refusal): the owner shows the reason.
-    fn refused(&self, _key: &str, _reason: &Reason) {}
+    fn refused(&self, _key: &str, _reason: &Refusal) {}
 }
 
 /// The events of a row whose owner wants none.

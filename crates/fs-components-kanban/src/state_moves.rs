@@ -2,7 +2,7 @@
 //!
 //! Pattern: State + Command (the moves of `BoardState`; split from `state.rs`).
 
-use crate::requests::{Answer, MoveRequest, Question, Reason};
+use crate::requests::{MoveRequest, Refusal as Declined, RequestAnswer, Ruling, refusal, sentence};
 use crate::source::BoardSource;
 use crate::state::{Action, BoardState, Notice};
 use fs_components_widgets::sortable_list::{Moved, Outcome, Place, Refusal};
@@ -56,7 +56,7 @@ impl BoardState {
                 self.finish(&m, before.index, after_old, lanes, confirmed)
             }
             Outcome::Unchanged => Action::Redraw,
-            Outcome::Refused(Refusal::LaneClosed) => self.refuse(&Reason::new(
+            Outcome::Refused(Refusal::LaneClosed) => self.refuse(&refusal(
                 "closed",
                 "This column does not take cards from elsewhere.",
             )),
@@ -122,9 +122,9 @@ impl BoardState {
         Action::Move(request, undo)
     }
 
-    pub(crate) fn refuse(&mut self, reason: &Reason) -> Action {
+    pub(crate) fn refuse(&mut self, reason: &Declined) -> Action {
         self.notice = Some(Notice {
-            text: reason.said().to_owned(),
+            text: sentence(reason),
             undo: None,
             refused: true,
         });
@@ -135,13 +135,13 @@ impl BoardState {
     pub fn answered(
         &mut self,
         request: &MoveRequest,
-        answer: Answer,
+        answer: RequestAnswer,
         undo: Option<MoveRequest>,
         moved_text: &str,
         source: &dyn BoardSource,
     ) {
         match answer {
-            Answer::Accepted => {
+            Ruling::Yes(_) => {
                 self.question = None;
                 self.notice = Some(Notice {
                     text: moved_text.to_owned(),
@@ -150,24 +150,34 @@ impl BoardState {
                 });
                 self.load(source);
             }
-            Answer::Refused(reason) => {
+            Ruling::No(reason) => {
                 self.question = None;
                 self.notice = Some(Notice {
-                    text: reason.said().to_owned(),
+                    text: sentence(&reason),
                     undo: None,
                     refused: true,
                 });
                 self.load(source);
             }
-            Answer::Ask(question) => {
-                self.question = Some((request.clone(), question));
+            Ruling::NotYet(pending) => {
+                self.question = Some((request.clone(), Ruling::NotYet(pending)));
+                self.load(source);
+            }
+            Ruling::Nothing => {
+                let reason = refusal("no-say", "");
+                self.question = None;
+                self.notice = Some(Notice {
+                    text: sentence(&reason),
+                    undo: None,
+                    refused: true,
+                });
                 self.load(source);
             }
         }
     }
 
     /// The reader answered the program's question.
-    pub fn take_question(&mut self) -> Option<(MoveRequest, Question)> {
+    pub fn take_question(&mut self) -> Option<(MoveRequest, RequestAnswer)> {
         self.question.take()
     }
 

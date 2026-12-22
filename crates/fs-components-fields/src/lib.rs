@@ -48,7 +48,7 @@ pub use measure::{
 pub use mode::Mode;
 pub use number_format::{CldrNumberFormats, NumberFormat, NumberFormatSource};
 pub use problem::Problem;
-pub use slot::{FieldSlot, SlotReason, SlotState};
+pub use slot::{FieldSlot, SlotState};
 pub use suggest::{Suggest, SuggestFromList};
 pub use table_edit::{
     CellEdited, CellKind, CellState, CellValue, EditColumn, EditRow, EditableTable,

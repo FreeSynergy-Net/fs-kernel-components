@@ -10,8 +10,8 @@
 #![allow(clippy::many_single_char_names)]
 mod records_common;
 
-use fs_components_fields::SlotReason;
 use fs_components_widgets::list_view::RowSource;
+use fs_components_widgets::refusal::{refusal, sentence};
 use fs_components_workbenches::records::{
     FieldValue, HiddenReason, LockKind, RecordLock, RecordsRows, Status,
 };
@@ -193,10 +193,13 @@ fn a_list_alone_says_a_cut_off_list_a_refused_page_and_rows_in_no_group() {
 
 #[test]
 fn a_reason_says_its_sentence_or_else_its_code() {
-    let r = SlotReason::new("a", "b");
-    assert_eq!((r.code.as_str(), r.said()), ("a", "b"));
+    let r = refusal("a", "b");
     assert_eq!(
-        SlotReason::new("only-code", "").said(),
+        (r.code().to_string().as_str(), sentence(&r).as_str()),
+        ("a", "b")
+    );
+    assert_eq!(
+        sentence(&refusal("only-code", "")),
         "only-code",
         "no sentence: the code is said, never an empty line"
     );

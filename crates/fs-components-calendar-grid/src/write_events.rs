@@ -11,10 +11,10 @@ use fs_components_core::form_view::DrawCtx;
 use fs_components_core::form_write::{WriteArg, WriteValue};
 use fs_components_core::row_commands::{FireRow, RowCommands};
 
-use fs_components_core::answer::{Answer, Reason};
 use fs_components_core::form_write::trigger::{DROP, QUICK_ADD};
 use fs_components_core::form_write::{FormWrite, GESTURE_UNBOUND, Gesture};
 use fs_components_core::overlays::Overlays;
+use fs_components_core::refusal::{Refusal, RequestAnswer, Ruling, accepted, refusal, sentence};
 
 use crate::GridEvents;
 use crate::drag::{
@@ -81,11 +81,11 @@ pub fn resize_args(r: &ResizeIntent) -> Vec<WriteArg> {
 fn refused(
     say: &dyn Fn(&str) -> String,
     r: &fs_components_core::form_write::WriteRefused,
-) -> Reason {
+) -> Refusal {
     if r.code == GESTURE_UNBOUND {
         unsupported()
     } else {
-        Reason::new(r.code.clone(), say(&r.code))
+        refusal(&r.code, &say(&r.code))
     }
 }
 
@@ -158,7 +158,7 @@ impl GridEvents for WriteEvents {
 
     /// `create` goes over the trigger `quick-add` (the host's action for a new item), `move` and `resize` over `drop` (the slot of the
     /// block: `start`, `end`, the record is the item); `may_fire` is asked first. A place that does not bind the trigger says `unsupported`.
-    fn may_drag(&self, kind: DragKind, key: Option<&str>) -> Result<(), Reason> {
+    fn may_drag(&self, kind: DragKind, key: Option<&str>) -> Result<(), Refusal> {
         let gesture = match kind {
             DragKind::Create => Gesture::new(QUICK_ADD),
             DragKind::Move | DragKind::Resize => Gesture::new(DROP),
@@ -169,20 +169,20 @@ impl GridEvents for WriteEvents {
             .map_err(|r| refused(&*self.say, &r))
     }
 
-    fn drag(&self, intent: &DragIntent) -> Answer {
+    fn drag(&self, intent: &DragIntent) -> RequestAnswer {
         match intent {
             DragIntent::Create(create) => {
                 // With the overlays of the window the host's dialog opens, starting with the range; the host may still refuse there.
                 self.fire.quick_add("cal-root", &preset_of(create));
-                Answer::Accepted
+                accepted()
             }
             DragIntent::Move(m) => {
                 match self
                     .write
                     .fire(Gesture::new(DROP), Some(&m.key), &drop_args(m))
                 {
-                    Ok(_) => Answer::Accepted,
-                    Err(r) => Answer::Refused(refused(&*self.say, &r)),
+                    Ok(_) => accepted(),
+                    Err(r) => Ruling::No(refused(&*self.say, &r)),
                 }
             }
             DragIntent::Resize(r) => {
@@ -190,14 +190,14 @@ impl GridEvents for WriteEvents {
                     .write
                     .fire(Gesture::new(DROP), Some(&r.key), &resize_args(r))
                 {
-                    Ok(_) => Answer::Accepted,
-                    Err(e) => Answer::Refused(refused(&*self.say, &e)),
+                    Ok(_) => accepted(),
+                    Err(e) => Ruling::No(refused(&*self.say, &e)),
                 }
             }
         }
     }
 
-    fn drag_refused(&self, reason: &Reason) {
-        self.overlays.toast(reason.said(), false);
+    fn drag_refused(&self, reason: &Refusal) {
+        self.overlays.toast(&sentence(reason), false);
     }
 }

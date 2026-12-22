@@ -11,33 +11,33 @@
 
 use std::sync::{Arc, Mutex};
 
-use fs_components_widgets::answer::Reason;
+use fs_components_widgets::refusal::{Refusal, refusal};
 use fs_components_widgets::row_commands::{Outcome, RowCommands, RowEvents};
 use fs_components_widgets::{Key, KeyEvent};
 
 #[derive(Default)]
 struct Owner {
     log: Mutex<Vec<String>>,
-    deny: Mutex<Option<Reason>>,
+    deny: Mutex<Option<Refusal>>,
 }
 
 impl RowEvents for Owner {
-    fn allowed(&self, _trigger: &str, _key: &str) -> Result<(), Reason> {
+    fn allowed(&self, _trigger: &str, _key: &str) -> Result<(), Refusal> {
         self.deny.lock().unwrap().clone().map_or(Ok(()), Err)
     }
-    fn activate(&self, key: &str) -> Result<(), Reason> {
+    fn activate(&self, key: &str) -> Result<(), Refusal> {
         self.log.lock().unwrap().push(format!("activate {key}"));
         Ok(())
     }
-    fn menu(&self, key: &str, at: (f32, f32)) -> Result<(), Reason> {
+    fn menu(&self, key: &str, at: (f32, f32)) -> Result<(), Refusal> {
         self.log.lock().unwrap().push(format!("menu {key} {at:?}"));
         Ok(())
     }
-    fn refused(&self, key: &str, reason: &Reason) {
+    fn refused(&self, key: &str, reason: &Refusal) {
         self.log
             .lock()
             .unwrap()
-            .push(format!("refused {key} {}", reason.code));
+            .push(format!("refused {key} {}", reason.code()));
     }
 }
 
@@ -85,8 +85,8 @@ fn the_menu_keys_and_a_right_click_tell_the_owner_menu() {
 #[test]
 fn a_locked_row_sends_nothing_and_says_why() {
     let owner = Arc::new(Owner::default());
-    let r = row(&owner).locked(Some(Reason::new("row-locked", "Locked.")));
-    let why = Outcome::Refused(Reason::new("row-locked", "Locked."));
+    let r = row(&owner).locked(Some(refusal("row-locked", "Locked.")));
+    let why = Outcome::Refused(refusal("row-locked", "Locked."));
     assert_eq!(r.activate(), why);
     assert_eq!(r.menu_at((1.0, 1.0)), why);
     assert_eq!(r.key_press(&KeyEvent::new(Key::Enter)), why);
@@ -96,7 +96,7 @@ fn a_locked_row_sends_nothing_and_says_why() {
 #[test]
 fn an_owner_that_does_not_allow_it_gets_no_call_and_the_row_says_why() {
     let owner = Arc::new(Owner::default());
-    *owner.deny.lock().unwrap() = Some(Reason::new("no-right", "No right."));
+    *owner.deny.lock().unwrap() = Some(refusal("no-right", "No right."));
     let r = row(&owner);
     assert!(matches!(r.activate(), Outcome::Refused(_)));
     assert_eq!(log(&owner), ["refused k1 no-right"]);
@@ -185,7 +185,7 @@ fn the_rows_activate_becomes_the_gesture_of_the_record() {
     let locked = RowCommands::new("r", "locked", events);
     assert_eq!(
         locked.activate(),
-        Outcome::Refused(Reason::new("no-right", "said no-right"))
+        Outcome::Refused(refusal("no-right", "said no-right"))
     );
     assert_eq!(host.0.lock().unwrap().len(), 1);
 }

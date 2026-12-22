@@ -7,7 +7,7 @@
 use crate::Day;
 use crate::drag::{self, DragIntent, DragKind};
 use crate::model::{GridItem, Nav, Slot};
-use fs_components_core::answer::{Answer, Reason};
+use fs_components_core::refusal::{Refusal, RequestAnswer, Ruling};
 
 /// Where the items of a range come from.
 pub trait GridSource: Send + Sync {
@@ -52,17 +52,17 @@ pub trait GridEvents: Send + Sync {
     ///
     /// # Errors
     /// The reason, in the reader's words (an empty sentence is worded from the catalog by its code).
-    fn may_drag(&self, _kind: DragKind, _key: Option<&str>) -> Result<(), Reason> {
+    fn may_drag(&self, _kind: DragKind, _key: Option<&str>) -> Result<(), Refusal> {
         Err(drag::unsupported())
     }
     /// The reader let go: this is what the drag meant. The host decides (and may ask the reader first); the grid only reports
     /// (Command, like the board's `MoveRequest`). `Accepted` = the host took it over, the next read shows the result; `Refused` = the
     /// preview goes and the reason is said. The default is `unsupported`.
-    fn drag(&self, _intent: &DragIntent) -> Answer {
-        Answer::Refused(drag::unsupported())
+    fn drag(&self, _intent: &DragIntent) -> RequestAnswer {
+        Ruling::No(drag::unsupported())
     }
     /// Say why a drag did nothing (a toast, a line). The reason always has a sentence here. The default says nothing.
-    fn drag_refused(&self, _reason: &Reason) {}
+    fn drag_refused(&self, _reason: &Refusal) {}
 }
 
 /// Hears nothing.
