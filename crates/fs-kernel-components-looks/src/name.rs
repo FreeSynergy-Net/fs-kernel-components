@@ -22,9 +22,8 @@ impl CheckedName for LookName {
         if text.len() > LOOK_NAME_MAX {
             return Err(TypeProblem::TooLong);
         }
-        let plain = |b: u8| {
-            b.is_ascii_lowercase() || b.is_ascii_digit() || matches!(b, b'.' | b'-' | b'_')
-        };
+        let plain =
+            |b: u8| b.is_ascii_lowercase() || b.is_ascii_digit() || matches!(b, b'.' | b'-' | b'_');
         if !first.is_ascii_lowercase() || !text.bytes().all(plain) {
             return Err(TypeProblem::Character);
         }

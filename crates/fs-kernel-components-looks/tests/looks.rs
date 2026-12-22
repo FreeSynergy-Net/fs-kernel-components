@@ -70,7 +70,10 @@ fn an_unknown_word_or_a_wrong_spelling_gives_the_default_look_and_the_notice() {
         let resolved = r.resolve(word);
         assert_eq!(resolved.look.show(&3), "3");
         let unknown = resolved.unknown.expect("a notice");
-        assert_eq!((unknown.asked.as_str(), unknown.used.as_str()), (word, "plain"));
+        assert_eq!(
+            (unknown.asked.as_str(), unknown.used.as_str()),
+            (word, "plain")
+        );
     }
 }
 
@@ -90,8 +93,14 @@ fn a_second_look_under_a_taken_name_is_refused_and_a_wrong_name_too() {
 fn a_name_is_one_lower_case_word() {
     assert_eq!(LookName::parse("").err(), Some(TypeProblem::Empty));
     assert_eq!(LookName::parse("a b").err(), Some(TypeProblem::Character));
-    assert_eq!(LookName::parse("Digits").err(), Some(TypeProblem::Character));
-    assert_eq!(LookName::parse("colour-icons.v2").unwrap().as_str(), "colour-icons.v2");
+    assert_eq!(
+        LookName::parse("Digits").err(),
+        Some(TypeProblem::Character)
+    );
+    assert_eq!(
+        LookName::parse("colour-icons.v2").unwrap().as_str(),
+        "colour-icons.v2"
+    );
 }
 
 #[test]
