@@ -1802,7 +1802,7 @@ dependencies = [
 
 [[package]]
 name = "fs-admin-frontend"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "blinc_animation",
  "blinc_app",
@@ -1823,7 +1823,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "blinc_animation",
  "blinc_app",
@@ -1849,8 +1849,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "fs-components-actions"
+version = "0.14.0"
+dependencies = [
+ "fs-components-words",
+ "fs-kernel-interfaces",
+ "fs-types 0.2.1",
+ "pollster",
+ "serde",
+ "toml 0.8.23",
+]
+
+[[package]]
 name = "fs-components-app"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "blinc_app",
  "blinc_cn",
@@ -1873,8 +1885,8 @@ dependencies = [
  "fs-components-when",
  "fs-components-widgets",
  "fs-components-words",
- "fs-kernel-decision 0.8.0",
- "fs-kernel-registry 0.8.0",
+ "fs-kernel-decision",
+ "fs-kernel-registry",
  "fs-settings",
  "fs-types 0.2.1",
  "image",
@@ -1884,7 +1896,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-calendar-grid"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "blinc_animation",
  "blinc_app",
@@ -1903,7 +1915,7 @@ dependencies = [
  "fs-components-when",
  "fs-components-widgets",
  "fs-components-words",
- "fs-kernel-registry 0.8.0",
+ "fs-kernel-registry",
  "fs-types 0.2.1",
  "image",
  "wgpu",
@@ -1911,7 +1923,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-canvas"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "blinc_layout",
  "fs-components-catalog",
@@ -1919,14 +1931,14 @@ dependencies = [
  "fs-components-form",
  "fs-components-styles",
  "fs-components-words",
- "fs-kernel-decision 0.8.0",
+ "fs-kernel-decision",
  "fs-types 0.2.1",
  "toml 0.8.23",
 ]
 
 [[package]]
 name = "fs-components-canvas-blinc"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "blinc_app",
  "blinc_core",
@@ -1940,14 +1952,14 @@ dependencies = [
  "fs-components-render",
  "fs-components-styles",
  "fs-components-words",
- "fs-kernel-decision 0.8.0",
+ "fs-kernel-decision",
  "fs-types 0.2.1",
  "toml 0.8.23",
 ]
 
 [[package]]
 name = "fs-components-catalog"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "fs-components-contract",
  "fs-records",
@@ -1958,7 +1970,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-charts"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "blinc_app",
  "blinc_cn",
@@ -1966,7 +1978,7 @@ dependencies = [
  "blinc_layout",
  "blinc_theme",
  "fs-components-render",
- "fs-kernel-registry 0.8.0",
+ "fs-kernel-registry",
  "image",
  "semver",
  "serde_json",
@@ -1975,21 +1987,21 @@ dependencies = [
 
 [[package]]
 name = "fs-components-commands"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "fs-types 0.2.1",
 ]
 
 [[package]]
 name = "fs-components-contract"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "toml 0.8.23",
 ]
 
 [[package]]
 name = "fs-components-core"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "blinc_cn",
  "blinc_core",
@@ -2004,8 +2016,8 @@ dependencies = [
  "fs-components-styles",
  "fs-components-words",
  "fs-kernel-components",
- "fs-kernel-decision 0.8.0",
- "fs-kernel-registry 0.8.0",
+ "fs-kernel-decision",
+ "fs-kernel-registry",
  "fs-types 0.2.1",
  "image",
  "proptest",
@@ -2014,7 +2026,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-editor"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "pulldown-cmark 0.13.6",
  "syntect",
@@ -2023,7 +2035,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-fields"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "blinc_animation",
  "blinc_app",
@@ -2049,7 +2061,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-filepicker"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "ashpd",
  "blinc_cn",
@@ -2066,23 +2078,23 @@ dependencies = [
 
 [[package]]
 name = "fs-components-form"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "fs-components-commands",
  "fs-components-contract",
  "fs-components-mf2",
  "fs-components-styles",
  "fs-components-words",
- "fs-interfaces",
- "fs-kernel-decision 0.8.0",
- "fs-kernel-registry 0.8.0",
+ "fs-kernel-decision",
+ "fs-kernel-interfaces",
+ "fs-kernel-registry",
  "fs-types 0.2.1",
  "toml 0.8.23",
 ]
 
 [[package]]
 name = "fs-components-kanban"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "blinc_animation",
  "blinc_app",
@@ -2108,7 +2120,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-lists"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "blinc_cn",
  "blinc_core",
@@ -2123,8 +2135,8 @@ dependencies = [
  "fs-components-render",
  "fs-components-styles",
  "fs-components-words",
- "fs-kernel-decision 0.8.0",
- "fs-kernel-registry 0.8.0",
+ "fs-kernel-decision",
+ "fs-kernel-registry",
  "fs-types 0.2.1",
  "proptest",
  "toml 0.8.23",
@@ -2132,7 +2144,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-map"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "blinc_app",
  "blinc_cn",
@@ -2151,7 +2163,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-measures"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "blinc_cn",
  "blinc_core",
@@ -2165,7 +2177,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-mf2"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "fs-components-words",
  "fs-types 0.2.1",
@@ -2181,7 +2193,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-overlays"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "blinc_cn",
  "blinc_core",
@@ -2196,7 +2208,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-pictures"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "blinc_core",
  "blinc_layout",
@@ -2214,21 +2226,20 @@ dependencies = [
 
 [[package]]
 name = "fs-components-primitives"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "blinc_cn",
  "blinc_core",
  "blinc_layout",
  "blinc_theme",
  "fs-components-render",
- "fs-types 0.2.1",
  "libc",
  "tempfile",
 ]
 
 [[package]]
 name = "fs-components-render"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "blinc_app",
  "blinc_cn",
@@ -2250,7 +2261,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-replay"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "blinc_cn",
  "blinc_core",
@@ -2271,7 +2282,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-rich"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "blinc_app",
  "blinc_core",
@@ -2286,7 +2297,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-sound"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "fs-components-core",
  "fs-components-styles",
@@ -2296,7 +2307,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-styles"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "blinc_css",
  "csscolorparser",
@@ -2310,7 +2321,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-timeline"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "blinc_animation",
  "blinc_app",
@@ -2327,14 +2338,14 @@ dependencies = [
  "fs-components-styles",
  "fs-components-widgets",
  "fs-components-words",
- "fs-kernel-registry 0.8.0",
+ "fs-kernel-registry",
  "image",
  "wgpu",
 ]
 
 [[package]]
 name = "fs-components-when"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "blinc_cn",
  "blinc_core",
@@ -2349,14 +2360,14 @@ dependencies = [
  "fs-components-styles",
  "fs-components-widgets",
  "fs-components-words",
- "fs-kernel-decision 0.8.0",
- "fs-kernel-registry 0.8.0",
+ "fs-kernel-decision",
+ "fs-kernel-registry",
  "fs-types 0.2.1",
 ]
 
 [[package]]
 name = "fs-components-widgets"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "blinc_animation",
  "blinc_app",
@@ -2367,6 +2378,7 @@ dependencies = [
  "blinc_recorder",
  "blinc_theme",
  "fontdb",
+ "fs-components-actions",
  "fs-components-commands",
  "fs-components-core",
  "fs-components-form",
@@ -2378,9 +2390,11 @@ dependencies = [
  "fs-components-render",
  "fs-components-styles",
  "fs-components-words",
- "fs-kernel-registry 0.8.0",
+ "fs-kernel-interfaces",
+ "fs-kernel-registry",
  "fs-types 0.2.1",
  "image",
+ "pollster",
  "serde_json",
  "ttf-parser 0.24.1",
  "wgpu",
@@ -2388,7 +2402,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-words"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "fs-types 0.2.1",
  "serde",
@@ -2397,7 +2411,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-workbenches"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "blinc_app",
  "blinc_cn",
@@ -2429,38 +2443,29 @@ dependencies = [
 ]
 
 [[package]]
-name = "fs-interfaces"
-version = "0.7.0"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "6b11384292cfeeb5f884bfd26b334843b219103821fa49cf0acfd553f35db355"
-dependencies = [
- "fs-kernel-interfaces 0.7.0",
-]
-
-[[package]]
 name = "fs-kernel-catalogs"
-version = "0.7.6"
+version = "0.8.0"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "0d422808afb46cd0c0c78a5d60b543e06c8d42e33b709a3e0487ff57af6a3029"
+checksum = "a4b89643cf0390c2c65bc40d570a0f3b7f2d7c947ec3f774b4be3c2a0fdb776e"
 dependencies = [
- "fs-kernel-decision 0.7.6",
- "fs-kernel-formats 0.7.6",
- "fs-kernel-registry 0.7.6",
+ "fs-kernel-decision",
+ "fs-kernel-formats",
+ "fs-kernel-registry",
  "fs-kernel-signing",
- "fs-types 0.1.15",
+ "fs-types 0.2.1",
 ]
 
 [[package]]
 name = "fs-kernel-components"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
- "fs-kernel-registry 0.8.0",
+ "fs-kernel-registry",
  "fs-types 0.2.1",
 ]
 
 [[package]]
 name = "fs-kernel-components-scene"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "blinc_app",
  "blinc_cn",
@@ -2470,7 +2475,7 @@ dependencies = [
  "fs-components-core",
  "fs-components-form",
  "fs-components-render",
- "fs-interfaces",
+ "fs-kernel-interfaces",
  "fs-kernel-scene-frame",
  "fs-kernel-scene-stage",
  "fs-scene-transport-shm",
@@ -2482,80 +2487,46 @@ dependencies = [
 
 [[package]]
 name = "fs-kernel-decision"
-version = "0.7.6"
+version = "0.8.1"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "2fa3baa1ff28bdebc10ec1b2659ef378921a0e8ce3c8d5eb3e3fb8af96d73246"
-dependencies = [
- "fs-kernel-registry 0.7.6",
- "fs-types 0.1.15",
-]
-
-[[package]]
-name = "fs-kernel-decision"
-version = "0.8.0"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "c256e6011774950b34289ddba4ee0f65bc9c9c0c00b23722c951adcb89e339c0"
+checksum = "30112866d9e9151df73520a2ad382b100ce1326b7f09cfb4373618f6ff3df2e2"
 dependencies = [
  "async-trait",
  "fs-conformance",
- "fs-kernel-registry 0.8.0",
+ "fs-kernel-registry",
  "fs-types 0.2.1",
 ]
 
 [[package]]
 name = "fs-kernel-fixture-kit"
-version = "0.7.0"
+version = "0.8.1"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "faef89643fe2b7dd2e09294dcf7467c271610abe1cc92d85f84edac94173b6f9"
+checksum = "3e5cbd2f53ead325cd7f23cf10e64ab565d1439132c17b3c0b570371b11ea3d9"
 dependencies = [
  "async-trait",
 ]
 
 [[package]]
 name = "fs-kernel-formats"
-version = "0.7.6"
+version = "0.8.1"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "4b781d0605ab84d14df473df49bbc3ebdcacea79883536e8c6448baf9b035051"
+checksum = "bf9a4430619197d9bf4b1dfb688109bdfdddec711ddede15ee82e7633a3a11ec"
 dependencies = [
- "fs-kernel-registry 0.7.6",
- "fs-types 0.1.15",
-]
-
-[[package]]
-name = "fs-kernel-formats"
-version = "0.8.0"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "05bb5f239683b2da945f9f17bbf69bca0c48312fff821dd7673db7e8ccd7a5a9"
-dependencies = [
- "fs-kernel-registry 0.8.0",
+ "fs-kernel-registry",
  "fs-types 0.2.1",
 ]
 
 [[package]]
 name = "fs-kernel-interfaces"
-version = "0.7.0"
+version = "0.8.1"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "cd2c14cab4fb3e83c051e6a70e074f67d4a30d2f485f1f729d67834baa659aa0"
-dependencies = [
- "capnp",
- "fs-kernel-decision 0.7.6",
- "fs-kernel-formats 0.7.6",
- "fs-kernel-registry 0.7.6",
- "fs-types 0.1.15",
- "semver",
-]
-
-[[package]]
-name = "fs-kernel-interfaces"
-version = "0.8.0"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "0c4b1f42d884964808184436e3ad28b03bc839ca3959f5ff55799971c530120b"
+checksum = "604ce72dd42917ba73cf8a5dae86b00419a1a9311959a6a848b9a20d71824634"
 dependencies = [
  "async-trait",
  "capnp",
- "fs-kernel-decision 0.8.0",
- "fs-kernel-formats 0.8.0",
- "fs-kernel-registry 0.8.0",
+ "fs-kernel-decision",
+ "fs-kernel-formats",
+ "fs-kernel-registry",
  "fs-types 0.2.1",
  "semver",
  "serde_json",
@@ -2564,53 +2535,48 @@ dependencies = [
 
 [[package]]
 name = "fs-kernel-registry"
-version = "0.7.6"
+version = "0.8.1"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "4e1a75d394b7031f18a8f13a81537dd050f4db34d864ba71183a2c98a42ce113"
-
-[[package]]
-name = "fs-kernel-registry"
-version = "0.8.0"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "56058fea00a51c1cbc9a36a027dcd6b5c4e7d3fb957e0d7141264453702ce0aa"
+checksum = "8f40b596cc5e18f381545c763f31687d3da2cb0f54012cbe62ed28c141f0c53d"
 
 [[package]]
 name = "fs-kernel-scene-frame"
-version = "0.7.0"
+version = "0.8.0"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "0a4cda21214c20da7a6c2273039bf03abf06952cdccbfd9059cbbea6f6416d87"
+checksum = "f623a186483385517df28334afc95364a04dc9a9b56c70fd07a9464473da3ffb"
 dependencies = [
- "fs-kernel-registry 0.7.6",
+ "fs-kernel-registry",
 ]
 
 [[package]]
 name = "fs-kernel-scene-stage"
-version = "0.7.0"
+version = "0.8.0"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "2e80329b176ce4139b1802d12e8658d53e9a700ad4b935125b8d0a89da25c8cf"
+checksum = "758c5d4ca1929b28ec894374c778c33eff32ac5a3ebfd210e5caefbdc6b60806"
 dependencies = [
  "fs-kernel-fixture-kit",
- "fs-kernel-interfaces 0.7.0",
- "fs-kernel-registry 0.7.6",
+ "fs-kernel-interfaces",
+ "fs-kernel-registry",
 ]
 
 [[package]]
 name = "fs-kernel-signing"
-version = "0.7.6"
+version = "0.8.0"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "0cbc44baac7d1510319fa0a9ed5001aa353a4a2dea3f60ac3951b0ac391afc3f"
+checksum = "710f1cb840f7906584fa64389dc470400c291502ccc2a594d040c8e5dc524f3c"
 dependencies = [
- "fs-kernel-registry 0.7.6",
- "fs-types 0.1.15",
+ "fs-kernel-registry",
+ "fs-types 0.2.1",
 ]
 
 [[package]]
 name = "fs-kernel-types"
-version = "0.1.15"
+version = "0.1.21"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "b9365301b3eefb9f72ee4d0a22b6b80d2e105e4680d9db1717027ae03fbc14a2"
+checksum = "bd2a720c5014090ce6d4a120d760a058ccf664cf6102358181eb18ce7d6b5550"
 dependencies = [
  "capnp",
+ "caseless",
  "chrono",
  "geo-uri",
  "gtin-validate",
@@ -2623,10 +2589,12 @@ dependencies = [
  "num-traits",
  "oxilangtag",
  "percent-encoding",
+ "phonenumber",
  "rust_decimal",
  "semver",
  "strsim",
  "strum 0.28.0",
+ "toml 1.2.3+spec-1.1.0",
  "unicode-normalization",
  "uuid",
  "zeroize",
@@ -2675,7 +2643,7 @@ dependencies = [
 
 [[package]]
 name = "fs-notification"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "fs-components-commands",
  "fs-components-mf2",
@@ -2690,7 +2658,7 @@ version = "0.1.0"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
 checksum = "dc13fcfc9da8e017b248c90798c4cc031092f260b4c61eab4f28c81b129fe68e"
 dependencies = [
- "fs-types 0.1.15",
+ "fs-types 0.1.21",
 ]
 
 [[package]]
@@ -2706,15 +2674,15 @@ dependencies = [
 
 [[package]]
 name = "fs-settings"
-version = "0.13.0"
+version = "0.14.0"
 dependencies = [
  "async-trait",
  "fs-components-mf2",
  "fs-components-words",
  "fs-conformance",
- "fs-kernel-decision 0.8.0",
- "fs-kernel-interfaces 0.8.0",
- "fs-kernel-registry 0.8.0",
+ "fs-kernel-decision",
+ "fs-kernel-interfaces",
+ "fs-kernel-registry",
  "fs-types 0.2.1",
  "jsonschema",
  "serde",
@@ -2726,11 +2694,11 @@ dependencies = [
 
 [[package]]
 name = "fs-types"
-version = "0.1.15"
+version = "0.1.21"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "7c79b861be69f129531ddc0baa26e36d623485ebb7e37d80b20c8cc86dbbeff5"
+checksum = "18667ed505fa9c5763543640dea81b9cc6a8ce48bb4d945664fa715bc6f489be"
 dependencies = [
- "fs-kernel-types 0.1.15",
+ "fs-kernel-types 0.1.21",
 ]
 
 [[package]]

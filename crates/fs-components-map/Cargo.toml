@@ -12,13 +12,13 @@ publish = false
 blinc_core.workspace = true
 blinc_layout.workspace = true
 blinc_theme.workspace = true
-fs-components-widgets = { path = "../fs-components-widgets", version = "0.13.0" }
-fs-components-app = { path = "../fs-components-app", version = "0.13.0" }
+fs-components-widgets = { path = "../fs-components-widgets", version = "0.14.0" }
+fs-components-app = { path = "../fs-components-app", version = "0.14.0" }
 mvt-reader = "2"
 geo-types = "0.7"
 
 [dev-dependencies]
-fs-components-render = { path = "../fs-components-render", version = "0.13.0" }
+fs-components-render = { path = "../fs-components-render", version = "0.14.0" }
 blinc_app.workspace = true
 blinc_cn.workspace = true
 mvt = "0.15"
