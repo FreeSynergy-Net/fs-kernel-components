@@ -15,6 +15,7 @@ use blinc_core::reactive::effect;
 use blinc_layout::selector::ScrollRef;
 
 use super::{Approvals, Watch, entry_key};
+use crate::tool_call::timing::elapsed_ms;
 
 /// Draw again in this many milliseconds.
 pub(crate) type Rearm = Arc<dyn Fn(u64) + Send + Sync>;
@@ -28,7 +29,7 @@ impl Approvals {
     pub(crate) fn refresh_due(&self, place: &str, message: &str, call: &str) -> Option<u64> {
         let mut g = self.lock();
         let k = entry_key(place, message, call);
-        let now = g.clock.now_ms();
+        let now = elapsed_ms(&*g.clock);
         let e = g.entries.get(&k)?;
         let left = (e.at + g.delay).saturating_sub(now);
         let read = !e.needs_read

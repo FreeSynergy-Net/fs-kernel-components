@@ -4,12 +4,12 @@
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-use crate::chat_support::Manual;
 use crate::common::layout;
 use fs_components_widgets::ToolCallView;
 use fs_components_widgets::tool_call::{
     Approvals, ToolCall, ToolChoice, ToolKind, ToolOption, ToolRisk,
 };
+use fs_kernel_types_conformance::StepMonotonic;
 
 pub fn q(id: &str, command: &str, digest: &[u8]) -> ToolCall {
     ToolCall::new(id, "shell")
@@ -26,14 +26,14 @@ pub fn q(id: &str, command: &str, digest: &[u8]) -> ToolCall {
 }
 
 pub struct Rig {
-    pub clock: Arc<Manual>,
+    pub clock: Arc<StepMonotonic>,
     pub approvals: Approvals,
     pub view: ToolCallView,
     pub count: Arc<AtomicUsize>,
 }
 
 pub fn rig(id: &str) -> Rig {
-    let clock = Arc::new(Manual::default());
+    let clock = Arc::new(StepMonotonic::default());
     let approvals = Approvals::with_clock(clock.clone());
     let count = Arc::new(AtomicUsize::new(0));
     let c = Arc::clone(&count);

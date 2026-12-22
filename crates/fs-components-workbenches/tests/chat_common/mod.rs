@@ -233,4 +233,4 @@ pub fn shot(chat: &LlmChat, w: u32, h: u32, name: &str) -> image::RgbaImage {
 }
 
 mod scene;
-pub use scene::{Manual, busy_chat};
+pub use scene::busy_chat;

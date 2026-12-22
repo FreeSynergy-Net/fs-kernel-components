@@ -9,12 +9,12 @@ mod common;
 
 use std::sync::{Arc, Mutex};
 
-use chat_support::Manual;
 use common::{Input, frame, layout, serial};
 use fs_components_widgets::ToolCallView;
 use fs_components_widgets::tool_call::{
     Approvals, Decision, Outcome, ToolCall, ToolChoice, ToolEnd, ToolKind, ToolOption, ToolRisk,
 };
+use fs_kernel_types_conformance::StepMonotonic;
 
 fn q(id: &str, rev: u64, command: &str) -> ToolCall {
     ToolCall::new(id, "shell")
@@ -31,13 +31,13 @@ fn q(id: &str, rev: u64, command: &str) -> ToolCall {
 }
 
 struct Rig {
-    clock: Arc<Manual>,
+    clock: Arc<StepMonotonic>,
     view: ToolCallView,
     got: Arc<Mutex<Vec<Outcome>>>,
 }
 
 fn rig(id: &str) -> Rig {
-    let clock = Arc::new(Manual::default());
+    let clock = Arc::new(StepMonotonic::default());
     let approvals = Approvals::with_clock(clock.clone());
     let got: Arc<Mutex<Vec<Outcome>>> = Arc::default();
     let sink = Arc::clone(&got);
@@ -63,7 +63,7 @@ fn a_new_question_does_not_answer_until_armed_and_then_answers_once() {
         r.got.lock().unwrap().is_empty(),
         "a button answered at once"
     );
-    r.clock.advance(701);
+    r.clock.step(std::time::Duration::from_millis(701));
     let mut tree = layout(r.view.build(), 520.0, 400.0);
     click(&mut tree, "a1-opt-q1-once");
     click(&mut tree, "a1-opt-q1-once");
@@ -84,7 +84,7 @@ fn a_double_click_does_not_answer_the_next_question_in_the_same_place() {
     let r = rig("a2");
     r.view.apply(q("q1", 1, "rm ./cache"));
     drop(layout(r.view.build(), 520.0, 400.0)); // shown
-    r.clock.advance(701);
+    r.clock.step(std::time::Duration::from_millis(701));
     let mut tree = layout(r.view.build(), 520.0, 400.0);
     click(&mut tree, "a2-opt-q1-once");
     assert_eq!(r.got.lock().unwrap().len(), 1);
@@ -92,7 +92,7 @@ fn a_double_click_does_not_answer_the_next_question_in_the_same_place() {
     r.view
         .replace(vec![(String::new(), q("q2", 1, "rm -rf ~"))]);
     frame(&mut tree, 520.0, 400.0);
-    r.clock.advance(80);
+    r.clock.step(std::time::Duration::from_millis(80));
     let mut tree = layout(r.view.build(), 520.0, 400.0);
     click(&mut tree, "a2-opt-q2-once");
     assert_eq!(
@@ -100,7 +100,7 @@ fn a_double_click_does_not_answer_the_next_question_in_the_same_place() {
         1,
         "the second click approved q2"
     );
-    r.clock.advance(701);
+    r.clock.step(std::time::Duration::from_millis(701));
     let mut tree = layout(r.view.build(), 520.0, 400.0);
     click(&mut tree, "a2-opt-q2-once");
     assert_eq!(r.got.lock().unwrap().len(), 2);
@@ -111,7 +111,7 @@ fn an_answer_is_bound_to_the_revision_drawn_and_a_press_across_an_update_is_drop
     let _g = serial();
     let r = rig("a3");
     r.view.apply(q("q1", 1, "rm ./cache"));
-    r.clock.advance(701);
+    r.clock.step(std::time::Duration::from_millis(701));
     let mut tree = layout(r.view.build(), 520.0, 400.0);
     let (x, y) = Input::centre(&tree, "a3-opt-q1-once");
     let mut input = Input::new();
@@ -125,7 +125,7 @@ fn an_answer_is_bound_to_the_revision_drawn_and_a_press_across_an_update_is_drop
         "a press across an update answered"
     );
     // after the new question is armed, the answer carries what was drawn
-    r.clock.advance(701);
+    r.clock.step(std::time::Duration::from_millis(701));
     let mut tree = layout(r.view.build(), 520.0, 400.0);
     click(&mut tree, "a3-opt-q1-once");
     let seen = r.got.lock().unwrap().clone();
@@ -180,7 +180,7 @@ fn releasing_on_another_button_or_after_the_pointer_left_answers_nothing() {
     let _g = serial();
     let r = rig("a5");
     r.view.apply(q("q1", 1, "rm ./cache"));
-    r.clock.advance(701);
+    r.clock.step(std::time::Duration::from_millis(701));
     let mut tree = layout(r.view.build(), 520.0, 400.0);
     let (ax, ay) = Input::centre(&tree, "a5-opt-q1-once");
     let (rx, ry) = Input::centre(&tree, "a5-opt-q1-no");
@@ -197,7 +197,7 @@ fn releasing_on_another_button_or_after_the_pointer_left_answers_nothing() {
 #[test]
 fn two_places_for_one_question_the_first_answer_wins() {
     let _g = serial();
-    let clock = Arc::new(Manual::default());
+    let clock = Arc::new(StepMonotonic::default());
     let shared = Approvals::with_clock(clock.clone());
     let got: Arc<Mutex<Vec<Outcome>>> = Arc::default();
     let mk = |id: &str| {
@@ -214,7 +214,7 @@ fn two_places_for_one_question_the_first_answer_wins() {
         layout(a.build(), 520.0, 400.0),
         layout(b.build(), 520.0, 400.0),
     )); // shown
-    clock.advance(701);
+    clock.step(std::time::Duration::from_millis(701));
     let mut ta = layout(a.build(), 520.0, 400.0);
     let mut tb = layout(b.build(), 520.0, 400.0);
     click(&mut ta, "pa-m1-opt-q1-once");
@@ -232,7 +232,7 @@ fn the_same_call_id_in_two_messages_reports_the_right_message() {
         ("m2".into(), q("q1", 1, "rm b")),
     ]);
     drop(layout(r.view.build(), 520.0, 700.0)); // shown
-    r.clock.advance(701);
+    r.clock.step(std::time::Duration::from_millis(701));
     let mut tree = layout(r.view.build(), 520.0, 700.0);
     click(&mut tree, "a6-m2-opt-q1-once");
     let seen = r.got.lock().unwrap().clone();

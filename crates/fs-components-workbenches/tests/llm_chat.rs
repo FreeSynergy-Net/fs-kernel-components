@@ -15,7 +15,7 @@ use fs_components_workbenches::llm_chat::{LlmChat, Outcome};
 fn chat(c: &Arc<Chat>) -> (LlmChat, Arc<Mutex<Vec<Outcome>>>) {
     let got: Arc<Mutex<Vec<Outcome>>> = Arc::default();
     let sink = Arc::clone(&got);
-    let clock = Arc::new(chat_common::Manual::default());
+    let clock = Arc::new(fs_kernel_types_conformance::StepMonotonic::default());
     let chat = LlmChat::new(c.clone())
         .approvals(Approvals::with_clock(clock))
         .on_outcome(Arc::new(move |o| sink.lock().unwrap().push(o.clone())));

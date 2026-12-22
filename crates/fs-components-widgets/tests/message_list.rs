@@ -114,7 +114,7 @@ fn a_tool_question_in_a_message_is_an_outcome_only() {
             "Allow once",
             ToolChoice::AllowOnce,
         )]);
-    let clock = Arc::new(chat_support::Manual::default());
+    let clock = Arc::new(fs_kernel_types_conformance::StepMonotonic::default());
     let src = Arc::new(chat_support::Shared(Mutex::new(vec![
         ai("1", "Helper").tool_calls(vec![call.clone()]),
     ])));
@@ -123,7 +123,7 @@ fn a_tool_question_in_a_message_is_an_outcome_only() {
         .approvals(Approvals::with_clock(clock.clone()))
         .on_outcome(Arc::new(move |o| sink.lock().unwrap().push(o.clone())));
     drop(layout(l.build(560.0, 360.0), 560.0, 360.0)); // shown
-    clock.advance(701);
+    clock.step(std::time::Duration::from_millis(701));
     let mut tree = layout(l.build(560.0, 360.0), 560.0, 360.0);
     assert!(got.lock().unwrap().is_empty());
     // the call is settled in the source while the old element is still on screen: nothing answers

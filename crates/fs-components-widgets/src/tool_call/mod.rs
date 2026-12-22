@@ -7,7 +7,6 @@
 
 mod buttons;
 mod card;
-mod clock;
 mod entry;
 #[cfg(test)]
 mod entry_tests;
@@ -17,12 +16,13 @@ mod labels;
 mod model;
 mod store;
 mod styles;
+mod timing;
 
 pub(crate) use card::{Ctx, Sinks, card};
-pub use clock::{ARM_DELAY_MS, Clock, MIN_DELAY_MS, SystemClock};
 pub use guard::Approvals;
 pub(crate) use guard::refresh_later;
 pub use styles::STYLES;
+pub use timing::{ARM_DELAY_MS, MIN_DELAY_MS};
 
 pub use handle::{OnOutcome, Outcome, ToolCallView, Verify};
 pub use labels::Labels;

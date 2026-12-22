@@ -9,13 +9,13 @@ mod common;
 
 use std::sync::{Arc, Mutex};
 
-use chat_support::Manual;
 use common::{Input, layout, serial};
 use fs_components_widgets::ToolCallView;
 use fs_components_widgets::tool_call::{
     Applied, Approvals, Outcome, ToolCall, ToolCalls, ToolChoice, ToolEnd, ToolKind, ToolOption,
     ToolRisk, ToolState,
 };
+use fs_kernel_types_conformance::StepMonotonic;
 
 fn q(id: &str, rev: u64, command: &str) -> ToolCall {
     ToolCall::new(id, "shell")
@@ -32,13 +32,13 @@ fn q(id: &str, rev: u64, command: &str) -> ToolCall {
 }
 
 struct Rig {
-    clock: Arc<Manual>,
+    clock: Arc<StepMonotonic>,
     view: ToolCallView,
     got: Arc<Mutex<Vec<Outcome>>>,
 }
 
 fn rig(id: &str) -> Rig {
-    let clock = Arc::new(Manual::default());
+    let clock = Arc::new(StepMonotonic::default());
     let got: Arc<Mutex<Vec<Outcome>>> = Arc::default();
     let sink = Arc::clone(&got);
     let view = ToolCallView::new()
@@ -56,7 +56,7 @@ impl Rig {
     /// Show the questions, let the delay pass, draw again.
     fn armed(&self) -> blinc_layout::prelude::RenderTree {
         drop(self.tree());
-        self.clock.advance(701);
+        self.clock.step(std::time::Duration::from_millis(701));
         self.tree()
     }
 
@@ -77,7 +77,7 @@ fn an_engine_refusal_without_change_rearms_after_the_delay() {
     let mut tree = r.tree();
     Input::new().click(&mut tree, "r1-opt-q1-once");
     assert_eq!(r.answers(), 1, "armed at once after a refusal");
-    r.clock.advance(701);
+    r.clock.step(std::time::Duration::from_millis(701));
     let mut tree = r.tree();
     Input::new().click(&mut tree, "r1-opt-q1-once");
     assert_eq!(r.answers(), 2, "stuck after a refusal");
@@ -93,7 +93,7 @@ fn refuse_is_never_starved_and_allow_needs_a_digest_and_a_steady_question() {
     assert_eq!(r.answers(), 1, "Refuse waited for the delay");
     // a question that changes all the time: Allow never arms
     for rev in 2..6 {
-        r.clock.advance(300);
+        r.clock.step(std::time::Duration::from_millis(300));
         r.view.apply(q("q1", rev, "rm ./cache"));
         let mut tree = r.tree();
         Input::new().click(&mut tree, "f1-opt-q1-once");
@@ -159,7 +159,7 @@ fn a_press_needs_a_release_and_the_floor_of_the_delay_holds() {
         Approvals::new().delay_ms(0).delay() >= 300,
         "arming can be switched off"
     );
-    let a = Approvals::with_clock(Arc::new(Manual::default()));
+    let a = Approvals::with_clock(Arc::new(StepMonotonic::default()));
     assert!(
         !a.release("p", "m", "c", "b", true),
         "a release without a press answered"

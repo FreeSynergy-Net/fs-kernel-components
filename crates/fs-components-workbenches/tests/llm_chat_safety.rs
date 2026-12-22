@@ -7,12 +7,13 @@ mod chat_common;
 
 use std::sync::{Arc, Mutex};
 
-use chat_common::{Chat, Driven, Manual, busy_chat, say};
+use chat_common::{Chat, Driven, busy_chat, say};
 use fs_components_widgets::SenderKind;
 use fs_components_widgets::tool_call::{
     Approvals, ToolCall, ToolChoice, ToolKind, ToolOption, ToolRisk,
 };
 use fs_components_workbenches::llm_chat::{LlmChat, Outcome, Pending};
+use fs_kernel_types_conformance::StepMonotonic;
 
 fn q(id: &str, rev: u64, command: &str) -> ToolCall {
     ToolCall::new(id, "shell")
@@ -28,10 +29,10 @@ fn q(id: &str, rev: u64, command: &str) -> ToolCall {
         .digest(command.as_bytes().to_vec())
 }
 
-fn rig(c: &Arc<Chat>) -> (LlmChat, Arc<Mutex<Vec<Outcome>>>, Arc<Manual>) {
+fn rig(c: &Arc<Chat>) -> (LlmChat, Arc<Mutex<Vec<Outcome>>>, Arc<StepMonotonic>) {
     let got: Arc<Mutex<Vec<Outcome>>> = Arc::default();
     let sink = Arc::clone(&got);
-    let clock = Arc::new(Manual::default());
+    let clock = Arc::new(StepMonotonic::default());
     let chat = LlmChat::new(c.clone())
         .approvals(Approvals::with_clock(clock.clone()))
         .on_outcome(Arc::new(move |o| sink.lock().unwrap().push(o.clone())));
@@ -63,7 +64,7 @@ fn a_docked_question_answers_only_when_armed_and_carries_what_was_drawn() {
         got.lock().unwrap().is_empty(),
         "a new question answered at once"
     );
-    clock.advance(701);
+    clock.step(std::time::Duration::from_millis(701));
     d.rebuild();
     d.click("llm-dock-2-opt-q1-once");
     let seen = got.lock().unwrap().clone();
@@ -82,14 +83,14 @@ fn the_next_question_in_the_same_place_is_not_answered_by_the_same_double_click(
     let c = busy_chat();
     let (chat, got, clock) = rig(&c);
     let mut d = Driven::new(&chat, 900.0, 700.0);
-    clock.advance(701);
+    clock.step(std::time::Duration::from_millis(701));
     d.rebuild();
     d.click("llm-dock-2-opt-q1-once");
     assert_eq!(got.lock().unwrap().len(), 1);
     *c.questions.lock().unwrap() = vec![Pending::new("2", q("q2", 1, "rm -rf ~"))];
     chat.refresh();
     d.frame();
-    clock.advance(60);
+    clock.step(std::time::Duration::from_millis(60));
     d.rebuild();
     d.click("llm-dock-2-opt-q2-once");
     assert_eq!(got.lock().unwrap().len(), 1, "the second click approved q2");
@@ -100,7 +101,7 @@ fn a_question_gone_from_the_source_is_not_answered_from_a_stale_screen() {
     let c = busy_chat();
     let (chat, got, clock) = rig(&c);
     let mut d = Driven::new(&chat, 900.0, 700.0);
-    clock.advance(701);
+    clock.step(std::time::Duration::from_millis(701));
     d.rebuild();
     c.questions.lock().unwrap().clear();
     d.click("llm-dock-2-opt-q1-once"); // the host has not called refresh yet
@@ -156,7 +157,7 @@ fn the_docked_buttons_are_wholly_visible_at_every_size_and_a_long_command_says_s
             }
             let cue = d.has("llm-dock-2-more-q1");
             assert!(cue || !long, "a long command without the cue at {w}x{h}");
-            clock.advance(701);
+            clock.step(std::time::Duration::from_millis(701));
             d.rebuild();
             d.click("llm-dock-2-opt-q1-once");
             assert_eq!(

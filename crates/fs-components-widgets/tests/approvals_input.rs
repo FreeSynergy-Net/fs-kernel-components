@@ -9,12 +9,12 @@ mod common;
 
 use std::sync::{Arc, Mutex};
 
-use chat_support::Manual;
 use common::{Input, frame, layout, serial};
 use fs_components_widgets::ToolCallView;
 use fs_components_widgets::tool_call::{
     Approvals, Outcome, ToolCall, ToolChoice, ToolKind, ToolOption, ToolRisk,
 };
+use fs_kernel_types_conformance::StepMonotonic;
 
 fn q(id: &str, rev: u64, command: &str) -> ToolCall {
     ToolCall::new(id, "shell")
@@ -31,13 +31,13 @@ fn q(id: &str, rev: u64, command: &str) -> ToolCall {
 }
 
 struct Rig {
-    clock: Arc<Manual>,
+    clock: Arc<StepMonotonic>,
     view: ToolCallView,
     got: Arc<Mutex<Vec<Outcome>>>,
 }
 
 fn rig(id: &str) -> Rig {
-    let clock = Arc::new(Manual::default());
+    let clock = Arc::new(StepMonotonic::default());
     let got: Arc<Mutex<Vec<Outcome>>> = Arc::default();
     let sink = Arc::clone(&got);
     let view = ToolCallView::new()
@@ -55,7 +55,7 @@ impl Rig {
     /// Show the questions, let the delay pass, draw again.
     fn armed(&self) -> blinc_layout::prelude::RenderTree {
         drop(self.tree());
-        self.clock.advance(701);
+        self.clock.step(std::time::Duration::from_millis(701));
         self.tree()
     }
 
@@ -157,7 +157,7 @@ fn a_question_moving_into_the_place_of_another_is_disarmed() {
         (String::new(), q("c", 1, "rm c")),
     ]);
     frame(&mut tree, 520.0, 900.0);
-    r.clock.advance(60);
+    r.clock.step(std::time::Duration::from_millis(60));
     let mut tree = r.tree();
     Input::new().click_at(&mut tree, x, y);
     assert_eq!(r.answers(), 1, "b was answered by the click aimed at a");
@@ -182,7 +182,7 @@ fn swapping_removing_and_bringing_back_disarm_and_an_answered_call_does_not_rear
     Input::new().click_at(&mut tree2, x, y);
     assert_eq!(r.answers(), 0, "a swap answered at once");
     // away and back, no time passing
-    r.clock.advance(701);
+    r.clock.step(std::time::Duration::from_millis(701));
     r.view.replace(vec![(String::new(), q("b", 1, "rm b"))]);
     drop(r.tree());
     r.view.replace(vec![
@@ -197,13 +197,13 @@ fn swapping_removing_and_bringing_back_disarm_and_an_answered_call_does_not_rear
         "a question that came back was armed at once"
     );
     // answered once, it never arms again for the same revision
-    r.clock.advance(701);
+    r.clock.step(std::time::Duration::from_millis(701));
     let mut tree4 = r.tree();
     Input::new().click(&mut tree4, "s1-opt-a-once");
     assert_eq!(r.answers(), 1);
     r.view.replace(vec![(String::new(), q("a", 1, "rm a"))]);
     drop(r.tree());
-    r.clock.advance(5000);
+    r.clock.step(std::time::Duration::from_millis(5000));
     let mut tree5 = r.tree();
     Input::new().click(&mut tree5, "s1-opt-a-once");
     assert_eq!(

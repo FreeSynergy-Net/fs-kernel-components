@@ -5,6 +5,7 @@
 //! reported".
 
 use super::{Approvals, call_key, entry_key};
+use crate::tool_call::timing::elapsed_ms;
 
 impl Approvals {
     /// Enter or Space went down on the answer row of this question. True for the first press of
@@ -69,7 +70,7 @@ impl Approvals {
         g.answered.remove(&call_key(message, call));
         g.refusals
             .insert(call_key(message, call), reason.to_owned());
-        let (now, mut next) = (g.clock.now_ms(), g.next);
+        let (now, mut next) = (elapsed_ms(&*g.clock), g.next);
         for (k, e) in g
             .entries
             .iter_mut()

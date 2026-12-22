@@ -23,7 +23,8 @@ mod press;
 mod refresh;
 pub(crate) use refresh::{Rearm, refresh_later};
 
-use super::clock::{ARM_DELAY_MS, Clock, MIN_DELAY_MS, SystemClock};
+use super::timing::{ARM_DELAY_MS, MIN_DELAY_MS, elapsed_ms};
+use fs_kernel_types::{Monotonic, SystemMonotonic};
 
 /// Give back the watches of entries that went. Outside the lock of the guard.
 fn give_back(watches: Vec<Watch>) {
@@ -33,7 +34,7 @@ fn give_back(watches: Vec<Watch>) {
 }
 
 struct Inner {
-    clock: Arc<dyn Clock>,
+    clock: Arc<dyn Monotonic>,
     delay: u64,
     next: u64,
     entries: HashMap<EntryKey, Entry>,
@@ -64,7 +65,7 @@ pub struct Approvals(Arc<Mutex<Inner>>);
 
 impl Default for Approvals {
     fn default() -> Self {
-        Self::with_clock(Arc::new(SystemClock::default()))
+        Self::with_clock(Arc::new(SystemMonotonic::start()))
     }
 }
 
@@ -75,7 +76,7 @@ impl Approvals {
     }
 
     /// With this clock.
-    pub fn with_clock(clock: Arc<dyn Clock>) -> Self {
+    pub fn with_clock(clock: Arc<dyn Monotonic>) -> Self {
         Self(Arc::new(Mutex::new(Inner {
             clock,
             delay: ARM_DELAY_MS,
@@ -155,7 +156,7 @@ impl Approvals {
         });
         let mut gone = Vec::new();
         if !same {
-            let (generation, at) = (g.next, g.clock.now_ms());
+            let (generation, at) = (g.next, elapsed_ms(&*g.clock));
             g.next += 1;
             let body = Body {
                 scroll: fs_components_primitives::scroll_ref(),
@@ -242,7 +243,7 @@ impl Approvals {
         if refuse {
             return true;
         }
-        let waited = g.clock.now_ms().saturating_sub(e.at) >= g.delay;
+        let waited = elapsed_ms(&*g.clock).saturating_sub(e.at) >= g.delay;
         // in doubt (no size reported yet): not read
         let read = !e.needs_read
             || (e.body.scroll.content_size().is_some() && e.body.scroll.is_at_bottom());

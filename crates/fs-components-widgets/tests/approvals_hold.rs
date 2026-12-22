@@ -22,7 +22,7 @@ fn a_key_held_while_the_question_becomes_armed_does_not_answer_on_release() {
     input.key(&mut tree, 39); // Right: to Allow once
     input.key_release(&mut tree, 39);
     input.key_held(&mut tree, 13); // disarmed: counts for nothing
-    r.clock.advance(701); // armed while the key is still held
+    r.clock.step(std::time::Duration::from_millis(701)); // armed while the key is still held
     for _ in 0..5 {
         input.key_held(&mut tree, 13); // the repeats
     }
@@ -45,7 +45,7 @@ fn a_redraw_between_the_press_and_its_repeat_keeps_the_key_held() {
     input.key(&mut tree, 39); // Right: to Allow once
     input.key_release(&mut tree, 39);
     input.key_held(&mut tree, 13); // disarmed: counts for nothing, but the key is down
-    r.clock.advance(741);
+    r.clock.step(std::time::Duration::from_millis(741));
     let mut tree = r.draw(); // the redraw the guard asked for: the question is armed now
     for _ in 0..5 {
         input.key_held(&mut tree, 13); // the repeats
@@ -74,7 +74,7 @@ fn a_disarmed_question_asks_for_one_redraw_however_often_it_is_drawn() {
         drop(r.draw());
     }
     assert_eq!(r.approvals.redraws_asked(), 1);
-    r.clock.advance(701);
+    r.clock.step(std::time::Duration::from_millis(701));
     for _ in 0..3 {
         drop(r.draw());
     }
@@ -111,7 +111,7 @@ fn scrolling_a_long_command_to_its_end_asks_for_exactly_one_redraw() {
     let long = "echo x; ".repeat(400);
     let r = rig("h6");
     r.view.apply(q("q1", &long, long.as_bytes()));
-    r.clock.advance(701);
+    r.clock.step(std::time::Duration::from_millis(701));
     let mut tree = r.draw();
     // just inside the top left of the text, which is far taller than its window
     let b = tree
@@ -144,7 +144,7 @@ fn scrolling_a_long_command_to_its_end_asks_for_exactly_one_redraw() {
         "at the end nothing more to draw"
     );
     // the redraw it asked for finds Allow armed
-    r.clock.advance(741);
+    r.clock.step(std::time::Duration::from_millis(741));
     let mut tree = r.draw();
     input.click(&mut tree, "h6-opt-q1-once");
     assert_eq!(r.count.load(Ordering::Relaxed), 1, "Allow stayed disarmed");

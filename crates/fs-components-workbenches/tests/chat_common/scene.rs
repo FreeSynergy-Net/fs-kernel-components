@@ -10,22 +10,6 @@ use fs_components_workbenches::llm_chat::{Pending, StopState};
 
 use super::{Chat, say, stop};
 
-/// A clock the test moves by hand.
-#[derive(Default)]
-pub struct Manual(pub std::sync::atomic::AtomicU64);
-
-impl Manual {
-    pub fn advance(&self, ms: u64) {
-        self.0.fetch_add(ms, std::sync::atomic::Ordering::SeqCst);
-    }
-}
-
-impl fs_components_widgets::tool_call::Clock for Manual {
-    fn now_ms(&self) -> u64 {
-        self.0.load(std::sync::atomic::Ordering::SeqCst)
-    }
-}
-
 /// A conversation with four senders of every kind, agents, a question and a stop control.
 pub fn busy_chat() -> Arc<Chat> {
     use fs_components_widgets::agent_tree::{AgentEnd, AgentNode, AgentState};
