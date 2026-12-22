@@ -2,6 +2,7 @@
 # every program has them in some form.
 
 [block.app-window]
+role = "frame"
 accepts = []
 naming = "own"
 reason = "ADR 0065: the standard window shell (menus, navigation, main area, status); no ARIA role or Open UI component is a whole window."
@@ -21,6 +22,7 @@ places = [
 user = ["resize"]
 
 [block.workbench]
+role = "frame"
 accepts = []
 naming = "own"
 reason = "ADR 0037 and DESIGN.md: a workbench is the full working surface of a program; ARIA has no landmark for it (closest: main)."
@@ -41,6 +43,7 @@ places = [
 user = ["resize"]
 
 [block.sidebar]
+role = "composition"
 accepts = []
 naming = "own"
 reason = "The ARIA role is complementary, which says where it sits, not what it is; every design system calls this a sidebar."
@@ -55,6 +58,7 @@ sets = ["width", "min-width", "max-width", "opacity", "hidden"]
 defaults = {}
 
 [block.detail-page]
+role = "frame"
 mark = "drawn"
 # Gestures as at `card` (see there): `menu` = right click or the Menu key on the page, one entry per `[[action]]` (edit, delete ...); the
 # record of the call is the one the page shows. `activate` is not bound by a click (the page is already open).
@@ -116,6 +120,7 @@ defaults = { min-width = "12em", max-width = "40em" }
 variants = ["display"]
 
 [block.empty-state]
+role = "state"
 # The action of the empty state ("Create new"): the slot name is the trigger of `[[action]]`, the label comes with the action (its own
 # texts, de and en), so no channel and no place attribute of ours. Since 0.9 the slot takes several bindings (`repeat`): each is one named action,
 # the first is the main one; the description may give an action the condition `needs` = the name of a page scope (`boards`): it is offered

@@ -82,6 +82,7 @@ pub fn read_blocks_in(
         let forms = read_forms(name, body, &mut problems);
         let reports = read_reports(name, body, &mut problems);
         let mark = read_mark(name, body, &mut problems);
+        let role = super::role::read_role(name, body, &mut problems);
         let views = read_views(name, body, &mut problems);
         let has = read_has(name, body, &mut problems);
         let layout = read_layout(name, body, vocabulary, &mut problems);
@@ -102,6 +103,7 @@ pub fn read_blocks_in(
                 forms,
                 reports,
                 mark,
+                role,
                 views,
                 has,
                 widget,

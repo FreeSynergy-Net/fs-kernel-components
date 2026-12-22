@@ -75,6 +75,7 @@ parts = ["root", "segment", "label"]
 states = ["default", "selected", "hover", "focus", "disabled"]
 
 [block.skeleton]
+role = "state"
 accepts = []
 naming = "open-ui"
 ref = "skeleton"
@@ -86,6 +87,7 @@ states = ["busy"]
 variants = ["line", "block", "circle"]
 
 [block.partial-notice]
+role = "state"
 accepts = []
 naming = "own"
 reason = "Neither ARIA nor Open UI names the note above a result that is not whole (how many, which ones, try again)."
