@@ -2,6 +2,12 @@
 
 Version = tag.
 
+## Unreleased
+
+- **Changed (behaviour): `fs-components-map` asks for tiles through `fs_tiles::TileSource` and never blocks (S1a).** The loader hands one future per tile to a host `Drive` (new port `fs_components_core::drive::Drive`, `spawn(Pin<Box<dyn Future<Output = ()>>>)`, no `Send` bound on the future) instead of starting an OS thread per tile; the watchdog thread is gone, the time limits act at the next draw against a `Stopwatch` (default `SystemStopwatch`, `MapSurface::with_stopwatch`). The attribution comes from the terms of the source. New constructor `MapSurface::from_source(name, labels, data, tiles, drive, start)`; new `MapSurface::tiles_in_flight`. A source that panics inside its future is no longer caught (the host's runtime decides); a decoder that panics is.
+- **Changed: the request counts are data.** `Limits` has new fields `tile_requests_per_frame`, `tiles_in_flight` and `zoom_max_without_info` (struct literals need `..Limits::default()`); the shipped defaults are `crates/fs-components-map/data/limits.toml` (`Limits::from_text`, `Limits::clamped`; both counts held between 1 and `CEILING_REQUESTS` = 64). The consts `MOST_LOADING` and `MOST_IN_FLIGHT` are removed (they are the data values 4 and 8 now).
+- **Deprecated: `TileBytes`, `MapSurface::new`.** Implement `fs_tiles::TileSource` and use `MapSurface::from_source`. For one release `BytesSource` makes a `TileSource` of a `TileBytes`, and `MapSurface::new` runs it on an `InlineDrive` (the old call then runs on the thread that draws). Gone with the next breaking release. Written with AI help, Claude Sonnet 5.5.
+
 ## 0.13.0
 
 - Working version, only lightly tested, may change. Written with AI help (Claude Sonnet 5.5).

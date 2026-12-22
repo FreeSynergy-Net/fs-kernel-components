@@ -3,6 +3,7 @@
 //! Pattern: Picture and input tests. No window is opened. A hang here is a deadlock.
 
 mod common;
+mod loading_support;
 
 use std::sync::{Arc, Mutex};
 use std::time::Instant;
@@ -12,6 +13,7 @@ use fs_components_map::{
     Area, Dot, Label, Line, MapPosition, MapView, MapViewLabels, Marker, NeededTile, Paint,
     TileGeometry, TileId, Tone, needed_tiles,
 };
+use loading_support::{ManualDrive, Mode, Scripted};
 
 fn tile_at(z: u8, x: u32, y: u32, left: f64, top: f64) -> NeededTile {
     NeededTile {
@@ -224,16 +226,6 @@ fn many_elements_are_planned_and_drawn_in_a_measured_time() {
     assert!(drawn.as_secs() < 60, "{drawn:?}");
 }
 
-struct Credited;
-impl fs_components_map::TileBytes for Credited {
-    fn tile(&self, _: TileId) -> Result<Option<Vec<u8>>, String> {
-        Ok(None)
-    }
-    fn attribution(&self) -> Option<String> {
-        Some("© OpenStreetMap contributors".into())
-    }
-}
-
 struct NoMarkers;
 impl fs_components_map::MapData for NoMarkers {
     fn markers(&self) -> Vec<Marker> {
@@ -245,11 +237,15 @@ impl fs_components_map::MapData for NoMarkers {
 #[test]
 fn the_source_names_who_made_the_data_and_the_map_shows_it() {
     let _g = serial();
-    let s = fs_components_map::MapSurface::new(
+    let s = fs_components_map::MapSurface::from_source(
         "map",
         MapViewLabels::default(),
         Arc::new(NoMarkers),
-        Some(Arc::new(Credited)),
+        Some(Scripted::credited(
+            Mode::Missing,
+            Some("© OpenStreetMap contributors"),
+        )),
+        Arc::new(ManualDrive),
         MapPosition::new(7.44, 46.95, 2.0),
     );
     let tree = layout(
@@ -266,4 +262,23 @@ fn the_source_names_who_made_the_data_and_the_map_shows_it() {
         "inside the view"
     );
     assert!(b.width > 20.0 && b.height > 6.0);
+}
+
+#[test]
+fn a_source_whose_terms_ask_for_no_credit_shows_none() {
+    let _g = serial();
+    let s = fs_components_map::MapSurface::from_source(
+        "map",
+        MapViewLabels::default(),
+        Arc::new(NoMarkers),
+        Some(Scripted::credited(Mode::Missing, None)),
+        Arc::new(ManualDrive),
+        MapPosition::new(7.44, 46.95, 2.0),
+    );
+    let tree = layout(
+        fs_components_app::Surface::build(&s, 600.0, 400.0),
+        600.0,
+        400.0,
+    );
+    assert!(tree.query_by_id("map-attribution").is_none());
 }

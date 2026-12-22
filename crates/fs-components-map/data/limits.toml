@@ -1,0 +1,17 @@
+# The shipped limits of the map's tile loading (data, not code: a settings value may override them later).
+# A missing or bad row keeps the last-resort value of the crate; both counts are held between 1 and the ceiling.
+
+# How many new tile requests one draw may start.
+tile_requests_per_frame = 4
+# How many tile requests may be alive at the same time, the ones that gave up their place and have not come back included.
+tiles_in_flight = 8
+# A fetch that takes longer than this many seconds gives up its place.
+load_timeout_seconds = 20
+# A tile that failed is asked for again after this many seconds.
+retry_after_seconds = 30
+# Most tiles kept (decoded or failed); when more arrive the oldest go.
+most_kept = 256
+# Most bytes of decoded tiles kept (128 MiB).
+most_bytes = 134217728
+# The highest zoom of a source that does not say which zoom levels it has.
+zoom_max_without_info = 14

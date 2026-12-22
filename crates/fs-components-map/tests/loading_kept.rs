@@ -1,11 +1,11 @@
 //! The tiles that are kept: the oldest go when there are too many, and when they take too many bytes.
 //!
-//! Pattern: none (tests). The source answers on demand.
+//! Pattern: none (tests). The source answers on demand; the host runs the futures when the test says so.
 
 mod common;
 mod loading_support;
 
-use std::time::Duration;
+use std::sync::Arc;
 
 use common::serial;
 use fs_components_map::{Limits, MapPosition};
@@ -15,13 +15,12 @@ use loading_support::*;
 fn the_oldest_tiles_go_when_there_are_too_many() {
     let _g = serial();
     let source = Scripted::new(Mode::Answer);
-    let s = surface(&source, limits(5000, 60_000, 3), 4.0);
+    let s = surface(&source, limits(5000, 60_000, 3), 4.0, &Arc::default());
     // a view of many tiles, then others elsewhere: never more than three are kept
     for lon in [0.0, 40.0, 80.0, 120.0] {
         s.go_to(MapPosition::new(lon, 30.0, 4.0));
         let wanted = source.asked() + 1;
         draw_until(&s, "something new arrived", || source.asked() >= wanted);
-        std::thread::sleep(Duration::from_millis(50));
         assert!(s.tiles_kept() <= 3, "{} kept", s.tiles_kept());
     }
     assert!(source.asked() > 3, "more were fetched than are kept");
@@ -44,12 +43,12 @@ fn the_kept_tiles_are_bounded_in_bytes_not_only_in_number() {
             ..limits(5000, 60_000, 256)
         },
         4.0,
+        &Arc::default(),
     );
     for lon in [0.0, 40.0, 80.0, 120.0, 160.0] {
         s.go_to(MapPosition::new(lon, 30.0, 4.0));
         let wanted = source.asked() + 1;
         draw_until(&s, "something new arrived", || source.asked() >= wanted);
-        std::thread::sleep(Duration::from_millis(50));
         assert!(
             s.tiles_kept_bytes() <= bound,
             "{} bytes kept, bound {bound}",
