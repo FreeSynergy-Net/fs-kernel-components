@@ -1,0 +1,6 @@
+# Classes whose :focus rule still has a literal outline width or offset. May only get shorter.
+fs-banner-close
+fs-carousel-button
+fs-drop-zone
+fs-popover-close
+fs-toast-close

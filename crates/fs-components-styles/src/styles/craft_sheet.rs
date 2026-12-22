@@ -15,7 +15,7 @@ pub const SHEET: &str = r#"
 .craft-box { border-width: 1px; border-color: var(--border); }
 .craft-tab { padding: 0 14px; height: 34px; border-right-width: 1px; border-right-color: var(--border); cursor: pointer; }
 .craft-tab:hover { background: var(--accent-subtle); }
-.craft-tab:focus { outline-width: 2px; outline-color: var(--border-focus); outline-offset: 2px; }
+.craft-tab:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
 .craft-tab:active { background: var(--control-pressed-bg); }
 .craft-tab-on { background: var(--text-primary); }
 .craft-field { background: var(--input-bg); border-width: 1px; border-color: var(--border); }
@@ -33,11 +33,11 @@ pub const SHEET: &str = r#"
 .craft-btn-line { border-color: #6C6B6C; }
 .craft-btn-off { opacity: 0.4; cursor: default; }
 .craft-btn-line-live:hover { background: var(--accent-subtle); }
-.craft-btn-line-live:focus { outline-width: 2px; outline-color: var(--border-focus); outline-offset: 2px; }
+.craft-btn-line-live:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
 .craft-btn-line-live:active { background: var(--control-pressed-bg); }
 .craft-btn-fill-live:hover { background: var(--text-secondary); border-color: var(--text-secondary); }
-.craft-btn-fill-live:focus { outline-width: 2px; outline-color: var(--border-focus); outline-offset: 2px; }
-.craft-btn-fill-live:active { background: var(--text-tertiary); }
+.craft-btn-fill-live:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
+.craft-btn-fill-live:active { background: var(--control-pressed-bg); }
 .craft-progress-track { height: 4px; background: var(--border); }
 .craft-section { padding: 0 0 12px 0; }
 .craft-footer { height: 33px; padding: 0 20px; border-top-width: 1px; border-top-color: var(--border); background: var(--background); }
@@ -47,19 +47,19 @@ pub const SHEET: &str = r#"
 .craft-nav { padding: 20px 12px; border-right-width: 1px; border-right-color: var(--border); background: var(--background); }
 .craft-nav-item { padding: 8px 10px; cursor: pointer; }
 .craft-nav-item:hover { background: var(--accent-subtle); }
-.craft-nav-item:focus { outline-width: 2px; outline-color: var(--border-focus); outline-offset: 2px; }
+.craft-nav-item:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
 .craft-nav-item:active { background: var(--control-pressed-bg); }
 .craft-nav-off { cursor: default; }
 .craft-nav-off:hover { background: transparent; }
 .craft-note { font-family: "JetBrains Mono", "Noto Sans Mono", "DejaVu Sans Mono", "Liberation Mono", "Cascadia Mono", "Source Code Pro", monospace; font-size: 9px; letter-spacing: 0.08em; color: var(--text-tertiary); }
 .craft-pill-off { background: transparent; cursor: pointer; }
 .craft-pill-off:hover { background: var(--accent-subtle); }
-.craft-pill-off:focus { outline-width: 2px; outline-color: var(--border-focus); outline-offset: 2px; }
+.craft-pill-off:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
 .craft-pill-off:active { background: var(--control-pressed-bg); }
 .craft-sub { font-size: 13px; color: var(--text-secondary); }
 .craft-link { cursor: pointer; padding: 4px 0 4px 14px; }
 .craft-link:hover { background: var(--accent-subtle); }
-.craft-link:focus { outline-width: 2px; outline-color: var(--border-focus); outline-offset: 2px; }
+.craft-link:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
 .craft-link:active { background: var(--control-pressed-bg); }
 .craft-mono-text { font-family: "JetBrains Mono", "Noto Sans Mono", "DejaVu Sans Mono", "Liberation Mono", "Cascadia Mono", "Source Code Pro", monospace; font-size: 12px; color: var(--text-primary); }
 .craft-t-ok { color: var(--success); }

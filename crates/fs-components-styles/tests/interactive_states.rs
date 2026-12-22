@@ -221,3 +221,80 @@ fn the_state_rules_of_an_interactive_class_use_theme_tokens_only() {
         bad.join("\n")
     );
 }
+
+/// Every `var(--x)` of a state rule of an interactive Craft class names a token a theme defines (`theme_tokens::is_known`, a control
+/// token or a Craft token), so no state is drawn from an unset variable. The other sheets are held later (card: `.fs-plan-card`,
+/// `.fs-rd-hit` use `--surface-elevated` and `.fs-seg-item` uses `--secondary-hover`, which this list does not know).
+#[test]
+fn the_state_rules_use_only_tokens_a_theme_defines() {
+    use fs_components_styles::styles::control_tokens::{CRAFT_TOKENS, NAMES};
+    use fs_components_styles::theme_tokens::is_known;
+    let all = sheets();
+    let mut bad = Vec::new();
+    for n in interactive(&all)
+        .into_iter()
+        .filter(|n| n.starts_with("craft-"))
+    {
+        for (state, rules) in &all[&n].states {
+            for r in rules {
+                for part in r.split("var(--").skip(1) {
+                    let name = format!(
+                        "--{}",
+                        part.split(|c: char| !(c.is_ascii_alphanumeric() || c == '-'))
+                            .next()
+                            .unwrap_or("")
+                    );
+                    let known = is_known(&name)
+                        || NAMES.contains(&name.trim_start_matches("--"))
+                        || CRAFT_TOKENS.contains(&format!("{name}:"));
+                    if !known {
+                        bad.push(format!(".{n}:{state} uses {name}"));
+                    }
+                }
+            }
+        }
+    }
+    assert!(
+        bad.is_empty(),
+        "tokens no theme defines:\n{}",
+        bad.join("\n")
+    );
+}
+
+/// A focus outline takes its width and offset from the focus tokens, never a literal. The Craft sheet is held at once; the other
+/// sheets are the old stock (`focus_tokens_old_stock.txt`, one class per line) that may only get shorter.
+#[test]
+fn a_focus_outline_uses_the_focus_tokens() {
+    let stock: BTreeSet<String> = include_str!("focus_tokens_old_stock.txt")
+        .lines()
+        .map(str::trim)
+        .filter(|l| !l.is_empty() && !l.starts_with('#'))
+        .map(str::to_owned)
+        .collect();
+    let all = sheets();
+    let mut literal = BTreeSet::new();
+    for n in interactive(&all) {
+        for (state, rules) in &all[&n].states {
+            if !state.starts_with("focus") {
+                continue;
+            }
+            for r in rules {
+                if (r.contains("outline-width") && !r.contains("var(--fs-focus-width)"))
+                    || (r.contains("outline-offset") && !r.contains("var(--fs-focus-offset)"))
+                {
+                    literal.insert(n.clone());
+                }
+            }
+        }
+    }
+    let new: Vec<_> = literal.difference(&stock).collect();
+    let healed: Vec<_> = stock.difference(&literal).collect();
+    assert!(
+        new.is_empty(),
+        "focus outline with a literal width or offset (use --fs-focus-width / --fs-focus-offset): {new:?}"
+    );
+    assert!(
+        healed.is_empty(),
+        "these classes use the focus tokens now: remove them from focus_tokens_old_stock.txt: {healed:?}"
+    );
+}
