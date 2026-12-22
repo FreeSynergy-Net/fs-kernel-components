@@ -134,3 +134,18 @@ fn bad_files_are_refused_with_a_reason() {
         "an empty file lowers the floor"
     );
 }
+
+#[test]
+fn every_floor_entry_parses() {
+    // `floor()` and the floor check skip a text that fails to parse: this row is what keeps the floor whole.
+    assert_eq!(RESERVED_FLOOR.len(), 8);
+    for k in RESERVED_FLOOR {
+        assert!(Shortcut::parse(k).is_ok(), "{k} must parse");
+    }
+    let texts = ReservedKeys::floor().texts();
+    assert_eq!(
+        texts.len(),
+        RESERVED_FLOOR.len(),
+        "one reserved entry per floor key"
+    );
+}
