@@ -8,7 +8,7 @@
 //! - the title is left out                                                     -> `bytes_present_draw_the_picture_and_the_title`
 //! - no media bound: a placeholder image is drawn                              -> `no_media_says_the_word_and_draws_no_image`
 //! - a reference with no bytes is shown like "nothing bound"                   -> `a_reference_the_host_cannot_resolve_says_so`
-//! - the check of the bytes (`is_picture`) or the media type is dropped        -> `content_that_is_no_picture_is_not_drawn`
+//! - the check of the bytes (`sniff::shown`) or the media type is dropped      -> `content_that_is_no_picture_is_not_drawn` (the limits and formats: `picture_limits.rs`; the sentences: `picture_outcomes.rs`)
 //! - the block asks the host for something other than the reference of `media` -> `the_host_is_asked_only_for_the_reference`
 //! - the caption or the licence is drawn when the record has none, or left out -> `caption_and_licence_are_text_beside_the_picture`
 //! - the title is drawn without the mark of the record, also with no picture   -> `the_mark_stands_beside_the_title_with_or_without_a_picture`

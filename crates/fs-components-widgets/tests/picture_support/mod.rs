@@ -3,6 +3,8 @@
 
 use std::sync::{Arc, Mutex};
 
+pub mod formats;
+
 use blinc_layout::prelude::RenderTree;
 use blinc_layout::renderer::ElementType;
 use blinc_layout::tree::LayoutNodeId;

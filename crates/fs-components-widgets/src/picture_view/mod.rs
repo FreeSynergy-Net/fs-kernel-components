@@ -8,10 +8,13 @@
 
 mod draw;
 pub mod form_view;
+mod limits;
 mod reading;
+mod sniff;
 mod styles;
 mod words;
 
+pub use limits::{CEILING_BYTES, CEILING_PIXELS, PictureLimits};
 pub use reading::{MEDIA, MEDIA_TYPE, Reading, Shown};
 pub use styles::STYLES;
 pub use words::{KEYS, TEXTS, pairs_missing};

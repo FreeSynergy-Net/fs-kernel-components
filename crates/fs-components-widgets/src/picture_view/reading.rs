@@ -4,14 +4,15 @@
 //! channel `media` (a content reference) and `media-type`; the bytes come from the host's accessor ([`DrawCtx::contents`]). The
 //! block reads no module field and never fetches an address itself.
 
-use base64::Engine as _;
-use base64::engine::general_purpose::STANDARD;
 use fs_components_core::actor_mark::Mark;
 use fs_components_core::contents::ContentOutcome;
 use fs_components_core::form_read::{FormInput, FormRow};
 use fs_components_core::form_view::DrawCtx;
 use fs_components_core::states::Load;
 use fs_types::{BasicValue, Reference};
+
+use super::limits::PictureLimits;
+use super::sniff;
 
 /// The channel that holds the content reference of the picture.
 pub const MEDIA: &str = "media";
@@ -63,6 +64,11 @@ pub struct Reading {
 impl Reading {
     /// The reading of the first record of `input` (a form of several records shows the first).
     pub fn of(input: &FormInput, ctx: &DrawCtx) -> Self {
+        Self::within(input, ctx, &PictureLimits::standard())
+    }
+
+    /// The same under other limits (a program or a test may hand stricter ones; the ceiling of the code still holds).
+    pub fn within(input: &FormInput, ctx: &DrawCtx, limits: &PictureLimits) -> Self {
         let Some(row) = input.rows.first() else {
             let shown = if input.load == Load::Loading {
                 Shown::Busy
@@ -92,11 +98,11 @@ impl Reading {
                     .filter(|v| !v.is_empty())
             }),
             mark: Mark::of(row, ctx),
-            shown: Self::picture(input, row, ctx),
+            shown: Self::picture(input, row, ctx, limits),
         }
     }
 
-    fn picture(input: &FormInput, row: &FormRow, ctx: &DrawCtx) -> Shown {
+    fn picture(input: &FormInput, row: &FormRow, ctx: &DrawCtx, limits: &PictureLimits) -> Shown {
         let Some(reference) = row.get(MEDIA) else {
             return if input.load == Load::Loading {
                 Shown::Busy
@@ -115,19 +121,6 @@ impl Reading {
             // `NotAvailable` and every case a later version adds: the content cannot be had.
             _ => return Shown::Unavailable,
         };
-        let kind = row.get(MEDIA_TYPE).unwrap_or_default();
-        if !kind.starts_with("image/") || !is_picture(&bytes) {
-            return Shown::Unreadable;
-        }
-        Shown::Picture(format!("data:{kind};base64,{}", STANDARD.encode(&bytes)))
+        sniff::shown(&bytes, row.get(MEDIA_TYPE).unwrap_or_default(), limits)
     }
-}
-
-/// Do the bytes start like a picture the toolkit can decode (any format of the decoder, size read from the header)?
-fn is_picture(bytes: &[u8]) -> bool {
-    image::ImageReader::new(std::io::Cursor::new(bytes))
-        .with_guessed_format()
-        .ok()
-        .and_then(|r| r.into_dimensions().ok())
-        .is_some_and(|(w, h)| w > 0 && h > 0)
 }

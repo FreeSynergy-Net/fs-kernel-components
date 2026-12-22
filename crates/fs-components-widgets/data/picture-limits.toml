@@ -1,0 +1,8 @@
+# What `picture-view` accepts of a picture before it is handed to the toolkit's decoder (CLAUDE.md 7a.10: data, not code).
+# The decoder works at full size, so the bytes and the pixels are bounded. The code holds a CEILING (a security floor) above
+# which no value of this file counts: a stricter value is used, a weaker one is cut down to the ceiling.
+[picture]
+# The most bytes of one picture.
+max_bytes = 16777216
+# The most pixels of one picture (width x height, read from the header before decoding).
+max_pixels = 25000000

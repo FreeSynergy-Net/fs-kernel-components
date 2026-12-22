@@ -2399,6 +2399,7 @@ dependencies = [
  "image",
  "pollster",
  "serde_json",
+ "toml 0.8.23",
  "ttf-parser 0.24.1",
  "wgpu",
 ]
