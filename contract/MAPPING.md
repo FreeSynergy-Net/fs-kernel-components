@@ -8,7 +8,7 @@ Generated from `contract/mapping/*.toml` by `contract/render`. Do not edit. Stat
 | coming | 0 | 0 | 0 |
 | external | 0 | 45 | 45 |
 
-Test-only names (outside the contract): 58. Exceptions: 40.
+Test-only names (outside the contract): 58. Exceptions: 42.
 
 ## here
 
@@ -1261,6 +1261,8 @@ Test-only names (outside the contract): 58. Exceptions: 40.
 | `fs-dropdown` | key of a widget instance (`InstanceKey::new(..)`) and prefix of ids and state keys, not a class |
 | `fs-filepicker` | name of a worker thread (`.name(..)`) |
 | `fs-files-job` | name of a worker thread (`.name(..)`) |
+| `fs-focus-offset` | name of a CSS custom property (`--fs-focus-offset`), the gap of a focus ring, in control_tokens.rs, not a class or id |
+| `fs-focus-width` | name of a CSS custom property (`--fs-focus-width`), the width of a focus ring, in control_tokens.rs, not a class or id |
 | `fs-lightbox` | id of a widget handle (`id: ..`), not a class |
 | `fs-map-tile` | name of a worker thread (`.name(..)`) |
 | `fs-map-watchdog` | name of a worker thread (`.name(..)`) |

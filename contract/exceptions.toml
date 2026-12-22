@@ -16,6 +16,8 @@
 "fs-clock-digits" = "name of a CSS custom property (`--fs-clock-digits`) of the clock looks in control_tokens.rs, not a class or id"
 "fs-clock-tick-width" = "name of a CSS custom property (`--fs-clock-tick-width`) of the clock looks in control_tokens.rs, not a class or id"
 "fs-clock-hand-width" = "name of a CSS custom property (`--fs-clock-hand-width`) of the clock looks in control_tokens.rs, not a class or id"
+"fs-focus-width" = "name of a CSS custom property (`--fs-focus-width`), the width of a focus ring, in control_tokens.rs, not a class or id"
+"fs-focus-offset" = "name of a CSS custom property (`--fs-focus-offset`), the gap of a focus ring, in control_tokens.rs, not a class or id"
 "fs-components-canvas" = "name of the widget a form mounts (`WIDGET`), not an element"
 "fs-person" = "scheme of an IRI (`urn:fs-person:<id>`) that names a person as an item key in the person picker, not an element"
 "fs-components-kanban" = "name of the widget a form mounts (`WIDGET`), not an element"
