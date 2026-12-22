@@ -11,12 +11,12 @@ struct Loud;
 struct Shouting(&'static str);
 
 impl Keyed for Plain {
-    fn key(&self) -> &str {
+    fn key(&self) -> &'static str {
         "plain"
     }
 }
 impl Keyed for Loud {
-    fn key(&self) -> &str {
+    fn key(&self) -> &'static str {
         "loud"
     }
 }
