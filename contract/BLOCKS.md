@@ -2,7 +2,7 @@
 
 Generated from `contract/blocks/*.toml` by `contract/render`. Do not edit.
 
-Contract version: **0.22.0**
+Contract version: **0.23.0**
 
 ## General blocks (73)
 
@@ -82,7 +82,7 @@ Contract version: **0.22.0**
 | `treegrid` | aria `treegrid` | `root`, `mark` | `expanded`, `collapsed` | none | A grid whose rows open and close; the rows and cells are those of grid, a parent row carries a triangle. |
 | `workbench` | own name | `root`, `toolbar`, `side`, `work`, `main`, `body`, `status`, `preview`, `tree`, `panel`, `band`, `empty`, `partial` | `busy`, `empty`, `invalid` | none | The working surface of a program: toolbar, side, main area with its body, status. |
 
-## Block-specific blocks (one widget or crate) (52)
+## Block-specific blocks (one widget or crate) (53)
 
 | Block | Name from | Parts | States | Variants | Summary |
 |---|---|---|---|---|---|
@@ -122,6 +122,7 @@ Contract version: **0.22.0**
 | `map` | own name | `attribution`, `controls`, `control` | `default`, `busy`, `invalid` | none | The map: attribution line and the zoom controls (tiles are drawn, not styled). |
 | `message-composer` | own name | `root`, `area`, `buttons`, `files`, `file`, `file-name`, `notes`, `note`, `failed` | `busy`, `disabled`, `invalid` | none | The field where a message is written, with attached files and the send buttons. |
 | `message-list` | own name | `root`, `msg`, `head`, `name`, `meta`, `body`, `col`, `delivery`, `failure`, `failure-text`, `edge`, `empty`, `note`, `notice`, `reasoning`, `refs`, `tools` | `mine`, `failed` | `person`, `software`, `ai`, `unknown` | The messages of a conversation; who wrote it is the variant. |
+| `message-thread` | own name | `root`, `day`, `message`, `own`, `other`, `author`, `body`, `quote`, `reaction`, `unread`, `delivery`, `mark`, `empty`, `action`, `more`, `picture`, `note` | `default`, `busy`, `empty`, `partial`, `failed`, `selected` | none | The messages of a conversation in time order: the own ones on one side and the others on the other (own is the viewer's, never a field of the message), a day line where the day of the reader's zone changes, a quote line from the messages already in the set (a message not in the set is said to be missing and never asked for), reactions as marks with counts, the delivery state, the line before the first unread message, and the mark of an AI author beside the name (from the kind of the author, never from the text). A body is plain text, markdown, or refused (html); a link is plain text; a picture is a box until the reader asks. It fires the gestures reply, react and retry and sends nothing itself. |
 | `participant` | own name | `root`, `text` | `default` | `person`, `software`, `ai`, `unknown` | A chip that names a participant: person, software, AI or unknown. |
 | `person-face` | own name | `root` | `default` | none | The round picture of a person, or a circle with the initials when there is none. |
 | `person-picker` | own name | `root`, `head`, `title`, `list`, `row`, `mark`, `pick`, `who`, `name`, `meta`, `note`, `notice`, `buttons`, `foot` | `cursor`, `selected`, `checked` | none | The dialog that searches a source of people and returns references to the chosen ones. |

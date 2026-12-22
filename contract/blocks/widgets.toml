@@ -177,6 +177,29 @@ summary_de = "Ein einzelnes Bild in einem Feld: das Bild einpassend in die Fläc
 parts = ["root", "stage", "title", "caption", "fact", "note"]
 states = ["default", "busy", "empty", "invalid"]
 
+[block.message-thread]
+# The messages of a conversation in time order. Whose message it is, is the VIEWER's (`DrawCtx::viewer` against the channel `author`),
+# never a field of the message. It reads only OPTIONAL channels of `rows` (`author` an Actor reference, `sent`, `body`,
+# `body-media-type`, `in-reply-to`, `delivery`, `reactions`, `unread-from`, `media`, `media-type`, `mark`); the kind of the author is the
+# channel `mark`, never a word of the body. It reports the choice of a message and fires the gestures `reply`, `react` and `retry`; it
+# has NO way to send (sending is a workflow behind the place) and owns no input (the block `message-composer` does).
+accepts = [
+  { slot = "reply", kind = "command" },
+  { slot = "react", kind = "command" },
+  { slot = "retry", kind = "command" },
+]
+reports = ["choice"]
+forms = ["rows@^1.0.0"]
+naming = "own"
+reason = "Our own widget (DESIGN.md); neither ARIA nor Open UI has a component of this shape (closest ARIA role: log)."
+scope = "block"
+widget = "MessageThread"
+mark = "drawn"
+summary = "The messages of a conversation in time order: the own ones on one side and the others on the other (own is the viewer's, never a field of the message), a day line where the day of the reader's zone changes, a quote line from the messages already in the set (a message not in the set is said to be missing and never asked for), reactions as marks with counts, the delivery state, the line before the first unread message, and the mark of an AI author beside the name (from the kind of the author, never from the text). A body is plain text, markdown, or refused (html); a link is plain text; a picture is a box until the reader asks. It fires the gestures reply, react and retry and sends nothing itself."
+summary_de = "Die Nachrichten einer Unterhaltung in zeitlicher Reihenfolge: die eigenen auf der einen Seite, die anderen auf der anderen (eigen ist die Sicht des Lesers, nie ein Feld der Nachricht), eine Tageszeile, wo der Tag in der Zone des Lesers wechselt, eine Zitatzeile aus den Nachrichten, die schon in der Menge sind (eine Nachricht, die nicht in der Menge ist, wird als fehlend gesagt und nie angefragt), Reaktionen als Zeichen mit Zahlen, der Zustellstand, die Zeile vor der ersten ungelesenen Nachricht und die Marke eines KI-Absenders neben dem Namen (aus der Art des Absenders, nie aus dem Text). Ein Text ist reiner Text, Markdown oder abgelehnt (HTML); ein Link ist reiner Text; ein Bild ist ein Kasten, bis der Leser es verlangt. Sie löst die Gesten Antworten, Reagieren und Wiederholen aus und sendet selbst nichts."
+parts = ["root", "day", "message", "own", "other", "author", "body", "quote", "reaction", "unread", "delivery", "mark", "empty", "action", "more", "picture", "note"]
+states = ["default", "busy", "empty", "partial", "failed", "selected"]
+
 [block.message-composer]
 accepts = []
 naming = "own"

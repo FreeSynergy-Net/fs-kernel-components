@@ -4,7 +4,7 @@ Generated from `contract/mapping/*.toml` by `contract/render`. Do not edit. Stat
 
 | Origin | mapped | provisional | remove |
 |---|---|---|---|
-| here | 646 | 374 | 67 |
+| here | 679 | 374 | 67 |
 | coming | 0 | 0 | 0 |
 | external | 0 | 45 | 45 |
 
@@ -214,6 +214,39 @@ Test-only names (outside the contract): 58. Exceptions: 40.
 | `fs-ml-k-software` | `message-list/software` | block | mapped |
 | `fs-ml-k-unknown` | `message-list/unknown` | block | mapped |
 | `fs-ml-mine` | `message-list:mine` | block | mapped |
+| `fs-mt-action` | `message-thread.action` | block | mapped |
+| `fs-mt-actions` | `message-thread.action` | block | mapped |
+| `fs-mt-author` | `message-thread.author` | block | mapped |
+| `message-thread-author` | `message-thread.author` | block | mapped |
+| `fs-mt-body` | `message-thread.body` | block | mapped |
+| `message-thread-body` | `message-thread.body` | block | mapped |
+| `fs-mt-day` | `message-thread.day` | block | mapped |
+| `message-thread-day` | `message-thread.day` | block | mapped |
+| `fs-mt-delivery` | `message-thread.delivery` | block | mapped |
+| `fs-mt-delivery-delivered` | `message-thread.delivery` | block | mapped |
+| `fs-mt-delivery-sent` | `message-thread.delivery` | block | mapped |
+| `message-thread-delivery` | `message-thread.delivery` | block | mapped |
+| `fs-mt-delivery-failed` | `message-thread.delivery:failed` | block | mapped |
+| `fs-mt-empty` | `message-thread.empty` | block | mapped |
+| `message-thread-empty` | `message-thread.empty` | block | mapped |
+| `fs-mt-message` | `message-thread.message` | block | mapped |
+| `fs-mt-chosen` | `message-thread.message:selected` | block | mapped |
+| `fs-mt-more` | `message-thread.more` | block | mapped |
+| `fs-mt-note` | `message-thread.note` | block | mapped |
+| `message-thread-note` | `message-thread.note` | block | mapped |
+| `fs-mt-other` | `message-thread.other` | block | mapped |
+| `fs-mt-own` | `message-thread.own` | block | mapped |
+| `fs-mt-picture` | `message-thread.picture` | block | mapped |
+| `message-thread-picture` | `message-thread.picture` | block | mapped |
+| `fs-mt-quote` | `message-thread.quote` | block | mapped |
+| `message-thread-quote` | `message-thread.quote` | block | mapped |
+| `fs-mt-reaction` | `message-thread.reaction` | block | mapped |
+| `fs-mt-reactions` | `message-thread.reaction` | block | mapped |
+| `message-thread-reactions` | `message-thread.reaction` | block | mapped |
+| `fs-mt` | `message-thread.root` | block | mapped |
+| `message-thread` | `message-thread.root` | block | mapped |
+| `fs-mt-unread` | `message-thread.unread` | block | mapped |
+| `message-thread-unread` | `message-thread.unread` | block | mapped |
 | `fs-pk` | `participant.root` | block | mapped |
 | `fs-pk-text` | `participant.text` | block | mapped |
 | `fs-pk-ai` | `participant/ai` | block | mapped |

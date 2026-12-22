@@ -2,7 +2,7 @@
 
 Erzeugt aus `contract/blocks/*.toml` mit `contract/render`. Nicht von Hand ändern.
 
-Vertragsversion: **0.22.0**
+Vertragsversion: **0.23.0**
 
 ## Allgemeine Bausteine (73)
 
@@ -82,7 +82,7 @@ Vertragsversion: **0.22.0**
 | `treegrid` | aria `treegrid` | `root`, `mark` | `expanded`, `collapsed` | keine | Ein Raster, dessen Zeilen auf- und zuklappen; Zeilen und Zellen sind die des Rasters, eine Elternzeile trägt ein Dreieck. |
 | `workbench` | eigener Name | `root`, `toolbar`, `side`, `work`, `main`, `body`, `status`, `preview`, `tree`, `panel`, `band`, `empty`, `partial` | `busy`, `empty`, `invalid` | keine | Die Arbeitsfläche eines Programms: Werkzeugleiste, Seite, Hauptfläche mit Inhalt, Status. |
 
-## Baustein-spezifische Bausteine (ein Widget oder Crate) (52)
+## Baustein-spezifische Bausteine (ein Widget oder Crate) (53)
 
 | Baustein | Name nach | Teile | Zustände | Varianten | Kurzbeschreibung |
 |---|---|---|---|---|---|
@@ -122,6 +122,7 @@ Vertragsversion: **0.22.0**
 | `map` | eigener Name | `attribution`, `controls`, `control` | `default`, `busy`, `invalid` | keine | Die Karte: Quellenzeile und die Zoom-Bedienung (Kacheln werden gezeichnet, nicht gestaltet). |
 | `message-composer` | eigener Name | `root`, `area`, `buttons`, `files`, `file`, `file-name`, `notes`, `note`, `failed` | `busy`, `disabled`, `invalid` | keine | Das Feld, in dem eine Nachricht geschrieben wird, mit Anhängen und Senden-Knöpfen. |
 | `message-list` | eigener Name | `root`, `msg`, `head`, `name`, `meta`, `body`, `col`, `delivery`, `failure`, `failure-text`, `edge`, `empty`, `note`, `notice`, `reasoning`, `refs`, `tools` | `mine`, `failed` | `person`, `software`, `ai`, `unknown` | Die Nachrichten einer Unterhaltung; wer sie schrieb, ist die Variante. |
+| `message-thread` | eigener Name | `root`, `day`, `message`, `own`, `other`, `author`, `body`, `quote`, `reaction`, `unread`, `delivery`, `mark`, `empty`, `action`, `more`, `picture`, `note` | `default`, `busy`, `empty`, `partial`, `failed`, `selected` | keine | Die Nachrichten einer Unterhaltung in zeitlicher Reihenfolge: die eigenen auf der einen Seite, die anderen auf der anderen (eigen ist die Sicht des Lesers, nie ein Feld der Nachricht), eine Tageszeile, wo der Tag in der Zone des Lesers wechselt, eine Zitatzeile aus den Nachrichten, die schon in der Menge sind (eine Nachricht, die nicht in der Menge ist, wird als fehlend gesagt und nie angefragt), Reaktionen als Zeichen mit Zahlen, der Zustellstand, die Zeile vor der ersten ungelesenen Nachricht und die Marke eines KI-Absenders neben dem Namen (aus der Art des Absenders, nie aus dem Text). Ein Text ist reiner Text, Markdown oder abgelehnt (HTML); ein Link ist reiner Text; ein Bild ist ein Kasten, bis der Leser es verlangt. Sie löst die Gesten Antworten, Reagieren und Wiederholen aus und sendet selbst nichts. |
 | `participant` | eigener Name | `root`, `text` | `default` | `person`, `software`, `ai`, `unknown` | Ein Chip, der einen Teilnehmenden nennt: Person, Software, KI oder unbekannt. |
 | `person-face` | eigener Name | `root` | `default` | keine | Das runde Bild einer Person oder ein Kreis mit den Initialen, wenn es keins gibt. |
 | `person-picker` | eigener Name | `root`, `head`, `title`, `list`, `row`, `mark`, `pick`, `who`, `name`, `meta`, `note`, `notice`, `buttons`, `foot` | `cursor`, `selected`, `checked` | keine | Der Dialog, der eine Personenquelle durchsucht und Verweise auf die Gewaehlten zurueckgibt. |

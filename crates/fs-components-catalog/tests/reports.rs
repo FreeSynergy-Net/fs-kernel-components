@@ -18,6 +18,7 @@ fn the_real_contract_names_the_blocks_that_report_a_choice() {
             "grid-table",
             "lightbox",
             "list",
+            "message-thread",
             "row-table",
             "select",
             "table",

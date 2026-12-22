@@ -20,7 +20,7 @@ fn standard_holds_the_widgets_of_the_linked_list() {
         .widgets()
         .map(|w| w.as_str().to_owned())
         .collect();
-    assert_eq!(linked.len(), 24);
+    assert_eq!(linked.len(), 25);
     assert_eq!(new, linked);
 }
 

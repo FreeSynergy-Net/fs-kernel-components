@@ -55,6 +55,7 @@ const DRAWN: &[&str] = &[
     "lane",
     "hint",
     "value",
+    "author",
 ];
 
 /// The attribute whose value is the id of another element, not a text.
