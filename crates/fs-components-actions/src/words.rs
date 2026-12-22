@@ -9,7 +9,7 @@ use fs_types::contract_name::{CheckedName, CommandWord};
 use serde::Deserialize;
 use std::fmt;
 
-use crate::icon::IconName;
+use fs_types::IconName;
 
 /// The shipped words.
 const SHIPPED: &str = include_str!("../data/action-words.toml");
