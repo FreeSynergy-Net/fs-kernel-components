@@ -2246,6 +2246,7 @@ dependencies = [
  "blinc_core",
  "blinc_layout",
  "blinc_noto_emoji",
+ "blinc_text",
  "blinc_theme",
  "fontdb",
  "fs-components-styles",

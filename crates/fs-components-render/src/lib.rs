@@ -11,6 +11,7 @@
 
 mod diag;
 mod error;
+mod first_paint;
 mod follow_all;
 mod font;
 mod font_follows;
@@ -28,6 +29,7 @@ pub use diag::{
     report_gpu_log, report_uncaptured_errors, stage as gpu_stage, uncaptured_error_line,
 };
 pub use error::RenderError;
+pub use first_paint::{settle_faces, weights as first_paint_weights};
 pub use follow_all::follow_all;
 pub use font::{
     FontChoice, FontRules, InstalledFonts, STYLE_OWN, SystemFonts, current_font, use_font,

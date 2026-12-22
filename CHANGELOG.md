@@ -4,6 +4,8 @@ Version = tag.
 
 ## Unreleased
 
+- **Fixed: the faces of the first frame are final before it (`fs-components-render::register_fonts`).** The toolkit resolves a face lazily; on a machine whose preloaded face is a static one, normal text (400, 500) was drawn in one family (DejaVu Sans) and weight 600 and up in another (Adwaita Sans, found by the lazy system-font scan on the first lookup the preloaded face could not answer), so a selected row or a header looked like a different, heavier font until something else ordered the lookups. `register_fonts` now takes the fontconfig sans as the `system-ui` family and resolves the weights the UI draws (`data/first-paint.toml`: 400, 600, 700) for `system-ui` and the generic sans before the first frame (`fs_components_render::settle_faces`, `first_paint_weights`). No contract change; written with AI help (Claude Sonnet 5.5, worker).
+
 ## 0.15.0
 
 - Working version, only lightly tested, may change. Written with AI help (Claude Sonnet 5.5, worker).
