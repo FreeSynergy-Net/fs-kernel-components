@@ -88,5 +88,6 @@ fn styles_are_byte_equal_to_the_golden() {
 /// plus the hover and pressed rules of the toolbar on its own grounds (+72 bytes: button states).
 /// plus the hover rules of the enabled Craft buttons (+168 bytes: user blocker 23.12.2026, `.craft-btn-line-live:hover` and `.craft-btn-fill-live:hover`).
 /// plus the opaque card grounds `--card-hover-bg`, `--card-held-bg`, `--card-slot-bg` instead of `--accent-subtle` and `opacity` in `card::STYLES` (+18 bytes: kanban-drag-opaque-2).
-const GOLDEN_LEN: usize = 69705;
-const GOLDEN_FNV: u64 = 11_498_183_417_416_801_640;
+/// plus `message_thread::STYLES` (+1913 bytes: the block message-thread, contract 0.23.0).
+const GOLDEN_LEN: usize = 71618;
+const GOLDEN_FNV: u64 = 4_749_800_463_083_554_370;
