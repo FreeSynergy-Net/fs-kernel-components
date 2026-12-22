@@ -2143,6 +2143,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "fs-components-looks"
+version = "0.13.0"
+
+[[package]]
 name = "fs-components-map"
 version = "0.15.0"
 dependencies = [

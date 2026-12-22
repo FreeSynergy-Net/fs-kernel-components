@@ -1,0 +1,19 @@
+[package]
+name = "fs-components-looks"
+description = "FreeSynergy looks: a value with an exchangeable look behind one trait (Look), the registry of the looks of one kind by name with a default look, and the conformance kit; std only, no Blinc"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = ["freesynergy"]
+
+[features]
+# The conformance kit of the looks of one kind (`looks_kit`), for the tests of every kind; std only.
+conformance = []
+
+[dependencies]
+
+[[test]]
+name = "looks"
+required-features = ["conformance"]
