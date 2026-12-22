@@ -1,0 +1,13 @@
+# The font and the icon line a theme without a base gets (they are not part of a theme: a theme is only CSS). Data, not code
+# (CLAUDE.md section 7a.10); `src/theme_defaults.rs` reads it once.
+fonts = ["Inter", "Noto Sans", "DejaVu Sans"]
+
+[icons]
+# Line width on the 24 grid.
+stroke = 1.2
+# `butt`, `round` or `square`.
+cap = "butt"
+# `miter` or `round`.
+join = "miter"
+# Size in pixels when the caller does not say.
+size = 20.0
