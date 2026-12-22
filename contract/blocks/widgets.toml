@@ -436,6 +436,7 @@ naming = "own"
 reason = "ARIA gives only the multiline textbox (role of the part `text`); neither ARIA nor Open UI has an editor with line numbers, overview map and preview."
 scope = "general"
 widget = "CodeEditor"
+mark = "drawn"
 forms = ["single-record@^1.1.0"]
 summary = "Source text (Markdown, TOML, code) with line numbers, colours by language, an overview map and an optional live preview."
 summary_de = "Quelltext (Markdown, TOML, Code) mit Zeilennummern, Farben je Sprache, Übersichtskarte und wahlweise Vorschau."

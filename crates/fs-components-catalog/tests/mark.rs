@@ -2,7 +2,7 @@
 //! That `drawn` matches what the components do is held by `crates/fs-components/tests/draws_mark.rs`.
 //!
 //! Mutants (each must turn a test red): `check_mark` always answers Ok, or a block without the key counts as drawing it ->
-//! `a_source_with_a_mark_is_refused_by_a_block_that_does_not_say_it`.
+//! `a_source_with_a_mark_is_refused_by_a_block_that_does_not_say_it`; `mark = "drawn"` taken off `code-editor` -> `..._can_be_held_to_it` and the list test.
 
 use fs_components_catalog::{
     AcceptsCode, BLOCK_FILES, BlockCatalog, CONTRACT, MarkRule, read_blocks,
@@ -30,8 +30,27 @@ fn a_source_with_a_mark_is_refused_by_a_block_that_does_not_say_it() {
         "select",
         "detail-page",
         "toolbar",
+        "code-editor",
     ] {
         let block = catalog.block(name).expect(name);
+        assert!(block.check_mark(&["label", "mark"]).is_ok(), "{name}");
+    }
+}
+
+/// Every block that says `drawn` names its component and a form, so the conformance test over the registry
+/// (`crates/fs-components/tests/draws_mark.rs`) can mount that component and see the mark; the list is the catalog's own.
+#[test]
+fn every_block_that_says_drawn_can_be_held_to_it() {
+    let catalog = real();
+    let drawn: Vec<_> = catalog
+        .iter()
+        .filter(|b| b.mark == MarkRule::Drawn)
+        .collect();
+    assert!(drawn.iter().any(|b| b.name.as_str() == "code-editor"));
+    for block in drawn {
+        let name = block.name.as_str();
+        assert!(block.widget.is_some(), "{name}: drawn, but no component");
+        assert!(!block.forms.is_empty(), "{name}: drawn, but no form");
         assert!(block.check_mark(&["label", "mark"]).is_ok(), "{name}");
     }
 }

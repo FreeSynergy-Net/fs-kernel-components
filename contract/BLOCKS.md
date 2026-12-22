@@ -2,7 +2,7 @@
 
 Generated from `contract/blocks/*.toml` by `contract/render`. Do not edit.
 
-Contract version: **0.20.0**
+Contract version: **0.21.0**
 
 ## General blocks (73)
 
