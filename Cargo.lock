@@ -1990,6 +1990,7 @@ name = "fs-components-commands"
 version = "0.14.0"
 dependencies = [
  "fs-types",
+ "toml 0.8.23",
 ]
 
 [[package]]

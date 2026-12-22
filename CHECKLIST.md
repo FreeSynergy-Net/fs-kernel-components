@@ -2,6 +2,7 @@
 
 These are the open items for this repo, moved here from the program checklist.
 
+- [ ] 23.12. `ReservedKeys` (commands crate, data `reserved-keys.toml`, floor in code) is released: then `fs-forms-bind` reads it instead of its own `RESERVED` list (C14, fs-kernel-forms), and a settings profile may ADD reserved keys later (never remove a floor key).
 - [ ] 21.12. K1 (advisor, list columns): when `Table` drops a column, set `aria-colcount` on the table to the number of ALL columns (`cols.len()`), so a screen reader knows columns are hidden (`fs-components-lists`, `fit.rs`).
 - [ ] 21.12. K2 (advisor, list columns): a visible "more columns" control on a table that dropped columns (the values stay in the record; a person sees that something is hidden and can open it); text object, workflow for the action (§7a.15).
 - [ ] 21.12. K4 (advisor, list columns): a test that the line count after `wrapped()` matches the toolkit's own wrap of the same words at the same width (today the fit counts lines by its own rule).
