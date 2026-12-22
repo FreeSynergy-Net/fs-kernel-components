@@ -28,18 +28,68 @@ pub fn weights() -> Vec<u16> {
         .collect()
 }
 
-/// Settles the faces of the system UI before the first frame: the fontconfig sans as the `system-ui` family (a no-op where there is
-/// no `fc-match`), then each weight of [`weights`] resolved for `system-ui` and the generic sans, upright.
+/// The sans stack of the window's theme, as `font-family` lists it (`Adwaita Sans, Cantarell, ... , sans-serif`): what text with a
+/// family of its own is drawn in.
+pub fn window_stack() -> String {
+    let theme = crate::bundle("");
+    let sans = theme.light.typography().font_sans.clone();
+    std::iter::once(sans.name)
+        .chain(sans.fallbacks)
+        .collect::<Vec<_>>()
+        .join(", ")
+}
+
+/// The family without the weight word a static instance carries (the face `Noto Sans SemiBold` belongs to the family `Noto Sans`).
+pub fn family_base(name: &str) -> &str {
+    const WORDS: [&str; 9] = [
+        " Thin",
+        " ExtraLight",
+        " Light",
+        " Regular",
+        " Medium",
+        " SemiBold",
+        " ExtraBold",
+        " Bold",
+        " Black",
+    ];
+    WORDS
+        .iter()
+        .find_map(|w| name.strip_suffix(w))
+        .unwrap_or(name)
+}
+
+/// Settles the faces before the first frame, in ONE family for the whole window: the family the theme's sans stack resolves to
+/// (else fontconfig's sans) becomes the `system-ui` family, so text with a family of its own and text without one (the generic
+/// `system-ui`) are drawn in the same family; then each weight of [`weights`] is resolved for the stack, `system-ui` and the generic
+/// sans, upright, so no lookup is left for the frame.
 ///
-/// Returns the family fontconfig chose, `None` where the platform list stays in place.
+/// Returns the family chosen for `system-ui`, `None` where the platform list stays in place.
 pub fn settle_faces() -> Option<String> {
-    let chosen = use_fontconfig_sans();
-    if let Ok(mut registry) = global_font_registry().lock() {
-        for weight in weights() {
-            for generic in [GenericFont::System, GenericFont::SansSerif] {
-                // A miss is cached by the registry as a miss; the draw path then falls back as it always did.
-                let _ = registry.load_generic_with_style(generic, weight, false);
-            }
+    let stack = window_stack();
+    let shared = global_font_registry();
+    let first = shared
+        .lock()
+        .ok()?
+        .resolve_styled(Some(&stack), GenericFont::System, 400, false)
+        .map(|f| family_base(f.family_name()).to_owned())
+        .filter(|f| f != "Unknown" && !f.is_empty());
+    let chosen = match first {
+        Some(family) => {
+            shared
+                .lock()
+                .ok()?
+                .set_system_ui_family(Some(family.clone()));
+            Some(family)
+        }
+        // The stack names nothing installed that has a name: fontconfig's sans (takes the registry lock itself).
+        None => use_fontconfig_sans(),
+    };
+    let mut registry = shared.lock().ok()?;
+    for weight in weights() {
+        let _ = registry.resolve_styled(Some(&stack), GenericFont::System, weight, false);
+        for generic in [GenericFont::System, GenericFont::SansSerif] {
+            // A miss is cached by the registry as a miss; the draw path then falls back as it always did.
+            let _ = registry.load_generic_with_style(generic, weight, false);
         }
     }
     chosen

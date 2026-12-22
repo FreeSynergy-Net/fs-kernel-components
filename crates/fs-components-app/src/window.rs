@@ -56,6 +56,7 @@ pub fn launch(options: WindowOptions, app: AppWidget) -> Result<(), AppError> {
     let css = app.styles();
     WindowedApp::run_with_theme(config, bundle(&css), color_scheme(), move |ctx| {
         // The window's own way to close: the event loop ends, the program's tidying up (drops) runs.
+        fs_components_render::dump_fonts_if_enabled();
         let close = ctx.close_callback();
         app.set_quit(move || close());
         if frame_log {
