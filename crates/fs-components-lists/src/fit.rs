@@ -19,8 +19,9 @@ use crate::list_view::{fit_weighted, width_of};
 const EDGE_AND_AIR: f32 = 6.0;
 /// A column that is exactly as wide as its word must not cut it by the rounding of the sums.
 const ROUNDING: f32 = 0.5;
-/// The words are measured as the chosen row draws them (the heaviest of the body cells), so choosing a row breaks no word.
-const WEIGHT: u16 = 600;
+/// The words are measured as the chosen row draws them (the heaviest of the body cells), so choosing a row breaks no word. A test holds
+/// the style sheets of `table` and `grid` to this number.
+pub(crate) const WEIGHT: u16 = 600;
 /// The words of a head are measured as the head draws them (`font-weight: 700` of `.fs-table-headcell-text` and `.fs-grid-headcell-text`;
 /// a test holds both style sheets to this number), so a head wraps or is cut by its own width and not by a lighter one.
 pub(crate) const HEAD_WEIGHT: u16 = 700;

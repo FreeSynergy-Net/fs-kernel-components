@@ -4,6 +4,8 @@ Version = tag.
 
 ## Unreleased
 
+- **Fixed: `table`, `grid` and `row-table` could keep the measure of an earlier width after a window resize; a head wrapped or was cut by a lighter measure** (installer, 22.12.2026). The live region of a view that is built at a width is now named by the width (`table`, `row-table`) or by the fitted widths (`grid`), so a width change always draws again; the room is the real pane width (the floor of 80 px per column is gone: `table` drops its last columns by the priority rule, `grid` keeps all of them); `table` and `grid` clip at their pane; the words are measured at the size the theme draws (`--text-sm`, no fixed 14 px); a head is measured at the weight it is drawn (700), is one line (`no_wrap`) and ends in an ellipsis only when its column is truly too narrow (`Columns::head`). The weights are not changed. Kit rows: `fs-components-replay/tests/table_resize.rs`. Written with AI help (Claude Sonnet 5.5, worker).
+
 ## 0.15.0
 
 - Working version, only lightly tested, may change. Written with AI help (Claude Sonnet 5.5, worker).
