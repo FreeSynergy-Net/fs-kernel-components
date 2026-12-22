@@ -57,7 +57,8 @@ pub fn shown(bytes: &[u8], claimed: &str, limits: &PictureLimits) -> Shown {
     if !agrees(claimed, format) {
         return Shown::Unreadable;
     }
-    let size = image::ImageReader::with_format(std::io::Cursor::new(bytes), decoder).into_dimensions();
+    let size =
+        image::ImageReader::with_format(std::io::Cursor::new(bytes), decoder).into_dimensions();
     let Ok((width, height)) = size else {
         return Shown::Unreadable;
     };

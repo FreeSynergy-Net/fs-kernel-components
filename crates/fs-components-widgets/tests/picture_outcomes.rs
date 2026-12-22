@@ -19,7 +19,11 @@ use picture_support::{KNOWN, drawn, host, host_saying, images, input, texts};
 fn sentence(answer: ContentOutcome, locale: Locale) -> String {
     let h = host_saying(answer);
     let tree = drawn(
-        input(&[("label", "x"), ("media", KNOWN), ("media-type", "image/png")]),
+        input(&[
+            ("label", "x"),
+            ("media", KNOWN),
+            ("media-type", "image/png"),
+        ]),
         &h,
         locale,
     );
@@ -38,9 +42,15 @@ fn each_answer_of_the_host_has_its_own_sentence() {
     let en = |a| sentence(a, Locale::english());
     let de = |a| sentence(a, Locale::parse("de").expect("de"));
     let answers = [
-        (ContentOutcome::Missing, "There is no picture for this entry."),
+        (
+            ContentOutcome::Missing,
+            "There is no picture for this entry.",
+        ),
         (ContentOutcome::Refused, "This picture is not shown here."),
-        (ContentOutcome::TooLarge, "The picture is too large to show."),
+        (
+            ContentOutcome::TooLarge,
+            "The picture is too large to show.",
+        ),
         (
             ContentOutcome::NotAvailable,
             "The picture cannot be loaded here.",
@@ -62,7 +72,14 @@ fn each_answer_of_the_host_has_its_own_sentence() {
 fn refused_does_not_say_why() {
     let _one = serial();
     let said = sentence(ContentOutcome::Refused, Locale::english()).to_lowercase();
-    for word in ["right", "permission", "allowed", "policy", "because", "secret"] {
+    for word in [
+        "right",
+        "permission",
+        "allowed",
+        "policy",
+        "because",
+        "secret",
+    ] {
         assert!(!said.contains(word), "{said}");
     }
 }
@@ -72,7 +89,11 @@ fn a_value_that_is_no_reference_never_reaches_the_host() {
     let _one = serial();
     let h = host(Vec::new());
     let tree = drawn(
-        input(&[("label", "x"), ("media", "ref-1"), ("media-type", "image/png")]),
+        input(&[
+            ("label", "x"),
+            ("media", "ref-1"),
+            ("media-type", "image/png"),
+        ]),
         &h,
         Locale::english(),
     );

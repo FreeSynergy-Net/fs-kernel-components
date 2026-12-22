@@ -25,7 +25,15 @@ pub const UNREADABLE: &str = "picture-view-unreadable";
 pub const LICENCE: &str = "picture-view-licence";
 
 /// Every id the block asks for (a test holds them equal to the catalog).
-pub const KEYS: &[&str] = &[EMPTY, MISSING, REFUSED, TOO_LARGE, UNAVAILABLE, UNREADABLE, LICENCE];
+pub const KEYS: &[&str] = &[
+    EMPTY,
+    MISSING,
+    REFUSED,
+    TOO_LARGE,
+    UNAVAILABLE,
+    UNREADABLE,
+    LICENCE,
+];
 
 /// Whether the shipped catalogs pair up (the same ids in both languages).
 pub fn pairs_missing() -> Vec<String> {
