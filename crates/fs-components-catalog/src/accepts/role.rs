@@ -3,7 +3,7 @@
 //! empty page, a placeholder), a `composition` is a block the host puts together from other parts because no component draws it yet.
 //! Not said = `element`, a block inside a frame.
 //!
-//! Pattern: Specification (a closed word of the contract), read by a small parser as `mark` is.
+//! Pattern: Value Object (a closed word of the contract), read by a small parser as `mark` is.
 
 use toml::Table;
 
