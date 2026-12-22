@@ -1,7 +1,7 @@
 //! `picture-view`: ONE picture from the channel `media` (a content reference the host resolves), its title, caption, licence and mark.
 //!
 //! Tests: the view mounted over a `FormInput`, laid out offscreen; the tree is looked at (image elements, texts, marks), the host's
-//! accessor is a fake that records what it was asked.
+//! accessor is a fake that records what it was asked (`picture_support`).
 //!
 //! Mutants (each must turn a test red):
 //! - the bytes are not drawn (the stage keeps the sentence)                    -> `bytes_present_draw_the_picture_and_the_title`
@@ -15,120 +15,13 @@
 //! - a word is missing in German                                               -> `the_words_come_in_both_languages`
 
 mod common;
+mod picture_support;
 
-use std::sync::{Arc, Mutex};
-
-use blinc_layout::prelude::RenderTree;
-use blinc_layout::renderer::ElementType;
-use blinc_layout::tree::LayoutNodeId;
-use common::{layout, serial};
-use fs_components_core::contents::Contents;
-use fs_components_core::form_read::{FormInput, FormRow};
-use fs_components_core::form_view::{BlincFormView, DrawCtx, PlaceInfo};
-use fs_components_core::form_write::NoWrite;
+use common::serial;
 use fs_components_core::states::Load;
-use fs_components_styles::StyleId;
-use fs_components_widgets::picture_view::form_view::View;
 use fs_components_widgets::picture_view::{KEYS, Reading, Shown, TEXTS, pairs_missing};
 use fs_components_words::Locale;
-
-/// A host whose accessor knows one reference and records every question.
-#[derive(Debug, Default)]
-struct Host {
-    bytes: Vec<u8>,
-    asked: Mutex<Vec<String>>,
-}
-
-impl Contents for Host {
-    fn content(&self, reference: &str) -> Option<Vec<u8>> {
-        self.asked.lock().unwrap().push(reference.to_owned());
-        (reference == "ref-1").then(|| self.bytes.clone())
-    }
-}
-
-fn png() -> Vec<u8> {
-    let mut out = std::io::Cursor::new(Vec::new());
-    image::RgbaImage::from_pixel(4, 2, image::Rgba([200, 30, 30, 255]))
-        .write_to(&mut out, image::ImageFormat::Png)
-        .expect("a png");
-    out.into_inner()
-}
-
-fn input(pairs: &[(&str, &str)]) -> FormInput {
-    FormInput {
-        form: "single-record@1.2.0".to_owned(),
-        rows: vec![FormRow::of("urn:x:a", pairs)],
-        channels: Vec::new(),
-        may: Vec::new(),
-        load: Load::Ready,
-        heads: None,
-    }
-}
-
-fn ctx(host: &Arc<Host>, locale: Locale) -> DrawCtx {
-    let again = input(&[]);
-    DrawCtx::new(
-        PlaceInfo::default(),
-        (StyleId::Admin, false),
-        Arc::new(str::to_owned),
-        locale,
-        Arc::new(NoWrite),
-        Arc::new(move || again.clone()),
-    )
-    .with_contents(host.clone())
-}
-
-fn host(bytes: Vec<u8>) -> Arc<Host> {
-    Arc::new(Host {
-        bytes,
-        asked: Mutex::default(),
-    })
-}
-
-/// The view drawn over `data`: the laid out tree.
-fn drawn(data: FormInput, host: &Arc<Host>, locale: Locale) -> RenderTree {
-    let mounted = View.mount(data, ctx(host, locale));
-    layout(mounted.build(600.0, 400.0), 600.0, 400.0)
-}
-
-fn walk(tree: &RenderTree, node: LayoutNodeId, f: &mut dyn FnMut(&ElementType, LayoutNodeId)) {
-    if let Some(n) = tree.get_render_node(node) {
-        f(&n.element_type, node);
-    }
-    for child in tree.layout().children(node) {
-        walk(tree, child, f);
-    }
-}
-
-fn images(tree: &RenderTree) -> usize {
-    let mut n = 0;
-    let root = tree.query_by_id("picture-view").expect("the block");
-    walk(tree, root, &mut |t, _| {
-        n += usize::from(matches!(t, ElementType::Image(_)))
-    });
-    n
-}
-
-fn texts(tree: &RenderTree) -> Vec<String> {
-    let mut out = Vec::new();
-    let root = tree.query_by_id("picture-view").expect("the block");
-    walk(tree, root, &mut |t, _| {
-        if let ElementType::Text(t) = t {
-            out.push(t.content.clone());
-        }
-    });
-    out
-}
-
-fn marks(tree: &RenderTree) -> usize {
-    let registry = tree.element_registry();
-    let root = tree.query_by_id("picture-view").expect("the block");
-    registry
-        .get_descendants(root)
-        .into_iter()
-        .filter(|n| registry.has_class(*n, "fs-actor-mark"))
-        .count()
-}
+use picture_support::{ctx, drawn, host, images, input, marks, png, texts};
 
 #[test]
 fn bytes_present_draw_the_picture_and_the_title() {
