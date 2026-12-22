@@ -1,4 +1,4 @@
-//! `fs-components-looks`: the base of "a value with an exchangeable look behind one trait" (clock, weather icon, and every kind that
+//! `fs-kernel-components-looks`: the base of "a value with an exchangeable look behind one trait" (clock, weather icon, and every kind that
 //! follows). A kind of value has ONE component; the way it looks is a [`Look`] object chosen by a settings word and found by name in
 //! the [`LookRegistry`] of the kind. An unknown word gives the default look and a notice, never nothing.
 //!

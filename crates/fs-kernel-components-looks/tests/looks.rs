@@ -2,7 +2,7 @@
 //!
 //! Pattern: none (tests). Against the public API only.
 
-use fs_components_looks::{Look, LookName, LookRefused, LookRegistry, looks_kit};
+use fs_kernel_components_looks::{Look, LookName, LookRefused, LookRegistry, looks_kit};
 use fs_kernel_registry::{Keyed, Refused};
 use fs_types::{CheckedName, TypeProblem};
 

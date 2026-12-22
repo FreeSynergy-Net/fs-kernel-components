@@ -1,5 +1,5 @@
 [package]
-name = "fs-components-looks"
+name = "fs-kernel-components-looks"
 description = "FreeSynergy looks: a value with an exchangeable look behind one trait (Look), the registry of the looks of one kind by name with a default look, and the conformance kit; no Blinc"
 version.workspace = true
 edition.workspace = true

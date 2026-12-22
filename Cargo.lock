@@ -2143,14 +2143,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "fs-components-looks"
-version = "0.13.0"
-dependencies = [
- "fs-kernel-registry",
- "fs-types",
-]
-
-[[package]]
 name = "fs-components-map"
 version = "0.15.0"
 dependencies = [
@@ -2467,6 +2459,14 @@ dependencies = [
 [[package]]
 name = "fs-kernel-components"
 version = "0.15.0"
+dependencies = [
+ "fs-kernel-registry",
+ "fs-types",
+]
+
+[[package]]
+name = "fs-kernel-components-looks"
+version = "0.14.0"
 dependencies = [
  "fs-kernel-registry",
  "fs-types",
