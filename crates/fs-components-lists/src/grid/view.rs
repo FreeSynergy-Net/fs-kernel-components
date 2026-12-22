@@ -114,7 +114,7 @@ impl Grid {
     pub(super) fn measure(&self) -> String {
         self.fitted
             .as_ref()
-            .map_or_else(String::new, |f| f.measure_key())
+            .map_or_else(String::new, Columns::measure_key)
     }
 
     /// How wide column `c` is.
