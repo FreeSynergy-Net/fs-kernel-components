@@ -19,8 +19,8 @@ use super::wiring::Wiring;
 type Call = (String, Option<String>, Vec<WriteArg>);
 
 #[derive(Default)]
-struct Host {
-    allowed: bool,
+pub(super) struct Host {
+    pub(super) allowed: bool,
     /// The host takes the right back (`can` changes while the editor is open).
     revoked: std::sync::atomic::AtomicBool,
     refuse: bool,
@@ -52,7 +52,7 @@ impl FormWrite for Host {
     }
 }
 
-fn input(content: &str, media_type: &str) -> FormInput {
+pub(super) fn input(content: &str, media_type: &str) -> FormInput {
     FormInput {
         form: "single-record@1.1.0".to_owned(),
         rows: vec![FormRow::of(
@@ -70,7 +70,7 @@ fn input(content: &str, media_type: &str) -> FormInput {
     }
 }
 
-fn ctx(host: &Arc<Host>, now: &Arc<Mutex<FormInput>>) -> DrawCtx {
+pub(super) fn ctx(host: &Arc<Host>, now: &Arc<Mutex<FormInput>>) -> DrawCtx {
     let reread = Arc::clone(now);
     DrawCtx::new(
         fs_components_core::form_view::PlaceInfo::default(),
@@ -82,13 +82,17 @@ fn ctx(host: &Arc<Host>, now: &Arc<Mutex<FormInput>>) -> DrawCtx {
     )
 }
 
-fn wiring(host: &Arc<Host>, content: &str, media_type: &str) -> (Wiring, Arc<Mutex<FormInput>>) {
+pub(super) fn wiring(
+    host: &Arc<Host>,
+    content: &str,
+    media_type: &str,
+) -> (Wiring, Arc<Mutex<FormInput>>) {
     let now = Arc::new(Mutex::new(input(content, media_type)));
     let w = Wiring::new(input(content, media_type), &ctx(host, &now));
     (w, now)
 }
 
-fn host(allowed: bool) -> Arc<Host> {
+pub(super) fn host(allowed: bool) -> Arc<Host> {
     Arc::new(Host {
         allowed,
         ..Host::default()

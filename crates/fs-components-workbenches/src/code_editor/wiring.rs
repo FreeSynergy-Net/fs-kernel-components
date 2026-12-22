@@ -5,6 +5,7 @@
 
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
+use fs_components_core::actor_mark::Mark;
 use fs_components_core::form_read::{FormInput, FormRow};
 use fs_components_core::form_view::DrawCtx;
 use fs_components_core::form_write::{FormWrite, WriteArg};
@@ -30,6 +31,10 @@ pub(super) struct Wiring {
     write: Arc<dyn FormWrite>,
     reread: Arc<dyn Fn() -> FormInput + Send + Sync>,
     say: Arc<dyn Fn(&str) -> String + Send + Sync>,
+    /// What the host gave at the mount: the mark of a later reading needs its language and words.
+    ctx: DrawCtx,
+    /// The mark of the record (an AI, …), read from the channel `mark` at every reading, never from the draft.
+    mark: Mutex<Option<Mark>>,
     refused: Mutex<Option<String>>,
     pub(super) live: Live,
     /// The area of the text itself: built again only when its shape changes (media type, locked or not), never by typing.
@@ -57,12 +62,15 @@ fn parts(input: &FormInput) -> (String, String) {
 impl Wiring {
     pub(super) fn new(input: FormInput, ctx: &DrawCtx) -> Self {
         let (content, media_type) = parts(&input);
+        let mark = first(&input).and_then(|row| Mark::of(row, ctx));
         Self {
             draft: Mutex::new(Draft::new(&content, &media_type)),
             input: Mutex::new(input),
             write: ctx.write.clone(),
             reread: ctx.reread.clone(),
             say: ctx.say.clone(),
+            ctx: ctx.clone(),
+            mark: Mutex::new(mark),
             refused: Mutex::new(None),
             live: Live::new().gap(150),
             body: Live::new(),
@@ -123,6 +131,14 @@ impl Wiring {
     pub(super) fn label(&self) -> String {
         let shown = first(&self.input()).and_then(|r| r.first_shown("label", &|k| self.say(k)));
         shown.map_or_else(String::new, ShownText::into_string)
+    }
+
+    /// The mark of the record, when it has one: it cannot be typed over and is there while the text is locked.
+    pub(super) fn mark(&self) -> Option<Mark> {
+        self.mark
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .clone()
     }
 
     /// The media type of the text, which picks the colours.
@@ -216,6 +232,8 @@ impl Wiring {
             let (content, media_type) = parts(&input);
             self.draft().adopt(&content, &media_type);
         }
+        *self.mark.lock().unwrap_or_else(PoisonError::into_inner) =
+            first(&input).and_then(|row| Mark::of(row, &self.ctx));
         *self.input() = input;
         self.live.refresh();
         self.sync_body();

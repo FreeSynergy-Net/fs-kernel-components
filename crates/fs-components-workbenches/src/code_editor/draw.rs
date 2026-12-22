@@ -10,10 +10,13 @@ use blinc_cn::components::button::ButtonVariant;
 use blinc_cn::{resizable_group, resizable_panel};
 use blinc_layout::div::{Div, div};
 use blinc_layout::text;
+use fs_components_core::actor_mark::beside;
 use fs_components_widgets::{Block, TextView};
 
 use super::wiring::Wiring;
 
+/// The class of the title text in the bar.
+const TITLE_CLASS: &str = "fs-code-editor-title";
 /// The least height of the editor, in pixels.
 const MIN_H: f32 = 320.0;
 /// The height of the bar, in pixels.
@@ -45,12 +48,17 @@ pub(super) fn build(wiring: &Arc<Wiring>, width: f32, height: f32) -> Div {
 fn bar(wiring: &Arc<Wiring>) -> Div {
     let locked = wiring.locked();
     let dirty = wiring.draft().is_dirty();
+    let label = wiring.label();
+    let title = match wiring.mark() {
+        Some(mark) => beside(&label, TITLE_CLASS, &mark),
+        None => div().child(text(label)),
+    };
     let mut bar = div()
         .flex_row()
         .items_center()
         .gap(8.0)
         .h(BAR_H)
-        .child(text(wiring.label()))
+        .child(title)
         .child(div().flex_1())
         .child(text(wiring.language_label()));
     if let Some(reason) = locked.clone().or_else(|| wiring.refusal()) {

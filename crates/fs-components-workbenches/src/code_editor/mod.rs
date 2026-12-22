@@ -10,6 +10,8 @@ mod form_view;
 mod wiring;
 
 #[cfg(test)]
+mod mark_tests;
+#[cfg(test)]
 mod tests;
 
 pub use form_view::{View, WIDGET};
