@@ -14,6 +14,7 @@ mod error;
 mod first_paint;
 mod follow_all;
 mod font;
+mod font_dump;
 mod font_follows;
 mod language_follows;
 mod mono;
@@ -29,10 +30,14 @@ pub use diag::{
     report_gpu_log, report_uncaptured_errors, stage as gpu_stage, uncaptured_error_line,
 };
 pub use error::RenderError;
-pub use first_paint::{settle_faces, weights as first_paint_weights};
+pub use first_paint::{family_base, settle_faces, weights as first_paint_weights, window_stack};
 pub use follow_all::follow_all;
 pub use font::{
     FontChoice, FontRules, InstalledFonts, STYLE_OWN, SystemFonts, current_font, use_font,
+};
+pub use font_dump::{
+    VARIABLE as FONT_DUMP_VARIABLE, dump_if_enabled as dump_fonts_if_enabled,
+    lines as font_dump_lines, write_if_enabled as write_font_dump_if_enabled,
 };
 pub use font_follows::FontFollows;
 pub use language_follows::LanguageFollows;

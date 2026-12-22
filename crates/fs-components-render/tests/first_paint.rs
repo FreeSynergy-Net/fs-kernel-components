@@ -8,7 +8,7 @@
 use blinc_layout::text_measure::{TextLayoutOptions, TextMeasurer};
 use blinc_layout::text_measurer::FontTextMeasurer;
 use blinc_text::{FontFace, GenericFont, global_font_registry};
-use fs_components_render::{first_paint_weights, register_fonts};
+use fs_components_render::{family_base, first_paint_weights, register_fonts, window_stack};
 
 /// What identifies a face: its id, family, and the weight it is drawn at.
 #[derive(Clone, Debug, PartialEq)]
@@ -19,6 +19,10 @@ struct Drawn {
 }
 
 impl Drawn {
+    fn family_base(&self) -> &str {
+        family_base(&self.family)
+    }
+
     fn of(face: &FontFace) -> Self {
         Self {
             id: face.id(),
@@ -27,25 +31,6 @@ impl Drawn {
                 .variation_weight()
                 .unwrap_or_else(|| f32::from(face.weight().to_number())),
         }
-    }
-
-    /// The family without the weight word a static instance carries (the face `Noto Sans SemiBold` belongs to the family `Noto Sans`).
-    fn family_base(&self) -> &str {
-        const WORDS: [&str; 9] = [
-            " Thin",
-            " ExtraLight",
-            " Light",
-            " Regular",
-            " Medium",
-            " SemiBold",
-            " ExtraBold",
-            " Bold",
-            " Black",
-        ];
-        WORDS
-            .iter()
-            .find_map(|w| self.family.strip_suffix(w))
-            .unwrap_or(&self.family)
     }
 }
 
@@ -138,4 +123,21 @@ fn the_faces_are_final_at_the_first_frame() {
         width_1.1 >= width_1.0,
         "a selected row is not narrower than a normal one: {width_1:?}"
     );
+
+    // ONE family for the whole window: text with a family of its own (the theme's stack: table cells, headers) and text without one
+    // (the generic `system-ui`: a detail pane body) are drawn in the same family at every weight.
+    let stack = window_stack();
+    for (weight, generic_face) in weights.iter().zip(&at_frame_0) {
+        let with_family = global_font_registry()
+            .lock()
+            .expect("registry")
+            .resolve_styled(Some(&stack), GenericFont::System, *weight, false)
+            .map(|f| Drawn::of(&f))
+            .expect("the stack resolves");
+        assert_eq!(
+            with_family.family_base(),
+            generic_face.family_base(),
+            "weight {weight}: text with a family {with_family:?} and text without {generic_face:?} are two families"
+        );
+    }
 }
