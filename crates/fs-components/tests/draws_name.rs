@@ -18,14 +18,15 @@ use blinc_layout::prelude::RenderTree;
 use blinc_layout::renderer::ElementType;
 use fs_components::standard;
 use fs_components_catalog::{BLOCK_FILES, BlockCatalog, CONTRACT};
-use fs_components_core::clock::FixedClock;
 use fs_components_core::form_read::{ChannelInfo, FieldInfo, FormInput, FormRow, HeadRow, Heads};
 use fs_components_core::form_view::{BlincFormView, DrawCtx, PlaceInfo};
 use fs_components_core::form_write::NoWrite;
 use fs_components_core::referent::{ReasonWord, Referent};
 use fs_components_core::states::Load;
+use fs_components_core::today::noon_of;
 use fs_components_styles::StyleId;
 use fs_components_words::Locale;
+use fs_kernel_types::FixedClock;
 
 const ID: &str = "id-must-not-show";
 const NAME: &str = "Ada Lovelace";
@@ -114,7 +115,7 @@ fn drawn(view: &dyn BlincFormView, data: FormInput) -> (Vec<String>, Vec<Arc<str
         Arc::new(NoWrite),
         Arc::new(move || again.clone()),
     )
-    .with_clock(Arc::new(FixedClock::at_day(TODAY)));
+    .with_clock(Arc::new(FixedClock::at(noon_of(TODAY))));
     let mounted = view.mount(data, ctx);
     let page = div()
         .id("page")

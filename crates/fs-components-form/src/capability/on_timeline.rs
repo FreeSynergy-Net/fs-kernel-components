@@ -10,9 +10,9 @@ use fs_kernel_types::contract_name::CheckedName;
 use fs_kernel_types::{BasicValue, Date, TimeSpan, TimeSpec};
 
 use super::{Listing, Told, both, done, lock};
-use crate::clock::Clock;
 use crate::component::{ItemKey, Mounted, ViewState, word_name};
 use crate::state::Reason;
+use fs_kernel_types::Clock;
 
 word_name!(
     /// A zoom step by name (`day`, `week`, `month`): the steps are data.
@@ -101,7 +101,9 @@ impl TimeWindow {
     /// Show today.
     pub fn today(&self) -> Told {
         let epoch = Date::parse("1970-01-01").ok();
-        let Some(today) = epoch.and_then(|day| day.plus_days(self.clock.today_days())) else {
+        let Some(today) =
+            epoch.and_then(|day| day.plus_days(crate::today::days_of(self.clock.now())))
+        else {
             return Told::No(Reason::refused(409, "no-today"));
         };
         // a window of whole days keeps its width, from today on

@@ -12,13 +12,14 @@ use std::sync::Arc;
 use fs_components_calendar_grid::Day;
 use fs_components_calendar_grid::calendar_core::today;
 use fs_components_calendar_grid::form_view::View;
-use fs_components_core::clock::FixedClock;
 use fs_components_core::form_read::{FormInput, FormRow};
 use fs_components_core::form_view::{PlaceInfo, prelude::*};
 use fs_components_core::form_write::NoWrite;
 use fs_components_core::states::Load;
+use fs_components_core::today::noon_of;
 use fs_components_styles::StyleId;
 use fs_components_words::Locale;
+use fs_kernel_types::FixedClock;
 use ui::{layout, serial};
 
 const W: f32 = 900.0;
@@ -53,7 +54,7 @@ fn ctx(day: Day) -> DrawCtx {
         Arc::new(NoWrite),
         Arc::new(input),
     )
-    .with_clock(Arc::new(FixedClock::at_day(day.number())))
+    .with_clock(Arc::new(FixedClock::at(noon_of(day.number()))))
 }
 
 fn texts(day: Day) -> Vec<String> {

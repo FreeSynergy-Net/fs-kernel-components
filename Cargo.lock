@@ -245,7 +245,7 @@ dependencies = [
  "objc2-foundation 0.3.2",
  "parking_lot",
  "percent-encoding",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
  "x11rb",
 ]
 
@@ -1589,7 +1589,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -1858,6 +1858,7 @@ dependencies = [
  "fs-components-styles",
  "fs-components-widgets",
  "fs-kernel-types",
+ "fs-kernel-types-conformance",
  "image",
  "wgpu",
 ]
@@ -2333,6 +2334,7 @@ dependencies = [
  "fs-components-styles",
  "fs-components-widgets",
  "fs-components-words",
+ "fs-kernel-types",
  "serde_json",
  "webdriver",
 ]
@@ -2397,6 +2399,7 @@ dependencies = [
  "fs-components-widgets",
  "fs-components-words",
  "fs-kernel-registry",
+ "fs-kernel-types",
  "image",
  "wgpu",
 ]
@@ -2455,6 +2458,7 @@ dependencies = [
  "fs-kernel-interfaces",
  "fs-kernel-registry",
  "fs-kernel-types",
+ "fs-kernel-types-conformance",
  "image",
  "pollster",
  "serde_json",
@@ -2492,6 +2496,7 @@ dependencies = [
  "fs-components-styles",
  "fs-components-widgets",
  "fs-components-words",
+ "fs-kernel-types-conformance",
  "image",
  "wgpu",
 ]
@@ -2729,9 +2734,9 @@ dependencies = [
 
 [[package]]
 name = "fs-kernel-types-conformance"
-version = "0.2.1"
+version = "0.2.5"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "2edaeab4cc0d57a245dcd0e4d47b80c424f9beb044daed9ba3212bb6567a9e32"
+checksum = "73e3e4f465acdb683fe52bf547623f5f78b0dbad9efc2af7af75b471c16c5b2f"
 dependencies = [
  "async-trait",
  "fs-kernel-types",
@@ -5902,7 +5907,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys 0.12.1",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -6494,7 +6499,7 @@ dependencies = [
  "getrandom 0.4.3",
  "once_cell",
  "rustix 1.1.6",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -7429,7 +7434,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]

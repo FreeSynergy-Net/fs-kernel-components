@@ -133,7 +133,7 @@ fn make(
 
 /// Now on the clock of the context (`today` is the day it opens on, the minute is the clock's: UTC, the context knows no zone yet).
 fn now_of(ctx: &DrawCtx, today: Day) -> Moment {
-    let minute = ctx.clock.now_unix().rem_euclid(86_400) / 60;
+    let minute = fs_components_core::today::minute_of_day(ctx.clock.now());
     Moment {
         day: today,
         minute: u16::try_from(minute).unwrap_or(0),

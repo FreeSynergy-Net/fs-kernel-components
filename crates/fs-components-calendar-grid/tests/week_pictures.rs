@@ -10,13 +10,14 @@ use std::sync::Arc;
 
 use fs_components_calendar_grid::Day;
 use fs_components_calendar_grid::form_view::View;
-use fs_components_core::clock::FixedClock;
 use fs_components_core::form_read::{FormInput, FormRow};
 use fs_components_core::form_view::{DrawCtx, PlaceInfo};
 use fs_components_core::form_write::NoWrite;
 use fs_components_core::states::Load;
+use fs_components_core::today::noon_of;
 use fs_components_styles::StyleId;
 use fs_components_words::Locale;
+use fs_kernel_types::FixedClock;
 use ui::{draw_tree, frame, layout, serial};
 
 const W: f32 = 1300.0;
@@ -49,7 +50,7 @@ fn ctx(dark: bool, place: PlaceInfo, day: Day) -> DrawCtx {
         Arc::new(NoWrite),
         Arc::new(input),
     )
-    .with_clock(Arc::new(FixedClock::at_day(day.number())))
+    .with_clock(Arc::new(FixedClock::at(noon_of(day.number()))))
 }
 
 #[test]
@@ -147,7 +148,7 @@ fn a_long_title_in_the_week_ends_with_an_ellipsis_not_a_hard_cut() {
             move || rows.clone()
         }),
     )
-    .with_clock(Arc::new(FixedClock::at_day(day.number())));
+    .with_clock(Arc::new(FixedClock::at(noon_of(day.number()))));
     ui::set_dark(false);
     let mounted = View.mount_on(&rows, c, day);
     let mut tree = layout(mounted.build(W, H), W, H);

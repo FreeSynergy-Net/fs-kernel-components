@@ -2,13 +2,14 @@
 
 use std::sync::Arc;
 
-use fs_components_core::clock::{Clock, FixedClock};
 use fs_components_core::form_read::FormInput;
 use fs_components_core::form_view::{DrawCtx, PlaceInfo};
 use fs_components_core::form_write::NoWrite;
 use fs_components_core::states::Load;
+use fs_components_core::today::{days_of, noon_of};
 use fs_components_styles::StyleId;
 use fs_components_words::Locale;
+use fs_kernel_types::{FixedClock, Utc};
 
 fn input() -> FormInput {
     FormInput {
@@ -40,14 +41,14 @@ fn without_a_host_clock_the_context_reads_the_system_clock() {
 
 #[test]
 fn an_injected_fixed_clock_gives_its_day_whatever_the_system_says() {
-    let c = ctx().with_clock(Arc::new(FixedClock::at_day(20_402)));
+    let c = ctx().with_clock(Arc::new(FixedClock::at(noon_of(20_402))));
     assert_eq!(c.today_days(), 20_402);
-    assert_eq!(c.clock.now_unix(), 20_402 * 86_400 + 43_200);
+    assert_eq!(c.clock.now().millis(), (20_402 * 86_400 + 43_200) * 1000);
 }
 
 #[test]
 fn the_day_before_1970_rounds_down_not_towards_zero() {
-    assert_eq!(FixedClock::new(-1).today_days(), -1);
-    assert_eq!(FixedClock::new(86_399).today_days(), 0);
-    assert_eq!(FixedClock::new(86_400).today_days(), 1);
+    assert_eq!(days_of(Utc::from_millis(-1_000)), -1);
+    assert_eq!(days_of(Utc::from_millis(86_399_000)), 0);
+    assert_eq!(days_of(Utc::from_millis(86_400_000)), 1);
 }

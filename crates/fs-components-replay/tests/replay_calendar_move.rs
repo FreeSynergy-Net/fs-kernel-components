@@ -12,7 +12,6 @@ use blinc_recorder::Headless;
 use blinc_theme::ColorScheme;
 use fs_components_calendar_grid::Day;
 use fs_components_calendar_grid::form_view::View;
-use fs_components_core::clock::FixedClock;
 use fs_components_core::form_read::{FormInput, FormRow};
 use fs_components_core::form_view::PlaceInfo;
 use fs_components_core::form_view::prelude::*;
@@ -23,6 +22,7 @@ use fs_components_core::states::Load;
 use fs_components_replay::{HeadlessDriver, parse, perform};
 use fs_components_styles::StyleId;
 use fs_components_words::Locale;
+use fs_kernel_types::{FixedClock, Utc};
 
 const W: f32 = 1000.0;
 const H: f32 = 800.0;
@@ -130,7 +130,7 @@ fn block(view: &str, bound: bool) -> Option<(Arc<Port>, Headless)> {
         port.clone(),
         Arc::new(input),
     )
-    .with_clock(Arc::new(FixedClock::new(NOW)));
+    .with_clock(Arc::new(FixedClock::at(Utc::from_millis(NOW * 1000))));
     let mounted = View.mount_on(&input(), ctx, Day::new(2026, 12, 8).unwrap());
     fs_components_widgets::live::set_min_gap_ms(0);
     let mut ui = Headless::new(W as u32, H as u32).ok()?;

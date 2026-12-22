@@ -9,13 +9,14 @@ use fs_components_form::capability::{
     Orders, Pages, Paging, Pick, Picks, Report, Selection, ShowsMany, TimeWindow, Viewing,
     Viewport, Zoom,
 };
-use fs_components_form::clock::FixedClock;
 use fs_components_form::component::Mounted;
 use fs_components_form::form_write::{FormWrite, NoWrite};
 use fs_components_form::place_info::PlaceInfo;
 use fs_components_form::state::{HasState, States};
+use fs_components_form::today::noon_of;
 use fs_components_form::view2d::{Extent, Limits, View2d};
 use fs_kernel_types::BasicType;
+use fs_kernel_types::FixedClock;
 use fs_kernel_types::contract_name::CheckedName;
 use fs_kernel_types::value_kind::{BasicKind, ValueKind, Written};
 
@@ -42,7 +43,7 @@ pub fn all(sink: Arc<dyn FormWrite>, scope: Arc<Counted>, watch: Arc<Counted>) -
         order: Order::new(Arc::clone(&sink)),
         edges: Edges::new(),
         window: TimeWindow::new(
-            Arc::new(FixedClock::at_day(0)),
+            Arc::new(FixedClock::at(noon_of(0))),
             vec![Zoom::parse("week").expect("word")],
             watch,
         ),

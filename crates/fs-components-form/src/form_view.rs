@@ -9,8 +9,8 @@ use std::sync::Arc;
 use fs_components_mf2::NeutralDateNames;
 use fs_components_styles::{Style, StyleId};
 use fs_components_words::{DateNames, Locale};
+use fs_kernel_types::{Clock, SystemClock};
 
-use crate::clock::{Clock, SystemClock};
 use crate::contents::{Contents, NoContents};
 use crate::drive::{Drive, InlineDrive};
 use crate::form_read::FormInput;
@@ -223,7 +223,7 @@ impl DrawCtx {
     /// The day of today (UTC) as days since 1970-01-01, from [`DrawCtx::clock`].
     #[must_use]
     pub fn today_days(&self) -> i64 {
-        self.clock.today_days()
+        crate::today::days_of(self.clock.now())
     }
 }
 
