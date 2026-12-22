@@ -1,9 +1,13 @@
 //! The button row from the offers: absent words never drawn, locked words drawn with the reason, a press starts the workflow
 //! the offer names (never a command), a locked press does nothing.
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
+use std::future::Future;
+use std::task::{Context, Poll, Waker};
 
-use fs_components_actions::{ActionBar, ActionStarter, ActionWords, ButtonState, Outcome, Start};
+use fs_components_actions::{
+    ActionBar, ActionStarter, ActionWords, ButtonState, Outcome, Start, StartReply,
+};
 use fs_components_words::Readable;
 use fs_kernel_interfaces::module::RecordId;
 use fs_kernel_interfaces::object::{FakeOffers, Locked, Offer, OffersScope, Resolved};
@@ -41,15 +45,33 @@ fn source() -> FakeOffers {
     ])
 }
 
-#[derive(Default)]
 struct Spy {
     started: RefCell<Vec<Start>>,
+    said: Outcome,
+}
+
+impl Default for Spy {
+    fn default() -> Self {
+        Self::saying(Outcome::Done(
+            ObjectName::parse("common.done").expect("sample name"),
+        ))
+    }
+}
+
+impl Spy {
+    fn saying(said: Outcome) -> Self {
+        Self {
+            started: RefCell::new(Vec::new()),
+            said,
+        }
+    }
 }
 
 impl ActionStarter for Spy {
-    fn start(&self, start: &Start) -> Outcome {
+    fn start<'a>(&'a self, start: &'a Start) -> StartReply<'a> {
         self.started.borrow_mut().push(start.clone());
-        Outcome::Done(ObjectName::parse("common.done").expect("sample name"))
+        let said = self.said.clone();
+        Box::pin(async move { said })
     }
 }
 
@@ -106,7 +128,7 @@ fn a_locked_word_is_drawn_with_its_reason_and_an_absent_word_is_not() {
 fn a_press_starts_the_workflow_of_the_offer_on_the_scope() {
     let bar = bar(&source());
     let spy = Spy::default();
-    let outcome = bar.press(&word("update"), &spy);
+    let outcome = pollster::block_on(bar.press(&word("update"), &spy));
     assert_eq!(
         outcome,
         Some(Outcome::Done(
@@ -123,8 +145,8 @@ fn a_press_starts_the_workflow_of_the_offer_on_the_scope() {
 fn a_locked_or_missing_word_does_nothing() {
     let bar = bar(&source());
     let spy = Spy::default();
-    assert_eq!(bar.press(&word("delete"), &spy), None);
-    assert_eq!(bar.press(&word("archive"), &spy), None);
+    assert_eq!(pollster::block_on(bar.press(&word("delete"), &spy)), None);
+    assert_eq!(pollster::block_on(bar.press(&word("archive"), &spy)), None);
     assert!(spy.started.borrow().is_empty());
 }
 
@@ -134,7 +156,10 @@ fn a_record_with_no_offers_draws_nothing() {
         .hiding(RecordId::parse("r1").expect("sample record"));
     let bar = bar(&none);
     assert!(bar.buttons().is_empty());
-    assert_eq!(bar.press(&word("create"), &Spy::default()), None);
+    assert_eq!(
+        pollster::block_on(bar.press(&word("create"), &Spy::default())),
+        None
+    );
 }
 
 #[test]
@@ -142,7 +167,7 @@ fn the_variant_is_the_workflow_the_offer_carries() {
     let confirmed = FakeOffers::answering(vec![offer("delete", "object.delete.approved")]);
     let bar = bar(&confirmed);
     let spy = Spy::default();
-    bar.press(&word("delete"), &spy);
+    pollster::block_on(bar.press(&word("delete"), &spy));
     assert_eq!(
         spy.started.borrow()[0].workflow().as_str(),
         "object.delete.approved"
@@ -180,4 +205,85 @@ fn a_words_file_with_a_word_twice_or_a_bad_icon_is_refused() {
     assert!(ActionWords::read(twice).is_err());
     let bad = "[[word]]\nword=\"create\"\nlabel=\"common.new\"\nicon=\"Doc New\"\n";
     assert!(ActionWords::read(bad).is_err());
+}
+
+/// A start that stays open until the gate is opened.
+struct Gated {
+    open: Cell<bool>,
+    starts: Cell<usize>,
+}
+
+impl ActionStarter for Gated {
+    fn start<'a>(&'a self, _: &'a Start) -> StartReply<'a> {
+        self.starts.set(self.starts.get() + 1);
+        Box::pin(std::future::poll_fn(|_| {
+            if self.open.get() {
+                Poll::Ready(Outcome::Done(
+                    ObjectName::parse("common.done").expect("name"),
+                ))
+            } else {
+                Poll::Pending
+            }
+        }))
+    }
+}
+
+#[test]
+fn a_second_press_while_a_run_is_pending_starts_nothing() {
+    let bar = bar(&source());
+    let gated = Gated {
+        open: Cell::new(false),
+        starts: Cell::new(0),
+    };
+    let mut cx = Context::from_waker(Waker::noop());
+    let create = word("create");
+    let mut first = std::pin::pin!(bar.press(&create, &gated));
+    assert!(first.as_mut().poll(&mut cx).is_pending());
+    assert!(bar.is_pending());
+    assert_eq!(pollster::block_on(bar.press(&word("update"), &gated)), None);
+    assert_eq!(gated.starts.get(), 1);
+    gated.open.set(true);
+    assert!(matches!(
+        first.as_mut().poll(&mut cx),
+        Poll::Ready(Some(Outcome::Done(_)))
+    ));
+    assert!(!bar.is_pending());
+    // Free again: the next press starts.
+    assert!(pollster::block_on(bar.press(&word("update"), &gated)).is_some());
+    assert_eq!(gated.starts.get(), 2);
+}
+
+#[test]
+fn a_dropped_run_frees_the_bar() {
+    let bar = bar(&source());
+    let gated = Gated {
+        open: Cell::new(false),
+        starts: Cell::new(0),
+    };
+    let mut cx = Context::from_waker(Waker::noop());
+    let create = word("create");
+    {
+        let mut first = std::pin::pin!(bar.press(&create, &gated));
+        assert!(first.as_mut().poll(&mut cx).is_pending());
+        assert!(bar.is_pending());
+    }
+    assert!(!bar.is_pending());
+}
+
+#[test]
+fn a_refusal_shows_the_reason_of_the_door_and_waiting_is_a_pause_for_a_person() {
+    let bar = bar(&source());
+    let reason = ObjectName::parse("rule.delete.not-allowed").expect("name");
+    let refused = Spy::saying(Outcome::Refused(reason.clone()));
+    assert_eq!(
+        pollster::block_on(bar.press(&word("update"), &refused)),
+        Some(Outcome::Refused(reason))
+    );
+    assert!(!bar.is_pending(), "a refusal ends the run");
+    let paused = Spy::saying(Outcome::Waiting);
+    assert_eq!(
+        pollster::block_on(bar.press(&word("update"), &paused)),
+        Some(Outcome::Waiting)
+    );
+    assert!(!bar.is_pending(), "a pause for a person is not a busy run");
 }

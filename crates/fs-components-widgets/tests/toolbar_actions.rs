@@ -8,7 +8,7 @@
 
 use std::sync::{Arc, Mutex, PoisonError};
 
-use fs_components_actions::{ActionBar, ActionStarter, ActionWords, Outcome, Start};
+use fs_components_actions::{ActionBar, ActionStarter, ActionWords, Outcome, Start, StartReply};
 use fs_components_widgets::Key;
 use fs_components_widgets::toolbar::actions::{ActionRow, items};
 use fs_components_words::common_texts;
@@ -58,19 +58,19 @@ struct Spy {
 }
 
 impl ActionStarter for Spy {
-    fn start(&self, start: &Start) -> Outcome {
+    fn start<'a>(&'a self, start: &'a Start) -> StartReply<'a> {
         self.started
             .lock()
             .unwrap_or_else(PoisonError::into_inner)
             .push(start.workflow().to_string());
-        Outcome::Waiting
+        Box::pin(async { Outcome::Waiting })
     }
 }
 
 struct Shared(Arc<Spy>);
 
 impl ActionStarter for Shared {
-    fn start(&self, start: &Start) -> Outcome {
+    fn start<'a>(&'a self, start: &'a Start) -> StartReply<'a> {
         self.0.start(start)
     }
 }
@@ -107,6 +107,7 @@ fn a_locked_word_stays_and_says_why_and_a_press_does_nothing() {
         bar(),
         &around("en"),
         Arc::new(Shared(Arc::clone(&spy))),
+        pollster::block_on,
         move |w, o| {
             log.lock().unwrap().push((w.to_string(), o));
         },
@@ -127,6 +128,7 @@ fn enter_starts_the_workflow_of_the_offer_and_the_outcome_is_shown() {
         bar(),
         &around("en"),
         Arc::new(Shared(Arc::clone(&spy))),
+        pollster::block_on,
         move |w, o| {
             log.lock().unwrap().push((w.to_string(), o));
         },

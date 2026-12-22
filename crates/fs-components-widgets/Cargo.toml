@@ -38,6 +38,7 @@ image = { version = "0.25", default-features = false, features = ["png", "jpeg",
 # RFC 8984 `color` (a CSS colour value) of `bars-in-time@1.1.0`: read by the crate, not by a parser of our own
 
 [dev-dependencies]
+pollster = "0.4"
 fs-kernel-interfaces = { version = "0.7.17", registry = "freesynergy" }
 fs-components-render = { path = "../fs-components-render", version = "0.13.0" }
 blinc_app.workspace = true
