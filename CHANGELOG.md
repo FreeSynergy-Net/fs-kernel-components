@@ -2,6 +2,10 @@
 
 Version = tag.
 
+## Unreleased
+
+- **Changed: requirement lines move to the interfaces 0.8 / fs-types 0.2 family** (`fs-settings`, and the workspace lines it reads: fs-types 0.2.1, fs-kernel-registry 0.8.0, fs-kernel-decision 0.8.0, fs-conformance 0.2.1; `fs-interfaces` is now the package `fs-kernel-interfaces` 0.8.0, renamed in the dependency line only; the pin must go to 0.8.1 when it lands). No source change; the test `a4_conformance_not_in_normal_graph` no longer names `async-trait` (interfaces 0.8 brings it). Written with AI help, Claude Sonnet 5.5.
+
 ## 0.13.0
 
 - Working version, only lightly tested, may change. Written with AI help (Claude Sonnet 5.5).

@@ -103,7 +103,8 @@ fn a4_conformance_not_in_normal_graph() {
         "{tree}"
     );
     assert!(
-        !tree.contains("fs-conformance") && !tree.contains("async-trait"),
+        // interfaces 0.8 brings `async-trait` itself (normal dependency), so only the frame is checked
+        !tree.contains("fs-conformance"),
         "{tree}"
     );
     let manifest =
