@@ -9,7 +9,7 @@ use blinc_layout::prelude::text;
 use fs_components_core::actor_mark::beside;
 
 use super::reading::{Reading, Shown};
-use super::words::{EMPTY, LICENCE, UNAVAILABLE, UNREADABLE, Words};
+use super::words::{EMPTY, LICENCE, MISSING, REFUSED, TOO_LARGE, UNAVAILABLE, UNREADABLE, Words};
 
 /// The element of the block for `reading`.
 pub fn build(reading: &Reading, words: &Words<'_>, width: f32, height: f32) -> Div {
@@ -61,7 +61,10 @@ fn stage(reading: &Reading, words: &Words<'_>) -> Div {
     match &reading.shown {
         Shown::Picture(source) => stage.child(img(source.clone()).w_full().h_full().contain()),
         Shown::Nothing | Shown::Busy => stage.child(note(EMPTY)),
-        Shown::Missing => stage.child(note(UNAVAILABLE)),
+        Shown::Missing => stage.child(note(MISSING)),
+        Shown::Refused => stage.child(note(REFUSED)),
+        Shown::TooLarge => stage.child(note(TOO_LARGE)),
+        Shown::Unavailable => stage.child(note(UNAVAILABLE)),
         Shown::Unreadable => stage.child(note(UNREADABLE)),
     }
 }

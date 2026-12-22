@@ -1,5 +1,8 @@
 # Die Wörter des Bausteins picture-view, deutsch. Zwilling von en.mf2.
 picture-view-empty = Noch kein Bild hier.
-picture-view-unavailable = Das Bild ist nicht verfügbar.
+picture-view-unavailable = Das Bild lässt sich hier nicht laden.
 picture-view-unreadable = Dieser Inhalt lässt sich nicht als Bild zeigen.
 picture-view-licence = Lizenz
+picture-view-missing = Zu diesem Eintrag gibt es kein Bild.
+picture-view-refused = Dieses Bild wird hier nicht gezeigt.
+picture-view-too-large = Das Bild ist zu groß, um es zu zeigen.

@@ -7,9 +7,11 @@
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
 use fs_components_core::actor_mark::Mark;
+use fs_components_core::contents::ContentOutcome;
 use fs_components_core::form_read::{FormInput, FormRow};
 use fs_components_core::form_view::DrawCtx;
 use fs_components_core::states::Load;
+use fs_types::{BasicValue, Reference};
 
 /// The channel that holds the content reference of the picture.
 pub const MEDIA: &str = "media";
@@ -29,8 +31,14 @@ pub enum Shown {
     Busy,
     /// No picture is bound: the empty-state word, no placeholder.
     Nothing,
-    /// A reference is bound but the host has no bytes for it.
+    /// A reference is bound but the host knows no content for it.
     Missing,
+    /// The host does not hand the content out (it says no reason, and neither does the block).
+    Refused,
+    /// The content is too big (the host says so, or the bytes or the pixels pass the limits of the block).
+    TooLarge,
+    /// The host has no content accessor, or the channel `media` holds no reference.
+    Unavailable,
     /// The bytes are no picture (or no media type of a picture).
     Unreadable,
     /// The picture, as a data address the toolkit's image takes.
@@ -96,8 +104,16 @@ impl Reading {
                 Shown::Nothing
             };
         };
-        let Some(bytes) = ctx.contents.content(reference) else {
-            return Shown::Missing;
+        let Ok(reference) = Reference::parse(reference) else {
+            return Shown::Unavailable;
+        };
+        let bytes = match ctx.contents.content(&reference) {
+            ContentOutcome::Bytes(bytes) => bytes,
+            ContentOutcome::Missing => return Shown::Missing,
+            ContentOutcome::Refused => return Shown::Refused,
+            ContentOutcome::TooLarge => return Shown::TooLarge,
+            // `NotAvailable` and every case a later version adds: the content cannot be had.
+            _ => return Shown::Unavailable,
         };
         let kind = row.get(MEDIA_TYPE).unwrap_or_default();
         if !kind.starts_with("image/") || !is_picture(&bytes) {

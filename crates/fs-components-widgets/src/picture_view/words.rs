@@ -11,7 +11,13 @@ pub const TEXTS: &[Source] = language_files!("texts/en.mf2", "texts/de.mf2");
 
 /// The id of the sentence for no picture bound.
 pub const EMPTY: &str = "picture-view-empty";
-/// The id of the sentence for a reference the host cannot resolve.
+/// The id of the sentence for a reference the host knows no content for.
+pub const MISSING: &str = "picture-view-missing";
+/// The id of the sentence for content the host does not hand out (no reason is given).
+pub const REFUSED: &str = "picture-view-refused";
+/// The id of the sentence for content that is too big.
+pub const TOO_LARGE: &str = "picture-view-too-large";
+/// The id of the sentence for a host that has no content at all.
 pub const UNAVAILABLE: &str = "picture-view-unavailable";
 /// The id of the sentence for content that is no picture.
 pub const UNREADABLE: &str = "picture-view-unreadable";
@@ -19,7 +25,7 @@ pub const UNREADABLE: &str = "picture-view-unreadable";
 pub const LICENCE: &str = "picture-view-licence";
 
 /// Every id the block asks for (a test holds them equal to the catalog).
-pub const KEYS: &[&str] = &[EMPTY, UNAVAILABLE, UNREADABLE, LICENCE];
+pub const KEYS: &[&str] = &[EMPTY, MISSING, REFUSED, TOO_LARGE, UNAVAILABLE, UNREADABLE, LICENCE];
 
 /// Whether the shipped catalogs pair up (the same ids in both languages).
 pub fn pairs_missing() -> Vec<String> {

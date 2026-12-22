@@ -6,7 +6,7 @@ use std::sync::{Arc, Mutex};
 use blinc_layout::prelude::RenderTree;
 use blinc_layout::renderer::ElementType;
 use blinc_layout::tree::LayoutNodeId;
-use fs_components_core::contents::Contents;
+use fs_components_core::contents::{ContentOutcome, Contents};
 use fs_components_core::form_read::{FormInput, FormRow};
 use fs_components_core::form_view::{BlincFormView, DrawCtx, PlaceInfo};
 use fs_components_core::form_write::NoWrite;
@@ -14,18 +14,29 @@ use fs_components_core::states::Load;
 use fs_components_styles::StyleId;
 use fs_components_widgets::picture_view::form_view::View;
 use fs_components_words::Locale;
+use fs_types::Reference;
 
-/// A host whose accessor knows one reference and records every question.
-#[derive(Debug, Default)]
+/// The reference the fake host knows.
+pub const KNOWN: &str = "urn:x:ref-1";
+
+/// A host whose accessor knows one reference (answering `answer`, bytes by default) and records every question.
+#[derive(Debug)]
 pub struct Host {
     pub bytes: Vec<u8>,
+    pub answer: Option<ContentOutcome>,
     pub asked: Mutex<Vec<String>>,
 }
 
 impl Contents for Host {
-    fn content(&self, reference: &str) -> Option<Vec<u8>> {
-        self.asked.lock().unwrap().push(reference.to_owned());
-        (reference == "ref-1").then(|| self.bytes.clone())
+    fn content(&self, reference: &Reference) -> ContentOutcome {
+        use fs_types::BasicValue as _;
+        self.asked.lock().unwrap().push(reference.canonical());
+        if reference.canonical() != KNOWN {
+            return ContentOutcome::Missing;
+        }
+        self.answer
+            .clone()
+            .unwrap_or_else(|| ContentOutcome::Bytes(self.bytes.clone()))
     }
 }
 
@@ -64,6 +75,16 @@ pub fn ctx(host: &Arc<Host>, locale: Locale) -> DrawCtx {
 pub fn host(bytes: Vec<u8>) -> Arc<Host> {
     Arc::new(Host {
         bytes,
+        answer: None,
+        asked: Mutex::default(),
+    })
+}
+
+/// A host that answers `answer` for the known reference.
+pub fn host_saying(answer: ContentOutcome) -> Arc<Host> {
+    Arc::new(Host {
+        bytes: Vec::new(),
+        answer: Some(answer),
         asked: Mutex::default(),
     })
 }

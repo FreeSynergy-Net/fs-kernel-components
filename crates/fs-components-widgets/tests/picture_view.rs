@@ -21,7 +21,7 @@ use common::serial;
 use fs_components_core::states::Load;
 use fs_components_widgets::picture_view::{KEYS, Reading, Shown, TEXTS, pairs_missing};
 use fs_components_words::Locale;
-use picture_support::{ctx, drawn, host, images, input, marks, png, texts};
+use picture_support::{KNOWN, ctx, drawn, host, images, input, marks, png, texts};
 
 #[test]
 fn bytes_present_draw_the_picture_and_the_title() {
@@ -30,7 +30,7 @@ fn bytes_present_draw_the_picture_and_the_title() {
     let tree = drawn(
         input(&[
             ("label", "Sunset"),
-            ("media", "ref-1"),
+            ("media", KNOWN),
             ("media-type", "image/png"),
         ]),
         &h,
@@ -61,14 +61,14 @@ fn a_reference_the_host_cannot_resolve_says_so() {
     let tree = drawn(
         input(&[
             ("label", "Sunset"),
-            ("media", "other"),
+            ("media", "urn:x:other"),
             ("media-type", "image/png"),
         ]),
         &h,
         Locale::english(),
     );
     assert_eq!(images(&tree), 0);
-    assert!(texts(&tree).contains(&"The picture is not available.".to_owned()));
+    assert!(texts(&tree).contains(&"There is no picture for this entry.".to_owned()));
 }
 
 #[test]
@@ -82,7 +82,7 @@ fn content_that_is_no_picture_is_not_drawn() {
     for (bytes, kind) in cases {
         let h = host(bytes);
         let tree = drawn(
-            input(&[("label", "x"), ("media", "ref-1"), ("media-type", kind)]),
+            input(&[("label", "x"), ("media", KNOWN), ("media-type", kind)]),
             &h,
             Locale::english(),
         );
@@ -100,15 +100,15 @@ fn the_host_is_asked_only_for_the_reference() {
     let h = host(png());
     let _ = drawn(
         input(&[
-            ("label", "ref-other"),
-            ("description", "ref-other"),
-            ("media", "ref-1"),
+            ("label", "urn:x:ref-other"),
+            ("description", "urn:x:ref-other"),
+            ("media", KNOWN),
             ("media-type", "image/png"),
         ]),
         &h,
         Locale::english(),
     );
-    assert_eq!(*h.asked.lock().unwrap(), ["ref-1"]);
+    assert_eq!(*h.asked.lock().unwrap(), [KNOWN]);
 }
 
 #[test]
@@ -117,7 +117,7 @@ fn caption_and_licence_are_text_beside_the_picture() {
     let h = host(png());
     let base = [
         ("label", "Sunset"),
-        ("media", "ref-1"),
+        ("media", KNOWN),
         ("media-type", "image/png"),
     ];
     let plain = drawn(input(&base), &h, Locale::english());
@@ -154,7 +154,7 @@ fn the_mark_stands_beside_the_title_with_or_without_a_picture() {
     let with_picture = [
         ("label", "Made"),
         ("mark", "core.ai"),
-        ("media", "ref-1"),
+        ("media", KNOWN),
         ("media-type", "image/png"),
     ];
     assert_eq!(

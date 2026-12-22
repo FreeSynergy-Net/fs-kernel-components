@@ -1,5 +1,8 @@
 # The words of the block picture-view, English (ADR 0057: MessageFormat 2). Every id needs a German twin in de.mf2.
 picture-view-empty = No picture here yet.
-picture-view-unavailable = The picture is not available.
+picture-view-unavailable = The picture cannot be loaded here.
 picture-view-unreadable = This content cannot be shown as a picture.
 picture-view-licence = Licence
+picture-view-missing = There is no picture for this entry.
+picture-view-refused = This picture is not shown here.
+picture-view-too-large = The picture is too large to show.
