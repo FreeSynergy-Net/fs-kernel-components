@@ -369,21 +369,13 @@ spacing 1, size 1
 | crates/fs-components-widgets/src/select/option_lines.rs:55 | spacing | `1.0` | `gap` | none | `space.xs (nearest)` |
 | crates/fs-components-widgets/src/select/option_lines.rs:57 | size | `14.0` | `size` | none | `size.widgets-option-lines.size` |
 
-### (no block) workbenches/draw
-
-spacing 1
-
-| Where | Kind | Value | Property | Block found by | Token proposal |
-|---|---|---|---|---|---|
-| crates/fs-components-workbenches/src/code_editor/draw.rs:51 | spacing | `8.0` | `gap` | none | `space.s` |
-
 ### (no block) workbenches/wiring
 
 spacing 1
 
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
-| crates/fs-components-workbenches/src/code_editor/wiring.rs:67 | spacing | `150` | `gap` | none | `space.xl (nearest)` |
+| crates/fs-components-workbenches/src/code_editor/wiring.rs:75 | spacing | `150` | `gap` | none | `space.xl (nearest)` |
 
 ### accordion
 
@@ -710,6 +702,14 @@ border 2, size 4, opacity 1
 | crates/fs-components-overlays/src/dialogs/styles.rs:33 | size | `8px` | `height` | line | `size.choice-dialog.height` |
 | crates/fs-components-overlays/src/dialogs/styles.rs:33 | size | `8px` | `width` | line | `size.choice-dialog.width` |
 | crates/fs-components-overlays/src/dialogs/styles.rs:30 | opacity | `0.5` | `opacity` | line | `opacity.disabled` |
+
+### code-editor
+
+spacing 1
+
+| Where | Kind | Value | Property | Block found by | Token proposal |
+|---|---|---|---|---|---|
+| crates/fs-components-workbenches/src/code_editor/draw.rs:59 | spacing | `8.0` | `gap` | file | `space.s` |
 
 ### column-table
 

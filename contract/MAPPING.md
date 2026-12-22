@@ -522,6 +522,7 @@ Test-only names (outside the contract): 58. Exceptions: 30.
 | `column-menu` | `choice-dialog.root` | general | provisional |
 | `fs-ch` | `choice-dialog.root` | general | mapped |
 | `fs-dlg-choice` | `choice-dialog.root` | general | mapped |
+| `fs-code-editor-title` | `code-editor.bar` | general | mapped |
 | `fs-ask-body` | `command-dialog.body` | general | mapped |
 | `fs-ask-general` | `command-dialog.body` | general | mapped |
 | `fs-ask-scroll` | `command-dialog.body` | general | mapped |

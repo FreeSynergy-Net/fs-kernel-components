@@ -2,6 +2,7 @@
 # Tables by status: mapped (the place exists, only the name changes), provisional (the place is provisional), remove (no contract name).
 
 [map.mapped]
+"fs-code-editor-title" = "code-editor.bar"
 "calendar-colour-notice" = "partial-notice.root"
 "calendar-partial" = "partial-notice.root"
 "cal-agenda" = "calendar-grid.agenda"
