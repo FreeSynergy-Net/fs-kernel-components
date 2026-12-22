@@ -14,6 +14,7 @@ use super::Table;
 use crate::list::ListBinding;
 use crate::live::Live;
 use crate::marked::Marked;
+use crate::measure_watch::MeasureWatch;
 
 /// The widget this view is (`widget` of the block `table`).
 pub const WIDGET: &str = "Table";
@@ -29,6 +30,7 @@ impl BlincFormView for View {
             held: Arc::new(Mutex::new(input)),
             ctx,
             live: Live::new(),
+            watch: MeasureWatch::default(),
         })
     }
 }
@@ -37,29 +39,31 @@ struct MountedTable {
     held: Arc<Mutex<FormInput>>,
     ctx: DrawCtx,
     live: Live,
+    watch: MeasureWatch,
 }
 
 impl BlincMounted for MountedTable {
     fn build(&self, width: f32, _height: f32) -> Div {
         let (held, ctx, live) = (Arc::clone(&self.held), self.ctx.clone(), self.live);
-        // the region is named by the width: a region keeps what it drew until its name or its state changes, and a resize changes
-        // neither, so the columns would stay on the measure of the first width
-        self.live
-            .view(&format!("table-{:x}", width.to_bits()), move || {
-                let input = held.lock().unwrap_or_else(PoisonError::into_inner).clone();
-                let legacy = ListBinding::legacy_rows(&input, &ctx);
-                let (cols, rows) = (legacy.columns, legacy.rows);
-                let room = width;
-                let marks = Marked::of(&input, &ctx);
-                let (keys, cells): (Vec<String>, Vec<Vec<String>>) = rows.into_iter().unzip();
-                let marks = keys.iter().map(|k| marks.mark(k).cloned()).collect();
-                let table = Table::new(cols, cells)
-                    .marked(marks)
-                    .id("rows")
-                    .rows_of(keys, Arc::new(ChoosingRows::in_window(&ctx)), live)
-                    .fitted_to(room);
-                div().w(width).overflow_clip().child(table.build())
-            })
+        // a region keeps what it drew until its state changes and a resize changes none: a new width tells it to draw again
+        if self.watch.changed(&format!("{:x}", width.to_bits())) {
+            self.live.refresh_now();
+        }
+        self.live.view("table", move || {
+            let input = held.lock().unwrap_or_else(PoisonError::into_inner).clone();
+            let legacy = ListBinding::legacy_rows(&input, &ctx);
+            let (cols, rows) = (legacy.columns, legacy.rows);
+            let room = width;
+            let marks = Marked::of(&input, &ctx);
+            let (keys, cells): (Vec<String>, Vec<Vec<String>>) = rows.into_iter().unzip();
+            let marks = keys.iter().map(|k| marks.mark(k).cloned()).collect();
+            let table = Table::new(cols, cells)
+                .marked(marks)
+                .id("rows")
+                .rows_of(keys, Arc::new(ChoosingRows::in_window(&ctx)), live)
+                .fitted_to(room);
+            div().w(width).overflow_clip().child(table.build())
+        })
     }
 }
 

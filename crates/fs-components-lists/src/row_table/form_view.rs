@@ -79,6 +79,7 @@ impl BlincFormView for View {
             ctx,
             live: Live::new(),
             state,
+            watch: crate::measure_watch::MeasureWatch::default(),
         })
     }
 }
@@ -114,6 +115,7 @@ struct MountedRowTable {
     ctx: DrawCtx,
     live: Live,
     state: Option<Arc<RowTableState>>,
+    watch: crate::measure_watch::MeasureWatch,
 }
 
 impl BlincMounted for MountedRowTable {
@@ -124,81 +126,82 @@ impl BlincMounted for MountedRowTable {
             self.live,
             self.state.clone(),
         );
-        // named by the width, as the region of `table` (a resize changes neither name nor state)
-        self.live
-            .view(&format!("row-table-{:x}", width.to_bits()), move || {
-                let input = held.lock().unwrap_or_else(PoisonError::into_inner).clone();
-                let legacy = ListBinding::legacy_rows(&input, &ctx);
-                let (marks, keys, rows) = {
-                    let marks = Marked::of(&input, &ctx);
-                    let (keys, rows): (Vec<String>, Vec<Vec<String>>) =
-                        legacy.rows.into_iter().unzip();
-                    let marks = keys.iter().map(|k| marks.mark(k).cloned()).collect();
-                    (marks, keys, rows)
-                };
-                let events = Arc::new(ChoosingRows::in_window(&ctx));
-                let Some(state) = state.clone() else {
-                    // no column key the layout can use: the plain table, rows in the source's order
-                    let table = Table::new(legacy.columns, rows)
-                        .marked(marks)
-                        .id("rows")
-                        .rows_of(keys, events, live);
-                    return div().class("fs-row-table").w(width).child(table.build());
-                };
-                if state.keeper().take_not_read().is_some() {
-                    ctx.overlays
-                        .toast(&words::say(&ctx, "row-table.layout-not-read"), false);
-                }
-                let layout = state.keeper().layout();
-                let chosen: Vec<(usize, ColumnKey)> = layout
-                    .shown()
-                    .into_iter()
-                    .filter_map(|k| {
-                        legacy
-                            .columns
-                            .iter()
-                            .position(|c| c.key == k.as_str())
-                            .map(|at| (at, k.clone()))
-                    })
-                    .collect();
-                let cols: Vec<Column> = chosen
-                    .iter()
-                    .map(|(at, _)| legacy.columns[*at].clone())
-                    .collect();
-                let cells: Vec<Vec<String>> = rows
-                    .iter()
-                    .map(|row| {
-                        chosen
-                            .iter()
-                            .map(|(at, _)| row.get(*at).cloned().unwrap_or_default())
-                            .collect()
-                    })
-                    .collect();
-                let widths: Vec<(ColumnKey, f32)> = chosen
-                    .iter()
-                    .map(|(_, k)| (k.clone(), f32::from(layout.drawn_width(k).pixels())))
-                    .collect();
-                let titles: Vec<(ColumnKey, String)> = legacy
-                    .columns
-                    .iter()
-                    .filter_map(|c| Some((ColumnKey::parse(&c.key).ok()?, c.label.clone())))
-                    .collect();
-                let parts = HeadParts {
-                    state,
-                    titles: Arc::new(titles),
-                    ctx: ctx.clone(),
-                    repaint: Arc::new(move || live.refresh_now()),
-                    id: "rows".to_owned(),
-                };
-                let pixels: Vec<f32> = widths.iter().map(|(_, w)| *w).collect();
-                let table = Table::new(cols, cells)
+        // as `table`: a new width tells the region to draw again
+        if self.watch.changed(&format!("{:x}", width.to_bits())) {
+            self.live.refresh_now();
+        }
+        self.live.view("row-table", move || {
+            let input = held.lock().unwrap_or_else(PoisonError::into_inner).clone();
+            let legacy = ListBinding::legacy_rows(&input, &ctx);
+            let (marks, keys, rows) = {
+                let marks = Marked::of(&input, &ctx);
+                let (keys, rows): (Vec<String>, Vec<Vec<String>>) = legacy.rows.into_iter().unzip();
+                let marks = keys.iter().map(|k| marks.mark(k).cloned()).collect();
+                (marks, keys, rows)
+            };
+            let events = Arc::new(ChoosingRows::in_window(&ctx));
+            let Some(state) = state.clone() else {
+                // no column key the layout can use: the plain table, rows in the source's order
+                let table = Table::new(legacy.columns, rows)
                     .marked(marks)
                     .id("rows")
-                    .rows_of(keys, events, live)
-                    .widths(pixels)
-                    .head_with(Arc::new(move || head_row(&parts, &widths)));
-                div().class("fs-row-table").w(width).child(table.build())
-            })
+                    .rows_of(keys, events, live);
+                return div().class("fs-row-table").w(width).child(table.build());
+            };
+            if state.keeper().take_not_read().is_some() {
+                ctx.overlays
+                    .toast(&words::say(&ctx, "row-table.layout-not-read"), false);
+            }
+            let layout = state.keeper().layout();
+            let chosen: Vec<(usize, ColumnKey)> = layout
+                .shown()
+                .into_iter()
+                .filter_map(|k| {
+                    legacy
+                        .columns
+                        .iter()
+                        .position(|c| c.key == k.as_str())
+                        .map(|at| (at, k.clone()))
+                })
+                .collect();
+            let cols: Vec<Column> = chosen
+                .iter()
+                .map(|(at, _)| legacy.columns[*at].clone())
+                .collect();
+            let cells: Vec<Vec<String>> = rows
+                .iter()
+                .map(|row| {
+                    chosen
+                        .iter()
+                        .map(|(at, _)| row.get(*at).cloned().unwrap_or_default())
+                        .collect()
+                })
+                .collect();
+            let widths: Vec<(ColumnKey, f32)> = chosen
+                .iter()
+                .map(|(_, k)| (k.clone(), f32::from(layout.drawn_width(k).pixels())))
+                .collect();
+            let titles: Vec<(ColumnKey, String)> = legacy
+                .columns
+                .iter()
+                .filter_map(|c| Some((ColumnKey::parse(&c.key).ok()?, c.label.clone())))
+                .collect();
+            let parts = HeadParts {
+                state,
+                titles: Arc::new(titles),
+                ctx: ctx.clone(),
+                repaint: Arc::new(move || live.refresh_now()),
+                id: "rows".to_owned(),
+            };
+            let pixels: Vec<f32> = widths.iter().map(|(_, w)| *w).collect();
+            let table = Table::new(cols, cells)
+                .marked(marks)
+                .id("rows")
+                .rows_of(keys, events, live)
+                .widths(pixels)
+                .head_with(Arc::new(move || head_row(&parts, &widths)));
+            div().class("fs-row-table").w(width).child(table.build())
+        })
     }
 }
 

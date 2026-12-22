@@ -27,6 +27,7 @@ pub mod listbox;
 pub(crate) mod marked;
 #[cfg(test)]
 mod marked_tests;
+pub(crate) mod measure_watch;
 pub mod row_table;
 pub(crate) mod rows_form;
 pub mod sortable_list;
