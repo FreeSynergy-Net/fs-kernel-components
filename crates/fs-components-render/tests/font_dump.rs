@@ -24,7 +24,7 @@ fn the_dump_is_off_by_default_and_has_one_shape() {
         String::from_utf8(after).unwrap(),
     );
     for line in frame_0.lines().chain(after.lines()) {
-        assert!(line.starts_with("fs-font-dump moment="), "{line}");
+        assert!(line.starts_with("FONT_DUMP moment="), "{line}");
         for key in [
             " text=",
             " weight=",
