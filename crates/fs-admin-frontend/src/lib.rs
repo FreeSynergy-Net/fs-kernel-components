@@ -12,7 +12,6 @@
 #![allow(clippy::must_use_candidate, clippy::module_name_repetitions)]
 
 pub mod backend;
-pub mod clock;
 pub mod commands;
 pub mod detail;
 pub mod form;
@@ -28,7 +27,6 @@ pub mod view;
 pub mod window;
 
 pub use backend::{Backend, BackendError, Outcome, Record, Values};
-pub use clock::{Clock, ManualClock, SystemClock};
 pub use commands::{CommandPlan, Placement, plan_commands};
 pub use detail::{Entry, entries};
 pub use form::FormModel;

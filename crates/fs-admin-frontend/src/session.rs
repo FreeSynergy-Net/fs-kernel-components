@@ -9,13 +9,13 @@ use std::sync::Arc;
 use fs_kernel_types::TypeDescription;
 
 use crate::backend::{Backend, BackendError, Outcome, Record, Values};
-use crate::clock::Clock;
 use crate::commands::{CommandPlan, Placement, plan_commands};
 use crate::detail::{Entry, entries};
 use crate::form::FormModel;
 use crate::list::ListModel;
 use crate::messages::{MessageKind, Messages};
 use crate::screen::Screen;
+use fs_kernel_types::Monotonic;
 
 /// The frontend of one data type.
 pub struct Session {
@@ -49,7 +49,7 @@ impl Session {
     pub fn new(
         description: TypeDescription,
         backend: Arc<dyn Backend>,
-        clock: Arc<dyn Clock>,
+        clock: Arc<dyn Monotonic>,
     ) -> Self {
         let mut s = Self {
             plans: plan_commands(&description),

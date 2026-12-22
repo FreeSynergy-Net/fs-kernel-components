@@ -216,13 +216,13 @@ fn success_goes_by_itself_error_stays_and_neither_follows_to_another_screen() {
     let ok = m.raise(MessageKind::Success, "done");
     let bad = m.raise(MessageKind::Error, "unavailable");
     assert_eq!(m.current().len(), 2);
-    clock.advance(3999);
+    clock.step(std::time::Duration::from_millis(3999));
     assert_eq!(m.current().len(), 2);
-    clock.advance(1);
+    clock.step(std::time::Duration::from_millis(1));
     let now = m.current();
     assert_eq!(now.len(), 1, "success expired");
     assert_eq!(now[0].id, bad);
-    clock.advance(1_000_000);
+    clock.step(std::time::Duration::from_millis(1_000_000));
     assert_eq!(m.current().len(), 1, "an error never expires");
     m.enter("detail:1");
     assert!(

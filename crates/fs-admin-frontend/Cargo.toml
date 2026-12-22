@@ -21,6 +21,8 @@ fs-components-app = { path = "../fs-components-app", version = "0.15.1" }
 fs-components-primitives = { path = "../fs-components-primitives", version = "0.15.1" }
 
 [dev-dependencies]
+# The steppable test clock (`StepMonotonic`).
+fs-kernel-types-conformance = { version = "0.2.5", registry = "freesynergy" }
 fs-components-render = { path = "../fs-components-render", version = "0.15.1" }
 blinc_app.workspace = true
 wgpu = "26"

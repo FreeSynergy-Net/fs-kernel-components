@@ -6,7 +6,7 @@
 
 use std::sync::{Arc, Mutex, PoisonError};
 
-use crate::clock::Clock;
+use fs_kernel_types::Monotonic;
 
 /// How long a success stays, in milliseconds.
 pub const SUCCESS_MS: u64 = 4000;
@@ -50,14 +50,14 @@ struct State {
 
 /// The messages of the window.
 pub struct Messages {
-    clock: Arc<dyn Clock>,
+    clock: Arc<dyn Monotonic>,
     state: Mutex<State>,
     listeners: Mutex<Vec<Listener>>,
 }
 
 impl Messages {
     /// No messages, on no screen yet.
-    pub fn new(clock: Arc<dyn Clock>) -> Self {
+    pub fn new(clock: Arc<dyn Monotonic>) -> Self {
         Self {
             clock,
             state: Mutex::new(State::default()),
@@ -121,7 +121,7 @@ impl Messages {
                 kind,
                 code: code.to_owned(),
                 scope,
-                born_ms: self.clock.now_ms(),
+                born_ms: now_ms(&*self.clock),
                 detail,
                 retry,
             });
@@ -161,7 +161,7 @@ impl Messages {
 
     /// What is to be shown now: old successes are dropped first.
     pub fn current(&self) -> Vec<Message> {
-        let now = self.clock.now_ms();
+        let now = now_ms(&*self.clock);
         let (out, expired) = {
             let mut s = self.state.lock().unwrap_or_else(PoisonError::into_inner);
             let before = s.items.len();
@@ -175,4 +175,9 @@ impl Messages {
         }
         out
     }
+}
+
+/// The milliseconds `clock` has run since it started (message lifetimes are counted in them).
+fn now_ms(clock: &dyn Monotonic) -> u64 {
+    u64::try_from(clock.elapsed().as_millis()).unwrap_or(u64::MAX)
 }

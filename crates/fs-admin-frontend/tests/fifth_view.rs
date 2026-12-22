@@ -10,11 +10,12 @@ mod ui;
 
 use std::sync::Arc;
 
+use fs_admin_frontend::Session;
 use fs_admin_frontend::view::AdminSurface;
-use fs_admin_frontend::{ManualClock, Session};
 use fs_components_app::Surface;
 use fs_components_fields::{KeysAsText, Look};
 use fs_components_styles::StyleId;
+use fs_kernel_types_conformance::StepMonotonic;
 use memory::{Memory, record};
 use ui::{layout, serial};
 
@@ -25,7 +26,7 @@ fn fifth_11_the_list_carries_a_mark_while_its_records_are_old_and_only_then() {
     let session = Session::new(
         mem.description.clone(),
         mem.clone(),
-        Arc::new(ManualClock::default()),
+        Arc::new(StepMonotonic::default()),
     );
     let s = AdminSurface::new(
         session,
@@ -57,7 +58,7 @@ fn sixth_a_command_that_is_not_supported_is_shown_locked_with_coming_soon_and_un
     let session = Session::new(
         mem.description.clone(),
         mem.clone(),
-        Arc::new(ManualClock::default()),
+        Arc::new(StepMonotonic::default()),
     );
     let s = AdminSurface::new(
         session,

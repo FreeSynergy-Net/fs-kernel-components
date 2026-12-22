@@ -12,7 +12,7 @@ use fs_admin_frontend::{MessageKind, Placement, Screen, Session};
 fn open() -> (
     Session,
     std::sync::Arc<Memory>,
-    std::sync::Arc<fs_admin_frontend::ManualClock>,
+    std::sync::Arc<fs_kernel_types_conformance::StepMonotonic>,
 ) {
     let mem = Memory::new(vec![
         record(
@@ -52,7 +52,7 @@ fn a_program_that_is_down_gives_an_error_that_stays_and_goes_when_it_is_back() {
         (m[0].kind, m[0].code.as_str()),
         (MessageKind::Error, "unavailable")
     );
-    c.advance(60_000);
+    c.step(std::time::Duration::from_millis(60_000));
     assert_eq!(
         s.messages().current().len(),
         1,

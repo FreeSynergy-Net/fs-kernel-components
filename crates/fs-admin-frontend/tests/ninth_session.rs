@@ -10,8 +10,9 @@ mod memory;
 use std::sync::Arc;
 use std::sync::atomic::Ordering;
 
-use fs_admin_frontend::{BackendError, ManualClock, Session};
+use fs_admin_frontend::{BackendError, Session};
 use fs_kernel_types::{BasicType, FieldDescription};
+use fs_kernel_types_conformance::StepMonotonic;
 use memory::{Memory, record};
 
 const WORDS: &str =
@@ -21,7 +22,7 @@ fn open(mem: &Arc<Memory>) -> Session {
     Session::new(
         mem.description.clone(),
         mem.clone(),
-        Arc::new(ManualClock::default()),
+        Arc::new(StepMonotonic::default()),
     )
 }
 

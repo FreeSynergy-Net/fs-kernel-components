@@ -9,8 +9,9 @@ mod contact;
 use std::sync::atomic::Ordering::SeqCst;
 use std::sync::{Arc, Mutex};
 
-use fs_admin_frontend::{Backend, BackendError, ManualClock, Outcome, Record, Values};
+use fs_admin_frontend::{Backend, BackendError, Outcome, Record, Values};
 use fs_kernel_types::{BasicRules, CommandKind, RecordIssue, TypeDescription};
+use fs_kernel_types_conformance::StepMonotonic;
 
 pub use contact::contact;
 
@@ -286,6 +287,6 @@ impl Backend for Memory {
     }
 }
 
-pub fn clock() -> Arc<ManualClock> {
-    Arc::new(ManualClock::default())
+pub fn clock() -> Arc<StepMonotonic> {
+    Arc::new(StepMonotonic::default())
 }

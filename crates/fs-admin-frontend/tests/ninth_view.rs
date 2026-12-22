@@ -14,10 +14,11 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 
 use fs_admin_frontend::view::{AboutInfo, AdminSurface};
 use fs_admin_frontend::window::{QUIT, TypeView, admin_window};
-use fs_admin_frontend::{BackendError, ManualClock, Session};
+use fs_admin_frontend::{BackendError, Session};
 use fs_components_app::Surface;
 use fs_components_fields::{KeysAsText, Look, Say};
 use fs_components_styles::StyleId;
+use fs_kernel_types_conformance::StepMonotonic;
 use memory::{Memory, record};
 use ui::{layout, serial};
 
@@ -25,7 +26,7 @@ fn surface(mem: &Arc<Memory>) -> AdminSurface {
     let session = Session::new(
         mem.description.clone(),
         mem.clone(),
-        Arc::new(ManualClock::default()),
+        Arc::new(StepMonotonic::default()),
     );
     AdminSurface::new(
         session,

@@ -11,12 +11,13 @@ mod ui;
 
 use std::sync::Arc;
 
+use fs_admin_frontend::Session;
 use fs_admin_frontend::view::AdminSurface;
-use fs_admin_frontend::{ManualClock, Session};
 use fs_components_app::Surface;
 use fs_components_fields::{KeysAsText, Look};
 use fs_components_styles::StyleId;
 use fs_kernel_types::{CommandDescription, CommandKind};
+use fs_kernel_types_conformance::StepMonotonic;
 use memory::{Memory, record};
 use ui::{draw_tree, layout, serial};
 
@@ -42,7 +43,7 @@ fn busy() -> (AdminSurface, Vec<String>) {
         ));
         names.push(n);
     }
-    let session = Session::new(d, mem, Arc::new(ManualClock::default()));
+    let session = Session::new(d, mem, Arc::new(StepMonotonic::default()));
     let s = AdminSurface::new(
         session,
         Look::new(StyleId::Admin, false),
