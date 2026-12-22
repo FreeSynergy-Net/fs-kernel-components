@@ -9,11 +9,11 @@
 //! would get less than `flex_least`, the last columns (never the first `keep_first`) are dropped, a table without them still has
 //! their values in the record. A word is cut only where no column can give width; a cut word ends in an ellipsis.
 
-use blinc_theme::{SpacingToken, SpacingTokens, ThemeState};
+use blinc_theme::{SpacingToken, SpacingTokens, ThemeState, TypographyTokens};
 
 use crate::fit_priority::{by_priority, wrapped};
 use crate::fit_rules::FitRules;
-use crate::list_view::{FONT_SIZE, fit_weighted, width_of};
+use crate::list_view::{fit_weighted, width_of};
 
 /// The edge of the cursor of a grid cell (both sides, as its style sheet says it) and a little air.
 const EDGE_AND_AIR: f32 = 6.0;
@@ -86,6 +86,16 @@ impl Columns {
         self.widths.get(c).is_some_and(|w| *w <= 0.0)
     }
 
+    /// The widths as a name for the live region that draws them: the region is drawn again whenever the measure changed (a region
+    /// keeps what it drew until its name or its state changes, so a width that changed without a state would leave the old measure).
+    pub(crate) fn measure_key(&self) -> String {
+        self.widths
+            .iter()
+            .map(|w| format!("{:x}", w.to_bits()))
+            .collect::<Vec<_>>()
+            .join("-")
+    }
+
     /// The width of column `c`.
     pub(crate) fn width(&self, c: usize) -> f32 {
         self.widths.get(c).copied().unwrap_or_default()
@@ -104,7 +114,7 @@ impl Columns {
                     .map(|piece| {
                         let word = piece.trim_end_matches(breaks);
                         let cut =
-                            fit_weighted(word, room - self.edges + ROUNDING, FONT_SIZE, WEIGHT);
+                            fit_weighted(word, room - self.edges + ROUNDING, text_size(), WEIGHT);
                         cut + &piece[word.len()..]
                     })
                     .collect::<String>()
@@ -112,6 +122,15 @@ impl Columns {
             .collect::<Vec<_>>()
             .join("\n")
     }
+}
+
+/// The size the text of a cell is drawn at: `--text-sm` of the theme that is on (the style sheets of `table` and `grid` say so), the
+/// default token when no theme is on. Measured at this size, a theme with another size moves no cut.
+fn text_size() -> f32 {
+    ThemeState::try_get().map_or_else(
+        || TypographyTokens::default().text_sm,
+        |t| t.typography().text_sm,
+    )
 }
 
 /// What a cell takes beside its words: its padding left and right (`--space-3` in the style sheets of `table` and `grid`, from the
@@ -166,7 +185,7 @@ fn longest_word(line: &str) -> f32 {
 }
 
 pub(crate) fn wide(text: &str) -> f32 {
-    width_of(text, FONT_SIZE, WEIGHT)
+    width_of(text, text_size(), WEIGHT)
 }
 
 /// `room` shared among columns with these floors, needs and wishes (one of each per column; floor <= need <= wish).

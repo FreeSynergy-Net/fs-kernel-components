@@ -182,7 +182,11 @@ impl Table {
 
     /// The table, to place in a layout.
     pub fn build(&self) -> impl Element + use<> {
-        let mut root = div().id(&self.id).class("fs-table").attr("role", "table");
+        let mut root = div()
+            .id(&self.id)
+            .class("fs-table")
+            .overflow_clip()
+            .attr("role", "table");
         let caption_id = format!("{}-caption", self.id);
         if self.caption.is_some() {
             root = root.attr("aria-labelledby", &caption_id);

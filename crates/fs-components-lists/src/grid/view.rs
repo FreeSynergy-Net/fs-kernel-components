@@ -110,6 +110,14 @@ impl Grid {
         self
     }
 
+    /// The name of the live region of the rows: it carries the measure, so a resize that moves the columns draws the rows again.
+    fn region_slot(&self) -> String {
+        self.fitted.as_ref().map_or_else(
+            || "rows".to_owned(),
+            |f| format!("rows-{}", f.measure_key()),
+        )
+    }
+
     /// How wide column `c` is.
     pub(super) fn width_of(&self, c: usize) -> f32 {
         self.fitted.as_ref().map_or(self.width, |f| f.width(c))
@@ -268,7 +276,9 @@ impl Grid {
             root = root.attr("aria-label", name);
         }
         bind_keys(
-            self.track_focus(root.child(self.live.region("rows", move || inner.rows()))),
+            self.track_focus(
+                root.child(self.live.region(&self.region_slot(), move || inner.rows())),
+            ),
             Arc::new(move |event: KeyEvent| {
                 first.as_ref().is_some_and(|f| f(&event)) || keys.press(event)
             }),

@@ -61,8 +61,3 @@ pub(crate) fn columns_and_cells(
         .collect();
     (cols, rows)
 }
-
-/// The room the `count` columns share in `width`: the whole width, but never below 80 per column.
-pub(crate) fn rows_room(width: f32, count: usize) -> f32 {
-    width.max(80.0 * f32::from(u8::try_from(count).unwrap_or(u8::MAX)))
-}
