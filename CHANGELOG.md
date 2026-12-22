@@ -4,6 +4,8 @@ Version = tag.
 
 ## Unreleased
 
+## 0.15.0
+
 - Working version, only lightly tested, may change. Written with AI help (Claude Sonnet 5.5, worker).
 
 - **Changed (breaking, B9): the person picker takes and gives the contract's `fs_types::PersonRef`; the opaque `person_picker::PersonRef(String)`, `Candidate`, `CandidatePage`, `Phase::Ready`, `Outcome::Confirmed` and the old methods are removed, without an adapter (no shims).** `fs-components-widgets::person_picker`: `PersonOffer` / `PersonOfferPage` replace `Candidate` / `CandidatePage`; `CandidateSource::offers`, `own_person` (default: nobody), `name_of_person` replace `search`, `me`, `display_of` (`offers` has no default); `Picking` and `PersonPicker`: `choose_people`, `chosen_people`, `person_rows`, `person_cursor`, `toggle_person` replace `choose`, `chosen`, `rows`, `cursor`, `toggle`; `Phase::Offered` and `Outcome::ConfirmedPeople` replace `Phase::Ready` and `Outcome::Confirmed`; `FakeSource::offering` / `with_own_person` replace `new` / `with_me`. The kind of a person (person, group, organisation) travels with the reference and is kept through `confirm`. A caller moves to the new names; a source implements `offers`. The crate root no longer re-exports `Candidate` and `PersonRef`.

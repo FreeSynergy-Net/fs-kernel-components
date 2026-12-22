@@ -23,11 +23,11 @@ fs-kernel-catalogs.workspace = true
 # The descriptors of the built-in styles (`themes/<name>/theme.toml`).
 toml = "0.8"
 # Display words of the stack notes go through `Words` (ADR 0057); std only.
-fs-components-words = { path = "../fs-components-words", version = "0.14.0" }
+fs-components-words = { path = "../fs-components-words", version = "0.15.0" }
 # The language files of the stack notes are MessageFormat 2 (`theme_note::TEXTS`).
-fs-components-mf2 = { path = "../fs-components-mf2", version = "0.14.0" }
+fs-components-mf2 = { path = "../fs-components-mf2", version = "0.15.0" }
 
 [dev-dependencies]
 # The surroundings the style texts are read in.
 fs-types = { workspace = true }
-fs-components-catalog = { path = "../fs-components-catalog", version = "0.14.0" }
+fs-components-catalog = { path = "../fs-components-catalog", version = "0.15.0" }
