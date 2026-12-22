@@ -29,7 +29,7 @@ impl Drawn {
         }
     }
 
-    /// The family without the weight word a static instance carries ("Noto Sans SemiBold" is "Noto Sans").
+    /// The family without the weight word a static instance carries (the face `Noto Sans SemiBold` belongs to the family `Noto Sans`).
     fn family_base(&self) -> &str {
         const WORDS: [&str; 9] = [
             " Thin",
