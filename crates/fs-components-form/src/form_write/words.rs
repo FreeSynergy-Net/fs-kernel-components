@@ -40,6 +40,12 @@ pub mod trigger {
     pub const VIEW: &str = "view";
     /// Sort by a column (a press on a head: the column and the state of the cycle `none`, `ascending`, `descending`); the source sorts.
     pub const SORT: &str = "sort";
+    /// Answer a message (the thread of messages): the record is the message answered.
+    pub const REPLY: &str = "reply";
+    /// React to a message (the thread of messages): the record is the message reacted to.
+    pub const REACT: &str = "react";
+    /// Send a message again that did not arrive: the record is that message.
+    pub const RETRY: &str = "retry";
 
     /// Every trigger word, each once, in kebab case: the data file `contract/triggers.toml`, read once. The constants above name
     /// words of it; a test holds each of them in the file.

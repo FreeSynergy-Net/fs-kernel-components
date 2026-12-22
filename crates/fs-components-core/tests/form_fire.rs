@@ -146,9 +146,12 @@ fn the_trigger_list_is_the_data_file_the_catalog_reads_too() {
         trigger::VIEW,
         trigger::OPEN,
         trigger::SORT,
+        trigger::REPLY,
+        trigger::REACT,
+        trigger::RETRY,
     ] {
         let word = trigger::TriggerWord::parse(t).expect("kebab case");
         assert!(data.contains(&word), "{t}");
     }
-    assert_eq!(data.len(), 16);
+    assert_eq!(data.len(), 19);
 }
