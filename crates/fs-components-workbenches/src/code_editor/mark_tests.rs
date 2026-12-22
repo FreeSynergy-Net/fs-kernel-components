@@ -2,7 +2,7 @@
 //! while the text is locked, never taken away by typing or by the record's own data (an empty title).
 //!
 //! Mutants (each must turn a test red): the bar draws the plain title where `beside` stands (`the_bar_draws_the_mark_beside_the_title`,
-//! `an_empty_title_and_a_locked_text_still_show_the_mark`); `load` keeps the first mark (`a_new_reading_swaps_the_mark`). Tried: both of these; typing_never_touches_the_mark guards
+//! `an_empty_title_and_a_locked_text_still_show_the_mark`); `load` keeps the first mark (`a_new_reading_swaps_the_mark`). Both were tried; `typing_never_touches_the_mark` guards
 //! the same state and was not mutated separately.
 //!
 //! Pattern: Fake (a host that keeps the calls) — the wiring and the drawn bar over a fake host, without a window.
