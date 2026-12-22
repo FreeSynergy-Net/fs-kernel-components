@@ -3,7 +3,7 @@
 //! Pattern: Template Method step of `register_fonts` (the one place that sets fonts up) over the toolkit's face registry. The toolkit
 //! resolves a face lazily: a lookup the preloaded faces cannot answer (a weight the preloaded face lacks) scans the system fonts at
 //! that moment, so on a machine whose preloaded face is a static one the first normal-weight text came out in one family and the
-//! first weight-600 text in another (measured: DejaVu at 400/500, Adwaita Sans at 600+). Here the system-UI family is asked of
+//! first weight-600 text in another (measured: `DejaVu` at 400/500, Adwaita Sans at 600+). Here the system-UI family is asked of
 //! fontconfig once and every weight the UI draws is resolved through the registry before the first frame, so the answer for each
 //! weight is final and in ONE family. Foreign code stays untouched (CLAUDE.md 10): this only calls the toolkit's own public functions
 //! in the right order.
