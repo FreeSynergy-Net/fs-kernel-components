@@ -15,6 +15,7 @@ use fs_components_core::row_commands::ChoosingRows;
 use super::{Grid, Row};
 use crate::list::ListBinding;
 use crate::marked::Marked;
+use crate::measure_watch::MeasureWatch;
 
 /// The widget this view is (`widget` of the block `grid`).
 pub const WIDGET: &str = "Grid";
@@ -27,7 +28,10 @@ unit_view! {
 impl BlincFormView for View {
     fn mount(&self, input: FormInput, ctx: DrawCtx) -> Box<dyn BlincMounted> {
         let grid = make(&input, &ctx);
-        Box::new(MountedGrid(Mutex::new((ctx, grid, input.rows))))
+        Box::new(MountedGrid(
+            Mutex::new((ctx, grid, input.rows)),
+            MeasureWatch::default(),
+        ))
     }
 }
 
@@ -49,7 +53,7 @@ fn make(input: &FormInput, ctx: &DrawCtx) -> Grid {
 }
 
 /// The context, the grid and the records it shows; new data takes the place of the drawn grid (`Grid::in_place_of`).
-struct MountedGrid(Mutex<(DrawCtx, Grid, Vec<FormRow>)>);
+struct MountedGrid(Mutex<(DrawCtx, Grid, Vec<FormRow>)>, MeasureWatch);
 
 impl BlincMounted for MountedGrid {
     fn build(&self, width: f32, _height: f32) -> Div {
@@ -59,10 +63,12 @@ impl BlincMounted for MountedGrid {
             .unwrap_or_else(PoisonError::into_inner)
             .1
             .clone();
-        div()
-            .w(width)
-            .overflow_clip()
-            .child(grid.fitted_to(width).build())
+        let grid = grid.fitted_to(width);
+        // the rows keep what they drew until their state changes: a new measure tells them to draw again
+        if self.1.changed(&grid.measure()) {
+            grid.live.refresh_now();
+        }
+        div().w(width).overflow_clip().child(grid.build())
     }
 }
 

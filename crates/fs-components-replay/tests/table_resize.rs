@@ -484,3 +484,24 @@ fn k_table_resize_5_the_last_row_holds_the_whole_line_box_with_its_descenders() 
 fn fs_components_lists_text_size() -> f32 {
     blinc_theme::ThemeState::get().typography().text_sm
 }
+
+#[test]
+fn k_table_resize_6_a_drag_through_five_hundred_widths_keeps_one_region_and_ends_on_the_fresh_measure()
+ {
+    let _one = ONE.lock().unwrap_or_else(|e| e.into_inner());
+    for kind in KINDS {
+        let Some(mut w) = window(kind, 1200, ColorScheme::Light) else {
+            return;
+        };
+        // the regions are named once per view (no name per width), so a drag holds no state per width
+        for step in 0..500u32 {
+            w.resize(700 + (step * 7) % 900);
+        }
+        w.resize(1280);
+        assert!(
+            close(&w.widths(), &fresh(kind, 1280, ColorScheme::Light).widths()),
+            "{kind:?}: after a drag the columns are not those of a fresh build"
+        );
+        assert_whole_words(&w, &format!("{kind:?} after a drag"));
+    }
+}
