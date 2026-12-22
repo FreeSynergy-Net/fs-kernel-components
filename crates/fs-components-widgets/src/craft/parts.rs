@@ -56,7 +56,13 @@ pub fn button(id: &str, words: &str, look: Look, enabled: bool, act: Act) -> Div
         Look::Fill => b.class("craft-btn-fill"),
         Look::Line => b.class("craft-btn-line"),
     };
-    if !enabled {
+    if enabled {
+        // Only an enabled button answers the pointer: the hover rule hangs on this class (a locked one stays flat).
+        b = b.class(match look {
+            Look::Fill => "craft-btn-fill-live",
+            Look::Line => "craft-btn-line-live",
+        });
+    } else {
         b = b.class("craft-btn-off");
     }
     b.on_click(move |_| {

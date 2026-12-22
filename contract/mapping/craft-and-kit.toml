@@ -53,6 +53,8 @@
 "craft-box" = "card.root"
 "craft-btn" = "button"
 "craft-btn-fill" = "button/fill"
+"craft-btn-fill-live" = "button/fill"
+"craft-btn-line-live" = "button/line"
 "craft-btn-fill-text" = "button.label"
 "craft-btn-line" = "button/line"
 "craft-btn-off" = "button:disabled"

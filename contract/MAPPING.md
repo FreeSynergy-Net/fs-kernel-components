@@ -4,7 +4,7 @@ Generated from `contract/mapping/*.toml` by `contract/render`. Do not edit. Stat
 
 | Origin | mapped | provisional | remove |
 |---|---|---|---|
-| here | 646 | 374 | 65 |
+| here | 646 | 374 | 67 |
 | coming | 0 | 0 | 0 |
 | external | 0 | 45 | 45 |
 
@@ -455,12 +455,14 @@ Test-only names (outside the contract): 58. Exceptions: 40.
 | `fs-tc-btn-text` | `button.label` | general | mapped |
 | `cn-button--destructive` | `button/destructive` | general | mapped |
 | `craft-btn-fill` | `button/fill` | general | remove |
+| `craft-btn-fill-live` | `button/fill` | general | remove |
 | `cn-button--ghost` | `button/ghost` | general | mapped |
 | `fs-files-icon-btn` | `button/icon` | general | provisional |
 | `fs-plan-panel-close` | `button/icon` | general | provisional |
 | `fs-files-icon-btn-off` | `button/icon:disabled` | general | provisional |
 | `fs-files-icon-btn-on` | `button/icon:pressed` | general | provisional |
 | `craft-btn-line` | `button/line` | general | remove |
+| `craft-btn-line-live` | `button/line` | general | remove |
 | `cn-button--link` | `button/link` | general | mapped |
 | `cn-button--outline` | `button/outline` | general | mapped |
 | `cn-button--primary` | `button/primary` | general | mapped |

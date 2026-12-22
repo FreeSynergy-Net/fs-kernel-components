@@ -30,6 +30,8 @@ pub const SHEET: &str = r#"
 .craft-btn-fill-text { font-family: "JetBrains Mono", "Noto Sans Mono", "DejaVu Sans Mono", "Liberation Mono", "Cascadia Mono", "Source Code Pro", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--background); }
 .craft-btn-line { border-color: #6C6B6C; }
 .craft-btn-off { opacity: 0.4; cursor: default; }
+.craft-btn-line-live:hover { background: var(--accent-subtle); }
+.craft-btn-fill-live:hover { background: var(--text-secondary); border-color: var(--text-secondary); }
 .craft-progress-track { height: 4px; background: var(--border); }
 .craft-section { padding: 0 0 12px 0; }
 .craft-footer { height: 33px; padding: 0 20px; border-top-width: 1px; border-top-color: var(--border); background: var(--background); }
