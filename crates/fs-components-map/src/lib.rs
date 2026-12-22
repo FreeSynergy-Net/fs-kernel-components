@@ -31,6 +31,8 @@ mod look;
 mod mercator;
 mod model;
 mod mvt;
+mod package;
+mod package_view;
 mod place;
 mod position;
 mod scene;
@@ -54,12 +56,16 @@ pub use mercator::{
 };
 pub use model::{Area, Dot, Label, Line, Marker, Paint, TileGeometry, TilePoint, Tone};
 pub use mvt::{MvtError, decode_tile};
+pub use package::{MapPackage, package};
 pub use position::MapPosition;
 pub use scene::{MOST_LABELS, Placed, PlacedLabel, PlacedMarker, Scene};
 pub use stopwatch::{Stopwatch, SystemStopwatch};
 pub use surface::{MapData, MapSurface};
 pub use tiles::{MOST_TILES, NeededTile, TileId, TileSet, needed_tiles, tile_zoom};
 pub use widget::{CONTROL, MOST_PICKABLE, MapView, MapViewLabels, OnChange, OnPick};
+
+/// The two language files of the package (`map.no-source`): English and German, a twin each.
+pub use package_view::TEXTS;
 
 /// CSS of the map view: only theme variables.
 pub const STYLES: &str = r"

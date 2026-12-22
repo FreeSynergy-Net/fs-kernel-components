@@ -1,0 +1,2 @@
+# The sentences of the map package, English. Every id needs a German twin in de.mf2; tests/package.rs guards the pair.
+map.no-source = No map source is set.

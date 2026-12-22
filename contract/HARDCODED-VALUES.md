@@ -987,9 +987,9 @@ spacing 2, border 1
 
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
-| crates/fs-components-map/src/lib.rs:62 | spacing | `1px` | `padding` | line | `space.xs (nearest)` |
-| crates/fs-components-map/src/lib.rs:62 | spacing | `6px` | `padding` | line | `space.xs (nearest)` |
-| crates/fs-components-map/src/lib.rs:63 | border | `1px` | `border-width` | line | `border.width.default` |
+| crates/fs-components-map/src/lib.rs:73 | spacing | `1px` | `padding` | line | `space.xs (nearest)` |
+| crates/fs-components-map/src/lib.rs:73 | spacing | `6px` | `padding` | line | `space.xs (nearest)` |
+| crates/fs-components-map/src/lib.rs:74 | border | `1px` | `border-width` | line | `border.width.default` |
 
 ### menu
 

@@ -12,10 +12,12 @@ use fs_components_words::{DateNames, Locale};
 
 use crate::clock::{Clock, SystemClock};
 use crate::contents::{Contents, NoContents};
+use crate::drive::{Drive, InlineDrive};
 use crate::form_read::FormInput;
 use crate::form_write::FormWrite;
 use crate::overlays::{NoOverlays, Overlays};
 use crate::page_scope::{NoScope, PageScope};
+use crate::tile_port::{NoTilePort, TilePort};
 use crate::view_choice::{ViewChoice, ViewName};
 use crate::viewer::Viewer;
 use fs_types::CheckedName;
@@ -67,6 +69,10 @@ pub struct DrawCtx {
     /// Who reads the page and in which zone ([`DrawCtx::with_viewer`]): what "mine" and "midnight" mean. [`DrawCtx::new`] gives none
     /// (nothing is mine, days are cut at UTC midnight); the host replaces it.
     pub viewer: Option<Viewer>,
+    /// Where a map component gets its tile source ([`DrawCtx::with_tiles`]); read it through [`DrawCtx::tiles`].
+    tiles: Arc<dyn TilePort>,
+    /// The host that runs the futures a component hands over ([`DrawCtx::with_drive`]); read it through [`DrawCtx::drive`].
+    drive: Arc<dyn Drive>,
 }
 
 impl DrawCtx {
@@ -95,6 +101,8 @@ impl DrawCtx {
             window_views: None,
             contents: Arc::new(NoContents),
             viewer: None,
+            tiles: Arc::new(NoTilePort),
+            drive: Arc::new(InlineDrive),
         }
     }
 
@@ -125,6 +133,32 @@ impl DrawCtx {
     pub fn with_overlays(mut self, overlays: Arc<dyn Overlays>) -> Self {
         self.overlays = overlays;
         self
+    }
+
+    /// The same context with the tile port of the host (Dependency Injection: where a map component asks for its source).
+    #[must_use]
+    pub fn with_tiles(mut self, tiles: Arc<dyn TilePort>) -> Self {
+        self.tiles = tiles;
+        self
+    }
+
+    /// The same context with the host that runs the futures of a component ([`InlineDrive`] until then).
+    #[must_use]
+    pub fn with_drive(mut self, drive: Arc<dyn Drive>) -> Self {
+        self.drive = drive;
+        self
+    }
+
+    /// The tile port of the host ([`NoTilePort`] until the host gives one).
+    #[must_use]
+    pub fn tiles(&self) -> Arc<dyn TilePort> {
+        Arc::clone(&self.tiles)
+    }
+
+    /// The host that runs the futures of a component.
+    #[must_use]
+    pub fn drive(&self) -> Arc<dyn Drive> {
+        Arc::clone(&self.drive)
     }
 
     /// The same context with the scope of the page (Dependency Injection: where the lists report what the reader chose).

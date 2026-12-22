@@ -13,7 +13,6 @@
 pub mod actor_mark;
 pub mod components;
 pub mod drafts;
-pub mod drive;
 pub mod fit;
 pub mod flat;
 pub mod flow;
@@ -45,6 +44,6 @@ pub use blinc_layout::prelude::ElementBuilder as Element;
 
 // The neutral part of the form contract lives in `fs-components-form` (no toolkit); every module keeps its old path here.
 pub use fs_components_form::{
-    ask, choice_source, clock, contents, form_read, form_write, menu, named_children, overlays,
-    page_scope, place_info, referent, view_choice,
+    ask, choice_source, clock, contents, drive, form_read, form_write, menu, named_children,
+    overlays, page_scope, place_info, referent, tile_port, view_choice,
 };
