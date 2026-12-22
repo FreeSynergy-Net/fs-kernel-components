@@ -143,7 +143,7 @@ impl fmt::Display for StackNote {
 pub const TEXTS: &[Source] = language_files!("texts/en.mf2", "texts/de.mf2");
 
 /// English templates of the notes (for `English::new`, or as the base of a language package).
-#[deprecated(since = "0.14.0", note = "read `TEXTS` (MessageFormat 2) with `fs_components_mf2::Mf2Texts`; removed at the next minor")]
+#[deprecated(since = "0.15.0", note = "read `TEXTS` (MessageFormat 2) with `fs_components_mf2::Mf2Texts`; removed at the next minor")]
 pub const ENGLISH: &[(&str, &str)] = &[
     (
         "theme.stack.default-empty",
@@ -173,7 +173,7 @@ pub const ENGLISH: &[(&str, &str)] = &[
 ];
 
 /// German templates of the notes (the technical words stay English, CLAUDE.md section 9).
-#[deprecated(since = "0.14.0", note = "read `TEXTS` (MessageFormat 2) with `fs_components_mf2::Mf2Texts`; removed at the next minor")]
+#[deprecated(since = "0.15.0", note = "read `TEXTS` (MessageFormat 2) with `fs_components_mf2::Mf2Texts`; removed at the next minor")]
 pub const GERMAN: &[(&str, &str)] = &[
     (
         "theme.stack.default-empty",
