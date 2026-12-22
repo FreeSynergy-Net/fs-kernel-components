@@ -26,6 +26,7 @@ pub fn use_style(id: Option<StyleId>) {
         // Whichever of this and `register_fonts` comes first: the missing mono face is said once.
         crate::mono::warn_when_missing();
     }
+    crate::first_paint::resettle_if_settled();
 }
 
 /// [`use_style`] for any style, a theme read from a file included: window and pictures made afterwards draw with it.
