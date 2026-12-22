@@ -9,7 +9,7 @@ use blinc_layout::div::{Div, div};
 use blinc_layout::text;
 use blinc_layout::widgets::scroll::scroll;
 use fs_components_widgets::TreeView;
-use fs_components_widgets::icon::{Glyph, Tone, icon};
+use fs_components_widgets::icon::{Tone, icon, icon_names};
 use fs_components_widgets::pinned_icon;
 
 use super::actions::{Act, FileActions};
@@ -45,7 +45,7 @@ pub(in crate::file_manager) fn tree_pane(
     // Home, alone: no group, no second "Home" under a heading "Home".
     pane = pane.child(place_row(
         "fs-files-place-top",
-        Glyph::Home,
+        icon_names::USER_HOME,
         &chrome.group_home,
         top,
         actions.with(|s| s.open_folder(None)),
@@ -110,7 +110,7 @@ pub(in crate::file_manager) fn tree_pane(
     if state.capabilities().trash {
         pane = pane.child(place_row(
             "fs-files-place-trash",
-            Glyph::Trash,
+            icon_names::USER_TRASH,
             &labels.trash,
             in_trash,
             actions.plain(FilesState::open_trash),
@@ -132,7 +132,7 @@ pub(in crate::file_manager) fn tree_pane(
                 format!("{} ({})", chrome.settings, chrome.coming_soon),
             )
             .on_click(move |_| noop())
-            .child(icon(Glyph::Settings, 18.0, Tone::Muted))
+            .child(icon(icon_names::PREFERENCES_SYSTEM, 18.0, Tone::Muted))
             .child(text(&chrome.settings).no_cursor()),
     )
 }

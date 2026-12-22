@@ -9,7 +9,7 @@ use std::io;
 use std::path::Path;
 
 use fs_components_styles::styles::colour_roles;
-use fs_components_styles::{Glyph, IconContext, StyleId, style};
+use fs_components_styles::{IconContext, StyleId, builtin_icons, style};
 
 /// The contexts that have at least one glyph, in a fixed order.
 const CONTEXTS: [IconContext; 6] = [
@@ -25,7 +25,7 @@ const CONTEXTS: [IconContext; 6] = [
 pub fn index_theme(name: &str) -> String {
     let dirs: Vec<String> = CONTEXTS
         .iter()
-        .filter(|c| Glyph::ALL.iter().any(|g| g.icon_context() == **c))
+        .filter(|c| builtin_icons::all().any(|n| builtin_icons::context(n) == **c))
         .map(|c| format!("scalable/{}", c.directory()))
         .collect();
     let mut out = format!(
@@ -33,7 +33,7 @@ pub fn index_theme(name: &str) -> String {
         dirs.join(",")
     );
     for c in CONTEXTS {
-        if Glyph::ALL.iter().any(|g| g.icon_context() == c) {
+        if builtin_icons::all().any(|n| builtin_icons::context(n) == c) {
             let _ = write!(
                 out,
                 "\n[scalable/{}]\nSize=24\nContext={}\nType=Scalable\nMinSize=8\nMaxSize=512\n",
@@ -55,11 +55,13 @@ pub fn export_theme(dir: &Path, name: &str) -> io::Result<()> {
     // On purpose Admin, whatever style is in use: the exported theme is one fixed file set for other programs, not the look of this
     // window (the shapes and the ink are those of the base style).
     let set = style(StyleId::Admin).icons;
-    for glyph in Glyph::ALL {
-        let place = dir.join("scalable").join(glyph.icon_context().directory());
+    for name in builtin_icons::all() {
+        let place = dir
+            .join("scalable")
+            .join(builtin_icons::context(name).directory());
         std::fs::create_dir_all(&place)?;
-        let svg = set.svg(glyph, colour_roles::export_ink(StyleId::Admin), Some(24.0));
-        std::fs::write(place.join(format!("{}.svg", glyph.icon_name())), svg)?;
+        let svg = set.svg(name, colour_roles::export_ink(StyleId::Admin), Some(24.0));
+        std::fs::write(place.join(format!("{}.svg", name.as_str())), svg)?;
     }
     Ok(())
 }
@@ -81,11 +83,11 @@ mod tests {
         let base = scratch("export");
         export_theme(&base.join("FreeSynergy"), "FreeSynergy").unwrap();
         let theme = IconTheme::open(std::slice::from_ref(&base), "FreeSynergy").unwrap();
-        for glyph in Glyph::ALL {
+        for name in builtin_icons::all() {
             let found = theme
-                .lookup(glyph.icon_name(), 24)
-                .unwrap_or_else(|| panic!("{}", glyph.icon_name()));
-            assert!(found.ends_with(format!("{}.svg", glyph.icon_name())));
+                .lookup(name.as_str(), 24)
+                .unwrap_or_else(|| panic!("{}", name.as_str()));
+            assert!(found.ends_with(format!("{}.svg", name.as_str())));
             let svg = std::fs::read_to_string(found).unwrap();
             assert!(
                 !svg.contains("<script") && !svg.contains("href"),

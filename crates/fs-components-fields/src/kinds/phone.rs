@@ -6,7 +6,7 @@
 //! with `+`; without one the digits stay in the number part (no country is guessed; splitting by
 //! known country codes is Unsupported).
 
-use fs_components_styles::Glyph;
+use fs_components_styles::{IconName, icon_names};
 use fs_kernel_types::values::{ContactValue, PhoneNumber};
 
 use super::email::padded;
@@ -55,8 +55,8 @@ impl BasicField for Phone {
         "phone"
     }
 
-    fn glyph(&self) -> Glyph {
-        Glyph::Phone
+    fn glyph(&self) -> IconName {
+        icon_names::CALL_START
     }
 
     fn segments(&self) -> &'static [Segment] {

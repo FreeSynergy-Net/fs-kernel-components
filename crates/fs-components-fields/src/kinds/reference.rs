@@ -5,7 +5,7 @@
 //! drawn by the `person-picker` (the catalog chooses it by the target, `contract/blocks`), not by this component; this one is the
 //! reference to anything else, found through a source of candidates ([`crate::view::ReferenceInput`]).
 
-use fs_components_styles::Glyph;
+use fs_components_styles::{IconName, icon_names};
 use fs_kernel_types::{BasicValue, Reference as Iri, TypeProblem};
 
 use crate::field::{BasicField, Segment, is_blank};
@@ -26,8 +26,8 @@ impl BasicField for Reference {
         "reference"
     }
 
-    fn glyph(&self) -> Glyph {
-        Glyph::Share
+    fn glyph(&self) -> IconName {
+        icon_names::FREESYNERGY_SHARE
     }
 
     fn segments(&self) -> &'static [Segment] {

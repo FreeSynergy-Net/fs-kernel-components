@@ -13,7 +13,7 @@ use blinc_layout::text;
 use fs_components_core::form_write::WriteRefused;
 use fs_components_overlays::disabled::{Disabled, Labels, Why};
 
-use crate::icon::{Glyph, Tone, icon_stroked};
+use crate::icon::{IconName, Tone, icon_stroked};
 use crate::icon_named_stroked;
 
 /// The style sheet of the card.
@@ -36,7 +36,7 @@ pub type Act = Arc<dyn Fn() + Send + Sync>;
 #[non_exhaustive]
 pub struct CardAction {
     /// The symbol.
-    pub glyph: Glyph,
+    pub glyph: IconName,
     /// What it does, in words (the program's language).
     pub spoken: String,
     /// The press (not called while `locked`).
@@ -49,7 +49,7 @@ pub struct CardAction {
 
 impl CardAction {
     /// An action.
-    pub fn new(glyph: Glyph, spoken: impl Into<String>, act: Act) -> Self {
+    pub fn new(glyph: IconName, spoken: impl Into<String>, act: Act) -> Self {
         Self {
             glyph,
             spoken: spoken.into(),
@@ -80,7 +80,7 @@ impl CardAction {
 /// One field.
 #[derive(Clone)]
 pub struct FieldCard {
-    glyph: Glyph,
+    glyph: IconName,
     label: String,
     value: String,
     actions: Vec<CardAction>,
@@ -88,7 +88,7 @@ pub struct FieldCard {
 
 impl FieldCard {
     /// A card for `value` of the field `label`, with the symbol `glyph`.
-    pub fn new(glyph: Glyph, label: impl Into<String>, value: impl Into<String>) -> Self {
+    pub fn new(glyph: IconName, label: impl Into<String>, value: impl Into<String>) -> Self {
         Self {
             glyph,
             label: label.into(),
@@ -164,7 +164,7 @@ impl FieldCard {
             .flex_row()
             .w_full()
             .child(icon_named_stroked(
-                self.glyph.icon_name(),
+                self.glyph.as_str(),
                 20.0,
                 Tone::Normal,
                 Some(1.6),

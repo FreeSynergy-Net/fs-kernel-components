@@ -3,7 +3,7 @@
 //! Pattern: none (a value type). Each step has a name of the contract (`info`, `ok`, `warning`, `error`), a glyph and a role, so
 //! the step is told by shape and word, never by colour alone (WCAG 1.4.1).
 
-use crate::icon::Glyph;
+use crate::icon::{IconName, icon_names};
 
 /// The seriousness of a message.
 #[non_exhaustive]
@@ -34,12 +34,12 @@ impl Severity {
     }
 
     /// The glyph that tells the step apart without colour.
-    pub const fn glyph(self) -> Glyph {
+    pub const fn glyph(self) -> IconName {
         match self {
-            Self::Info => Glyph::Info,
-            Self::Ok => Glyph::Check,
-            Self::Warn => Glyph::Warning,
-            Self::Error => Glyph::Close,
+            Self::Info => icon_names::DIALOG_INFORMATION,
+            Self::Ok => icon_names::FREESYNERGY_CHECK,
+            Self::Warn => icon_names::DIALOG_WARNING,
+            Self::Error => icon_names::WINDOW_CLOSE,
         }
     }
 

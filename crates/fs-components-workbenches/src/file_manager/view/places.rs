@@ -6,7 +6,7 @@
 use blinc_layout::div::{Div, div};
 use blinc_layout::text;
 use fs_components_widgets::breadcrumb::{Breadcrumb, Crumb};
-use fs_components_widgets::icon::{Glyph, Tone, icon};
+use fs_components_widgets::icon::{IconName, Tone, icon, icon_names};
 
 use super::actions::FileActions;
 use crate::file_manager::labels::FileLabels;
@@ -96,9 +96,9 @@ pub(super) fn group(
         .on_click(move |_| toggle(key))
         .child(icon(
             if folded {
-                Glyph::ChevronRight
+                icon_names::FREESYNERGY_CHEVRON_RIGHT
             } else {
-                Glyph::Down
+                icon_names::GO_DOWN
             },
             12.0,
             Tone::Muted,
@@ -113,7 +113,7 @@ pub(super) fn group(
 
 pub(super) fn place_row(
     id: &str,
-    glyph: Glyph,
+    glyph: IconName,
     word: &str,
     current: bool,
     act: super::actions::Act,

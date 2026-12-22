@@ -3,7 +3,7 @@
 //! Pattern: Adapter (state to data) — what the source or the variant cannot do is not listed, what is not built yet is
 //! listed dimmed with its tooltip saying so (ADR 0066).
 
-use fs_components_widgets::icon::Glyph;
+use fs_components_widgets::icon::{IconName, icon_names};
 
 use super::actions::{Act, FileActions, ICON_BUTTON};
 use crate::file_manager::context::{FileView, Variant};
@@ -12,13 +12,13 @@ use crate::file_manager::state::FilesState;
 /// One thing in the bar.
 pub(super) enum Item {
     /// An icon button: id, glyph, tooltip, (pressed, usable), action.
-    Icon(&'static str, Glyph, String, (bool, bool), Act),
+    Icon(&'static str, IconName, String, (bool, bool), Act),
     /// An icon button with a badge: a dot (count 0) or a number, and what a screen reader says of it.
-    Marked(&'static str, Glyph, String, Act, (u32, String)),
+    Marked(&'static str, IconName, String, Act, (u32, String)),
     /// The "New" button with its menu arrow.
     New(String, bool, Act),
     /// A word button of the menu of "New", or of the trash.
-    Word(&'static str, Glyph, String, Act),
+    Word(&'static str, IconName, String, Act),
     /// The room that pushes what follows to the right.
     Gap,
 }
@@ -57,7 +57,7 @@ pub(super) fn items(state: &FilesState, actions: &FileActions, width: f32) -> Ve
     if narrow {
         out.push(Item::Icon(
             "tools",
-            Glyph::More,
+            icon_names::FREESYNERGY_MORE,
             labels.tools.clone(),
             (state.tools_open(), true),
             actions.plain(FilesState::toggle_tools),
@@ -67,7 +67,7 @@ pub(super) fn items(state: &FilesState, actions: &FileActions, width: f32) -> Ve
         if state.in_trash() {
             out.push(Item::Icon(
                 "leave-trash",
-                Glyph::Back,
+                icon_names::GO_PREVIOUS,
                 labels.leave_trash.clone(),
                 (false, true),
                 actions.with(|s| s.open_folder(None)),
@@ -75,7 +75,7 @@ pub(super) fn items(state: &FilesState, actions: &FileActions, width: f32) -> Ve
             if caps.trash && !state.typing() {
                 out.push(Item::Word(
                     "empty-trash",
-                    Glyph::Trash,
+                    icon_names::USER_TRASH,
                     labels.empty_trash.clone(),
                     actions.plain(FilesState::ask_empty_trash),
                 ));
@@ -92,7 +92,7 @@ pub(super) fn items(state: &FilesState, actions: &FileActions, width: f32) -> Ve
                 if caps.change {
                     out.push(Item::Word(
                         "new-folder",
-                        Glyph::Folder,
+                        icon_names::FOLDER,
                         labels.new_folder.clone(),
                         actions.plain(FilesState::begin_new_folder),
                     ));
@@ -100,7 +100,7 @@ pub(super) fn items(state: &FilesState, actions: &FileActions, width: f32) -> Ve
                 if caps.upload {
                     out.push(Item::Word(
                         "upload",
-                        Glyph::Upload,
+                        icon_names::FREESYNERGY_UPLOAD,
                         labels.upload.clone(),
                         actions.plain(FilesState::begin_upload),
                     ));
@@ -109,9 +109,9 @@ pub(super) fn items(state: &FilesState, actions: &FileActions, width: f32) -> Ve
             let selected = state.selected_key().is_some();
             let noop: Act = std::sync::Arc::new(|| {});
             for (id, glyph, word) in [
-                ("act-cut", Glyph::Cut, &chrome.cut),
-                ("act-copy", Glyph::Copy, &chrome.copy),
-                ("act-paste", Glyph::Paste, &chrome.paste),
+                ("act-cut", icon_names::EDIT_CUT, &chrome.cut),
+                ("act-copy", icon_names::EDIT_COPY, &chrome.copy),
+                ("act-paste", icon_names::EDIT_PASTE, &chrome.paste),
             ] {
                 out.push(Item::Icon(
                     id,
@@ -123,21 +123,21 @@ pub(super) fn items(state: &FilesState, actions: &FileActions, width: f32) -> Ve
             }
             out.push(Item::Icon(
                 "act-rename",
-                Glyph::Rename,
+                icon_names::FREESYNERGY_EDIT_RENAME,
                 labels.rename.clone(),
                 (false, selected && caps.change),
                 actions.plain(FilesState::begin_rename),
             ));
             out.push(Item::Icon(
                 "act-share",
-                Glyph::Share,
+                icon_names::FREESYNERGY_SHARE,
                 locked(&chrome.share, chrome),
                 (false, false),
                 noop,
             ));
             out.push(Item::Icon(
                 "act-delete",
-                Glyph::Trash,
+                icon_names::USER_TRASH,
                 labels.delete.clone(),
                 (false, selected && caps.trash),
                 actions.plain(FilesState::ask_delete),
@@ -153,7 +153,7 @@ pub(super) fn items(state: &FilesState, actions: &FileActions, width: f32) -> Ve
                 out.push(if found {
                     Item::Marked(
                         "rescan",
-                        Glyph::Drive,
+                        icon_names::DRIVE_HARDDISK,
                         labels.rescan.clone(),
                         act,
                         (0, chrome.changes_found.clone()),
@@ -161,7 +161,7 @@ pub(super) fn items(state: &FilesState, actions: &FileActions, width: f32) -> Ve
                 } else {
                     Item::Icon(
                         "rescan",
-                        Glyph::Drive,
+                        icon_names::DRIVE_HARDDISK,
                         labels.rescan.clone(),
                         (false, true),
                         act,
@@ -182,7 +182,7 @@ pub(super) fn items(state: &FilesState, actions: &FileActions, width: f32) -> Ve
                     );
                     Item::Marked(
                         "transfers",
-                        Glyph::Transfers,
+                        icon_names::FREESYNERGY_TRANSFERS,
                         labels.transfers.clone(),
                         act,
                         (u32::try_from(open).unwrap_or(u32::MAX), said),
@@ -190,7 +190,7 @@ pub(super) fn items(state: &FilesState, actions: &FileActions, width: f32) -> Ve
                 } else {
                     Item::Icon(
                         "transfers",
-                        Glyph::Transfers,
+                        icon_names::FREESYNERGY_TRANSFERS,
                         labels.transfers.clone(),
                         (false, true),
                         act,
@@ -204,7 +204,7 @@ pub(super) fn items(state: &FilesState, actions: &FileActions, width: f32) -> Ve
         if caps.search {
             right(
                 "filter",
-                Glyph::Filter,
+                icon_names::FREESYNERGY_FILTER,
                 &labels.filter,
                 state.filter().is_active(),
                 actions.plain(FilesState::open_filter),
@@ -213,7 +213,7 @@ pub(super) fn items(state: &FilesState, actions: &FileActions, width: f32) -> Ve
         if caps.trash && !state.in_trash() {
             right(
                 "trash",
-                Glyph::Trash,
+                icon_names::USER_TRASH,
                 &labels.trash,
                 false,
                 actions.plain(FilesState::open_trash),
@@ -222,7 +222,7 @@ pub(super) fn items(state: &FilesState, actions: &FileActions, width: f32) -> Ve
         if caps.sort {
             right(
                 "sort",
-                Glyph::Sort,
+                icon_names::VIEW_SORT_ASCENDING,
                 &chrome.sort,
                 false,
                 actions.plain(FilesState::next_sort),
@@ -234,14 +234,14 @@ pub(super) fn items(state: &FilesState, actions: &FileActions, width: f32) -> Ve
     };
     right(
         "view-list",
-        Glyph::ViewList,
+        icon_names::VIEW_LIST_DETAILS,
         &labels.view_list,
         state.view() == FileView::List,
         actions.with(|s| s.set_view(FileView::List)),
     );
     right(
         "view-grid",
-        Glyph::ViewGrid,
+        icon_names::VIEW_GRID,
         &labels.view_grid,
         state.view() == FileView::Grid,
         actions.with(|s| s.set_view(FileView::Grid)),
@@ -249,7 +249,7 @@ pub(super) fn items(state: &FilesState, actions: &FileActions, width: f32) -> Ve
     if state.variant() == Variant::Full {
         right(
             "details",
-            Glyph::Details,
+            icon_names::FREESYNERGY_VIEW_DETAILS,
             &chrome.details,
             state.details_on(),
             actions.plain(FilesState::toggle_details),

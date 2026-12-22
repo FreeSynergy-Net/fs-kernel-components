@@ -13,7 +13,7 @@ use blinc_layout::div::{Div, div};
 use blinc_layout::text;
 use fs_components_commands::{Point, Trigger};
 use fs_components_core::actor_mark;
-use fs_components_widgets::{Glyph, PersonFace, Tone, icon};
+use fs_components_widgets::{PersonFace, Tone, icon, icon_names};
 
 use super::actions::{MenuFor, PeopleActions};
 use super::keys::{KeyActs, with_keys};
@@ -67,7 +67,7 @@ pub(in crate::people) fn list(
                 .class("fs-people-empty")
                 .flex_col()
                 .items_center()
-                .child(icon(Glyph::Person, 40.0, Tone::Muted))
+                .child(icon(icon_names::AVATAR_DEFAULT, 40.0, Tone::Muted))
                 .child(text(empty)),
         );
     }
@@ -228,7 +228,7 @@ fn check_circle(on: bool) -> Div {
         .items_center()
         .justify_center();
     if on {
-        circle.child(icon(Glyph::Check, 14.0, Tone::Normal))
+        circle.child(icon(icon_names::FREESYNERGY_CHECK, 14.0, Tone::Normal))
     } else {
         circle
     }

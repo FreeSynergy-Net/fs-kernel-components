@@ -11,7 +11,7 @@ use blinc_layout::prelude::text;
 
 use super::labels::Labels;
 use crate::Element;
-use crate::icon::{Glyph, Tone, icon_stroked};
+use crate::icon::{Tone, icon_names, icon_stroked};
 use crate::keys::{Key, bind_keys};
 use crate::live::Live;
 use crate::states::{STROKE, Severity};
@@ -161,7 +161,12 @@ impl Banner {
                     .class("fs-banner-close")
                     .attr("role", "button")
                     .attr("aria-label", &self.labels.close)
-                    .child(icon_stroked(Glyph::Close, 14.0, Tone::Normal, Some(STROKE))),
+                    .child(icon_stroked(
+                        icon_names::WINDOW_CLOSE,
+                        14.0,
+                        Tone::Normal,
+                        Some(STROKE),
+                    )),
                 Arc::new(move |event| match event.key {
                     Key::Escape | Key::Activate | Key::Enter | Key::Space => keys.dismiss(),
                     _ => false,

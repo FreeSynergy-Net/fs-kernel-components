@@ -3,7 +3,7 @@
 //! Pattern: Value objects, neutral: sections of labelled fields. Nothing here knows what a record is made of (a person, a task, a
 //! program); the kind of a field only chooses its symbol and its actions on the card.
 
-use crate::icon::Glyph;
+use crate::icon::{IconName, icon_names};
 use fs_components_core::actor_mark::Mark;
 use fs_components_core::form_read::TargetType;
 
@@ -40,13 +40,13 @@ impl FieldKind {
 
     /// The symbol of the kind.
     #[must_use]
-    pub fn glyph(self) -> Glyph {
+    pub fn glyph(self) -> IconName {
         match self {
-            Self::Mail => Glyph::Mail,
-            Self::Phone => Glyph::Phone,
-            Self::Address => Glyph::Place,
-            Self::Date => Glyph::Calendar,
-            Self::Text => Glyph::Info,
+            Self::Mail => icon_names::MAIL_MESSAGE_NEW,
+            Self::Phone => icon_names::CALL_START,
+            Self::Address => icon_names::FREESYNERGY_PLACE,
+            Self::Date => icon_names::X_OFFICE_CALENDAR,
+            Self::Text => icon_names::DIALOG_INFORMATION,
         }
     }
 }

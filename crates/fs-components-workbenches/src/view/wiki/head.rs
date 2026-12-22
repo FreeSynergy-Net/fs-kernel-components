@@ -4,7 +4,7 @@
 
 use blinc_layout::div::{Div, div};
 use blinc_layout::text;
-use fs_components_widgets::icon::{Glyph, Tone, icon};
+use fs_components_widgets::icon::{Tone, icon, icon_names};
 
 use crate::page_info::{PageInfo, PageState, WikiLabels};
 use crate::view::Actions;
@@ -15,7 +15,7 @@ pub(super) fn lang_switch(info: &PageInfo, labels: &WikiLabels, actions: &Action
     if info.langs.len() < 2 {
         return row;
     }
-    row = row.child(icon(Glyph::Language, 16.0, Tone::Muted));
+    row = row.child(icon(icon_names::FREESYNERGY_LANGUAGE, 16.0, Tone::Muted));
     for lang in &info.langs {
         let follow = actions.follow.clone();
         let href = lang.href.clone();
@@ -57,7 +57,7 @@ pub(super) fn notice_band(info: &PageInfo) -> Option<Div> {
             .class("fs-wk-band")
             .flex_row()
             .items_center()
-            .child(icon(Glyph::Info, 18.0, Tone::Accent))
+            .child(icon(icon_names::DIALOG_INFORMATION, 18.0, Tone::Accent))
             .child(text(note).no_cursor()),
     )
 }
@@ -83,6 +83,6 @@ pub(super) fn page_icon(emoji: Option<&str>) -> Div {
         .items_center();
     match emoji {
         Some(e) => holder.child(text(e).size(64.0).no_cursor()),
-        None => holder.child(icon(Glyph::FileText, 64.0, Tone::Kind)),
+        None => holder.child(icon(icon_names::TEXT_X_GENERIC, 64.0, Tone::Kind)),
     }
 }

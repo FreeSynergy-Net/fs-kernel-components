@@ -4,7 +4,7 @@
 //! optional sign, ASCII digits, the range of `i64` / `u64`); the joined form is its canonical decimal text (no `+`, no leading
 //! zeros, no `-0`). The input is a text field that takes digits and steps with the arrow keys (`Entry::Number`).
 
-use fs_components_styles::Glyph;
+use fs_components_styles::{IconName, icon_names};
 use fs_kernel_types::{BasicValue, Integer as Signed, TypeProblem, Whole as Unsigned};
 
 use crate::count::{Counting, Steps};
@@ -44,8 +44,8 @@ impl BasicField for Integer {
         "integer"
     }
 
-    fn glyph(&self) -> Glyph {
-        Glyph::Sort
+    fn glyph(&self) -> IconName {
+        icon_names::VIEW_SORT_ASCENDING
     }
 
     fn segments(&self) -> &'static [Segment] {
@@ -85,8 +85,8 @@ impl BasicField for Whole {
         "whole"
     }
 
-    fn glyph(&self) -> Glyph {
-        Glyph::Sort
+    fn glyph(&self) -> IconName {
+        icon_names::VIEW_SORT_ASCENDING
     }
 
     fn segments(&self) -> &'static [Segment] {

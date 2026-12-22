@@ -11,7 +11,7 @@ use blinc_layout::svg::svg;
 use fs_components_styles::styles::colour_roles::{self, IconKind};
 use fs_components_styles::{Rgba, current_style, style};
 
-use crate::icon::{Glyph, kind_colour};
+use crate::icon::{IconName, icon_names, kind_colour};
 
 /// How much darker than its kind colour the edge of a sheet is (0.0 = the kind colour, 1.0 = black): the edge is what
 /// shows a sheet on a light row, so it must reach the contrast of [`crate::icon::MIN_ICON_CONTRAST`] there.
@@ -100,7 +100,7 @@ pub fn sheet_edge_by(kind: Rgba, darken: f32) -> Rgba {
 }
 
 /// The sheet: paper with a folded corner, and the sign of the kind on it.
-fn sheet(px: f32, glyph: Glyph, kind: Color) -> Div {
+fn sheet(px: f32, glyph: IconName, kind: Color) -> Div {
     let edge = mix(kind, 0.0, EDGE_DARKEN);
     let shade = colour(colour_roles::icon_shade(true));
     let set = style(current_style()).icons;
@@ -138,9 +138,9 @@ fn sheet(px: f32, glyph: Glyph, kind: Color) -> Div {
 }
 
 /// The icon of a kind of thing, `px` pixels square; `None` if `glyph` is not a kind.
-pub fn kind_icon(glyph: Glyph, px: f32) -> Option<Div> {
+pub fn kind_icon(glyph: IconName, px: f32) -> Option<Div> {
     let kind = colour(kind_colour(glyph)?);
-    Some(if glyph == Glyph::Folder {
+    Some(if glyph == icon_names::FOLDER {
         folder(px, kind)
     } else {
         sheet(px, glyph, kind)
@@ -167,14 +167,14 @@ pub enum PinnedKind {
 
 impl PinnedKind {
     /// The kind (its colour is a token of the style) and the sign laid on the front of the folder (none for the desktop).
-    fn look(self) -> (IconKind, Option<Glyph>) {
+    fn look(self) -> (IconKind, Option<IconName>) {
         match self {
             PinnedKind::Desktop => (IconKind::Desktop, None),
-            PinnedKind::Downloads => (IconKind::Downloads, Some(Glyph::Download)),
-            PinnedKind::Documents => (IconKind::Documents, Some(Glyph::FileDoc)),
-            PinnedKind::Pictures => (IconKind::Pictures, Some(Glyph::FileImage)),
-            PinnedKind::Music => (IconKind::Music, Some(Glyph::FileAudio)),
-            PinnedKind::Videos => (IconKind::Videos, Some(Glyph::FileVideo)),
+            PinnedKind::Downloads => (IconKind::Downloads, Some(icon_names::FREESYNERGY_DOWNLOAD)),
+            PinnedKind::Documents => (IconKind::Documents, Some(icon_names::X_OFFICE_DOCUMENT)),
+            PinnedKind::Pictures => (IconKind::Pictures, Some(icon_names::IMAGE_X_GENERIC)),
+            PinnedKind::Music => (IconKind::Music, Some(icon_names::AUDIO_X_GENERIC)),
+            PinnedKind::Videos => (IconKind::Videos, Some(icon_names::VIDEO_X_GENERIC)),
         }
     }
 }

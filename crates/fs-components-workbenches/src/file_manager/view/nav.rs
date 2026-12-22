@@ -5,7 +5,7 @@
 
 use blinc_layout::div::{Div, div};
 use blinc_layout::prelude::ElementBuilder;
-use fs_components_widgets::icon::{Glyph, Tone, icon};
+use fs_components_widgets::icon::{Tone, icon, icon_names};
 
 use super::actions::{FileActions, ICON_BUTTON, icon_button};
 use super::commands::PADDING;
@@ -42,28 +42,28 @@ pub(in crate::file_manager) fn nav_row(
         for (what, glyph, tip, enabled, act) in [
             (
                 "go-back",
-                Glyph::Back,
+                icon_names::GO_PREVIOUS,
                 &labels.chrome.nav_back,
                 state.can_go_back(),
                 actions.plain(FilesState::go_back),
             ),
             (
                 "go-forward",
-                Glyph::Forward,
+                icon_names::GO_NEXT,
                 &labels.chrome.nav_forward,
                 state.can_go_forward(),
                 actions.plain(FilesState::go_forward),
             ),
             (
                 "go-up",
-                Glyph::Up,
+                icon_names::GO_UP,
                 &labels.chrome.nav_up,
                 state.can_go_up(),
                 actions.plain(FilesState::go_up),
             ),
             (
                 "reload",
-                Glyph::Reload,
+                icon_names::VIEW_REFRESH,
                 &labels.chrome.nav_reload,
                 true,
                 actions.plain(FilesState::retry),
@@ -93,8 +93,12 @@ pub(in crate::file_manager) fn nav_row(
         .w(room)
         .h(36.0)
         .overflow_clip()
-        .child(icon(Glyph::Home, 18.0, Tone::Kind))
-        .child(icon(Glyph::ChevronRight, 14.0, Tone::Muted))
+        .child(icon(icon_names::USER_HOME, 18.0, Tone::Kind))
+        .child(icon(
+            icon_names::FREESYNERGY_CHEVRON_RIGHT,
+            14.0,
+            Tone::Muted,
+        ))
         .child(super::places::crumbs(state, name, actions, room - 60.0));
     if !narrow {
         bar = bar.child(path);
@@ -102,7 +106,7 @@ pub(in crate::file_manager) fn nav_row(
     if search {
         if !narrow {
             bar = bar.child(div().flex_shrink_0().w(lupe).child(icon(
-                Glyph::Search,
+                icon_names::SYSTEM_SEARCH,
                 18.0,
                 Tone::Muted,
             )));

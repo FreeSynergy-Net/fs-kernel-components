@@ -10,7 +10,7 @@ use std::sync::{Arc, Mutex};
 
 use common::{Input, background, draw, ink, layout, serial};
 use fs_components_core::page_scope::{MemoryScope, PageScope};
-use fs_components_widgets::icon::Glyph;
+use fs_components_widgets::icon::icon_names;
 use fs_components_widgets::states::EmptyState;
 
 const W: u32 = 520;
@@ -27,7 +27,7 @@ fn say(log: &Log, word: &'static str) -> impl Fn() + Send + Sync + 'static + use
 fn two(log: &Log, scope: &MemoryScope) -> EmptyState {
     EmptyState::new("Nothing here yet")
         .id("e")
-        .glyph(Glyph::Calendar)
+        .glyph(icon_names::X_OFFICE_CALENDAR)
         .text("Make a board first, then tasks.")
         .scope(Arc::new(scope.clone()))
         .named_action("board", "New board", None, say(log, "board"))
@@ -105,7 +105,7 @@ fn the_three_pictures_differ_and_draw_something() {
     let (log, scope) = (Log::default(), MemoryScope::default());
     let one = EmptyState::new("Nothing here yet")
         .id("e")
-        .glyph(Glyph::Calendar)
+        .glyph(icon_names::X_OFFICE_CALENDAR)
         .text("Make a board first.")
         .action("New board", say(&log, "board"));
     let unmet = draw(

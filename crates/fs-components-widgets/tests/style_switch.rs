@@ -12,18 +12,18 @@ use blinc_layout::div::{Div, div};
 use common::serial;
 use fs_components_render::{set_style, use_style};
 use fs_components_styles::StyleId;
-use fs_components_widgets::icon::{Glyph, Tone, icon};
+use fs_components_widgets::icon::{Tone, icon, icon_names};
 use fs_components_widgets::{PinnedKind, pinned_icon};
 use styled::{STRIP, SWATCH, draw_styled};
 
 fn view() -> Div {
     let mut row = div().flex_row().gap(12.0);
     for glyph in [
-        Glyph::Folder,
-        Glyph::FileImage,
-        Glyph::FilePdf,
-        Glyph::FileSheet,
-        Glyph::FileCode,
+        icon_names::FOLDER,
+        icon_names::IMAGE_X_GENERIC,
+        icon_names::APPLICATION_PDF,
+        icon_names::X_OFFICE_SPREADSHEET,
+        icon_names::TEXT_X_SCRIPT,
     ] {
         row = row.child(icon(glyph, 56.0, Tone::Kind));
     }
@@ -125,7 +125,7 @@ fn the_folder_takes_the_colour_of_the_style_in_use() {
             fs_components_styles::styles::colour_roles::IconKind::Folder,
         );
         assert_eq!(
-            fs_components_widgets::icon::kind_colour(Glyph::Folder),
+            fs_components_widgets::icon::kind_colour(icon_names::FOLDER),
             Some(want),
             "{}",
             id.name()
@@ -143,8 +143,8 @@ fn an_outline_icon_takes_the_icon_set_of_the_style_in_use() {
         div()
             .flex_row()
             .gap(12.0)
-            .child(icon(Glyph::Close, 96.0, Tone::Normal))
-            .child(icon(Glyph::Search, 96.0, Tone::Normal))
+            .child(icon(icon_names::WINDOW_CLOSE, 96.0, Tone::Normal))
+            .child(icon(icon_names::SYSTEM_SEARCH, 96.0, Tone::Normal))
     };
     set_style(StyleId::Admin, false, &css);
     let admin = draw_styled(

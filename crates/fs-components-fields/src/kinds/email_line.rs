@@ -3,7 +3,7 @@
 //! Pattern: Strategy (one [`BasicField`] implementation, the `Line` variant inside the e-mail kind); the rule is
 //! the same `EmailAddress` of the contract crate as in the two-part variant, applied to the whole typed text.
 
-use fs_components_styles::Glyph;
+use fs_components_styles::{IconName, icon_names};
 use fs_components_words::TextId;
 use fs_kernel_types::values::{ContactValue, EmailAddress};
 
@@ -27,8 +27,8 @@ impl BasicField for EmailLine {
         "email"
     }
 
-    fn glyph(&self) -> Glyph {
-        Glyph::Mail
+    fn glyph(&self) -> IconName {
+        icon_names::MAIL_MESSAGE_NEW
     }
 
     fn segments(&self) -> &'static [Segment] {

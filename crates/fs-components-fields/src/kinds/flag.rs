@@ -3,7 +3,7 @@
 //! Pattern: Strategy (one [`BasicField`] implementation). One part, `true`, `false` or empty (not answered yet). The rule is the
 //! one of `fs-types` (`Flag`), not a copy. The input is a switch (`Entry::Switch`), not a text field.
 
-use fs_components_styles::Glyph;
+use fs_components_styles::{IconName, icon_names};
 use fs_kernel_types::{BasicValue, Flag as Value};
 
 use crate::field::{BasicField, Entry, Segment, is_blank};
@@ -24,8 +24,8 @@ impl BasicField for Flag {
         "flag"
     }
 
-    fn glyph(&self) -> Glyph {
-        Glyph::Check
+    fn glyph(&self) -> IconName {
+        icon_names::FREESYNERGY_CHECK
     }
 
     fn segments(&self) -> &'static [Segment] {
@@ -64,10 +64,10 @@ impl BasicField for Flag {
         }
     }
 
-    fn mark(&self, parts: &[String]) -> Option<Glyph> {
+    fn mark(&self, parts: &[String]) -> Option<IconName> {
         match self.join(parts).as_str() {
-            "true" => Some(Glyph::Check),
-            "false" => Some(Glyph::Close),
+            "true" => Some(icon_names::FREESYNERGY_CHECK),
+            "false" => Some(icon_names::WINDOW_CLOSE),
             _ => None,
         }
     }

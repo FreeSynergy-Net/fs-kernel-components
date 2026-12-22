@@ -13,7 +13,7 @@ use blinc_layout::svg::svg;
 use blinc_layout::text;
 use blinc_layout::widgets::text_input::set_focused_editable_node;
 use fs_components_editor::Doc;
-use fs_components_styles::{Glyph, Rgba, StyleId, style};
+use fs_components_styles::{Rgba, StyleId, icon_names, style};
 
 use crate::geometry::{Geometry, Leaf, Marker, Shape, Sort};
 use crate::look::Look;
@@ -91,7 +91,7 @@ fn check(
         b: byte(color.b),
         a: byte(color.a),
     };
-    svg(set.svg(Glyph::Check, rgba, Some(px)))
+    svg(set.svg(icon_names::FREESYNERGY_CHECK, rgba, Some(px)))
         .size(px, px)
         .color(color)
         .stroke_width(set.stroke * 2.4)

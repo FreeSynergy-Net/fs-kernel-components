@@ -10,7 +10,7 @@ use blinc_layout::div::{Div, div};
 use fs_components_commands::CommandId;
 use fs_components_widgets::detail_page;
 use fs_components_widgets::dropdown::dropdown;
-use fs_components_widgets::{CardAction, Glyph, HeadBar, head_button, head_face};
+use fs_components_widgets::{CardAction, HeadBar, head_button, head_face, icon_names};
 
 use super::actions::{Act, MenuFor, PeopleActions};
 use crate::people::commands::{COPY, EDIT, MAIL};
@@ -33,7 +33,7 @@ pub(super) fn head(
             let press: Act = Arc::new(move || run(EDIT, None));
             bar = bar.right(head_button(
                 &format!("{name}-edit"),
-                Glyph::Edit,
+                icon_names::DOCUMENT_EDIT,
                 &labels.edit,
                 false,
                 &press,
@@ -57,7 +57,7 @@ fn person_menu(state: &PeopleState, name: &str, actions: &PeopleActions, own_men
         let spoken = labels.person_menu.clone();
         let holder = div().id(format!("{name}-menu-person")).w_fit();
         return holder.child(
-            dropdown(move |_| head_face(Glyph::More, &spoken, true))
+            dropdown(move |_| head_face(icon_names::FREESYNERGY_MORE, &spoken, true))
                 .width(220.0)
                 .commands(
                     &items,
@@ -72,7 +72,7 @@ fn person_menu(state: &PeopleState, name: &str, actions: &PeopleActions, own_men
     // The press hands the place of the button to the program, as a menu opened by the keyboard would.
     head_button(
         &format!("{name}-menu-person"),
-        Glyph::More,
+        icon_names::FREESYNERGY_MORE,
         &labels.person_menu,
         true,
         &press,
@@ -105,14 +105,14 @@ fn card_actions(
     if field.kind == FieldKind::Mail {
         let (run, value) = (Arc::clone(run), value.clone());
         out.push(CardAction::new(
-            Glyph::Share,
+            icon_names::FREESYNERGY_SHARE,
             labels.mail_write.clone(),
             Arc::new(move || run(MAIL, Some(&value))),
         ));
     }
     let run = Arc::clone(run);
     out.push(CardAction::new(
-        Glyph::Copy,
+        icon_names::EDIT_COPY,
         labels.copy.clone(),
         Arc::new(move || run(COPY, Some(&value))),
     ));

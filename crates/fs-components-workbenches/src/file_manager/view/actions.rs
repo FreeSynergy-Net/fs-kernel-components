@@ -9,7 +9,7 @@ use blinc_cn::cn;
 use blinc_cn::components::button::{ButtonSize, ButtonVariant};
 use blinc_layout::div::{Div, div};
 use blinc_layout::widgets::button as layout_button;
-use fs_components_widgets::icon::{Glyph, Tone, icon};
+use fs_components_widgets::icon::{IconName, Tone, icon, icon_names};
 
 use crate::file_manager::context::PickedFile;
 use crate::file_manager::state::FilesState;
@@ -156,7 +156,7 @@ pub(super) fn plain_button(id: String, label: &str, act: &Act) -> Div {
 /// Enter and Space, like the other buttons.
 pub(super) fn icon_button(
     id: String,
-    glyph: Glyph,
+    glyph: IconName,
     tip: &str,
     flags: (bool, bool),
     act: &Act,
@@ -167,7 +167,7 @@ pub(super) fn icon_button(
 /// [`icon_button`] with a badge (a dot or a number) on its corner.
 pub(super) fn icon_button_marked(
     id: String,
-    glyph: Glyph,
+    glyph: IconName,
     tip: &str,
     (on, enabled): (bool, bool),
     act: &Act,
@@ -239,12 +239,12 @@ pub(super) fn text_menu_button(id: String, word: &str, open: bool, act: &Act) ->
         .child(
             div()
                 .pointer_events_none()
-                .child(icon(Glyph::Plus, 18.0, Tone::Accent)),
+                .child(icon(icon_names::LIST_ADD, 18.0, Tone::Accent)),
         )
         .child(blinc_layout::text(word).no_cursor().pointer_events_none())
         .child(
             div()
                 .pointer_events_none()
-                .child(icon(Glyph::Down, 14.0, Tone::Muted)),
+                .child(icon(icon_names::GO_DOWN, 14.0, Tone::Muted)),
         )
 }

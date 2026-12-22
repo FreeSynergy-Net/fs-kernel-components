@@ -5,7 +5,7 @@
 //! nothing, and [`check`] asks WITH the list. The stored text is the key of the entry, trimmed; what the reader sees is the label
 //! `<label>.<key>` (a translation key, ADR 0057), which the view of the input says through `Say`.
 
-use fs_components_styles::Glyph;
+use fs_components_styles::{IconName, icon_names};
 use fs_kernel_types::{Choice as Pick, TypeProblem};
 
 use crate::field::{BasicField, Segment};
@@ -34,8 +34,8 @@ impl BasicField for Choice {
         "choice"
     }
 
-    fn glyph(&self) -> Glyph {
-        Glyph::ViewList
+    fn glyph(&self) -> IconName {
+        icon_names::VIEW_LIST_DETAILS
     }
 
     fn segments(&self) -> &'static [Segment] {

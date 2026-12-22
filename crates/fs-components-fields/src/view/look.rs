@@ -8,7 +8,7 @@ use blinc_layout::div::GenericFont;
 use blinc_layout::prelude::text;
 use blinc_layout::svg::svg;
 use blinc_layout::text::Text;
-use fs_components_styles::{Glyph, Palette, Rgba, Style, StyleId, style};
+use fs_components_styles::{IconName, Palette, Rgba, Style, StyleId, style};
 
 /// How a component looks: a style and whether it is dark.
 #[derive(Debug, Clone, Copy)]
@@ -61,7 +61,7 @@ impl Look {
     /// The icon `glyph` as the style draws it, `size` pixels (None: the set's size), in `color`.
     pub fn icon(
         &self,
-        glyph: Glyph,
+        glyph: IconName,
         size: Option<f32>,
         color: Rgba,
     ) -> impl blinc_layout::prelude::ElementBuilder + use<> {

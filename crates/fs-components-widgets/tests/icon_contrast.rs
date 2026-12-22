@@ -8,21 +8,21 @@ mod common;
 
 use blinc_theme::{ColorToken, ThemeState};
 use fs_components_styles::Rgba;
-use fs_components_widgets::icon::{Glyph, MIN_ICON_CONTRAST, kind_colour};
+use fs_components_widgets::icon::{IconName, MIN_ICON_CONTRAST, icon_names, kind_colour};
 use fs_components_widgets::{sheet_edge, sheet_edge_by};
 
-const SHEETS: [Glyph; 11] = [
-    Glyph::FileText,
-    Glyph::FileImage,
-    Glyph::FileArchive,
-    Glyph::FileAudio,
-    Glyph::FileVideo,
-    Glyph::FilePdf,
-    Glyph::FileSheet,
-    Glyph::FileDoc,
-    Glyph::FileSlides,
-    Glyph::FileCode,
-    Glyph::FileUnknown,
+const SHEETS: [IconName; 11] = [
+    icon_names::TEXT_X_GENERIC,
+    icon_names::IMAGE_X_GENERIC,
+    icon_names::PACKAGE_X_GENERIC,
+    icon_names::AUDIO_X_GENERIC,
+    icon_names::VIDEO_X_GENERIC,
+    icon_names::APPLICATION_PDF,
+    icon_names::X_OFFICE_SPREADSHEET,
+    icon_names::X_OFFICE_DOCUMENT,
+    icon_names::X_OFFICE_PRESENTATION,
+    icon_names::TEXT_X_SCRIPT,
+    icon_names::FREESYNERGY_FILE_UNKNOWN,
 ];
 
 fn grounds() -> Vec<Rgba> {

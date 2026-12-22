@@ -223,7 +223,7 @@ fn a_kind_without_an_object_is_still_marked() {
 #[test]
 fn a_phone_field_has_the_freedesktop_phone_icon() {
     assert_eq!(
-        FieldKind::of_block("field-phone").glyph().icon_name(),
+        FieldKind::of_block("field-phone").glyph().as_str(),
         "call-start"
     );
 }

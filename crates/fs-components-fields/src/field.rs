@@ -6,7 +6,7 @@
 //! crate `fs-types` (`values`); the other types follow JSContact and RFC 3339 and move to the
 //! types crate of Thread T when it is tagged.
 
-use fs_components_styles::Glyph;
+use fs_components_styles::IconName;
 
 use fs_components_words::TextId;
 
@@ -49,7 +49,7 @@ pub trait BasicField: Send + Sync {
     fn key(&self) -> &'static str;
 
     /// The icon of the type.
-    fn glyph(&self) -> Glyph;
+    fn glyph(&self) -> IconName;
 
     /// The parts, in order.
     fn segments(&self) -> &'static [Segment];
@@ -76,7 +76,7 @@ pub trait BasicField: Send + Sync {
     }
 
     /// An icon that says the value in a compact line or a cell instead of text (a yes is a check, a no a cross); `None`: text.
-    fn mark(&self, _parts: &[String]) -> Option<Glyph> {
+    fn mark(&self, _parts: &[String]) -> Option<IconName> {
         None
     }
 

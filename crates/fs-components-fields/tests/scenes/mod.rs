@@ -11,7 +11,7 @@ use fs_components_styles::styles::block_tokens;
 use fs_components_widgets::dialogs::{
     ChoiceDialog, ChoiceOption, ConfirmDialog, Labels, LicenseDialog, modal,
 };
-use fs_components_widgets::icon::Glyph;
+use fs_components_widgets::icon::icon_names;
 use fs_components_widgets::states::{
     Alert, EmptyState, Labels as StateLabels, PartialNotice, Severity, Skeleton,
 };
@@ -207,7 +207,7 @@ fn states_scene() -> Div {
         .child(
             EmptyState::new("No appointments in this period")
                 .id("em")
-                .glyph(Glyph::Calendar)
+                .glyph(icon_names::X_OFFICE_CALENDAR)
                 .text("Create one or pick another period.")
                 .action("Create appointment", || {})
                 .build(),

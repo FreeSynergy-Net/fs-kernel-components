@@ -5,7 +5,7 @@
 //! person reads. Name order and sort rules differ by culture; this type uses the Western order
 //! and says so: other orders are Unsupported until `Name.isOrdered` and `defaultSeparator` are read.
 
-use fs_components_styles::Glyph;
+use fs_components_styles::{IconName, icon_names};
 
 use super::email::padded;
 use crate::field::{BasicField, Segment, is_blank};
@@ -58,8 +58,8 @@ impl BasicField for Name {
         "name"
     }
 
-    fn glyph(&self) -> Glyph {
-        Glyph::Person
+    fn glyph(&self) -> IconName {
+        icon_names::AVATAR_DEFAULT
     }
 
     fn segments(&self) -> &'static [Segment] {

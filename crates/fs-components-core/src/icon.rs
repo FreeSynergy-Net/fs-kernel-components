@@ -10,7 +10,7 @@ use blinc_theme::{ColorToken, ThemeState};
 use fs_components_styles::styles::colour_roles::{self, IconKind};
 use fs_components_styles::{Rgba, current_style, style};
 
-pub use fs_components_styles::Glyph;
+pub use fs_components_styles::{IconName, icon_names};
 
 use crate::Element;
 
@@ -46,32 +46,32 @@ fn rgba(c: blinc_core::Color) -> Rgba {
 }
 
 /// The kind of file a glyph shows, if it shows one.
-fn kind_of(glyph: Glyph) -> Option<IconKind> {
+fn kind_of(glyph: IconName) -> Option<IconKind> {
     Some(match glyph {
-        Glyph::Folder => IconKind::Folder,
-        Glyph::FileImage => IconKind::Image,
-        Glyph::FileText => IconKind::Text,
-        Glyph::FileArchive => IconKind::Archive,
-        Glyph::FileAudio => IconKind::Audio,
-        Glyph::FileVideo => IconKind::Video,
-        Glyph::FilePdf => IconKind::Pdf,
-        Glyph::FileSheet => IconKind::Sheet,
-        Glyph::FileDoc => IconKind::Doc,
-        Glyph::FileSlides => IconKind::Slides,
-        Glyph::FileCode => IconKind::Code,
-        Glyph::FileUnknown => IconKind::Unknown,
+        icon_names::FOLDER => IconKind::Folder,
+        icon_names::IMAGE_X_GENERIC => IconKind::Image,
+        icon_names::TEXT_X_GENERIC => IconKind::Text,
+        icon_names::PACKAGE_X_GENERIC => IconKind::Archive,
+        icon_names::AUDIO_X_GENERIC => IconKind::Audio,
+        icon_names::VIDEO_X_GENERIC => IconKind::Video,
+        icon_names::APPLICATION_PDF => IconKind::Pdf,
+        icon_names::X_OFFICE_SPREADSHEET => IconKind::Sheet,
+        icon_names::X_OFFICE_DOCUMENT => IconKind::Doc,
+        icon_names::X_OFFICE_PRESENTATION => IconKind::Slides,
+        icon_names::TEXT_X_SCRIPT => IconKind::Code,
+        icon_names::FREESYNERGY_FILE_UNKNOWN => IconKind::Unknown,
         _ => return None,
     })
 }
 
 /// The colour of the kind of file a glyph shows, in the style in use ([`fs_components_styles::current_style`]); other glyphs
 /// have none and read as text. The colours are tokens of the style (`styles::colour_roles`), so a change of style changes them.
-pub fn kind_colour(glyph: Glyph) -> Option<Rgba> {
+pub fn kind_colour(glyph: IconName) -> Option<Rgba> {
     kind_of(glyph).map(|kind| colour_roles::kind_colour(current_style(), kind))
 }
 
 /// The colour of a tone (`glyph`: the kind it shows, if the tone is `Kind`).
-pub fn tone_colour(tone: Tone, glyph: Option<Glyph>) -> blinc_core::Color {
+pub fn tone_colour(tone: Tone, glyph: Option<IconName>) -> blinc_core::Color {
     let theme = ThemeState::get();
     match tone {
         Tone::Kind => glyph.and_then(kind_colour).map_or_else(
@@ -92,14 +92,19 @@ pub fn tone_colour(tone: Tone, glyph: Option<Glyph>) -> blinc_core::Color {
 }
 
 /// The icon `glyph`, `px` pixels square, in `tone`.
-pub fn icon(glyph: Glyph, px: f32, tone: Tone) -> impl Element + use<> {
+pub fn icon(glyph: IconName, px: f32, tone: Tone) -> impl Element + use<> {
     icon_stroked(glyph, px, tone, None)
 }
 
 /// Like [`icon`] with a line at least `least` device pixels wide (`None`: the style's own line). A thin line of a small
 /// symbol (the style's 1.2 on a 24 grid is 0.7 px at 14 px) is smeared over two pixels and never reaches
 /// [`MIN_ICON_CONTRAST`] against its ground, light on dark least of all (the arrow of the selected row under Craft).
-pub fn icon_stroked(glyph: Glyph, px: f32, tone: Tone, least: Option<f32>) -> impl Element + use<> {
+pub fn icon_stroked(
+    glyph: IconName,
+    px: f32,
+    tone: Tone,
+    least: Option<f32>,
+) -> impl Element + use<> {
     let theme = ThemeState::get();
     let colour = match tone {
         Tone::Kind => {
@@ -132,69 +137,84 @@ pub fn icon_stroked(glyph: Glyph, px: f32, tone: Tone, least: Option<f32>) -> im
 }
 
 /// The glyph of a media type: what a folder or a file of this kind looks like. `None` = a folder is asked with
-/// `folder`; an unknown type is [`Glyph::FileUnknown`].
-pub fn glyph_of(media_type: &str, folder: bool) -> Glyph {
+/// `folder`; an unknown type is [`icon_names::FREESYNERGY_FILE_UNKNOWN`].
+pub fn glyph_of(media_type: &str, folder: bool) -> IconName {
     if folder {
-        return Glyph::Folder;
+        return icon_names::FOLDER;
     }
     let (major, sub) = media_type.split_once('/').unwrap_or((media_type, ""));
     match major {
-        "image" => Glyph::FileImage,
-        "audio" => Glyph::FileAudio,
-        "video" => Glyph::FileVideo,
+        "image" => icon_names::IMAGE_X_GENERIC,
+        "audio" => icon_names::AUDIO_X_GENERIC,
+        "video" => icon_names::VIDEO_X_GENERIC,
         "text" => match sub {
-            "csv" | "tab-separated-values" => Glyph::FileSheet,
-            "html" | "css" | "javascript" => Glyph::FileCode,
-            s if s.starts_with("x-") => Glyph::FileCode,
-            _ => Glyph::FileText,
+            "csv" | "tab-separated-values" => icon_names::X_OFFICE_SPREADSHEET,
+            "html" | "css" | "javascript" => icon_names::TEXT_X_SCRIPT,
+            s if s.starts_with("x-") => icon_names::TEXT_X_SCRIPT,
+            _ => icon_names::TEXT_X_GENERIC,
         },
         "application" => match sub {
-            "pdf" => Glyph::FilePdf,
-            "zip" | "gzip" | "x-tar" | "x-7z-compressed" | "x-rar-compressed" => Glyph::FileArchive,
-            "json" | "xml" | "yaml" | "toml" | "sql" | "javascript" => Glyph::FileCode,
-            s if s.contains("spreadsheet") || s.contains("excel") => Glyph::FileSheet,
-            s if s.contains("presentation") || s.contains("powerpoint") => Glyph::FileSlides,
+            "pdf" => icon_names::APPLICATION_PDF,
+            "zip" | "gzip" | "x-tar" | "x-7z-compressed" | "x-rar-compressed" => {
+                icon_names::PACKAGE_X_GENERIC
+            }
+            "json" | "xml" | "yaml" | "toml" | "sql" | "javascript" => icon_names::TEXT_X_SCRIPT,
+            s if s.contains("spreadsheet") || s.contains("excel") => {
+                icon_names::X_OFFICE_SPREADSHEET
+            }
+            s if s.contains("presentation") || s.contains("powerpoint") => {
+                icon_names::X_OFFICE_PRESENTATION
+            }
             s if s.contains("wordprocessing")
                 || s.contains("opendocument.text")
                 || s.contains("msword") =>
             {
-                Glyph::FileDoc
+                icon_names::X_OFFICE_DOCUMENT
             }
-            _ => Glyph::FileUnknown,
+            _ => icon_names::FREESYNERGY_FILE_UNKNOWN,
         },
-        _ => Glyph::FileUnknown,
+        _ => icon_names::FREESYNERGY_FILE_UNKNOWN,
     }
 }
 
 #[cfg(test)]
 mod tests {
-    use super::{Glyph, glyph_of, kind_colour};
+    use super::{glyph_of, icon_names, kind_colour};
 
     #[test]
     fn a_media_type_has_the_glyph_of_its_kind() {
-        assert_eq!(glyph_of("image/jpeg", false), Glyph::FileImage);
-        assert_eq!(glyph_of("application/pdf", false), Glyph::FilePdf);
-        assert_eq!(glyph_of("application/zip", false), Glyph::FileArchive);
-        assert_eq!(glyph_of("text/markdown", false), Glyph::FileText);
-        assert_eq!(glyph_of("text/x-rust", false), Glyph::FileCode);
-        assert_eq!(glyph_of("text/csv", false), Glyph::FileSheet);
+        assert_eq!(glyph_of("image/jpeg", false), icon_names::IMAGE_X_GENERIC);
+        assert_eq!(
+            glyph_of("application/pdf", false),
+            icon_names::APPLICATION_PDF
+        );
+        assert_eq!(
+            glyph_of("application/zip", false),
+            icon_names::PACKAGE_X_GENERIC
+        );
+        assert_eq!(glyph_of("text/markdown", false), icon_names::TEXT_X_GENERIC);
+        assert_eq!(glyph_of("text/x-rust", false), icon_names::TEXT_X_SCRIPT);
+        assert_eq!(
+            glyph_of("text/csv", false),
+            icon_names::X_OFFICE_SPREADSHEET
+        );
         assert_eq!(
             glyph_of(
                 "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                 false
             ),
-            Glyph::FileSheet
+            icon_names::X_OFFICE_SPREADSHEET
         );
         assert_eq!(
             glyph_of("application/octet-stream", false),
-            Glyph::FileUnknown
+            icon_names::FREESYNERGY_FILE_UNKNOWN
         );
-        assert_eq!(glyph_of("", true), Glyph::Folder);
+        assert_eq!(glyph_of("", true), icon_names::FOLDER);
     }
 
     #[test]
     fn file_kinds_have_a_colour_and_actions_follow_the_theme() {
-        assert!(kind_colour(Glyph::Folder).is_some());
-        assert!(kind_colour(Glyph::Trash).is_none());
+        assert!(kind_colour(icon_names::FOLDER).is_some());
+        assert!(kind_colour(icon_names::USER_TRASH).is_none());
     }
 }

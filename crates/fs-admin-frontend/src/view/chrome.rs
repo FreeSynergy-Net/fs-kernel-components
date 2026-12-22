@@ -10,7 +10,7 @@ use blinc_cn::cn;
 use blinc_cn::components::button::ButtonVariant;
 use blinc_layout::div::{Div, div};
 use fs_components_fields::{Look, Say};
-use fs_components_styles::Glyph;
+use fs_components_styles::icon_names;
 use fs_components_widgets::Element;
 
 use crate::messages::{Message, MessageKind};
@@ -128,8 +128,8 @@ pub fn message_bar(
     let mut column = div().flex_col().gap_px(s.spacing.xs).w_full();
     for m in messages {
         let (color, glyph) = match m.kind {
-            MessageKind::Success => (pal.success, Glyph::Check),
-            MessageKind::Error => (pal.error, Glyph::Warning),
+            MessageKind::Success => (pal.success, icon_names::FREESYNERGY_CHECK),
+            MessageKind::Error => (pal.error, icon_names::DIALOG_WARNING),
         };
         let text = say.say(&format!("message.{}", m.code));
         let id = m.id;

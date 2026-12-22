@@ -4,7 +4,7 @@
 //! lone `\r` becomes `\n`) and no blank lines or spaces at its end. The compact line and the list cell show the first line that
 //! has text, and a mark when more follows, so a row stays one line.
 
-use fs_components_styles::Glyph;
+use fs_components_styles::{IconName, icon_names};
 
 use crate::field::{BasicField, Segment, is_blank};
 use crate::problem::Problem;
@@ -32,8 +32,8 @@ impl BasicField for Multiline {
         "multiline"
     }
 
-    fn glyph(&self) -> Glyph {
-        Glyph::FileText
+    fn glyph(&self) -> IconName {
+        icon_names::TEXT_X_GENERIC
     }
 
     fn segments(&self) -> &'static [Segment] {

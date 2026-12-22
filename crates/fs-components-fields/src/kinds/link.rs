@@ -4,7 +4,7 @@
 //! links: another scheme (`javascript:`, `data:`, `file:`) is refused, because a link is opened by activating it and the
 //! scheme decides what then runs. The joined form is the trimmed address as it was typed; nothing is rewritten.
 
-use fs_components_styles::Glyph;
+use fs_components_styles::{IconName, icon_names};
 
 use crate::field::{BasicField, Segment, is_blank};
 use crate::problem::Problem;
@@ -37,8 +37,8 @@ impl BasicField for Link {
         "link"
     }
 
-    fn glyph(&self) -> Glyph {
-        Glyph::Share
+    fn glyph(&self) -> IconName {
+        icon_names::FREESYNERGY_SHARE
     }
 
     fn segments(&self) -> &'static [Segment] {

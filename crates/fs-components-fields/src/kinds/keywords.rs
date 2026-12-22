@@ -4,7 +4,7 @@
 //! trimmed, NFC, lower case, no duplicates, sorted; 64 characters each, 256 words). The type has ONE part, the typed list; the input
 //! (`view/keywords.rs`) shows the words as chips, the stored text is the canonical one ("a, b, c").
 
-use fs_components_styles::Glyph;
+use fs_components_styles::{IconName, icon_names};
 use fs_kernel_types::{BasicValue, Keywords as Set, TypeProblem};
 
 use crate::field::{BasicField, Segment, is_blank};
@@ -30,8 +30,8 @@ impl BasicField for Keywords {
         "keywords"
     }
 
-    fn glyph(&self) -> Glyph {
-        Glyph::Filter
+    fn glyph(&self) -> IconName {
+        icon_names::FREESYNERGY_FILTER
     }
 
     fn segments(&self) -> &'static [Segment] {

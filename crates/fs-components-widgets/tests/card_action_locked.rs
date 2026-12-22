@@ -22,12 +22,12 @@ use fs_components_core::form_read::TargetType;
 use fs_components_core::form_write::WriteRefused;
 use fs_components_widgets::detail_page::Field;
 use fs_components_widgets::field_card::STYLES;
-use fs_components_widgets::{CardAction, FieldCard, Glyph};
+use fs_components_widgets::{CardAction, FieldCard, icon_names};
 
 fn counting(ran: &Arc<AtomicU32>) -> CardAction {
     let seen = Arc::clone(ran);
     CardAction::new(
-        Glyph::Copy,
+        icon_names::EDIT_COPY,
         "Remove",
         Arc::new(move || {
             seen.fetch_add(1, Ordering::Relaxed);
@@ -36,7 +36,7 @@ fn counting(ran: &Arc<AtomicU32>) -> CardAction {
 }
 
 fn card(free: &Arc<AtomicU32>, blocked: &Arc<AtomicU32>, why: &str) -> FieldCard {
-    FieldCard::new(Glyph::Info, "Package", "pkg-7")
+    FieldCard::new(icon_names::DIALOG_INFORMATION, "Package", "pkg-7")
         .action(counting(free))
         .action(counting(blocked).locked(WriteRefused::new("no-right"), why))
 }

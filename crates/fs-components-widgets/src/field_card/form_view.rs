@@ -8,7 +8,7 @@ use std::sync::{Mutex, PoisonError};
 use blinc_layout::div::{Div, div};
 use fs_components_core::form_read::FormInput;
 use fs_components_core::form_view::prelude::*;
-use fs_components_core::icon::Glyph;
+use fs_components_core::icon::icon_names;
 use fs_components_core::referent::ShownText;
 
 use super::FieldCard;
@@ -45,7 +45,7 @@ impl BlincMounted for MountedCards {
                 })
                 .map_or_else(String::new, ShownText::into_string);
             let name = row.label_in("label", &*self.1.say);
-            let card = FieldCard::new(Glyph::Person, &label, &name);
+            let card = FieldCard::new(icon_names::AVATAR_DEFAULT, &label, &name);
             out = out.child(card.build(&format!("field-card-{n}")));
         }
         out

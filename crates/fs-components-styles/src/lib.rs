@@ -20,17 +20,18 @@
     clippy::cast_possible_truncation
 )]
 
+mod builtin_drawings;
+pub mod builtin_icons;
 mod builtin_style;
 mod chosen;
 pub mod color;
 pub mod content_colour;
 mod current;
 pub mod effects;
-mod glyph;
-mod glyph_label;
-mod glyph_names;
+pub mod icon_context;
 pub mod icon_lookup;
 pub mod icon_name;
+pub mod icon_names;
 mod icons;
 #[cfg(feature = "conformance")]
 pub mod icons_kit;
@@ -56,8 +57,7 @@ pub use color::Rgba;
 pub use content_colour::ContentLook;
 pub use current::{current_look, current_style, set_current_look, set_current_style};
 pub use effects::{Effects, FocusRing, Shadow, Surface};
-pub use glyph::Glyph;
-pub use glyph_names::IconContext;
+pub use icon_context::IconContext;
 pub use icon_lookup::{FoundIcon, IconLookup, IconPicture, IconSize, Icons, MissingIcon, Png, Svg};
 pub use icon_name::{IconName, IconNameProblem};
 pub use icons::{Cap, IconSet, Join};

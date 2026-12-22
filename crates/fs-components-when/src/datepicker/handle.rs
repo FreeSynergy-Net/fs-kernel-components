@@ -11,7 +11,7 @@ use fs_components_fields::{FieldInput, Kind, Look, Say};
 use fs_components_widgets::focus::FocusTo;
 use fs_components_widgets::live::Live;
 use fs_components_widgets::popover::{Labels, Popover};
-use fs_components_widgets::{Glyph, Tone, icon_stroked};
+use fs_components_widgets::{Tone, icon_names, icon_stroked};
 use fs_components_words::{DateNames, Locale, Localized};
 
 use super::core::Core;
@@ -178,7 +178,12 @@ impl<M: SmallMonth> DatePicker<M> {
                 .attr("role", "button")
                 .attr("tabindex", "0")
                 .attr("aria-label", label.clone())
-                .child(icon_stroked(Glyph::Calendar, 16.0, Tone::Normal, None))
+                .child(icon_stroked(
+                    icon_names::X_OFFICE_CALENDAR,
+                    16.0,
+                    Tone::Normal,
+                    None,
+                ))
         };
         let month = self.month();
         let panel = move || month.element(MONTH.0, MONTH.1);

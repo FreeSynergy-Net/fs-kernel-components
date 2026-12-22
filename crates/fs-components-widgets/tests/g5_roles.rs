@@ -8,7 +8,7 @@ use std::sync::Arc;
 
 use blinc_layout::div::div;
 use common::{attr, layout, serial};
-use fs_components_widgets::{AvatarGroup, CardAction, FieldCard, Glyph, HeadBar, Person};
+use fs_components_widgets::{AvatarGroup, CardAction, FieldCard, HeadBar, Person, icon_names};
 
 #[test]
 fn the_header_bar_is_a_named_toolbar_with_a_heading() {
@@ -42,15 +42,13 @@ fn a_header_bar_without_a_title_has_no_empty_name() {
 fn a_card_is_a_group_named_by_its_label_or_else_its_value() {
     let _g = serial();
     let act: Arc<dyn Fn() + Send + Sync> = Arc::new(|| {});
-    let with = FieldCard::new(Glyph::Mail, "Work", "ada@example.org").action(CardAction::new(
-        Glyph::Copy,
-        "Copy",
-        Arc::clone(&act),
-    ));
+    let with = FieldCard::new(icon_names::MAIL_MESSAGE_NEW, "Work", "ada@example.org").action(
+        CardAction::new(icon_names::EDIT_COPY, "Copy", Arc::clone(&act)),
+    );
     let tree = layout(with.build("fc1"), 400.0, 120.0);
     assert_eq!(attr(&tree, "fc1", "role").as_deref(), Some("group"));
     assert_eq!(attr(&tree, "fc1", "aria-label").as_deref(), Some("Work"));
-    let bare = FieldCard::new(Glyph::Mail, "", "ada@example.org");
+    let bare = FieldCard::new(icon_names::MAIL_MESSAGE_NEW, "", "ada@example.org");
     let tree = layout(bare.build("fc2"), 400.0, 120.0);
     assert_eq!(
         attr(&tree, "fc2", "aria-label").as_deref(),

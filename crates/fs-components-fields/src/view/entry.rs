@@ -8,7 +8,7 @@
 use std::sync::Arc;
 
 use blinc_layout::div::{Div, div};
-use fs_components_styles::Glyph;
+use fs_components_styles::{IconName, icon_names};
 
 use super::Look;
 use super::input::Inner;
@@ -63,7 +63,7 @@ fn arrows(inner: &Arc<Inner>, i: usize) -> Div {
     let s = inner.look.style;
     let pal = inner.look.palette();
     let half = s.heights.control / 2.0;
-    let arrow = |part: &str, glyph: Glyph, delta: i32| {
+    let arrow = |part: &str, glyph: IconName, delta: i32| {
         let on = Arc::clone(inner);
         let mut button = div()
             .class("fs-field-step")
@@ -87,6 +87,6 @@ fn arrows(inner: &Arc<Inner>, i: usize) -> Div {
         .rounded(s.radii.control)
         .border(1.0, Look::color(pal.border))
         .bg(Look::color(pal.field))
-        .child(arrow("up", Glyph::ChevronUp, 1))
-        .child(arrow("down", Glyph::Down, -1))
+        .child(arrow("up", icon_names::FREESYNERGY_CHEVRON_UP, 1))
+        .child(arrow("down", icon_names::GO_DOWN, -1))
 }

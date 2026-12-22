@@ -3,7 +3,7 @@
 //! Pattern: Strategy (one [`BasicField`] implementation, the `Line` variant inside the phone kind); the rule is
 //! the same `PhoneNumber` (E.164) of the contract crate as in the two-part variant, applied to the whole typed text.
 
-use fs_components_styles::Glyph;
+use fs_components_styles::{IconName, icon_names};
 use fs_components_words::TextId;
 use fs_kernel_types::values::{ContactValue, PhoneNumber};
 
@@ -26,8 +26,8 @@ impl BasicField for PhoneLine {
         "phone"
     }
 
-    fn glyph(&self) -> Glyph {
-        Glyph::Phone
+    fn glyph(&self) -> IconName {
+        icon_names::CALL_START
     }
 
     fn segments(&self) -> &'static [Segment] {

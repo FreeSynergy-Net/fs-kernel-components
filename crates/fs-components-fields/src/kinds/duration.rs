@@ -7,7 +7,7 @@
 
 use std::fmt::Write;
 
-use fs_components_styles::Glyph;
+use fs_components_styles::{IconName, icon_names};
 use fs_kernel_types::{BasicValue, Duration as Span};
 
 use super::email::padded;
@@ -46,8 +46,8 @@ impl BasicField for Duration {
         "duration"
     }
 
-    fn glyph(&self) -> Glyph {
-        Glyph::History
+    fn glyph(&self) -> IconName {
+        icon_names::DOCUMENT_OPEN_RECENT
     }
 
     fn segments(&self) -> &'static [Segment] {

@@ -12,7 +12,7 @@ use blinc_layout::text;
 
 use blinc_theme::{ColorToken, ThemeState};
 
-use crate::icon::{Glyph, Tone, icon_stroked};
+use crate::icon::{IconName, Tone, icon_names, icon_stroked};
 
 /// The style sheet of the bar and its buttons.
 pub const STYLES: &str = r"
@@ -35,8 +35,8 @@ const SYMBOL: f32 = 18.0;
 /// The look of a button, with no behaviour: for a trigger that another element (a dropdown) makes pressable and a tab stop.
 /// `spoken` says what it does, for a screen reader and as the tooltip. `turned` rotates the symbol a quarter turn (three dots become
 /// the vertical ones).
-pub fn head_face(glyph: Glyph, spoken: &str, turned: bool) -> Div {
-    let symbol = if turned && matches!(glyph, Glyph::More) {
+pub fn head_face(glyph: IconName, spoken: &str, turned: bool) -> Div {
+    let symbol = if turned && matches!(glyph, icon_names::FREESYNERGY_MORE) {
         vertical_dots()
     } else {
         let symbol = div().child(icon_stroked(glyph, SYMBOL, Tone::Normal, Some(1.8)));
@@ -65,7 +65,7 @@ fn vertical_dots() -> Div {
 }
 
 /// A round button with a symbol, a tab stop. `id` lets a program or a test find it; see [`head_face`] for the rest.
-pub fn head_button(id: &str, glyph: Glyph, spoken: &str, turned: bool, press: &Press) -> Div {
+pub fn head_button(id: &str, glyph: IconName, spoken: &str, turned: bool, press: &Press) -> Div {
     let press = Arc::clone(press);
     head_face(glyph, spoken, turned)
         .id(id)

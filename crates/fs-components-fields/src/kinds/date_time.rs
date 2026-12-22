@@ -7,7 +7,7 @@
 //! without offset is a wall-clock time (RFC 8984 `LocalDateTime`): shown as written, never given a `Z`, never converted. A bare
 //! `full-date` (`2026-11-27`) fills the date part only; the time stays to be entered. The date part follows [`Date`].
 
-use fs_components_styles::Glyph;
+use fs_components_styles::{IconName, icon_names};
 use fs_kernel_types::{BasicValue, DateTime as Instant, LocalDateTime, Utc};
 
 use super::date::Date;
@@ -87,8 +87,8 @@ impl BasicField for DateTime {
         "dateTime"
     }
 
-    fn glyph(&self) -> Glyph {
-        Glyph::Calendar
+    fn glyph(&self) -> IconName {
+        icon_names::X_OFFICE_CALENDAR
     }
 
     fn segments(&self) -> &'static [Segment] {

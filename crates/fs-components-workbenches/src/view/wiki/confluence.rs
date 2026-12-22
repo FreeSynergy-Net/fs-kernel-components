@@ -7,7 +7,7 @@ use blinc_layout::prelude::ElementBuilder;
 use blinc_layout::text;
 use blinc_layout::widgets::scroll::{Scroll, SharedScrollPhysics, scroll};
 use blinc_layout::widgets::text_area::SharedTextAreaState;
-use fs_components_widgets::icon::{Glyph, Tone, icon};
+use fs_components_widgets::icon::{Tone, icon, icon_names};
 use fs_components_widgets::{Document, LinkHandler, TextView};
 
 use super::head::{crumbs, lang_switch, notice_band, state_chip};
@@ -38,7 +38,7 @@ pub(crate) fn confluence(
         })
         .flex_row()
         .items_center()
-        .child(icon(Glyph::FileText, 22.0, Tone::Accent));
+        .child(icon(icon_names::TEXT_X_GENERIC, 22.0, Tone::Accent));
     let search_box = if narrow {
         div().flex_1().min_w(0.0).child(search)
     } else {
@@ -174,7 +174,7 @@ pub(crate) fn main(
                 .flex_row()
                 .items_center()
                 .on_click(move |_| edit())
-                .child(icon(Glyph::Edit, 16.0, Tone::Normal))
+                .child(icon(icon_names::DOCUMENT_EDIT, 16.0, Tone::Normal))
                 .child(text(&labels.edit).no_cursor()),
         );
     }

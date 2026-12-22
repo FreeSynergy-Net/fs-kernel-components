@@ -8,7 +8,7 @@ use blinc_layout::InstanceKey;
 use blinc_layout::div::{Div, div};
 use blinc_layout::text;
 use blinc_layout::widgets::scroll::scroll;
-use fs_components_widgets::icon::{Glyph, Tone, icon, icon_stroked};
+use fs_components_widgets::icon::{Tone, icon, icon_names, icon_stroked};
 use fs_components_widgets::list_view::fit_cell;
 
 use super::tree::PageTree;
@@ -139,9 +139,9 @@ pub(super) fn tree_scroll(
         }
         if node.folder {
             let chevron = if row.open {
-                Glyph::Down
+                icon_names::GO_DOWN
             } else {
-                Glyph::ChevronRight
+                icon_names::FREESYNERGY_CHEVRON_RIGHT
             };
             // The open row that is shown has the selection as its ground: the muted tone is gone there (finding B2).
             let tone = if here { Tone::Normal } else { Tone::Muted };
@@ -164,9 +164,9 @@ pub(super) fn tree_scroll(
             );
         }
         let glyph = if plain_folder {
-            Glyph::Folder
+            icon_names::FOLDER
         } else {
-            Glyph::FileText
+            icon_names::TEXT_X_GENERIC
         };
         let kind = match look {
             Look::Icons if plain_folder => icon(glyph, 17.0, Tone::Kind),

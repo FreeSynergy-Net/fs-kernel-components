@@ -82,7 +82,7 @@ pub use disclosure::{Accordion, Disclosure, Section};
 pub use field_card::{CardAction, FieldCard};
 pub use file_preview::{Fact, FilePreview, PreviewContent, SafeText, picture_fits, safe_text};
 pub use file_tile::{FileTile, TileGrid};
-pub use fs_components_core::icon::{Glyph, Tone, icon, icon_stroked};
+pub use fs_components_core::icon::{IconName, Tone, icon, icon_names, icon_stroked};
 pub use fs_components_core::icon_export::{export_theme, index_theme};
 pub use fs_components_core::icon_kind::{PinnedKind, pinned_icon, sheet_edge, sheet_edge_by};
 pub use fs_components_core::icon_named::{icon_named, icon_named_stroked, set_icon_theme};

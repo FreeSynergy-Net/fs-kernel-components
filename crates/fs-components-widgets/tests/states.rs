@@ -10,7 +10,7 @@ use blinc_layout::div::div;
 use blinc_layout::prelude::text;
 use common::{Input, layout, serial};
 use fs_components_mf2::check_pairs;
-use fs_components_widgets::icon::Glyph;
+use fs_components_widgets::icon::icon_names;
 use fs_components_widgets::states::{
     Alert, EmptyState, Labels, Load, PartialNotice, Severity, Skeleton, Surface, TEXTS,
 };
@@ -19,7 +19,7 @@ use fs_components_words::{Locale, Localized};
 fn surface(log: &Arc<Mutex<Vec<&'static str>>>) -> Surface {
     let (a, b) = (Arc::clone(log), Arc::clone(log));
     let empty = EmptyState::new("No appointments")
-        .glyph(Glyph::Calendar)
+        .glyph(icon_names::X_OFFICE_CALENDAR)
         .text("Nothing in this period.")
         .action("Create appointment", move || {
             a.lock().unwrap().push("create");

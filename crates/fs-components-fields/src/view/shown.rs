@@ -4,7 +4,7 @@
 //! A line that can say words (the display has `Say`) says the value in words (`BasicField::word`); a line that has no `Say`
 //! (compact, cell) draws the mark (`BasicField::mark`) when the type has one; every other value is its text.
 
-use fs_components_styles::Glyph;
+use fs_components_styles::IconName;
 
 use super::Say;
 use crate::field::BasicField;
@@ -13,7 +13,7 @@ use crate::field::BasicField;
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) enum Shown {
     /// An icon in place of text.
-    Mark(Glyph),
+    Mark(IconName),
     /// A line of text.
     Text(String),
 }
@@ -42,6 +42,7 @@ pub(super) fn shown(
 mod tests {
     use super::*;
     use crate::kinds::Kind;
+    use fs_components_styles::icon_names;
 
     fn p(t: &str) -> Vec<String> {
         vec![t.to_owned()]
@@ -64,11 +65,11 @@ mod tests {
         );
         assert_eq!(
             shown(f, &p("true"), "true", None),
-            Shown::Mark(Glyph::Check)
+            Shown::Mark(icon_names::FREESYNERGY_CHECK)
         );
         assert_eq!(
             shown(f, &p("false"), "false", None),
-            Shown::Mark(Glyph::Close)
+            Shown::Mark(icon_names::WINDOW_CLOSE)
         );
     }
 

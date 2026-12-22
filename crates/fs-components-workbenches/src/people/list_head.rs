@@ -9,7 +9,7 @@ use blinc_layout::div::{Div, div};
 use fs_components_commands::Trigger;
 use fs_components_widgets::dropdown::dropdown;
 use fs_components_widgets::head_bar::Press;
-use fs_components_widgets::{Glyph, HeadBar, head_button, head_face};
+use fs_components_widgets::{HeadBar, head_button, head_face, icon_names};
 
 use super::commands;
 use super::state::PeopleState;
@@ -29,7 +29,7 @@ pub(super) fn list_head(
         let press: Press = Arc::new(move || run(commands::NEW, None));
         bar = bar.left(head_button(
             &format!("{name}-create"),
-            Glyph::Plus,
+            icon_names::LIST_ADD,
             &labels.create,
             false,
             &press,
@@ -39,7 +39,7 @@ pub(super) fn list_head(
     let select_press: Press = Arc::new(move || run(commands::SELECT, None));
     let select = head_button(
         &format!("{name}-select"),
-        Glyph::Check,
+        icon_names::FREESYNERGY_CHECK,
         &labels.select,
         false,
         &select_press,
@@ -56,7 +56,7 @@ pub(super) fn list_head(
         let spoken = labels.list_menu.clone();
         bar = bar.right(
             div().id(id).w_fit().child(
-                dropdown(move |_| head_face(Glyph::ViewList, &spoken, false))
+                dropdown(move |_| head_face(icon_names::VIEW_LIST_DETAILS, &spoken, false))
                     .width(220.0)
                     .align(fs_components_widgets::dropdown::Align::End)
                     .commands(&items, &|key| labels.say(key, state), move |command| {
@@ -69,21 +69,26 @@ pub(super) fn list_head(
         let menu = Arc::clone(&actions.menu);
         let none: Arc<dyn Fn() + Send + Sync> = Arc::new(|| {});
         bar = bar.right(
-            head_button(&id, Glyph::ViewList, &labels.list_menu, false, &none).on_click(
-                move |ctx| {
-                    menu(
-                        MenuFor::List,
-                        Trigger::MenuKey {
-                            element: fs_components_commands::Area {
-                                x: ctx.bounds_x,
-                                y: ctx.bounds_y,
-                                width: ctx.bounds_width,
-                                height: ctx.bounds_height,
-                            },
+            head_button(
+                &id,
+                icon_names::VIEW_LIST_DETAILS,
+                &labels.list_menu,
+                false,
+                &none,
+            )
+            .on_click(move |ctx| {
+                menu(
+                    MenuFor::List,
+                    Trigger::MenuKey {
+                        element: fs_components_commands::Area {
+                            x: ctx.bounds_x,
+                            y: ctx.bounds_y,
+                            width: ctx.bounds_width,
+                            height: ctx.bounds_height,
                         },
-                    );
-                },
-            ),
+                    },
+                );
+            }),
         );
     }
     bar.build()

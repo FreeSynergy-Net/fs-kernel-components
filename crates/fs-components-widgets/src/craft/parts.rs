@@ -14,7 +14,7 @@ use fs_components_styles::Rgba;
 use fs_components_styles::styles::craft::{ACCENTS, ACCENTS_TEXT, accent_index};
 use fs_components_styles::styles::craft_sheet::caps;
 
-use crate::icon::{Glyph, Tone, icon};
+use crate::icon::{IconName, Tone, icon};
 
 /// What a press does.
 pub type Act = Arc<dyn Fn() + Send + Sync>;
@@ -81,7 +81,7 @@ pub fn with_tip(id: &str, shown: &str, tip: &str) -> Div {
 }
 
 /// A square cell that holds an icon or a few characters (refresh, pause, the three dots), 34 px high.
-pub fn cell_button(id: &str, glyph: Glyph, tip: &str, enabled: bool, act: Act) -> Div {
+pub fn cell_button(id: &str, glyph: IconName, tip: &str, enabled: bool, act: Act) -> Div {
     let key = InstanceKey::explicit(format!("fs-packages-tip-{id}"));
     let tone = if enabled { Tone::Normal } else { Tone::Muted };
     let trigger = move || {

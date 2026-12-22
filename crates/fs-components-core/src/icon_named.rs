@@ -1,7 +1,7 @@
 //! An icon by its NAME: the chosen icon theme first, our built-in set when the theme does not have it.
 //!
 //! Pattern: Chain of responsibility — theme (freedesktop Icon Theme Specification, with inheritance), then the
-//! built-in glyph of the same name (`Glyph::from_icon_name`), then the glyph of an unknown file. One place for every
+//! built-in glyph of the same name (`builtin_icons::resolve`), then the glyph of an unknown file. One place for every
 //! program (ADR 0066); `icon` stays as it was and draws a glyph directly.
 //!
 //! Deprecated path: the functions taking a `&str` and the global choice. The theme is asked through the port [`Icons`]
@@ -11,9 +11,11 @@ use std::sync::{Arc, PoisonError, RwLock};
 
 use blinc_layout::div::{Div, div};
 use blinc_layout::svg::svg;
-use fs_components_styles::{IconLookup, IconPicture, IconSize, Icons, MissingIcon, Svg};
+use fs_components_styles::{
+    IconLookup, IconPicture, IconSize, Icons, MissingIcon, Svg, builtin_icons,
+};
 
-use crate::icon::{Glyph, Tone, icon_stroked, tone_colour};
+use crate::icon::{Tone, icon_names, icon_stroked, tone_colour};
 use crate::icon_theme::IconTheme;
 
 /// The name object lives with the port of the icon sets (`fs_components_styles::icon_lookup`); this is its path since 0.5.0.
@@ -100,7 +102,10 @@ pub fn icon_named_stroked(name: &str, px: f32, tone: Tone, least: Option<f32>) -
         return svg_element(&picture, px, tone);
     }
     div().flex_shrink_0().child(icon_stroked(
-        Glyph::from_icon_name(name).unwrap_or(Glyph::FileUnknown),
+        IconName::parse(name)
+            .ok()
+            .and_then(builtin_icons::resolve)
+            .unwrap_or(icon_names::FREESYNERGY_FILE_UNKNOWN),
         px,
         tone,
         least,
@@ -111,7 +116,7 @@ pub fn icon_named_stroked(name: &str, px: f32, tone: Tone, least: Option<f32>) -
 /// word, where no picture is better than the picture of an unknown file.
 #[must_use]
 pub fn known_icon_stroked(name: IconName, px: f32, tone: Tone, least: Option<f32>) -> Option<Div> {
-    let known = vector_of(&ChosenIcons, name, px).is_some()
-        || Glyph::from_icon_name(name.as_str()).is_some();
+    let known =
+        vector_of(&ChosenIcons, name, px).is_some() || builtin_icons::resolve(name).is_some();
     known.then(|| icon_named_stroked(name.as_str(), px, tone, least))
 }

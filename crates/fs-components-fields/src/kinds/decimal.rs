@@ -3,7 +3,7 @@
 //! Pattern: Strategy – a [`BasicField`] and its [`Counting`]. It is not in the registry [`crate::Kind`]: `fs-types` has no basic
 //! type for it, so only a caller that knows its field is such a number asks for it ([`crate::FieldInput::number`]).
 
-use fs_components_styles::Glyph;
+use fs_components_styles::{IconName, icon_names};
 
 use crate::count::{Counting, Steps};
 use crate::field::{BasicField, Entry, Segment, is_blank};
@@ -39,8 +39,8 @@ impl BasicField for Decimal {
         "number"
     }
 
-    fn glyph(&self) -> Glyph {
-        Glyph::Sort
+    fn glyph(&self) -> IconName {
+        icon_names::VIEW_SORT_ASCENDING
     }
 
     fn segments(&self) -> &'static [Segment] {

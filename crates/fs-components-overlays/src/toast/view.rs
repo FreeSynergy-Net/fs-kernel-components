@@ -75,7 +75,7 @@ impl Toasts {
             .attr("role", "button")
             .attr("aria-label", &self.labels.close)
             .child(icon_stroked(
-                crate::icon::Glyph::Close,
+                crate::icon::icon_names::WINDOW_CLOSE,
                 14.0,
                 Tone::Normal,
                 Some(STROKE),

@@ -5,7 +5,7 @@
 //! is the job of the words crate (per-language date formatting is Unsupported there); until then
 //! every component shows the ISO form, which is unambiguous.
 
-use fs_components_styles::Glyph;
+use fs_components_styles::{IconName, icon_names};
 
 use super::email::padded;
 use crate::field::{BasicField, Segment, is_blank};
@@ -62,8 +62,8 @@ impl BasicField for Date {
         "date"
     }
 
-    fn glyph(&self) -> Glyph {
-        Glyph::Calendar
+    fn glyph(&self) -> IconName {
+        icon_names::X_OFFICE_CALENDAR
     }
 
     fn segments(&self) -> &'static [Segment] {

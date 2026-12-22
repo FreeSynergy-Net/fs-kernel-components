@@ -7,7 +7,7 @@ use blinc_cn::cn;
 use blinc_cn::components::button::ButtonVariant;
 use blinc_layout::div::{Div, div};
 use blinc_layout::text;
-use fs_components_widgets::{Glyph, Tone, icon};
+use fs_components_widgets::{Tone, icon, icon_names};
 
 use super::actions::{Act, PeopleActions};
 use super::form::form;
@@ -68,7 +68,7 @@ pub(in crate::people) fn detail(
             }
             _ => page
                 .items_center()
-                .child(icon(Glyph::Person, 48.0, Tone::Muted))
+                .child(icon(icon_names::AVATAR_DEFAULT, 48.0, Tone::Muted))
                 .child(text(&state.labels().nothing_selected)),
         }
     };

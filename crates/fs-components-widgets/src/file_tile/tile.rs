@@ -7,7 +7,7 @@
 use blinc_layout::div::{Div, div};
 use blinc_layout::prelude::text;
 
-use crate::icon::{Glyph, Tone, icon};
+use crate::icon::{IconName, Tone, icon};
 use crate::list_view::fit_cell;
 
 /// One tile.
@@ -21,7 +21,7 @@ pub struct FileTile {
     /// A short word for what it is, where a picture would be.
     pub badge: String,
     /// The icon of what it is; when set it is drawn big where the badge would be, and the badge is left out.
-    pub glyph: Option<Glyph>,
+    pub glyph: Option<IconName>,
     /// Smaller lines below the name, in the caller's words.
     pub lines: Vec<String>,
     /// Markings that must be seen at once, in the caller's words.
@@ -50,7 +50,7 @@ impl FileTile {
 
     /// With this icon in place of the badge.
     #[must_use]
-    pub fn with_glyph(mut self, glyph: Glyph) -> Self {
+    pub fn with_glyph(mut self, glyph: IconName) -> Self {
         self.glyph = Some(glyph);
         self
     }

@@ -4,7 +4,7 @@
 
 use blinc_layout::div::{Div, div};
 use blinc_layout::text;
-use fs_components_widgets::icon::{Glyph, Tone, icon, icon_stroked};
+use fs_components_widgets::icon::{Tone, icon, icon_names, icon_stroked};
 
 use super::head::{crumbs, lang_switch};
 use super::notion::column;
@@ -40,10 +40,14 @@ pub(super) fn top_bar(
             (
                 actions.save.clone(),
                 reader.labels().save.clone(),
-                Glyph::Check,
+                icon_names::FREESYNERGY_CHECK,
             )
         } else {
-            (actions.edit.clone(), labels.edit.clone(), Glyph::Edit)
+            (
+                actions.edit.clone(),
+                labels.edit.clone(),
+                icon_names::DOCUMENT_EDIT,
+            )
         };
         buttons = buttons.child(
             div()
@@ -57,13 +61,13 @@ pub(super) fn top_bar(
     }
     buttons = buttons
         .child(icon_stroked(
-            Glyph::History,
+            icon_names::DOCUMENT_OPEN_RECENT,
             18.0,
             Tone::Normal,
             Some(HEAD_LINE),
         ))
         .child(icon_stroked(
-            Glyph::Star,
+            icon_names::STARRED,
             18.0,
             Tone::Normal,
             Some(HEAD_LINE),

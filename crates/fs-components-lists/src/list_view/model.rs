@@ -9,7 +9,7 @@ use super::column::Column;
 use super::layout::ColumnLayout;
 use super::position::ListPosition;
 use super::window::DEFAULT_ROW_HEIGHT;
-use crate::icon::Glyph;
+use crate::icon::IconName;
 
 /// One row: a key that the selection reports, and one text per column.
 #[non_exhaustive]
@@ -22,7 +22,7 @@ pub struct Row {
     /// A short marking that stands out, before the first text; its words come from the caller.
     pub mark: Option<String>,
     /// An icon before the first text.
-    pub glyph: Option<Glyph>,
+    pub glyph: Option<IconName>,
 }
 
 impl Row {
@@ -38,7 +38,7 @@ impl Row {
 
     /// The row with this marking.
     #[must_use]
-    pub fn with_glyph(mut self, glyph: Glyph) -> Self {
+    pub fn with_glyph(mut self, glyph: IconName) -> Self {
         self.glyph = Some(glyph);
         self
     }

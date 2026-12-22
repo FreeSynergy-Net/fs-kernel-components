@@ -6,7 +6,7 @@
 //! [`BasicField::settle`], so the keyboard need not produce the sign. An `@` that Blinc already
 //! turned into `2` (AltGr+Q) is lost before it arrives: `settle` cannot see it (Unsupported).
 
-use fs_components_styles::Glyph;
+use fs_components_styles::{IconName, icon_names};
 use fs_kernel_types::values::{ContactValue, EmailAddress};
 
 use fs_components_words::TextId;
@@ -39,8 +39,8 @@ impl BasicField for Email {
         "email"
     }
 
-    fn glyph(&self) -> Glyph {
-        Glyph::Mail
+    fn glyph(&self) -> IconName {
+        icon_names::MAIL_MESSAGE_NEW
     }
 
     fn segments(&self) -> &'static [Segment] {

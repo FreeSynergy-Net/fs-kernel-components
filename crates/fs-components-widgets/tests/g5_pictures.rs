@@ -15,7 +15,7 @@ use common::serial;
 use fs_components_styles::StyleId;
 use fs_components_widgets::drop_zone::{DropZone, Labels};
 use fs_components_widgets::head_bar::{Press, head_button};
-use fs_components_widgets::{AvatarGroup, CardAction, FieldCard, Glyph, HeadBar, Person};
+use fs_components_widgets::{AvatarGroup, CardAction, FieldCard, HeadBar, Person, icon_names};
 use styled::{STRIP, SWATCH, draw_styled, ground_of};
 
 type Scene = (&'static str, u32, u32, fn() -> Div);
@@ -50,7 +50,7 @@ fn headbar() -> Div {
             .id("g5-hb")
             .left(head_button(
                 "g5-hb-back",
-                Glyph::Close,
+                icon_names::WINDOW_CLOSE,
                 "Close",
                 false,
                 &press,
@@ -63,11 +63,8 @@ fn headbar() -> Div {
 
 fn card() -> Div {
     let act: Arc<dyn Fn() + Send + Sync> = Arc::new(|| {});
-    let card = FieldCard::new(Glyph::Mail, "Work", "ada@example.org").action(CardAction::new(
-        Glyph::Copy,
-        "Copy",
-        act,
-    ));
+    let card = FieldCard::new(icon_names::MAIL_MESSAGE_NEW, "Work", "ada@example.org")
+        .action(CardAction::new(icon_names::EDIT_COPY, "Copy", act));
     div().w(480.0).child(card.build("g5-card"))
 }
 

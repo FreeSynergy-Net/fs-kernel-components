@@ -13,7 +13,7 @@ use fs_components_form::page_scope::{NoScope, PageScope};
 
 use crate::Element;
 use crate::icon::icon;
-use crate::icon::{Glyph, Tone};
+use crate::icon::{IconName, Tone};
 
 type Handler = Arc<dyn Fn() + Send + Sync>;
 
@@ -32,7 +32,7 @@ struct Action {
 #[derive(Clone)]
 pub struct EmptyState {
     id: String,
-    glyph: Option<Glyph>,
+    glyph: Option<IconName>,
     title: String,
     text: Option<String>,
     actions: Vec<Action>,
@@ -61,7 +61,7 @@ impl EmptyState {
 
     /// A glyph above the title.
     #[must_use]
-    pub fn glyph(mut self, glyph: Glyph) -> Self {
+    pub fn glyph(mut self, glyph: IconName) -> Self {
         self.glyph = Some(glyph);
         self
     }

@@ -5,7 +5,7 @@
 //! the order street, postcode locality, region, country and says so: country-specific order
 //! (Japan, Hungary) is Unsupported until the address `format` is read. No lookup of a postcode.
 
-use fs_components_styles::Glyph;
+use fs_components_styles::{IconName, icon_names};
 
 use super::email::padded;
 use crate::field::{BasicField, Segment, is_blank};
@@ -65,8 +65,8 @@ impl BasicField for Address {
         "address"
     }
 
-    fn glyph(&self) -> Glyph {
-        Glyph::Place
+    fn glyph(&self) -> IconName {
+        icon_names::FREESYNERGY_PLACE
     }
 
     fn segments(&self) -> &'static [Segment] {
