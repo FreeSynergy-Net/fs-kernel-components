@@ -35,17 +35,6 @@ impl Default for WindowOptions {
     }
 }
 
-/// Does nothing any more; kept so a program that still calls it as the first line of `main` compiles.
-///
-/// Blinc `fs-blinc-3.2` had the motion promotion off and drew page text above dialogs and menus, so a program had to switch it on
-/// (and `launch` refused to open a window otherwise). Upstream fixed the drawing order (d8a6e294, 1bdb94fa), so the promotion is
-/// left at Blinc's default. Remove the call from `main`; this function goes with the next breaking release.
-///
-/// # Safety
-/// None needed any more: it touches nothing. It stays `unsafe` only so existing `unsafe { .. }` call sites do not change.
-#[deprecated(note = "Blinc draws dialogs above the page text again; delete the call")]
-pub unsafe fn enable_motion_promotion() {}
-
 /// Open a window with this shell and run until it is closed.
 ///
 /// # Errors
@@ -93,16 +82,6 @@ pub fn follow_settings(
 ) -> Arc<StyleFollows> {
     let dark = color_scheme() == blinc_theme::ColorScheme::Dark;
     follow_all(&app.styles(), dark, settings, around)
-}
-
-/// The look only, the language of a session of its own that nobody reads.
-#[deprecated(
-    since = "0.12.1",
-    note = "use `follow_settings`, which also follows `fs.shell.language`"
-)]
-pub fn follow_look(app: &AppWidget, settings: &Settings) -> Arc<StyleFollows> {
-    let alone = SessionSurroundings::new(fs_types::variants::LanguageChain::new(Vec::new()));
-    follow_settings(app, settings, &alone)
 }
 
 /// The colour scheme the window starts with, named explicitly instead of left to Blinc's detection:

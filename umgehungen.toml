@@ -18,7 +18,7 @@ upstream_commit = "d8a6e294, 1bdb94fa (both 2026-11-22, in the log of d47854e6)"
 weg_sobald = "remove the deprecated function enable_motion_promotion when fs-forms and fs-starter no longer call it (next breaking release)"
 eingetragen = "2026-11-22"
 status = "entfernt"
-# Removed 2026-11-30 in branch unreviewed/blinc-33; test overlay_board_picture::without_the_promotion_... now expects 0 differing pixels.
+# Removed 2026-11-30 in branch unreviewed/blinc-33; the deprecated no-op `enable_motion_promotion` itself is deleted in 0.15.0; test overlay_board_picture::without_the_promotion_... now expects 0 differing pixels.
 
 [[umgehung]]
 id = "field-data-scope"

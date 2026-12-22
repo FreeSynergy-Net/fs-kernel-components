@@ -85,7 +85,4 @@ pub use surface::{Screen, Surface};
 pub use system_clipboard::SystemClipboard;
 pub use texts::TEXTS;
 pub use widget::{AppWidget, BeforeBuild, SharedClipboard};
-#[allow(deprecated)]
-pub use window::{
-    WindowOptions, enable_motion_promotion, follow_look, follow_settings, launch, open_more,
-};
+pub use window::{WindowOptions, follow_settings, launch, open_more};
