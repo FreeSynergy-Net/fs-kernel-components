@@ -1,6 +1,6 @@
 [package]
 name = "fs-components-looks"
-description = "FreeSynergy looks: a value with an exchangeable look behind one trait (Look), the registry of the looks of one kind by name with a default look, and the conformance kit; std only, no Blinc"
+description = "FreeSynergy looks: a value with an exchangeable look behind one trait (Look), the registry of the looks of one kind by name with a default look, and the conformance kit; no Blinc"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -9,10 +9,14 @@ rust-version.workspace = true
 publish = ["freesynergy"]
 
 [features]
-# The conformance kit of the looks of one kind (`looks_kit`), for the tests of every kind; std only.
+# The conformance kit of the looks of one kind (`looks_kit`), for the tests of every kind.
 conformance = []
 
 [dependencies]
+# THE checked name (`CheckedName`, refusals as `TypeProblem`); neutral, WASM green.
+fs-types = { workspace = true }
+# THE registry of variants (`Registry`, `Keyed`): refuses a second look under a taken key.
+fs-kernel-registry = { workspace = true }
 
 [[test]]
 name = "looks"

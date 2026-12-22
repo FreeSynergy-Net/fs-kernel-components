@@ -2145,6 +2145,10 @@ dependencies = [
 [[package]]
 name = "fs-components-looks"
 version = "0.13.0"
+dependencies = [
+ "fs-kernel-registry",
+ "fs-types",
+]
 
 [[package]]
 name = "fs-components-map"

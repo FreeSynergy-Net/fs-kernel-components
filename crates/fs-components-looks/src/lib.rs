@@ -5,7 +5,7 @@
 //! Std only: no Blinc, no clock, no OS call, so the base stays WASM and WASI friendly. What a look returns is the description the
 //! kind's component paints with the shared primitives; the base holds no drawing.
 //!
-//! Pattern: Strategy (`Look`) + Registry by name (`LookRegistry`) + Null Object (the default look). This file only declares modules
+//! Pattern: Strategy (`Look`) + Registry by name (`LookRegistry`, over `fs-kernel-registry`) + Null Object (the default look). This file only declares modules
 //! and re-exports the public API.
 
 #![deny(missing_docs)]
@@ -21,5 +21,5 @@ mod registry;
 #[cfg(feature = "conformance")]
 pub use kit::looks_kit;
 pub use look::Look;
-pub use name::{LookName, LookNameError};
-pub use registry::{LookRegistry, Resolved, UnknownLook};
+pub use name::{LOOK_NAME_MAX, LookName};
+pub use registry::{LookRefused, LookRegistry, Resolved, UnknownLook};

@@ -1,40 +1,37 @@
-//! The name of a look: a complete word, lower case, as a settings value names it.
+//! The name of a look: a complete word as a settings value names it, checked once at the edge.
 //!
-//! Pattern: Newtype (parse, don't validate): a name is checked once at the edge; names are case-insensitive, so it is lower-cased here.
+//! Pattern: Value Object under the Layer Supertype `CheckedName` of fs-types (parse, don't validate): kept exactly as written, a wrong
+//! form is refused, never folded. The spelling is the one of the keys of `fs-kernel-registry`: lower-case letters, digits, `.`, `-`, `_`.
 
 use std::fmt;
 
-/// Why a word is no look name.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub enum LookNameError {
-    /// Blank.
-    Empty,
-    /// A comma, blank, slash or backslash inside: a name is one word, not a list or a path.
-    NotOneWord,
-}
+use fs_types::{CheckedName, TypeProblem};
+
+/// The longest name of a look.
+pub const LOOK_NAME_MAX: usize = 64;
 
 /// The name of a look (`digits`, `analog`, `colour-icons`).
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct LookName(String);
 
-impl LookName {
-    /// A name from a settings word.
-    ///
-    /// # Errors
-    /// [`LookNameError::Empty`] for a blank word, [`LookNameError::NotOneWord`] for a word with a comma, blank or path separator.
-    pub fn parse(word: &str) -> Result<Self, LookNameError> {
-        let word = word.trim();
-        if word.is_empty() {
-            return Err(LookNameError::Empty);
+impl CheckedName for LookName {
+    fn parse(text: &str) -> Result<Self, TypeProblem> {
+        let Some(first) = text.bytes().next() else {
+            return Err(TypeProblem::Empty);
+        };
+        if text.len() > LOOK_NAME_MAX {
+            return Err(TypeProblem::TooLong);
         }
-        if word.contains(|c: char| c == ',' || c == '/' || c == '\\' || c.is_whitespace()) {
-            return Err(LookNameError::NotOneWord);
+        let plain = |b: u8| {
+            b.is_ascii_lowercase() || b.is_ascii_digit() || matches!(b, b'.' | b'-' | b'_')
+        };
+        if !first.is_ascii_lowercase() || !text.bytes().all(plain) {
+            return Err(TypeProblem::Character);
         }
-        Ok(Self(word.to_lowercase()))
+        Ok(Self(text.to_owned()))
     }
 
-    /// The word.
-    pub fn as_str(&self) -> &str {
+    fn as_str(&self) -> &str {
         &self.0
     }
 }
