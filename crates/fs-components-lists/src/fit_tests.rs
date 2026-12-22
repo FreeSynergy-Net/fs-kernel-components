@@ -200,9 +200,35 @@ fn a_text_of_more_lines_than_allowed_ends_in_an_ellipsis_at_a_word_end() {
 
 #[test]
 fn the_measured_weights_are_those_the_style_sheets_draw() {
-    // the head: 700 in both sheets; the chosen row: 600 in both (the weights are measured, never copied apart from the sheets)
-    for sheet in [crate::table::STYLES, crate::grid::STYLES] {
-        assert!(sheet.contains(&format!("font-weight: {}", crate::fit::HEAD_WEIGHT)));
-        assert!(sheet.contains("font-weight: 600"));
-    }
+    // the head and the chosen row are drawn in these weights; the fit measures at the same numbers
+    let table = crate::table::STYLES;
+    let grid = crate::grid::STYLES;
+    let chosen = |kind: &str| {
+        format!(
+            ".fs-{kind}-row-selected .fs-{kind}-cell-text {{ font-weight: {}; }}",
+            crate::fit::WEIGHT
+        )
+    };
+    let head = |kind: &str| {
+        format!(
+            ".fs-{kind}-headcell-text {{ color: var(--text-primary); font-size: var(--text-sm); font-weight: {}; }}",
+            crate::fit::HEAD_WEIGHT
+        )
+    };
+    assert!(
+        table.contains(&chosen("table")),
+        "the chosen row of the table is not drawn at the measured weight"
+    );
+    assert!(
+        grid.contains(&chosen("grid")),
+        "the chosen row of the grid is not drawn at the measured weight"
+    );
+    assert!(
+        table.contains(&head("table")),
+        "the head of the table is not drawn at the measured weight"
+    );
+    assert!(
+        grid.contains(&head("grid")),
+        "the head of the grid is not drawn at the measured weight"
+    );
 }
