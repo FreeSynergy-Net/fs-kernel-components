@@ -14,8 +14,15 @@ blinc_layout.workspace = true
 blinc_theme.workspace = true
 fs-components-widgets = { path = "../fs-components-widgets", version = "0.15.1" }
 fs-components-app = { path = "../fs-components-app", version = "0.15.1" }
+fs-components-core = { path = "../fs-components-core", version = "0.15.1" }
+# The tile source interface (trait crate only, never a reader) and the base trait its supertrait comes from.
+fs-tiles = { version = "0.0.2", registry = "freesynergy" }
+fs-delivery = { version = "0.0.2", registry = "freesynergy" }
+fs-kernel-types = { version = "0.2.1", registry = "freesynergy" }
+async-trait = "0.1"
 mvt-reader = "2"
 geo-types = "0.7"
+toml = { version = "0.8", default-features = false, features = ["parse"] }
 
 [dev-dependencies]
 fs-components-render = { path = "../fs-components-render", version = "0.15.1" }

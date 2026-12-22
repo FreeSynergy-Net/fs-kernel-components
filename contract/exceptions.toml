@@ -31,8 +31,6 @@
 "fs-dropdown" = "key of a widget instance (`InstanceKey::new(..)`) and prefix of ids and state keys, not a class"
 "fs-files-job" = "name of a worker thread (`.name(..)`)"
 "fs-lightbox" = "id of a widget handle (`id: ..`), not a class"
-"fs-map-tile" = "name of a worker thread (`.name(..)`)"
-"fs-map-watchdog" = "name of a worker thread (`.name(..)`)"
 "fs-share" = "id of a widget handle (`id: ..`), not a class"
 "fs-filepicker" = "name of a worker thread (`.name(..)`)"
 "fs-pick" = "id of a widget handle (`id: ..`), not a class"

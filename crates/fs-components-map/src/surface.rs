@@ -1,19 +1,24 @@
 //! The map as a screen of the window shell: position, markers and tiles kept outside the element.
 //!
 //! Pattern: Strategy consumer + Observer — the caller gives two traits ([`MapData`]: the markers and what happens when one
-//! is chosen; [`TileBytes`]: raw vector tiles); tiles are fetched on worker threads (a few at once, with time limits: see `loader`;
-//! the draw never waits), decoded once and kept; when one arrives the view draws again
+//! is chosen; `fs_tiles::TileSource`: the vector tiles) and a host `Drive` that runs the futures that ask for tiles (a few at once, with
+//! time limits: see `loader`; the draw never waits), decoded once and kept; when one arrives the view draws again
 //! (`Live`, the observer of the widgets). Pan and zoom change the kept position and draw again.
 
 use std::sync::{Arc, Mutex, PoisonError};
 
 use fs_components_app::{Element, Surface};
+use fs_components_core::drive::Drive;
 use fs_components_widgets::live::Live;
+use fs_tiles::TileSource;
 
-use crate::loader::{Limits, Loader};
+use crate::fetch::zoom_range;
+use crate::limits::Limits;
+use crate::loader::Loader;
 use crate::model::Marker;
 use crate::position::MapPosition;
-use crate::tiles::{TileId, needed_tiles};
+use crate::stopwatch::{Stopwatch, SystemStopwatch};
+use crate::tiles::needed_tiles;
 use crate::widget::{MapView, MapViewLabels};
 
 /// What the map shows besides tiles.
@@ -24,25 +29,6 @@ pub trait MapData: Send + Sync {
     fn picked(&self, key: &str);
 }
 
-/// Where vector tiles come from. Called on a worker thread, so it may take its time.
-pub trait TileBytes: Send + Sync {
-    /// The uncompressed MVT of a tile; `Ok(None)` = no such tile (not an error).
-    ///
-    /// # Errors
-    /// The reason, for the log; the tile is then left empty and not asked for again.
-    fn tile(&self, id: TileId) -> Result<Option<Vec<u8>>, String>;
-    /// Who made the data, as the source's licence asks it to be shown on the map (for OpenStreetMap:
-    /// "© OpenStreetMap contributors"). The map shows it in a corner, always, while it is `Some`; the program that
-    /// takes tiles from a source gives it here, from the data it has, so no program can forget it.
-    fn attribution(&self) -> Option<String> {
-        None
-    }
-    /// The zoom levels the source has.
-    fn zoom_range(&self) -> (u8, u8) {
-        (0, 14)
-    }
-}
-
 /// The map as a [`Surface`]; cheap to clone, every clone is the same map.
 #[derive(Clone)]
 pub struct MapSurface(Arc<Inner>);
@@ -51,10 +37,24 @@ struct Inner {
     name: String,
     labels: MapViewLabels,
     data: Arc<dyn MapData>,
-    tiles: Option<Arc<dyn TileBytes>>,
+    tiles: Option<Arc<dyn TileSource>>,
+    drive: Arc<dyn Drive>,
+    limits: Limits,
+    watch: Arc<dyn Stopwatch>,
     position: Mutex<MapPosition>,
     loader: Loader,
     live: Live,
+}
+
+impl Inner {
+    fn rebuild_loader(&mut self) {
+        self.loader = Loader::new(
+            self.limits,
+            self.live,
+            Arc::clone(&self.drive),
+            Arc::clone(&self.watch),
+        );
+    }
 }
 
 fn lock<T>(m: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
@@ -62,22 +62,29 @@ fn lock<T>(m: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
 }
 
 impl MapSurface {
-    /// A map named `name` (element ids begin with it), starting at `start`.
-    pub fn new(
+    /// A map named `name` (element ids begin with it), starting at `start`, with tiles from `tiles` (if it has any).
+    /// The futures that ask for tiles are run by `drive`; the map never blocks and starts no thread of its own.
+    pub fn from_source(
         name: impl Into<String>,
         labels: MapViewLabels,
         data: Arc<dyn MapData>,
-        tiles: Option<Arc<dyn TileBytes>>,
+        tiles: Option<Arc<dyn TileSource>>,
+        drive: Arc<dyn Drive>,
         start: MapPosition,
     ) -> Self {
         let live = Live::new();
+        let limits = Limits::default();
+        let watch: Arc<dyn Stopwatch> = Arc::new(SystemStopwatch::start());
         Self(Arc::new(Inner {
             name: name.into(),
             labels,
             data,
             tiles,
+            loader: Loader::new(limits, live, Arc::clone(&drive), Arc::clone(&watch)),
+            drive,
+            limits,
+            watch,
             position: Mutex::new(start),
-            loader: Loader::new(Limits::default(), live),
             live,
         }))
     }
@@ -86,7 +93,18 @@ impl MapSurface {
     #[must_use]
     pub fn with_limits(mut self, limits: Limits) -> Self {
         if let Some(inner) = Arc::get_mut(&mut self.0) {
-            inner.loader = Loader::new(limits, inner.live);
+            inner.limits = limits;
+            inner.rebuild_loader();
+        }
+        self
+    }
+
+    /// The same map with another clock for its time limits (call it first, before the map is cloned).
+    #[must_use]
+    pub fn with_stopwatch(mut self, watch: Arc<dyn Stopwatch>) -> Self {
+        if let Some(inner) = Arc::get_mut(&mut self.0) {
+            inner.watch = watch;
+            inner.rebuild_loader();
         }
         self
     }
@@ -127,6 +145,13 @@ impl MapSurface {
         self.0.loader.ready()
     }
 
+    /// How many requests are alive now, the ones that gave up their place and have not come back included (never above
+    /// [`Limits::tiles_in_flight`]).
+    #[must_use]
+    pub fn tiles_in_flight(&self) -> usize {
+        self.0.loader.in_flight()
+    }
+
     /// How many bytes the kept tiles take in memory (an estimate, bounded by [`crate::Limits::most_bytes`]).
     #[must_use]
     pub fn tiles_kept_bytes(&self) -> usize {
@@ -137,7 +162,7 @@ impl MapSurface {
         let position = self.position();
         let mut shown = Vec::new();
         if let Some(source) = &self.0.tiles {
-            let (low, high) = source.zoom_range();
+            let (low, high) = zoom_range(&**source, self.0.limits);
             let needed =
                 needed_tiles(position, f64::from(width), f64::from(height), low, high).tiles;
             // What is no longer needed gives up its place, before the places are handed out again.
@@ -151,7 +176,11 @@ impl MapSurface {
             }
         }
         let (on_move, on_pick) = (self.clone(), Arc::clone(&self.0.data));
-        let attribution = self.0.tiles.as_ref().and_then(|t| t.attribution());
+        let attribution = self
+            .0
+            .tiles
+            .as_ref()
+            .and_then(|t| t.terms().attribution().map(ToString::to_string));
         MapView::new(self.0.name.clone(), position, self.0.labels.clone())
             .tiles(shown)
             .attribution(attribution)
