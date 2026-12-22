@@ -37,13 +37,15 @@ pub const TOKENS: &str = r"
     --fs-clock-digits: var(--text-primary);
     --fs-clock-tick-width: 1px;
     --fs-clock-hand-width: 3px;
+    --fs-focus-width: 2px;
+    --fs-focus-offset: 2px;
 }
 .cn-checkbox { border-color: var(--control-border); }
 .cn-checkbox:hover:not(:checked) { border-color: var(--text-primary); }
 ";
 
 /// The names of the variables of [`TOKENS`] (without the leading `--`).
-pub const NAMES: [&str; 21] = [
+pub const NAMES: [&str; 23] = [
     "control-border",
     "code-bg",
     "control-hover-bg",
@@ -65,6 +67,8 @@ pub const NAMES: [&str; 21] = [
     "fs-clock-digits",
     "fs-clock-tick-width",
     "fs-clock-hand-width",
+    "fs-focus-width",
+    "fs-focus-offset",
 ];
 
 /// Craft is dark with a ground of almost the same grey as the panel: the code ground needs more of the text colour to stand off.

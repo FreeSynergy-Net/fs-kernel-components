@@ -298,3 +298,20 @@ fn a_focus_outline_uses_the_focus_tokens() {
         "these classes use the focus tokens now: remove them from focus_tokens_old_stock.txt: {healed:?}"
     );
 }
+
+/// A style without the focus tokens of its own still draws a focus ring: the two tokens a `:focus` outline reads have a default in
+/// the control tokens (every bundle carries them), not only in one theme file.
+#[test]
+fn the_focus_tokens_have_a_default_in_every_bundle() {
+    use fs_components_styles::styles::control_tokens::{NAMES, TOKENS};
+    for name in ["fs-focus-width", "fs-focus-offset"] {
+        assert!(
+            NAMES.contains(&name),
+            "{name} is not in the control token names"
+        );
+        assert!(
+            TOKENS.contains(&format!("--{name}:")),
+            "--{name} has no default in the control tokens"
+        );
+    }
+}
