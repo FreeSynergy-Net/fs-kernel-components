@@ -12,6 +12,7 @@
     {"type": "fs:Text", "id": "common.delete", "summary": "Destroys a thing", "contentMap": {"en": "Delete", "de": "Löschen"}},
     {"type": "fs:Text", "id": "common.remove", "summary": "Takes an entry out of a list; the thing itself stays", "contentMap": {"en": "Remove", "de": "Entfernen"}},
     {"type": "fs:Text", "id": "common.edit", "summary": "Opens a thing to change it", "contentMap": {"en": "Edit", "de": "Bearbeiten"}},
+    {"type": "fs:Text", "id": "common.restore", "summary": "Brings a thing back that was deleted into the trash", "contentMap": {"en": "Restore", "de": "Wiederherstellen"}},
     {"type": "fs:Text", "id": "common.rename", "summary": "Gives a thing another name", "contentMap": {"en": "Rename", "de": "Umbenennen"}},
     {"type": "fs:Text", "id": "common.undo", "summary": "Takes back the last change", "contentMap": {"en": "Undo", "de": "Rückgängig"}},
     {"type": "fs:Text", "id": "common.redo", "summary": "Does the change that was taken back again", "contentMap": {"en": "Redo", "de": "Wiederholen"}},

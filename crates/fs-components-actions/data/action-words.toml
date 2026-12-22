@@ -1,0 +1,23 @@
+# The action words a record button row knows: the function word of the kind, the shared text object that labels it, the
+# freedesktop icon name. The ORDER here is the order of the buttons. A word the kind offers that is not listed here is not drawn.
+# Data, not code (CLAUDE.md 7a.10): a new word is a new row.
+
+[[word]]
+word = "create"
+label = "common.new"
+icon = "document-new"
+
+[[word]]
+word = "update"
+label = "common.edit"
+icon = "document-edit"
+
+[[word]]
+word = "delete"
+label = "common.delete"
+icon = "edit-delete"
+
+[[word]]
+word = "restore"
+label = "common.restore"
+icon = "edit-undo"

@@ -22,6 +22,7 @@ fs-types.workspace = true
 fs-kernel-registry.workspace = true
 fontdb = "0.22"
 ttf-parser = "0.24"
+fs-components-actions = { path = "../fs-components-actions", version = "0.13.0" }
 fs-components-commands = { path = "../fs-components-commands", version = "0.13.0" }
 fs-components-primitives = { path = "../fs-components-primitives", version = "0.13.0" }
 fs-components-form = { path = "../fs-components-form", version = "0.13.0" }
@@ -37,6 +38,7 @@ image = { version = "0.25", default-features = false, features = ["png", "jpeg",
 # RFC 8984 `color` (a CSS colour value) of `bars-in-time@1.1.0`: read by the crate, not by a parser of our own
 
 [dev-dependencies]
+fs-kernel-interfaces = { version = "0.7.17", registry = "freesynergy" }
 fs-components-render = { path = "../fs-components-render", version = "0.13.0" }
 blinc_app.workspace = true
 wgpu = "26"

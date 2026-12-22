@@ -1,0 +1,22 @@
+[package]
+name = "fs-components-actions"
+description = "FreeSynergy action buttons of a record or kind as a pure model (no Blinc): the offers of the resolved kind become buttons, a press starts the workflow the offer names"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+fs-types.workspace = true
+# The offers (`OffersSource`, `Offers`, `OffersScope`): NEXT release 0.7.17, not out yet (the committed state is not buildable from the registry until then).
+fs-kernel-interfaces = { version = "0.7.17", registry = "freesynergy" }
+# `Common`: the one reference to a shared text object.
+fs-components-words = { path = "../fs-components-words", version = "0.13.0" }
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+
+[dev-dependencies]
+fs-kernel-interfaces = { version = "0.7.17", registry = "freesynergy", features = ["fake"] }
+pollster = "0.4"
