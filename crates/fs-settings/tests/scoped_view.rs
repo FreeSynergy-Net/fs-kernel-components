@@ -2,8 +2,8 @@
 mod support;
 
 use fs_kernel_decision::{Ruling, Why};
+use fs_settings::MemoryStore;
 use fs_settings::{Actor, InScope, ScopedView, SettingEntry, Surface, Unasked, WriteScope};
-use fs_settings::{MemoryStore, SettingsView};
 use fs_types::contract_name::CheckedName;
 use support::open;
 use support::write::own_scope;
@@ -48,7 +48,7 @@ fn the_ruling_is_the_one_of_the_view_and_its_scope() {
 }
 
 #[test]
-fn a_bot_gets_no_human_only_entry_and_the_old_shape_follows() {
+fn a_bot_gets_no_human_only_entry() {
     let store = MemoryStore::new();
     let settings = open("tasks", &store);
     let bot = Surface::new(&settings, Actor::Bot);
@@ -59,6 +59,4 @@ fn a_bot_gets_no_human_only_entry_and_the_old_shape_follows() {
         seen.iter()
             .all(|(entry, _)| !entry.declaration().human_only)
     );
-    let old = SettingsView::from(&view);
-    assert_eq!(old.groups.len(), view.groups().len());
 }

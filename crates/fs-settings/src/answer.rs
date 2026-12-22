@@ -1,6 +1,6 @@
-//! The answer to the command `app.settings`: the gathered catalog as data ([`SettingsView`]).
+//! The answer to the command `app.settings`: the gathered catalog as data ([`ScopedView`]).
 //!
-//! Pattern: Command Handler – the filtering is [`ScopedView::of`]; this handler answers the old shape over it, without a
+//! Pattern: Command Handler – the filtering is [`ScopedView::of`]; this handler answers it without a
 //! ruling ([`Unasked`]); `answer(key)` is `answer_for(None, key)` (the one handler of `fs_components_commands::standard::SETTINGS` (the literal is checked against it in `fs-components-app`); the host calls it, the shell never draws).
 //! The scaffold only DELIVERS: no widget, nothing shown, nothing stored. The form `settings` (Forms) draws the view; a
 //! change goes through `fs-settings`, never through this type.
@@ -11,7 +11,6 @@
 //! - the id of a group: only that group;
 //! - anything else: an EMPTY list, no error (the jump of a remembered answer may name a setting that is gone).
 
-use crate::view::SettingsView;
 use crate::{Catalog, CatalogFile, Coded, Owner, ScopedView, SettingCode, Unasked};
 
 /// The id of the command this type answers.
@@ -46,7 +45,7 @@ impl SettingsAnswer {
 
     /// The data for `app.settings`, with the optional parameter `key` (see the module doc): every owner.
     #[must_use]
-    pub fn answer(&self, key: Option<&str>) -> SettingsView {
+    pub fn answer(&self, key: Option<&str>) -> ScopedView {
         self.answer_for(None, key)
     }
 
@@ -54,7 +53,7 @@ impl SettingsAnswer {
     /// owner that declares nothing gives an EMPTY list, no error) or of all (`None`), then narrowed by `key` as in
     /// [`SettingsAnswer::answer`].
     #[must_use]
-    pub fn answer_for(&self, owner: Option<&Owner>, key: Option<&str>) -> SettingsView {
-        SettingsView::from(&ScopedView::of(&Unasked(&self.catalog), owner, key))
+    pub fn answer_for(&self, owner: Option<&Owner>, key: Option<&str>) -> ScopedView {
+        ScopedView::of(&Unasked(&self.catalog), owner, key)
     }
 }

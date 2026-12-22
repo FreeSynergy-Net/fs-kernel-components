@@ -82,7 +82,6 @@ mod standard;
 mod store;
 mod texts;
 mod value;
-mod view;
 mod writable;
 mod write_ask;
 mod write_rules;
@@ -139,8 +138,6 @@ pub use store::{
 };
 pub use texts::{TEXT_DE, TEXT_EN, add_setting_texts};
 pub use value::{Kind, Raw, Value};
-#[allow(deprecated)]
-pub use view::{ChoiceView, EntryKind, EntryView, GroupView, SettingsView};
 pub use writable::Writable;
 pub use write_ask::{NewValue, WriteAsk, WriteScope};
 pub use write_rules::{
