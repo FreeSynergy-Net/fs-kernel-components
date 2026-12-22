@@ -20,7 +20,7 @@ mod styles;
 mod view;
 mod window;
 
-pub(crate) use cell::{FIRST_CELL_MARK_ROOM, FONT_SIZE, fit_weighted, width_of};
+pub(crate) use cell::{FIRST_CELL_MARK_ROOM, fit_weighted, width_of};
 pub use cell::{fit_cell, fit_text};
 pub use column::{Column, ColumnWidth};
 pub use keys::key_target;

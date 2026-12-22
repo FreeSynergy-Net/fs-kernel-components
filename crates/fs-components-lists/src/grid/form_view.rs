@@ -15,7 +15,6 @@ use fs_components_core::row_commands::ChoosingRows;
 use super::{Grid, Row};
 use crate::list::ListBinding;
 use crate::marked::Marked;
-use crate::rows_form::rows_room;
 
 /// The widget this view is (`widget` of the block `grid`).
 pub const WIDGET: &str = "Grid";
@@ -60,10 +59,10 @@ impl BlincMounted for MountedGrid {
             .unwrap_or_else(PoisonError::into_inner)
             .1
             .clone();
-        let count = grid.column_count();
         div()
             .w(width)
-            .child(grid.fitted_to(rows_room(width, count)).build())
+            .overflow_clip()
+            .child(grid.fitted_to(width).build())
     }
 }
 

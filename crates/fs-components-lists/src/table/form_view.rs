@@ -14,7 +14,6 @@ use super::Table;
 use crate::list::ListBinding;
 use crate::live::Live;
 use crate::marked::Marked;
-use crate::rows_form::rows_room;
 
 /// The widget this view is (`widget` of the block `table`).
 pub const WIDGET: &str = "Table";
@@ -43,21 +42,24 @@ struct MountedTable {
 impl BlincMounted for MountedTable {
     fn build(&self, width: f32, _height: f32) -> Div {
         let (held, ctx, live) = (Arc::clone(&self.held), self.ctx.clone(), self.live);
-        self.live.view("table", move || {
-            let input = held.lock().unwrap_or_else(PoisonError::into_inner).clone();
-            let legacy = ListBinding::legacy_rows(&input, &ctx);
-            let (cols, rows) = (legacy.columns, legacy.rows);
-            let room = rows_room(width, cols.len());
-            let marks = Marked::of(&input, &ctx);
-            let (keys, cells): (Vec<String>, Vec<Vec<String>>) = rows.into_iter().unzip();
-            let marks = keys.iter().map(|k| marks.mark(k).cloned()).collect();
-            let table = Table::new(cols, cells)
-                .marked(marks)
-                .id("rows")
-                .rows_of(keys, Arc::new(ChoosingRows::in_window(&ctx)), live)
-                .fitted_to(room);
-            div().w(width).child(table.build())
-        })
+        // the region is named by the width: a region keeps what it drew until its name or its state changes, and a resize changes
+        // neither, so the columns would stay on the measure of the first width
+        self.live
+            .view(&format!("table-{:x}", width.to_bits()), move || {
+                let input = held.lock().unwrap_or_else(PoisonError::into_inner).clone();
+                let legacy = ListBinding::legacy_rows(&input, &ctx);
+                let (cols, rows) = (legacy.columns, legacy.rows);
+                let room = width;
+                let marks = Marked::of(&input, &ctx);
+                let (keys, cells): (Vec<String>, Vec<Vec<String>>) = rows.into_iter().unzip();
+                let marks = keys.iter().map(|k| marks.mark(k).cloned()).collect();
+                let table = Table::new(cols, cells)
+                    .marked(marks)
+                    .id("rows")
+                    .rows_of(keys, Arc::new(ChoosingRows::in_window(&ctx)), live)
+                    .fitted_to(room);
+                div().w(width).overflow_clip().child(table.build())
+            })
     }
 }
 
