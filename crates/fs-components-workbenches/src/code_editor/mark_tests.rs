@@ -20,15 +20,20 @@ use super::wiring::Wiring;
 fn start() {
     static ONCE: Once = Once::new();
     ONCE.call_once(|| {
-        blinc_theme::ThemeState::init(
-            fs_components_render::host_theme_bundle(),
-            blinc_theme::ColorScheme::Light,
-        );
-        blinc_core::BlincContextState::init(
-            blinc_core::reactive::global_graph(),
-            Arc::new(Mutex::new(blinc_core::HookState::new())),
-            Arc::new(std::sync::atomic::AtomicBool::new(false)),
-        );
+        // other tests of this library start the same globals: only what is not there yet
+        if blinc_theme::ThemeState::try_get().is_none() {
+            blinc_theme::ThemeState::init(
+                fs_components_render::host_theme_bundle(),
+                blinc_theme::ColorScheme::Light,
+            );
+        }
+        if !blinc_core::BlincContextState::is_initialized() {
+            blinc_core::BlincContextState::init(
+                blinc_core::reactive::global_graph(),
+                Arc::new(Mutex::new(blinc_core::HookState::new())),
+                Arc::new(std::sync::atomic::AtomicBool::new(false)),
+            );
+        }
         blinc_layout::init_text_measurer();
     });
 }
