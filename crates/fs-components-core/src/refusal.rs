@@ -40,19 +40,16 @@ pub fn refusal(code: &str, said: &str) -> Refusal {
 }
 
 /// The answer "done".
-#[must_use]
 pub fn accepted() -> RequestAnswer {
     Ruling::Yes(Accepted::new())
 }
 
 /// The answer "no" with `code` and the sentence `said` (see [`refusal`]).
-#[must_use]
 pub fn refused(code: &str, said: &str) -> RequestAnswer {
     Ruling::No(refusal(code, said))
 }
 
 /// The answer "ask first" with the question `text` (the request comes again with the confirmation set).
-#[must_use]
 pub fn asking(text: &str) -> RequestAnswer {
     ask(Some(said_object(text)))
 }
