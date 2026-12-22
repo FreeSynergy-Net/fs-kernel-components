@@ -15,7 +15,16 @@ use fs_components_form::ask::{AskField, AskItem, AskKind, CommandAsk};
 use fs_components_form::form_write::WriteValue;
 use fs_components_render::{Canvas, RenderError, draw_to_png};
 use fs_components_styles::StyleId;
-use fs_components_widgets::person_picker::{Candidate, FakeSource, PersonRef};
+use fs_components_widgets::person_picker::{FakeSource, PersonOffer};
+use fs_types::{BasicValue, PersonArt, PersonRef, Reference};
+
+fn person(iri: &str) -> PersonRef {
+    PersonRef {
+        id: Reference::parse(iri).unwrap(),
+        art: PersonArt::Person,
+        abzug: None,
+    }
+}
 
 fn dark() -> bool {
     std::env::var("FS_RENDER_SCHEME").is_ok_and(|v| v == "dark")
@@ -24,14 +33,14 @@ fn dark() -> bool {
 #[test]
 fn a_chosen_person_with_its_remove_button() {
     for style in [StyleId::Admin, StyleId::Simple] {
-        let source = FakeSource::new(vec![
-            Candidate::new(PersonRef::new("p1")).named("Grace Hopper"),
+        let source = FakeSource::offering(vec![
+            PersonOffer::new(person("urn:p:p1")).named("Grace Hopper"),
         ]);
         let ask = CommandAsk {
             title: "Edit task".to_owned(),
             items: vec![AskItem::Field({
                 let mut f = AskField::new("who", AskKind::Person, "Assignee");
-                f.values = vec![WriteValue::Text("p1".to_owned())];
+                f.values = vec![WriteValue::Text("urn:p:p1".to_owned())];
                 f
             })],
             confirm: None,

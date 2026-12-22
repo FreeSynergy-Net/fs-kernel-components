@@ -21,7 +21,16 @@ use fs_components_form::ask::{AskField, AskItem, AskKind, CommandAsk};
 use fs_components_form::form_write::WriteValue;
 use fs_components_form::overlays::AskRequest;
 use fs_components_styles::StyleId;
-use fs_components_widgets::person_picker::{Candidate, FakeSource, PersonRef};
+use fs_components_widgets::person_picker::{FakeSource, PersonOffer};
+use fs_types::{BasicValue, PersonArt, PersonRef, Reference};
+
+fn person(iri: &str) -> PersonRef {
+    PersonRef {
+        id: Reference::parse(iri).unwrap(),
+        art: PersonArt::Person,
+        abzug: None,
+    }
+}
 
 const SIZE: (f32, f32) = (700.0, 900.0);
 const BACKSPACE: u32 = 8;
@@ -63,12 +72,12 @@ fn a_prefilled_date_the_reader_emptied_is_sent_as_clear() {
 
 #[test]
 fn a_chosen_person_can_be_taken_away_and_goes_as_clear() {
-    let source = FakeSource::new(vec![
-        Candidate::new(PersonRef::new("p1")).named("Grace Hopper"),
+    let source = FakeSource::offering(vec![
+        PersonOffer::new(person("urn:p:p1")).named("Grace Hopper"),
     ]);
     let ask = edit({
         let mut f = AskField::new("who", AskKind::Person, "Assignee");
-        f.values = vec![WriteValue::Text("p1".to_owned())];
+        f.values = vec![WriteValue::Text("urn:p:p1".to_owned())];
         f
     });
     let mut r = rig_with(ask, StyleId::Admin, false, SIZE, Some(Arc::new(source)));
@@ -89,7 +98,7 @@ fn a_chosen_person_can_be_taken_away_and_goes_as_clear() {
 
 #[test]
 fn nobody_chosen_has_no_remove_button() {
-    let source = FakeSource::new(vec![]);
+    let source = FakeSource::offering(vec![]);
     let ask = edit(AskField::new("who", AskKind::Person, "Assignee"));
     let r = rig_with(ask, StyleId::Admin, false, SIZE, Some(Arc::new(source)));
     assert!(!r.h.has("ask-f-who-0-remove"));

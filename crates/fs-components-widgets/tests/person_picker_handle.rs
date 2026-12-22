@@ -6,21 +6,36 @@ mod common;
 
 use std::sync::{Arc, Mutex};
 
+use fs_types::{BasicValue, PersonArt, PersonRef, Reference};
+
 use common::{Input, layout, serial, size_of};
 use fs_components_widgets::person_picker::{
-    Bindings, Candidate, CandidatePage, CandidateSource, FakeSource, Labels, Outcome, PersonPicker,
-    PersonRef, PickerError,
+    Bindings, CandidateSource, FakeSource, Labels, Outcome, PersonOffer, PersonOfferPage,
+    PersonPicker, PickerError,
 };
 
 fn r(id: &str) -> PersonRef {
-    PersonRef::new(id)
+    PersonRef {
+        id: Reference::parse(&format!("urn:p:{id}")).unwrap(),
+        art: PersonArt::Person,
+        abzug: None,
+    }
 }
 
-fn people() -> Vec<Candidate> {
+/// The part of the id after the test scheme.
+fn tail(person: &PersonRef) -> String {
+    person
+        .id
+        .canonical()
+        .trim_start_matches("urn:p:")
+        .to_owned()
+}
+
+fn people() -> Vec<PersonOffer> {
     vec![
-        Candidate::new(r("p-ada")).named("Ada Lovelace"),
-        Candidate::new(r("p-bob")).named("Bob Marley"),
-        Candidate::new(r("p-eve")).named("Eve"),
+        PersonOffer::new(r("p-ada")).named("Ada Lovelace"),
+        PersonOffer::new(r("p-bob")).named("Bob Marley"),
+        PersonOffer::new(r("p-eve")).named("Eve"),
     ]
 }
 
@@ -30,15 +45,15 @@ struct Counting {
 }
 
 impl CandidateSource for Counting {
-    fn search(&self, _q: &str, _l: usize) -> Result<Option<CandidatePage>, PickerError> {
-        Ok(Some(CandidatePage::default()))
+    fn offers(&self, _q: &str, _l: usize) -> Result<Option<PersonOfferPage>, PickerError> {
+        Ok(Some(PersonOfferPage::default()))
     }
-    fn me(&self) -> Result<Option<PersonRef>, PickerError> {
+    fn own_person(&self) -> Result<Option<PersonRef>, PickerError> {
         Ok(None)
     }
-    fn display_of(&self, person: &PersonRef) -> Option<String> {
+    fn name_of_person(&self, person: &PersonRef) -> Option<String> {
         *self.asked.lock().unwrap() += 1;
-        Some(format!("Name of {}", person.as_str()))
+        Some(format!("Name of {}", tail(person)))
     }
 }
 
@@ -50,7 +65,7 @@ fn a_chosen_name_is_looked_up_at_each_draw_and_never_copied() {
     });
     let picker = PersonPicker::new(Arc::clone(&src) as Arc<dyn CandidateSource>)
         .id("cp")
-        .choose(vec![r("p-far")]);
+        .choose_people(vec![r("p-far")]);
     assert_eq!(*src.asked.lock().unwrap(), 0, "choosing asks for no name");
     let _tree = layout(picker.build(), 520.0, 400.0);
     let first = *src.asked.lock().unwrap();
@@ -64,7 +79,7 @@ fn a_chosen_name_is_looked_up_at_each_draw_and_never_copied() {
         "and asks again at the next draw"
     );
     assert_eq!(
-        picker.chosen(),
+        picker.chosen_people(),
         [r("p-far")],
         "what is held is the reference alone"
     );
@@ -75,7 +90,7 @@ fn keys_step_the_picker_and_the_search_field_keeps_its_own_keys() {
     let _g = serial();
     let got: Arc<Mutex<Vec<Outcome>>> = Arc::default();
     let sink = Arc::clone(&got);
-    let fake = FakeSource::new(people());
+    let fake = FakeSource::offering(people());
     let picker = PersonPicker::new(Arc::new(fake))
         .id("kp")
         .keys(Bindings::default())
@@ -85,14 +100,14 @@ fn keys_step_the_picker_and_the_search_field_keeps_its_own_keys() {
     input.focus(&tree, "kp");
     input.key_broadcast(&mut tree, 40); // Down
     input.key_broadcast(&mut tree, 32); // Space
-    assert_eq!(picker.chosen(), [r("p-bob")]);
+    assert_eq!(picker.chosen_people(), [r("p-bob")]);
     input.key_broadcast(&mut tree, 27); // Escape
     assert_eq!(got.lock().unwrap().last(), Some(&Outcome::Cancelled));
     // typing into the search field must not choose rows
-    let before = picker.chosen();
+    let before = picker.chosen_people();
     input.click_at(&mut tree, 260.0, 80.0);
     input.key_broadcast(&mut tree, 32);
-    assert_eq!(picker.chosen(), before);
+    assert_eq!(picker.chosen_people(), before);
 }
 
 #[test]
@@ -100,21 +115,21 @@ fn clicks_choose_assign_to_me_and_confirm() {
     let _g = serial();
     let got: Arc<Mutex<Vec<Outcome>>> = Arc::default();
     let sink = Arc::clone(&got);
-    let fake = FakeSource::new(people()).with_me(r("p-me"));
+    let fake = FakeSource::offering(people()).with_own_person(r("p-me"));
     let picker = PersonPicker::new(Arc::new(fake))
         .id("cl")
         .on_outcome(Arc::new(move |o| sink.lock().unwrap().push(o.clone())));
     let mut tree = layout(picker.build(), 520.0, 500.0);
     let mut input = Input::new();
-    input.click(&mut tree, "cl-pick-p-eve");
+    input.click(&mut tree, "cl-pick-urn:p:p-eve");
     let mut tree = layout(picker.build(), 520.0, 500.0);
     input.click(&mut tree, "cl-me");
-    assert_eq!(picker.chosen(), [r("p-eve"), r("p-me")]);
+    assert_eq!(picker.chosen_people(), [r("p-eve"), r("p-me")]);
     let mut tree = layout(picker.build(), 520.0, 500.0);
     input.click(&mut tree, "cl-confirm");
     assert_eq!(
         got.lock().unwrap().last(),
-        Some(&Outcome::Confirmed(vec![r("p-eve"), r("p-me")]))
+        Some(&Outcome::ConfirmedPeople(vec![r("p-eve"), r("p-me")]))
     );
 }
 
@@ -124,15 +139,15 @@ fn a_row_without_a_released_name_shows_the_word_not_the_reference() {
     let _g = serial();
     let mut labels = Labels::default();
     labels.unnamed = "Person whose name is not shared with this window".into();
-    let fake = FakeSource::new(vec![
-        Candidate::new(r("p-x")),
-        Candidate::new(r("p-y")).named("Y"),
+    let fake = FakeSource::offering(vec![
+        PersonOffer::new(r("p-x")),
+        PersonOffer::new(r("p-y")).named("Y"),
     ]);
     let picker = PersonPicker::new(Arc::new(fake)).id("un").labels(labels);
     // narrow, so that the long word wraps and the short one stays on one line
     let tree = layout(picker.build(), 240.0, 400.0);
-    let (_, unnamed) = size_of(&tree, "un-name-p-x");
-    let (_, named) = size_of(&tree, "un-name-p-y");
+    let (_, unnamed) = size_of(&tree, "un-name-urn:p:p-x");
+    let (_, named) = size_of(&tree, "un-name-urn:p:p-y");
     assert!(
         unnamed > named + 5.0,
         "the row holds the long word, not the short reference (height {unnamed} against {named})"
@@ -152,16 +167,16 @@ fn a_chosen_person_after_a_failed_answer_is_unloadable_not_unshared() {
     let failed = PersonPicker::new(Arc::new(FakeSource::missing("directory")))
         .id("fl")
         .labels(labels.clone())
-        .choose(vec![r("p-x")]);
+        .choose_people(vec![r("p-x")]);
     let tree = layout(failed.build(), 240.0, 600.0);
-    let (_, short) = size_of(&tree, "fl-name-p-x");
+    let (_, short) = size_of(&tree, "fl-name-urn:p:p-x");
     // ready: the source answers, the chosen person is not in the answer and has no released name
-    let ready = PersonPicker::new(Arc::new(FakeSource::new(people())))
+    let ready = PersonPicker::new(Arc::new(FakeSource::offering(people())))
         .id("rd")
         .labels(labels)
-        .choose(vec![r("p-x")]);
+        .choose_people(vec![r("p-x")]);
     let tree = layout(ready.build(), 240.0, 600.0);
-    let (_, long) = size_of(&tree, "rd-name-p-x");
+    let (_, long) = size_of(&tree, "rd-name-urn:p:p-x");
     assert!(
         long > short + 5.0,
         "failed -> short word (height {short}), not shared -> long word (height {long})"

@@ -22,4 +22,5 @@ pub const STYLES: &str = r"
 .fs-ask-locked .fs-ask-label { color: var(--text-secondary); }
 .fs-ask-person { display: flex; flex-direction: row; align-items: center; justify-content: space-between; width: 100%; gap: var(--space-2); }
 .fs-ask-person-name { color: var(--text-primary); font-size: var(--text-sm); }
+.fs-ask-person-refused { color: var(--error); font-size: var(--text-xs); }
 ";

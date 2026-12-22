@@ -5,7 +5,10 @@
 
 use std::sync::{Arc, Mutex, PoisonError};
 
-use super::model::{Candidate, CandidatePage, ErrorCode, PersonRef, PickerError};
+use fs_types::PersonRef;
+
+use super::model::{ErrorCode, PickerError};
+use super::offer::{PersonOffer, PersonOfferPage};
 use super::source::CandidateSource;
 
 /// How the fake answers.
@@ -21,7 +24,7 @@ pub enum Script {
 }
 
 struct Inner {
-    people: Vec<Candidate>,
+    people: Vec<PersonOffer>,
     me: Result<Option<PersonRef>, PickerError>,
     script: Script,
     asked: Vec<(String, usize)>,
@@ -35,7 +38,8 @@ pub struct FakeSource {
 
 impl FakeSource {
     /// A source offering `people`, without an own card.
-    pub fn new(people: Vec<Candidate>) -> Self {
+    #[must_use]
+    pub fn offering(people: Vec<PersonOffer>) -> Self {
         Self {
             inner: Arc::new(Mutex::new(Inner {
                 people,
@@ -48,7 +52,7 @@ impl FakeSource {
 
     /// A source that has no directory: every call fails with [`ErrorCode::SourceMissing`].
     pub fn missing(what: &str) -> Self {
-        let fake = Self::new(Vec::new());
+        let fake = Self::offering(Vec::new());
         fake.set_script(Script::Fail(PickerError::new(
             ErrorCode::SourceMissing,
             what,
@@ -62,12 +66,12 @@ impl FakeSource {
 
     /// The own card the asker has.
     #[must_use]
-    pub fn with_me(self, me: PersonRef) -> Self {
+    pub fn with_own_person(self, me: PersonRef) -> Self {
         self.lock().me = Ok(Some(me));
         self
     }
 
-    /// `me()` fails with this.
+    /// `own_person()` fails with this.
     #[must_use]
     pub fn with_me_error(self, error: PickerError) -> Self {
         self.lock().me = Err(error);
@@ -86,7 +90,7 @@ impl FakeSource {
 }
 
 impl CandidateSource for FakeSource {
-    fn search(&self, query: &str, limit: usize) -> Result<Option<CandidatePage>, PickerError> {
+    fn offers(&self, query: &str, limit: usize) -> Result<Option<PersonOfferPage>, PickerError> {
         let mut inner = self.lock();
         inner.asked.push((query.to_string(), limit));
         match &inner.script {
@@ -95,7 +99,7 @@ impl CandidateSource for FakeSource {
             Script::Answer => {}
         }
         let needle = query.trim().to_lowercase();
-        let hits: Vec<Candidate> = inner
+        let hits: Vec<PersonOffer> = inner
             .people
             .iter()
             .filter(|c| {
@@ -108,21 +112,21 @@ impl CandidateSource for FakeSource {
             .cloned()
             .collect();
         let more = hits.len() > limit;
-        Ok(Some(CandidatePage {
+        Ok(Some(PersonOfferPage {
             items: hits.into_iter().take(limit).collect(),
             more,
         }))
     }
 
-    fn me(&self) -> Result<Option<PersonRef>, PickerError> {
+    fn own_person(&self) -> Result<Option<PersonRef>, PickerError> {
         self.lock().me.clone()
     }
 
-    fn display_of(&self, person: &PersonRef) -> Option<String> {
+    fn name_of_person(&self, person: &PersonRef) -> Option<String> {
         self.lock()
             .people
             .iter()
-            .find(|c| &c.reference == person)
+            .find(|c| &c.person == person)
             .and_then(|c| c.display.clone())
     }
 }

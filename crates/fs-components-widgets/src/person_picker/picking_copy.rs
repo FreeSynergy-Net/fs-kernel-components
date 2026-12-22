@@ -6,7 +6,8 @@ use std::sync::Arc;
 
 use fs_components_form::capability::Picks;
 
-use super::state::{PeopleCandidates, Picking};
+use super::phase::PeopleCandidates;
+use super::state::Picking;
 
 /// A copy keeps what is chosen and typed (the state of the capability is carried over, not shared), as the derived `Clone` did.
 impl Clone for Picking {
@@ -26,6 +27,7 @@ impl Clone for Picking {
             typed: self.typed.clone(),
             phase: self.phase.clone(),
             cursor: self.cursor.clone(),
+            known: self.known.clone(),
             selection: self.selection,
             require_choice: self.require_choice,
             limit: self.limit,

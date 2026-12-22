@@ -1,69 +1,9 @@
 //! The shapes the picker works with.
 //!
-//! Pattern: none, neutral. A person is an opaque [`PersonRef`] (the program's IRI or id); the picker never reads inside it.
+//! Pattern: none, neutral. A person is a `fs_types::PersonRef` (the contract's value: an IRI, a kind, an optional frozen copy);
+//! the picker never reads inside it.
 
-/// A reference to a person, opaque to the picker. The program maps it to its own `PersonRef` (IRI or id).
-#[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
-pub struct PersonRef(String);
-
-impl PersonRef {
-    /// A reference from the program's identifier.
-    pub fn new(id: impl Into<String>) -> Self {
-        Self(id.into())
-    }
-
-    /// The identifier, as given.
-    pub fn as_str(&self) -> &str {
-        &self.0
-    }
-}
-
-/// One person the source offers. `display` and `detail` are what the source releases for this ask; `None` means it releases
-/// nothing, and the picker shows "name not shared", never a guess.
-#[non_exhaustive]
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub struct Candidate {
-    /// Who.
-    pub reference: PersonRef,
-    /// The name, if the source releases it.
-    pub display: Option<String>,
-    /// A second line (what matched: an address, an organisation), if the source releases it.
-    pub detail: Option<String>,
-}
-
-impl Candidate {
-    /// A candidate by reference alone (nothing released).
-    pub fn new(reference: PersonRef) -> Self {
-        Self {
-            reference,
-            display: None,
-            detail: None,
-        }
-    }
-
-    /// With the released name.
-    #[must_use]
-    pub fn named(mut self, display: impl Into<String>) -> Self {
-        self.display = Some(display.into());
-        self
-    }
-
-    /// With the released second line.
-    #[must_use]
-    pub fn detailed(mut self, detail: impl Into<String>) -> Self {
-        self.detail = Some(detail.into());
-        self
-    }
-}
-
-/// The answer of a search: the candidates in the source's rank, and whether there are more than were asked for.
-#[derive(Clone, Debug, Default, PartialEq, Eq)]
-pub struct CandidatePage {
-    /// In rank order (the source's, not ours).
-    pub items: Vec<Candidate>,
-    /// More exist than `limit`.
-    pub more: bool,
-}
+use fs_types::PersonRef;
 
 /// What kind of thing a source reports (the words are the picker's, by code and parameter; ADR 0057).
 #[non_exhaustive]
@@ -154,7 +94,7 @@ pub enum Outcome {
     /// Something changed (query, choice, cursor).
     Changed,
     /// The person confirmed: the references chosen, in the order chosen.
-    Confirmed(Vec<PersonRef>),
+    ConfirmedPeople(Vec<PersonRef>),
     /// The person cancelled; the caller removes the picker.
     Cancelled,
     /// The step was not possible.

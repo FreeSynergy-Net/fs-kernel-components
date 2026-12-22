@@ -2,7 +2,7 @@
 //!
 //! Pattern: Adapter over the `person-picker` of the widgets (a Strategy `CandidateSource` behind it) with State (open or closed). The
 //! picker's own "confirm" takes the choice and folds it away, its "cancel" folds it away. The dialog keeps only the reference (an
-//! opaque `PersonRef`, never a name); the name shown is what the source releases now (`display_of`).
+//! `fs_types::PersonRef`, never a name); the name shown is what the source releases now (`name_of_person`).
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
@@ -11,11 +11,11 @@ use blinc_cn::components::button::{ButtonBuilder, ButtonVariant};
 use blinc_layout::div::{Div, div};
 use blinc_layout::prelude::text;
 use fs_components_widgets::live::Live;
-use fs_components_widgets::person_picker::{
-    CandidateSource, Outcome, PersonPicker, PersonRef, Selection,
-};
+use fs_components_widgets::person_picker::{CandidateSource, Outcome, PersonPicker, Selection};
+use fs_types::{BasicValue, PersonArt, PersonRef, Reference};
 
 use super::input::Ctx;
+use super::words::Words;
 
 /// The person input of one value.
 #[derive(Clone)]
@@ -23,29 +23,40 @@ pub(super) struct PersonInput {
     id: String,
     source: Arc<dyn CandidateSource>,
     chosen: Arc<Mutex<Option<PersonRef>>>,
+    /// A prefilled text that is no valid reference: kept as it came (never dropped silently) and said as a refusal.
+    refused: Arc<Mutex<Option<String>>>,
     open: Arc<AtomicBool>,
     picker: PersonPicker,
     live: Live,
     choose: String,
     remove: String,
     nobody: String,
+    words: Words,
 }
 
 impl PersonInput {
     /// An input starting with the reference `initial` (empty: nobody).
     pub fn new(source: Arc<dyn CandidateSource>, id: &str, initial: &str, ctx: &Ctx) -> Self {
-        let chosen = Arc::new(Mutex::new(
-            (!initial.is_empty()).then(|| PersonRef::new(initial)),
-        ));
+        // a prefilled text that is no reference is refused by the contract: nothing is guessed, and the refusal is shown
+        let parsed = Reference::parse(initial).ok().map(|id| PersonRef {
+            id,
+            art: PersonArt::Person,
+            abzug: None,
+        });
+        let refused = (parsed.is_none() && !initial.trim().is_empty()).then(|| initial.to_owned());
+        let chosen = Arc::new(Mutex::new(parsed));
+        let refused = Arc::new(Mutex::new(refused));
         let open = Arc::new(AtomicBool::new(false));
         let (take, fold, live) = (Arc::clone(&chosen), Arc::clone(&open), ctx.live);
+        let gone = Arc::clone(&refused);
         let picker = PersonPicker::new(Arc::clone(&source))
             .id(format!("{id}-picker"))
             .allow_me(false)
             .selection(Selection::Single)
             .on_outcome(Arc::new(move |outcome| match outcome {
-                Outcome::Confirmed(people) => {
+                Outcome::ConfirmedPeople(people) => {
                     *take.lock().unwrap_or_else(PoisonError::into_inner) = people.first().cloned();
+                    *gone.lock().unwrap_or_else(PoisonError::into_inner) = None;
                     fold.store(false, Ordering::Relaxed);
                     live.refresh_now();
                 }
@@ -59,22 +70,32 @@ impl PersonInput {
             id: id.to_owned(),
             source,
             chosen,
+            refused,
             open,
             picker,
             live: ctx.live,
             choose: ctx.words.choose.clone(),
             remove: ctx.words.remove.clone(),
             nobody: ctx.words.nobody.clone(),
+            words: ctx.words.clone(),
         }
     }
 
     /// The reference chosen now (empty: nobody).
     pub fn text(&self) -> String {
+        if let Some(raw) = self
+            .refused
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .clone()
+        {
+            return raw;
+        }
         self.chosen
             .lock()
             .unwrap_or_else(PoisonError::into_inner)
             .as_ref()
-            .map(|p| p.as_str().to_owned())
+            .map(|p| p.id.canonical())
             .unwrap_or_default()
     }
 
@@ -85,6 +106,7 @@ impl PersonInput {
             .variant(ButtonVariant::Outline)
             .on_click(move |_| {
                 *this.chosen.lock().unwrap_or_else(PoisonError::into_inner) = None;
+                *this.refused.lock().unwrap_or_else(PoisonError::into_inner) = None;
                 this.live.refresh_now();
             })
             .build_component()
@@ -101,8 +123,8 @@ impl PersonInput {
         let word = match &who {
             Some(p) => self
                 .source
-                .display_of(p)
-                .unwrap_or_else(|| p.as_str().to_owned()),
+                .name_of_person(p)
+                .unwrap_or_else(|| p.id.canonical()),
             None => self.nobody.clone(),
         };
         let (this, id) = (self.clone(), format!("{}-choose", self.id));
@@ -125,6 +147,18 @@ impl PersonInput {
         // a chosen person can be taken away again: the value is then empty (a prefilled field becomes `WriteValue::Clear`)
         if who.is_some() {
             row = row.child(self.remove_button());
+        }
+        let refused = self
+            .refused
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .clone();
+        if let Some(raw) = &refused {
+            row = row.child(self.remove_button());
+            let line = text(self.words.person_refused(raw))
+                .class("fs-ask-person-refused")
+                .id(format!("{}-refused", self.id));
+            row = row.child(line);
         }
         let mut column = div().w_full().flex_col().gap_px(8.0).child(row);
         if self.open.load(Ordering::Relaxed) {

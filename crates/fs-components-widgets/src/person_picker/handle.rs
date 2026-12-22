@@ -6,10 +6,11 @@
 use std::sync::{Arc, Mutex, PoisonError};
 
 use fs_components_primitives::SearchField;
+use fs_types::PersonRef;
 
 use super::bindings::{Bindings, Command};
 use super::labels::Labels;
-use super::model::{Outcome, PersonRef, Refusal, Selection};
+use super::model::{Outcome, Refusal, Selection};
 use super::source::CandidateSource;
 use super::state::Picking;
 use crate::keys::KeyEvent;
@@ -141,8 +142,8 @@ impl PersonPicker {
 
     /// Start with these people chosen.
     #[must_use]
-    pub fn choose(self, people: Vec<PersonRef>) -> Self {
-        self.core.lock().state.choose(people);
+    pub fn choose_people(self, people: Vec<PersonRef>) -> Self {
+        self.core.lock().state.choose_people(people);
         self
     }
 
@@ -161,13 +162,13 @@ impl PersonPicker {
     }
 
     /// A copy of the references chosen so far.
-    pub fn chosen(&self) -> Vec<PersonRef> {
-        self.core.read(|s| s.chosen().to_vec())
+    pub fn chosen_people(&self) -> Vec<PersonRef> {
+        self.core.read(|s| s.chosen_people().to_vec())
     }
 
     /// The reference under the cursor.
-    pub fn cursor(&self) -> Option<PersonRef> {
-        self.core.read(|s| s.cursor().cloned())
+    pub fn person_cursor(&self) -> Option<PersonRef> {
+        self.core.read(|s| s.person_cursor().cloned())
     }
 
     /// Ask the source again (the program calls this when a pending answer has arrived).
@@ -181,8 +182,8 @@ impl PersonPicker {
     }
 
     /// Choose or unchoose.
-    pub fn toggle(&self, person: &PersonRef) -> Outcome {
-        self.core.act(|s| s.toggle(person))
+    pub fn toggle_person(&self, person: &PersonRef) -> Outcome {
+        self.core.act(|s| s.toggle_person(person))
     }
 
     /// "Assign to me".
@@ -190,7 +191,7 @@ impl PersonPicker {
         self.core.act(Picking::choose_me)
     }
 
-    /// Done: reports [`Outcome::Confirmed`] to the callback.
+    /// Done: reports [`Outcome::ConfirmedPeople`] to the callback.
     pub fn confirm(&self) -> Outcome {
         self.core.act(|s| s.confirm())
     }
@@ -205,8 +206,8 @@ impl PersonPicker {
         self.core.act(|s| match command {
             Command::Up => s.move_cursor(-1),
             Command::Down => s.move_cursor(1),
-            Command::Toggle => match s.cursor().cloned() {
-                Some(p) => s.toggle(&p),
+            Command::Toggle => match s.person_cursor().cloned() {
+                Some(p) => s.toggle_person(&p),
                 None => Outcome::Refused(Refusal::Empty),
             },
             Command::Me => s.choose_me(),

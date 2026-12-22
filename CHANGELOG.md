@@ -4,6 +4,11 @@ Version = tag.
 
 ## Unreleased
 
+- Working version, only lightly tested, may change. Written with AI help (Claude Sonnet 5.5, worker).
+
+- **Changed (breaking, B9): the person picker takes and gives the contract's `fs_types::PersonRef`; the opaque `person_picker::PersonRef(String)`, `Candidate`, `CandidatePage`, `Phase::Ready`, `Outcome::Confirmed` and the old methods are removed, without an adapter (no shims).** `fs-components-widgets::person_picker`: `PersonOffer` / `PersonOfferPage` replace `Candidate` / `CandidatePage`; `CandidateSource::offers`, `own_person` (default: nobody), `name_of_person` replace `search`, `me`, `display_of` (`offers` has no default); `Picking` and `PersonPicker`: `choose_people`, `chosen_people`, `person_rows`, `person_cursor`, `toggle_person` replace `choose`, `chosen`, `rows`, `cursor`, `toggle`; `Phase::Offered` and `Outcome::ConfirmedPeople` replace `Phase::Ready` and `Outcome::Confirmed`; `FakeSource::offering` / `with_own_person` replace `new` / `with_me`. The kind of a person (person, group, organisation) travels with the reference and is kept through `confirm`. A caller moves to the new names; a source implements `offers`. The crate root no longer re-exports `Candidate` and `PersonRef`.
+- **Changed (behaviour): the command dialog's person field shows a prefilled text that is no valid reference as a visible refusal (text `ask-person-refused`, English and German) instead of "nobody chosen".** The text is kept as it came (so a submit does not clear it silently) until the reader chooses a person or takes it away. `fs-components-app`: new class `fs-ask-person-refused`.
+
 ## 0.14.0
 
 - **Changed: requirement lines move to the interfaces 0.8 / fs-types 0.2 family** (`fs-settings`, and the workspace lines it reads: fs-types 0.2.1, fs-kernel-registry 0.8.0, fs-kernel-decision 0.8.0, fs-conformance 0.2.1; `fs-interfaces` is now the package `fs-kernel-interfaces` 0.8.0, renamed in the dependency line only; the pin must go to 0.8.1 when it lands). No source change; the test `a4_conformance_not_in_normal_graph` no longer names `async-trait` (interfaces 0.8 brings it). Written with AI help, Claude Sonnet 5.5.

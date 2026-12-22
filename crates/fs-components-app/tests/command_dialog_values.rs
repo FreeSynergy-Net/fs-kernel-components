@@ -15,7 +15,16 @@ use ask_common::{
 use fs_components_form::ask::{AskField, AskItem, AskKind, AskRefused, CommandAsk};
 use fs_components_form::form_write::WriteValue;
 use fs_components_styles::StyleId;
-use fs_components_widgets::person_picker::{Candidate, FakeSource, PersonRef};
+use fs_components_widgets::person_picker::{FakeSource, PersonOffer};
+use fs_types::{BasicValue, PersonArt, PersonRef, Reference};
+
+fn person(iri: &str) -> PersonRef {
+    PersonRef {
+        id: Reference::parse(iri).unwrap(),
+        art: PersonArt::Person,
+        abzug: None,
+    }
+}
 
 const SIZE: (f32, f32) = (700.0, 800.0);
 
@@ -187,9 +196,9 @@ fn a_new_question_closes_the_old_one() {
 
 #[test]
 fn a_person_is_chosen_through_the_picker_and_sent_as_its_reference() {
-    let source = FakeSource::new(vec![
-        Candidate::new(PersonRef::new("p1")).named("Grace Hopper"),
-        Candidate::new(PersonRef::new("p2")).named("Alan Turing"),
+    let source = FakeSource::offering(vec![
+        PersonOffer::new(person("urn:p:p1")).named("Grace Hopper"),
+        PersonOffer::new(person("urn:p:p2")).named("Alan Turing"),
     ]);
     let ask = CommandAsk {
         title: "Assign".to_owned(),
@@ -204,13 +213,13 @@ fn a_person_is_chosen_through_the_picker_and_sent_as_its_reference() {
     assert!(!r.h.has("ask-f-who-0-picker"), "closed until asked");
     r.h.click("ask-f-who-0-choose");
     assert!(r.h.has("ask-f-who-0-picker"));
-    r.h.click("ask-f-who-0-picker-pick-p1");
+    r.h.click("ask-f-who-0-picker-pick-urn:p:p1");
     r.h.click("ask-f-who-0-picker-confirm");
     assert!(!r.h.has("ask-f-who-0-picker"), "folded away again");
     r.h.click("ask-ok");
     assert_eq!(
         args(&r.submitted(), 0),
-        vec![("who".to_owned(), text("p1"))]
+        vec![("who".to_owned(), text("urn:p:p1"))]
     );
 }
 

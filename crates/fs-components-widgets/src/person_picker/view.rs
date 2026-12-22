@@ -10,10 +10,13 @@ use std::sync::Arc;
 use blinc_cn::components::button::{ButtonBuilder, ButtonVariant};
 use blinc_layout::div::{Div, div};
 use blinc_layout::prelude::text;
+use fs_types::{BasicValue, PersonRef};
 
 use super::handle::PersonPicker;
-use super::model::{Candidate, Outcome, PersonRef};
-use super::state::{Notice, Phase, Picking};
+use super::model::Outcome;
+use super::offer::PersonOffer;
+use super::phase::{Notice, Phase};
+use super::state::Picking;
 use crate::Element;
 use crate::keys::bind_keys;
 use crate::states::{Alert, Skeleton};
@@ -68,10 +71,10 @@ impl PersonPicker {
                         .build(),
                     );
                 }
-                Phase::Ready(page) => {
+                Phase::Offered(page) => {
                     for c in &page.items {
                         list = list.child(self.row_of(state, c, &l.unnamed));
-                        drawn.push(&c.reference);
+                        drawn.push(&c.person);
                     }
                     if page.items.is_empty() {
                         let (word, tag) = if state.query().trim().is_empty() {
@@ -101,10 +104,10 @@ impl PersonPicker {
             } else {
                 &l.unnamed
             };
-            for p in state.chosen().iter().filter(|p| !drawn.contains(p)) {
-                let c = Candidate {
-                    display: state.source.display_of(p),
-                    ..Candidate::new(p.clone())
+            for p in state.chosen_people().iter().filter(|p| !drawn.contains(p)) {
+                let c = PersonOffer {
+                    display: state.source.name_of_person(p),
+                    ..PersonOffer::new(p.clone())
                 };
                 list = list.child(self.row_of(state, &c, missing));
             }
@@ -126,19 +129,19 @@ impl PersonPicker {
             div().w_full().flex_col().gap_px(12.0).child(list).child(
                 div()
                     .class("fs-pp-foot")
-                    .child(text(l.chosen(state.chosen().len())).class("fs-pp-note"))
+                    .child(text(l.chosen(state.chosen_people().len())).class("fs-pp-note"))
                     .child(buttons),
             )
         })
     }
 
-    fn row_of(&self, state: &Picking, c: &Candidate, missing: &str) -> Div {
-        let on = state.chosen().contains(&c.reference);
-        let cursor = state.cursor() == Some(&c.reference);
-        let mut row =
-            div()
-                .class("fs-pp-row")
-                .id(format!("{}-row-{}", self.id, c.reference.as_str()));
+    fn row_of(&self, state: &Picking, c: &PersonOffer, missing: &str) -> Div {
+        let on = state.chosen_people().contains(&c.person);
+        let cursor = state.person_cursor() == Some(&c.person);
+        let key = c.person.id.canonical();
+        let mut row = div()
+            .class("fs-pp-row")
+            .id(format!("{}-row-{key}", self.id));
         if on {
             row = row.class("fs-pp-row-on");
         }
@@ -157,19 +160,19 @@ impl PersonPicker {
             .child(text(name).class("fs-pp-name").id(format!(
                 "{}-name-{}",
                 self.id,
-                c.reference.as_str()
+                c.person.id.canonical()
             )));
         if let Some(detail) = c.detail.as_ref().filter(|d| !d.is_empty()) {
             who = who.child(text(detail.clone()).class("fs-pp-meta"));
         }
-        let (this, person) = (self.clone(), c.reference.clone());
+        let (this, person) = (self.clone(), c.person.clone());
         let pick = div()
             .class("fs-pp-pick")
-            .id(format!("{}-pick-{}", self.id, c.reference.as_str()))
+            .id(format!("{}-pick-{}", self.id, c.person.id.canonical()))
             .child(mark)
             .child(who)
             .on_click(move |_| {
-                this.toggle(&person);
+                this.toggle_person(&person);
             });
         row.child(pick)
     }

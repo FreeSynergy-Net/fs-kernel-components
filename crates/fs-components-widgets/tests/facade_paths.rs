@@ -20,14 +20,14 @@ use fs_components_widgets::{
 
 // Every `pub use` of lib.rs, name for name (renames included).
 use fs_components_widgets::{
-    AVATAR_GROUP_MAX_SHOWN, Accordion, Align, AvatarGroup, Block, Breadcrumb, Candidate,
-    CandidateSource, CardAction, Choice, Column, ColumnLayout, ColumnWidth, Crumb, Disclosure,
-    Document, Element, Fact, FieldCard, FilePreview, FileStore, FileTile, Glyph, Handled, HeadBar,
-    IconTheme, Inline, Item, Key, KeyEvent, KindLabels, Landmark, Lane, LayoutStore, LightBox,
-    LinkHandler, ListItem, ListPosition, ListView, Mark, MarkKind, Media, NameDialog, NamePurpose,
-    NoStore, PageTitle, Permission, Person, PersonFace, PersonPicker, PersonRef, PinnedKind,
-    Presence, PreviewContent, Row, RowSource, SafeText, Section, Sender, SenderKind, ShareDialog,
-    Size, SlashLabels, SortableContent, SortableList, Tab, Tabs, TaskHandler, TextView, TileGrid,
+    AVATAR_GROUP_MAX_SHOWN, Accordion, Align, AvatarGroup, Block, Breadcrumb, CandidateSource,
+    CardAction, Choice, Column, ColumnLayout, ColumnWidth, Crumb, Disclosure, Document, Element,
+    Fact, FieldCard, FilePreview, FileStore, FileTile, Glyph, Handled, HeadBar, IconTheme, Inline,
+    Item, Key, KeyEvent, KindLabels, Landmark, Lane, LayoutStore, LightBox, LinkHandler, ListItem,
+    ListPosition, ListView, Mark, MarkKind, Media, NameDialog, NamePurpose, NoStore, PageTitle,
+    Permission, Person, PersonFace, PersonOffer, PersonPicker, PinnedKind, Presence,
+    PreviewContent, Row, RowSource, SafeText, Section, Sender, SenderKind, ShareDialog, Size,
+    SlashLabels, SortableContent, SortableList, Tab, Tabs, TaskHandler, TextView, TileGrid,
     TitleLabels, Tone, ToolCall, ToolCallView, ToolItem, Toolbar, Transfer, TransferList, TreeNode,
     TreeView, VecRows,
 };

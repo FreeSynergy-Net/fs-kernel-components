@@ -49,6 +49,16 @@ impl Words {
     }
 }
 
+impl Words {
+    /// The refusal of a prefilled person that is no valid reference (the text `ask-person-refused`, the text as its argument).
+    pub(crate) fn person_refused(&self, raw: &str) -> String {
+        let args = Args::new().text("text", raw.to_owned());
+        let said =
+            Mf2Texts::new(TEXTS, &self.locale).say(&TextId::new("ask-person-refused"), &args);
+        said.text().to_owned()
+    }
+}
+
 /// The two language files of the dialog; `fs_components_mf2::check_pairs(TEXTS)` must be empty (a test asserts it).
 pub const TEXTS: &[Source] = language_files!("texts/en.mf2", "texts/de.mf2");
 
@@ -83,6 +93,17 @@ impl Default for Words {
 #[cfg(test)]
 mod tests {
     use super::{Locale, Localized, Words};
+
+    #[test]
+    fn a_refused_person_is_said_in_both_languages() {
+        for (lang, word) in [
+            ("en", "no valid person reference"),
+            ("de", "keine gültige Personenreferenz"),
+        ] {
+            let said = Words::for_locale(&Locale::parse(lang).unwrap()).person_refused("p1");
+            assert!(said.contains(word) && said.contains("p1"), "{lang}: {said}");
+        }
+    }
 
     #[test]
     fn the_missing_line_names_the_fields_in_both_languages() {

@@ -97,7 +97,7 @@ pub use name_dialog::{NameDialog, Purpose as NamePurpose};
 pub use page_title::{PageTitle, TitleLabels};
 pub use participant::{KindLabels, Sender, SenderKind};
 pub use person_face::PersonFace;
-pub use person_picker::{Candidate, CandidateSource, PersonPicker, PersonRef};
+pub use person_picker::{CandidateSource, PersonOffer, PersonPicker};
 pub use share_dialog::{Choice, Permission, ShareDialog};
 pub use slash_menu::SlashLabels;
 pub use sortable_list::{Content as SortableContent, Item, Lane, SortableList};

@@ -6,6 +6,7 @@ ask-add = Weiteren hinzufügen
 ask-remove = Entfernen
 ask-choose = Person wählen
 ask-nobody = Niemand gewählt
+ask-person-refused = "{$text}" ist keine gültige Personenreferenz; wähle eine Person oder entferne sie.
 ask-locked = Gesperrt
 ask-missing = Bitte ausfüllen: {$names}
 ask-ok = OK

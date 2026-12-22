@@ -6,23 +6,26 @@
 mod common;
 
 use common::{background, draw, ink, layout, serial, set_dark};
-use fs_components_widgets::person_picker::{
-    Candidate, FakeSource, Labels, PersonPicker, PersonRef, Script,
-};
+use fs_components_widgets::person_picker::{FakeSource, Labels, PersonOffer, PersonPicker, Script};
 use fs_components_words::{Locale, Localized};
+use fs_types::{BasicValue, PersonArt, PersonRef, Reference};
 use std::sync::Arc;
 
 fn r(id: &str) -> PersonRef {
-    PersonRef::new(id)
+    PersonRef {
+        id: Reference::parse(&format!("urn:p:{id}")).unwrap(),
+        art: PersonArt::Person,
+        abzug: None,
+    }
 }
 
-fn people() -> Vec<Candidate> {
+fn people() -> Vec<PersonOffer> {
     vec![
-        Candidate::new(r("p-ada"))
+        PersonOffer::new(r("p-ada"))
             .named("Ada Lovelace")
             .detailed("ada@example.org"),
-        Candidate::new(r("p-bob")).named("Bob Marley"),
-        Candidate::new(r("p-hid")),
+        PersonOffer::new(r("p-bob")).named("Bob Marley"),
+        PersonOffer::new(r("p-hid")),
     ]
 }
 
@@ -30,26 +33,26 @@ fn picker(fake: &FakeSource, id: &str, lang: &str) -> PersonPicker {
     PersonPicker::new(Arc::new(fake.clone()))
         .id(id)
         .labels(Labels::for_locale(&Locale::parse(lang).unwrap()))
-        .choose(vec![r("p-bob")])
+        .choose_people(vec![r("p-bob")])
 }
 
 #[test]
 fn every_surface_draws_and_the_ids_are_there() {
     let _g = serial();
-    let full = FakeSource::new(people());
+    let full = FakeSource::offering(people());
     let p = picker(&full, "pa", "en");
     let tree = layout(p.build(), 520.0, 420.0);
     for id in [
-        "pa-row-p-ada",
-        "pa-row-p-bob",
-        "pa-row-p-hid",
+        "pa-row-urn:p:p-ada",
+        "pa-row-urn:p:p-bob",
+        "pa-row-urn:p:p-hid",
         "pa-me",
         "pa-confirm",
         "pa-cancel",
     ] {
         assert!(tree.query_by_id(id).is_some(), "{id}");
     }
-    let empty = FakeSource::new(vec![]);
+    let empty = FakeSource::offering(vec![]);
     let tree = layout(picker(&empty, "pb", "en").build(), 520.0, 420.0);
     assert!(
         tree.query_by_id("pb-nothing").is_some(),
@@ -69,7 +72,7 @@ fn every_surface_draws_and_the_ids_are_there() {
         "a missing source is shown, not an empty list"
     );
     assert!(tree.query_by_id("pd-error-text").is_some());
-    let pending = FakeSource::new(people());
+    let pending = FakeSource::offering(people());
     pending.set_script(Script::Pending);
     let tree = layout(picker(&pending, "pe", "en").build(), 520.0, 420.0);
     assert!(tree.query_by_id("pe-loading").is_some());
@@ -85,7 +88,7 @@ fn every_surface_draws_and_the_ids_are_there() {
 #[test]
 fn the_pictures_in_both_languages_and_schemes() {
     let _g = serial();
-    let full = FakeSource::new(people());
+    let full = FakeSource::offering(people());
     let missing = FakeSource::missing("person_directory_v1");
     for dark in [false, true] {
         set_dark(dark);

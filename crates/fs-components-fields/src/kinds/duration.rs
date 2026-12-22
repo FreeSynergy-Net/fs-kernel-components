@@ -3,6 +3,7 @@
 //! Pattern: Strategy (one [`BasicField`] implementation) over the rule of the contract crate: whether the parts are a value is asked
 //! of `fs_types::Duration::parse`. Each part is a whole number with its unit as the label (weeks, days, hours, minutes, seconds);
 //! the units are kept as written, never converted (`60` minutes stays `PT60M`). Weeks stand alone (RFC 8984: no weeks with days).
+//! This kind is the INPUT of `fs_types::Duration` (its value test is `Duration::parse`); it holds no duration of its own.
 
 use std::fmt::Write;
 
