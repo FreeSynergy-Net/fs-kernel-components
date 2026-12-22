@@ -38,8 +38,6 @@ pub use catalog::{BlockCatalog, BlockSpec, CONTRACT_VERSION};
 pub use choose::{Chosen, FALLBACK_BLOCK};
 pub use codes::{AcceptsCode, keys};
 pub use forms::FormRef;
-#[allow(deprecated)]
-pub use gesture::TRIGGERS;
 pub use gesture::is_gesture_slot;
 pub use layout::{Empty, Layout, Max, PlaceOrder, PlaceSpec, Sizing, Takes, UserAct};
 pub use mark::{MARK_CHANNEL, MarkRule};

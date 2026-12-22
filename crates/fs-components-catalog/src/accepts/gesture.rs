@@ -6,13 +6,6 @@
 use super::slot::{Slot, SlotKind};
 use fs_components_contract::{TriggerWord, trigger_words};
 
-/// The five trigger words of the old list (the full list is `trigger_words()`).
-#[deprecated(
-    since = "0.9.0",
-    note = "the old five; the full list is `trigger_words()` (contract/triggers.toml)"
-)]
-pub const TRIGGERS: [&str; 5] = ["activate", "menu", "drop", "quick-add", "create"];
-
 /// Whether `name` is a gesture slot of a block with these `parts`: a trigger word, or `<part>-<trigger word>` for a gesture at a
 /// part that is no record of the block (for example a later `column-menu`).
 #[must_use]

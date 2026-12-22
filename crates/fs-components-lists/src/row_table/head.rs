@@ -86,19 +86,6 @@ pub fn sorted_text(state: SortState) -> Option<TextId> {
     }
 }
 
-/// The name of the text that says a sorted state in words; none for an unsorted column (no sentence).
-#[deprecated(
-    since = "0.11.0",
-    note = "a bare name string; use `sorted_text`, which hands out a `TextId`"
-)]
-#[must_use]
-pub fn sorted_words(state: SortState) -> Option<&'static str> {
-    match state.direction()? {
-        SortDirection::Ascending => Some("row-table.sorted-ascending"),
-        SortDirection::Descending => Some("row-table.sorted-descending"),
-    }
-}
-
 /// The head row: one cell per shown column of the layout, `widths` in the same order.
 pub fn head_row(parts: &HeadParts, widths: &[(ColumnKey, f32)]) -> Div {
     let metrics = HeadMetrics::standard();

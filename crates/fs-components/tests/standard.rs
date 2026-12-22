@@ -10,33 +10,18 @@ use fs_components_core::components::{
 use fs_types::CheckedName;
 
 #[test]
-#[allow(deprecated)]
-fn standard_holds_the_same_widgets_as_the_deprecated_list() {
-    let old: BTreeSet<String> = fs_components::views()
+fn standard_holds_the_widgets_of_the_linked_list() {
+    let linked: BTreeSet<String> = linked()
+        .packages()
         .iter()
-        .map(|v| v.widget().to_owned())
+        .map(|p| p.widget().as_str().to_owned())
         .collect();
     let new: BTreeSet<String> = standard()
         .widgets()
         .map(|w| w.as_str().to_owned())
         .collect();
-    assert_eq!(old.len(), 23);
-    assert_eq!(new, old);
-}
-
-#[test]
-#[allow(deprecated)]
-fn the_deprecated_list_keeps_the_order_of_the_linked_list() {
-    let old: Vec<String> = fs_components::views()
-        .iter()
-        .map(|v| v.widget().to_owned())
-        .collect();
-    let linked: Vec<String> = linked()
-        .packages()
-        .iter()
-        .map(|p| p.widget().as_str().to_owned())
-        .collect();
-    assert_eq!(old, linked);
+    assert_eq!(linked.len(), 23);
+    assert_eq!(new, linked);
 }
 
 #[test]

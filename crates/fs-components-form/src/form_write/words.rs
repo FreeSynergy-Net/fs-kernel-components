@@ -41,13 +41,6 @@ pub mod trigger {
     /// Sort by a column (a press on a head: the column and the state of the cycle `none`, `ascending`, `descending`); the source sorts.
     pub const SORT: &str = "sort";
 
-    /// The five trigger words of the old list (the full list is `all()`).
-    #[deprecated(
-        since = "0.9.0",
-        note = "the old five; the full list is `trigger::all()` (contract/triggers.toml)"
-    )]
-    pub const ALL: [&str; 5] = [ACTIVATE, MENU, DROP, QUICK_ADD, CREATE];
-
     /// Every trigger word, each once, in kebab case: the data file `contract/triggers.toml`, read once. The constants above name
     /// words of it; a test holds each of them in the file.
     #[must_use]

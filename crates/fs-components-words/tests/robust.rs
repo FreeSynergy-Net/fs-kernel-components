@@ -1,9 +1,7 @@
 //! Tests of hostile or odd input: depth, extreme values, strange templates, foreign `Words`.
 
-#![allow(deprecated)] // `Fallback` is deprecated and stays tested while it exists
-
 use fs_components_words::{
-    Args, Catalog, English, EnglishPlural, Fallback, PolishPlural, Said, TextId, Words,
+    Args, Catalog, English, EnglishPlural, PolishPlural, Said, TextId, Words,
 };
 
 fn en(table: &[(&str, &str)]) -> Catalog {
@@ -126,30 +124,4 @@ fn polish_forms_around_the_teens() {
     assert_eq!(say(22), "22 b");
     assert_eq!(say(112), "112 c");
     assert_eq!(say(u64::MAX), format!("{} c", u64::MAX));
-}
-
-/// A foreign implementation that answers with nothing useful.
-struct Blank(&'static str);
-
-impl Words for Blank {
-    fn say(&self, id: &TextId, _: &Args) -> Said {
-        Said::found(id, self.0)
-    }
-}
-
-#[test]
-fn empty_or_blank_answers_of_a_foreign_words_fall_through() {
-    for blank in ["", "   ", "\n\t"] {
-        let w = Fallback::new(Blank(blank), English::new(&[("t", "English")]));
-        assert_eq!(
-            w.say(&"t".into(), &Args::new()).text(),
-            "English",
-            "{blank:?}"
-        );
-    }
-    let both = Fallback::new(Blank(""), Blank(" "));
-    let s = both.say(&"t".into(), &Args::new());
-    assert_eq!(s, Said::missing(&"t".into()));
-    assert_eq!(s.text(), "t");
-    assert_eq!(both.say(&"".into(), &Args::new()).text(), "(no id)");
 }

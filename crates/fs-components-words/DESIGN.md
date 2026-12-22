@@ -5,11 +5,10 @@ Translatable text for FreeSynergy (ADR 0057, `conventions/coding.md` §2a). No B
 ## Pattern, chosen first (and why)
 
 - **Strategy** (`Words`, `PluralRules`): the program holds a `Words` and asks `say(id, args)`. English, a table of another language, Fluent or MessageFormat 2 are interchangeable behind it. The plural rule of a language is a second strategy, so the trait is not tied to English's two forms.
-- **Decorator** (`Fallback`): wraps a `Words` and is a `Words`; where the first answers with `is_found() == false`, the second (English) answers. Decorators nest.
 - **Newtype** (`TextId`): an identifier can never be mixed up with a sentence.
 - Supporting: Value objects (`Args`/`Value`, `Said`), Interpreter (`template.rs`, the small template language).
 
-Order of work: pattern, then signatures (`TextId`, `Args`, `Value`, `Said`, `Words`, `PluralRules`), then tests in `tests/`, then the implementation (`Catalog`, `English`, `Fallback`, `template`).
+Order of work: pattern, then signatures (`TextId`, `Args`, `Value`, `Said`, `Words`, `PluralRules`), then tests in `tests/`, then the implementation (`Catalog`, `English`, `template`).
 
 ## Pattern map
 
@@ -17,7 +16,6 @@ Order of work: pattern, then signatures (`TextId`, `Args`, `Value`, `Said`, `Wor
 |---|---|---|
 | `words.rs` | Strategy | the one interface; callers never see a concrete language |
 | `plural_rules.rs` | Strategy | count to category per language (zero, one, two, few, many, other); English and Polish provided |
-| `fallback.rs` | Decorator | missing text in the reader's language comes in English |
 | `text_id.rs` | Newtype | the id is a type |
 | `args.rs`, `said.rs` | Value object | named values with a kind; found or missing is a type |
 | `template.rs` | Interpreter | `{name}`, `{n, plural, one {# x} other {# y}}`, `\` escapes, parsed to a tree, filled from `Args` |
@@ -35,11 +33,11 @@ Order of work: pattern, then signatures (`TextId`, `Args`, `Value`, `Said`, `Wor
 
 ## Text objects (cut text objects, TX-2)
 
-A shown text is one object with all its languages. The base is `fs_types` (`Variants`, `TextObject`, `Surroundings`); this crate adds the text kinds. **Strategy** `Readable` (`read` answers `Shown<Said>`, `said` never blank), implemented by `Message`, `Sentence`, `Line`, `Common` and `Extends`. **Value object** `Message` extends `TextObject<Pattern>`. **Strategy** `Pattern`: its filler is a `Words` (the template language here, or a language's catalog via `Pattern::catalogued`). `Common`/`CommonTexts`/`Extends` are `Ref`, `CommonSet` and `Override` of the base. `Fallback` is deprecated (it hid the language it used); `Locale` is superseded by `fs_types::Language` but stays for its callers; `Chosen::languages` gives the chain. TX-3a: the shared words are data (`texts/common.as2.json`), read by `read_texts` with a **Strategy** `Patterns` (`Templates` here, `Mf2Patterns` in `fs-components-mf2`); `common_texts()` is the set; an unknown name keeps its near names in `Said::nearest`. New dependencies `serde`, `serde_json`. Not here: forms (TX-4), the host (TX-5).
+A shown text is one object with all its languages. The base is `fs_types` (`Variants`, `TextObject`, `Surroundings`); this crate adds the text kinds. **Strategy** `Readable` (`read` answers `Shown<Said>`, `said` never blank), implemented by `Message`, `Sentence`, `Line`, `Common` and `Extends`. **Value object** `Message` extends `TextObject<Pattern>`. **Strategy** `Pattern`: its filler is a `Words` (the template language here, or a language's catalog via `Pattern::catalogued`). `Common`/`CommonTexts`/`Extends` are `Ref`, `CommonSet` and `Override` of the base. `Fallback` is deleted (it hid the language it used); `Locale` is superseded by `fs_types::Language` but stays for its callers; `Chosen::languages` gives the chain. TX-3a: the shared words are data (`texts/common.as2.json`), read by `read_texts` with a **Strategy** `Patterns` (`Templates` here, `Mf2Patterns` in `fs-components-mf2`); `common_texts()` is the set; an unknown name keeps its near names in `Said::nearest`. New dependencies `serde`, `serde_json`. Not here: forms (TX-4), the host (TX-5).
 
 ## Rules of the contract
 
-- `say` does not panic (in `say` and the rendering: no indexing, no unwrap; `template_of`, used only when loading, slices a string at positions it has just measured; nesting is limited to 32 so the stack cannot run out) and never returns empty or blank text. A missing text, a missing or wrongly typed value, a malformed template, no matching plural branch (and no `other`), a blank result: the missing mark, `Said::missing(id)`, which shows the id (a blank id shows `(no id)`). `Said` has private fields; `Said::found(id, text)` turns blank text into the missing mark, so even a foreign `Words` cannot hand out nothing, and `Fallback` treats it as missing.
+- `say` does not panic (in `say` and the rendering: no indexing, no unwrap; `template_of`, used only when loading, slices a string at positions it has just measured; nesting is limited to 32 so the stack cannot run out) and never returns empty or blank text. A missing text, a missing or wrongly typed value, a malformed template, no matching plural branch (and no `other`), a blank result: the missing mark, `Said::missing(id)`, which shows the id (a blank id shows `(no id)`). `Said` has private fields; `Said::found(id, text)` turns blank text into the missing mark, so even a foreign `Words` cannot hand out nothing.
 - A malformed template is found when a catalog is made from text (`CatalogError` with the line) or by `Catalog::validate()` / `English::validate()` (all faulty ids, sorted). Each program should have one test that asserts `validate()` is empty, above all for its English last stage. Templates are parsed once, at load. `validate()` also lists a plural without an `other` branch (as ICU asks; `say` still works and gives the missing mark when no branch fits) and, for a static table (`from_table`, `English`), an identifier given twice. A template that can never print anything (a lone escaped space, or `{n, plural, other {}}`) is faulty. `from_text` ignores a UTF-8 byte order mark at the start.
 - Values are inserted as data. `{`, `}`, `#` inside a value are never evaluated again.
 - `#` means the count only inside a plural branch; elsewhere it is a plain character. Escapes in templates are exactly `\{`, `\}`, `\#`, `\\` and `\ ` (a space, so a line of a text table can end in one); any other escape, a blank template, a duplicate plural branch and a name containing white space are errors. In a text table an identifier given twice is an error; in a static table the later entry wins.
@@ -47,7 +45,7 @@ A shown text is one object with all its languages. The base is `fs_types` (`Vari
 
 ## State
 
-Version 0.3.0 workspace (untagged). Done: `TextId`, `Args`/`Value`, `Said`, `Words` (also for `Box` and `&`), `PluralRules` with `EnglishPlural` and `PolishPlural`, template language, `Catalog` (from a static table or text lines, checked per line), `English`, `Fallback`, example `examples/say.rs`, tests in `tests/` (placeholders, plural, fallback_catalog, robust: depth, extreme values, foreign `Words`).
+Version 0.3.0 workspace (untagged). Done: `TextId`, `Args`/`Value`, `Said`, `Words` (also for `Box` and `&`), `PluralRules` with `EnglishPlural` and `PolishPlural`, template language, `Catalog` (from a static table or text lines, checked per line), `English`, example `examples/say.rs`, tests in `tests/` (placeholders, plural, catalog_table, robust: depth, extreme values, foreign `Words`).
 
 **Unsupported (not built):**
 - Number, date and time formatting per language: `{name}` shows a number plainly, a date as `YYYY-MM-DD`, a time as `HH:MM` (UTC). The kinds are there for a language to take over later.
@@ -64,7 +62,7 @@ Version 0.3.0 workspace (untagged). Done: `TextId`, `Args`/`Value`, `Said`, `Wor
 - `Said` carries no language and no bidirectional isolation of inserted values, and no markup.
 - The missing mark (`Said::missing(id)`) does not say why (text absent, value absent, wrong kind, malformed template, no branch).
 - `Words: Send + Sync`. A Fluent adapter probably needs its concurrent bundle for that; not checked.
-- `Catalog`, `English` and `Fallback` are `pub` because the callers build them (a program wires its English table and the language package); everything else (`template`, `format`) is private.
+- `Catalog` and `English` are `pub` because the callers build them (a program wires its English table and the language package); everything else (`template`, `format`) is private.
 - A number is shown plainly between 1e-6 and 1e15, scientific outside, `NaN` and the infinity signs by name; the year of a date before year 0 has a minus sign.
 
 ## Step 1 of the language work (2026-11-13): locale, chain, setting

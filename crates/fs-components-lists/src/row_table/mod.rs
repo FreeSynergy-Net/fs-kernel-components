@@ -31,8 +31,6 @@ pub mod words;
 pub use column_default::ColumnDefault;
 pub use component::RowTableComponent;
 pub use defaults::ColumnDefaults;
-#[allow(deprecated)]
-pub use head::sorted_words;
 pub use head::{HeadParts, head_row, sorted_text};
 pub use head_metrics::HeadMetrics;
 pub use keeper::LayoutKeeper;

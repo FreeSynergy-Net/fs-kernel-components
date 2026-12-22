@@ -44,17 +44,6 @@ impl ThemeStack {
     pub fn over(&self, top: &ThemeStack) -> ThemeStack {
         Self::new(self.0.iter().chain(&top.0).cloned())
     }
-
-    /// Is `name` a name that stays in its folder and in a list: not empty, no `,`, no `@` (it names the source: `soft@user`), no blank, no path, not hidden?
-    ///
-    /// The one rule is `fs_kernel_catalogs::themes::is_valid_name`; this only asks it.
-    #[deprecated(
-        since = "0.10.0",
-        note = "use fs_kernel_catalogs::themes::is_valid_name, or parse a ThemeName"
-    )]
-    pub fn is_valid_name(name: &str) -> bool {
-        fs_kernel_catalogs::themes::is_valid_name(name)
-    }
 }
 
 /// The result of reading a stack: always a complete style, and what was not taken as asked.

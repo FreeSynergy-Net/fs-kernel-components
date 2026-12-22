@@ -19,7 +19,6 @@ mod catalog;
 mod common;
 mod date_names;
 mod english;
-mod fallback;
 mod format;
 mod locale;
 mod localized;
@@ -40,8 +39,6 @@ pub use catalog::{Catalog, CatalogError};
 pub use common::{Patterns, Templates, TextsError, add_texts, common_texts, read_texts};
 pub use date_names::{DateNames, Weekday, Width};
 pub use english::English;
-#[allow(deprecated)] // the old item stays until its last caller is gone
-pub use fallback::Fallback;
 pub use locale::{Locale, LocaleError};
 pub use localized::Localized;
 pub use message::{Common, CommonTexts, Extends, Message, Sentence};
