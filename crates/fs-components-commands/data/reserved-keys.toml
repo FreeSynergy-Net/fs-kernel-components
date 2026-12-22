@@ -1,0 +1,29 @@
+# The keys a program description may not bind (owner wins; c0, 18.11.): exactly these, WITHOUT further modifiers.
+# `Primary` is Ctrl on Linux and Windows and Cmd on the Mac. Shift+F1, Ctrl+F6 and the like are free.
+# `delete` is NOT reserved: it is an ordinary command that runs only in a list.
+# A line may add `platform = "linux" | "windows" | "mac"` to reserve a key on that platform only.
+# This file may ADD keys; one that is missing from the floor in the code makes the file refused.
+
+[[reserved]]
+key = "Tab"
+
+[[reserved]]
+key = "Shift+Tab"
+
+[[reserved]]
+key = "F1"
+
+[[reserved]]
+key = "F6"
+
+[[reserved]]
+key = "Shift+F6"
+
+[[reserved]]
+key = "F10"
+
+[[reserved]]
+key = "Escape"
+
+[[reserved]]
+key = "Primary+Q"
