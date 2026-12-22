@@ -4,6 +4,8 @@ Version = tag.
 
 ## Unreleased
 
+- **The ten tokens of the clock (additive): `--fs-clock-face`, `-tick`, `-tick-major`, `-hand-hour`, `-hand-minute`, `-hand-second`, `-night`, `-digits`, `-tick-width`, `-hand-width`** (`fs-components-styles`, `control_tokens::TOKENS` and `NAMES`, defaults over the theme variables, so every style has them; a style may set its own; the prefix `--fs-clock-` is a known family of `theme_tokens::PREFIXES`). The clock looks read them; no number in code.
+
 ## 0.15.0
 
 - Working version, only lightly tested, may change. Written with AI help (Claude Sonnet 5.5, worker).

@@ -8,7 +8,7 @@ Generated from `contract/mapping/*.toml` by `contract/render`. Do not edit. Stat
 | coming | 0 | 0 | 0 |
 | external | 0 | 45 | 45 |
 
-Test-only names (outside the contract): 58. Exceptions: 30.
+Test-only names (outside the contract): 58. Exceptions: 40.
 
 ## here
 
@@ -1196,6 +1196,16 @@ Test-only names (outside the contract): 58. Exceptions: 30.
 | `fs-app-overlay-menu-outside` | key of a Blinc state value (outside click), not an element |
 | `fs-app-status-outside` | key of a Blinc state value (outside click), not an element |
 | `fs-board` | id of a widget handle (`id: ..`), prefix of the ids of the board workbench, not a class |
+| `fs-clock-digits` | name of a CSS custom property (`--fs-clock-digits`) of the clock looks in control_tokens.rs, not a class or id |
+| `fs-clock-face` | name of a CSS custom property (`--fs-clock-face`) of the clock looks in control_tokens.rs, not a class or id |
+| `fs-clock-hand-hour` | name of a CSS custom property (`--fs-clock-hand-hour`) of the clock looks in control_tokens.rs, not a class or id |
+| `fs-clock-hand-minute` | name of a CSS custom property (`--fs-clock-hand-minute`) of the clock looks in control_tokens.rs, not a class or id |
+| `fs-clock-hand-second` | name of a CSS custom property (`--fs-clock-hand-second`) of the clock looks in control_tokens.rs, not a class or id |
+| `fs-clock-hand-width` | name of a CSS custom property (`--fs-clock-hand-width`) of the clock looks in control_tokens.rs, not a class or id |
+| `fs-clock-night` | name of a CSS custom property (`--fs-clock-night`) of the clock looks in control_tokens.rs, not a class or id |
+| `fs-clock-tick` | name of a CSS custom property (`--fs-clock-tick`) of the clock looks in control_tokens.rs, not a class or id |
+| `fs-clock-tick-major` | name of a CSS custom property (`--fs-clock-tick-major`) of the clock looks in control_tokens.rs, not a class or id |
+| `fs-clock-tick-width` | name of a CSS custom property (`--fs-clock-tick-width`) of the clock looks in control_tokens.rs, not a class or id |
 | `fs-columns` | id of a widget handle (`id: ..`), prefix of the ids of the column table, not a class |
 | `fs-components` | crate name in a string of fs-components-render |
 | `fs-components-canvas` | name of the widget a form mounts (`WIDGET`), not an element |

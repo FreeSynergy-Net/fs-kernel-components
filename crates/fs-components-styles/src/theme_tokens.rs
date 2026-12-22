@@ -61,8 +61,8 @@ pub const WITH_DEFAULT: &[&str] = &["--fs-content-tint", "--fs-provenance"];
 /// Names Blinc itself reads (its `Theme` tokens); accepted, but our reader does not need them.
 pub const BLINC: &[&str] = &["--primary", "--warning", "--info"];
 
-/// Name prefixes of tokens of a component that other parts read (not ours to judge): the timeline.
-pub const PREFIXES: &[&str] = &["--fs-timeline-", "--cn-"];
+/// Name prefixes of tokens of a component that other parts read (not ours to judge): the timeline and the clock.
+pub const PREFIXES: &[&str] = &["--fs-timeline-", "--fs-clock-", "--cn-"];
 
 /// Is this a name a theme file may use?
 pub fn is_known(name: &str) -> bool {

@@ -3,7 +3,7 @@
 //! pointer and while it is held down), the four grounds of the board (`--board-column-bg`, `--board-lane-bg`, `--board-lane-head-bg`,
 //! `--board-lane-frame`: a column, a lane, the head of a lane and the frame of both; each a share of the text colour over the surface, so
 //! the board has drawn areas in light and in dark and a style may set its own), and the three grounds of a card (`--card-held-bg`, `--card-hover-bg`, `--card-slot-bg`: a held card, a card under
-//! the pointer and the empty place a carried card left; always opaque, never the 6 percent wash of `--accent-subtle`).
+//! the pointer and the empty place a carried card left; always opaque, never the 6 percent wash of `--accent-subtle`), and the ten tokens of the clock (`--fs-clock-*`: face, ticks, hands, night shade, digits, two line widths; the clock looks read them, never numbers in code).
 //! Plain CSS text over the theme variables, so a token follows the scheme of the theme (light, dark) without a second table.
 //!
 //! Pattern: none (constants). The shares are measured: the tests of `fs-components-workbenches` (`wiki_tokens*.rs`) draw the
@@ -27,13 +27,23 @@ pub const TOKENS: &str = r"
     --card-held-bg: color-mix(in srgb, var(--primary) 14%, var(--surface-elevated));
     --card-hover-bg: color-mix(in srgb, var(--primary) 8%, var(--surface-elevated));
     --card-slot-bg: color-mix(in srgb, var(--text-primary) 8%, var(--surface));
+    --fs-clock-face: var(--surface);
+    --fs-clock-tick: color-mix(in srgb, var(--text-primary) 55%, var(--surface));
+    --fs-clock-tick-major: var(--text-primary);
+    --fs-clock-hand-hour: var(--text-primary);
+    --fs-clock-hand-minute: var(--text-primary);
+    --fs-clock-hand-second: var(--primary);
+    --fs-clock-night: color-mix(in srgb, var(--text-primary) 14%, var(--surface));
+    --fs-clock-digits: var(--text-primary);
+    --fs-clock-tick-width: 1px;
+    --fs-clock-hand-width: 3px;
 }
 .cn-checkbox { border-color: var(--control-border); }
 .cn-checkbox:hover:not(:checked) { border-color: var(--text-primary); }
 ";
 
 /// The names of the variables of [`TOKENS`] (without the leading `--`).
-pub const NAMES: [&str; 11] = [
+pub const NAMES: [&str; 21] = [
     "control-border",
     "code-bg",
     "control-hover-bg",
@@ -45,6 +55,16 @@ pub const NAMES: [&str; 11] = [
     "card-held-bg",
     "card-hover-bg",
     "card-slot-bg",
+    "fs-clock-face",
+    "fs-clock-tick",
+    "fs-clock-tick-major",
+    "fs-clock-hand-hour",
+    "fs-clock-hand-minute",
+    "fs-clock-hand-second",
+    "fs-clock-night",
+    "fs-clock-digits",
+    "fs-clock-tick-width",
+    "fs-clock-hand-width",
 ];
 
 /// Craft is dark with a ground of almost the same grey as the panel: the code ground needs more of the text colour to stand off.
