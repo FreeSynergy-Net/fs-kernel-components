@@ -17,6 +17,7 @@ use common::serial;
 use fs_components_core::form_view::{DrawCtx, PlaceInfo};
 use fs_components_core::form_write::NoWrite;
 use fs_components_widgets::message_thread::{Item, Reading, Side};
+use fs_components_words::{DateNames, Width};
 use thread_support::{ANNA, ME, count, ctx, drawn, host, input, msg, texts};
 
 fn sides(data: &fs_components_core::form_read::FormInput, east: i16) -> Vec<(String, Side)> {
@@ -140,11 +141,12 @@ fn the_day_heading_comes_from_the_date_names() {
         &[("author", ANNA), ("sent", "2026-12-24T10:00:00Z")],
     )]);
     let tree = drawn(data, &host(&[]), 0);
-    // The neutral names of the context (ISO form); a host with a language package gives the words of its language.
-    let day = thread_support::texts_in(&tree, "message-thread-day");
-    assert_eq!(day.len(), 1);
-    assert!(day[0].contains("2026"), "{day:?}");
-    assert!(texts(&tree).contains(&day[0]));
+    // The date names of the context (here the neutral ones); a host with a language package gives the words of its language.
+    let expected = fs_components_mf2::NeutralDateNames.day_title(2026, 12, 24, Width::Long);
+    assert_eq!(
+        thread_support::texts_in(&tree, "message-thread-day"),
+        [expected]
+    );
 }
 
 #[test]
