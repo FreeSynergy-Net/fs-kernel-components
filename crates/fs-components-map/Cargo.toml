@@ -16,11 +16,10 @@ fs-components-widgets = { path = "../fs-components-widgets", version = "0.15.1" 
 fs-components-app = { path = "../fs-components-app", version = "0.15.1" }
 fs-components-core = { path = "../fs-components-core", version = "0.15.1" }
 fs-components-mf2 = { path = "../fs-components-mf2", version = "0.15.1" }
-fs-types.workspace = true
+fs-kernel-types.workspace = true
 # The tile source interface (trait crate only, never a reader) and the base trait its supertrait comes from.
 fs-tiles = { version = "0.0.2", registry = "freesynergy" }
 fs-delivery = { version = "0.0.2", registry = "freesynergy" }
-fs-kernel-types = { version = "0.2.1", registry = "freesynergy" }
 async-trait = "0.1"
 mvt-reader = "2"
 geo-types = "0.7"

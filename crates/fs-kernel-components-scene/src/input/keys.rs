@@ -5,7 +5,7 @@
 
 use blinc_core::events::{EventType, event_types};
 use blinc_layout::event_handler::EventContext;
-use fs_interfaces::object::Keyed;
+use fs_kernel_interfaces::object::Keyed;
 use fs_kernel_scene_frame::SceneInput;
 
 use super::{Seen, Translate};

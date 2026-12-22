@@ -24,7 +24,7 @@ use super::reports::read_reports;
 use super::slot::{Role, Slot, SlotKind, name_ok};
 use super::views::read_views;
 use super::vocab::Vocabulary;
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 
 /// The keys a slot may have.
 const SLOT_KEYS: [&str; 10] = [

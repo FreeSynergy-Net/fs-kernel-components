@@ -9,7 +9,7 @@ use std::sync::{Arc, Mutex, PoisonError};
 use blinc_layout::div::{Div, div};
 use fs_components_widgets::keys::Key;
 use fs_components_widgets::live::Live;
-use fs_types::{RecordIssue, Revision};
+use fs_kernel_types::{RecordIssue, Revision};
 
 use super::{
     CellAt, CellEditor, CellState, CellValue, EditColumn, Phase, RowAddRequested, RowRef,

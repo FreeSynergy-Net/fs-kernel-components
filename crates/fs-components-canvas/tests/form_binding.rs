@@ -12,7 +12,7 @@ use fs_components_canvas::tool::{Button, Phase};
 use fs_components_canvas::{ToolName, frame_arg, slot};
 use fs_components_form::form_read::FormRow;
 use fs_kernel_decision::Ruling;
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 use support::{at, yes};
 
 #[test]

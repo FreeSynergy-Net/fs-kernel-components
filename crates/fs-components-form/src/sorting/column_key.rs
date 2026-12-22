@@ -5,9 +5,9 @@
 
 use std::fmt;
 
-use fs_types::TypeProblem;
-use fs_types::contract_name::CheckedName;
-use fs_types::value_kind::PartName;
+use fs_kernel_types::TypeProblem;
+use fs_kernel_types::contract_name::CheckedName;
+use fs_kernel_types::value_kind::PartName;
 
 /// Pattern: Value Object – the key of one column (`name`, `modified`): what the layout, the sort and the store go by.
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]

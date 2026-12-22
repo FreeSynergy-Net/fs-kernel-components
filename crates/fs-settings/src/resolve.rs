@@ -2,7 +2,7 @@
 //!
 //! Pattern: Facade – [`resolve`] is the old call of [`Stack::effective`], which owns the order of the layers.
 
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 
 use crate::codes::SettingCode;
 use crate::declare::Declaration;

@@ -7,7 +7,7 @@ use std::sync::Arc;
 use fs_components_form::component::{ChooseComponent, Component, MountedValue};
 use fs_components_form::form_view::DrawCtx;
 use fs_components_form::state::HasState;
-use fs_interfaces::object::Command;
+use fs_kernel_interfaces::object::Command;
 use fs_kernel_scene_stage::{OnSignal, SceneChange, Signal};
 
 use super::{Placement, Thing};

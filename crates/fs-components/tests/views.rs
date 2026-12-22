@@ -7,7 +7,7 @@ use std::collections::BTreeSet;
 
 use fs_components::standard;
 use fs_components_catalog::BlockCatalog;
-use fs_types::CheckedName;
+use fs_kernel_types::CheckedName;
 
 const CONTRACT: &str = include_str!("../../../contract/contract.toml");
 const FILES: [(&str, &str); 6] = [

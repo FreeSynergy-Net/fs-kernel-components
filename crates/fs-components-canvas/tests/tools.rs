@@ -9,7 +9,7 @@ use fs_components_canvas::{Canvas, CanvasCommand, Payload, Target, ToolName, slo
 use fs_components_form::capability::Done;
 use fs_components_form::view2d::Bounds;
 use fs_kernel_decision::Ruling;
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 use support::{Owner, at, canvas, key, place, point, yes};
 
 fn press(c: &Canvas, phase: Phase, x: f64, y: f64) -> Vec<CanvasCommand> {

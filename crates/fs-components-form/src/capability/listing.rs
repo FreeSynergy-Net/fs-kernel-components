@@ -6,7 +6,7 @@
 
 use std::collections::HashMap;
 
-use fs_types::TimeSpan;
+use fs_kernel_types::TimeSpan;
 
 use super::{Edge, GroupKey, Picked, Told};
 use crate::component::ItemKey;

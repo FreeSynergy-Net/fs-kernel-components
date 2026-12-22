@@ -4,7 +4,7 @@
 //! objects once. It names no module command: the layout's `[[action]]` rows map the slot to a command in the forms host.
 
 use fs_components_form::component::CommandSlot;
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 use crate::{ArgName, CanvasCommand};
 

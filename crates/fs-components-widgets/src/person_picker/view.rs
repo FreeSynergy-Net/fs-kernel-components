@@ -10,7 +10,7 @@ use std::sync::Arc;
 use blinc_cn::components::button::{ButtonBuilder, ButtonVariant};
 use blinc_layout::div::{Div, div};
 use blinc_layout::prelude::text;
-use fs_types::{BasicValue, PersonRef};
+use fs_kernel_types::{BasicValue, PersonRef};
 
 use super::handle::PersonPicker;
 use super::model::Outcome;

@@ -7,7 +7,7 @@ use fs_components_core::flat::{FlatComponent, FlatCtx, MountedModel, Widget};
 use fs_components_form::component::{
     CommandSlot, Component, ComponentName, ComponentRole, Family, Serves,
 };
-use fs_types::{KindKey, TypeProblem};
+use fs_kernel_types::{KindKey, TypeProblem};
 
 use super::GridTable;
 use crate::list::{List, ListModel, MountedList};

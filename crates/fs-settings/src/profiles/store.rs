@@ -5,8 +5,8 @@
 
 use std::sync::{Arc, Mutex};
 
-use fs_interfaces::module::Refusal;
-use fs_interfaces::object::{
+use fs_kernel_interfaces::module::Refusal;
+use fs_kernel_interfaces::object::{
     Keyed, Node, Permit, Permits, ProfileRef, ProfileSubject, Registry, Reply,
 };
 

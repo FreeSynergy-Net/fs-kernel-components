@@ -11,8 +11,8 @@
 
 use fs_components_catalog::{BlockCatalog, FALLBACK_BLOCK, Role, basic_from_key, basic_key};
 use fs_components_fields::Kind;
-use fs_types::coded::Param;
-use fs_types::{BasicType, FieldDescription};
+use fs_kernel_types::coded::Param;
+use fs_kernel_types::{BasicType, FieldDescription};
 
 const ROLES: [Role; 4] = [Role::Input, Role::Display, Role::Compact, Role::Cell];
 

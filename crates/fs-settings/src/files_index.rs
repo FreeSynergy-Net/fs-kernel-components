@@ -11,7 +11,7 @@
 
 use std::path::PathBuf;
 
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 
 use crate::codes::{SettingCode, keys};
 use crate::files::{XdgFiles, kind_token, read_table};

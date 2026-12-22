@@ -10,7 +10,7 @@ use std::sync::atomic::Ordering::SeqCst;
 use std::sync::{Arc, Mutex};
 
 use fs_admin_frontend::{Backend, BackendError, ManualClock, Outcome, Record, Values};
-use fs_types::{BasicRules, CommandKind, RecordIssue, TypeDescription};
+use fs_kernel_types::{BasicRules, CommandKind, RecordIssue, TypeDescription};
 
 pub use contact::contact;
 
@@ -18,7 +18,7 @@ fn char_issue(field: &str, index: usize) -> RecordIssue {
     RecordIssue::new(
         field,
         index,
-        fs_types::RecordProblem::Value(fs_types::TypeProblem::Character),
+        fs_kernel_types::RecordProblem::Value(fs_kernel_types::TypeProblem::Character),
     )
 }
 
@@ -57,7 +57,7 @@ pub struct Memory {
     /// Commands the program does not carry out yet.
     pub unsupported: Mutex<std::collections::BTreeSet<String>>,
     /// The last `Edit` the program received.
-    pub last_edit: Mutex<Option<fs_types::Edit>>,
+    pub last_edit: Mutex<Option<fs_kernel_types::Edit>>,
     pub next_id: std::sync::atomic::AtomicUsize,
     /// Counts the calls of `reconnect`; it answers this error while it is set, else it clears `list_error`.
     pub reconnects: std::sync::atomic::AtomicUsize,
@@ -138,7 +138,7 @@ impl Backend for Memory {
             return Err(BackendError::Rejected(vec![RecordIssue::new(
                 "term",
                 0,
-                fs_types::RecordProblem::Value(fs_types::TypeProblem::TooLong),
+                fs_kernel_types::RecordProblem::Value(fs_kernel_types::TypeProblem::TooLong),
             )]));
         }
         let needle = query
@@ -162,7 +162,7 @@ impl Backend for Memory {
             .collect())
     }
 
-    fn change(&self, record: &str, edit: &fs_types::Edit) -> Result<Outcome, BackendError> {
+    fn change(&self, record: &str, edit: &fs_kernel_types::Edit) -> Result<Outcome, BackendError> {
         self.up()?;
         // the program checks the edit again, as a program must
         let edit = edit

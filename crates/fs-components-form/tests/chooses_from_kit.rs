@@ -5,8 +5,8 @@ use std::sync::Arc;
 
 use fs_components_form::capability::{Capabilities, ChoosesFrom, FixedCandidates, Pick, Picks};
 use fs_components_form::component::{ItemKey, Mounted, check_chooses_from};
-use fs_types::value_kind::Written;
-use fs_types::{Choice, PageCursor};
+use fs_kernel_types::value_kind::Written;
+use fs_kernel_types::{Choice, PageCursor};
 
 fn key(word: &str) -> ItemKey {
     ItemKey::Choice(Choice::pick(word, &[word.to_owned()]).expect("word"))
@@ -67,8 +67,8 @@ fn a_rule_that_does_not_narrow_is_found() {
     // a source that ignores the typed text breaks the typing row
     struct Deaf;
     impl fs_components_form::capability::Candidates for Deaf {
-        fn find(&self, _t: &Written, _f: Option<&PageCursor>) -> fs_types::Page<ItemKey> {
-            fs_types::Page {
+        fn find(&self, _t: &Written, _f: Option<&PageCursor>) -> fs_kernel_types::Page<ItemKey> {
+            fs_kernel_types::Page {
                 items: vec![key("a"), key("b")],
                 next: None,
             }

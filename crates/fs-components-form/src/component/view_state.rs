@@ -2,12 +2,12 @@
 //!
 //! Pattern: Memento – what is kept is typed values under keys; the keeper reads nothing else of the component.
 
-use fs_types::TypeProblem;
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::TypeProblem;
+use fs_kernel_types::contract_name::CheckedName;
 use std::fmt::Write as _;
 
-use fs_types::BasicType;
-use fs_types::value_kind::{BasicKind, Canonical, ValueKind, Written};
+use fs_kernel_types::BasicType;
+use fs_kernel_types::value_kind::{BasicKind, Canonical, ValueKind, Written};
 
 use super::{ItemKey, word_name};
 

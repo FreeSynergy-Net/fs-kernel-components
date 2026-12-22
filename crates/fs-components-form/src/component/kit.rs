@@ -2,8 +2,8 @@
 //!
 //! Pattern: Template Method – the kit fixes the steps, the implementor gives the element.
 
-use fs_types::TypeProblem;
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::TypeProblem;
+use fs_kernel_types::contract_name::CheckedName;
 
 use super::word_name;
 use crate::state::StateName;

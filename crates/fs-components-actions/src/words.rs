@@ -4,12 +4,12 @@
 //! shared text that labels it and the icon name. A new word is a row in the file, never code.
 
 use fs_components_words::Common;
-use fs_types::ObjectName;
-use fs_types::contract_name::{CheckedName, CommandWord};
+use fs_kernel_types::ObjectName;
+use fs_kernel_types::contract_name::{CheckedName, CommandWord};
 use serde::Deserialize;
 use std::fmt;
 
-use fs_types::IconName;
+use fs_kernel_types::IconName;
 
 /// The shipped words.
 const SHIPPED: &str = include_str!("../data/action-words.toml");

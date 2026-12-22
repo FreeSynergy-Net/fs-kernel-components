@@ -5,7 +5,7 @@
 
 use fs_components_form::capability::PageSource;
 use fs_components_form::component::ItemKey;
-use fs_types::{Page, PageCursor};
+use fs_kernel_types::{Page, PageCursor};
 
 use super::keys::item_key;
 use crate::list_view::RowSource;

@@ -9,7 +9,7 @@
 
 use std::collections::BTreeMap;
 
-use fs_types::{Edit, RecordIssue};
+use fs_kernel_types::{Edit, RecordIssue};
 
 /// Typed values by field name, several per field when the field is `multiple`. Texts are what a person typed or the
 /// canonical text the program stores.

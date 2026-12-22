@@ -11,7 +11,7 @@ use std::sync::Arc;
 use std::sync::atomic::Ordering;
 
 use fs_admin_frontend::{BackendError, ManualClock, Session};
-use fs_types::{BasicType, FieldDescription};
+use fs_kernel_types::{BasicType, FieldDescription};
 use memory::{Memory, record};
 
 const WORDS: &str =

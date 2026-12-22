@@ -10,7 +10,7 @@ mod support;
 
 use std::sync::Arc;
 
-use fs_types::coded::Param;
+use fs_kernel_types::coded::Param;
 
 use fs_notification::{
     CloseReason, Event, Form, NoteId, Notification, NotificationCode, Notifications, Outlet,
@@ -19,7 +19,7 @@ use fs_notification::{
 use support::{Recorder, all_forms, collect, facade, msg, question};
 
 fn code(
-    r: Result<impl std::fmt::Debug, fs_types::coded::Coded<NotificationCode>>,
+    r: Result<impl std::fmt::Debug, fs_kernel_types::coded::Coded<NotificationCode>>,
 ) -> NotificationCode {
     r.unwrap_err().code()
 }

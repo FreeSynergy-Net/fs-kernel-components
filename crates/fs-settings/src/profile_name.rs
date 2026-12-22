@@ -1,8 +1,8 @@
-//! Names of profiles and their codes (part of the stand-in for `fs_types::profile`, see `profile.rs`).
+//! Names of profiles and their codes (part of the stand-in for `fs_kernel_types::profile`, see `profile.rs`).
 //!
 //! Pattern: Value objects + an enum of codes with total `match`es.
 
-use fs_types::coded::{Coded, ErrorCode};
+use fs_kernel_types::coded::{Coded, ErrorCode};
 
 /// What a profile operation found wrong. Message key: `profile-error-` and the name.
 #[non_exhaustive]

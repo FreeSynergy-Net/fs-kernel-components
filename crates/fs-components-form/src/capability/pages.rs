@@ -5,7 +5,7 @@
 use std::sync::{Arc, Mutex};
 
 use fs_kernel_decision::{NeedKey, Needed, Pending};
-use fs_types::{Page, PageCursor};
+use fs_kernel_types::{Page, PageCursor};
 
 use super::{Told, done, lock};
 use crate::component::{ItemKey, Mounted, ViewState};

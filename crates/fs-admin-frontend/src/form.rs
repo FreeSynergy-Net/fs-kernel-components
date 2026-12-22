@@ -11,7 +11,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::sync::OnceLock;
 use std::sync::atomic::{AtomicU64, Ordering};
 
-use fs_types::{BasicRules, FieldDescription, RecordIssue, RecordProblem, TypeDescription};
+use fs_kernel_types::{BasicRules, FieldDescription, RecordIssue, RecordProblem, TypeDescription};
 
 use crate::backend::Values;
 

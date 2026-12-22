@@ -4,7 +4,7 @@
 
 use std::sync::Arc;
 
-use fs_types::value_kind::ValueKindName;
+use fs_kernel_types::value_kind::ValueKindName;
 
 use super::ComponentRole;
 use crate::state::Reason;

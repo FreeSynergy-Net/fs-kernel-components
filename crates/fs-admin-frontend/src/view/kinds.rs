@@ -5,7 +5,7 @@
 //! `DESIGN.md` as waiting for its own component (ADR 0066 point 4).
 
 use fs_components_fields::Kind;
-use fs_types::BasicType;
+use fs_kernel_types::BasicType;
 
 /// The component kind of a basic type, if `fs-components-fields` has one.
 pub fn kind_of(basic: BasicType) -> Option<Kind> {

@@ -3,8 +3,8 @@
 //! Pattern: Specification (decision standard) – one rule is one [`Decide`] object.
 
 use fs_kernel_decision::{Decide, ProblemKind, ReasonCode, Ruling, Why};
-use fs_types::TypeProblem;
-use fs_types::coded::Coded;
+use fs_kernel_types::TypeProblem;
+use fs_kernel_types::coded::Coded;
 
 use crate::codes::{SettingCode, keys};
 use crate::declare::Declaration;

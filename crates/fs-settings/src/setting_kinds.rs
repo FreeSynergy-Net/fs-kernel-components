@@ -2,8 +2,8 @@
 //!
 //! Pattern: Strategy – every kind is one [`SettingKind`] object over a basic type of fs-types; none has a case for another.
 
-use fs_types::value_kind::{ValueKind, Written};
-use fs_types::{BasicType, BasicValue, Language, TimeZoneName, TypeProblem};
+use fs_kernel_types::value_kind::{ValueKind, Written};
+use fs_kernel_types::{BasicType, BasicValue, Language, TimeZoneName, TypeProblem};
 
 use crate::codes::SettingCode;
 use crate::declared_kind::leaf;

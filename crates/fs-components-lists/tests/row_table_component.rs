@@ -22,7 +22,7 @@ use fs_components_lists::row_table::{
 };
 use fs_components_styles::StyleId;
 use fs_components_words::Locale;
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 use common::*;
 

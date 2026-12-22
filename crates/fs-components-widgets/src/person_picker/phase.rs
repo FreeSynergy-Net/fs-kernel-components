@@ -7,8 +7,8 @@ use std::sync::Arc;
 
 use fs_components_form::capability::Candidates;
 use fs_components_form::component::ItemKey;
-use fs_types::value_kind::Written;
-use fs_types::{BasicValue, Page, PageCursor, PersonRef, Reference};
+use fs_kernel_types::value_kind::Written;
+use fs_kernel_types::{BasicValue, Page, PageCursor, PersonRef, Reference};
 
 use super::model::PickerError;
 use super::offer::PersonOfferPage;

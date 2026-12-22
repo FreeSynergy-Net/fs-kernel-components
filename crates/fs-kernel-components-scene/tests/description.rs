@@ -2,7 +2,7 @@
 
 use fs_components_catalog::BlockCatalog;
 use fs_kernel_components_scene::{SceneDescription, Subject};
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 #[test]
 fn the_description_reads_and_leaves_other_tables_alone() {

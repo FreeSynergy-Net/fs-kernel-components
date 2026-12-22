@@ -4,7 +4,7 @@
 //! one of `fs-types` (`Flag`), not a copy. The input is a switch (`Entry::Switch`), not a text field.
 
 use fs_components_styles::Glyph;
-use fs_types::{BasicValue, Flag as Value};
+use fs_kernel_types::{BasicValue, Flag as Value};
 
 use crate::field::{BasicField, Entry, Segment, is_blank};
 use crate::problem::Problem;

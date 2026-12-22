@@ -6,7 +6,7 @@
 use fs_components_core::form_read::FormInput;
 use fs_components_core::form_view::DrawCtx;
 use fs_components_form::capability::{Edge, LinkKind, Listed, Listing};
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 use crate::list::{ListModel, ListShaped, RowsRefused, item_key, model_of};
 

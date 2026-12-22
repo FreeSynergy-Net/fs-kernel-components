@@ -5,10 +5,10 @@ mod support;
 use fs_components_words::{
     Args, CommonTexts, Said, Templates, TextId, Words, add_texts, common_texts,
 };
+use fs_kernel_types::{BasicValue, CommonSets, Language, LanguageChain, ObjectName, Surroundings};
 use fs_settings::{
     Declaration, Declares, GroupId, Kind, TEXT_DE, TEXT_EN, Value, add_setting_texts,
 };
-use fs_types::{BasicValue, CommonSets, Language, LanguageChain, ObjectName, Surroundings};
 use support::shell;
 
 /// Owner words that know nothing: what is read then comes from a text object.

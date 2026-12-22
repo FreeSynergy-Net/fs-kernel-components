@@ -15,8 +15,8 @@ use fs_components_form::component::{ItemKey, Room};
 use fs_components_form::form_read::{ChannelInfo, FieldInfo, FormInput, FormRow};
 use fs_components_form::load_state::Load;
 use fs_components_lists::list::ListBinding;
-use fs_types::contract_name::CheckedName;
-use fs_types::{Page, PageCursor};
+use fs_kernel_types::contract_name::CheckedName;
+use fs_kernel_types::{Page, PageCursor};
 
 use common::{block, ctx_reading, key};
 

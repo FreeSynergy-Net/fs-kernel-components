@@ -22,7 +22,7 @@ use std::hash::{Hash, Hasher};
 use std::io::Read;
 use std::path::{Path, PathBuf};
 
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 
 use crate::codes::{SettingCode, keys};
 use crate::declare::Place;
@@ -177,7 +177,7 @@ fn lock_of(t: &toml::Table) -> Option<Lock> {
         reason: t.get("reason")?.as_str()?.to_owned(),
         locked_by: t.get("by")?.as_str()?.to_owned(),
         // the file keeps UTC seconds; the contract keeps milliseconds
-        locked_at: fs_types::Utc::from_millis(t.get("at")?.as_integer()?.checked_mul(1000)?),
+        locked_at: fs_kernel_types::Utc::from_millis(t.get("at")?.as_integer()?.checked_mul(1000)?),
     })
 }
 

@@ -33,8 +33,8 @@
 use std::sync::Arc;
 
 use fs_kernel_decision::{Decide, Reasons, Ruling};
-use fs_types::coded::Coded;
-use fs_types::value_kind::Written;
+use fs_kernel_types::coded::Coded;
+use fs_kernel_types::value_kind::Written;
 
 use crate::access::Surface;
 use crate::codes::SettingCode;

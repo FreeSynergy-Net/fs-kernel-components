@@ -9,7 +9,7 @@ use std::sync::{Arc, Mutex, PoisonError};
 use fs_components_fields::{OnTyped, SecretInput};
 use fs_components_form::form_write::{WriteRefused, WriteValue};
 use fs_components_form::secret::SecretSink;
-use fs_types::SecretId;
+use fs_kernel_types::SecretId;
 
 use fs_components_form::ask::AskRefused;
 
@@ -169,7 +169,7 @@ mod tests {
 
     use fs_components_form::form_write::WriteRefused;
     use fs_components_form::secret::TypedSecret;
-    use fs_types::ObjectId;
+    use fs_kernel_types::ObjectId;
 
     use super::*;
 

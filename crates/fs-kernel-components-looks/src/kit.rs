@@ -2,7 +2,7 @@
 //!
 //! Pattern: Template method (the same checks for every kind, the sample value is the kind's).
 
-use fs_types::CheckedName;
+use fs_kernel_types::CheckedName;
 
 use crate::LookRegistry;
 

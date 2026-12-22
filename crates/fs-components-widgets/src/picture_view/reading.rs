@@ -9,7 +9,7 @@ use fs_components_core::contents::ContentOutcome;
 use fs_components_core::form_read::{FormInput, FormRow};
 use fs_components_core::form_view::DrawCtx;
 use fs_components_core::states::Load;
-use fs_types::{BasicValue, Reference};
+use fs_kernel_types::{BasicValue, Reference};
 
 use super::limits::PictureLimits;
 use super::sniff;

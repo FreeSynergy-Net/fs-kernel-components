@@ -16,12 +16,12 @@ conformance = ["dep:fs-conformance", "dep:async-trait"]
 xdg-files = []
 
 [dependencies]
-fs-types.workspace = true
+fs-kernel-types.workspace = true
 # the rules about a write are `Decide` objects; `OwnerKindOf` is `Keyed`
 fs-kernel-decision.workspace = true
 fs-kernel-registry.workspace = true
 # the contract of the kind `Profile` (ProfileSubject, Permit, refuse_profile_write)
-fs-interfaces = { package = "fs-kernel-interfaces", version = "0.8.1", registry = "freesynergy" }
+fs-kernel-interfaces = { version = "0.8.6", registry = "freesynergy" }
 # the choices of `fs.shell.week-start` are the list of the words crate (one truth with `with_week_start`)
 fs-components-words = { path = "../fs-components-words", version = "0.15.1", registry = "freesynergy" }
 # the package file is read with serde, `deny_unknown_fields`

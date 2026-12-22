@@ -7,11 +7,11 @@ mod support;
 
 use std::collections::BTreeMap;
 
+use fs_kernel_types::BasicValue;
+use fs_kernel_types::TimeZoneName;
 use fs_settings::{
     Declaration, Declares, Instance, Kind, Layer, Raw, Snapshot, Sources, Value, ZONE, resolve,
 };
-use fs_types::BasicValue;
-use fs_types::TimeZoneName;
 use support::{key, name, shell, text};
 
 fn decl() -> Declaration {

@@ -9,5 +9,5 @@ rust-version.workspace = true
 publish = ["freesynergy"]
 
 [dependencies]
-fs-types.workspace = true
+fs-kernel-types.workspace = true
 fs-kernel-registry.workspace = true

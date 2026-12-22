@@ -23,9 +23,9 @@
 
 use std::fmt;
 
-use fs_interfaces::object::{CommandKey, KindName};
+use fs_kernel_interfaces::object::{CommandKey, KindName};
 use fs_kernel_scene_stage::OnSignal;
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 use serde::Deserialize;
 
 /// One `scene` block of a form description.

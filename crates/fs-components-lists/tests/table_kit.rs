@@ -11,8 +11,8 @@ use fs_components_form::component::{check_capabilities, check_renew, check_state
 use fs_components_form::state::StateName;
 use fs_components_lists::list::{List, ListComponent, ListModel};
 use fs_components_lists::table::kind::{ColumnWidth, MountedTable, Table, TableComponent};
-use fs_types::contract_name::CheckedName;
-use fs_types::value_kind::PartName;
+use fs_kernel_types::contract_name::CheckedName;
+use fs_kernel_types::value_kind::PartName;
 
 use common::*;
 
@@ -40,7 +40,7 @@ fn width(pixels: u16) -> ColumnWidth {
 
 #[test]
 fn the_block_table_extends_the_list_and_declares_the_same_capabilities() {
-    let declared = |has: &[fs_types::KindKey]| -> Vec<String> {
+    let declared = |has: &[fs_kernel_types::KindKey]| -> Vec<String> {
         has.iter().map(|k| k.as_str().to_owned()).collect()
     };
     let list = ListComponent::of(&block()).expect("the entry");

@@ -3,7 +3,7 @@
 //! Pattern: none, an enum with total `match`es. A code is never renamed or reused once released; a new one is appended to the
 //! enum AND to `ALL` (K-case K1).
 
-use fs_types::coded::ErrorCode;
+use fs_kernel_types::coded::ErrorCode;
 
 /// What is wrong with the catalog or with a binding, without a sentence.
 #[non_exhaustive]

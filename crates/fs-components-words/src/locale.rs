@@ -5,12 +5,12 @@
 //! covers the language, script, region and variant subtags and keeps extensions and private use lower case; it does not
 //! check the IANA registry (a well-formed but unregistered tag is accepted).
 //!
-//! Superseded by `fs_types::Language`, the one tag type of the text objects: new code takes that; this type stays for the
+//! Superseded by `fs_kernel_types::Language`, the one tag type of the text objects: new code takes that; this type stays for the
 //! callers that exist ([`Locale::language`] hands over).
 
 use std::fmt;
 
-use fs_types::{BasicValue, Language};
+use fs_kernel_types::{BasicValue, Language};
 
 /// A well-formed BCP 47 language tag.
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]

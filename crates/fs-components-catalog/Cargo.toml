@@ -11,7 +11,7 @@ publish = ["freesynergy"]
 [dependencies]
 # The contract files as text (a crate of this repository, rooted in `contract/`).
 fs-components-contract = { path = "../../contract", version = "0.15.1", registry = "freesynergy" }
-fs-types.workspace = true
+fs-kernel-types.workspace = true
 fs-records.workspace = true
 semver.workspace = true
 # TOML 1.0 reader, the same version as fs-setting (0.8, already in the lock through fs-tasks); parsing only.

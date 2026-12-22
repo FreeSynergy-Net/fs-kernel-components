@@ -1,17 +1,17 @@
 //! The port a typed secret leaves through: straight from the entry to the vault, never through form state.
 //!
 //! Pattern: Port (trait, implemented by the HOST) with a Null object ([`NoSecretSink`]: no vault, every secret refused). The typed
-//! text is a [`TypedSecret`] (the zeroizing `fs_types::Secret`: no `Debug` that shows it, no `Clone`, no `PartialEq`, no `serde`); what
+//! text is a [`TypedSecret`] (the zeroizing `fs_kernel_types::Secret`: no `Debug` that shows it, no `Clone`, no `PartialEq`, no `serde`); what
 //! stays behind in the form is the [`SecretId`] the sink returns, and a marker. Nothing else of this crate ever holds the text.
 
-use fs_types::{Secret, SecretId};
+use fs_kernel_types::{Secret, SecretId};
 
 use crate::form_write::{UNSUPPORTED, WriteRefused};
 
 /// What a person typed into a secret entry: wiped from memory when dropped, never printed.
 ///
 /// ```
-/// let typed: fs_components_form::secret::TypedSecret = fs_types::Secret::new("hunter2".to_owned());
+/// let typed: fs_components_form::secret::TypedSecret = fs_kernel_types::Secret::new("hunter2".to_owned());
 /// assert_eq!(format!("{typed:?}"), "Secret(<hidden>)");
 /// ```
 pub type TypedSecret = Secret<String>;

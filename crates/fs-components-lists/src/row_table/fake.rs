@@ -9,7 +9,7 @@ use fs_components_form::capability::Sorts;
 use fs_components_form::component::Mounted;
 use fs_components_form::sorting::{ColumnKey, Sorting};
 use fs_components_form::view_choice::ViewName;
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 use super::{ColumnDefault, ColumnDefaults, ColumnStore, LayoutKeeper, RowTableView, WidthLimits};
 use crate::table::kind::ColumnWidth;

@@ -2,13 +2,13 @@
 //! then the offset when there is one: `14:30+01:00`).
 //!
 //! Pattern: Strategy (one [`BasicField`] implementation) over the rule of the contract crate: whether the text is a value is asked of
-//! `fs_types::DateTime::parse` and `LocalDateTime::parse` (the standard is the type's, not ours). The stored form is RFC 3339 and keeps
+//! `fs_kernel_types::DateTime::parse` and `LocalDateTime::parse` (the standard is the type's, not ours). The stored form is RFC 3339 and keeps
 //! the offset the person wrote (`2026-11-10T14:30:00+01:00`); [`utc_text`] gives the same instant normalised to UTC (`...Z`). A value
 //! without offset is a wall-clock time (RFC 8984 `LocalDateTime`): shown as written, never given a `Z`, never converted. A bare
 //! `full-date` (`2026-11-27`) fills the date part only; the time stays to be entered. The date part follows [`Date`].
 
 use fs_components_styles::Glyph;
-use fs_types::{BasicValue, DateTime as Instant, LocalDateTime, Utc};
+use fs_kernel_types::{BasicValue, DateTime as Instant, LocalDateTime, Utc};
 
 use super::date::Date;
 use super::email::padded;

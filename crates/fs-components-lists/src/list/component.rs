@@ -12,9 +12,9 @@ use fs_components_form::component::{
     CommandSlot, Component, ComponentName, ComponentRole, Family, Serves,
 };
 use fs_components_form::page_scope::PageScope;
-use fs_types::KindKey;
-use fs_types::TypeProblem;
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::KindKey;
+use fs_kernel_types::TypeProblem;
+use fs_kernel_types::contract_name::CheckedName;
 
 use super::{MoreAsked, NoPages, NobodyAsked};
 

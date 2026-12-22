@@ -3,7 +3,7 @@
 //! Pattern: Value Object (plain data compared by value). A card has no owner of its own, it only points to the object (ADR 0103 section 6,
 //! ADR 0098 E5): the object IRI and the media type, the types of `fs-types`, never a bare text.
 
-use fs_types::{BasicValue, MediaType, Reference, TypeProblem};
+use fs_kernel_types::{BasicValue, MediaType, Reference, TypeProblem};
 
 /// The reference a card stands for: the IRI of the object (its AS2 `id`) and its media type.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]

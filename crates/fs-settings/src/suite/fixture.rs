@@ -3,7 +3,7 @@
 //!
 //! Pattern: Strategy (the fixture is supplied: [`super::Bench`] for every program; a program may bring its own).
 
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 
 use crate::admin::Admin;
 use crate::codes::SettingCode;

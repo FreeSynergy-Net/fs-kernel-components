@@ -16,7 +16,7 @@ use fs_components_primitives::FieldData;
 use fs_components_widgets::Element;
 use fs_components_widgets::chip::{ChipList, Labels as ChipLabels};
 use fs_components_widgets::live::Live;
-use fs_types::{BasicValue, Keywords, TypeProblem};
+use fs_kernel_types::{BasicValue, Keywords, TypeProblem};
 
 use super::{Look, Say};
 use crate::Problem;

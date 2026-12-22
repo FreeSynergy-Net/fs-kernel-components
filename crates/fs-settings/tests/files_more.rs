@@ -51,7 +51,7 @@ fn k23_instance_locks() {
     let l = i.locks.get(&style()).unwrap();
     assert_eq!(
         (l.reason.as_str(), l.locked_by.as_str(), l.locked_at),
-        ("r", "a", fs_types::Utc::from_millis(9000))
+        ("r", "a", fs_kernel_types::Utc::from_millis(9000))
     );
     put(
         &inst,

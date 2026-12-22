@@ -2,7 +2,7 @@
 //!
 //! Pattern: Template Method – the kit fixes the steps, the implementor gives the element and what it offers for a typed text.
 
-use fs_types::value_kind::Written;
+use fs_kernel_types::value_kind::Written;
 
 use super::KitFault;
 use crate::capability::{ChoosesFrom, Done, Told};

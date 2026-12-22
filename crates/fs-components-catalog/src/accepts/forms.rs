@@ -8,8 +8,8 @@
 use toml::Table;
 
 use super::codes::{AcceptsCode, keys};
-use fs_types::coded::Coded;
-use fs_types::interface::{InterfaceReq, InterfaceVersion};
+use fs_kernel_types::coded::Coded;
+use fs_kernel_types::interface::{InterfaceReq, InterfaceVersion};
 
 /// One form a block draws: `name@<req>`, a full need (`tree@^1.0.0`, `tiles@>=1.0.0, <2.0.0`).
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]

@@ -10,7 +10,7 @@ use std::sync::Arc;
 
 use common::{clock, contact, values};
 use fs_admin_frontend::{FormModel, MessageKind, Messages, Placement, plan_commands};
-use fs_types::{RecordProblem, TypeProblem};
+use fs_kernel_types::{RecordProblem, TypeProblem};
 
 // ---- findings of the independent review (2026-11-10) ----
 
@@ -53,7 +53,7 @@ fn review_6_a_change_is_an_edit_of_only_what_changed_and_a_cleared_field_has_no_
     assert_eq!(edit.fields.len(), 2, "phone and note were not touched");
     assert_eq!(
         get("name").basic,
-        fs_types::BasicType::Text,
+        fs_kernel_types::BasicType::Text,
         "typed, no JSON"
     );
 }
@@ -100,7 +100,7 @@ fn review_11_removing_a_slot_moves_the_marks_of_the_slots_after_it() {
     );
     form.set("emails", 1, "still bad");
     assert_eq!(form.visible_issues().len(), 1);
-    form.refuse(vec![fs_types::RecordIssue::new(
+    form.refuse(vec![fs_kernel_types::RecordIssue::new(
         "emails",
         2,
         RecordProblem::Value(TypeProblem::Empty),
@@ -135,7 +135,7 @@ fn third_3_a_refusal_on_a_slot_that_is_not_there_points_at_the_last_slot_and_doe
         &values(&[("name", &["x"]), ("emails", &["a@b.test"])]),
     );
     let issue = |index| {
-        fs_types::RecordIssue::new(
+        fs_kernel_types::RecordIssue::new(
             "emails",
             index,
             RecordProblem::Value(TypeProblem::Character),

@@ -6,8 +6,8 @@
 use std::collections::BTreeSet;
 use std::sync::Arc;
 
-use fs_interfaces::module::Refusal;
-use fs_interfaces::object::{Keyed, Node, ProfileSubject, Reply};
+use fs_kernel_interfaces::module::Refusal;
+use fs_kernel_interfaces::object::{Keyed, Node, ProfileSubject, Reply};
 
 use crate::declare::Catalog;
 use crate::layer::Layer;

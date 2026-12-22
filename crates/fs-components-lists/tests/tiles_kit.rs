@@ -17,7 +17,7 @@ use fs_components_form::state::StateName;
 use fs_components_lists::list::{List, ListComponent, ListModel};
 use fs_components_lists::tiles::{MountedTiles, Tiles, TilesComponent};
 
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 use common::*;
 

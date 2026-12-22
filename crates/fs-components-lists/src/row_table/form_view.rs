@@ -15,7 +15,7 @@ use fs_components_core::form_view::prelude::*;
 use fs_components_core::row_commands::ChoosingRows;
 use fs_components_form::sorting::{ColumnKey, ColumnSort};
 use fs_components_form::view_choice::ViewName;
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 use super::{
     ColumnDefault, ColumnDefaults, ColumnStore, HeadParts, LayoutKeeper, MemoryStore,

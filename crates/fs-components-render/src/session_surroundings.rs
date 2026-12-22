@@ -1,12 +1,12 @@
 //! The surroundings of ONE window session: the languages its reader wants (and the shared sets), replaced whole when a setting changes.
 //!
 //! Pattern: Context Object holder — the host session owns one [`SessionSurroundings`] (cheap to clone, every clone is the same cell);
-//! [`fs_types::variants::Surroundings`] itself is never changed, a new one takes its place (`replace`) and whoever builds reads
+//! [`fs_kernel_types::variants::Surroundings`] itself is never changed, a new one takes its place (`replace`) and whoever builds reads
 //! [`SessionSurroundings::current`] AT EACH BUILD, so no place keeps a copy of a language. It is an instance, never a process global.
 
 use std::sync::{Arc, PoisonError, RwLock};
 
-use fs_types::variants::{CommonSets, LanguageChain, Surroundings};
+use fs_kernel_types::variants::{CommonSets, LanguageChain, Surroundings};
 
 /// The one cell of a session that holds the current [`Surroundings`].
 #[derive(Clone, Debug)]

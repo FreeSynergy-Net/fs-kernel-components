@@ -4,8 +4,8 @@
 
 use std::sync::{Arc, Mutex};
 
-use fs_types::value_kind::Written;
-use fs_types::{Page, PageCursor};
+use fs_kernel_types::value_kind::Written;
+use fs_kernel_types::{Page, PageCursor};
 
 use super::{Listing, Picked, Told, done, lock};
 use crate::component::{ItemKey, Mounted, ViewState};

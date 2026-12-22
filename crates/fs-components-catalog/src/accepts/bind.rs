@@ -4,7 +4,7 @@
 //! Pattern: Value objects. What an installation offers is a [`Provider`]: its capability with version, the type catalog it
 //! answers (`TypeCatalog.describe`) and the shapes it answers (`Records.shape`).
 
-use fs_types::TypeDescription;
+use fs_kernel_types::TypeDescription;
 
 use super::range::ContractRange;
 use super::slot::{Role, SlotKind};

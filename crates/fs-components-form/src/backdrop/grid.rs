@@ -3,7 +3,7 @@
 //! Pattern: Strategy (a kind of `Backdrop`) – lines at multiples of a spacing in the world; when the view is so far out that
 //! more than the most lines would fit, the spacing grows by a factor until they do. Spacing and limits are data.
 
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 use super::{Backdrop, BackdropName, Drawn, Line};
 use crate::projection::Projection;

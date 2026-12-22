@@ -6,8 +6,8 @@
 use toml::{Table, Value};
 
 use super::codes::{AcceptsCode, keys};
-use fs_types::coded::Coded;
-use fs_types::{CheckedName, KindKey};
+use fs_kernel_types::coded::Coded;
+use fs_kernel_types::{CheckedName, KindKey};
 
 /// `has`: absent = the block declares no capability; else a list of words, each once. A wrong key is `layout-invalid` with field `has`.
 pub(super) fn read_has(

@@ -15,7 +15,7 @@ mod secret_common;
 use std::sync::atomic::Ordering;
 
 use fs_components_form::form_write::WriteValue;
-use fs_types::{ObjectId, SecretId};
+use fs_kernel_types::{ObjectId, SecretId};
 use secret_common::{CANARY, PLANT, bullets, rig, rig_with};
 
 #[test]

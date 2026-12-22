@@ -18,6 +18,7 @@ use std::sync::Arc;
 
 use fs_components_mf2::{Source, check_pairs};
 use fs_components_words::English;
+use fs_kernel_types::coded::Param;
 use fs_notification::{
     Event, Form, Notification, NotificationCode, Notifications, Offer, Outlet, Policy, Remember,
     Remembers, SettingsRemember, Situation, Window,
@@ -25,7 +26,6 @@ use fs_notification::{
 use fs_settings::{
     Actor, Admin, MemoryStore, Owner, OwnerKind, SettingKey, SettingsStore, Target, Value,
 };
-use fs_types::coded::Param;
 use support::remembering::{Yes, ask_open, catalog, facade, id, key, settings, titles};
 use support::{act, all_forms, collect, msg};
 
@@ -91,7 +91,7 @@ fn g_q3_a_lock_means_no_box_and_a_late_lock_is_a_visible_warning() {
     let boss = Admin {
         store: Arc::new(store.clone()),
         rights: Arc::new(Yes),
-        by: fs_types::BasicValue::parse("https://example.org/people/admin").unwrap(),
+        by: fs_kernel_types::BasicValue::parse("https://example.org/people/admin").unwrap(),
         clock: fs_settings::system_clock,
         catalog: catalog(false),
     };

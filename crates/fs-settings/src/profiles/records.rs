@@ -3,8 +3,8 @@
 //! Pattern: Repository (port) - plain keeping, NO rules: every rule (who may write, shipped names, checks, locks) is in
 //! [`super::ProfileStore`], which is the only caller. Never hand an implementation to anything that serves a connection.
 
-use fs_interfaces::module::Refusal;
-use fs_interfaces::object::Node;
+use fs_kernel_interfaces::module::Refusal;
+use fs_kernel_interfaces::object::Node;
 
 /// The records of the kind `Profile`, by subject; `Node::id` is the name. Shipped profiles are never kept here.
 pub trait ProfileRecords: Send + Sync {

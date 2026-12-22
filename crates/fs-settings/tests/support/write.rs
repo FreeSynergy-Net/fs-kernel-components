@@ -1,7 +1,7 @@
 //! Helpers of the write tests: the program's own scope and the token of a change.
 
+use fs_kernel_types::value_kind::Written;
 use fs_settings::{NewValue, SettingKey, Settings, Surface, Writable, WriteAsk, WriteScope};
-use fs_types::value_kind::Written;
 
 use super::program;
 

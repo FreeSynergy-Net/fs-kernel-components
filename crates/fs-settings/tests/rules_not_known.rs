@@ -6,12 +6,12 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use fs_kernel_decision::{Reasons, Ruling, Why};
+use fs_kernel_types::value_kind::Written;
 use fs_settings::{
     Coded, Health, IndexFn, Instance, KnownRules, Layer, MemoryStore, NewValue, NoSystem, Place,
     ProfileSet, ProgramRules, Raw, STYLE, Scope, SettingCode, SettingKey, SettingWhy, Settings,
     SettingsStore, Snapshot, Stamp, Surface, Target, WriteAsk, WriteScope,
 };
-use fs_types::value_kind::Written;
 use support::write::{own_scope, token};
 use support::{catalog, choice, key, name, program};
 

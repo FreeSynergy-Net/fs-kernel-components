@@ -6,8 +6,8 @@
 use std::collections::{HashMap, HashSet};
 use std::sync::Mutex;
 
-use fs_types::BasicType;
-use fs_types::value_kind::{BasicKind, Canonical, ValueKind, Written};
+use fs_kernel_types::BasicType;
+use fs_kernel_types::value_kind::{BasicKind, Canonical, ValueKind, Written};
 
 use super::{Listing, Told, done, lock};
 use crate::component::{ItemKey, Mounted, ViewState};

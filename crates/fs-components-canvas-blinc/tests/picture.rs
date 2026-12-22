@@ -15,8 +15,8 @@ use fs_components_form::component::ItemKey;
 use fs_components_form::state::{Allowed, Aspect, HasState};
 use fs_components_form::view2d::{Extent, Limits, Pixel, Point, Span, View2d};
 use fs_kernel_decision::Ruling;
-use fs_types::contract_name::CheckedName;
-use fs_types::{BasicValue, Reference};
+use fs_kernel_types::contract_name::CheckedName;
+use fs_kernel_types::{BasicValue, Reference};
 
 /// An owner that says yes to everything and holds one card.
 struct One(Mutex<Placement>);

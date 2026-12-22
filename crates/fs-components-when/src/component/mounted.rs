@@ -10,7 +10,7 @@ use fs_components_core::flat::{FlatCtx, MountedFlat};
 use fs_components_form::capability::{Capabilities, Done, Draft, DraftAt, Edits, Told};
 use fs_components_form::component::{Content, Mounted, MountedValue, Room, ShownValue};
 use fs_components_form::state::{Decided, HasState, Reason, States};
-use fs_types::value_kind::{BasicKind, ValueKind, ValueKindName};
+use fs_kernel_types::value_kind::{BasicKind, ValueKind, ValueKindName};
 
 use super::kind::{LeafKind, NotOfTime};
 use super::typing::Typing;

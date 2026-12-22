@@ -3,9 +3,9 @@
 //! Pattern: Strategy. The picker calls it; the program implements it over its people directory (`suggest` for `offers`,
 //! `asker` for `own_person`, `resolve_many` for `name_of_person`). It answers from what it already has: a source that must wait
 //! on a socket answers `Ok(None)` ("still loading") and the program calls `PersonPicker::refresh` when the answer is there, so
-//! the interface thread never blocks. A person is the contract's `fs_types::PersonRef` (an IRI, a kind), never a bare string.
+//! the interface thread never blocks. A person is the contract's `fs_kernel_types::PersonRef` (an IRI, a kind), never a bare string.
 
-use fs_types::PersonRef;
+use fs_kernel_types::PersonRef;
 
 use super::model::PickerError;
 use super::offer::PersonOfferPage;

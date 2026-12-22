@@ -2,7 +2,7 @@
 //!
 //! Pattern: Specification – one check, run by the test of every source (like the kits of the other standards).
 
-use fs_types::CheckedName;
+use fs_kernel_types::CheckedName;
 
 use super::{Component, ComponentRefused, ComponentRegistry, ComponentSource, WidgetName};
 

@@ -1,7 +1,7 @@
 //! Why a number or a data file is not a value of a 2D view.
 //!
 //! Pattern: Value Object – a closed, named reason from the ONE edge where a value is made (parse, don't validate). Not a
-//! refusal of an order: orders are answered with `Told`. (`fs_types::ValueProblem` has no numeric kind.)
+//! refusal of an order: orders are answered with `Told`. (`fs_kernel_types::ValueProblem` has no numeric kind.)
 
 use std::fmt;
 

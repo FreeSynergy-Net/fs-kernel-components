@@ -3,7 +3,7 @@
 //! Pattern: Value Object – a part is named, has a value kind and a label (the key of a text object, never the words).
 
 use fs_components_commands::TextKey;
-use fs_types::value_kind::{PartName, ValueKindName};
+use fs_kernel_types::value_kind::{PartName, ValueKindName};
 
 /// Pattern: Value Object – which part of an item is shown and how it is called: a table shows the parts as columns, a list as
 /// one line. The label is the KEY of a text (the words come from the text objects in the reader's language).

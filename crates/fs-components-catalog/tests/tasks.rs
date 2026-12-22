@@ -2,7 +2,7 @@
 mod support;
 
 use fs_components_catalog::check;
-use fs_types::{BasicType, TypeRegistry};
+use fs_kernel_types::{BasicType, TypeRegistry};
 use support::tasks_board::{board_bindings, tasks_provider};
 use support::tasks_catalog::{PRIORITY, task_shape, task_type};
 use support::util::*;

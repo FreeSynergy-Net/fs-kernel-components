@@ -5,7 +5,7 @@
 
 use std::sync::{Arc, Mutex, PoisonError};
 
-use fs_types::PersonRef;
+use fs_kernel_types::PersonRef;
 
 use super::model::{ErrorCode, PickerError};
 use super::offer::{PersonOffer, PersonOfferPage};

@@ -4,7 +4,7 @@
 //! Pattern: Port and Adapter (Strategy). An outlet says which [`Form`]s it can show; the rule ([`crate::Policy`]) chooses the forms,
 //! the facade hands the notification to every outlet that has a chosen form.
 
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 
 use crate::codes::NotificationCode;
 use crate::message::NoteId;

@@ -4,7 +4,7 @@
 
 use fs_kernel_components_looks::{Look, LookName, LookRefused, LookRegistry, looks_kit};
 use fs_kernel_registry::{Keyed, Refused};
-use fs_types::{CheckedName, TypeProblem};
+use fs_kernel_types::{CheckedName, TypeProblem};
 
 struct Plain;
 struct Loud;

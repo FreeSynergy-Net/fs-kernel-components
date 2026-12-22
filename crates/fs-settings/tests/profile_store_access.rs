@@ -4,7 +4,7 @@
 
 #![allow(clippy::result_large_err)] // `Refusal` is the one refusal type of the contract
 
-use fs_interfaces::module::{Context, Refusal};
+use fs_kernel_interfaces::module::{Context, Refusal};
 use fs_settings::ProfileStore;
 use tokio::runtime::Builder;
 

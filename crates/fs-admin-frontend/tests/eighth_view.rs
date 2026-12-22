@@ -16,7 +16,7 @@ use fs_admin_frontend::{ManualClock, Session};
 use fs_components_app::Surface;
 use fs_components_fields::{KeysAsText, Look};
 use fs_components_styles::StyleId;
-use fs_types::{CommandDescription, CommandKind};
+use fs_kernel_types::{CommandDescription, CommandKind};
 use memory::{Memory, record};
 use ui::{draw_tree, layout, serial};
 

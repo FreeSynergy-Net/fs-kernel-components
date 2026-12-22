@@ -13,7 +13,7 @@ use blinc_layout::widgets::text_input::{SharedTextInputData, text_input};
 use fs_components_fields::{FieldInput, Look, Say, Suggest};
 use fs_components_primitives::FieldData;
 use fs_components_widgets::Element;
-use fs_types::{BasicType, FieldDescription};
+use fs_kernel_types::{BasicType, FieldDescription};
 
 use super::chrome::cn_button;
 use super::kinds::kind_of;
@@ -159,7 +159,7 @@ mod tests {
     use blinc_core::reactive::global_graph;
     use fs_components_fields::{KeysAsText, Look, Say};
     use fs_components_styles::StyleId;
-    use fs_types::{BasicType, FieldDescription};
+    use fs_kernel_types::{BasicType, FieldDescription};
 
     use super::{Body, OnText, Slot};
 

@@ -2,11 +2,11 @@
 //!
 //! Pattern: Value Object under a Layer Supertype (`CheckedName` of fs-types) – parsed once at the edge, never a bare string.
 
-use fs_types::TypeProblem;
-use fs_types::contract_name::{CheckedName, KindKey};
+use fs_kernel_types::TypeProblem;
+use fs_kernel_types::contract_name::{CheckedName, KindKey};
 
 /// An icon by its freedesktop name (`edit-select`): the one `IconName` of fs-types, looked up in fs-icons, never drawn by the canvas.
-pub use fs_types::IconName;
+pub use fs_kernel_types::IconName;
 
 /// One name object: the shape is the same for all, and so is the word rule (the one of `KindKey`).
 macro_rules! word_name {

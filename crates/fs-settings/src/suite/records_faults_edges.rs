@@ -8,8 +8,8 @@
 use std::collections::BTreeSet;
 use std::sync::{Mutex, MutexGuard, PoisonError};
 
-use fs_interfaces::module::Refusal;
-use fs_interfaces::object::Node;
+use fs_kernel_interfaces::module::Refusal;
+use fs_kernel_interfaces::object::Node;
 
 use super::records_bench::RecordsFault;
 use crate::profiles::{MemoryRecords, ProfileRecords};

@@ -2,7 +2,7 @@
 //!
 //! Pattern: State — display, edit; a refusal rides along until the next edit begins.
 
-use fs_types::{PartName, RecordIssue, RecordProblem, Revision};
+use fs_kernel_types::{PartName, RecordIssue, RecordProblem, Revision};
 
 use super::{CellEdited, CellValue, RowRef};
 

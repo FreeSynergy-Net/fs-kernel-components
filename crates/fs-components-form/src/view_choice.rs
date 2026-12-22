@@ -5,7 +5,7 @@
 use std::fmt;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
-use fs_types::{CheckedName, KindKey, TypeProblem};
+use fs_kernel_types::{CheckedName, KindKey, TypeProblem};
 
 use crate::page_scope::Subscription;
 

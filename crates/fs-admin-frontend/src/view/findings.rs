@@ -4,7 +4,7 @@
 //! `Live`.
 
 use blinc_layout::div::{Div, div};
-use fs_types::{RecordIssue, RecordProblem};
+use fs_kernel_types::{RecordIssue, RecordProblem};
 
 use super::form::FormEnv;
 use crate::form::FormModel;

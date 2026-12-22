@@ -4,7 +4,7 @@
 
 use std::sync::{Arc, Mutex, PoisonError};
 
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 
 use crate::admin::{InstanceLogEntry, InstanceStore, LockChange, Stampd};
 use crate::codes::SettingCode;
@@ -157,7 +157,11 @@ impl InstanceStore for Faulty {
         self.inner.write_lock(key, change, who)
     }
 
-    fn instance_log(&self, after: Option<fs_types::ObjectId>, size: u32) -> Vec<InstanceLogEntry> {
+    fn instance_log(
+        &self,
+        after: Option<fs_kernel_types::ObjectId>,
+        size: u32,
+    ) -> Vec<InstanceLogEntry> {
         self.inner.instance_log(after, size)
     }
 }

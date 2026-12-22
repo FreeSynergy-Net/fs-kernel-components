@@ -6,7 +6,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use fs_components_form::sorting::ColumnKey;
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 use super::StoredLayout;
 use crate::table::kind::ColumnWidth;

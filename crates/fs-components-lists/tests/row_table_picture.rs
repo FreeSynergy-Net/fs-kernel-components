@@ -18,7 +18,7 @@ use fs_components_lists::row_table::{ColumnStore, MemoryStore, StoredLayout};
 use fs_components_render::{Canvas, RenderError, draw_to_png};
 use fs_components_styles::StyleId;
 use fs_components_words::Locale;
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 fn channel(name: &str, fields: &[&str]) -> ChannelInfo {
     ChannelInfo {

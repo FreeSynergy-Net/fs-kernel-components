@@ -9,8 +9,8 @@ use fs_components_form::component::{
     CommandSlot, Component, ComponentName, ComponentRole, Family, Serves,
 };
 use fs_components_form::focus_shape::{FocusShape, Wrap};
-use fs_types::KindKey;
-use fs_types::TypeProblem;
+use fs_kernel_types::KindKey;
+use fs_kernel_types::TypeProblem;
 
 use super::mounted::MountedTilesView;
 use super::{MountedTiles, Tiles};

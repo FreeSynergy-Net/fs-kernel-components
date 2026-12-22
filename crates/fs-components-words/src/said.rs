@@ -6,7 +6,7 @@
 
 use std::fmt;
 
-use fs_types::ObjectName;
+use fs_kernel_types::ObjectName;
 
 use crate::TextId;
 

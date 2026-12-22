@@ -8,8 +8,8 @@ use std::future::Future;
 use std::pin::Pin;
 
 use fs_kernel_interfaces::object::OffersScope;
-use fs_types::ObjectName;
-use fs_types::contract_name::WorkflowName;
+use fs_kernel_types::ObjectName;
+use fs_kernel_types::contract_name::WorkflowName;
 
 /// Pattern: Value Object - what to start: the workflow an offer named, and what it works on (a kind, and a record of it or none).
 #[derive(Clone, Debug, PartialEq, Eq)]

@@ -5,8 +5,8 @@ use fs_components_catalog::{
     AcceptsCode, BasicSet, BlockCatalog, Cardinality, Role, SlotKind, basic_from_key, basic_key,
     read_blocks,
 };
-use fs_types::BasicType;
-use fs_types::coded::{ErrorCode, message_key};
+use fs_kernel_types::BasicType;
+use fs_kernel_types::coded::{ErrorCode, message_key};
 use support::util::*;
 
 /// K1: every variant once, unique kebab-case names, `message_key` = prefix + name; 32 codes.

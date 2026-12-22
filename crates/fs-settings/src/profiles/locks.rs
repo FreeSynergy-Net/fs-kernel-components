@@ -2,7 +2,7 @@
 //!
 //! Pattern: Strategy ([`LockProfiles`]: who may lock is the instance's rule) + Command.
 
-use fs_interfaces::module::{Context, Refusal};
+use fs_kernel_interfaces::module::{Context, Refusal};
 
 use super::name::{bad, forbidden, missing};
 use super::store::ProfileStore;

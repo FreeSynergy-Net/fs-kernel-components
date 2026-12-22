@@ -2,9 +2,9 @@
 //!
 //! Pattern: Strategy ([`InstanceStore`] over the shared state of [`MemoryStore`]).
 
-use fs_types::{BasicValue, ObjectId};
+use fs_kernel_types::{BasicValue, ObjectId};
 
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 
 use crate::admin::{InstanceLogEntry, InstanceStore, LockChange, Stampd};
 use crate::codes::{SettingCode, keys};

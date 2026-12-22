@@ -6,7 +6,7 @@
 use std::collections::BTreeSet;
 
 use fs_kernel_registry::{Keyed, Registry};
-use fs_types::CheckedName;
+use fs_kernel_types::CheckedName;
 
 use super::{Component, ComponentRefused, ComponentSource, WidgetName};
 

@@ -3,8 +3,8 @@
 //! Pattern: Composite – a leaf carries the canonical text of its kind, a whole carries its parts as shown values again.
 //! Whether it may be written is not part of the value: that is a state, told through `HasState`.
 
-use fs_types::BasicType;
-use fs_types::value_kind::{Canonical, PartName, ValueKindName};
+use fs_kernel_types::BasicType;
+use fs_kernel_types::value_kind::{Canonical, PartName, ValueKindName};
 
 use super::ItemKey;
 use crate::capability::{Listing, Picked, Told, both};

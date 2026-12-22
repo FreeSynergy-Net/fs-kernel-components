@@ -6,7 +6,7 @@
 use std::sync::Arc;
 
 use blinc_layout::div::{Div, div};
-use fs_types::{Measure, PartName};
+use fs_kernel_types::{Measure, PartName};
 
 use super::{CellValue, KindValue};
 use crate::measure::{MeasureInput, UnitSource, measure_cell};

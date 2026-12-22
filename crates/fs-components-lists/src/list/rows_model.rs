@@ -8,9 +8,9 @@ use fs_components_commands::TextKey;
 use fs_components_core::form_read::FormInput;
 use fs_components_core::form_view::DrawCtx;
 use fs_components_form::component::{Content, ShownPart, ShownValue};
-use fs_types::contract_name::CheckedName;
-use fs_types::value_kind::{BasicKind, Canonical, PartName, ValueKindName, Written};
-use fs_types::{BasicType, TypeProblem};
+use fs_kernel_types::contract_name::CheckedName;
+use fs_kernel_types::value_kind::{BasicKind, Canonical, PartName, ValueKindName, Written};
+use fs_kernel_types::{BasicType, TypeProblem};
 
 use super::{ListItem, ListModel, PartSpec, RowsRefused};
 use crate::rows_form::columns_and_cells;
@@ -23,7 +23,7 @@ fn text_kind() -> Option<ValueKindName> {
 /// A line of a cell as a checked leaf.
 fn leaf(line: &str) -> Result<Canonical, TypeProblem> {
     BasicKind::of(BasicType::Text).map_or(Err(TypeProblem::Character), |kind| {
-        fs_types::ValueKind::check(kind, &Written::new(line))
+        fs_kernel_types::ValueKind::check(kind, &Written::new(line))
     })
 }
 

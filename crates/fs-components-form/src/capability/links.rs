@@ -6,8 +6,8 @@ use std::collections::HashSet;
 use std::sync::Mutex;
 
 use fs_kernel_decision::Ruling;
-use fs_types::TypeProblem;
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::TypeProblem;
+use fs_kernel_types::contract_name::CheckedName;
 
 use super::{Listing, Told, done, lock};
 use crate::component::{ItemKey, Mounted, ViewState, word_name};

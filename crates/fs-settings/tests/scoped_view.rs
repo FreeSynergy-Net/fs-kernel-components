@@ -2,9 +2,9 @@
 mod support;
 
 use fs_kernel_decision::{Ruling, Why};
+use fs_kernel_types::contract_name::CheckedName;
 use fs_settings::MemoryStore;
 use fs_settings::{Actor, InScope, ScopedView, SettingEntry, Surface, Unasked, WriteScope};
-use fs_types::contract_name::CheckedName;
 use support::open;
 use support::write::own_scope;
 

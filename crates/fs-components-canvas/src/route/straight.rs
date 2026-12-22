@@ -3,7 +3,7 @@
 //! Pattern: Strategy (a kind of `EdgeRoute`) – a line from the border of one item to the border of the other.
 
 use fs_components_form::view2d::{Bounds, Span};
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 use super::EdgeRoute;
 use super::ends::{point, reach};

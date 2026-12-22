@@ -11,8 +11,8 @@ use fs_components_actions::{
 use fs_components_words::Readable;
 use fs_kernel_interfaces::module::RecordId;
 use fs_kernel_interfaces::object::{FakeOffers, Locked, Offer, OffersScope, Resolved};
-use fs_types::ObjectName;
-use fs_types::contract_name::{CheckedName, CommandWord, KindName, WorkflowName};
+use fs_kernel_types::ObjectName;
+use fs_kernel_types::contract_name::{CheckedName, CommandWord, KindName, WorkflowName};
 
 fn word(text: &str) -> CommandWord {
     CommandWord::parse(text).expect("sample word")
@@ -185,7 +185,7 @@ fn a_word_without_a_row_is_not_drawn_but_listed() {
 #[test]
 fn the_shipped_words_are_a_good_file_and_their_texts_exist_in_english_and_german() {
     use fs_components_words::common_texts;
-    use fs_types::{BasicValue, Language, Lookup, Required, Variants};
+    use fs_kernel_types::{BasicValue, Language, Lookup, Required, Variants};
     let texts = common_texts().expect("common texts");
     let required = Required::new(vec![
         Language::parse("en").expect("tag"),

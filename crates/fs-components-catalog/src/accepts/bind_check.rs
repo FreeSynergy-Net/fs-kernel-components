@@ -5,14 +5,14 @@
 //!
 //! Pattern: Specification (pure function over values; no I/O, no clock).
 
-use fs_types::{CommandKind, TypeDescription};
+use fs_kernel_types::{CommandKind, TypeDescription};
 
 use super::bind::{Binding, Provider, Source};
 use super::catalog::BlockSpec;
 use super::codes::{AcceptsCode, keys};
 use super::range::ContractRange;
 use super::slot::{Cardinality, Role, Slot, basic_key};
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 
 /// Checks `bindings` of `block` against `providers` (one entry per installed provider and capability).
 #[must_use]

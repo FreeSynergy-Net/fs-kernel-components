@@ -4,8 +4,8 @@
 //! these profiles can change them through the store. A source that is a FILE (later `tests`) must also be closed to the run
 //! by where the run is allowed to write; this port cannot do that.
 
-use fs_interfaces::module::Refusal;
-use fs_interfaces::object::Node;
+use fs_kernel_interfaces::module::Refusal;
+use fs_kernel_interfaces::object::Node;
 
 /// Where the shipped profiles of one subject come from.
 pub trait ShippedProfiles: Send + Sync {

@@ -2,7 +2,7 @@
 //!
 //! Pattern: Value Object – the choice travels as one object (the grouping field and the heads), so a view needs no loose pair.
 
-use fs_types::PartName;
+use fs_kernel_types::PartName;
 
 use super::{HeadRow, Heads};
 
@@ -50,7 +50,7 @@ impl LaneChoice {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use fs_types::CheckedName;
+    use fs_kernel_types::CheckedName;
 
     #[test]
     fn a_choice_keeps_its_grouping_and_heads() {
@@ -59,7 +59,7 @@ mod tests {
             vec![HeadRow::new("a", "")],
         );
         assert_eq!(
-            c.grouping().map(fs_types::CheckedName::as_str),
+            c.grouping().map(fs_kernel_types::CheckedName::as_str),
             Some("assignee")
         );
         assert!(matches!(c.heads(), Heads::Rows(r) if r.len() == 1));

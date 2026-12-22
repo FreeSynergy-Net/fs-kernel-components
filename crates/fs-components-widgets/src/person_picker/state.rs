@@ -1,14 +1,14 @@
 //! The state of the picker: the query, the answer of the source for it, who is chosen.
 //!
 //! Pattern: State machine, no Blinc. The state holds the source's answer for the CURRENT query and drops it with the next;
-//! what is chosen is a list of `fs_types::PersonRef`s and nothing else, so a name cannot be copied into it (the type has no room).
+//! what is chosen is a list of `fs_kernel_types::PersonRef`s and nothing else, so a name cannot be copied into it (the type has no room).
 
 use std::sync::Arc;
 
 use fs_components_form::capability::{Pick, Picks};
 use fs_components_form::component::ItemKey;
-use fs_types::value_kind::Written;
-use fs_types::{BasicValue, PersonRef};
+use fs_kernel_types::value_kind::Written;
+use fs_kernel_types::{BasicValue, PersonRef};
 
 use super::model::{Outcome, Refusal, Selection};
 use super::phase::{Notice, PeopleCandidates, Phase, id_text_of, item_of};

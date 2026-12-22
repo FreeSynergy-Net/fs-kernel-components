@@ -3,8 +3,8 @@
 //! Pattern: Value Object check (the name of a stored profile is its key, the contract's [`ProfileRef`]: 1 to 64 of a-z, 0-9,
 //! `-`, `_`, `.`, the first a letter or digit) and one maker per refusal.
 
-use fs_interfaces::module::Refusal;
-use fs_interfaces::object::ProfileRef;
+use fs_kernel_interfaces::module::Refusal;
+use fs_kernel_interfaces::object::ProfileRef;
 
 /// `text` as the key of a profile, exactly as given: nothing is trimmed or lowered into another name.
 ///

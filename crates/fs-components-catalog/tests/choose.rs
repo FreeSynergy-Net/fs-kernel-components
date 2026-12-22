@@ -3,7 +3,7 @@
 mod support;
 
 use fs_components_catalog::{AcceptsCode, BlockCatalog, FALLBACK_BLOCK, Role};
-use fs_types::{BasicType, FieldDescription};
+use fs_kernel_types::{BasicType, FieldDescription};
 use support::util::*;
 
 const RENDERS: &str = include_str!("data/blocks-renders.toml");

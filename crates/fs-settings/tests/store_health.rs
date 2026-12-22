@@ -1,8 +1,8 @@
 //! The health of a store and how `Settings` passes it on (moved out of `store_port.rs`).
 mod support;
 
+use fs_kernel_types::coded::Coded;
 use fs_settings::{Health, MemoryStore, Place, Raw, Scope, SettingCode, SettingsStore};
-use fs_types::coded::Coded;
 use support::{name, text};
 
 /// A memory store is healthy; the contract's `Health` is a plain value.

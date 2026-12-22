@@ -7,7 +7,7 @@ use super::{
 };
 use super::{Listing, Told, both, done};
 use crate::component::CapabilityName;
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 /// Pattern: Extension Object (with a Builder from [`Capabilities::NONE`]: `NONE.with_edits(self)`; `non_exhaustive`, so a new
 /// capability is never a break again) – one entry per capability trait the component implements. The states are

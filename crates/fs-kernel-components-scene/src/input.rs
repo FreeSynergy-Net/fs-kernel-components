@@ -13,7 +13,7 @@ use std::rc::Rc;
 
 use blinc_core::events::EventType;
 use blinc_layout::event_handler::EventContext;
-use fs_interfaces::object::{Keyed, Registry};
+use fs_kernel_interfaces::object::{Keyed, Registry};
 use fs_kernel_scene_frame::SceneInput;
 
 /// What the translators need to know besides the event.

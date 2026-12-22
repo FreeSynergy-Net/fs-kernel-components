@@ -16,7 +16,7 @@ use fs_components_form::form_view::DrawCtx;
 use fs_components_form::state::HasState;
 use fs_components_form::view2d::Offset;
 use fs_kernel_decision::{Ruling, Why};
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 use std::sync::Arc;
 

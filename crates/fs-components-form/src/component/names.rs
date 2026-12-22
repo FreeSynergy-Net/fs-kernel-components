@@ -2,8 +2,8 @@
 //!
 //! Pattern: Value Object under a Layer Supertype (`CheckedName` of fs-types) – parsed once at the edge, never a bare string.
 
-use fs_types::TypeProblem;
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::TypeProblem;
+use fs_kernel_types::contract_name::CheckedName;
 
 /// One name object: the shape is the same for all, and so is the word rule (the one of `KindKey`).
 macro_rules! word_name {
@@ -14,7 +14,7 @@ macro_rules! word_name {
 
         impl CheckedName for $name {
             fn parse(text: &str) -> Result<Self, TypeProblem> {
-                let key = <fs_types::contract_name::KindKey as CheckedName>::parse(text)?;
+                let key = <fs_kernel_types::contract_name::KindKey as CheckedName>::parse(text)?;
                 Ok(Self(key.as_str().to_owned()))
             }
 

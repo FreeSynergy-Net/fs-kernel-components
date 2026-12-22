@@ -2,7 +2,7 @@
 mod support;
 
 use fs_components_catalog::{AcceptsCode, Binding, ContractRange, Provider, Role, Source, check};
-use fs_types::CommandKind;
+use fs_kernel_types::CommandKind;
 use semver::Version;
 use support::tasks_board::{tasks_provider, tasks_range};
 use support::tasks_catalog::TASK;

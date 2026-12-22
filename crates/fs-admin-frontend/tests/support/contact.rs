@@ -1,7 +1,9 @@
 //! Test support: the description of a contact (a type in the shape of a person).
 #![allow(dead_code, clippy::pedantic)]
 
-use fs_types::{BasicType, CommandDescription, CommandKind, FieldDescription, TypeDescription};
+use fs_kernel_types::{
+    BasicType, CommandDescription, CommandKind, FieldDescription, TypeDescription,
+};
 
 pub fn contact() -> TypeDescription {
     TypeDescription::new("Contact", "fs-test", "RFC 9553 Card", "contact")

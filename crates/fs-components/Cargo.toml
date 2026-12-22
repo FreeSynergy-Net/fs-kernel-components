@@ -35,7 +35,7 @@ views = [
     "dep:fs-components-lists",
     "dep:fs-components-widgets",
     "dep:fs-components-workbenches",
-    "dep:fs-types",
+    "dep:fs-kernel-types",
 ]
 
 [dependencies.fs-components-app]
@@ -79,7 +79,7 @@ path = "../fs-components-workbenches"
 version = "0.15.1"
 optional = true
 
-[dependencies.fs-types]
+[dependencies.fs-kernel-types]
 workspace = true
 optional = true
 

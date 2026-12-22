@@ -6,8 +6,8 @@
 
 use std::sync::{MutexGuard, PoisonError};
 
-use fs_interfaces::module::{Context, Refusal};
-use fs_interfaces::object::{Node, refuse_profile_write};
+use fs_kernel_interfaces::module::{Context, Refusal};
+use fs_kernel_interfaces::object::{Node, refuse_profile_write};
 
 use super::name::{forbidden, same};
 use super::store::{Known, ProfileStore};

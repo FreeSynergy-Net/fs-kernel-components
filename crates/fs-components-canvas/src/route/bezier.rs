@@ -5,7 +5,7 @@
 
 use fs_components_form::view2d::table::{number, parse};
 use fs_components_form::view2d::{Bounds, Span, ViewProblem};
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 use super::EdgeRoute;
 use super::ends::{Xy, point, reach};

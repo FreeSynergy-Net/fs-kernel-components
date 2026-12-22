@@ -18,10 +18,10 @@ use std::sync::{Arc, Mutex};
 
 use fs_components_mf2::{Mf2Texts, Source};
 use fs_components_words::{Args, Locale, TextId, Words};
+use fs_kernel_types::coded::Param;
 use fs_notification::{
     ActionId, Event, Form, Message, NoteId, Notification, NotificationCode, Situation, Window,
 };
-use fs_types::coded::Param;
 use support::{all_forms, collect, facade, msg, question};
 
 #[test]

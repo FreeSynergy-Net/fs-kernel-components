@@ -9,10 +9,10 @@ use fs_kernel_decision::{CONFIRM, ReasonCode, ask};
 
 /// The standard's words, re-exported so a crate that builds on the widgets needs no second dependency line for them.
 pub use fs_kernel_decision::{Accepted, Refusal, RequestAnswer, Ruling};
-use fs_types::BasicValue;
-use fs_types::contract_name::CheckedName;
-use fs_types::variants::{CommonSets, LanguageChain};
-use fs_types::{ObjectName, Surroundings, Text, TextObject, Translated, Variants};
+use fs_kernel_types::BasicValue;
+use fs_kernel_types::contract_name::CheckedName;
+use fs_kernel_types::variants::{CommonSets, LanguageChain};
+use fs_kernel_types::{ObjectName, Surroundings, Text, TextObject, Translated, Variants};
 
 /// The code of a refusal whose code was no dotted lower-case word (a host bug; the sentence is still said, never lost).
 pub const BAD_CODE: ReasonCode = ReasonCode::fixed("bad-code");

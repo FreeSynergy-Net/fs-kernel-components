@@ -1,14 +1,14 @@
 //! Duration: a span of time as number and unit pairs (RFC 8984 section 1.4.6, the JSCalendar subset of ISO 8601 durations).
 //!
 //! Pattern: Strategy (one [`BasicField`] implementation) over the rule of the contract crate: whether the parts are a value is asked
-//! of `fs_types::Duration::parse`. Each part is a whole number with its unit as the label (weeks, days, hours, minutes, seconds);
+//! of `fs_kernel_types::Duration::parse`. Each part is a whole number with its unit as the label (weeks, days, hours, minutes, seconds);
 //! the units are kept as written, never converted (`60` minutes stays `PT60M`). Weeks stand alone (RFC 8984: no weeks with days).
-//! This kind is the INPUT of `fs_types::Duration` (its value test is `Duration::parse`); it holds no duration of its own.
+//! This kind is the INPUT of `fs_kernel_types::Duration` (its value test is `Duration::parse`); it holds no duration of its own.
 
 use std::fmt::Write;
 
 use fs_components_styles::Glyph;
-use fs_types::{BasicValue, Duration as Span};
+use fs_kernel_types::{BasicValue, Duration as Span};
 
 use super::email::padded;
 use crate::field::{BasicField, Segment, is_blank};

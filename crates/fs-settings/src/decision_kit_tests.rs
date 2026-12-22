@@ -5,14 +5,14 @@
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
-use fs_interfaces::object::{ProfileRef, ProfileSubject, Registry};
 use fs_kernel_decision::kit::{
     Case, DecisionSuite, FAIL_CLOSED, Fixture, NOT_YET, Options, ReadySuite, run,
 };
 use fs_kernel_decision::{Decide, DecideAsync, Ready, Ruling, Why};
-use fs_types::TypeProblem;
-use fs_types::contract_name::CheckedName;
-use fs_types::value_kind::Written;
+use fs_kernel_interfaces::object::{ProfileRef, ProfileSubject, Registry};
+use fs_kernel_types::TypeProblem;
+use fs_kernel_types::contract_name::CheckedName;
+use fs_kernel_types::value_kind::Written;
 
 use crate::codes::SettingCode;
 use crate::declare::{Catalog, Declaration};
@@ -246,8 +246,11 @@ async fn fits_kind() {
 struct Ships;
 
 impl ShippedProfiles for Ships {
-    fn read(&self) -> Result<Vec<fs_interfaces::object::Node>, fs_interfaces::module::Refusal> {
-        let mut node = fs_interfaces::object::Node::default();
+    fn read(
+        &self,
+    ) -> Result<Vec<fs_kernel_interfaces::object::Node>, fs_kernel_interfaces::module::Refusal>
+    {
+        let mut node = fs_kernel_interfaces::object::Node::default();
         node.id = "work".to_owned();
         Ok(vec![node])
     }

@@ -4,7 +4,7 @@
 //! write of its own. Deleted when its callers are gone; `save_writable` takes over the name then.
 
 use fs_kernel_decision::{Ruling, Why};
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 
 use crate::access::Surface;
 use crate::codes::{SettingCode, keys};

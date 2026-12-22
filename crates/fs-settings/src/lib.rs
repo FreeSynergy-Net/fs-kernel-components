@@ -7,7 +7,7 @@
 //! lock say the rights, `can_lock`) wins over every layer; while locked NOBODY changes the value, the locker included; it
 //! is always visible with reason, who and when ([`Effective::lock`]); never silent.
 //! NAMED PROFILES ("Arbeit", "Vortrag"; answer 16): one is active per device; it beats the base profiles as a whole and
-//! inherits what it lacks ([`ProfileSet`], a reusable data kit, stand-in for `fs_types::profile`). A lock holds in every
+//! inherits what it lacks ([`ProfileSet`], a reusable data kit, stand-in for `fs_kernel_types::profile`). A lock holds in every
 //! profile. "Device" is no layer but a place: a key declared [`Place::Device`] keeps its profile values in the device
 //! the device part of the store, all others in the profile part.
 //!
@@ -100,7 +100,7 @@ pub use declared_kind::DeclaredKind;
 pub use declared_texts::SettingText;
 #[cfg(feature = "xdg-files")]
 pub use files::XdgFiles;
-pub use fs_types::coded::Coded;
+pub use fs_kernel_types::coded::Coded;
 pub use index_step::index_step_ok;
 pub use known_rules::KnownRules;
 pub use layer::{Layer, Scope, Target};

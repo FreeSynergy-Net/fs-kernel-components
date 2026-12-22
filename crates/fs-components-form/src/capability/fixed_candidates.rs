@@ -2,8 +2,8 @@
 //!
 //! Pattern: Strategy – the fixed-list kind of [`Candidates`]: the list and its names are data given in; nothing is kept here.
 
-use fs_types::value_kind::Written;
-use fs_types::{Page, PageCursor};
+use fs_kernel_types::value_kind::Written;
+use fs_kernel_types::{Page, PageCursor};
 
 use super::chooses_from::Candidates;
 use crate::component::ItemKey;

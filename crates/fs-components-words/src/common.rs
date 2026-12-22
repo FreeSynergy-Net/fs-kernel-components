@@ -7,7 +7,7 @@
 use std::collections::BTreeMap;
 use std::fmt;
 
-use fs_types::{BasicValue, Language, Line, ObjectName, Text, TextObject, Translated};
+use fs_kernel_types::{BasicValue, Language, Line, ObjectName, Text, TextObject, Translated};
 use serde::Deserialize;
 
 use crate::{CommonTexts, Message, Pattern, PatternError, TextId};

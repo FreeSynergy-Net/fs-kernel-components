@@ -10,13 +10,13 @@ use std::path::Path;
 use std::path::PathBuf;
 use std::sync::Arc;
 
+use fs_kernel_types::coded::{Coded, ErrorCode, Param};
 #[cfg(feature = "xdg-files")]
 use fs_settings::XdgFiles;
 use fs_settings::{
     Catalog, Declares, GroupId, Kind, MemoryStore, NoSystem, Owner, OwnerKind, ProgramName, Raw,
     STYLE, SettingCode, SettingKey, Settings, ShellSettings, Value,
 };
-use fs_types::coded::{Coded, ErrorCode, Param};
 
 pub fn s(x: &str) -> String {
     x.to_owned()
@@ -89,13 +89,13 @@ pub fn name(c: &Coded<SettingCode>) -> &'static str {
 }
 
 /// An actor reference (an absolute IRI) for `name`.
-pub fn iri(name: &str) -> fs_types::Reference {
-    fs_types::BasicValue::parse(&format!("https://example.org/people/{name}")).unwrap()
+pub fn iri(name: &str) -> fs_kernel_types::Reference {
+    fs_kernel_types::BasicValue::parse(&format!("https://example.org/people/{name}")).unwrap()
 }
 
 /// The fixed clock of the tests: 2023-11-14T22:13:20.123Z.
-pub fn clock() -> fs_types::Utc {
-    fs_types::Utc::from_millis(1_700_000_000_123)
+pub fn clock() -> fs_kernel_types::Utc {
+    fs_kernel_types::Utc::from_millis(1_700_000_000_123)
 }
 
 /// The argument form of `XdgFiles::new` (an optional variable).

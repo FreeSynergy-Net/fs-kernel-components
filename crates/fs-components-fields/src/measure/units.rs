@@ -4,7 +4,7 @@
 //! units are offered and which one is preferred; the components only draw the list. A new source is a new object, nothing here
 //! changes.
 
-use fs_types::UnitRef;
+use fs_kernel_types::UnitRef;
 
 /// Where the chooser of a measure field gets its units.
 pub trait UnitSource: Send + Sync {

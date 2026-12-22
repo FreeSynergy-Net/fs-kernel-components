@@ -1,10 +1,10 @@
 //! K3 and K4 of ENTWURF section 8: kinds and the catalog.
 mod support;
 
+use fs_kernel_types::{BasicValue, Language};
 use fs_settings::{
     Catalog, Declaration, GroupId, Kind, Layer, Owner, OwnerKind, Raw, SettingKey, Value,
 };
-use fs_types::{BasicValue, Language};
 use support::{name, text};
 
 fn k(local: &str) -> SettingKey {

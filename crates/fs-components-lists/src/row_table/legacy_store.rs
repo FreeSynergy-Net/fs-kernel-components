@@ -9,7 +9,7 @@ use std::path::Path;
 use std::sync::Arc;
 
 use fs_components_form::view_choice::ViewName;
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 use super::{ColumnStore, StoreProblem, StoredLayout};
 use crate::list_view::FileStore;

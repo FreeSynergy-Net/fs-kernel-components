@@ -21,7 +21,7 @@
 
 use std::ops::Deref;
 
-use fs_types::ObjectId;
+use fs_kernel_types::ObjectId;
 
 use crate::admin::{Admin, InstanceLogEntry};
 

@@ -16,7 +16,7 @@ use fs_components_form::ask::{AskField, AskItem, AskKind, CommandAsk};
 use fs_components_form::form_write::{WriteArg, WriteRefused, WriteValue};
 use fs_components_form::secret::{SecretSink, TypedSecret};
 use fs_components_styles::StyleId;
-use fs_types::{ObjectId, SecretId};
+use fs_kernel_types::{ObjectId, SecretId};
 use menu_common::Harness;
 use std::fmt::Write as _;
 use std::sync::atomic::{AtomicUsize, Ordering};

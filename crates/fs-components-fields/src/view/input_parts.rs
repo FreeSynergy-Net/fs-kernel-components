@@ -19,7 +19,7 @@ impl FieldInput {
             // the stored text is canonical; the person reads it in the separator of the language
             for part in &mut parts {
                 // only a canonical number is rewritten: text that is not one stays as it was typed, never guessed into one
-                if fs_types::Decimal::parse(part).is_ok() {
+                if fs_kernel_types::Decimal::parse(part).is_ok() {
                     *part = self.inner.format.local(part);
                 }
             }
@@ -61,7 +61,7 @@ impl FieldInput {
     ///
     /// # Errors
     /// The problem of the number edge ([`NumberFormat::parse`]); [`crate::Problem::NotANumber`] for another type.
-    pub fn decimal(&self) -> Result<Option<fs_types::Decimal>, crate::Problem> {
+    pub fn decimal(&self) -> Result<Option<fs_kernel_types::Decimal>, crate::Problem> {
         if !self.inner.fraction() {
             return Err(crate::Problem::NotANumber);
         }

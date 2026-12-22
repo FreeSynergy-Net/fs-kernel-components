@@ -16,7 +16,7 @@ use fs_components_core::view_choice::{ViewChoice, ViewName};
 use fs_components_fields::{Look, Say};
 use fs_components_styles::StyleId;
 use fs_components_words::Locale;
-use fs_types::CheckedName;
+use fs_kernel_types::CheckedName;
 
 fn view(word: &str) -> ViewName {
     ViewName::parse(word).expect("a view word")

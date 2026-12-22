@@ -13,7 +13,7 @@ fn block(extra: &str) -> String {
     format!("[block.f]\naccepts = []\nparts = [\"root\", \"pane\", \"side\"]\n{extra}\n")
 }
 
-fn read(extra: &str) -> Result<BlockCatalog, Vec<fs_types::coded::Coded<AcceptsCode>>> {
+fn read(extra: &str) -> Result<BlockCatalog, Vec<fs_kernel_types::coded::Coded<AcceptsCode>>> {
     BlockCatalog::read(VOCAB, &[("t.toml", &block(extra))])
 }
 

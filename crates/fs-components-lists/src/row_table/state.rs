@@ -10,7 +10,7 @@ use fs_components_form::capability::Told;
 use fs_components_form::form_write::{FormWrite, GESTURE_UNBOUND, Gesture, WriteArg, arg, trigger};
 use fs_components_form::sorting::{ColumnKey, ColumnSort, SortProblem, Sorting};
 use fs_components_form::state::Reason;
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 use super::LayoutKeeper;
 

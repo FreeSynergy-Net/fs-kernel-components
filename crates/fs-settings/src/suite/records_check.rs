@@ -6,8 +6,8 @@
 #![allow(clippy::result_large_err)]
 
 use fs_conformance::Coded;
-use fs_interfaces::module::{Refusal, Value};
-use fs_interfaces::object::{Keyed, Node};
+use fs_kernel_interfaces::module::{Refusal, Value};
+use fs_kernel_interfaces::object::{Keyed, Node};
 
 use super::check::Checked;
 use super::codes::{SuiteCode, keys};
@@ -28,7 +28,7 @@ macro_rules! records_rule {
             async fn check(&self, f: &mut F, _cx: &fs_conformance::Cx) -> fs_conformance::Verdict {
                 async fn body(
                     $r: std::sync::Arc<dyn $crate::profiles::ProfileRecords>,
-                    $who: &fs_interfaces::module::Context,
+                    $who: &fs_kernel_interfaces::module::Context,
                 ) -> $crate::suite::check::Checked $body
                 let who = f.person();
                 match body(f.fresh(), &who).await {

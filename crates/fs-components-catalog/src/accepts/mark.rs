@@ -8,7 +8,7 @@ use toml::{Table, Value};
 
 use super::catalog::BlockSpec;
 use super::codes::{AcceptsCode, keys};
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 
 /// The channel of a form that carries the kind of actor.
 pub const MARK_CHANNEL: &str = "mark";

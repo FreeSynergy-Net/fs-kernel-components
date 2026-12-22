@@ -6,9 +6,9 @@ use std::collections::HashMap;
 
 use fs_components_form::capability::{Edge, GroupKey, LinkKind, Listing};
 use fs_components_form::component::ItemKey;
-use fs_types::contract_name::CheckedName;
-use fs_types::value_kind::{BasicKind, ValueKind, Written};
-use fs_types::{BasicType, BasicValue, Reference, TimeSpan, TimeSpec};
+use fs_kernel_types::contract_name::CheckedName;
+use fs_kernel_types::value_kind::{BasicKind, ValueKind, Written};
+use fs_kernel_types::{BasicType, BasicValue, Reference, TimeSpan, TimeSpec};
 
 pub fn item(name: &str) -> ItemKey {
     ItemKey::Record(Reference::parse(&format!("https://example.org/{name}")).expect("iri"))

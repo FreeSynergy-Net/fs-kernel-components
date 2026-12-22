@@ -5,7 +5,7 @@
 
 use std::sync::Arc;
 
-use fs_types::{
+use fs_kernel_types::{
     CommonSet, Coverage, Language, Line, Lookup, ObjectName, Override, Ref, Required, Shown,
     Surroundings, TextObject, Variants,
 };

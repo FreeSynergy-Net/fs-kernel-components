@@ -18,7 +18,7 @@ blinc_layout.workspace = true
 blinc_cn.workspace = true
 blinc_theme.workspace = true
 blinc_noto_emoji.workspace = true
-fs-types.workspace = true
+fs-kernel-types.workspace = true
 fs-kernel-registry.workspace = true
 fontdb = "0.22"
 ttf-parser = "0.24"
@@ -47,7 +47,7 @@ image = { version = "0.25", default-features = false, features = ["png", "jpeg",
 
 [dev-dependencies]
 pollster = "0.4"
-fs-kernel-interfaces = { version = "0.8.1", registry = "freesynergy" }
+fs-kernel-interfaces = { version = "0.8.6", registry = "freesynergy" }
 fs-components-render = { path = "../fs-components-render", version = "0.15.1" }
 blinc_app.workspace = true
 wgpu = "26"

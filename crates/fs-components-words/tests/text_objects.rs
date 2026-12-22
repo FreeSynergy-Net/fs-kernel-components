@@ -6,8 +6,8 @@ use fs_components_words::{
     Args, Catalog, Chosen, Common, CommonTexts, EnglishPlural, Extends, LanguageSource, Locale,
     Message, Pattern, Readable, Sentence, TextId,
 };
-use fs_types::kit::variants::run;
-use fs_types::{
+use fs_kernel_types::kit::variants::run;
+use fs_kernel_types::{
     BasicValue, CommonSets, Language, LanguageChain, Line, ObjectName, Reason, Surroundings, Text,
     TextObject, Translated, Used,
 };

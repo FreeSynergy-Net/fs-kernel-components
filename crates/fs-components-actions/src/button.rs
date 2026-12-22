@@ -3,10 +3,10 @@
 //! Pattern: Value Object - a word, its label, its icon, and whether it can be pressed or why not.
 
 use fs_components_words::Common;
-use fs_types::ObjectName;
-use fs_types::contract_name::{CommandWord, WorkflowName};
+use fs_kernel_types::ObjectName;
+use fs_kernel_types::contract_name::{CommandWord, WorkflowName};
 
-use fs_types::IconName;
+use fs_kernel_types::IconName;
 
 /// Can the button be pressed?
 #[derive(Clone, Debug, PartialEq, Eq)]

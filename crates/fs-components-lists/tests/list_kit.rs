@@ -13,7 +13,7 @@ use fs_components_form::capability::{Capabilities, Told};
 use fs_components_form::component::{check_capabilities, check_renew, check_states};
 use fs_components_form::state::StateName;
 use fs_components_lists::list::{List, ListComponent, ListModel, MountedList};
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 use common::*;
 
@@ -59,7 +59,7 @@ fn k_list_1_the_declared_has_equals_the_implemented_both_ways() {
     // a block that declares one capability too many, or too few, is not equal
     let mut more = block();
     more.has
-        .push(fs_types::KindKey::parse("links").expect("word"));
+        .push(fs_kernel_types::KindKey::parse("links").expect("word"));
     let mut fewer = block();
     fewer.has.pop();
     for block in [more, fewer] {

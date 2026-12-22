@@ -7,7 +7,7 @@
 
 use std::collections::BTreeMap;
 
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 
 use crate::codes::SettingCode;
 use crate::declare::Place;

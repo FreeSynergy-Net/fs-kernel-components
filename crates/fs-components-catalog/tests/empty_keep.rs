@@ -9,7 +9,7 @@ use support::util::*;
 
 const VOCAB: &str = "[contract]\nversion = \"0.23.0\"\n[vocabulary]\nstates = [\"default\"]\n";
 
-fn read(extra: &str) -> Result<BlockCatalog, Vec<fs_types::coded::Coded<AcceptsCode>>> {
+fn read(extra: &str) -> Result<BlockCatalog, Vec<fs_kernel_types::coded::Coded<AcceptsCode>>> {
     BlockCatalog::read(
         VOCAB,
         &[("t.toml", &format!("[block.f]\naccepts = []\n{extra}\n"))],

@@ -4,7 +4,7 @@
 //! (define once, ADR 0057); a unit nobody has named is written as its own code, never dropped.
 
 use blinc_layout::div::div;
-use fs_types::{Measure, UnitRef};
+use fs_kernel_types::{Measure, UnitRef};
 
 use crate::view::{Look, Say};
 

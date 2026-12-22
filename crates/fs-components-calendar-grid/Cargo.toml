@@ -13,7 +13,7 @@ blinc_core.workspace = true
 blinc_layout.workspace = true
 blinc_cn.workspace = true
 fs-kernel-registry.workspace = true
-fs-types.workspace = true
+fs-kernel-types.workspace = true
 fs-components-when = { path = "../fs-components-when", version = "0.15.1" }
 fs-components-styles = { path = "../fs-components-styles", version = "0.15.1" }
 fs-components-fields = { path = "../fs-components-fields", version = "0.15.1" }

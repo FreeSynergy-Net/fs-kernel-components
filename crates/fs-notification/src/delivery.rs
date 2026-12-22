@@ -2,7 +2,7 @@
 //!
 //! Pattern: Strategy ([`crate::Policy`]) + Chain (form by form, outlet by outlet).
 
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 
 use crate::codes::{NotificationCode, keys};
 use crate::events::{Event, Open};

@@ -8,8 +8,8 @@ use fs_components_core::flat::{FlatComponent, FlatCtx, MountedModel, Widget};
 use fs_components_form::component::{
     CommandSlot, Component, ComponentName, ComponentRole, Family, Serves,
 };
-use fs_types::KindKey;
-use fs_types::TypeProblem;
+use fs_kernel_types::KindKey;
+use fs_kernel_types::TypeProblem;
 
 use super::mounted::MountedTreeView;
 use super::{MountedTree, Tree, TreeModel};

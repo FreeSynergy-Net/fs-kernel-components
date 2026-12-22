@@ -4,7 +4,7 @@
 //! draws. The Admin frontend shows all fields (ADR 0066 point 5), also the empty ones, so a person sees what could be
 //! filled in.
 
-use fs_types::{FieldDescription, TypeDescription};
+use fs_kernel_types::{FieldDescription, TypeDescription};
 
 use crate::backend::Record;
 

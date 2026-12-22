@@ -7,7 +7,7 @@
 use std::sync::{Arc, Mutex, PoisonError};
 
 use blinc_layout::div::div;
-use fs_types::{Measure, UnitRef};
+use fs_kernel_types::{Measure, UnitRef};
 
 use super::show::unit_label;
 use super::units::UnitSource;

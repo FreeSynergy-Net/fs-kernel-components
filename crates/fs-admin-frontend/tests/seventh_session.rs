@@ -8,7 +8,7 @@ mod common;
 
 use common::{Memory, clock, contact, record};
 use fs_admin_frontend::{Screen, Session};
-use fs_types::BasicType;
+use fs_kernel_types::BasicType;
 
 fn open() -> (Session, std::sync::Arc<Memory>) {
     let mem = Memory::new(vec![record(

@@ -3,11 +3,11 @@ mod support;
 
 use std::collections::BTreeMap;
 
+use fs_kernel_types::{BasicValue, Language};
 use fs_settings::{
     Declares, Effective, Instance, LANGUAGE, Layer, Lock, Raw, STYLE, Snapshot, Sources, Value,
     person_choice, resolve,
 };
-use fs_types::{BasicValue, Language};
 use support::{choice, key, name, shell, text};
 
 fn snap(items: &[(&str, &str, Raw)]) -> Snapshot {
@@ -25,7 +25,7 @@ fn lock() -> Lock {
     Lock {
         reason: "why".to_owned(),
         locked_by: "admin".to_owned(),
-        locked_at: fs_types::Utc::from_millis(7),
+        locked_at: fs_kernel_types::Utc::from_millis(7),
     }
 }
 
@@ -96,7 +96,7 @@ fn walk(
     program: &Snapshot,
 ) -> (
     Effective,
-    Vec<fs_types::coded::Coded<fs_settings::SettingCode>>,
+    Vec<fs_kernel_types::coded::Coded<fs_settings::SettingCode>>,
 ) {
     resolve(
         &style_decl(),

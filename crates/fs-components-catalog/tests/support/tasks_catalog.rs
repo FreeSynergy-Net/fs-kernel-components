@@ -10,7 +10,9 @@
 //!
 //! Pattern: Factory functions (pure; the same values every call).
 
-use fs_types::{BasicType, CommandDescription, CommandKind, FieldDescription, TypeDescription};
+use fs_kernel_types::{
+    BasicType, CommandDescription, CommandKind, FieldDescription, TypeDescription,
+};
 
 use fs_records::{GroupingDescription, OrderDescription, SearchKind, SearchPolicy, Shape, path};
 

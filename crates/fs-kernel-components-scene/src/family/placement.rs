@@ -3,9 +3,9 @@
 //! Pattern: Value Object – wraps `scene.place` and `scene.body`, parsed once.
 
 use fs_components_form::component::BodyWord;
-use fs_types::TypeProblem;
-use fs_types::contract_name::CheckedName;
-use fs_types::value_kind::Written;
+use fs_kernel_types::TypeProblem;
+use fs_kernel_types::contract_name::CheckedName;
+use fs_kernel_types::value_kind::Written;
 
 /// Pattern: Value Object – translation, rotation, scale (ten numbers, glTF) and the body word.
 #[derive(Clone, Debug, PartialEq)]

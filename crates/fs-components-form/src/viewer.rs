@@ -5,7 +5,7 @@
 //! never reads a field of the data for it. A context without a viewer ([`DrawCtx::new`](crate::form_view::DrawCtx::new)) has none:
 //! nothing is then "mine", and days are cut at UTC midnight.
 
-use fs_types::{BasicValue, Reference};
+use fs_kernel_types::{BasicValue, Reference};
 
 /// The most seconds a wall clock may differ from UTC (a day, not included).
 const DAY_SECONDS: i32 = 86_400;

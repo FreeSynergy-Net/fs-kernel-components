@@ -8,8 +8,8 @@
 
 use std::sync::Arc;
 
-use fs_interfaces::module::{Context, Refusal, Value};
-use fs_interfaces::object::{Node, ProfileSubject, Registry};
+use fs_kernel_interfaces::module::{Context, Refusal, Value};
+use fs_kernel_interfaces::object::{Node, ProfileSubject, Registry};
 
 use crate::profiles::{
     KIND, LockProfiles, ProfileRecords, ProfileStore, RunSubject, ShippedProfiles,

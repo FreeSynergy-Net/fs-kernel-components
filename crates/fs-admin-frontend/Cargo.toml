@@ -9,7 +9,7 @@ rust-version.workspace = true
 publish = false
 
 [dependencies]
-fs-types.workspace = true
+fs-kernel-types.workspace = true
 blinc_core.workspace = true
 blinc_layout.workspace = true
 blinc_cn.workspace = true

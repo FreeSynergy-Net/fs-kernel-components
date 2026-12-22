@@ -31,7 +31,7 @@ impl Backend for Spy {
             .push(std::thread::current().id());
         self.inner.supported(c)
     }
-    fn change(&self, r: &str, e: &fs_types::Edit) -> Result<Outcome, BackendError> {
+    fn change(&self, r: &str, e: &fs_kernel_types::Edit) -> Result<Outcome, BackendError> {
         self.inner.change(r, e)
     }
     fn run(&self, n: &str, r: Option<&str>, i: &Values) -> Result<Outcome, BackendError> {

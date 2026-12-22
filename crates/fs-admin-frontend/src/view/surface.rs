@@ -128,7 +128,7 @@ impl AdminSurface {
                 let name = p.name.clone();
                 let weight = match (p.kind, p.confirm) {
                     (_, true) => Weight::Danger,
-                    (fs_types::CommandKind::Create, _) => Weight::Primary,
+                    (fs_kernel_types::CommandKind::Create, _) => Weight::Primary,
                     _ => Weight::Plain,
                 };
                 if !session.is_supported(&p.name) {

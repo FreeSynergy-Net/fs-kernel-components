@@ -2,7 +2,7 @@
 
 mod cpu_shared;
 
-use fs_interfaces::object::Registry;
+use fs_kernel_interfaces::object::Registry;
 use fs_kernel_scene_frame::{BufferIndex, FrameError, FrameTransport, SwapSet};
 
 use crate::Picture;

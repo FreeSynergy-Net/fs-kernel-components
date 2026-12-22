@@ -24,4 +24,4 @@ pub use fs_components_contract::{
     BLOCK_FILES, CONTRACT, TriggerFileError, TriggerWord, TriggerWordError, TriggerWords,
     trigger_words,
 };
-pub use fs_types::coded;
+pub use fs_kernel_types::coded;

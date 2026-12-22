@@ -5,7 +5,7 @@
 mod support;
 
 use fs_components_catalog::{BlockCatalog, Role, basic_key};
-use fs_types::BasicType;
+use fs_kernel_types::BasicType;
 use support::util::*;
 
 const ROLES: [Role; 4] = [Role::Input, Role::Display, Role::Compact, Role::Cell];

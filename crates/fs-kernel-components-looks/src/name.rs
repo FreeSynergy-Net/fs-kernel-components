@@ -5,7 +5,7 @@
 
 use std::fmt;
 
-use fs_types::{CheckedName, TypeProblem};
+use fs_kernel_types::{CheckedName, TypeProblem};
 
 /// The longest name of a look.
 pub const LOOK_NAME_MAX: usize = 64;

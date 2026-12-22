@@ -5,7 +5,7 @@
 
 use fs_components_form::capability::LinkKind;
 use fs_components_form::view2d::{Span, ViewProblem};
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 use fs_components_form::view2d::table::{bad, parse, span, word};
 

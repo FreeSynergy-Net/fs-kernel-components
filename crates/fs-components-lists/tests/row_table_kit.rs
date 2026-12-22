@@ -16,7 +16,7 @@ use fs_components_lists::row_table::{
     StoreProblem, WidthLimits,
 };
 use fs_components_lists::table::kind::ColumnWidth;
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 #[test]
 fn the_sort_cycle_holds() {

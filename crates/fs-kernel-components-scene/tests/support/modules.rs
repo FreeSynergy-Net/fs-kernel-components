@@ -3,9 +3,9 @@
 
 use std::cell::{Cell, RefCell};
 
-use fs_interfaces::module::{Applied, Page, PageQuery, RecordView, Value};
-use fs_interfaces::object::{Command, Dispatch, KindName, Node, Reply, TreeAsk};
-use fs_types::contract_name::CheckedName;
+use fs_kernel_interfaces::module::{Applied, Page, PageQuery, RecordView, Value};
+use fs_kernel_interfaces::object::{Command, Dispatch, KindName, Node, Reply, TreeAsk};
+use fs_kernel_types::contract_name::CheckedName;
 
 #[derive(Default)]
 pub struct FakeModules {

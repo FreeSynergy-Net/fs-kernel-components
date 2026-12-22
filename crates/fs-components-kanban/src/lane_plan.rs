@@ -3,7 +3,7 @@
 //! Pattern: Adapter – the neutral `LaneChoice` of the form side becomes the `LanePlan` the board draws from.
 
 use fs_components_form::form_read::{HeadRow, Heads, LaneChoice};
-use fs_types::CheckedName;
+use fs_kernel_types::CheckedName;
 
 use crate::swimlanes::{LaneHead, LanePlan};
 
@@ -33,7 +33,7 @@ impl From<LaneChoice> for LanePlan {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use fs_types::PartName;
+    use fs_kernel_types::PartName;
 
     #[test]
     fn no_grouping_is_off() {

@@ -18,14 +18,14 @@ mod support;
 
 use std::sync::Arc;
 
+use fs_kernel_types::coded::Param;
 use fs_notification::{
     ActionId, Event, Expire, NoteId, Notification, NotificationCode, Scope, Urgency,
 };
-use fs_types::coded::Param;
 use support::{act, all_forms, collect, facade, msg, question};
 
 fn code(
-    r: Result<impl std::fmt::Debug, fs_types::coded::Coded<NotificationCode>>,
+    r: Result<impl std::fmt::Debug, fs_kernel_types::coded::Coded<NotificationCode>>,
 ) -> NotificationCode {
     r.unwrap_err().code()
 }

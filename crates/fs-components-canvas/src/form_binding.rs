@@ -18,8 +18,8 @@ use crate::payload_wire::frame_of;
 use fs_components_form::form_read::FormInput;
 use fs_components_form::state::{HasState, Reason, States};
 use fs_components_form::view2d::View2d;
-use fs_types::TypeProblem;
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::TypeProblem;
+use fs_kernel_types::contract_name::CheckedName;
 
 use crate::{
     Binding, Canvas, CanvasCommand, CanvasPainter, ChannelWords, FormReading, FrameKindDecl,

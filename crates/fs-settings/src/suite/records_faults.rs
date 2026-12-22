@@ -7,8 +7,8 @@
 
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-use fs_interfaces::module::{Refusal, Value};
-use fs_interfaces::object::Node;
+use fs_kernel_interfaces::module::{Refusal, Value};
+use fs_kernel_interfaces::object::Node;
 
 use super::records_bench::RecordsFault;
 use crate::profiles::{MemoryRecords, ProfileRecords};

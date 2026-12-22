@@ -3,7 +3,7 @@
 //! Pattern: Value Object (sum of the kinds a cell holds) — built once at the edge of the input from what was typed and checked there
 //! (parse, don't validate); the host maps it to its own record value.
 
-use fs_types::Measure;
+use fs_kernel_types::Measure;
 
 use crate::Kind;
 

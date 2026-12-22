@@ -11,7 +11,7 @@ use std::collections::BTreeMap;
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::sync::Arc;
 
-use fs_types::{CommandKind, Edit};
+use fs_kernel_types::{CommandKind, Edit};
 
 use crate::backend::{Backend, BackendError, Outcome, Record, Values};
 use crate::commands::CommandPlan;

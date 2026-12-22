@@ -3,9 +3,9 @@
 //! Pattern: Facade – the checking is in the value kind of the declaration ([`crate::DeclaredKind`]); these stay until
 //! their callers are gone, with `From` both ways.
 
-use fs_types::coded::Coded;
-use fs_types::value_kind::Written;
-use fs_types::{BasicValue, Flag, Integer, Language, TimeZoneName};
+use fs_kernel_types::coded::Coded;
+use fs_kernel_types::value_kind::Written;
+use fs_kernel_types::{BasicValue, Flag, Integer, Language, TimeZoneName};
 
 use crate::codes::SettingCode;
 use crate::declared_kind::DeclaredKind;

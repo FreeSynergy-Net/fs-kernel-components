@@ -77,7 +77,7 @@ impl Frame {
     /// back to the same number).
     #[must_use]
     pub fn arguments(&self) -> Vec<(&'static str, String)> {
-        use fs_types::contract_name::CheckedName;
+        use fs_kernel_types::contract_name::CheckedName;
         vec![
             (frame_arg::KIND, self.kind.as_str().to_owned()),
             (frame_arg::RULE, self.rule.as_str().to_owned()),

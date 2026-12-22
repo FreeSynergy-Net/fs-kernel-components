@@ -19,7 +19,7 @@ use fs_components_core::icon_theme::{IconTheme, default_base_dirs};
 use fs_components_form::state::{Allowed, Aspect, HasState};
 use fs_components_form::view2d::{Extent, Limits, Pixel, View2d};
 use fs_kernel_decision::Ruling;
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 use board::{Board, SAMPLE};
 

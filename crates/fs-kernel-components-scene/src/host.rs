@@ -7,8 +7,8 @@ use std::pin::Pin;
 use std::task::{Context, Poll, Waker};
 use std::time::Duration;
 
-use fs_interfaces::module::Applied;
-use fs_interfaces::object::{Dispatch, Node, Renderer, Reply};
+use fs_kernel_interfaces::module::Applied;
+use fs_kernel_interfaces::object::{Dispatch, Node, Renderer, Reply};
 use fs_kernel_scene_frame::{
     FrameError, FrameSink, FrameSize, FrameSpec, PixelFormat, SceneInput, Tick, pick_transport,
 };

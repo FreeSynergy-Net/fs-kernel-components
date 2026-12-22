@@ -14,7 +14,7 @@ use fs_components_core::form_write::{FormWrite, Gesture, WriteArg, WriteRefused}
 use fs_components_form::capability::{Done, Told};
 use fs_components_form::state::Reason;
 use fs_kernel_decision::Ruling;
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 use super::permits::Permits;
 

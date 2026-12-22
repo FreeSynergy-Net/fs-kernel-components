@@ -67,7 +67,7 @@ impl fs_admin_frontend::Backend for Silent {
     fn change(
         &self,
         _record: &str,
-        _edit: &fs_types::Edit,
+        _edit: &fs_kernel_types::Edit,
     ) -> Result<fs_admin_frontend::Outcome, fs_admin_frontend::BackendError> {
         Err(fs_admin_frontend::BackendError::NotFound)
     }
@@ -97,7 +97,7 @@ fn a_program_that_does_not_answer_unlocks_nothing() {
     assert!(!s.begin("change") && !s.begin("delete"));
 }
 
-fn open_with(d: fs_types::TypeDescription) -> (Session, std::sync::Arc<Memory>) {
+fn open_with(d: fs_kernel_types::TypeDescription) -> (Session, std::sync::Arc<Memory>) {
     let mem = Memory::new(vec![record("urn:1", &[("name", &["Ada"])])]);
     (Session::new(d, mem.clone(), clock()), mem)
 }

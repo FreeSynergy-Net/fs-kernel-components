@@ -16,9 +16,9 @@ use fs_components_form::key::{Key, KeyEvent};
 use fs_components_form::roving::{Axis, next};
 use fs_components_form::state::{Allowed, Aspect, HasState, Holding, Reason, StateName};
 use fs_kernel_decision::{NeedKey, Needed, Pending, Ruling};
-use fs_types::BasicType;
-use fs_types::contract_name::CheckedName;
-use fs_types::value_kind::{BasicKind, ValueKind, Written};
+use fs_kernel_types::BasicType;
+use fs_kernel_types::contract_name::CheckedName;
+use fs_kernel_types::value_kind::{BasicKind, ValueKind, Written};
 
 mod kit_support;
 

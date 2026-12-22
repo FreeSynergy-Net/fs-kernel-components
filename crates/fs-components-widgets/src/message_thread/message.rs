@@ -9,7 +9,7 @@ use fs_components_core::actor_mark::Mark;
 use fs_components_core::contents::ContentOutcome;
 use fs_components_core::form_read::{FormInput, FormRow};
 use fs_components_core::form_view::DrawCtx;
-use fs_types::{BasicValue, Reference};
+use fs_kernel_types::{BasicValue, Reference};
 
 use super::body::Body;
 use super::delivery::Delivery;

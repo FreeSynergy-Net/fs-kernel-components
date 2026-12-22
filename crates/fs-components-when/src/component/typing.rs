@@ -6,7 +6,7 @@ use std::sync::Arc;
 
 use fs_components_form::capability::{Draft, DraftAt, Told};
 use fs_components_form::state::States;
-use fs_types::value_kind::Written;
+use fs_kernel_types::value_kind::Written;
 
 /// Pattern: Protection Proxy – what the face types reaches the draft only while the value may be written.
 #[derive(Clone)]

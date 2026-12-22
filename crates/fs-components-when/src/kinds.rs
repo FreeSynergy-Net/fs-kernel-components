@@ -8,7 +8,7 @@ use std::sync::Arc;
 use blinc_layout::div::{Div, div};
 use fs_components_fields::{Kind, display};
 use fs_kernel_registry::{Keyed, Registry};
-use fs_types::{BasicType, ValueKindName};
+use fs_kernel_types::{BasicType, ValueKindName};
 
 use crate::input::{WhenFace, WhenSetup};
 use crate::month::SmallMonth;

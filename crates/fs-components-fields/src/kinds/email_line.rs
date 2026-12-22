@@ -5,7 +5,7 @@
 
 use fs_components_styles::Glyph;
 use fs_components_words::TextId;
-use fs_types::values::{ContactValue, EmailAddress};
+use fs_kernel_types::values::{ContactValue, EmailAddress};
 
 use super::Email;
 use crate::field::{BasicField, Segment, is_blank};

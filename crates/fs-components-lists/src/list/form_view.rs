@@ -17,7 +17,7 @@ use fs_components_core::keys::{Key, KeyEvent};
 use fs_components_core::row_commands::ChoosingRows;
 use fs_components_form::component::{ChooseComponent, ComponentChoice, ComponentRole, Room};
 use fs_components_form::state::Reason;
-use fs_types::value_kind::ValueKindName;
+use fs_kernel_types::value_kind::ValueKindName;
 
 use super::ListBinding;
 

@@ -5,7 +5,7 @@
 
 use std::sync::Arc;
 
-use fs_interfaces::module::Context;
+use fs_kernel_interfaces::module::Context;
 
 use crate::profiles::ProfileRecords;
 

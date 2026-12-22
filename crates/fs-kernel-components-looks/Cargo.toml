@@ -14,7 +14,7 @@ conformance = []
 
 [dependencies]
 # THE checked name (`CheckedName`, refusals as `TypeProblem`); neutral, WASM green.
-fs-types = { workspace = true }
+fs-kernel-types = { workspace = true }
 # THE registry of variants (`Registry`, `Keyed`): refuses a second look under a taken key.
 fs-kernel-registry = { workspace = true }
 

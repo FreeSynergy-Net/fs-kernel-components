@@ -8,8 +8,8 @@
 
 use std::sync::Arc;
 
-use fs_interfaces::module::{Context, Refusal};
-use fs_interfaces::object::Node;
+use fs_kernel_interfaces::module::{Context, Refusal};
+use fs_kernel_interfaces::object::Node;
 
 use super::records_fixture::ProfileRecordsFixture;
 use crate::profiles::{MemoryRecords, ProfileRecords};

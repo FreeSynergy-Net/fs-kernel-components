@@ -10,7 +10,7 @@ use super::codes::{AcceptsCode, keys};
 use super::layout::{Empty, Layout, Max, PlaceOrder, PlaceSpec, Sizing, Takes, UserAct};
 use super::slot::name_ok;
 use super::vocab::Vocabulary;
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 
 const PLACE_KEYS: [&str; 5] = ["place", "takes", "min", "max", "order"];
 

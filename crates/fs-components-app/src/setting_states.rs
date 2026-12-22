@@ -7,11 +7,11 @@ use fs_components_commands::TextKey;
 use fs_components_form::capability::{Done, Told};
 use fs_components_form::state::{Allowed, Aspect, HasState, Reason};
 use fs_kernel_decision::{ReasonCode, Reasons, Ruling, Why};
+use fs_kernel_types::contract_name::CheckedName;
 use fs_settings::{
     DOES_NOT_FIT, EntryRuling, GLOBAL_ONLY, LOCKED, NO_RIGHT, RULES_NOT_KNOWN, SHIPPED,
     SettingEntry, SettingWhy,
 };
-use fs_types::contract_name::CheckedName;
 
 /// §3.1 as data: every reason of `fs-settings` and the aspect it stands on. A code not listed (a rule from outside the
 /// crate) closes the writing. The instance lock is a 403 on `Use`, so it draws `locked`.

@@ -6,7 +6,7 @@
 
 use std::collections::BTreeMap;
 
-use fs_types::{Edit, FieldEdit, RecordIssue};
+use fs_kernel_types::{Edit, FieldEdit, RecordIssue};
 
 use crate::form::{FormModel, as_type, rules};
 

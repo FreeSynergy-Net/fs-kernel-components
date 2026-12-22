@@ -10,7 +10,7 @@
 //! The words are not in the file, only their names (`label`, `about`, `choice-texts`, `choice-prefix`:
 //! [`Declaration::label_text`]); without names the derived keys count ([`Declaration::label_key`] and its siblings).
 
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 use std::collections::BTreeMap;
 
 use serde::Deserialize;

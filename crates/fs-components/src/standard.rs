@@ -10,7 +10,7 @@ use fs_components_core::components::{
     WordKey,
 };
 use fs_components_core::form_view::BlincFormView;
-use fs_types::CheckedName;
+use fs_kernel_types::CheckedName;
 
 use crate::linked_package::LinkedPackage;
 

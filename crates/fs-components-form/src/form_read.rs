@@ -12,7 +12,7 @@ use crate::load_state::Load;
 use crate::referent::{Referent, ShownText};
 
 /// The type a reference field points to: the ONE word of the contract, re-exported so that a reader needs no own requirement.
-pub use fs_interfaces::module::TargetType;
+pub use fs_kernel_interfaces::module::TargetType;
 
 mod field_info;
 mod lane_choice;

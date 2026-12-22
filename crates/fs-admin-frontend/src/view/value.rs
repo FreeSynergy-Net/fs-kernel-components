@@ -5,7 +5,7 @@
 
 use fs_components_fields::{Look, Say, compact, display};
 use fs_components_widgets::Element;
-use fs_types::{BasicType, FieldDescription};
+use fs_kernel_types::{BasicType, FieldDescription};
 
 use super::kinds::kind_of;
 

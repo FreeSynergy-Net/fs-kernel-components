@@ -9,9 +9,9 @@
 
 use std::sync::Arc;
 
-use fs_types::{ObjectId, Reference, Utc};
+use fs_kernel_types::{ObjectId, Reference, Utc};
 
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 
 use crate::codes::{SettingCode, keys};
 use crate::declare::Catalog;

@@ -15,7 +15,7 @@ use fs_components_form::component::{Mounted, Room, ViewState};
 use fs_components_form::key::KeyEvent;
 use fs_components_form::sorting::{ColumnKey, SortProblem, Sorting};
 use fs_components_form::state::{HasState, States};
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 use super::{HeadParts, LayoutKeeper, RowTableState, RowTableView, head_row};
 use crate::list::{ListModel, ListShaped};
@@ -117,7 +117,7 @@ impl<M: ListShaped + Send + 'static> MountedTable<M> for MountedRowTableHandle<M
     }
 
     /// The person's width goes to the layout (kept in the store); the base's parked widths follow.
-    fn widen(&self, part: &fs_types::value_kind::PartName, width: ColumnWidth) -> Told {
+    fn widen(&self, part: &fs_kernel_types::value_kind::PartName, width: ColumnWidth) -> Told {
         let key = ColumnKey::of(part.clone());
         let _ = self.state.keeper().resize(&key, width);
         self.table.widen(part, width)

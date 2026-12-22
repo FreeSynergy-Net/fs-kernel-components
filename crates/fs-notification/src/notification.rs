@@ -4,7 +4,7 @@
 //! Pattern: Builder (`Notification::tell(..).urgency(..).expire(..)`) + Value object. Checked when it is shown, so a bad one is a
 //! code ([`NotificationCode`]), never a panic.
 
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 
 use crate::codes::{NotificationCode, keys};
 use crate::message::{ActionId, Category, Message, NoteId, Scope};

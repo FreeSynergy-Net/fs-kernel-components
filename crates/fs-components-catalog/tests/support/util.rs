@@ -2,7 +2,7 @@
 #![allow(dead_code)]
 
 use fs_components_catalog::{AcceptsCode, BlockCatalog};
-use fs_types::coded::{Coded, Param};
+use fs_kernel_types::coded::{Coded, Param};
 
 pub const CONTRACT: &str = include_str!("../data/contract.toml");
 pub const BLOCKS: &str = include_str!("../data/blocks-accepts.toml");

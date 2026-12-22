@@ -2,7 +2,7 @@
 //!
 //! Pattern: Null Object (a kind of `Backdrop`) – the answer when a canvas wants nothing behind its items.
 
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 use super::{Backdrop, BackdropName, Drawn};
 use crate::projection::Projection;

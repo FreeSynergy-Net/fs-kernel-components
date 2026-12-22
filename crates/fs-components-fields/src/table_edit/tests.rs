@@ -4,7 +4,7 @@
 
 use std::sync::{Arc, Mutex};
 
-use fs_types::{
+use fs_kernel_types::{
     CheckedName, Decimal, Measure, ObjectId, PartName, RecordIssue, RecordProblem, Revision,
     UnitRef,
 };

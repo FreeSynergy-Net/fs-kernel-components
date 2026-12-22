@@ -5,7 +5,7 @@
 //! zeros, no `-0`). The input is a text field that takes digits and steps with the arrow keys (`Entry::Number`).
 
 use fs_components_styles::Glyph;
-use fs_types::{BasicValue, Integer as Signed, TypeProblem, Whole as Unsigned};
+use fs_kernel_types::{BasicValue, Integer as Signed, TypeProblem, Whole as Unsigned};
 
 use crate::count::{Counting, Steps};
 use crate::field::{BasicField, Entry, Segment, is_blank};

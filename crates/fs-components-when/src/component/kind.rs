@@ -4,9 +4,9 @@
 
 use std::sync::OnceLock;
 
-use fs_types::TypeProblem;
-use fs_types::contract_name::CheckedName;
-use fs_types::value_kind::{
+use fs_kernel_types::TypeProblem;
+use fs_kernel_types::contract_name::CheckedName;
+use fs_kernel_types::value_kind::{
     BasicKind, Canonical, Part, StandardName, ValueKind, ValueKindName, Written,
 };
 

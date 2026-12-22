@@ -10,6 +10,6 @@ publish = ["freesynergy"]
 
 [dependencies]
 # `MediaType`: the one type of a media type (the clipboard carries it).
-fs-types.workspace = true
+fs-kernel-types.workspace = true
 # The reserved-keys data is TOML (the Rust standard for external files).
 toml = "1"

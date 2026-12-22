@@ -3,11 +3,11 @@
 
 use std::sync::{Arc, Mutex};
 
+use fs_kernel_types::coded::Coded;
 use fs_notification::{
     Action, ActionId, Event, Form, Message, NoteId, Notification, NotificationCode, Notifications,
     Outlet, Policy,
 };
-use fs_types::coded::Coded;
 
 /// What an outlet was told, in order: (`show` or `close`, form, id, notification title key).
 pub type Log = Arc<Mutex<Vec<(String, Form, String, String)>>>;

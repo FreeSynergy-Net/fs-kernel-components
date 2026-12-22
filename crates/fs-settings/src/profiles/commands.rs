@@ -3,8 +3,8 @@
 //! Pattern: Command (one method per command key) - each starts with [`ProfileStore::writing`], which asks
 //! `refuse_profile_write` before anything is read or changed.
 
-use fs_interfaces::module::{Context, Refusal, Value};
-use fs_interfaces::object::Node;
+use fs_kernel_interfaces::module::{Context, Refusal, Value};
+use fs_kernel_interfaces::object::Node;
 
 use super::name::{missing, same, taken};
 use super::store::ProfileStore;

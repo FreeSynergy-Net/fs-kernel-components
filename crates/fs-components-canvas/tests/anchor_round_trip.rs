@@ -11,7 +11,7 @@ use fs_components_canvas::{
     Anchor, AnchorPoint, AnchorRules, ChannelWords, Ends, FormReading, Payload, ToolName,
 };
 use fs_components_form::form_read::FormRow;
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 use support::{Owner, at, canvas, key, yes};
 
 // ---- save and read back ----

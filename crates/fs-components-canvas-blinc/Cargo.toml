@@ -23,7 +23,7 @@ fs-components-render = { path = "../fs-components-render", version = "0.15.1" }
 # The block `canvas` of the contract (the binding is made from it).
 fs-components-catalog = { path = "../fs-components-catalog", version = "0.15.1" }
 fs-kernel-decision.workspace = true
-fs-types.workspace = true
+fs-kernel-types.workspace = true
 blinc_app = { workspace = true, features = ["windowed"] }
 blinc_core.workspace = true
 blinc_layout.workspace = true
@@ -34,4 +34,4 @@ toml = "0.8"
 [dev-dependencies]
 fs-components-words = { path = "../fs-components-words", version = "0.15.1" }
 toml = "0.8"
-fs-types = { workspace = true, features = ["conformance"] }
+fs-kernel-types = { workspace = true, features = ["conformance"] }

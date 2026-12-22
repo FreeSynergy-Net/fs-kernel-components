@@ -4,7 +4,7 @@
 
 #![allow(clippy::result_large_err)] // `Refusal` is the one refusal type of the contract
 
-use fs_interfaces::object::{Permits, ProfileRef};
+use fs_kernel_interfaces::object::{Permits, ProfileRef};
 use fs_settings::{ProfileRecords, ReportCause};
 
 #[path = "support/profiles.rs"]

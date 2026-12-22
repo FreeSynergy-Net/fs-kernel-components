@@ -7,7 +7,7 @@ use std::sync::Arc;
 
 use fs_components_form::view2d::table::{bad, number, parse, word};
 use fs_components_form::view2d::{Span, ViewProblem};
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 use super::{Bezier, EdgeRoute, Straight};
 use crate::EdgeStyle;

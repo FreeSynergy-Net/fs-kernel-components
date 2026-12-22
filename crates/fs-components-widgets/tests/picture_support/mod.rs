@@ -16,7 +16,7 @@ use fs_components_core::states::Load;
 use fs_components_styles::StyleId;
 use fs_components_widgets::picture_view::form_view::View;
 use fs_components_words::Locale;
-use fs_types::Reference;
+use fs_kernel_types::Reference;
 
 /// The reference the fake host knows.
 pub const KNOWN: &str = "urn:x:ref-1";
@@ -31,7 +31,7 @@ pub struct Host {
 
 impl Contents for Host {
     fn content(&self, reference: &Reference) -> ContentOutcome {
-        use fs_types::BasicValue as _;
+        use fs_kernel_types::BasicValue as _;
         self.asked.lock().unwrap().push(reference.canonical());
         if reference.canonical() != KNOWN {
             return ContentOutcome::Missing;

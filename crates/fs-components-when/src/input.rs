@@ -9,7 +9,7 @@ use blinc_layout::div::Div;
 use fs_components_fields::{KeysAsText, Look, Problem, Say};
 use fs_components_mf2::NeutralDateNames;
 use fs_components_words::{DateNames, Locale};
-use fs_types::ValueKindName;
+use fs_kernel_types::ValueKindName;
 
 use crate::Day;
 use crate::kinds;

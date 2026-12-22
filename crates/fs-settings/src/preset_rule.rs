@@ -5,10 +5,10 @@
 
 use std::fmt;
 
-use fs_interfaces::object::ProfileRef;
 use fs_kernel_decision::{DecideAsync, Deciding, ProblemKind, ReasonCode, Ruling, Why};
-use fs_types::TypeProblem;
-use fs_types::contract_name::CheckedName;
+use fs_kernel_interfaces::object::ProfileRef;
+use fs_kernel_types::TypeProblem;
+use fs_kernel_types::contract_name::CheckedName;
 
 use crate::profiles::ProfileStore;
 use crate::setting_why::{FORBIDDEN, SHIPPED};

@@ -8,7 +8,7 @@ use fs_components_core::components::{
     Component, ComponentPackage, StyleSheet, WidgetName, WordKey,
 };
 use fs_components_core::form_view::BlincFormView;
-use fs_types::{CheckedName, TypeProblem};
+use fs_kernel_types::{CheckedName, TypeProblem};
 
 /// Pattern: Adapter (instance) – a compiled-in view as a package.
 pub(crate) struct LinkedPackage {

@@ -7,7 +7,7 @@
 //! known country codes is Unsupported).
 
 use fs_components_styles::Glyph;
-use fs_types::values::{ContactValue, PhoneNumber};
+use fs_kernel_types::values::{ContactValue, PhoneNumber};
 
 use super::email::padded;
 use fs_components_words::TextId;
@@ -111,7 +111,7 @@ impl BasicField for Phone {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use fs_types::values::ValueProblem;
+    use fs_kernel_types::values::ValueProblem;
 
     fn p(a: &str, b: &str) -> Vec<String> {
         vec![a.into(), b.into()]

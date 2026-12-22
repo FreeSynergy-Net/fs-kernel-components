@@ -12,7 +12,7 @@ use fs_components_form::component::ItemKey;
 use fs_components_form::state::{Allowed, Aspect, HasState, Reason};
 use fs_components_form::view2d::{Extent, Limits, Pixel, Point, Span, View2d};
 use fs_kernel_decision::Ruling;
-use fs_types::{BasicValue, Reference};
+use fs_kernel_types::{BasicValue, Reference};
 
 /// A binding that records every command and answers the same each time.
 pub struct Owner {

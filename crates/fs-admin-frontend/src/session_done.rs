@@ -3,7 +3,7 @@
 //!
 //! Pattern: State, part of [`Session`] (the transitions around commands, split off to keep the file small).
 
-use fs_types::CommandKind;
+use fs_kernel_types::CommandKind;
 
 use crate::backend::{BackendError, Outcome, Record, Values};
 use crate::commands::CommandPlan;

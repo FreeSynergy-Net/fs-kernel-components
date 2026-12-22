@@ -7,7 +7,7 @@ use fs_components::{linked, standard};
 use fs_components_core::components::{
     Component, ComponentSource, WidgetName, check_component_registry,
 };
-use fs_types::CheckedName;
+use fs_kernel_types::CheckedName;
 
 #[test]
 fn standard_holds_the_widgets_of_the_linked_list() {

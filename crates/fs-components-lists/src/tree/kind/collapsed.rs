@@ -9,9 +9,9 @@ use std::sync::{Mutex, PoisonError};
 
 use fs_components_form::capability::{Done, Edges, Told};
 use fs_components_form::component::{ItemKey, ViewKey, ViewState};
-use fs_types::BasicType;
-use fs_types::contract_name::CheckedName;
-use fs_types::value_kind::{BasicKind, ValueKind, Written};
+use fs_kernel_types::BasicType;
+use fs_kernel_types::contract_name::CheckedName;
+use fs_kernel_types::value_kind::{BasicKind, ValueKind, Written};
 
 use super::model::child_kind;
 use crate::list::item_key;

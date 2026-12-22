@@ -5,9 +5,9 @@
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 
-use fs_types::TypeProblem;
-use fs_types::contract_name::CheckedName;
-use fs_types::{BasicValue, Date, TimeSpan, TimeSpec};
+use fs_kernel_types::TypeProblem;
+use fs_kernel_types::contract_name::CheckedName;
+use fs_kernel_types::{BasicValue, Date, TimeSpan, TimeSpec};
 
 use super::{Listing, Told, both, done, lock};
 use crate::clock::Clock;

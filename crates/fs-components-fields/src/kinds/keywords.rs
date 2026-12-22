@@ -5,7 +5,7 @@
 //! (`view/keywords.rs`) shows the words as chips, the stored text is the canonical one ("a, b, c").
 
 use fs_components_styles::Glyph;
-use fs_types::{BasicValue, Keywords as Set, TypeProblem};
+use fs_kernel_types::{BasicValue, Keywords as Set, TypeProblem};
 
 use crate::field::{BasicField, Segment, is_blank};
 use crate::problem::Problem;

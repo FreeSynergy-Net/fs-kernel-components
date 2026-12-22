@@ -1,9 +1,9 @@
 //! The shapes the picker works with.
 //!
-//! Pattern: none, neutral. A person is a `fs_types::PersonRef` (the contract's value: an IRI, a kind, an optional frozen copy);
+//! Pattern: none, neutral. A person is a `fs_kernel_types::PersonRef` (the contract's value: an IRI, a kind, an optional frozen copy);
 //! the picker never reads inside it.
 
-use fs_types::PersonRef;
+use fs_kernel_types::PersonRef;
 
 /// What kind of thing a source reports (the words are the picker's, by code and parameter; ADR 0057).
 #[non_exhaustive]

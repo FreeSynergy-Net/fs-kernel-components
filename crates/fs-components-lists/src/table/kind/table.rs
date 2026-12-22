@@ -4,7 +4,7 @@
 
 use fs_components_core::flat::FlatCtx;
 use fs_components_form::capability::Told;
-use fs_types::value_kind::PartName;
+use fs_kernel_types::value_kind::PartName;
 
 use super::{ColumnWidth, ColumnWidths};
 use crate::list::{List, MountedList};

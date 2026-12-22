@@ -1,10 +1,10 @@
 //! Names and the words of a notification: ids, and a text as a CODE with parameters (ADR 0057, ADR 0106 point 1).
 //!
 //! Pattern: Value objects (checked on creation, never changed). The program does not write a sentence; it names the key of its MF2
-//! text and the parameters ([`Message`]), the frontend words it. A [`Message`] is the dynamic form of `fs_types::coded::Code`
+//! text and the parameters ([`Message`]), the frontend words it. A [`Message`] is the dynamic form of `fs_kernel_types::coded::Code`
 //! (whose prefix is a static string and so cannot come from a command or a workflow block).
 
-use fs_types::coded::{Code, Coded, Param};
+use fs_kernel_types::coded::{Code, Coded, Param};
 
 use crate::codes::{NotificationCode, keys};
 

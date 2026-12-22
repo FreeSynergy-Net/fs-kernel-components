@@ -9,8 +9,8 @@ use fs_components_form::capability::{Candidates, PageSource, SpanWatch};
 use fs_components_form::component::ItemKey;
 use fs_components_form::form_write::{FormWrite, Gesture, WriteArg, WriteDone, WriteRefused};
 use fs_components_form::page_scope::{PageScope, ScopeListener, Subscription};
-use fs_types::value_kind::Written;
-use fs_types::{Page, PageCursor, TimeSpan};
+use fs_kernel_types::value_kind::Written;
+use fs_kernel_types::{Page, PageCursor, TimeSpan};
 
 use super::data::item;
 

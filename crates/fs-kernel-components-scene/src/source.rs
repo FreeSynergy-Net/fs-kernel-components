@@ -1,9 +1,9 @@
 //! Pattern: Strategy – how the block gets its picture from the modules: a tree from a root, or a flat set from a scope.
 
-use fs_interfaces::module::{PageQuery, Value};
-use fs_interfaces::object::{Dispatch, KindName, Node, ObjectRef, Reply, TreeAsk};
+use fs_kernel_interfaces::module::{PageQuery, Value};
+use fs_kernel_interfaces::object::{Dispatch, KindName, Node, ObjectRef, Reply, TreeAsk};
 use fs_kernel_scene_stage::vocabulary::{FORM, field, kind};
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 use crate::Subject;
 use crate::asked::asked;

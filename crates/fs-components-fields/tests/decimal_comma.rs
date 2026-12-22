@@ -13,7 +13,7 @@ use fs_components_fields::{
 use fs_components_mf2::{Mf2Texts, Source};
 use fs_components_styles::StyleId;
 use fs_components_words::{Args, Locale, TextId, Words};
-use fs_types::{Decimal, Measure, UnitRef};
+use fs_kernel_types::{Decimal, Measure, UnitRef};
 
 /// A `Say` of a language: the keys come back as text, the number format is the language's.
 struct Lang(NumberFormat);

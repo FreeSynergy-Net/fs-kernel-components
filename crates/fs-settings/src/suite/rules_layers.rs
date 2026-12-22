@@ -27,8 +27,8 @@ rule!(
     CatalogValid,
     "settings.catalog-valid",
     |f| {
-        let refused = |e: fs_types::coded::Coded<crate::SettingCode>| {
-            use fs_types::coded::ErrorCode;
+        let refused = |e: fs_kernel_types::coded::Coded<crate::SettingCode>| {
+            use fs_kernel_types::coded::ErrorCode;
             Coded::new(SuiteCode::CatalogRefused).with_text(keys::CODE, e.code().as_str())
         };
         Catalog::of(f.declarations().map_err(refused)?)

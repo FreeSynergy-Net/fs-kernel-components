@@ -82,7 +82,7 @@ fn k38_lock_beats_named() {
         Lock {
             reason: "r".to_owned(),
             locked_by: "a".to_owned(),
-            locked_at: fs_types::Utc::from_millis(1),
+            locked_at: fs_kernel_types::Utc::from_millis(1),
         },
     );
     let (np, npr) = (snap("craft"), snap("craft"));

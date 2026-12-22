@@ -1,6 +1,6 @@
 //! Pattern: Bridge (abstraction side) – the place in a Blinc interface where the engine's picture appears.
 
-use fs_interfaces::object::Registry;
+use fs_kernel_interfaces::object::Registry;
 use fs_kernel_scene_frame::{
     BufferIndex, FrameError, FrameReady, FrameSink, FrameTransport, SwapSet, TransportOffer,
 };

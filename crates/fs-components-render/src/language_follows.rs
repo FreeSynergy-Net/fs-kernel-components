@@ -6,9 +6,9 @@
 //! own lookup). A value that is no language keeps the chain the window has. Region formats (dates, numbers, first weekday) are
 //! another axis (`fs.look.format`): nothing of them is derived from the language here.
 
+use fs_kernel_types::variants::LanguageChain;
+use fs_kernel_types::{BasicValue, Language};
 use fs_settings::{Change, LANGUAGE, OnChange, Value};
-use fs_types::variants::LanguageChain;
-use fs_types::{BasicValue, Language};
 
 use crate::SessionSurroundings;
 use crate::style_follows::full_key;

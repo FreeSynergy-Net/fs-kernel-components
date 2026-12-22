@@ -2,7 +2,7 @@
 //! provider of it that meets the need serves).
 //!
 //! One rule for every version (VERSION-EINE-QUELLE, V-3): a version is a `semver::Version` (`0.2.0`, three parts), a need is
-//! an `fs_types::interface::InterfaceReq` in Cargo grammar with a comma between comparisons, written `name@<req>`:
+//! an `fs_kernel_types::interface::InterfaceReq` in Cargo grammar with a comma between comparisons, written `name@<req>`:
 //! `tasks@>=0.2.0, <0.3.0` (the generator's form for `0.0.x` and `0.x`) or `tasks@^1.2.0`. The reader takes only FULL needs
 //! (every comparator names minor and patch; no `*`, no `0.2`, no pre-release); the compatibility rule is the one of Cargo
 //! (caret), so `^0.2.0` holds 0.2.x and not 0.3.0.
@@ -12,8 +12,8 @@
 use std::fmt;
 
 use super::codes::{AcceptsCode, keys};
-use fs_types::coded::Coded;
-use fs_types::interface::InterfaceReq;
+use fs_kernel_types::coded::Coded;
+use fs_kernel_types::interface::InterfaceReq;
 use semver::Version;
 
 /// A capability with the need of its contract version.

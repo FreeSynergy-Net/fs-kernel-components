@@ -2,7 +2,7 @@
 //!
 //! Pattern: Parameter Object ([`WriteAsk`]) + Value Object ([`WriteScope`], [`NewValue`]).
 
-use fs_types::value_kind::Written;
+use fs_kernel_types::value_kind::Written;
 
 use crate::layer::Layer;
 use crate::names::{ProgramName, SettingKey};

@@ -10,7 +10,7 @@ use fs_components_core::components::{
 };
 use fs_components_core::form_read::FormInput;
 use fs_components_core::form_view::{BlincFormView, BlincMounted, DrawCtx, FormView, Mounted};
-use fs_types::CheckedName;
+use fs_kernel_types::CheckedName;
 
 struct Nothing;
 

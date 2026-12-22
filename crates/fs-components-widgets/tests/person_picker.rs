@@ -10,7 +10,7 @@ use fs_components_widgets::person_picker::{
     Picking, Refusal, Script, Selection, TEXTS,
 };
 use fs_components_words::{Locale, Localized};
-use fs_types::{BasicValue, PersonArt, PersonRef, Reference};
+use fs_kernel_types::{BasicValue, PersonArt, PersonRef, Reference};
 
 fn r(id: &str) -> PersonRef {
     PersonRef {

@@ -5,7 +5,7 @@
 
 use std::sync::{Arc, PoisonError};
 
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 
 use super::faulty::{Faulty, StoreFault};
 use super::fixture::SettingsFixture;
@@ -228,7 +228,7 @@ impl SettingsFixture for Bench {
         Admin {
             store: Arc::new(self.store.clone()),
             rights: Arc::new(Rights(rights)),
-            by: fs_types::BasicValue::parse("https://example.org/people/admin-test")
+            by: fs_kernel_types::BasicValue::parse("https://example.org/people/admin-test")
                 .expect("a constant IRI"),
             catalog,
             clock: crate::system_clock,

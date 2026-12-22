@@ -6,9 +6,9 @@
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 
-use fs_types::TypeProblem;
-use fs_types::contract_name::CheckedName;
-use fs_types::value_kind::{Canonical, PartName, ValueKind, Written};
+use fs_kernel_types::TypeProblem;
+use fs_kernel_types::contract_name::CheckedName;
+use fs_kernel_types::value_kind::{Canonical, PartName, ValueKind, Written};
 
 use super::{Done, Told, done, lock};
 use crate::component::{ItemKey, ViewState};

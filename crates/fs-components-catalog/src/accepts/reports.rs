@@ -6,7 +6,7 @@
 use toml::{Table, Value};
 
 use super::codes::{AcceptsCode, keys};
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 
 /// One thing a component reports to the page.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

@@ -2,7 +2,9 @@
 
 use fs_components_styles::{StyleId, add_style_texts};
 use fs_components_words::{Common, CommonTexts, Readable};
-use fs_types::{BasicValue, CommonSets, Language, LanguageChain, ObjectName, Surroundings, Used};
+use fs_kernel_types::{
+    BasicValue, CommonSets, Language, LanguageChain, ObjectName, Surroundings, Used,
+};
 
 #[test]
 fn every_style_has_its_name_in_both_languages() {

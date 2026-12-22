@@ -3,7 +3,7 @@
 //! Pattern: none, an enum with total `match`es (as `fs-settings` `codes.rs`). A code is never renamed or reused once released; a
 //! new one is appended to the enum AND to `ALL` (test: each variant exactly once, and each has its text in both languages).
 
-use fs_types::coded::ErrorCode;
+use fs_kernel_types::coded::ErrorCode;
 
 /// What the notification crate found wrong, without a sentence.
 #[non_exhaustive]

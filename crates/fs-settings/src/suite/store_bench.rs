@@ -5,7 +5,7 @@
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
 
-use fs_types::ObjectId;
+use fs_kernel_types::ObjectId;
 
 use super::store_fixture::StoreFixture;
 use crate::admin::{InstanceLogEntry, InstanceStore, LockChange, Stampd};
@@ -17,7 +17,7 @@ use crate::names::SettingKey;
 use crate::profile::ProfileSet;
 use crate::store::{Health, IndexFn, Instance, SettingsStore, Snapshot, Stamp};
 use crate::value::Raw;
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 
 /// The wrong behaviours of a store (ids in `store_mutants.rs`).
 #[non_exhaustive]

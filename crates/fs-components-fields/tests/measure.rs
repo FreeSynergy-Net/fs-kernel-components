@@ -14,7 +14,7 @@ use fs_components_fields::{
     KeysAsText, Look, MeasureInput, Problem, Say, UnitList, UnitSource, measure_text, unit_label,
 };
 use fs_components_styles::StyleId;
-use fs_types::{Decimal, Measure, UnitRef};
+use fs_kernel_types::{Decimal, Measure, UnitRef};
 
 fn eur() -> UnitRef {
     UnitRef::currency("EUR").unwrap()

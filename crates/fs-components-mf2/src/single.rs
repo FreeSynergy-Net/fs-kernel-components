@@ -7,7 +7,7 @@ use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 
 use fs_components_words::{Pattern, PatternError, Patterns, TextId};
-use fs_types::{BasicValue, Language};
+use fs_kernel_types::{BasicValue, Language};
 
 use crate::Mf2Texts;
 use crate::backend::Compiled;

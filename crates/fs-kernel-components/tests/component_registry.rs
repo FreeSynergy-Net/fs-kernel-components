@@ -6,7 +6,7 @@ use fs_kernel_components::{
     Component, ComponentFault, ComponentRefused, ComponentRegistry, ComponentSource, WidgetName,
     check_component_registry,
 };
-use fs_types::CheckedName;
+use fs_kernel_types::CheckedName;
 
 #[derive(Debug, PartialEq)]
 struct Package(&'static str);

@@ -5,7 +5,7 @@
 
 use fs_components_styles::Glyph;
 use fs_components_words::TextId;
-use fs_types::values::{ContactValue, PhoneNumber};
+use fs_kernel_types::values::{ContactValue, PhoneNumber};
 
 use crate::field::{BasicField, Segment, is_blank};
 use crate::keyboard::KeyboardKind;

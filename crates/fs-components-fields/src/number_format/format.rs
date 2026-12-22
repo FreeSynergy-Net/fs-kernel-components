@@ -1,7 +1,7 @@
 //! The number format of one language: the edge between the text a person types and reads and the exact [`Decimal`].
 //!
 //! Pattern: Value object (+ Parse, don't validate) – the decimal separator and the grouping separator are data of the language
-//! profile ([`super::NumberFormatSource`]); the value behind the text is always the exact `fs_types::Decimal`, only the text
+//! profile ([`super::NumberFormatSource`]); the value behind the text is always the exact `fs_kernel_types::Decimal`, only the text
 //! changes.
 //!
 //! The rule for input (fail closed, never guessed):
@@ -14,7 +14,7 @@
 //!
 //! Output is never grouped, so what is shown can be typed back unchanged.
 
-use fs_types::{Decimal, TypeProblem};
+use fs_kernel_types::{Decimal, TypeProblem};
 
 use crate::Problem;
 

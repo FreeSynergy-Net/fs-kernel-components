@@ -8,7 +8,7 @@ use fs_components_form::projection::{Plane, Projection};
 use fs_components_form::view2d::{
     Bounds, Extent, Limits, Pixel, Point, Steps, View2d, ViewProblem,
 };
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 fn view() -> View2d {
     View2d::new(Extent::new(800.0, 600.0).unwrap(), Limits::standard())

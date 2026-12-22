@@ -2,7 +2,7 @@
 
 use std::collections::HashMap;
 
-use fs_interfaces::object::Node;
+use fs_kernel_interfaces::object::Node;
 use fs_kernel_scene_stage::vocabulary::field;
 
 #[derive(Clone, Debug, Default, PartialEq, Eq)]

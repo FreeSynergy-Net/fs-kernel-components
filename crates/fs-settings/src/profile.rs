@@ -7,14 +7,14 @@
 //! crate: settings use `ProfileSet<()>` as their index (names, active); further users: rule presets "wie Outlook"/"wie
 //! Apple" (ADR 0097 decision 4), frontend choice, themes, starter.
 //!
-//! STAND-IN for the data kit `fs_types::profile` (plan G2c item 6, N33; file `crates/fs-types/src/profile.rs` plus one
+//! STAND-IN for the data kit `fs_kernel_types::profile` (plan G2c item 6, N33; file `crates/fs-types/src/profile.rs` plus one
 //! re-export line in `lib.rs`; additive, no new dependency, only `coded`). When the fs-types tag carries it, this file is
-//! deleted and the crate re-exports `fs_types::profile` unchanged (as `fault.rs` → `fs_types::coded`).
+//! deleted and the crate re-exports `fs_kernel_types::profile` unchanged (as `fault.rs` → `fs_kernel_types::coded`).
 //!
 //! Pattern: Value objects (`ProfileName`, `ProfileRef`) + a small aggregate (`ProfileSet`) that keeps its rules: names
 //! unique ignoring case, the base never deleted or renamed, the active profile always exists.
 
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 
 use crate::profile_name::{ProfileCode, ProfileName, ProfileRef, fault};
 

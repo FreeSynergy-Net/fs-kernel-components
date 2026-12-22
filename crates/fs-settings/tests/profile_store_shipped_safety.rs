@@ -6,8 +6,8 @@
 
 use std::sync::atomic::Ordering;
 
-use fs_interfaces::module::Value;
-use fs_interfaces::object::{Node, Permits, ProfileRef};
+use fs_kernel_interfaces::module::Value;
+use fs_kernel_interfaces::object::{Node, Permits, ProfileRef};
 use fs_settings::{PROFILE_KIND, ProfileRecords, ReportCause};
 
 #[path = "support/profiles.rs"]

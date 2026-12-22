@@ -6,8 +6,8 @@
 use toml::{Table, Value};
 
 use super::codes::{AcceptsCode, keys};
-use fs_types::coded::Coded;
-use fs_types::{CheckedName, KindKey};
+use fs_kernel_types::coded::Coded;
+use fs_kernel_types::{CheckedName, KindKey};
 
 /// `views`: absent = the block has no views; else a list of words, each once. A wrong key is `layout-invalid` with field `views`.
 pub(super) fn read_views(

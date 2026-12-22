@@ -7,7 +7,7 @@
 
 use std::collections::HashMap;
 
-use fs_types::{Language, LanguageChain};
+use fs_kernel_types::{Language, LanguageChain};
 
 use crate::{LanguageSetting, Locale};
 

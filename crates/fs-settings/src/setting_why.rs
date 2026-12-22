@@ -4,7 +4,7 @@
 
 use fs_kernel_decision::{ProblemKind, ReasonCode, Status, Why};
 use fs_kernel_registry::Keyed;
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 
 use crate::codes::{SettingCode, keys};
 use crate::names::SettingKey;

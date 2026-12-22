@@ -4,11 +4,11 @@
 //!
 //! Pattern: Strategy (`Policy::choose` is a pure function of the notification and the [`Situation`]) + Declares (the declarations).
 
+use fs_kernel_types::coded::Coded;
 use fs_settings::{
     Catalog, Declaration, Declares, Effective, GroupId, Kind, Owner, OwnerKind, SettingCode,
     SettingKey, Settings, Value,
 };
-use fs_types::coded::Coded;
 
 use crate::notification::{Expire, Notification, Urgency};
 use crate::outlet::{Form, Situation, Window};

@@ -25,9 +25,9 @@ use fs_components_styles::StyleId;
 use fs_components_when::{Day, MonthEvents, MonthSetup, SmallMonth, WhenComponent, WhenSetup};
 use fs_components_words::Locale;
 use fs_kernel_decision::Ruling;
-use fs_types::BasicType;
-use fs_types::contract_name::CheckedName;
-use fs_types::value_kind::{BasicKind, ValueKind, ValueKindName, Written};
+use fs_kernel_types::BasicType;
+use fs_kernel_types::contract_name::CheckedName;
+use fs_kernel_types::value_kind::{BasicKind, ValueKind, ValueKindName, Written};
 
 /// A month that draws nothing (the popover is not opened here).
 #[derive(Clone)]

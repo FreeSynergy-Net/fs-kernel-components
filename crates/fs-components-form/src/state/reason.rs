@@ -6,7 +6,7 @@
 use fs_components_commands::TextKey;
 use fs_kernel_decision::{ProblemKind, ReasonCode, Status, Why};
 use fs_kernel_registry::Keyed;
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 use crate::form_write::{GESTURE_UNBOUND, UNSUPPORTED, WriteRefused};
 

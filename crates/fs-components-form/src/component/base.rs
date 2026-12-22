@@ -3,7 +3,7 @@
 //! Pattern: Template Method – identity and lifecycle are the same for both families, only mounting and output differ.
 //! Deviation: Rust has no base class, so the steps are traits the families extend.
 
-use fs_types::value_kind::ValueKindName;
+use fs_kernel_types::value_kind::ValueKindName;
 
 use super::{CommandSlot, ComponentName, ComponentRole, ShownValue, ViewState};
 use crate::capability::{Capabilities, Told};

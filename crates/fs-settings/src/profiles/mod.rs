@@ -1,7 +1,7 @@
 //! The ONE store of the kind `Profile` and its subjects `settings` and `run`.
 //!
 //! Pattern: Facade ([`ProfileStore`]) over a Repository ([`ProfileRecords`]) and a Registry of Strategy objects
-//! (`fs_interfaces::object::ProfileSubject`). A new use of profiles is a new subject object, never an arm here.
+//! (`fs_kernel_interfaces::object::ProfileSubject`). A new use of profiles is a new subject object, never an arm here.
 
 // `Refusal` is the one refusal type of the contract
 #![allow(clippy::result_large_err)]

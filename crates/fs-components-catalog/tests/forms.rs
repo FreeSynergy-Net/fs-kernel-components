@@ -1,6 +1,6 @@
 //! The key `forms` of a block: `name@<req>` (V-3), read from the real contract files; sixteen blocks name a form.
 use fs_components_catalog::{AcceptsCode, BlockCatalog, FormRef, read_blocks};
-use fs_types::interface::InterfaceVersion;
+use fs_kernel_types::interface::InterfaceVersion;
 
 const CONTRACT: &str = include_str!("../../../contract/contract.toml");
 const GENERAL: &str = include_str!("../../../contract/blocks/general.toml");

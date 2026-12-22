@@ -13,8 +13,8 @@ use fs_components_core::flat::{FlatComponent, FlatCtx, MountedFlatValue, Primiti
 use fs_components_form::component::{
     CommandSlot, Component, ComponentName, ComponentRole, Family, Serves, ShownValue,
 };
-use fs_types::TypeProblem;
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::TypeProblem;
+use fs_kernel_types::contract_name::CheckedName;
 
 use crate::input::WhenSetup;
 use crate::kinds;
@@ -99,8 +99,8 @@ mod tests {
     use fs_components_form::form_write::NoWrite;
     use fs_components_form::state::{Allowed, Aspect, States};
     use fs_kernel_decision::Ruling;
-    use fs_types::BasicType;
-    use fs_types::value_kind::BasicKind;
+    use fs_kernel_types::BasicType;
+    use fs_kernel_types::value_kind::BasicKind;
 
     use super::kind::LeafKind;
     use super::typing::Typing;

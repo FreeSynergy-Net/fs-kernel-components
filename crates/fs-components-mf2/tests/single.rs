@@ -2,7 +2,9 @@
 
 use fs_components_mf2::Mf2Patterns;
 use fs_components_words::{Args, Common, Readable, Sentence, read_texts};
-use fs_types::{BasicValue, CommonSets, Language, LanguageChain, Lookup, ObjectName, Surroundings};
+use fs_kernel_types::{
+    BasicValue, CommonSets, Language, LanguageChain, Lookup, ObjectName, Surroundings,
+};
 
 const FILE: &str = r#"{"items":[{"type":"fs:Text","id":"files.deleted","summary":"after deleting","contentMap":{
   "en":".input {$n :number} .match $n one {{{$n} file}} * {{{$n} files}}",

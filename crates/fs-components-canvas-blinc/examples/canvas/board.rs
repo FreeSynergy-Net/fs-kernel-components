@@ -15,8 +15,8 @@ use fs_components_form::component::ItemKey;
 use fs_components_form::state::Reason;
 use fs_components_form::view2d::{Point, Span};
 use fs_kernel_decision::Ruling;
-use fs_types::contract_name::CheckedName;
-use fs_types::{BasicValue, Reference};
+use fs_kernel_types::contract_name::CheckedName;
+use fs_kernel_types::{BasicValue, Reference};
 
 /// The sample data (made up).
 pub const SAMPLE: &str = include_str!("canvas.toml");

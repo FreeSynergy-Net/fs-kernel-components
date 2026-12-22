@@ -16,8 +16,8 @@ use fs_components_form::component::{ComponentName, ItemKey};
 use fs_components_form::form_read::FormRow;
 use fs_components_form::view2d::Offset;
 use fs_kernel_decision::Ruling;
-use fs_types::BasicValue;
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::BasicValue;
+use fs_kernel_types::contract_name::CheckedName;
 use support::{no, view, yes};
 
 fn move_of(key: &ItemKey) -> CanvasCommand {
@@ -141,7 +141,7 @@ fn an_item_the_form_does_not_show_sends_nothing() {
         view(),
     );
     let command = move_of(&ItemKey::Record(
-        fs_types::Reference::parse("https://example.org/ghost").unwrap(),
+        fs_kernel_types::Reference::parse("https://example.org/ghost").unwrap(),
     ));
     assert!(matches!(
         fs_components_canvas::Binding::send(&binding, &command),

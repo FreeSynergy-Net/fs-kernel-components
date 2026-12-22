@@ -8,7 +8,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 
 use fs_kernel_interfaces::module::Refusal;
 use fs_kernel_interfaces::object::{Locked, Offer, Offers, OffersScope, OffersSource};
-use fs_types::contract_name::CommandWord;
+use fs_kernel_types::contract_name::CommandWord;
 
 use crate::button::{ActionButton, ButtonState};
 use crate::starter::{ActionStarter, Outcome, Start};

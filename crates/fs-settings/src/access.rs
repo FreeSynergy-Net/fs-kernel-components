@@ -21,9 +21,9 @@
 //!
 //! Pattern: Proxy (`Surface` has the methods of [`Settings`] and [`Admin::log`] and filters for the actor).
 
-use fs_interfaces::module::Context;
-use fs_interfaces::object::refuse_profile_write;
-use fs_types::coded::{Coded, Param};
+use fs_kernel_interfaces::module::Context;
+use fs_kernel_interfaces::object::refuse_profile_write;
+use fs_kernel_types::coded::{Coded, Param};
 
 use crate::admin::Admin;
 use crate::codes::{SettingCode, keys};
@@ -31,7 +31,7 @@ use crate::declare::Declaration;
 use crate::names::SettingKey;
 use crate::resolve::Effective;
 use crate::settings::Settings;
-use fs_types::ObjectId;
+use fs_kernel_types::ObjectId;
 
 mod history;
 #[cfg(test)]

@@ -6,7 +6,7 @@
 use std::sync::{Arc, Mutex, PoisonError};
 
 use fs_components_primitives::SearchField;
-use fs_types::PersonRef;
+use fs_kernel_types::PersonRef;
 
 use super::bindings::{Bindings, Command};
 use super::labels::Labels;

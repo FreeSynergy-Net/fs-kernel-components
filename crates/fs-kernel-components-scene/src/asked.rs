@@ -1,6 +1,6 @@
 //! Pattern: Value Object – what the block asks a module for.
 
-use fs_interfaces::object::Disclosure;
+use fs_kernel_interfaces::object::Disclosure;
 use fs_kernel_scene_stage::vocabulary::field;
 
 /// What the block asks a module for: the scene fields and the name.

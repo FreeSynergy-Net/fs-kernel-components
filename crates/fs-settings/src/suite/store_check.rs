@@ -4,7 +4,7 @@
 
 use fs_conformance::Coded as Fault;
 
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 
 use super::check::Checked;
 use super::codes::{SuiteCode, keys};
@@ -110,7 +110,7 @@ pub(crate) fn got<T>(
     key: &SettingKey,
     step: u64,
 ) -> Result<T, Fault<SuiteCode>> {
-    use fs_types::coded::ErrorCode;
+    use fs_kernel_types::coded::ErrorCode;
     r.map_err(|e| {
         super::check::fail(SuiteCode::Refused, key, step).with_text(keys::CODE, e.code().as_str())
     })

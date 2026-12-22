@@ -9,7 +9,7 @@ use toml::Table;
 
 use super::catalog::BlockSpec;
 use super::codes::{AcceptsCode, keys};
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 
 /// What part of a window a block is.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]

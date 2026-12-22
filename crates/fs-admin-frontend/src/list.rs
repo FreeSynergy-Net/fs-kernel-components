@@ -4,7 +4,7 @@
 //! predicate; a combinable Specification is not needed yet). The view function over it is pure: the
 //! rows are computed from it; the cell component draws them. No Blinc here.
 
-use fs_types::{BasicType, FieldDescription, TypeDescription};
+use fs_kernel_types::{BasicType, FieldDescription, TypeDescription};
 
 use crate::backend::Record;
 

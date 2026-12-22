@@ -2,7 +2,7 @@
 //!
 //! Pattern: Value Object. Nothing that is left out is left out silently. Codes, not sentences (ADR 0057).
 
-use fs_interfaces::object::Node;
+use fs_kernel_interfaces::object::Node;
 
 /// Why a profile is not offered.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

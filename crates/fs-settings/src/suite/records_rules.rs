@@ -2,7 +2,7 @@
 //!
 //! Pattern: Command (one object per rule, made by the macro `records_rule!`).
 
-use fs_interfaces::module::{HiddenField, HiddenReason};
+use fs_kernel_interfaces::module::{HiddenField, HiddenReason};
 
 use super::codes::SuiteCode;
 use super::records_check::{flat, is, records_rule, refused_with, tree, went};

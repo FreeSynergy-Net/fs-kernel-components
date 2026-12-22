@@ -13,9 +13,9 @@
 //! Pattern: Strategy (`LockRights`, supplied by fs-access later) + Value objects. The admin's handle is in `admin.rs`.
 
 use fs_kernel_decision::Ruling;
-use fs_types::Utc;
+use fs_kernel_types::Utc;
 
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 
 use crate::codes::SettingCode;
 use crate::names::SettingKey;

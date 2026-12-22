@@ -22,7 +22,7 @@ use fs_components_form::form_write::WriteValue;
 use fs_components_form::overlays::AskRequest;
 use fs_components_styles::StyleId;
 use fs_components_widgets::person_picker::{FakeSource, PersonOffer};
-use fs_types::{BasicValue, PersonArt, PersonRef, Reference};
+use fs_kernel_types::{BasicValue, PersonArt, PersonRef, Reference};
 
 fn person(iri: &str) -> PersonRef {
     PersonRef {

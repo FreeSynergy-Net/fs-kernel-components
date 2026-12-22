@@ -2,7 +2,7 @@
 //!
 //! Pattern: Adapter – a subset of JSON Schema 2020-12 onto the value kinds of [`DeclaredKind`]; any other shape is refused.
 
-use fs_types::{BasicValue, Language};
+use fs_kernel_types::{BasicValue, Language};
 use serde::Deserialize;
 use toml::Value as Toml;
 

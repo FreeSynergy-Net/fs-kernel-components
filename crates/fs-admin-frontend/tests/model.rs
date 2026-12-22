@@ -13,7 +13,7 @@ use common::{clock, contact, record, values};
 use fs_admin_frontend::{
     Direction, FormModel, ListModel, MessageKind, Messages, Placement, plan_commands,
 };
-use fs_types::{CommandKind, RecordProblem, TypeProblem};
+use fs_kernel_types::{CommandKind, RecordProblem, TypeProblem};
 
 fn people() -> Vec<fs_admin_frontend::Record> {
     vec![
@@ -55,9 +55,9 @@ fn columns_leave_out_what_does_not_fit_a_cell() {
 fn many_fields_keep_the_required_ones_in_description_order() {
     let mut d = contact();
     for i in 0..8 {
-        d = d.field(fs_types::FieldDescription::new(
+        d = d.field(fs_kernel_types::FieldDescription::new(
             &format!("extra{i}"),
-            fs_types::BasicType::Text,
+            fs_kernel_types::BasicType::Text,
         ));
     }
     let list = ListModel::new(&d, vec![]);
@@ -189,7 +189,7 @@ fn form_knows_when_it_is_dirty_and_clears_a_refusal_on_edit() {
     assert!(!form.is_dirty());
     form.set("name", 0, "Ada L");
     assert!(form.is_dirty());
-    form.refuse(vec![fs_types::RecordIssue::new(
+    form.refuse(vec![fs_kernel_types::RecordIssue::new(
         "name",
         0,
         RecordProblem::Value(TypeProblem::Empty),

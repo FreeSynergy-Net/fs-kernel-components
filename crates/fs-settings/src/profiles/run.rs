@@ -6,11 +6,11 @@
 
 use std::sync::Arc;
 
-use fs_interfaces::module::{Refusal, Value};
-use fs_interfaces::object::{
+use fs_kernel_interfaces::module::{Refusal, Value};
+use fs_kernel_interfaces::object::{
     Budget, CommandKey, ConditionSpec, Keyed, Node, Permit, ProfileSubject, Reply,
 };
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 use super::name::bad;
 use super::shipped::ShippedProfiles;

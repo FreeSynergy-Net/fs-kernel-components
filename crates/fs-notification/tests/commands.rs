@@ -138,7 +138,7 @@ fn a_bad_call_is_a_code() {
 
 #[test]
 fn params_are_typed_by_their_name() {
-    use fs_types::coded::Param;
+    use fs_kernel_types::coded::Param;
     let n = facade(&all_forms());
     n.run(
         TELL,

@@ -9,7 +9,9 @@
 //! travels in the program's call, so `change` and `delete` have no input for it. `change` is an `Edit` of the fields of
 //! the type; its form is the type's own fields. `delete` asks once more. `find` is the search (and the list).
 
-use fs_types::{BasicType, CommandDescription, CommandKind, FieldDescription, TypeDescription};
+use fs_kernel_types::{
+    BasicType, CommandDescription, CommandKind, FieldDescription, TypeDescription,
+};
 
 /// Where the button is.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

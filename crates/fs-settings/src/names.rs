@@ -6,8 +6,8 @@
 use std::cmp::Ordering;
 
 use fs_kernel_registry::Keyed;
-use fs_types::coded::Coded;
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::coded::Coded;
+use fs_kernel_types::contract_name::CheckedName;
 
 use crate::codes::{SettingCode, keys};
 use crate::owner_kind_of::{OwnerKindOf, ShippedOwnerKind, owner_kinds};

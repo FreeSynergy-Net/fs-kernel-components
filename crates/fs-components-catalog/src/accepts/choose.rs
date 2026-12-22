@@ -10,13 +10,13 @@
 //!
 //! Pattern: Abstract Factory over the catalog (the host asks the catalog, then calls only the factory of the block named).
 
-use fs_types::FieldDescription;
+use fs_kernel_types::FieldDescription;
 
 use super::catalog::{BlockCatalog, BlockSpec};
 use super::codes::{AcceptsCode, keys};
 use super::slot::{BASICS, Role, basic_key};
-use fs_types::BasicType;
-use fs_types::coded::Coded;
+use fs_kernel_types::BasicType;
+use fs_kernel_types::coded::Coded;
 
 /// The block that draws a field whose basic type this reader does not know (plain text, input locked with the reason).
 pub const FALLBACK_BLOCK: &str = "field-text";

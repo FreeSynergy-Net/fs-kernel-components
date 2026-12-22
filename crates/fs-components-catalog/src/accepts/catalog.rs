@@ -20,8 +20,8 @@ use super::reports::Report;
 use super::role::BlockRole;
 use super::slot::Slot;
 use super::vocab::Vocabulary;
-use fs_types::KindKey;
-use fs_types::coded::Coded;
+use fs_kernel_types::KindKey;
+use fs_kernel_types::coded::Coded;
 use semver::Version;
 
 /// The block contract version that carries `accepts` and `renders` (0.2 has neither, 0.3 only `accepts`; 0.5 names the gesture slots by the triggers, 0.6 drops the variants `color-0` to `color-5` of `calendar-grid`, 0.7 adds the place option `view.day-start` and the block key `empty = "keep"` of `calendar-grid`): three parts, read as

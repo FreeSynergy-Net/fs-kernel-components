@@ -127,7 +127,7 @@ pub struct Command {
     pub params: Vec<Param>,
     /// What it gives back (M3).
     pub result: ResultType,
-    /// Only a person runs it, from a menu or a key (the word of `fs_interfaces` `CommandFacts`): never a block of a workflow
+    /// Only a person runs it, from a menu or a key (the word of `fs_kernel_interfaces` `CommandFacts`): never a block of a workflow
     /// ([`crate::export_blocks`] leaves it out).
     pub human_only: bool,
 }

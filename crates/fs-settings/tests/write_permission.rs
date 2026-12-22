@@ -4,12 +4,12 @@ mod support;
 
 use std::sync::Arc;
 
+use fs_kernel_types::value_kind::Written;
 use fs_settings::{
     Actor, Admin, Catalog, Declaration, GroupId, Kind, Layer, LockRights, MemoryStore, NewValue,
     NoSystem, Owner, OwnerKind, Place, ProgramName, ProgramRule, ProgramRules, Raw, Scope,
     SettingKey, Settings, SettingsStore, Surface, Target, Value, WriteAsk, WriteScope,
 };
-use fs_types::value_kind::Written;
 use support::write::{own_scope, token};
 use support::{choice, key, name, open, program};
 

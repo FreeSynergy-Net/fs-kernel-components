@@ -21,7 +21,7 @@ blinc_cn.workspace = true
 fs-components-core = { path = "../fs-components-core", version = "0.15.1", optional = true }
 # neutral value types of a form value (no toolkit, no channel name): what a card draws for an assignee
 fs-components-form = { path = "../fs-components-form", version = "0.15.1" }
-fs-types.workspace = true
+fs-kernel-types.workspace = true
 fs-components-styles = { path = "../fs-components-styles", version = "0.15.1" }
 fs-components-fields = { path = "../fs-components-fields", version = "0.15.1" }
 fs-components-widgets = { path = "../fs-components-widgets", version = "0.15.1" }

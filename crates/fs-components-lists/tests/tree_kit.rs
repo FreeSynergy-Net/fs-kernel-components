@@ -14,7 +14,7 @@ use fs_components_form::load_state::Load;
 use fs_components_form::state::StateName;
 use fs_components_lists::list::List;
 use fs_components_lists::tree::kind::{MountedTree, Tree, TreeComponent, TreeModel};
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 use common::*;
 

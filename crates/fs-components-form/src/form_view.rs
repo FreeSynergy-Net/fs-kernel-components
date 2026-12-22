@@ -20,7 +20,7 @@ use crate::page_scope::{NoScope, PageScope};
 use crate::tile_port::{NoTilePort, TilePort};
 use crate::view_choice::{ViewChoice, ViewName};
 use crate::viewer::Viewer;
-use fs_types::CheckedName;
+use fs_kernel_types::CheckedName;
 
 pub use crate::place_info::PlaceInfo;
 

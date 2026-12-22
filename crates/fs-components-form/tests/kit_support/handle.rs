@@ -15,9 +15,9 @@ use fs_components_form::form_write::{FormWrite, NoWrite};
 use fs_components_form::place_info::PlaceInfo;
 use fs_components_form::state::{HasState, States};
 use fs_components_form::view2d::{Extent, Limits, View2d};
-use fs_types::BasicType;
-use fs_types::contract_name::CheckedName;
-use fs_types::value_kind::{BasicKind, ValueKind, Written};
+use fs_kernel_types::BasicType;
+use fs_kernel_types::contract_name::CheckedName;
+use fs_kernel_types::value_kind::{BasicKind, ValueKind, Written};
 
 use super::ports::{Counted, Two};
 
@@ -64,19 +64,19 @@ pub fn plain() -> All {
 pub struct Leaf(pub &'static BasicKind);
 
 impl ValueKind for Leaf {
-    fn name(&self) -> &fs_types::value_kind::ValueKindName {
+    fn name(&self) -> &fs_kernel_types::value_kind::ValueKindName {
         self.0.name()
     }
-    fn standard(&self) -> &fs_types::value_kind::StandardName {
+    fn standard(&self) -> &fs_kernel_types::value_kind::StandardName {
         self.0.standard()
     }
-    fn parts(&self) -> &[fs_types::value_kind::Part] {
+    fn parts(&self) -> &[fs_kernel_types::value_kind::Part] {
         &[]
     }
     fn check(
         &self,
         written: &Written,
-    ) -> Result<fs_types::value_kind::Canonical, fs_types::TypeProblem> {
+    ) -> Result<fs_kernel_types::value_kind::Canonical, fs_kernel_types::TypeProblem> {
         self.0.check(written)
     }
 }

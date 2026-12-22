@@ -143,7 +143,7 @@ impl AdminSurface {
             .result()
             .map(|o| o.values.clone())
             .unwrap_or_default();
-        let mut t = fs_types::TypeDescription::new("Result", "result", "result", "result");
+        let mut t = fs_kernel_types::TypeDescription::new("Result", "result", "result", "result");
         t.fields = fields;
         let record = crate::Record {
             id: String::new(),

@@ -245,7 +245,7 @@ dependencies = [
  "objc2-foundation 0.3.2",
  "parking_lot",
  "percent-encoding",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
  "x11rb",
 ]
 
@@ -1589,7 +1589,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -1857,7 +1857,7 @@ dependencies = [
  "fs-components-render",
  "fs-components-styles",
  "fs-components-widgets",
- "fs-types",
+ "fs-kernel-types",
  "image",
  "wgpu",
 ]
@@ -1886,7 +1886,7 @@ dependencies = [
  "fs-components-widgets",
  "fs-components-words",
  "fs-components-workbenches",
- "fs-types",
+ "fs-kernel-types",
 ]
 
 [[package]]
@@ -1895,7 +1895,7 @@ version = "0.15.1"
 dependencies = [
  "fs-components-words",
  "fs-kernel-interfaces",
- "fs-types",
+ "fs-kernel-types",
  "pollster",
  "serde",
  "toml 0.8.23",
@@ -1928,8 +1928,8 @@ dependencies = [
  "fs-components-words",
  "fs-kernel-decision",
  "fs-kernel-registry",
+ "fs-kernel-types",
  "fs-settings",
- "fs-types",
  "image",
  "tempfile",
  "tracing",
@@ -1957,7 +1957,7 @@ dependencies = [
  "fs-components-widgets",
  "fs-components-words",
  "fs-kernel-registry",
- "fs-types",
+ "fs-kernel-types",
  "image",
  "wgpu",
 ]
@@ -1973,7 +1973,7 @@ dependencies = [
  "fs-components-styles",
  "fs-components-words",
  "fs-kernel-decision",
- "fs-types",
+ "fs-kernel-types",
  "toml 0.8.23",
 ]
 
@@ -1994,7 +1994,7 @@ dependencies = [
  "fs-components-styles",
  "fs-components-words",
  "fs-kernel-decision",
- "fs-types",
+ "fs-kernel-types",
  "toml 0.8.23",
 ]
 
@@ -2003,8 +2003,8 @@ name = "fs-components-catalog"
 version = "0.15.1"
 dependencies = [
  "fs-components-contract",
+ "fs-kernel-types",
  "fs-records",
- "fs-types",
  "semver",
  "toml 0.8.23",
 ]
@@ -2030,7 +2030,7 @@ dependencies = [
 name = "fs-components-commands"
 version = "0.15.1"
 dependencies = [
- "fs-types",
+ "fs-kernel-types",
  "toml 1.2.3+spec-1.1.0",
 ]
 
@@ -2060,7 +2060,7 @@ dependencies = [
  "fs-kernel-components",
  "fs-kernel-decision",
  "fs-kernel-registry",
- "fs-types",
+ "fs-kernel-types",
  "image",
  "proptest",
  "toml 0.8.23",
@@ -2095,7 +2095,7 @@ dependencies = [
  "fs-components-styles",
  "fs-components-widgets",
  "fs-components-words",
- "fs-types",
+ "fs-kernel-types",
  "image",
  "wgpu",
  "zeroize",
@@ -2130,8 +2130,8 @@ dependencies = [
  "fs-kernel-decision",
  "fs-kernel-interfaces",
  "fs-kernel-registry",
+ "fs-kernel-types",
  "fs-tiles",
- "fs-types",
  "toml 0.8.23",
 ]
 
@@ -2156,7 +2156,7 @@ dependencies = [
  "fs-components-styles",
  "fs-components-widgets",
  "fs-components-words",
- "fs-types",
+ "fs-kernel-types",
  "image",
  "wgpu",
 ]
@@ -2180,7 +2180,7 @@ dependencies = [
  "fs-components-words",
  "fs-kernel-decision",
  "fs-kernel-registry",
- "fs-types",
+ "fs-kernel-types",
  "proptest",
  "toml 0.8.23",
 ]
@@ -2207,7 +2207,6 @@ dependencies = [
  "fs-kernel-components",
  "fs-kernel-types",
  "fs-tiles",
- "fs-types",
  "geo-types",
  "image",
  "mvt",
@@ -2235,7 +2234,7 @@ name = "fs-components-mf2"
 version = "0.15.1"
 dependencies = [
  "fs-components-words",
- "fs-types",
+ "fs-kernel-types",
  "icu_calendar",
  "icu_datetime",
  "icu_locale",
@@ -2305,8 +2304,8 @@ dependencies = [
  "blinc_theme",
  "fontdb",
  "fs-components-styles",
+ "fs-kernel-types",
  "fs-settings",
- "fs-types",
  "image",
  "log",
  "toml 0.8.23",
@@ -2374,7 +2373,7 @@ dependencies = [
  "fs-components-mf2",
  "fs-components-words",
  "fs-kernel-catalogs",
- "fs-types",
+ "fs-kernel-types",
  "toml 0.8.23",
 ]
 
@@ -2421,7 +2420,7 @@ dependencies = [
  "fs-components-words",
  "fs-kernel-decision",
  "fs-kernel-registry",
- "fs-types",
+ "fs-kernel-types",
 ]
 
 [[package]]
@@ -2455,7 +2454,7 @@ dependencies = [
  "fs-components-words",
  "fs-kernel-interfaces",
  "fs-kernel-registry",
- "fs-types",
+ "fs-kernel-types",
  "image",
  "pollster",
  "serde_json",
@@ -2468,7 +2467,7 @@ dependencies = [
 name = "fs-components-words"
 version = "0.15.1"
 dependencies = [
- "fs-types",
+ "fs-kernel-types",
  "serde",
  "serde_json",
 ]
@@ -2557,7 +2556,7 @@ name = "fs-kernel-components"
 version = "0.15.1"
 dependencies = [
  "fs-kernel-registry",
- "fs-types",
+ "fs-kernel-types",
 ]
 
 [[package]]
@@ -2565,7 +2564,7 @@ name = "fs-kernel-components-looks"
 version = "0.15.1"
 dependencies = [
  "fs-kernel-registry",
- "fs-types",
+ "fs-kernel-types",
 ]
 
 [[package]]
@@ -2583,8 +2582,8 @@ dependencies = [
  "fs-kernel-interfaces",
  "fs-kernel-scene-frame",
  "fs-kernel-scene-stage",
+ "fs-kernel-types",
  "fs-scene-transport-shm",
- "fs-types",
  "image",
  "serde",
  "toml 0.8.23",
@@ -2592,9 +2591,9 @@ dependencies = [
 
 [[package]]
 name = "fs-kernel-decision"
-version = "0.8.1"
+version = "0.8.6"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "30112866d9e9151df73520a2ad382b100ce1326b7f09cfb4373618f6ff3df2e2"
+checksum = "060838641f09bf7fdc4574ff534070c49db5f87b48ab6cccc2782203fdb01069"
 dependencies = [
  "async-trait",
  "fs-conformance",
@@ -2613,9 +2612,9 @@ dependencies = [
 
 [[package]]
 name = "fs-kernel-formats"
-version = "0.8.1"
+version = "0.8.6"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "bf9a4430619197d9bf4b1dfb688109bdfdddec711ddede15ee82e7633a3a11ec"
+checksum = "26245a50a13a46de3884b9287814bbe7cbeb40134c10c52c02198446e72d1fef"
 dependencies = [
  "fs-kernel-registry",
  "fs-types",
@@ -2623,15 +2622,16 @@ dependencies = [
 
 [[package]]
 name = "fs-kernel-interfaces"
-version = "0.8.1"
+version = "0.8.6"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "604ce72dd42917ba73cf8a5dae86b00419a1a9311959a6a848b9a20d71824634"
+checksum = "332fed19f4a3a28276d4374b47397acaf9afee1b27ccbfe76fce76bea2bc5407"
 dependencies = [
  "async-trait",
  "capnp",
  "fs-kernel-decision",
  "fs-kernel-formats",
  "fs-kernel-registry",
+ "fs-kernel-storage",
  "fs-types",
  "semver",
  "serde_json",
@@ -2652,9 +2652,9 @@ dependencies = [
 
 [[package]]
 name = "fs-kernel-registry"
-version = "0.8.1"
+version = "0.8.6"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "8f40b596cc5e18f381545c763f31687d3da2cb0f54012cbe62ed28c141f0c53d"
+checksum = "a542889c64771c28e1392fdfda8ad2b14c6296b6c24cf1ab6afcf202279ef65e"
 
 [[package]]
 name = "fs-kernel-scene-frame"
@@ -2687,10 +2687,20 @@ dependencies = [
 ]
 
 [[package]]
-name = "fs-kernel-types"
-version = "0.2.1"
+name = "fs-kernel-storage"
+version = "0.8.6"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "a2a28f15b192101d996a066f0cff1ee14030be365207199745e065d0ddc110c6"
+checksum = "da49f05897856cdf8b553296b7771f9df45651d8f53eb4d7af38574ce73d95c3"
+dependencies = [
+ "async-trait",
+ "fs-types",
+]
+
+[[package]]
+name = "fs-kernel-types"
+version = "0.2.5"
+source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
+checksum = "b3858462e6bcb3a9356b712b492847b314022dc10754a71ee6d4710eff0d1719"
 dependencies = [
  "capnp",
  "caseless",
@@ -2743,8 +2753,8 @@ dependencies = [
  "fs-components-commands",
  "fs-components-mf2",
  "fs-components-words",
+ "fs-kernel-types",
  "fs-settings",
- "fs-types",
 ]
 
 [[package]]
@@ -2778,7 +2788,7 @@ dependencies = [
  "fs-kernel-decision",
  "fs-kernel-interfaces",
  "fs-kernel-registry",
- "fs-types",
+ "fs-kernel-types",
  "jsonschema",
  "serde",
  "serde_json",
@@ -5892,7 +5902,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys 0.12.1",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -6484,7 +6494,7 @@ dependencies = [
  "getrandom 0.4.3",
  "once_cell",
  "rustix 1.1.6",
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]
@@ -7419,7 +7429,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.52.0",
 ]
 
 [[package]]

@@ -128,7 +128,7 @@ pub fn form_body(env: &Arc<FormEnv>, slots: &Arc<Mutex<FormSlots>>) -> Div {
 fn slot_row(
     env: &Arc<FormEnv>,
     slots: &Arc<Mutex<FormSlots>>,
-    field: &fs_types::FieldDescription,
+    field: &fs_kernel_types::FieldDescription,
     i: usize,
     value: &str,
     count: usize,
@@ -203,7 +203,7 @@ fn ensure(env: &Arc<FormEnv>, slots: &Arc<Mutex<FormSlots>>, key: &str) {
             .unwrap_or_default();
         for (i, value) in values.iter().enumerate() {
             let (e, name) = (Arc::clone(env), field.name.clone());
-            let choice = field.basic == fs_types::BasicType::Choice;
+            let choice = field.basic == fs_kernel_types::BasicType::Choice;
             let on: super::inputs::OnText = Arc::new(move |text| {
                 lock(&e.session).form_mut().map(|f| f.set(&name, i, text));
                 if choice {

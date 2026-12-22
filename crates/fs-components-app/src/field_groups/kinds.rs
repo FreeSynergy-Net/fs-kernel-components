@@ -5,7 +5,7 @@
 
 use fs_components_catalog::basic_from_key;
 use fs_components_form::ask::AskKind;
-use fs_types::BasicType;
+use fs_kernel_types::BasicType;
 
 /// The word of the basic type `secret` (`BasicType::Secret` of `types.capnp`, lower case like `text`, `email`).
 const SECRET_WORD: &str = "secret";

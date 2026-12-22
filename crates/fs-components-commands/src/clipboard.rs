@@ -9,7 +9,7 @@
 //! Pattern: Command (invoker [`EditCommand::run`]) over two ports: Strategy ([`ClipSurface`], the receiver; [`ClipSurface::cut`] is
 //! its Template method) and Adapter ([`Clipboard`], with the Null Object [`NoClipboard`]).
 
-use fs_types::MediaType;
+use fs_kernel_types::MediaType;
 
 use crate::command::{Command, CommandId};
 use crate::commands::Commands;

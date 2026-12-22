@@ -18,8 +18,8 @@ use fs_components_form::component::{
     ChooseComponent, ComponentChoice, ComponentName, ComponentRole,
 };
 use fs_components_form::state::Reason;
-use fs_types::contract_name::CheckedName;
-use fs_types::value_kind::ValueKindName;
+use fs_kernel_types::contract_name::CheckedName;
+use fs_kernel_types::value_kind::ValueKindName;
 
 use super::kept::KeptPainter;
 use super::mounted::MountedView;

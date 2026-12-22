@@ -9,7 +9,7 @@ rust-version.workspace = true
 publish = ["freesynergy"]
 
 [dependencies]
-fs-types.workspace = true
+fs-kernel-types.workspace = true
 fs-settings = { path = "../fs-settings", version = "0.15.1", registry = "freesynergy" }
 # the names of the commands `notification.*` (one source: their description is there too)
 fs-components-commands = { path = "../fs-components-commands", version = "0.15.1", registry = "freesynergy" }

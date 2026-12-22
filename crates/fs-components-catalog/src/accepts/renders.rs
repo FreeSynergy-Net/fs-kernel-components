@@ -4,12 +4,12 @@
 //! Pattern: Value object + Specification (`clash`: two entries that would both claim the same field in the same role).
 //! The words are the words of the files (closed schema; an unknown key, word or role is a problem, never ignored).
 
-use fs_types::BasicType;
+use fs_kernel_types::BasicType;
 use toml::{Table, Value};
 
 use super::codes::{AcceptsCode, keys};
 use super::slot::{Role, basic_from_key};
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 
 /// The keys `renders` may have.
 const RENDERS_KEYS: [&str; 3] = ["basic", "target", "roles"];

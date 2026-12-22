@@ -12,7 +12,7 @@
 use std::collections::hash_map::RandomState;
 use std::hash::{BuildHasher, Hasher};
 
-use fs_types::{ObjectId, Utc};
+use fs_kernel_types::{ObjectId, Utc};
 
 /// The random part of a `UUIDv7`: `rand_a` (12 bits) and `rand_b` (62 bits).
 const RAND_BITS: u32 = 74;

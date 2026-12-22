@@ -43,7 +43,7 @@ fn the_kinds_keep_their_names_and_no_second_block_is_made_for_them() {
 
 #[test]
 fn the_block_says_which_capabilities_it_has_and_a_block_without_the_key_has_none() {
-    use fs_types::CheckedName;
+    use fs_kernel_types::CheckedName;
     let catalog = real();
     let has: Vec<&str> = catalog
         .block("list")

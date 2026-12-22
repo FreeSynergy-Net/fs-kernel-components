@@ -3,8 +3,8 @@ mod support;
 
 use std::sync::Arc;
 
+use fs_kernel_types::Utc;
 use fs_settings::{Admin, LockRights, MemoryStore, Raw, STYLE, SettingKey, SettingsStore};
-use fs_types::Utc;
 use support::{catalog, choice, clock, iri, key, name};
 
 struct Yes;

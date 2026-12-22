@@ -6,8 +6,8 @@
 
 use std::sync::Arc;
 
+use fs_kernel_types::coded::{Coded, ErrorCode, Param};
 use fs_settings::SettingKey;
-use fs_types::coded::{Coded, ErrorCode, Param};
 
 use crate::codes::{NotificationCode, keys};
 use crate::events::{Event, Open};

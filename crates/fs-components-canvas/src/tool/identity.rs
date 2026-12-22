@@ -4,7 +4,7 @@
 //! here). Both stand in `data/tools.toml`.
 
 use fs_components_form::view2d::ViewProblem;
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 use crate::{IconName, ToolName};
 use fs_components_form::view2d::table::{bad, parse, word};

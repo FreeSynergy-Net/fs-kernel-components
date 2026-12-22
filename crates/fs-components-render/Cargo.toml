@@ -13,7 +13,7 @@ fs-components-styles = { path = "../fs-components-styles", version = "0.15.1" }
 # The settings `fs.look.style` and `fs.look.scheme` drive the style of a running window (`StyleFollows`).
 fs-settings = { path = "../fs-settings", version = "0.15.1" }
 # The language setting becomes the `LanguageChain` of the session's `Surroundings` (`LanguageFollows`).
-fs-types.workspace = true
+fs-kernel-types.workspace = true
 # The numbers of the scale are data (`data/scale.toml`).
 toml = "0.8"
 blinc_app.workspace = true

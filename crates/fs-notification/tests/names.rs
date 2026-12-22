@@ -5,12 +5,12 @@
 mod support;
 
 use fs_components_mf2::{Source, check_pairs};
+use fs_kernel_types::coded::{Coded, ErrorCode, Param};
 use fs_notification::{
     ActionId, Category, Message, NoteId, NotificationCode, NotificationSettings, Scope, TEXT_DE,
     TEXT_EN,
 };
 use fs_settings::{Declares, SettingCode};
-use fs_types::coded::{Coded, ErrorCode, Param};
 
 fn has(text: &str, id: &str) -> bool {
     text.lines().any(|l| l.starts_with(&format!("{id} =")))
@@ -118,7 +118,7 @@ fn every_code_has_its_text_in_both_languages() {
     assert_eq!(check_pairs(&sources), Vec::<String>::new());
     let mut names: Vec<&str> = NotificationCode::ALL.iter().map(|c| c.as_str()).collect();
     for c in NotificationCode::ALL {
-        let key = fs_types::coded::message_key(*c);
+        let key = fs_kernel_types::coded::message_key(*c);
         assert!(has(TEXT_EN, &key) && has(TEXT_DE, &key), "{key}");
     }
     names.sort_unstable();

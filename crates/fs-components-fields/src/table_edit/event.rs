@@ -2,7 +2,7 @@
 //!
 //! Pattern: Observer — the table tells, the host decides; nothing is stored here.
 
-use fs_types::{PartName, Revision};
+use fs_kernel_types::{PartName, Revision};
 
 use super::{CellValue, RowRef};
 

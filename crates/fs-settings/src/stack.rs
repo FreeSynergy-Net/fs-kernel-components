@@ -10,7 +10,7 @@
 //!
 //! Pattern: Value Object. Deviation: it carries behaviour (the walk), as "logic lives in the object" asks.
 
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 
 use crate::codes::{SettingCode, keys};
 use crate::declare::Declaration;

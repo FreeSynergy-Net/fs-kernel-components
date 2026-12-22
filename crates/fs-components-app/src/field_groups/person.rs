@@ -2,7 +2,7 @@
 //!
 //! Pattern: Adapter over the `person-picker` of the widgets (a Strategy `CandidateSource` behind it) with State (open or closed). The
 //! picker's own "confirm" takes the choice and folds it away, its "cancel" folds it away. The dialog keeps only the reference (an
-//! `fs_types::PersonRef`, never a name); the name shown is what the source releases now (`name_of_person`).
+//! `fs_kernel_types::PersonRef`, never a name); the name shown is what the source releases now (`name_of_person`).
 
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
@@ -12,7 +12,7 @@ use blinc_layout::div::{Div, div};
 use blinc_layout::prelude::text;
 use fs_components_widgets::live::Live;
 use fs_components_widgets::person_picker::{CandidateSource, Outcome, PersonPicker, Selection};
-use fs_types::{BasicValue, PersonArt, PersonRef, Reference};
+use fs_kernel_types::{BasicValue, PersonArt, PersonRef, Reference};
 
 use super::input::Ctx;
 use super::words::Words;

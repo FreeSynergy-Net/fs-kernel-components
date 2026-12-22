@@ -6,7 +6,7 @@
 //! reference to anything else, found through a source of candidates ([`crate::view::ReferenceInput`]).
 
 use fs_components_styles::Glyph;
-use fs_types::{BasicValue, Reference as Iri, TypeProblem};
+use fs_kernel_types::{BasicValue, Reference as Iri, TypeProblem};
 
 use crate::field::{BasicField, Segment, is_blank};
 use crate::problem::Problem;

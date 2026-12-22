@@ -10,9 +10,9 @@ publish = false
 
 [dependencies]
 # The one word rule of a view name (`KindKey`).
-fs-types.workspace = true
+fs-kernel-types.workspace = true
 # `TargetType`, the type a reference field points to (`FieldInfo::target`).
-fs-interfaces = { package = "fs-kernel-interfaces", version = "0.8.1", registry = "freesynergy" }
+fs-kernel-interfaces = { version = "0.8.6", registry = "freesynergy" }
 fs-components-styles = { path = "../fs-components-styles", version = "0.15.1" }
 fs-components-words = { path = "../fs-components-words", version = "0.15.1" }
 fs-components-mf2 = { path = "../fs-components-mf2", version = "0.15.1" }
@@ -30,4 +30,4 @@ toml = "0.8"
 
 [dev-dependencies]
 # The kit row of `ViewName` (`check_name`).
-fs-types = { workspace = true, features = ["conformance"] }
+fs-kernel-types = { workspace = true, features = ["conformance"] }

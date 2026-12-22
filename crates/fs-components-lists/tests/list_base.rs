@@ -12,9 +12,9 @@ use fs_components_lists::list::{
     ListComponent, ListItem, ListModel, ListProblem, ListShaped, PartSpec, RowPages,
 };
 use fs_components_lists::list_view::{Row, VecRows};
-use fs_types::Choice;
-use fs_types::contract_name::CheckedName;
-use fs_types::value_kind::{PartName, ValueKindName};
+use fs_kernel_types::Choice;
+use fs_kernel_types::contract_name::CheckedName;
+use fs_kernel_types::value_kind::{PartName, ValueKindName};
 
 fn key(word: &str) -> ItemKey {
     ItemKey::Choice(Choice::pick(word, &[word.to_owned()]).expect("a word"))

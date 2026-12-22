@@ -8,7 +8,7 @@ use std::sync::Arc;
 
 use fs_components_words::TextId;
 use fs_kernel_decision::{Reasons, Ruling};
-use fs_types::value_kind::{ValueKind, ValueKindName};
+use fs_kernel_types::value_kind::{ValueKind, ValueKindName};
 
 use crate::access::Surface;
 use crate::catalog_file::owns_key;

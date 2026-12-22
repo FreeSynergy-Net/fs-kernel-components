@@ -14,7 +14,7 @@ use fs_components_canvas::{
 use fs_components_form::capability::Told;
 use fs_components_form::state::{Allowed, Aspect, HasState};
 use fs_kernel_decision::Ruling;
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 use support::{Owner, at, no, view, yes};
 
 /// An owner with frame kinds, answering as `Owner` does.

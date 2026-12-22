@@ -74,7 +74,7 @@ fn phone_line_and_parts_accept_and_refuse_the_same() {
 /// The cases of the old primitive (`contact_input`), with its answers.
 #[test]
 fn the_old_primitives_cases_have_the_same_answers() {
-    use fs_types::values::ValueProblem as V;
+    use fs_kernel_types::values::ValueProblem as V;
     let line = |k: Kind, t: &str| {
         let f = k.field().variant(Variant::Line).unwrap();
         f.problem(&f.split(t))

@@ -9,12 +9,12 @@ use std::sync::Arc;
 use blinc_theme::{ColorScheme, ThemeState};
 use fs_components_render::{LanguageFollows, SessionSurroundings, chosen_style, follow_all};
 use fs_components_styles::StyleId;
+use fs_kernel_types::variants::LanguageChain;
+use fs_kernel_types::{BasicValue, Language};
 use fs_settings::{
     Catalog, Declares, LANGUAGE, MemoryStore, NoSystem, Place, ProgramName, Raw, SCHEME, STYLE,
     Scope, Settings, SettingsStore, ShellSettings,
 };
-use fs_types::variants::LanguageChain;
-use fs_types::{BasicValue, Language};
 
 fn key((owner, name): (&str, &str)) -> fs_settings::SettingKey {
     fs_settings::SettingKey::new(

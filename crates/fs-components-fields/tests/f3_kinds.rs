@@ -1,12 +1,12 @@
 //! The two kinds of bundle 3 as the registry and the contract see them: key, block, order, round trip through the standard type.
 //!
-//! Mutants: a kind that writes what `fs_types` refuses (the round test); a `Kind::block` that is not the contract's name
+//! Mutants: a kind that writes what `fs_kernel_types` refuses (the round test); a `Kind::block` that is not the contract's name
 //! (`contract_renders.rs`); `utc_text` that keeps the offset.
 #![allow(clippy::pedantic)]
 
 use fs_components_fields::Kind;
 use fs_components_fields::kinds::utc_text;
-use fs_types::{BasicValue, DateTime, Duration};
+use fs_kernel_types::{BasicValue, DateTime, Duration};
 
 #[test]
 fn keys_and_blocks() {

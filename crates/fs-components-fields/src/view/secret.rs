@@ -19,7 +19,7 @@ use blinc_layout::widgets::text_input::{
 use fs_components_primitives::{FieldData, with_field_font};
 use fs_components_widgets::Element;
 use fs_components_widgets::live::Live;
-use fs_types::Secret;
+use fs_kernel_types::Secret;
 use zeroize::Zeroize;
 
 use super::{Look, Say};

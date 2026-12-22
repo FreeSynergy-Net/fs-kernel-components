@@ -2,7 +2,7 @@
 //!
 //! Pattern: Value Object — opaque; the table never looks inside, it hands it back with every event.
 
-use fs_types::ObjectId;
+use fs_kernel_types::ObjectId;
 
 /// Which row: the id of the record the row shows (an `ObjectId` of `fs-types`), never a position or a bare string.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]

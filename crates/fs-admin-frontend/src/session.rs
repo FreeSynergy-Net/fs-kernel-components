@@ -6,7 +6,7 @@
 
 use std::sync::Arc;
 
-use fs_types::TypeDescription;
+use fs_kernel_types::TypeDescription;
 
 use crate::backend::{Backend, BackendError, Outcome, Record, Values};
 use crate::clock::Clock;

@@ -3,9 +3,9 @@
 //! Pattern: Template Method – the kit fixes the steps, the implementor gives the element.
 
 use fs_kernel_decision::{NeedKey, Needed, Pending, Ruling};
-use fs_types::BasicType;
-use fs_types::contract_name::CheckedName;
-use fs_types::value_kind::{BasicKind, ValueKind, ValueKindName, Written};
+use fs_kernel_types::BasicType;
+use fs_kernel_types::contract_name::CheckedName;
+use fs_kernel_types::value_kind::{BasicKind, ValueKind, ValueKindName, Written};
 
 use super::KitFault;
 use crate::capability::{DraftAt, Told};

@@ -4,7 +4,7 @@
 //! word nobody knows). This type adds only the default look and `resolve`.
 
 use fs_kernel_registry::{Refused, Registry};
-use fs_types::{CheckedName, TypeProblem};
+use fs_kernel_types::{CheckedName, TypeProblem};
 
 use crate::{Look, LookName};
 

@@ -2,7 +2,7 @@
 //!
 //! Pattern: Value Object – a closed set of the only two things an item can be.
 
-use fs_types::{BasicValue, Choice, Reference};
+use fs_kernel_types::{BasicValue, Choice, Reference};
 
 /// Pattern: Value Object – a record (its AS2 `id`) or a word of a choice list.
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]

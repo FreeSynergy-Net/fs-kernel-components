@@ -8,8 +8,8 @@ use fs_components_form::load_state::Load;
 use fs_components_form::view_choice::{ViewChoice, ViewName};
 use fs_components_styles::StyleId;
 use fs_components_words::Locale;
-use fs_types::contract_name::check_name;
-use fs_types::{CheckedName, TypeProblem};
+use fs_kernel_types::contract_name::check_name;
+use fs_kernel_types::{CheckedName, TypeProblem};
 
 fn view(word: &str) -> ViewName {
     ViewName::parse(word).expect("a view word")

@@ -2,7 +2,7 @@
 //!
 //! Pattern: Strategy (a kind of `Projection`) – plane = (world - origin) x unit. The defaults are data (`data/projection.toml`).
 
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 use super::{Projection, ProjectionName};
 use crate::view2d::{Coord, Point, Scale, ViewProblem, bad, number, parse, word};

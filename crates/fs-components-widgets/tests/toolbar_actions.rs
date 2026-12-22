@@ -14,8 +14,8 @@ use fs_components_widgets::toolbar::actions::{ActionRow, items};
 use fs_components_words::common_texts;
 use fs_kernel_interfaces::module::RecordId;
 use fs_kernel_interfaces::object::{Locked, Offer, Offers, OffersScope, Resolved};
-use fs_types::contract_name::{CheckedName, CommandWord, KindName, WorkflowName};
-use fs_types::{BasicValue, CommonSets, Language, LanguageChain, ObjectName, Surroundings};
+use fs_kernel_types::contract_name::{CheckedName, CommandWord, KindName, WorkflowName};
+use fs_kernel_types::{BasicValue, CommonSets, Language, LanguageChain, ObjectName, Surroundings};
 
 fn word(text: &str) -> CommandWord {
     CommandWord::parse(text).expect("word")

@@ -11,8 +11,8 @@ use fs_components_form::component::{
     CommandSlot, Component, ComponentName, ComponentRole, Family, Serves,
 };
 use fs_components_form::view_choice::ViewName;
-use fs_types::contract_name::CheckedName;
-use fs_types::{KindKey, TypeProblem};
+use fs_kernel_types::contract_name::CheckedName;
+use fs_kernel_types::{KindKey, TypeProblem};
 
 use super::mounted::{MountedRowTableHandle, titles_of};
 use super::{
@@ -153,7 +153,7 @@ impl RowTableComponent {
         let keeper = self.keeper_for(&model).unwrap_or_else(|| {
             // a model without parts has no columns to choose: the keeper of one column "label" keeps the shape
             let only = ColumnDefaults::new(vec![ColumnDefault::new(ColumnKey::of(
-                fs_types::value_kind::PartName::parse("label").expect("a part word"),
+                fs_kernel_types::value_kind::PartName::parse("label").expect("a part word"),
             ))])
             .expect("one shown column");
             Arc::new(LayoutKeeper::open(

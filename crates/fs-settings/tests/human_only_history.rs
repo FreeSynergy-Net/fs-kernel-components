@@ -4,11 +4,11 @@ mod support;
 
 use std::sync::Arc;
 
+use fs_kernel_types::ObjectId;
 use fs_settings::{
     Actor, Admin, Catalog, Declaration, GroupId, Kind, LockRights, MemoryStore, NoSystem, Owner,
     OwnerKind, SettingKey, Settings, Surface, Value,
 };
-use fs_types::ObjectId;
 use support::{clock, iri, program};
 
 struct Yes;

@@ -8,8 +8,8 @@ use fs_components_form::component::ItemKey;
 use fs_components_form::form_read::{FormInput, FormRow};
 use fs_components_form::state::Reason;
 use fs_components_form::view2d::{Point, Span};
-use fs_types::contract_name::CheckedName;
-use fs_types::{BasicValue, Reference};
+use fs_kernel_types::contract_name::CheckedName;
+use fs_kernel_types::{BasicValue, Reference};
 
 use crate::{
     AnchorRules, CanvasLimits, ChannelWords, Ends, FrameKind, FrameKindDecl, FrameRule, IconName,

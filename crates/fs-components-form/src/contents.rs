@@ -5,7 +5,7 @@
 //! [`ContentOutcome`]. A block never opens a path or fetches an address itself, so what may be read stays the host's decision.
 //! [`NoContents`] answers "not available", so a host without content needs no special case.
 
-use fs_types::Reference;
+use fs_kernel_types::Reference;
 use std::fmt::Debug;
 
 /// Pattern: Value object (State of an answer) – what the host says to a question for the content of a reference. The cases are

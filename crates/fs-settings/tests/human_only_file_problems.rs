@@ -5,11 +5,11 @@ mod support;
 
 use std::sync::Arc;
 
+use fs_kernel_types::coded::{Coded, Param};
 use fs_settings::{
     Actor, Declaration, GroupId, Kind, NoSystem, Owner, OwnerKind, SettingCode, SettingKey,
     Settings, Surface, Value,
 };
-use fs_types::coded::{Coded, Param};
 use support::{catalog, files, program, put, tmp};
 
 fn mcp() -> SettingKey {

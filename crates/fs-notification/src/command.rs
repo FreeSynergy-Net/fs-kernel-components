@@ -11,7 +11,7 @@
 //! Pattern: Command (the string form of the facade's three calls). Arguments are `(name, value)` pairs; a name may repeat
 //! (`actions`, `params`).
 
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 
 use crate::codes::{NotificationCode, keys};
 use crate::message::{ActionId, Category, Message, NoteId, Scope};

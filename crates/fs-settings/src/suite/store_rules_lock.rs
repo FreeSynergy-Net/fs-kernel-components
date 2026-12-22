@@ -11,14 +11,14 @@ use crate::declare::Place;
 use crate::layer::Scope;
 use crate::standard::{REFRESH, SCHEME, STYLE};
 use crate::value::Raw;
-use fs_types::BasicValue;
+use fs_kernel_types::BasicValue;
 
 fn who() -> Result<Stampd, fs_conformance::Coded<SuiteCode>> {
-    let by = fs_types::BasicValue::parse("https://example.org/people/suite")
+    let by = fs_kernel_types::BasicValue::parse("https://example.org/people/suite")
         .map_err(|_| fs_conformance::Coded::new(SuiteCode::LogWrong))?;
     Ok(Stampd {
         by,
-        at: fs_types::Utc::from_millis(1_700_000_000_000),
+        at: fs_kernel_types::Utc::from_millis(1_700_000_000_000),
     })
 }
 

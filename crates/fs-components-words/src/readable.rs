@@ -3,11 +3,11 @@
 //! Pattern: Strategy — components hold a `Readable` and tell it the surroundings; it answers with the sentence and says
 //! how the language was chosen ([`Shown`]), so a fallback is never silent.
 //!
-//! The method is `read`, not `show`: `fs_types::Translated` has its own `show` (it takes a chain) and every text object
+//! The method is `read`, not `show`: `fs_kernel_types::Translated` has its own `show` (it takes a chain) and every text object
 //! has `Variants::show` (it answers the unformatted pattern), so a third `show` could not be called without naming the
 //! trait.
 
-use fs_types::{BasicValue, Line, Shown, Surroundings};
+use fs_kernel_types::{BasicValue, Line, Shown, Surroundings};
 
 use crate::{Said, TextId};
 

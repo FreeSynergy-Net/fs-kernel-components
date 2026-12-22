@@ -3,11 +3,11 @@ mod support;
 
 use std::sync::Arc;
 
+use fs_kernel_types::value_kind::{ValueKind, Written};
 use fs_settings::{
     Catalog, Declaration, GroupId, Kind, MemoryStore, NoSystem, Owner, OwnerKind, SettingKey,
     Settings, Target, Value,
 };
-use fs_types::value_kind::{ValueKind, Written};
 use support::write::{own_scope, token};
 use support::{name, program};
 

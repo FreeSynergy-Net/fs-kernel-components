@@ -9,7 +9,7 @@ use std::time::{SystemTime, UNIX_EPOCH};
 use fs_components_calendar_grid::CalendarGrid;
 use fs_components_form::ask::AskKind;
 use fs_components_when::{Day, WhenFace, WhenInput, WhenSetup};
-use fs_types::{BasicType, ValueKindName};
+use fs_kernel_types::{BasicType, ValueKindName};
 
 use super::input::{Ctx, Hook};
 use super::input_parts::quiet;

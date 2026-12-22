@@ -7,7 +7,7 @@ use std::sync::LazyLock;
 
 use fs_components_core::view_choice::ViewName;
 use fs_kernel_registry::Registry;
-use fs_types::CheckedName;
+use fs_kernel_types::CheckedName;
 
 use super::{CalendarView, agenda, day, month, week};
 

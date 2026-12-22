@@ -5,7 +5,7 @@
 
 use fs_components_form::component::ItemKey;
 use fs_components_form::view2d::{Bounds, Offset};
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 use crate::{AnchorRules, Ends, Payload, Placement, Target};
 

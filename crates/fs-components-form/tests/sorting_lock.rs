@@ -10,7 +10,7 @@ use std::sync::Arc;
 
 use fs_components_form::capability::{Destination, Listing, Order, Told};
 use fs_components_form::sorting::{ColumnKey, Sorting, order_locked};
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 use kit_support::data::item;
 use kit_support::ports::Taken;
 

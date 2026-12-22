@@ -2,10 +2,10 @@
 //! the new codes' parameters (KB1); health is in `store_health.rs`. `index_step_ok` (KB3) is in `store_index.rs`.
 mod support;
 
+use fs_kernel_types::coded::{Coded, ErrorCode};
 use fs_settings::{
     InstanceStore, LockChange, MemoryStore, Place, Raw, Scope, SettingCode, SettingsStore, Stampd,
 };
-use fs_types::coded::{Coded, ErrorCode};
 use support::{clock, iri, key, name, number, str_raw, style, text};
 
 fn who(by: &str) -> Stampd {
@@ -166,7 +166,7 @@ fn kb5_log_pages_without_gaps() {
         seen.extend(page.into_iter().map(|e| e.id));
     }
     assert_eq!(seen, all.iter().map(|e| e.id).collect::<Vec<_>>());
-    let unknown = s.instance_log(Some(fs_types::ObjectId([9; 16])), 5);
+    let unknown = s.instance_log(Some(fs_kernel_types::ObjectId([9; 16])), 5);
     assert_eq!(unknown.len(), 0);
 }
 
@@ -186,7 +186,7 @@ fn kb1_new_codes() {
     ] {
         assert_eq!(c.as_str(), n);
         assert_eq!(
-            fs_types::coded::message_key(c),
+            fs_kernel_types::coded::message_key(c),
             format!("setting-error-{n}")
         );
     }

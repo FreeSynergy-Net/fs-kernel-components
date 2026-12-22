@@ -16,7 +16,7 @@ use fs_components_form::component::{Component, ComponentName, Mounted, Room};
 use fs_components_form::key::KeyEvent;
 use fs_components_form::page_scope::PageScope;
 use fs_components_form::state::{HasState, States};
-use fs_types::TypeProblem;
+use fs_kernel_types::TypeProblem;
 
 use super::more_host::WorkerAsk;
 use super::rows_model::model_of;

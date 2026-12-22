@@ -1,7 +1,7 @@
 //! Time zones: the names of the IANA time zone database and the check of a typed name against them.
 //!
 //! Pattern: Adapter over `chrono-tz` (the database as a table, compiled in; no list is written by hand here) plus Strategy for the
-//! rule: the FORM of a name is asked of `fs_types::Zone::iana` (the contract crate checks the form only), whether the name EXISTS is
+//! rule: the FORM of a name is asked of `fs_kernel_types::Zone::iana` (the contract crate checks the form only), whether the name EXISTS is
 //! this file's, because "whether an IANA name exists is the tz database's to say" (fs-types, ADR 0085). A custom zone (`/…`, defined
 //! by a `VTIMEZONE` of its object) is not a name of the database: this field does not take it. What the reader sees is the IANA name
 //! itself, never an empty label (ADR 0097); the names of CLDR (`Central European Time`) are a follow-up, no CLDR package is in the stack.
@@ -9,7 +9,7 @@
 use std::str::FromStr;
 
 use chrono_tz::{TZ_VARIANTS, Tz};
-use fs_types::Zone;
+use fs_kernel_types::Zone;
 
 use crate::problem::Problem;
 

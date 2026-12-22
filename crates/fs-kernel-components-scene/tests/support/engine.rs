@@ -6,8 +6,8 @@ use std::cell::RefCell;
 use std::rc::Rc;
 use std::time::Duration;
 
-use fs_interfaces::module::Refusal;
-use fs_interfaces::object::Node;
+use fs_kernel_interfaces::module::Refusal;
+use fs_kernel_interfaces::object::Node;
 use fs_kernel_scene_frame::{
     BufferIndex, BufferTicket, FrameError, FrameReady, FrameSeq, FrameSource, FrameSpec,
     PixelFormat, RawOsHandle, Reach, SceneInput, SwapSet, Tick, TransportId, TransportOffer,

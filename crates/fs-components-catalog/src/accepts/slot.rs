@@ -3,7 +3,7 @@
 //! Pattern: Value object. The keys are the words of the TOML files (closed lists; an unknown word is a problem, never ignored).
 
 use super::forms::FormRef;
-use fs_types::BasicType;
+use fs_kernel_types::BasicType;
 
 /// What a slot takes.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

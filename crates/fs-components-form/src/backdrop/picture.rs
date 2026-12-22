@@ -2,7 +2,7 @@
 //!
 //! Pattern: Strategy (a kind of `Backdrop`) – a named picture placed on a box of the world; the host fetches and draws it.
 
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 use super::{Backdrop, BackdropName, Drawn, PictureName, Placed};
 use crate::projection::Projection;

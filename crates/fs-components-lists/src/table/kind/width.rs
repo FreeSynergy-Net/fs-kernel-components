@@ -8,9 +8,9 @@ use std::sync::{Mutex, PoisonError};
 
 use fs_components_form::capability::{Done, Told};
 use fs_components_form::component::{ViewKey, ViewState};
-use fs_types::BasicType;
-use fs_types::contract_name::CheckedName;
-use fs_types::value_kind::{BasicKind, PartName, ValueKind, Written};
+use fs_kernel_types::BasicType;
+use fs_kernel_types::contract_name::CheckedName;
+use fs_kernel_types::value_kind::{BasicKind, PartName, ValueKind, Written};
 
 /// The head of the key of a width entry; the part name follows.
 const KEY_HEAD: &str = "column-width-";

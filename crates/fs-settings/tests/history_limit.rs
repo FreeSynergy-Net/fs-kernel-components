@@ -5,14 +5,14 @@ mod support;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
+use fs_kernel_types::ObjectId;
+use fs_kernel_types::coded::Coded;
 use fs_settings::{
     Actor, Admin, Catalog, Declaration, GroupId, Health, IndexFn, Instance, InstanceLogEntry,
     InstanceStore, Kind, LockChange, LockRights, MAX_LINES_READ, MemoryStore, NoSystem, Owner,
     OwnerKind, Place, ProfileSet, RESTRICTED_PAGE_MAX, Raw, Scope, SettingCode, SettingKey,
     Settings, SettingsStore, Snapshot, Stamp, Stampd, Surface, Value,
 };
-use fs_types::ObjectId;
-use fs_types::coded::Coded;
 use support::{clock, iri, program};
 
 struct Yes;

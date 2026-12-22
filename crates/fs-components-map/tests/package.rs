@@ -18,8 +18,8 @@ use fs_components_map::{TEXTS, package};
 use fs_components_styles::StyleId;
 use fs_components_words::Locale;
 use fs_kernel_components::check_component_registry;
+use fs_kernel_types::CheckedName;
 use fs_tiles::TileSource;
-use fs_types::CheckedName;
 use loading_support::{ManualDrive, Mode, Scripted, run_all};
 
 const W: f32 = 400.0;

@@ -5,7 +5,7 @@
 //! framework (std, the basic types of `fs-types` and JSON for the shared words), so apps and components can both use it.
 //!
 //! A text a person reads is one object with all its languages inside: [`Readable`] over the base
-//! `fs_types::Variants` ([`Message`], [`Sentence`], [`CommonTexts`], [`Common`], [`Extends`]).
+//! `fs_kernel_types::Variants` ([`Message`], [`Sentence`], [`CommonTexts`], [`Common`], [`Extends`]).
 //!
 //! Pattern: Strategy (`Words`, `PluralRules`) + Strategy (`DateNames`, names of calendar fields) + Strategy (`Readable`) + Newtype (`TextId`) —
 //! see `DESIGN.md` for why. This file only declares modules and re-exports the public API.

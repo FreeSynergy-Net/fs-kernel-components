@@ -6,7 +6,7 @@
 //! `<label>.<key>` (a translation key, ADR 0057), which the view of the input says through `Say`.
 
 use fs_components_styles::Glyph;
-use fs_types::{Choice as Pick, TypeProblem};
+use fs_kernel_types::{Choice as Pick, TypeProblem};
 
 use crate::field::{BasicField, Segment};
 use crate::problem::Problem;

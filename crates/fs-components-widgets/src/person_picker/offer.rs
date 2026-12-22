@@ -1,9 +1,9 @@
 //! What a source offers: a person by the contract's reference, and what the source releases of them.
 //!
-//! Pattern: Value object. The reference is `fs_types::PersonRef` (an IRI, a kind, an optional frozen copy), never a bare string;
+//! Pattern: Value object. The reference is `fs_kernel_types::PersonRef` (an IRI, a kind, an optional frozen copy), never a bare string;
 //! the picker passes it on and never reads inside it.
 
-use fs_types::PersonRef;
+use fs_kernel_types::PersonRef;
 
 /// One person the source offers. `display` and `detail` are what the source releases for this ask; `None` means it releases
 /// nothing, and the picker shows "name not shared", never a guess.

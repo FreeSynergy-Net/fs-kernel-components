@@ -10,8 +10,8 @@
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
 
-use fs_types::Choice;
-use fs_types::value_kind::Written;
+use fs_kernel_types::Choice;
+use fs_kernel_types::value_kind::Written;
 
 use blinc_layout::div::{Div, div};
 use fs_components_form::capability::{FixedCandidates, Pick, Picks};

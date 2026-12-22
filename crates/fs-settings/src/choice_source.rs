@@ -2,7 +2,7 @@
 //!
 //! Pattern: Strategy – the source of the names is handed in ([`ChoiceSource`]); the reader has no case per source.
 
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 
 use crate::catalog_file::CatalogFile;
 use crate::codes::{SettingCode, keys};

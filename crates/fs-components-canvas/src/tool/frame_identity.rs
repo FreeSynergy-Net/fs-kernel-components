@@ -6,7 +6,7 @@
 
 use fs_components_form::view2d::ViewProblem;
 use fs_components_form::view2d::table::{bad, parse, word};
-use fs_types::contract_name::CheckedName;
+use fs_kernel_types::contract_name::CheckedName;
 
 use super::ToolIdentity;
 use crate::{FrameKindDecl, IconName, ToolName};

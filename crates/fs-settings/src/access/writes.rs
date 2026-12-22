@@ -3,7 +3,7 @@
 //! Pattern: Proxy - each method asks the view's right to write, fixed by its constructor, before [`crate::Settings`] is
 //! touched: [`Surface::own`] writes, [`Surface::of`] writes where `refuse_profile_write` allows, [`Surface::new`] never.
 
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 
 use super::Surface;
 use crate::codes::{SettingCode, keys};

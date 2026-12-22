@@ -5,7 +5,7 @@
 
 use std::collections::HashSet;
 
-use fs_interfaces::object::Keyed;
+use fs_kernel_interfaces::object::Keyed;
 use fs_kernel_scene_frame::{
     BufferIndex, BufferTicket, FrameError, FrameSpec, FrameTransport, PixelFormat, Reach, SwapSet,
     TransportId, TransportOffer,

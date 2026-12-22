@@ -3,7 +3,7 @@
 //! Pattern: Guard. Checking an id and an action and taking the notification out of `open` is ONE step under the lock; only then
 //! the outlets are told and the observers hear it, so a second answer, a `close` or a `tick` finds nothing.
 
-use fs_types::coded::Coded;
+use fs_kernel_types::coded::Coded;
 
 use crate::codes::{NotificationCode, keys};
 use crate::events::{Event, Outcome};
