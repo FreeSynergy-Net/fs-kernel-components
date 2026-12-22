@@ -161,6 +161,22 @@ summary_de = "Bilder im ganzen Fenster mit Leiste, Bildunterschrift und Z\u00e4h
 parts = ["root", "bar", "body", "stage", "caption", "count", "note"]
 states = ["open", "busy"]
 
+[block.picture-view]
+# Read only first: it accepts nothing and reports nothing (zoom and pan come later). The picture comes ONLY from the optional channel
+# `media` of `single-record` (a content reference the host resolves; its media type is the channel `media-type`); the block reads no
+# module field and never fetches an address or opens a path itself.
+accepts = []
+forms = ["single-record@^1.2.0"]
+naming = "own"
+reason = "Our own widget (DESIGN.md); neither ARIA nor Open UI has a component of this shape (one picture with title, caption and licence; closest ARIA role: img inside a figure)."
+scope = "block"
+widget = "PictureView"
+mark = "drawn"
+summary = "One single picture in a pane: the picture fitted inside the stage (never cropped or stretched), the title with the mark of the actor beside it, the caption and the licence as a small line. The picture comes only from the channel `media` (a content reference the host resolves); with none bound the block says so in words and draws nothing that looks like an image. The text that tells what the picture shows is read out as text, never drawn into the picture."
+summary_de = "Ein einzelnes Bild in einem Feld: das Bild einpassend in die Fläche (nie beschnitten oder verzerrt), der Titel mit der Marke des Akteurs daneben, die Bildunterschrift und die Lizenz als kleine Zeile. Das Bild kommt nur aus dem Kanal `media` (ein Inhaltsverweis, den der Gastgeber auflöst); ist keines gebunden, sagt der Baustein es in Worten und zeichnet nichts, das wie ein Bild aussieht. Der Text, der sagt, was das Bild zeigt, wird als Text vorgelesen, nie ins Bild gezeichnet."
+parts = ["root", "stage", "title", "caption", "fact", "note"]
+states = ["default", "busy", "empty", "invalid"]
+
 [block.message-composer]
 accepts = []
 naming = "own"

@@ -2,7 +2,7 @@
 
 Generated from `contract/blocks/*.toml` by `contract/render`. Do not edit.
 
-Contract version: **0.21.0**
+Contract version: **0.22.0**
 
 ## General blocks (73)
 
@@ -82,7 +82,7 @@ Contract version: **0.21.0**
 | `treegrid` | aria `treegrid` | `root`, `mark` | `expanded`, `collapsed` | none | A grid whose rows open and close; the rows and cells are those of grid, a parent row carries a triangle. |
 | `workbench` | own name | `root`, `toolbar`, `side`, `work`, `main`, `body`, `status`, `preview`, `tree`, `panel`, `band`, `empty`, `partial` | `busy`, `empty`, `invalid` | none | The working surface of a program: toolbar, side, main area with its body, status. |
 
-## Block-specific blocks (one widget or crate) (51)
+## Block-specific blocks (one widget or crate) (52)
 
 | Block | Name from | Parts | States | Variants | Summary |
 |---|---|---|---|---|---|
@@ -125,6 +125,7 @@ Contract version: **0.21.0**
 | `participant` | own name | `root`, `text` | `default` | `person`, `software`, `ai`, `unknown` | A chip that names a participant: person, software, AI or unknown. |
 | `person-face` | own name | `root` | `default` | none | The round picture of a person, or a circle with the initials when there is none. |
 | `person-picker` | own name | `root`, `head`, `title`, `list`, `row`, `mark`, `pick`, `who`, `name`, `meta`, `note`, `notice`, `buttons`, `foot` | `cursor`, `selected`, `checked` | none | The dialog that searches a source of people and returns references to the chosen ones. |
+| `picture-view` | own name | `root`, `stage`, `title`, `caption`, `fact`, `note` | `default`, `busy`, `empty`, `invalid` | none | One single picture in a pane: the picture fitted inside the stage (never cropped or stretched), the title with the mark of the actor beside it, the caption and the licence as a small line. The picture comes only from the channel `media` (a content reference the host resolves); with none bound the block says so in words and draws nothing that looks like an image. The text that tells what the picture shows is read out as text, never drawn into the picture. |
 | `scene` | own name | `root`, `label` | `default`, `busy`, `invalid` | none | A 3D scene of module objects: the engine's picture with labels at the objects; menus are laid over it by the form. |
 | `share-dialog` | own name | `root`, `title`, `who`, `list`, `row`, `mark`, `name`, `meta`, `note`, `perms`, `pick`, `buttons`, `foot`, `unknown` | `cursor`, `selected`, `checked` | none | The dialog that shows who may see something and lets the person choose. |
 | `sortable-list` | own name | `root`, `lane`, `row`, `title`, `note` | `cursor`, `grabbed`, `locked` | none | A list whose rows are moved by keys or drag. |

@@ -4,7 +4,7 @@ Generated from `contract/mapping/*.toml` by `contract/render`. Do not edit. Stat
 
 | Origin | mapped | provisional | remove |
 |---|---|---|---|
-| here | 634 | 374 | 65 |
+| here | 646 | 374 | 65 |
 | coming | 0 | 0 | 0 |
 | external | 0 | 45 | 45 |
 
@@ -238,6 +238,18 @@ Test-only names (outside the contract): 58. Exceptions: 40.
 | `fs-pp-row-on` | `person-picker.row:selected` | block | mapped |
 | `fs-pp-title` | `person-picker.title` | block | mapped |
 | `fs-pp-who` | `person-picker.who` | block | mapped |
+| `fs-pv-caption` | `picture-view.caption` | block | mapped |
+| `picture-view-caption` | `picture-view.caption` | block | mapped |
+| `fs-pv-fact` | `picture-view.fact` | block | mapped |
+| `picture-view-licence` | `picture-view.fact` | block | mapped |
+| `fs-pv-note` | `picture-view.note` | block | mapped |
+| `picture-view-note` | `picture-view.note` | block | mapped |
+| `fs-pv` | `picture-view.root` | block | mapped |
+| `picture-view` | `picture-view.root` | block | mapped |
+| `fs-pv-stage` | `picture-view.stage` | block | mapped |
+| `picture-view-stage` | `picture-view.stage` | block | mapped |
+| `fs-pv-title` | `picture-view.title` | block | mapped |
+| `picture-view-title` | `picture-view.title` | block | mapped |
 | `fs-scene-label` | `scene.label` | block | mapped |
 | `fs-scene` | `scene.root` | block | mapped |
 | `fs-sd-buttons` | `share-dialog.buttons` | block | mapped |

@@ -2,7 +2,7 @@
 
 Erzeugt aus `contract/blocks/*.toml` mit `contract/render`. Nicht von Hand ändern.
 
-Vertragsversion: **0.21.0**
+Vertragsversion: **0.22.0**
 
 ## Allgemeine Bausteine (73)
 
@@ -82,7 +82,7 @@ Vertragsversion: **0.21.0**
 | `treegrid` | aria `treegrid` | `root`, `mark` | `expanded`, `collapsed` | keine | Ein Raster, dessen Zeilen auf- und zuklappen; Zeilen und Zellen sind die des Rasters, eine Elternzeile trägt ein Dreieck. |
 | `workbench` | eigener Name | `root`, `toolbar`, `side`, `work`, `main`, `body`, `status`, `preview`, `tree`, `panel`, `band`, `empty`, `partial` | `busy`, `empty`, `invalid` | keine | Die Arbeitsfläche eines Programms: Werkzeugleiste, Seite, Hauptfläche mit Inhalt, Status. |
 
-## Baustein-spezifische Bausteine (ein Widget oder Crate) (51)
+## Baustein-spezifische Bausteine (ein Widget oder Crate) (52)
 
 | Baustein | Name nach | Teile | Zustände | Varianten | Kurzbeschreibung |
 |---|---|---|---|---|---|
@@ -125,6 +125,7 @@ Vertragsversion: **0.21.0**
 | `participant` | eigener Name | `root`, `text` | `default` | `person`, `software`, `ai`, `unknown` | Ein Chip, der einen Teilnehmenden nennt: Person, Software, KI oder unbekannt. |
 | `person-face` | eigener Name | `root` | `default` | keine | Das runde Bild einer Person oder ein Kreis mit den Initialen, wenn es keins gibt. |
 | `person-picker` | eigener Name | `root`, `head`, `title`, `list`, `row`, `mark`, `pick`, `who`, `name`, `meta`, `note`, `notice`, `buttons`, `foot` | `cursor`, `selected`, `checked` | keine | Der Dialog, der eine Personenquelle durchsucht und Verweise auf die Gewaehlten zurueckgibt. |
+| `picture-view` | eigener Name | `root`, `stage`, `title`, `caption`, `fact`, `note` | `default`, `busy`, `empty`, `invalid` | keine | Ein einzelnes Bild in einem Feld: das Bild einpassend in die Fläche (nie beschnitten oder verzerrt), der Titel mit der Marke des Akteurs daneben, die Bildunterschrift und die Lizenz als kleine Zeile. Das Bild kommt nur aus dem Kanal `media` (ein Inhaltsverweis, den der Gastgeber auflöst); ist keines gebunden, sagt der Baustein es in Worten und zeichnet nichts, das wie ein Bild aussieht. Der Text, der sagt, was das Bild zeigt, wird als Text vorgelesen, nie ins Bild gezeichnet. |
 | `scene` | eigener Name | `root`, `label` | `default`, `busy`, `invalid` | keine | Eine 3D-Szene aus Modul-Objekten: das Bild der Engine mit Schildern an den Objekten; Menüs legt das Formular darüber. |
 | `share-dialog` | eigener Name | `root`, `title`, `who`, `list`, `row`, `mark`, `name`, `meta`, `note`, `perms`, `pick`, `buttons`, `foot`, `unknown` | `cursor`, `selected`, `checked` | keine | Der Dialog, der zeigt, wer etwas sehen darf, und die Auswahl erlaubt. |
 | `sortable-list` | eigener Name | `root`, `lane`, `row`, `title`, `note` | `cursor`, `grabbed`, `locked` | keine | Eine Liste, deren Zeilen per Tasten oder Ziehen verschoben werden. |

@@ -2,7 +2,7 @@
 //! That `drawn` matches what the components do is held by `crates/fs-components/tests/draws_mark.rs`.
 //!
 //! Mutants (each must turn a test red): `check_mark` always answers Ok, or a block without the key counts as drawing it ->
-//! `a_source_with_a_mark_is_refused_by_a_block_that_does_not_say_it`; `mark = "drawn"` taken off `code-editor` -> `..._can_be_held_to_it` and the list test.
+//! `a_source_with_a_mark_is_refused_by_a_block_that_does_not_say_it`; `mark = "drawn"` taken off `code-editor` or `picture-view` -> `..._can_be_held_to_it` and the list test.
 
 use fs_components_catalog::{
     AcceptsCode, BLOCK_FILES, BlockCatalog, CONTRACT, MarkRule, read_blocks,
@@ -31,6 +31,7 @@ fn a_source_with_a_mark_is_refused_by_a_block_that_does_not_say_it() {
         "detail-page",
         "toolbar",
         "code-editor",
+        "picture-view",
     ] {
         let block = catalog.block(name).expect(name);
         assert!(block.check_mark(&["label", "mark"]).is_ok(), "{name}");
@@ -46,7 +47,9 @@ fn every_block_that_says_drawn_can_be_held_to_it() {
         .iter()
         .filter(|b| b.mark == MarkRule::Drawn)
         .collect();
-    assert!(drawn.iter().any(|b| b.name.as_str() == "code-editor"));
+    for name in ["code-editor", "picture-view"] {
+        assert!(drawn.iter().any(|b| b.name.as_str() == name), "{name}");
+    }
     for block in drawn {
         let name = block.name.as_str();
         assert!(block.widget.is_some(), "{name}: drawn, but no component");

@@ -15,7 +15,7 @@ use fs_types::CheckedName;
 use crate::linked_package::LinkedPackage;
 
 /// One line per component that draws a form (Blinc family): how its view is made.
-const LINKED: [fn() -> Box<dyn BlincFormView>; 23] = [
+const LINKED: [fn() -> Box<dyn BlincFormView>; 24] = [
     || Box::new(fs_components_kanban::View),
     || Box::new(fs_components_workbenches::people::View),
     || Box::new(fs_components_workbenches::code_editor::View),
@@ -23,6 +23,7 @@ const LINKED: [fn() -> Box<dyn BlincFormView>; 23] = [
     || Box::new(fs_components_widgets::detail_page::form_view::View),
     || Box::new(fs_components_widgets::tile_grid::form_view::View),
     || Box::new(fs_components_widgets::lightbox::form_view::View),
+    || Box::new(fs_components_widgets::picture_view::form_view::View),
     || Box::new(fs_components_lists::tree_view::form_view::View),
     || Box::new(fs_components_lists::table::form_view::View),
     || Box::new(fs_components_lists::grid::form_view::View),
