@@ -44,6 +44,7 @@ pub mod theme_kind;
 pub mod theme_note;
 pub mod theme_ref;
 pub mod theme_registry;
+mod theme_defaults;
 pub mod theme_stack;
 pub mod theme_tokens;
 mod theme_values;

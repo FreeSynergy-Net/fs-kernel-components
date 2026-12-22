@@ -1,0 +1,10 @@
+# The notes of the theme stack reader, English (ADR 0057: MessageFormat 2). Every id needs a German twin in de.mf2; tests/theme_stack_notes.rs guards the pair.
+theme.stack.default-empty = No theme to show: the default theme {$default} is used.
+theme.stack.default-incomplete = Theme {$theme} lacks {$missing}: the default theme {$default} lies below it.
+theme.stack.not-found = No theme named {$name}: skipped.
+theme.stack.bad-name = {$name} is not a theme name (no comma, blank or path): skipped.
+theme.stack.refused = Theme {$theme} cannot be read ({$cause}: {$detail}): skipped.
+theme.stack.part-elsewhere = The {$part} part of theme {$theme} lies in another folder than the theme: not used.
+theme.stack.unknown-tokens =
+  .input {$count :number}
+  .match $count one {{Theme {$theme} sets a name nobody knows: {$tokens}.}} * {{Theme {$theme} sets {$count} names nobody knows: {$tokens}.}}

@@ -12,8 +12,8 @@ use blinc_css::Stylesheet;
 
 use crate::color::Rgba;
 use crate::effects::{Effects, FocusRing, Surface};
-use crate::icons::{Cap, IconSet, Join};
 use crate::style::{Provenance, Style};
+use crate::theme_defaults::ThemeDefaults;
 use crate::theme_registry::{ThemeError, ThemeKind, ThemeName, ThemeRegistry};
 use crate::theme_tokens as tokens;
 use crate::theme_values::{colour, provenance, px, shadow};
@@ -36,15 +36,6 @@ pub enum CssThemeError {
     /// The registry could not give a part of the theme.
     Registry(ThemeError),
 }
-
-/// The font a theme without a base gets, and the icon line: not part of a theme (it is only CSS), a default outside it.
-const DEFAULT_FONTS: &[&str] = &["Inter", "Noto Sans", "DejaVu Sans"];
-const DEFAULT_ICONS: IconSet = IconSet {
-    stroke: 1.2,
-    cap: Cap::Butt,
-    join: Join::Miter,
-    size: 20.0,
-};
 
 /// The variables of one stylesheet.
 pub(crate) struct Vars(pub(crate) Stylesheet);
@@ -215,8 +206,8 @@ fn style_from(
         dark: palette(d, base.map(|b| &b.dark))?,
         effects: effects(l, base.map(|b| &b.effects))?,
         effects_dark: effects(d, base.map(|b| &b.effects_dark))?,
-        fonts: base.map_or(DEFAULT_FONTS, |b| b.fonts),
-        icons: base.map_or(DEFAULT_ICONS, |b| b.icons),
+        fonts: base.map_or(ThemeDefaults::shipped().fonts, |b| b.fonts),
+        icons: base.map_or(ThemeDefaults::shipped().icons, |b| b.icons),
     })
 }
 

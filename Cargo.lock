@@ -2313,6 +2313,7 @@ dependencies = [
  "csscolorparser",
  "dirs",
  "fs-components-catalog",
+ "fs-components-mf2",
  "fs-components-words",
  "fs-kernel-catalogs",
  "fs-types",

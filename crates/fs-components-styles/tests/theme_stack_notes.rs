@@ -10,7 +10,8 @@ use name_support::{n, words};
 
 use fs_components_styles::theme_registry::ThemeName;
 use fs_components_styles::{CssThemeError, StackNote, ThemeStack, theme_note};
-use fs_components_words::{English, Words};
+use fs_components_mf2::{Mf2Texts, check_pairs};
+use fs_components_words::{Locale, Words};
 use stack_support::{full, read, registry};
 
 #[test]
@@ -42,13 +43,9 @@ fn names_are_split_at_the_comma_only_and_a_bad_name_is_told() {
 
 #[test]
 fn the_notes_are_keys_with_values_and_the_words_come_from_words() {
-    let en = English::new(theme_note::ENGLISH);
-    assert_eq!(en.validate(), []);
-    let de = fs_components_words::Catalog::from_table(
-        fs_components_words::EnglishPlural,
-        theme_note::GERMAN,
-    );
-    assert_eq!(de.validate(), []);
+    assert_eq!(check_pairs(theme_note::TEXTS), Vec::<String>::new());
+    let en = Mf2Texts::new(theme_note::TEXTS, &Locale::parse("en").unwrap());
+    let de = Mf2Texts::new(theme_note::TEXTS, &Locale::parse("de").unwrap());
     let note = StackNote::NotFound {
         name: "nope".into(),
     };

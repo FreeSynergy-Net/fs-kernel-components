@@ -1,11 +1,12 @@
 //! What the stack reader tells and how a person reads it: a key and values, never a fixed sentence.
 //!
 //! Pattern: Value Object (message key + parameters). The words go through the caller's `Words` (Strategy, ADR 0057): the host
-//! translates; `ENGLISH` and `GERMAN` are the tables a language package or the last resort `English` takes.
+//! translates; `TEXTS` are the language files (data) a host reads with `Mf2Texts`.
 //! Deviation: none; the notes are plain data, `say` only hands them to `Words`.
 
 use std::fmt;
 
+use fs_components_mf2::{Source, language_files};
 use fs_components_words::{Args, Said, TextId, Words};
 
 use crate::theme_css::CssThemeError;
@@ -138,63 +139,5 @@ impl fmt::Display for StackNote {
     }
 }
 
-/// English templates of the notes (for `English::new`, or as the base of a language package).
-pub const ENGLISH: &[(&str, &str)] = &[
-    (
-        "theme.stack.default-empty",
-        "No theme to show: the default theme {default} is used.",
-    ),
-    (
-        "theme.stack.default-incomplete",
-        "Theme {theme} lacks {missing}: the default theme {default} lies below it.",
-    ),
-    ("theme.stack.not-found", "No theme named {name}: skipped."),
-    (
-        "theme.stack.bad-name",
-        "{name} is not a theme name (no comma, blank or path): skipped.",
-    ),
-    (
-        "theme.stack.refused",
-        "Theme {theme} cannot be read ({cause}: {detail}): skipped.",
-    ),
-    (
-        "theme.stack.part-elsewhere",
-        "The {part} part of theme {theme} lies in another folder than the theme: not used.",
-    ),
-    (
-        "theme.stack.unknown-tokens",
-        "Theme {theme} sets {count, plural, one {a name} other {# names}} nobody knows: {tokens}.",
-    ),
-];
-
-/// German templates of the notes (the technical words stay English, CLAUDE.md section 9).
-pub const GERMAN: &[(&str, &str)] = &[
-    (
-        "theme.stack.default-empty",
-        "Kein Theme zum Anzeigen: das Standard-Theme {default} gilt.",
-    ),
-    (
-        "theme.stack.default-incomplete",
-        "Dem Theme {theme} fehlt {missing}: das Standard-Theme {default} liegt darunter.",
-    ),
-    (
-        "theme.stack.not-found",
-        "Kein Theme namens {name}: übersprungen.",
-    ),
-    (
-        "theme.stack.bad-name",
-        "{name} ist kein Theme-Name (kein Komma, Leerzeichen oder Pfad): übersprungen.",
-    ),
-    (
-        "theme.stack.refused",
-        "Theme {theme} ist nicht lesbar ({cause}: {detail}): übersprungen.",
-    ),
-    (
-        "theme.stack.part-elsewhere",
-        "Der {part}-Teil des Themes {theme} liegt in einem anderen Ordner als das Theme: nicht benutzt.",
-    ),
-    (
-        "theme.stack.unknown-tokens",
-        "Theme {theme} setzt {count, plural, one {einen Namen} other {# Namen}}, die niemand kennt: {tokens}.",
-    ),
-];
+/// The two language files of the notes, English first (`MessageFormat 2`); every note id is in both (`tests/theme_stack_notes.rs`).
+pub const TEXTS: &[Source] = language_files!("texts/en.mf2", "texts/de.mf2");
