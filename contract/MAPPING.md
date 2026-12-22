@@ -4,7 +4,7 @@ Generated from `contract/mapping/*.toml` by `contract/render`. Do not edit. Stat
 
 | Origin | mapped | provisional | remove |
 |---|---|---|---|
-| here | 632 | 374 | 65 |
+| here | 633 | 374 | 65 |
 | coming | 0 | 0 | 0 |
 | external | 0 | 45 | 45 |
 
@@ -536,6 +536,7 @@ Test-only names (outside the contract): 58. Exceptions: 30.
 | `fs-ask-label` | `command-dialog.label` | general | mapped |
 | `fs-ask-person` | `command-dialog.person` | general | mapped |
 | `fs-ask-person-name` | `command-dialog.person` | general | mapped |
+| `fs-ask-person-refused` | `command-dialog.problem` | general | mapped |
 | `fs-ask-problem` | `command-dialog.problem` | general | mapped |
 | `fs-ask-slot` | `command-dialog.root` | general | mapped |
 | `fs-ask-value` | `command-dialog.value` | general | mapped |

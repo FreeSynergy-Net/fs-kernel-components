@@ -43,6 +43,7 @@
 "fs-ask-fixed" = "command-dialog.fixed"
 "fs-ask-person" = "command-dialog.person"
 "fs-ask-person-name" = "command-dialog.person"
+"fs-ask-person-refused" = "command-dialog.problem"
 "fs-ask-invalid" = "command-dialog:invalid"
 "fs-ask-locked" = "command-dialog:locked"
 "fs-dlg-input" = "input-dialog.root"
