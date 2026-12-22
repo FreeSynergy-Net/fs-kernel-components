@@ -22,6 +22,8 @@ blinc_core.workspace = true
 blinc_layout.workspace = true
 blinc_theme.workspace = true
 blinc_noto_emoji.workspace = true
+# The font registry the faces are asked of (the answer for a weight, the system-ui family, the preload at first paint).
+blinc_text.workspace = true
 # Which mono face is installed (the same fontdb that Blinc reads the system fonts with).
 fontdb = "0.22"
 # The advance of `i` and `M` of a face (the monospace check of `installed_mono_face`); same version as the one `fontdb` reads with.

@@ -1,0 +1,4 @@
+# The weights the UI draws text in (`src/first_paint.rs`): data, not code (CLAUDE.md 7a.10). Their faces are resolved ONCE, before the
+# first frame, so the face set is final at first paint and no later lookup (the lazy system-font scan of the toolkit) can change the
+# family of one weight and leave the others: 400 normal text, 600 selected rows and row heads, 700 headers.
+weights = [400, 600, 700]

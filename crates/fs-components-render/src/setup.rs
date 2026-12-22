@@ -46,15 +46,18 @@ pub fn init_host_theme() {
     );
 }
 
-/// Fonts for symbols the system may lack: Blinc's bundled emoji subset (the upstream exception of ADR 0089). Once per
-/// process: each registration would add the font again.
+/// Fonts for symbols the system may lack: Blinc's bundled emoji subset (the upstream exception of ADR 0089), and the faces of the
+/// first frame settled ([`crate::first_paint::settle_faces`]). Once per process: each registration would add the font again.
 ///
 /// No other font is registered: this crate carries no font in its binary (ADR 0089). Craft's mono face is the first installed
 /// of `styles::craft::MONO` (`JetBrains Mono` when installed through fs-software, then our own list of mono faces, then the
 /// generic `monospace`). With Craft chosen, a missing mono face is reported once per process (here and in [`crate::use_style`]).
 pub fn register_fonts() {
     static ONCE: Once = Once::new();
-    ONCE.call_once(blinc_noto_emoji::register);
+    ONCE.call_once(|| {
+        blinc_noto_emoji::register();
+        crate::first_paint::settle_faces();
+    });
     if crate::chosen_style() == Some(fs_components_styles::StyleId::Craft) {
         crate::mono::warn_when_missing();
     }
