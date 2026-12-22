@@ -10,7 +10,7 @@ publish = ["freesynergy"]
 
 [dependencies]
 # The contract files as text (a crate of this repository, rooted in `contract/`).
-fs-components-contract = { path = "../../contract", version = "0.15.0", registry = "freesynergy" }
+fs-components-contract = { path = "../../contract", version = "0.15.1", registry = "freesynergy" }
 fs-types.workspace = true
 fs-records.workspace = true
 semver.workspace = true

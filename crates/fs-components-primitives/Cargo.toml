@@ -23,6 +23,6 @@ blinc_theme.workspace = true
 libc = "0.2"
 
 [dev-dependencies]
-fs-components-render = { path = "../fs-components-render", version = "0.15.0" }
+fs-components-render = { path = "../fs-components-render", version = "0.15.1" }
 # The file of the test of `test-access` lives in a folder that is removed on drop, also when an assert fails.
 tempfile = "3"
