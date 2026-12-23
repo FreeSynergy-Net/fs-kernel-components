@@ -7,9 +7,9 @@ use fs_components_core::form_read::FormInput;
 use fs_components_core::form_view::{DrawCtx, PlaceInfo};
 use fs_components_core::form_write::NoWrite;
 use fs_components_core::states::Load;
-use fs_components_mf2::{DateDir, date_names};
+use fs_kernel_mf2::{DateDir, date_names};
 use fs_components_styles::StyleId;
-use fs_components_words::{Locale, Weekday, Width, with_week_start};
+use fs_kernel_words::{Locale, Weekday, Width, with_week_start};
 
 fn ctx() -> DrawCtx {
     DrawCtx::new(
@@ -26,7 +26,7 @@ fn ctx() -> DrawCtx {
 fn host_ctx(tag: &str, week_start: &str) -> DrawCtx {
     let dir = DateDir::new(
         std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("../fs-components-mf2/tests/data/packed"),
+            .join("../fs-components-core/tests/data/packed"),
     );
     let locale = with_week_start(&Locale::parse(tag).unwrap(), week_start);
     let dates = date_names(&dir, &locale);

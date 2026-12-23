@@ -4,8 +4,8 @@
 //! Pattern: Value Object (the look of a reference, a closed set drawn in this one place); the proxy that asks the owner of the
 //! record for the name is the host's.
 
-use fs_components_mf2::{Mf2Texts, Source, language_files};
-use fs_components_words::Locale;
+use fs_kernel_mf2::{Mf2Texts, Source, language_files};
+use fs_kernel_words::Locale;
 
 /// The words this module brings (the placeholder of [`Referent::Waiting`] and the neutral mark).
 pub const TEXTS: &[Source] = language_files!("referent/texts/en.mf2", "referent/texts/de.mf2");

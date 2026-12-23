@@ -6,7 +6,7 @@
 
 use fs_components_commands::{Command, KeyNames, Platform, Resolved, TextKey, Toggle};
 
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 
 use crate::menu::{Menu, MenuEntry};
 use crate::standard::say;
@@ -103,10 +103,10 @@ fn command_entry(command: &Command, texts: &ModelTexts<'_>) -> MenuEntry {
 pub fn shell_words(locale: &Locale) -> impl Fn(&TextKey) -> String + use<> {
     let texts = shell_texts(locale);
     move |key| {
-        let said = fs_components_words::Words::say(
+        let said = fs_kernel_words::Words::say(
             &texts,
             &key.as_str().into(),
-            &fs_components_words::Args::new(),
+            &fs_kernel_words::Args::new(),
         );
         if said.is_found() {
             said.text().to_owned()

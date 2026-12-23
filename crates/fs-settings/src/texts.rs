@@ -5,7 +5,7 @@
 //!
 //! Pattern: Adapter (build time) – one source, the old keys are a second way to it.
 
-use fs_components_words::{CommonTexts, Templates, TextsError, add_texts};
+use fs_kernel_words::{CommonTexts, Templates, TextsError, add_texts};
 
 /// The English file.
 pub const TEXT_EN: &str = concat!(

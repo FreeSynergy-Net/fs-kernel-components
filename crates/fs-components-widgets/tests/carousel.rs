@@ -12,9 +12,9 @@ use blinc_core::events::event_types::KEY_DOWN;
 use blinc_layout::div::div;
 use blinc_layout::prelude::{RenderTree, text};
 use common::{Input, attr, frame, layout_with, serial};
-use fs_components_mf2::check_pairs;
+use fs_kernel_mf2::check_pairs;
 use fs_components_widgets::carousel::{Carousel, Labels, STYLES, State, TEXTS};
-use fs_components_words::{Locale, Localized};
+use fs_kernel_words::{Locale, Localized};
 
 type Log = Arc<Mutex<Vec<usize>>>;
 

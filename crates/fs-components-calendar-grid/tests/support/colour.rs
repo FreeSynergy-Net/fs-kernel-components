@@ -13,7 +13,7 @@ use fs_components_core::form_write::NoWrite;
 use fs_components_core::states::Load;
 use fs_components_fields::Look;
 use fs_components_styles::{Rgba, StyleId};
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 use ui::{draw_tree, layout};
 
 pub const W: f32 = 900.0;

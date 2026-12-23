@@ -150,7 +150,7 @@ pub fn opened(host: Arc<Host>) -> (Rig, Mount, Arc<Asked>) {
         fs_components_core::form_view::PlaceInfo::default(),
         (StyleId::Admin, false),
         Arc::new(str::to_owned),
-        fs_components_words::Locale::english(),
+        fs_kernel_words::Locale::english(),
         host,
         Arc::new(input),
     )

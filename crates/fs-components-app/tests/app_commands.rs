@@ -22,7 +22,7 @@ use fs_components_app::commands::{
     standard_menubar, with_standard,
 };
 use fs_components_app::{AppWidget, Menu, ModelTexts, shell_words};
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 use menu_common::Harness;
 use shortcuts_common::{key, log};
 

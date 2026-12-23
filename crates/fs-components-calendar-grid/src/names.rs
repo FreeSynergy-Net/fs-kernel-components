@@ -3,7 +3,7 @@
 //! Pattern: Adapter — the grid counts weekdays 0 (Monday) to 6 (Sunday), `DateNames` counts ISO 1 to 7; nothing here holds a
 //! word, every name comes from the injected [`DateNames`] (`DrawCtx.dates`).
 
-use fs_components_words::{DateNames, Weekday, Width};
+use fs_kernel_words::{DateNames, Weekday, Width};
 
 use crate::Day;
 

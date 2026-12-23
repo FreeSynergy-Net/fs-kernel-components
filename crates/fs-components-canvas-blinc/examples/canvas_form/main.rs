@@ -18,7 +18,7 @@ use fs_components_core::icon_named::set_icon_theme;
 use fs_components_core::icon_theme::{IconTheme, default_base_dirs};
 use fs_components_form::form_write::FormWrite;
 use fs_components_form::view2d::Pixel;
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 use fs_kernel_types::contract_name::CheckedName;
 
 use module::{Module, SAMPLE};

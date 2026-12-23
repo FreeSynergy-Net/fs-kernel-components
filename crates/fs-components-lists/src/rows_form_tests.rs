@@ -10,7 +10,7 @@ use fs_components_core::form_write::NoWrite;
 use fs_components_core::keys::Key;
 use fs_components_core::states::Load;
 use fs_components_styles::StyleId;
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 
 use crate::rows_form::columns_and_cells;
 

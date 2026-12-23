@@ -5,7 +5,7 @@
 //! Tests: model tests over the pure functions (no window).
 
 use fs_components_widgets::SlashLabels;
-use fs_components_words::{Locale, Localized};
+use fs_kernel_words::{Locale, Localized};
 
 use super::slash::{Kind, matching, query};
 

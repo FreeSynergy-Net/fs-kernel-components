@@ -7,8 +7,8 @@
 
 use fs_components_app::TEXTS;
 use fs_components_commands::{ParamType, notification_commands};
-use fs_components_mf2::{Mf2Texts, Source};
-use fs_components_words::{Args, Locale, TextId, Words};
+use fs_kernel_mf2::{Mf2Texts, Source};
+use fs_kernel_words::{Args, Locale, TextId, Words};
 
 fn keys() -> Vec<String> {
     let mut keys = Vec::new();

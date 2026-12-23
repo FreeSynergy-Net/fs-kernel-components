@@ -6,12 +6,12 @@
 
 use fs_components_core::form_view::DrawCtx;
 use fs_components_form::sorting::SortState;
-use fs_components_mf2::{Mf2Texts, Source, language_files};
-use fs_components_words::{Args, TextId, Words};
+use fs_kernel_mf2::{Mf2Texts, Source, language_files};
+use fs_kernel_words::{Args, TextId, Words};
 
 use super::head::sorted_text;
 
-/// The two language files; `fs_components_mf2::check_pairs(TEXTS)` must be empty (a test asserts it).
+/// The two language files; `fs_kernel_mf2::check_pairs(TEXTS)` must be empty (a test asserts it).
 pub const TEXTS: &[Source] = language_files!("texts/en.mf2", "texts/de.mf2");
 
 /// The text named `key` in the reader's language: the host's first, else this component's.

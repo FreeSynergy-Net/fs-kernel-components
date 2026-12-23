@@ -4,8 +4,8 @@
 //! renamed in one language; a parameter not passed to the message.
 
 use fs_components_filepicker::{Labels, Mode, Problem, ProblemCode, TEXTS};
-use fs_components_mf2::check_pairs;
-use fs_components_words::{Locale, Localized};
+use fs_kernel_mf2::check_pairs;
+use fs_kernel_words::{Locale, Localized};
 
 fn de() -> Labels {
     Labels::for_locale(&Locale::parse("de").unwrap())

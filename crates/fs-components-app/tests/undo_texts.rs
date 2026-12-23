@@ -7,8 +7,8 @@
 use fs_components_app::TEXTS;
 use fs_components_commands::standard::{REDO, UNDO};
 use fs_components_commands::standard_commands;
-use fs_components_mf2::{Mf2Texts, Source, check_pairs};
-use fs_components_words::{Args, Locale, TextId, Words};
+use fs_kernel_mf2::{Mf2Texts, Source, check_pairs};
+use fs_kernel_words::{Args, Locale, TextId, Words};
 
 #[test]
 fn undo_and_redo_have_their_words_in_both_languages() {

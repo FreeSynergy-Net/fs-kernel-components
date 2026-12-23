@@ -7,10 +7,10 @@ mod common;
 
 use blinc_layout::prelude::RenderTree;
 use common::{attr, layout_with, serial};
-use fs_components_mf2::check_pairs;
+use fs_kernel_mf2::check_pairs;
 use fs_components_widgets::meter::{Labels, Meter, STYLES, TEXTS, Zone, zone};
 use fs_components_widgets::slider::Scale;
-use fs_components_words::{Locale, Localized};
+use fs_kernel_words::{Locale, Localized};
 
 fn show(m: &Meter) -> RenderTree {
     layout_with(m.build(200.0), 400.0, 60.0, STYLES)

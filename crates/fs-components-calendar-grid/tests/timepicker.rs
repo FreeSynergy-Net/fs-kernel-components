@@ -15,7 +15,7 @@ use fs_components_calendar_grid::timepicker::{
 };
 use fs_components_fields::{KeysAsText, Look};
 use fs_components_styles::StyleId;
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 use ui::{Input, attr, frame, layout, serial};
 
 type Log = Arc<Mutex<Vec<String>>>;

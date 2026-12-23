@@ -16,7 +16,7 @@ use fs_components_form::page_scope::{MemoryScope, PageScope};
 use fs_components_lists::grid::STYLES as GRID_STYLES;
 use fs_components_lists::table::STYLES as TABLE_STYLES;
 use fs_components_styles::StyleId;
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 
 /// Blinc keeps theme and reactive state in process-wide singletons: one surface at a time.
 pub static ONE: std::sync::Mutex<()> = std::sync::Mutex::new(());

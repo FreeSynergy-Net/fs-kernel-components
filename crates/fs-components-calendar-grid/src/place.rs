@@ -7,7 +7,7 @@
 
 use fs_components_core::form_view::PlaceInfo;
 
-use fs_components_words::DateNames;
+use fs_kernel_words::DateNames;
 
 use crate::model::{Mode, Variant};
 use crate::names;

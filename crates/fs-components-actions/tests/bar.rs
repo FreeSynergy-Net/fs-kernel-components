@@ -8,7 +8,7 @@ use std::task::{Context, Poll, Waker};
 use fs_components_actions::{
     ActionBar, ActionStarter, ActionWords, ButtonState, Outcome, Start, StartReply,
 };
-use fs_components_words::Readable;
+use fs_kernel_words::Readable;
 use fs_kernel_interfaces::module::RecordId;
 use fs_kernel_interfaces::object::{FakeOffers, Locked, Offer, OffersScope, Resolved};
 use fs_kernel_types::ObjectName;
@@ -184,7 +184,7 @@ fn a_word_without_a_row_is_not_drawn_but_listed() {
 
 #[test]
 fn the_shipped_words_are_a_good_file_and_their_texts_exist_in_english_and_german() {
-    use fs_components_words::common_texts;
+    use fs_kernel_words::common_texts;
     use fs_kernel_types::{BasicValue, Language, Lookup, Required, Variants};
     let texts = common_texts().expect("common texts");
     let required = Required::new(vec![

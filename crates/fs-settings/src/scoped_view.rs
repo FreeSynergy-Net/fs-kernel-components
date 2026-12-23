@@ -6,7 +6,7 @@
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
-use fs_components_words::TextId;
+use fs_kernel_words::TextId;
 use fs_kernel_decision::{Reasons, Ruling};
 use fs_kernel_types::value_kind::{ValueKind, ValueKindName};
 

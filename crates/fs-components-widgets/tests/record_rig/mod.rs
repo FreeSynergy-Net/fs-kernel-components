@@ -10,7 +10,7 @@ use fs_components_core::form_write::{FormWrite, Gesture, WriteArg, WriteDone, Wr
 use fs_components_core::menu::MenuLine;
 use fs_components_core::page_scope::{MemoryScope, PageScope};
 use fs_components_styles::StyleId;
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 
 pub type Log = Arc<Mutex<Vec<String>>>;
 

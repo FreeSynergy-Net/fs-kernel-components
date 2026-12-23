@@ -14,7 +14,7 @@ use crate::disabled::{Disabled, Labels};
 use crate::keys::{Handled, Key, KeyEvent, bind_keys};
 use crate::live::Live;
 use crate::roving::Axis;
-use fs_components_words::{Locale, Localized};
+use fs_kernel_words::{Locale, Localized};
 
 type OnPress = Arc<dyn Fn(&str, bool) + Send + Sync>;
 

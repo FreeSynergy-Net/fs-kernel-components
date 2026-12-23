@@ -13,7 +13,7 @@ use fs_components_core::states::Load;
 use fs_components_styles::StyleId;
 use fs_components_widgets::select::form_view::View;
 use fs_components_widgets::select::{Entry, Labels, Props, Select};
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 
 pub const SCOPE: &str = "boards";
 

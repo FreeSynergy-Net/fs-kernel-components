@@ -8,11 +8,11 @@ mod common;
 use std::sync::{Arc, Mutex};
 
 use common::{Input, layout, serial, size_of};
-use fs_components_mf2::check_pairs;
+use fs_kernel_mf2::check_pairs;
 use fs_components_widgets::help::{
     Help, HelpBlock, HelpError, HelpSource, Labels, Outcome, TEXTS, purpose_of, resolve,
 };
-use fs_components_words::{Locale, Localized};
+use fs_kernel_words::{Locale, Localized};
 
 /// A source with one answer for every question.
 struct Fixed(Result<Option<HelpBlock>, HelpError>);

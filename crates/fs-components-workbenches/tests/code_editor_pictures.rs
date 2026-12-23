@@ -20,7 +20,7 @@ use fs_components_core::form_write::{FormWrite, WriteArg, WriteDone, WriteRefuse
 use fs_components_core::states::Load;
 use fs_components_render::{Canvas, RenderError, draw_to_png};
 use fs_components_styles::StyleId;
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 use fs_components_workbenches::code_editor::View;
 
 const PAGE: &str = "# FreeSynergy\n\nA short page.\n\n## Install\n\n- one\n- two\n- three\n\n```rust\nfn main() {\n    println!(\"hi\"); // greeting\n}\n```\n\n## Config\n\n```toml\n[server]\nport = 8080\n```\n";

@@ -181,8 +181,8 @@ fn a_migrating_store_reads_the_old_layout_and_writes_only_to_the_new_store() {
 fn every_text_of_the_row_table_has_both_languages_and_the_codes_have_texts() {
     use fs_components_form::sorting::ColumnKey;
     use fs_components_lists::row_table::LayoutProblem;
-    use fs_components_mf2::{Mf2Texts, check_pairs};
-    use fs_components_words::Locale;
+    use fs_kernel_mf2::{Mf2Texts, check_pairs};
+    use fs_kernel_words::Locale;
     assert_eq!(
         check_pairs(fs_components_lists::row_table::words::TEXTS),
         Vec::<String>::new()
@@ -226,8 +226,8 @@ fn every_text_of_the_row_table_has_both_languages_and_the_codes_have_texts() {
 fn the_direction_is_said_in_words_in_both_languages_and_an_unsorted_head_says_nothing() {
     use fs_components_form::sorting::{SortDirection, SortState};
     use fs_components_lists::row_table::sorted_text;
-    use fs_components_mf2::Mf2Texts;
-    use fs_components_words::Locale;
+    use fs_kernel_mf2::Mf2Texts;
+    use fs_kernel_words::Locale;
     let texts = |tag: &str| {
         Mf2Texts::new(
             fs_components_lists::row_table::words::TEXTS,
@@ -246,8 +246,8 @@ fn the_direction_is_said_in_words_in_both_languages_and_an_unsorted_head_says_no
 /// The aria label of a sorted head is ONE message with arguments (title, direction): it must fill in both languages.
 #[test]
 fn the_head_label_message_fills_its_arguments_in_both_languages() {
-    use fs_components_mf2::Mf2Texts;
-    use fs_components_words::{Args, Locale, TextId, Words};
+    use fs_kernel_mf2::Mf2Texts;
+    use fs_kernel_words::{Args, Locale, TextId, Words};
     for locale in [Locale::english(), Locale::parse("de").expect("de")] {
         let args = Args::new().text("title", "Name").text("direction", "X");
         let said = Mf2Texts::new(fs_components_lists::row_table::words::TEXTS, &locale)

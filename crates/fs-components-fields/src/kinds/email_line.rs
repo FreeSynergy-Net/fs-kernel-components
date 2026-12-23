@@ -4,7 +4,7 @@
 //! the same `EmailAddress` of the contract crate as in the two-part variant, applied to the whole typed text.
 
 use fs_components_styles::{IconName, icon_names};
-use fs_components_words::TextId;
+use fs_kernel_words::TextId;
 use fs_kernel_types::values::{ContactValue, EmailAddress};
 
 use super::Email;

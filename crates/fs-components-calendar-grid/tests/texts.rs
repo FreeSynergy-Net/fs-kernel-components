@@ -8,7 +8,7 @@ use fs_components_calendar_grid::texts::{
     CalendarTexts, Chain, KEYS, TEXTS, pairs_missing, view_key,
 };
 use fs_components_fields::{KeysAsText, Say};
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 
 fn locale(tag: &str) -> Locale {
     Locale::parse(tag).unwrap()

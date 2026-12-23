@@ -179,7 +179,7 @@ fn quit_closes_the_window_and_the_words_of_the_shell_are_paired() {
         "the program is not asked about Quit"
     );
     assert_eq!(
-        fs_components_mf2::check_pairs(fs_components_app::TEXTS),
+        fs_kernel_mf2::check_pairs(fs_components_app::TEXTS),
         Vec::<String>::new()
     );
     let _ = std::fs::remove_dir_all(f.dir);

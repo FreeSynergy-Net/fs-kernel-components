@@ -5,7 +5,7 @@
 
 use std::sync::OnceLock;
 
-use fs_components_words::{CommonTexts, Templates, TextsError, add_texts};
+use fs_kernel_words::{CommonTexts, Templates, TextsError, add_texts};
 
 use crate::style::{Style, StyleId};
 use crate::styles;

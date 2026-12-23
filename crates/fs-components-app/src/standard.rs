@@ -13,8 +13,8 @@
 use std::sync::{Arc, Mutex};
 
 use fs_components_commands::standard::SETTINGS;
-use fs_components_mf2::Mf2Texts;
-use fs_components_words::{Args, Locale, TextId, Words};
+use fs_kernel_mf2::Mf2Texts;
+use fs_kernel_words::{Args, Locale, TextId, Words};
 
 use crate::error::AppError;
 use crate::language::{LanguageChoice, LanguageControl, Scope};

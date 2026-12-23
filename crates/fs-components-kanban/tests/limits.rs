@@ -9,7 +9,7 @@
 
 use fs_components_fields::Limit;
 use fs_components_kanban::{Card, DEFAULT_FACTS, FACTS_SETTING, FieldSlot};
-use fs_components_mf2::{Source, check_pairs};
+use fs_kernel_mf2::{Source, check_pairs};
 
 use fs_components_kanban::limits::{TEXT_DE, TEXT_EN};
 

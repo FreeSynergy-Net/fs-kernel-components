@@ -6,8 +6,8 @@
 use std::sync::Arc;
 
 use fs_components_fields::Say;
-use fs_components_mf2::{Mf2Texts, Source, language_files};
-use fs_components_words::{Args, Locale, TextId, Words};
+use fs_kernel_mf2::{Mf2Texts, Source, language_files};
+use fs_kernel_words::{Args, Locale, TextId, Words};
 
 /// The two language files.
 pub const TEXTS: &[Source] = language_files!("texts/en.mf2", "texts/de.mf2");

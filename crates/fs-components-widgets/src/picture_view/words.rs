@@ -4,7 +4,7 @@
 //! no sentence, the rule of `said_or`), the catalog of this block (`texts/*.mf2`, ADR 0057) answers. There is no table of words in code.
 
 use fs_components_core::form_view::{DrawCtx, said_or};
-use fs_components_mf2::{Mf2Texts, Source, check_pairs, language_files};
+use fs_kernel_mf2::{Mf2Texts, Source, check_pairs, language_files};
 
 /// The two language files; `check_pairs(TEXTS)` must be empty (a test asserts it).
 pub const TEXTS: &[Source] = language_files!("texts/en.mf2", "texts/de.mf2");

@@ -5,7 +5,7 @@
 use blinc_cn::cn;
 use blinc_cn::components::button::{ButtonSize, ButtonVariant};
 use blinc_layout::div::{Div, div};
-use fs_components_words::Width;
+use fs_kernel_words::Width;
 
 use crate::handle::CalendarGrid;
 use crate::model::Nav;

@@ -26,7 +26,7 @@ use fs_components_core::states::Load;
 use fs_components_styles::StyleId;
 use fs_components_widgets::detail_page::form_view::{FIELDS, sheet};
 use fs_components_widgets::detail_page::{Field, FieldKind, Section, Sheet, page};
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 
 fn field(name: &str, block: &str) -> FieldInfo {
     FieldInfo::new(name, block)

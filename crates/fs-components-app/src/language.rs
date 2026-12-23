@@ -8,7 +8,7 @@
 
 use std::sync::Arc;
 
-use fs_components_words::{Env, LanguageSetting, Locale, Resolved, load_and_resolve};
+use fs_kernel_words::{Env, LanguageSetting, Locale, Resolved, load_and_resolve};
 
 /// Which setting a choice changes.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

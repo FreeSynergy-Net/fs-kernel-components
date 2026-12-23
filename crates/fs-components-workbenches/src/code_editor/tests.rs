@@ -10,7 +10,7 @@ use fs_components_core::form_view::prelude::*;
 use fs_components_core::form_write::{FormWrite, WriteArg, WriteDone, WriteRefused, WriteValue};
 use fs_components_core::states::Load;
 use fs_components_styles::StyleId;
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 
 use super::View;
 use super::wiring::Wiring;

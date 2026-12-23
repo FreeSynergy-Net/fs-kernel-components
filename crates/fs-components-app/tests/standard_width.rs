@@ -5,7 +5,7 @@
 mod menu_common;
 
 use fs_components_app::{FrontendItem, LanguageChoice, LanguageControl, Scope};
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 use menu_common::fixture::entry;
 use menu_common::standard::{SUB, fixture_in, labels, menus};
 

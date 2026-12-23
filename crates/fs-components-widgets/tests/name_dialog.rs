@@ -8,9 +8,9 @@ use std::sync::{Arc, Mutex};
 
 use blinc_layout::prelude::RenderTree;
 use common::{Input, background, draw, ink, layout, serial, size_of};
-use fs_components_mf2::check_pairs;
+use fs_kernel_mf2::check_pairs;
 use fs_components_widgets::name_dialog::{Labels, NameDialog, Purpose, TEXTS};
-use fs_components_words::{Locale, Localized};
+use fs_kernel_words::{Locale, Localized};
 
 fn de() -> Labels {
     Labels::for_locale(&Locale::parse("de").unwrap())

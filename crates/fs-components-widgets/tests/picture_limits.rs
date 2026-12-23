@@ -18,7 +18,7 @@ use fs_components_core::contents::ContentOutcome;
 use fs_components_widgets::picture_view::{
     CEILING_BYTES, CEILING_PIXELS, PictureLimits, Reading, Shown,
 };
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 use picture_support::formats::{bmp, gif, jpeg, png_claiming, svg, webp};
 use picture_support::{KNOWN, ctx, host_saying, input, png};
 

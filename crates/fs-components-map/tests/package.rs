@@ -16,7 +16,7 @@ use fs_components_core::tile_port::{NoTilePort, TilePort};
 use fs_components_form::load_state::Load;
 use fs_components_map::{TEXTS, package};
 use fs_components_styles::StyleId;
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 use fs_kernel_components::check_component_registry;
 use fs_kernel_types::CheckedName;
 use fs_tiles::TileSource;
@@ -103,7 +103,7 @@ fn a_source_given_through_the_context_reaches_the_surface_and_says_no_notice() {
 
 #[test]
 fn the_two_language_files_are_a_pair_and_say_the_notice() {
-    assert_eq!(fs_components_mf2::check_pairs(TEXTS), Vec::<String>::new());
+    assert_eq!(fs_kernel_mf2::check_pairs(TEXTS), Vec::<String>::new());
     for source in TEXTS {
         assert!(
             source

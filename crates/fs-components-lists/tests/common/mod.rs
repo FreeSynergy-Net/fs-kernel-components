@@ -23,7 +23,7 @@ use fs_components_form::place_info::PlaceInfo;
 use fs_components_form::state::Reason;
 use fs_components_lists::list::{ListComponent, ListItem, ListModel, MoreAsked, PartSpec};
 use fs_components_styles::StyleId;
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 use fs_kernel_types::contract_name::CheckedName;
 use fs_kernel_types::value_kind::{PartName, ValueKindName};
 use fs_kernel_types::{Choice, Page, PageCursor};

@@ -14,7 +14,7 @@ use blinc_layout::div::div;
 use fs_components_app::{AppWidget, Element, Screen, Surface};
 use fs_components_commands::{Arrangement, Command, Commands, MenuItem, resolve};
 use fs_components_widgets::dropdown::{Align, dropdown};
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 use menu_common::Harness;
 
 /// A dropdown of three command lines: free, off for now, not finished yet (German reasons' language: `de`).

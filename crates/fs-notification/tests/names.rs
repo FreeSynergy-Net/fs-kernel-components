@@ -4,7 +4,7 @@
 //! (`a_message_keeps_the_code_of_another_crate`); a code is missing from `ALL` or has no text (`every_code_has_its_text_in_both_languages`).
 mod support;
 
-use fs_components_mf2::{Source, check_pairs};
+use fs_kernel_mf2::{Source, check_pairs};
 use fs_kernel_types::coded::{Coded, ErrorCode, Param};
 use fs_notification::{
     ActionId, Category, Message, NoteId, NotificationCode, NotificationSettings, Scope, TEXT_DE,

@@ -1,7 +1,7 @@
 //! Every built-in style brings the text its descriptor names, in English and German.
 
 use fs_components_styles::{StyleId, add_style_texts};
-use fs_components_words::{Common, CommonTexts, Readable};
+use fs_kernel_words::{Common, CommonTexts, Readable};
 use fs_kernel_types::{
     BasicValue, CommonSets, Language, LanguageChain, ObjectName, Surroundings, Used,
 };

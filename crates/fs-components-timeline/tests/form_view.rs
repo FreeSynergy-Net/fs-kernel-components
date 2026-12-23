@@ -18,7 +18,7 @@ use fs_components_core::keys::Key;
 use fs_components_core::states::Load;
 use fs_components_styles::StyleId;
 use fs_components_timeline::form_view::{View, WIDGET};
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 use ui::{Input, draw_tree, frame, layout, serial};
 
 const W: f32 = 1000.0;

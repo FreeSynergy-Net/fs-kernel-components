@@ -186,7 +186,7 @@ fn mounted() -> (Rig, Arc<dyn fs_components_core::form_view::BlincMounted>) {
         fs_components_core::form_view::PlaceInfo::default(),
         (StyleId::Admin, false),
         Arc::new(str::to_owned),
-        fs_components_words::Locale::english(),
+        fs_kernel_words::Locale::english(),
         Arc::new(Host),
         Arc::new(input),
     );

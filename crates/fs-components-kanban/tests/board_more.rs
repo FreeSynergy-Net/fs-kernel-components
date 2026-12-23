@@ -16,7 +16,7 @@ use board_common::Rig;
 use fs_components_kanban::{
     BoardBench, Card, Column, FieldSlot, Labels, Limit, MemoryBoard, card_meta, card_more,
 };
-use fs_components_words::{Locale, Localized};
+use fs_kernel_words::{Locale, Localized};
 
 fn slot(i: usize) -> FieldSlot {
     FieldSlot::new("field-email", "label.email", &format!("a{i}@example.org"))

@@ -23,7 +23,7 @@ use fs_components_core::form_write::{FormWrite, WriteArg, WriteDone, WriteRefuse
 use fs_components_core::states::Load;
 use fs_components_kanban::View;
 use fs_components_styles::StyleId;
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 
 /// A module that keeps the rows: a move changes the column of the card, a rename the title of the column.
 struct Host {

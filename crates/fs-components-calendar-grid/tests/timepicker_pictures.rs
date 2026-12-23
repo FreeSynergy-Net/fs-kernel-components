@@ -11,7 +11,7 @@ use blinc_layout::div::div;
 use fs_components_calendar_grid::TimePicker;
 use fs_components_fields::{KeysAsText, Look};
 use fs_components_styles::StyleId;
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 use ui::{draw_tree, layout_with, serial};
 
 const W: f32 = 460.0;

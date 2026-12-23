@@ -6,7 +6,7 @@
 use blinc_cn::components::button::ButtonSize;
 use blinc_layout::div::{Div, div};
 use fs_components_fields::Look;
-use fs_components_words::Width;
+use fs_kernel_words::Width;
 
 use super::painter::{CellPainter, Frame};
 use super::parts::{at, day_number, item_look};

@@ -18,7 +18,7 @@ use fs_components_core::states::Load;
 use fs_components_styles::StyleId;
 use fs_components_widgets::select::at_start_named;
 use fs_components_widgets::select::form_view::View;
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 use select_removal_rig::{SCOPE, entries, input};
 
 type Seen = Arc<Mutex<Vec<Option<String>>>>;

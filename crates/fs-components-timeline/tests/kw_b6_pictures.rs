@@ -14,7 +14,7 @@ mod ui;
 
 use fs_components_core::form_view::PlaceInfo;
 use fs_components_timeline::*;
-use fs_components_words::Width;
+use fs_kernel_words::Width;
 use host::{bars_timeline, seed_records};
 use ui::{draw_tree, layout, serial};
 

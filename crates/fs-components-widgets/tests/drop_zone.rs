@@ -8,9 +8,9 @@ use std::sync::{Arc, Mutex};
 
 use blinc_core::events::event_types::{FILE_DRAG_LEAVE, FILE_DRAG_OVER, FILE_DROP};
 use common::{Input, attr, frame, layout, serial};
-use fs_components_mf2::check_pairs;
+use fs_kernel_mf2::check_pairs;
 use fs_components_widgets::drop_zone::{DropZone, Labels, TEXTS};
-use fs_components_words::{Locale, Localized};
+use fs_kernel_words::{Locale, Localized};
 
 type Log = Arc<Mutex<Vec<&'static str>>>;
 

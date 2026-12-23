@@ -2,8 +2,8 @@
 //!
 //! Pattern: Factory method (`Localized::for_locale`) over embedded `MessageFormat` 2 files; `Default` is English.
 
-use fs_components_mf2::{Mf2Texts, Source, language_files};
-use fs_components_words::{Args, Locale, Localized, TextId, Words};
+use fs_kernel_mf2::{Mf2Texts, Source, language_files};
+use fs_kernel_words::{Args, Locale, Localized, TextId, Words};
 
 /// Every word the composer draws.
 #[non_exhaustive]
@@ -27,7 +27,7 @@ pub struct Labels {
     pub draft_failed: String,
 }
 
-/// The two language files of the composer; `fs_components_mf2::check_pairs(TEXTS)` must be empty (a test asserts it).
+/// The two language files of the composer; `fs_kernel_mf2::check_pairs(TEXTS)` must be empty (a test asserts it).
 pub const TEXTS: &[Source] = language_files!("texts/en.mf2", "texts/de.mf2");
 
 impl Localized for Labels {

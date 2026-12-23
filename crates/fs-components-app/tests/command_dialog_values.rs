@@ -226,7 +226,7 @@ fn a_person_is_chosen_through_the_picker_and_sent_as_its_reference() {
 #[test]
 fn the_words_have_a_german_twin_for_every_english_one() {
     assert_eq!(
-        fs_components_mf2::check_pairs(fs_components_app::ASK_TEXTS),
+        fs_kernel_mf2::check_pairs(fs_components_app::ASK_TEXTS),
         Vec::<String>::new()
     );
 }

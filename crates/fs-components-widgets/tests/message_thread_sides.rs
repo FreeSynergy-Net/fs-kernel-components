@@ -17,12 +17,12 @@ use common::serial;
 use fs_components_core::form_view::{DrawCtx, PlaceInfo};
 use fs_components_core::form_write::NoWrite;
 use fs_components_widgets::message_thread::{Item, Reading, Side};
-use fs_components_words::{DateNames, Width};
+use fs_kernel_words::{DateNames, Width};
 use thread_support::{ANNA, ME, count, ctx, drawn, host, input, msg};
 
 fn sides(data: &fs_components_core::form_read::FormInput, east: i16) -> Vec<(String, Side)> {
     let h = host(&[]);
-    Reading::of(data, &ctx(&h, fs_components_words::Locale::english(), east))
+    Reading::of(data, &ctx(&h, fs_kernel_words::Locale::english(), east))
         .items
         .into_iter()
         .filter_map(|i| match i {
@@ -77,7 +77,7 @@ fn without_a_viewer_nothing_is_own() {
         PlaceInfo::default(),
         (fs_components_styles::StyleId::Admin, false),
         std::sync::Arc::new(str::to_owned),
-        fs_components_words::Locale::english(),
+        fs_kernel_words::Locale::english(),
         std::sync::Arc::new(NoWrite),
         std::sync::Arc::new(|| input(Vec::new())),
     );
@@ -118,7 +118,7 @@ fn a_day_line_stands_at_the_midnight_of_the_viewers_zone() {
     // Two hours east: a is 23:30 on 1 Dec, b and c are on 2 Dec -> two lines, but a and b no longer share a day.
     let east = Reading::of(
         &data,
-        &ctx(&host(&[]), fs_components_words::Locale::english(), 120),
+        &ctx(&host(&[]), fs_kernel_words::Locale::english(), 120),
     );
     let days: Vec<usize> = east
         .items
@@ -142,7 +142,7 @@ fn the_day_heading_comes_from_the_date_names() {
     )]);
     let tree = drawn(data, &host(&[]), 0);
     // The date names of the context (here the neutral ones); a host with a language package gives the words of its language.
-    let expected = fs_components_mf2::NeutralDateNames.day_title(2026, 12, 24, Width::Long);
+    let expected = fs_kernel_mf2::NeutralDateNames.day_title(2026, 12, 24, Width::Long);
     assert_eq!(
         thread_support::texts_in(&tree, "message-thread-day"),
         [expected]
@@ -166,7 +166,7 @@ fn the_unread_line_stands_before_the_first_unread_message() {
     ]);
     let reading = Reading::of(
         &data,
-        &ctx(&host(&[]), fs_components_words::Locale::english(), 0),
+        &ctx(&host(&[]), fs_kernel_words::Locale::english(), 0),
     );
     let shape: Vec<&str> = reading
         .items

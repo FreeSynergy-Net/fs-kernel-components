@@ -29,7 +29,7 @@ use fs_components_form::form_write::{FormWrite, Gesture, WriteArg, WriteDone, Wr
 use fs_components_form::menu::{Asks, MenuLine};
 use fs_components_render::{Canvas, RenderError, draw_to_png};
 use fs_components_styles::StyleId;
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 
 type Log = Arc<Mutex<Vec<String>>>;
 

@@ -16,7 +16,7 @@ use fs_components_core::form_write::NoWrite;
 use fs_components_core::states::Load;
 use fs_components_styles::StyleId;
 use fs_components_widgets::plan::form_view::View;
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 
 fn row(key: &str, label: &str, done: &str, group: &str, facts: &[&str]) -> FormRow {
     let r = FormRow::of(key, &[("label", label), ("done", done), ("group", group)]);

@@ -4,7 +4,7 @@
 //! Pattern: Ports and Adapters (a published port of the adapter: the element names the words it needs and brings them, the host
 //! only passes them on). Deviation: it is data (a list and two files), not a trait, because the host needs nothing else than the ids.
 
-use fs_components_mf2::{Source, language_files};
+use fs_kernel_mf2::{Source, language_files};
 
 /// The refusal codes of the host that have a sentence (`kanban.refused.<code>`); a code outside this list shows as its key.
 pub const REFUSED_CODES: &[&str] = &[
@@ -41,7 +41,7 @@ pub const KEYS: &[&str] = &[
     "kanban.refused.failed",
 ];
 
-/// The two language files of these keys; `fs_components_mf2::check_pairs(TEXTS)` must be empty (a test asserts it).
+/// The two language files of these keys; `fs_kernel_mf2::check_pairs(TEXTS)` must be empty (a test asserts it).
 pub const TEXTS: &[Source] = language_files!("../texts/form-en.mf2", "../texts/form-de.mf2");
 
 /// The MF2 id of a key (the ids carry a hyphen where the key has a dot).

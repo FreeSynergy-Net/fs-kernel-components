@@ -1,11 +1,11 @@
 //! Where the number format of a language comes from.
 //!
 //! Pattern: Strategy – [`NumberFormatSource`] answers the format of a locale; [`CldrNumberFormats`] reads the CLDR symbols through
-//! the same formatter and locale fallback `fs-components-mf2` prints numbers with (`NumberSymbols`), so there is no second table. A
+//! the same formatter and locale fallback `fs-kernel-mf2` prints numbers with (`NumberSymbols`), so there is no second table. A
 //! host with a fuller profile store (a person's own override) brings its own source on top.
 
-use fs_components_mf2::NumberSymbols;
-use fs_components_words::Locale;
+use fs_kernel_mf2::NumberSymbols;
+use fs_kernel_words::Locale;
 
 use super::format::NumberFormat;
 
@@ -15,7 +15,7 @@ pub trait NumberFormatSource: Send + Sync {
     fn format(&self, locale: &Locale) -> NumberFormat;
 }
 
-/// The CLDR symbols of the language, as `fs-components-mf2` prints them; a language the data cannot answer for reads in the
+/// The CLDR symbols of the language, as `fs-kernel-mf2` prints them; a language the data cannot answer for reads in the
 /// canonical form.
 #[derive(Debug, Clone, Copy, Default)]
 pub struct CldrNumberFormats;

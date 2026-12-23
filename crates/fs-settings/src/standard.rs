@@ -10,7 +10,7 @@
 
 use std::collections::BTreeMap;
 
-use fs_components_words::WEEK_START_CHOICES;
+use fs_kernel_words::WEEK_START_CHOICES;
 use fs_kernel_types::coded::Coded;
 use fs_kernel_types::{BasicValue, TimeZoneName};
 
@@ -53,7 +53,7 @@ pub const FRONTEND: (&str, &str) = ("shell", "frontend");
 pub const REFRESH: (&str, &str) = ("shell", "refresh-ms");
 
 /// `fs.shell.week-start`: the first day of the week, `auto` (CLDR of the region) or `mon` … `sun`. The host hangs it on the locale as
-/// `-u-fw-<day>` (`fs_components_words::with_week_start`) before it asks for the date names. Default `auto`.
+/// `-u-fw-<day>` (`fs_kernel_words::with_week_start`) before it asks for the date names. Default `auto`.
 pub const WEEK_START: (&str, &str) = ("shell", "week-start");
 
 /// The settings of the shell that are data (`catalog/settings.toml`).

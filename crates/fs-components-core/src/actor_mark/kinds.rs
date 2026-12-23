@@ -2,8 +2,8 @@
 //!
 //! Pattern: Value Object ([`KindKey`]) + Strategy ([`ActorKindMark`]).
 
-use fs_components_mf2::Mf2Texts;
-use fs_components_words::Locale;
+use fs_kernel_mf2::Mf2Texts;
+use fs_kernel_words::Locale;
 use fs_kernel_registry::Keyed;
 
 use super::TEXTS;

@@ -9,7 +9,6 @@
 # Checked by crates/fs-components-catalog/tests/layers.rs.
 
 [layers]
-fs-components-words = 0
 fs-kernel-components-looks = 0
 fs-components-styles = 5
 fs-components-commands = 0
@@ -20,7 +19,6 @@ fs-components-editor = 0
 fs-components-charts = 0
 fs-components-replay = 0
 fs-components = 90
-fs-components-mf2 = 3
 fs-components-form = 15
 fs-components-actions = 16
 fs-kernel-components = 5

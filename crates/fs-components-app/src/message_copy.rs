@@ -9,7 +9,7 @@
 
 use fs_components_commands::{Clip, ClipRefused, ClipSurface, Clipboard, EditCommand};
 
-use fs_components_words::{Locale, Words};
+use fs_kernel_words::{Locale, Words};
 
 use crate::privacy::Privacy;
 use crate::shell::Status;
@@ -118,8 +118,8 @@ impl AppWidget {
         Arc::new(move || {
             if this.copy_status().is_err() {
                 let message = shell_texts(&this.locale()).say(
-                    &fs_components_words::TextId::new(COPY_REFUSED_TEXT),
-                    &fs_components_words::Args::new(),
+                    &fs_kernel_words::TextId::new(COPY_REFUSED_TEXT),
+                    &fs_kernel_words::Args::new(),
                 );
                 this.set_status(Some(Status::Problem(message.text().to_owned())));
             }
@@ -136,8 +136,8 @@ impl AppWidget {
     pub(crate) fn copy_label(&self) -> String {
         shell_texts(&self.locale())
             .say(
-                &fs_components_words::TextId::new(COPY_TEXT),
-                &fs_components_words::Args::new(),
+                &fs_kernel_words::TextId::new(COPY_TEXT),
+                &fs_kernel_words::Args::new(),
             )
             .text()
             .to_owned()

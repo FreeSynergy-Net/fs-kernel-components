@@ -10,7 +10,7 @@ use fs_components_styles::{IconName, icon_names};
 use fs_kernel_types::values::{ContactValue, PhoneNumber};
 
 use super::email::padded;
-use fs_components_words::TextId;
+use fs_kernel_words::TextId;
 
 use super::phone_line::PhoneLine;
 use crate::field::{BasicField, Segment, is_blank};

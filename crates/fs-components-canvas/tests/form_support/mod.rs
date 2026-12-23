@@ -23,7 +23,7 @@ use fs_components_form::load_state::Load;
 use fs_components_form::place_info::PlaceInfo;
 use fs_components_form::state::{Allowed, Aspect, HasState, Reason};
 use fs_components_styles::StyleId;
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 use fs_kernel_decision::Ruling;
 use fs_kernel_types::contract_name::CheckedName;
 use fs_kernel_types::value_kind::ValueKindName;

@@ -5,8 +5,8 @@
 
 use fs_components_app::TEXTS;
 use fs_components_commands::{FrontendRow, frontend_command};
-use fs_components_mf2::{Mf2Texts, Source, check_pairs};
-use fs_components_words::{Args, Locale, TextId, Words};
+use fs_kernel_mf2::{Mf2Texts, Source, check_pairs};
+use fs_kernel_words::{Args, Locale, TextId, Words};
 
 #[test]
 fn every_text_of_layout_frontend_exists_in_both_languages() {

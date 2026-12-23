@@ -8,11 +8,11 @@ use std::sync::{Arc, Mutex};
 
 use blinc_layout::div::div;
 use common::{Input, layout, serial};
-use fs_components_mf2::check_pairs;
+use fs_kernel_mf2::check_pairs;
 use fs_components_widgets::dialogs::{
     ChoiceDialog, ChoiceOption, ConfirmDialog, Labels, LicenseDialog, TEXTS, modal,
 };
-use fs_components_words::{Locale, Localized};
+use fs_kernel_words::{Locale, Localized};
 
 type Log = Arc<Mutex<Vec<String>>>;
 

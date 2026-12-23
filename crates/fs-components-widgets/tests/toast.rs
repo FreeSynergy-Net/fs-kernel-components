@@ -7,10 +7,10 @@ mod common;
 use std::sync::{Arc, Mutex};
 
 use common::{Input, frame, layout, serial};
-use fs_components_mf2::check_pairs;
+use fs_kernel_mf2::check_pairs;
 use fs_components_widgets::states::Severity;
 use fs_components_widgets::toast::{Labels, MAX_VISIBLE, TEXTS, Toast, Toasts};
-use fs_components_words::{Locale, Localized};
+use fs_kernel_words::{Locale, Localized};
 
 fn stack() -> Toasts {
     Toasts::new(&Labels::default())

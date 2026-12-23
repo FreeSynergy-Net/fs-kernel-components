@@ -17,7 +17,7 @@ use fs_components_core::form_view::prelude::*;
 use fs_components_core::form_write::NoWrite;
 use fs_components_core::states::Load;
 use fs_components_styles::StyleId;
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 
 const FIELDS: [(&str, &str); 3] = [
     ("organizations", "Organization"),

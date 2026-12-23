@@ -10,7 +10,7 @@
 
 use std::sync::Arc;
 
-use fs_components_words::{Args, TextId, Words};
+use fs_kernel_words::{Args, TextId, Words};
 use fs_settings::{Actor, Coded, SettingCode, SettingKey, Settings, Surface, Target, Value};
 
 /// The word of the choice that means "ask": it is never offered as an action and never remembered.

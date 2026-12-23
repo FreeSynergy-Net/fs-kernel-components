@@ -6,7 +6,7 @@
 use fs_components_core::form_view::DrawCtx;
 use fs_components_core::states::{Labels, PartialNotice};
 
-use fs_components_words::Localized;
+use fs_kernel_words::Localized;
 
 use super::Day;
 
