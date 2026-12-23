@@ -11,11 +11,11 @@ use std::sync::{Arc, Mutex, PoisonError};
 use fs_components_actions::{ActionBar, ActionStarter, ActionWords, Outcome, Start, StartReply};
 use fs_components_widgets::Key;
 use fs_components_widgets::toolbar::actions::{ActionRow, items};
-use fs_kernel_words::common_texts;
 use fs_kernel_interfaces::module::RecordId;
 use fs_kernel_interfaces::object::{Locked, Offer, Offers, OffersScope, Resolved};
 use fs_kernel_types::contract_name::{CheckedName, CommandWord, KindName, WorkflowName};
 use fs_kernel_types::{BasicValue, CommonSets, Language, LanguageChain, ObjectName, Surroundings};
+use fs_kernel_words::common_texts;
 
 fn word(text: &str) -> CommandWord {
     CommandWord::parse(text).expect("word")

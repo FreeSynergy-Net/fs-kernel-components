@@ -6,10 +6,10 @@
 
 use std::sync::Arc;
 
-use fs_kernel_mf2::NeutralDateNames;
 use fs_components_styles::{Style, StyleId};
-use fs_kernel_words::{DateNames, Locale};
+use fs_kernel_mf2::NeutralDateNames;
 use fs_kernel_types::{Clock, SystemClock};
+use fs_kernel_words::{DateNames, Locale};
 
 use crate::contents::{Contents, NoContents};
 use crate::drive::{Drive, InlineDrive};

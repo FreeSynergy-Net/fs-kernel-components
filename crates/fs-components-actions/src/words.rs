@@ -3,9 +3,9 @@
 //! Pattern: Registry over data - `data/action-words.toml` lists the function words in the order the buttons stand, each with the
 //! shared text that labels it and the icon name. A new word is a row in the file, never code.
 
-use fs_kernel_words::Common;
 use fs_kernel_types::ObjectName;
 use fs_kernel_types::contract_name::{CheckedName, CommandWord};
+use fs_kernel_words::Common;
 use serde::Deserialize;
 use std::fmt;
 

@@ -10,9 +10,9 @@
 
 use std::collections::BTreeMap;
 
-use fs_kernel_words::WEEK_START_CHOICES;
 use fs_kernel_types::coded::Coded;
 use fs_kernel_types::{BasicValue, TimeZoneName};
+use fs_kernel_words::WEEK_START_CHOICES;
 
 use crate::catalog_file::CatalogFile;
 use crate::choice_source::ChoiceSource;

@@ -14,8 +14,8 @@ use fs_components_core::form_view::PlaceInfo;
 use fs_components_core::form_write::{FormWrite, Gesture, WriteArg, WriteDone, WriteRefused};
 use fs_components_form::load_state::Load;
 use fs_components_styles::StyleId;
-use fs_kernel_words::Locale;
 use fs_kernel_types::contract_name::CheckedName;
+use fs_kernel_words::Locale;
 
 /// What the host was asked: the gesture, the record and the arguments as `name=text`.
 pub type Call = (String, Option<String>, Vec<(String, String)>);

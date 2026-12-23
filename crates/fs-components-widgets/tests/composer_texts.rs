@@ -1,8 +1,8 @@
 //! The composer's words as `MessageFormat` 2 files: paired, English unchanged from before the migration, German there, and
 //! the chain of the language works through the `Localized` interface.
 
-use fs_kernel_mf2::check_pairs;
 use fs_components_widgets::message_composer::{Labels, TEXTS};
+use fs_kernel_mf2::check_pairs;
 use fs_kernel_words::{Locale, Localized};
 
 fn l(tag: &str) -> Labels {

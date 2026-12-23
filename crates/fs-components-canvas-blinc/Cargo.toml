@@ -32,6 +32,6 @@ blinc_theme.workspace = true
 toml = "0.8"
 
 [dev-dependencies]
-fs-kernel-words = { version = "0.17.0", registry = "freesynergy" }
+fs-kernel-words = { version = "0.17.1", registry = "freesynergy" }
 toml = "0.8"
 fs-kernel-types = { workspace = true, features = ["conformance"] }

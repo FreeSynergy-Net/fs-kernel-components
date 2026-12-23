@@ -10,10 +10,10 @@ use fs_components_fields::{
     CldrNumberFormats, FieldInput, KeysAsText, Look, MeasureInput, NumberFormat,
     NumberFormatSource, Problem, Say, UnitList, measure_text,
 };
-use fs_kernel_mf2::{Mf2Texts, Source};
 use fs_components_styles::StyleId;
-use fs_kernel_words::{Args, Locale, TextId, Words};
+use fs_kernel_mf2::{Mf2Texts, Source};
 use fs_kernel_types::{Decimal, Measure, UnitRef};
+use fs_kernel_words::{Args, Locale, TextId, Words};
 
 /// A `Say` of a language: the keys come back as text, the number format is the language's.
 struct Lang(NumberFormat);

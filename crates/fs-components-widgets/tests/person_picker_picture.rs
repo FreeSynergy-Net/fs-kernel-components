@@ -7,8 +7,8 @@ mod common;
 
 use common::{background, draw, ink, layout, serial, set_dark};
 use fs_components_widgets::person_picker::{FakeSource, Labels, PersonOffer, PersonPicker, Script};
-use fs_kernel_words::{Locale, Localized};
 use fs_kernel_types::{BasicValue, PersonArt, PersonRef, Reference};
+use fs_kernel_words::{Locale, Localized};
 use std::sync::Arc;
 
 fn r(id: &str) -> PersonRef {

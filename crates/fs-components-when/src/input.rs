@@ -8,8 +8,8 @@ use std::sync::Arc;
 use blinc_layout::div::Div;
 use fs_components_fields::{KeysAsText, Look, Problem, Say};
 use fs_kernel_mf2::NeutralDateNames;
-use fs_kernel_words::{DateNames, Locale};
 use fs_kernel_types::ValueKindName;
+use fs_kernel_words::{DateNames, Locale};
 
 use crate::Day;
 use crate::kinds;

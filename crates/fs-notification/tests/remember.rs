@@ -17,8 +17,8 @@ mod support;
 use std::sync::Arc;
 
 use fs_kernel_mf2::{Source, check_pairs};
-use fs_kernel_words::English;
 use fs_kernel_types::coded::Param;
+use fs_kernel_words::English;
 use fs_notification::{
     Event, Form, Notification, NotificationCode, Notifications, Offer, Outlet, Policy, Remember,
     Remembers, SettingsRemember, Situation, Window,

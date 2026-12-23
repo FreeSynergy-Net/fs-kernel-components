@@ -9,11 +9,11 @@ use std::sync::{Arc, Mutex};
 use blinc_layout::div::div;
 use blinc_layout::prelude::text;
 use common::{Input, layout, serial};
-use fs_kernel_mf2::check_pairs;
 use fs_components_widgets::icon::icon_names;
 use fs_components_widgets::states::{
     Alert, EmptyState, Labels, Load, PartialNotice, Severity, Skeleton, Surface, TEXTS,
 };
+use fs_kernel_mf2::check_pairs;
 use fs_kernel_words::{Locale, Localized};
 
 fn surface(log: &Arc<Mutex<Vec<&'static str>>>) -> Surface {

@@ -3,8 +3,8 @@
 //! Pattern: Value Object ([`KindKey`]) + Strategy ([`ActorKindMark`]).
 
 use fs_kernel_mf2::Mf2Texts;
-use fs_kernel_words::Locale;
 use fs_kernel_registry::Keyed;
+use fs_kernel_words::Locale;
 
 use super::TEXTS;
 use crate::icon_named::IconName;

@@ -7,9 +7,9 @@ mod common;
 use std::sync::{Arc, Mutex};
 
 use common::{Input, attr, frame, layout, serial};
-use fs_kernel_mf2::check_pairs;
 use fs_components_widgets::banner::{Banner, Labels, TEXTS};
 use fs_components_widgets::states::Severity;
+use fs_kernel_mf2::check_pairs;
 use fs_kernel_words::{Locale, Localized};
 
 type Log = Arc<Mutex<Vec<&'static str>>>;

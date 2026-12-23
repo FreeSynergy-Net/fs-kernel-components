@@ -3,8 +3,8 @@
 //!
 //! Pattern: Characterization test of a [`Declares`] object.
 
-use fs_kernel_words::WEEK_START_CHOICES;
 use fs_kernel_types::{BasicValue, Language, TimeZoneName};
+use fs_kernel_words::WEEK_START_CHOICES;
 use fs_settings::{Declaration, Declares, GroupId, Kind, Pace, SettingKey, ShellSettings, Value};
 
 fn words(list: &[&str]) -> Vec<String> {

@@ -16,9 +16,9 @@ use fs_components_core::tile_port::{NoTilePort, TilePort};
 use fs_components_form::load_state::Load;
 use fs_components_map::{TEXTS, package};
 use fs_components_styles::StyleId;
-use fs_kernel_words::Locale;
 use fs_kernel_components::check_component_registry;
 use fs_kernel_types::CheckedName;
+use fs_kernel_words::Locale;
 use fs_tiles::TileSource;
 use loading_support::{ManualDrive, Mode, Scripted, run_all};
 

@@ -10,9 +10,9 @@ use std::sync::Arc;
 
 use common::Editable;
 use common::draw::{Scratch, fonts_work, pixels};
-use fs_kernel_words::{Locale, Localized};
 use fs_components_workbenches::words;
 use fs_components_workbenches::{Labels, Layout, Picture, Step, WikiLabels, snapshot};
+use fs_kernel_words::{Locale, Localized};
 
 fn german() -> Locale {
     Locale::parse("de").unwrap()

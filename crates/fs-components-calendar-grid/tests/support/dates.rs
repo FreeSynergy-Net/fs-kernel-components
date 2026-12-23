@@ -9,8 +9,8 @@ use fs_components_core::form_read::{FormInput, FormRow};
 use fs_components_core::form_view::{DrawCtx, PlaceInfo};
 use fs_components_core::form_write::NoWrite;
 use fs_components_core::states::Load;
-use fs_kernel_mf2::{DateDir, date_names};
 use fs_components_styles::StyleId;
+use fs_kernel_mf2::{DateDir, date_names};
 use fs_kernel_words::{Locale, with_week_start};
 
 /// A form of `rows`.

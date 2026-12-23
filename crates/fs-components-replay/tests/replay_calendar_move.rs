@@ -21,8 +21,8 @@ use fs_components_core::form_write::{
 use fs_components_core::states::Load;
 use fs_components_replay::{HeadlessDriver, parse, perform};
 use fs_components_styles::StyleId;
-use fs_kernel_words::Locale;
 use fs_kernel_types::{FixedClock, Utc};
+use fs_kernel_words::Locale;
 
 const W: f32 = 1000.0;
 const H: f32 = 800.0;

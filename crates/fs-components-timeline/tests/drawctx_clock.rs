@@ -16,8 +16,8 @@ use fs_components_core::states::Load;
 use fs_components_core::today::noon_of;
 use fs_components_styles::StyleId;
 use fs_components_timeline::form_view::View;
-use fs_kernel_words::Locale;
 use fs_kernel_types::FixedClock;
+use fs_kernel_words::Locale;
 use ui::{layout, serial};
 
 const W: f32 = 900.0;

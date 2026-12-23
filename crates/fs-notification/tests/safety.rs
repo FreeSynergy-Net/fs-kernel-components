@@ -17,8 +17,8 @@ use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 
 use fs_kernel_mf2::{Mf2Texts, Source};
-use fs_kernel_words::{Args, Locale, TextId, Words};
 use fs_kernel_types::coded::Param;
+use fs_kernel_words::{Args, Locale, TextId, Words};
 use fs_notification::{
     ActionId, Event, Form, Message, NoteId, Notification, NotificationCode, Situation, Window,
 };

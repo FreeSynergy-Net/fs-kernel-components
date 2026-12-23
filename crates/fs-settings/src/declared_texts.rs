@@ -5,8 +5,8 @@
 
 use std::collections::BTreeMap;
 
-use fs_kernel_words::{Args, Common, Readable, Said, TextId, Words};
 use fs_kernel_types::{Lookup, NameProblem, ObjectName, Surroundings};
+use fs_kernel_words::{Args, Common, Readable, Said, TextId, Words};
 
 use crate::declare::Declaration;
 use crate::value::{Kind, Value};

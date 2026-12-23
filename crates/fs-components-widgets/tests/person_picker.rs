@@ -4,13 +4,13 @@
 
 use std::sync::Arc;
 
-use fs_kernel_mf2::check_pairs;
 use fs_components_widgets::person_picker::{
     CandidateSource, ErrorCode, FakeSource, Labels, Outcome, PersonOffer, Phase, PickerError,
     Picking, Refusal, Script, Selection, TEXTS,
 };
-use fs_kernel_words::{Locale, Localized};
+use fs_kernel_mf2::check_pairs;
 use fs_kernel_types::{BasicValue, PersonArt, PersonRef, Reference};
+use fs_kernel_words::{Locale, Localized};
 
 fn r(id: &str) -> PersonRef {
     PersonRef {

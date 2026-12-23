@@ -13,10 +13,10 @@ use blinc_layout::event_router::{EventRouter, MouseButton};
 use blinc_layout::prelude::RenderTree;
 use common::draw::{Scratch, fonts_work, pixels};
 use common::{Editable, Fake};
-use fs_kernel_words::{Locale, Localized};
 use fs_components_workbenches::{
     Labels, Layout, Picture, ReaderWidget, Step, WikiLabels, snapshot,
 };
+use fs_kernel_words::{Locale, Localized};
 
 const ENTER: u32 = 13;
 const ESC: u32 = 27;

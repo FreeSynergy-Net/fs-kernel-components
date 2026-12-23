@@ -10,8 +10,8 @@ use std::sync::{Arc, Mutex};
 use blinc_core::events::event_types::KEY_DOWN;
 use blinc_layout::prelude::RenderTree;
 use common::{Input, attr, frame, layout_with, serial};
-use fs_kernel_mf2::check_pairs;
 use fs_components_widgets::chip::{Chip, ChipList, Labels, STYLES, TEXTS};
+use fs_kernel_mf2::check_pairs;
 use fs_kernel_words::{Locale, Localized};
 
 type Log = Arc<Mutex<Vec<String>>>;

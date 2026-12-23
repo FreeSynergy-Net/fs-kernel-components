@@ -15,8 +15,8 @@ use fs_components_calendar_grid::datepicker::{Typed, read_typed, shown};
 use fs_components_calendar_grid::texts::Chain;
 use fs_components_calendar_grid::{DatePicker, Day, Slot};
 use fs_components_fields::{KeysAsText, Look};
-use fs_kernel_mf2::{DateDir, NeutralDateNames, date_names};
 use fs_components_styles::StyleId;
+use fs_kernel_mf2::{DateDir, NeutralDateNames, date_names};
 use fs_kernel_words::{DateNames, Locale};
 use ui::{Input, frame, layout, serial};
 

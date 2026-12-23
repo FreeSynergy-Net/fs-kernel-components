@@ -7,9 +7,9 @@ mod common;
 
 use blinc_layout::prelude::RenderTree;
 use common::{attr, layout_with, serial};
-use fs_kernel_mf2::check_pairs;
 use fs_components_widgets::meter::{Labels, Meter, STYLES, TEXTS, Zone, zone};
 use fs_components_widgets::slider::Scale;
+use fs_kernel_mf2::check_pairs;
 use fs_kernel_words::{Locale, Localized};
 
 fn show(m: &Meter) -> RenderTree {

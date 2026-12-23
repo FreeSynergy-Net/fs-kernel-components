@@ -4,8 +4,8 @@
 //! the same `PhoneNumber` (E.164) of the contract crate as in the two-part variant, applied to the whole typed text.
 
 use fs_components_styles::{IconName, icon_names};
-use fs_kernel_words::TextId;
 use fs_kernel_types::values::{ContactValue, PhoneNumber};
+use fs_kernel_words::TextId;
 
 use crate::field::{BasicField, Segment, is_blank};
 use crate::keyboard::KeyboardKind;

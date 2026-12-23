@@ -8,8 +8,8 @@ use fs_components_core::form_write::NoWrite;
 use fs_components_core::states::Load;
 use fs_components_core::today::{days_of, noon_of};
 use fs_components_styles::StyleId;
-use fs_kernel_words::Locale;
 use fs_kernel_types::{FixedClock, Utc};
+use fs_kernel_words::Locale;
 
 fn input() -> FormInput {
     FormInput {

@@ -21,8 +21,8 @@ use fs_components_lists::row_table::{
     ColumnStore, MemoryStore, MountedRowTable, RowTable, RowTableComponent,
 };
 use fs_components_styles::StyleId;
-use fs_kernel_words::Locale;
 use fs_kernel_types::contract_name::CheckedName;
+use fs_kernel_words::Locale;
 
 use common::*;
 

@@ -12,8 +12,8 @@ mod picture_support;
 
 use common::serial;
 use fs_components_core::contents::{ContentOutcome, Contents, NoContents};
-use fs_kernel_words::Locale;
 use fs_kernel_types::{BasicValue, Reference};
+use fs_kernel_words::Locale;
 use picture_support::{KNOWN, drawn, host, host_saying, images, input, texts};
 
 fn sentence(answer: ContentOutcome, locale: Locale) -> String {

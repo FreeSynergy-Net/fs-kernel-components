@@ -15,8 +15,8 @@ use fs_components_core::form_write::NoWrite;
 use fs_components_core::states::Load;
 use fs_components_styles::StyleId;
 use fs_components_widgets::picture_view::form_view::View;
-use fs_kernel_words::Locale;
 use fs_kernel_types::Reference;
+use fs_kernel_words::Locale;
 
 /// The reference the fake host knows.
 pub const KNOWN: &str = "urn:x:ref-1";

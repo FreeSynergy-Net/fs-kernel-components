@@ -10,8 +10,8 @@ use std::sync::Arc;
 use blinc_layout::div::div;
 use fs_components_calendar_grid::{DatePicker, Day};
 use fs_components_fields::{KeysAsText, Look};
-use fs_kernel_mf2::{DateDir, date_names};
 use fs_components_styles::StyleId;
+use fs_kernel_mf2::{DateDir, date_names};
 use fs_kernel_words::Locale;
 use ui::{draw_tree, layout_with, serial};
 

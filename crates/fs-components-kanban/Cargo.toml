@@ -27,8 +27,8 @@ fs-components-fields = { path = "../fs-components-fields", version = "0.18.0" }
 fs-components-widgets = { path = "../fs-components-widgets", version = "0.18.0" }
 fs-components-lists = { path = "../fs-components-lists", version = "0.18.0" }
 fs-components-primitives = { path = "../fs-components-primitives", version = "0.18.0" }
-fs-kernel-words = { version = "0.17.0", registry = "freesynergy" }
-fs-kernel-mf2 = { version = "0.17.0", registry = "freesynergy" }
+fs-kernel-words = { version = "0.17.1", registry = "freesynergy" }
+fs-kernel-mf2 = { version = "0.17.1", registry = "freesynergy" }
 
 [dev-dependencies]
 fs-components-core = { path = "../fs-components-core", version = "0.18.0" }

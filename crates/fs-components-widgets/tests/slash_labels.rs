@@ -2,8 +2,8 @@
 //!
 //! Tests: Model tests over the words.
 
-use fs_kernel_mf2::check_pairs;
 use fs_components_widgets::slash_menu::{SlashLabels, TEXTS};
+use fs_kernel_mf2::check_pairs;
 use fs_kernel_words::{Locale, Localized};
 
 #[test]

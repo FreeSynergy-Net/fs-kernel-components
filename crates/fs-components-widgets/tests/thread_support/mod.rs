@@ -17,8 +17,8 @@ use fs_components_core::form_write::{FormWrite, Gesture, WriteArg, WriteDone, Wr
 use fs_components_core::states::Load;
 use fs_components_styles::StyleId;
 use fs_components_widgets::message_thread::form_view::View;
-use fs_kernel_words::Locale;
 use fs_kernel_types::{BasicValue, Reference};
+use fs_kernel_words::Locale;
 
 /// The viewer.
 pub const ME: &str = "urn:x:me";

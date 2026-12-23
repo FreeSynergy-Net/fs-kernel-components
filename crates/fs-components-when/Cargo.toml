@@ -14,9 +14,9 @@ fs-kernel-registry.workspace = true
 fs-kernel-types.workspace = true
 fs-components-fields = { path = "../fs-components-fields", version = "0.18.0" }
 fs-components-widgets = { path = "../fs-components-widgets", version = "0.18.0" }
-fs-kernel-words = { version = "0.17.0", registry = "freesynergy" }
+fs-kernel-words = { version = "0.17.1", registry = "freesynergy" }
 fs-components-primitives = { path = "../fs-components-primitives", version = "0.18.0" }
-fs-kernel-mf2 = { version = "0.17.0", registry = "freesynergy" }
+fs-kernel-mf2 = { version = "0.17.1", registry = "freesynergy" }
 # The component base (CV-3): the 2D family traits and the shared draft and states.
 fs-components-core = { path = "../fs-components-core", version = "0.18.0" }
 fs-components-form = { path = "../fs-components-form", version = "0.18.0" }

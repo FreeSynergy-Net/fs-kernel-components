@@ -10,8 +10,8 @@ use std::sync::{Arc, Mutex};
 use blinc_layout::div::{Div, div};
 use blinc_layout::prelude::text;
 use common::{Input, attr, frame, layout, serial};
-use fs_kernel_mf2::check_pairs;
 use fs_components_widgets::popover::{Labels, Popover, TEXTS};
+use fs_kernel_mf2::check_pairs;
 use fs_kernel_words::{Locale, Localized};
 
 type Log = Arc<Mutex<Vec<String>>>;

@@ -10,8 +10,8 @@ use std::sync::Arc;
 use common::Editable;
 use common::draw::{Scratch, dark, fonts_work, pixels};
 use fs_components_widgets::TitleLabels;
-use fs_kernel_words::{Locale, Localized};
 use fs_components_workbenches::{Layout, Picture, Step, snapshot};
+use fs_kernel_words::{Locale, Localized};
 
 /// The page "handbook" edited, in `language` ("en" or "de"); `text` is its source. Saved as `name` if asked.
 fn shoot(text: &str, language: &str, name: &str) -> Option<image::RgbaImage> {

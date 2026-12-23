@@ -9,8 +9,8 @@
 use std::sync::Arc;
 
 use fs_components_fields::Say;
-use fs_kernel_mf2::{Mf2Texts, Source, check_pairs, language_files};
 use fs_components_when::{DayWords, WhenTexts};
+use fs_kernel_mf2::{Mf2Texts, Source, check_pairs, language_files};
 use fs_kernel_words::{Args, Locale, TextId, Words};
 
 /// The two language files; `fs_kernel_mf2::check_pairs(TEXTS)` must be empty (a test asserts it).
