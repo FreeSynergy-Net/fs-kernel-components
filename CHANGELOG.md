@@ -2,6 +2,10 @@
 
 Version = tag.
 
+## Unreleased
+
+- Tests only (the carried card of the board): the pixel test of the carried card now runs in every style, light and dark, and with the card over the line between two columns (it ran in the default theme only); a new row checks that the ground of `.fs-card-ghost` resolves to alpha 1.0 in every shipped style. The ghost was found opaque in all of them (also in 0.11.0); no code change. Written with AI help (Claude Sonnet 5.5).
+
 ## 0.16.0
 
 - Fixed (tests only): `fs-components-words` `tests/setting.rs` no longer fails to compile on Windows: the symbolic-link and named-pipe tests are Unix-only (`#[cfg(unix)]`). Written with AI help (Claude Sonnet 5.5, worker).
