@@ -130,10 +130,11 @@ impl Window {
     }
 }
 
-fn percentile(sorted: &[f64], share: f64) -> f64 {
-    #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
-    let at = ((sorted.len() as f64 * share).ceil() as usize).clamp(1, sorted.len()) - 1;
-    sorted[at]
+fn percentile(sorted: &[f64], percent: usize) -> f64 {
+    sorted[(sorted.len() * percent)
+        .div_ceil(100)
+        .clamp(1, sorted.len())
+        - 1]
 }
 
 /// The moves, `pause` apart (a pointer sends a move every few milliseconds): the wall time of each and the sum of the counters.
@@ -164,8 +165,8 @@ fn drag_speed_of_the_divider_between_a_table_and_a_detail_pane() {
     let per = |n: usize| n as f64 / MOVES as f64;
     println!(
         "DRAG-BENCH {MOVES} moves of {STEP} px, 8 ms apart: median {:.3} ms, p95 {:.3} ms per move; per move: table builds {:.2}, detail builds {:.2}, cells asked of the source {:.1}",
-        percentile(&times, 0.5),
-        percentile(&times, 0.95),
+        percentile(&times, 50),
+        percentile(&times, 95),
         per(sum[0]),
         per(sum[1]),
         per(sum[2]),
