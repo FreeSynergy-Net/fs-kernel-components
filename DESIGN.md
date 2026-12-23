@@ -243,7 +243,7 @@ Provisional choices of the "Build first" widgets (all easy to reverse, to be con
 * They live in `fs-components-widgets` as layer 2 (`planned.md` says widgets/data and widgets/overlays); the crate is not split further.
 * Names: `Lane` (a list of a sortable board), `Outcome` as the one result type of each widget (own type per widget), `Labels` per widget, `Handle` = the widget struct itself (`SortableList`, `LightBox`, `ShareDialog`).
 * The share dialog cycles permissions by clicking one of several buttons (all permissions shown for a chosen row); a select or radio group would be the alternative.
-* Keys are off until the caller binds them (`.keys(Bindings::default())`); the defaults are only a suggestion.
+* Keys are off until the caller binds them (`.keys(SortableList::standard_keys())`: the route over the key map of `fs-components-form`, `data/key-actions.toml`); the defaults are only a suggestion.
 * Overlays (`lightbox`, `share-dialog`, `person-picker`) are plain elements that fill the box they are given; opening them as a modal is the frontend's.
 
 Not verified (needs a real window or real devices; nothing of it was run): real mouse drag and touch gestures (the pointer path of `sortable-list` is only the API plus click = cursor; the click, hover and key tests use Blinc's own router and hit test in process, not a window); that a redraw after a state change really happens in a running window (`Live` bumps a keyed counter that the view depends on, as the reader's widget does; offscreen pictures are rebuilt from the same state instead); typing with an input method (IME); focus rings and Tab order in a real window; large images from disk and from the network (only small PNGs and missing files were drawn).
