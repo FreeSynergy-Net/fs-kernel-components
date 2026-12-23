@@ -6,7 +6,7 @@
 //! long each kind stays is a setting ([`Times`]). WAI-ARIA APG alert/status: each toast has role `status` (info, ok) or `alert`
 //! (warning, error) with the matching `aria-live` and `aria-atomic` (`Severity::live`). Role and live attributes are SET and can be read
 //! by the host; a screen reader hears them only when Blinc passes them on (it maps `role` through a table of 12 roles and loses
-//! dialog, alertdialog, status, alert and `aria-live`: upstream issue project-blinc/Blinc#79). Limits: no animation (a toast appears and goes at once).
+//! dialog, alertdialog, status, alert and `aria-live`: upstream issue project-blinc/Blinc#79). A toast that goes by itself stays at least [`MIN_SHOW_MS`] (a setting, [`Toasts::min_show`]). Limits: no animation (a toast appears and goes at once).
 
 mod handle;
 mod labels;
@@ -16,5 +16,5 @@ mod view;
 
 pub use handle::{Toasts, now_ms};
 pub use labels::{Labels, TEXTS};
-pub use model::{Act, MAX_VISIBLE, Times, Toast};
+pub use model::{Act, MAX_VISIBLE, MIN_SHOW_MS, Times, Toast};
 pub use styles::STYLES;

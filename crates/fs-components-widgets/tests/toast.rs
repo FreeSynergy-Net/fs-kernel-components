@@ -46,7 +46,7 @@ fn info_and_ok_go_by_themselves_a_warning_and_an_error_stay() {
 #[test]
 fn a_toast_can_ask_for_its_own_time_or_to_stay() {
     let _g = serial();
-    let t = stack();
+    let t = stack().min_show(0);
     let short = t.push_at(Toast::new(Severity::Info, "a").lasts(100), 0);
     let stays = t.push_at(Toast::new(Severity::Ok, "b").stays(), 0);
     t.tick(100);
@@ -165,4 +165,37 @@ fn roles_tell_what_interrupts() {
         4,
         "four kinds, four glyphs: not told by colour alone"
     );
+}
+
+#[test]
+fn a_toast_stays_at_least_the_minimum_time_so_it_can_be_read() {
+    use fs_components_widgets::toast::{MIN_SHOW_MS, Times};
+    let _g = serial();
+    let t = stack();
+    let own = t.push_at(Toast::new(Severity::Info, "unavailable").lasts(200), 0);
+    assert_eq!(t.tick(MIN_SHOW_MS - 1), 0, "not gone before the minimum");
+    assert_eq!(t.tick(MIN_SHOW_MS), 1, "gone at the minimum");
+    assert!(!t.dismiss(own));
+    let set = stack().times(Times {
+        ok: Some(50),
+        ..Times::default()
+    });
+    set.push_at(Toast::new(Severity::Ok, "b"), 1_000);
+    assert_eq!(
+        set.tick(1_000 + MIN_SHOW_MS - 1),
+        0,
+        "a short kind time is lifted too"
+    );
+    assert_eq!(set.tick(1_000 + MIN_SHOW_MS), 1);
+    let longer = stack();
+    longer.push_at(Toast::new(Severity::Info, "c").lasts(10_000), 0);
+    assert_eq!(longer.tick(9_999), 0, "a longer own time is not shortened");
+    assert_eq!(longer.tick(10_000), 1);
+    let stays = stack();
+    let id = stays.push_at(Toast::new(Severity::Ok, "d").stays(), 0);
+    assert_eq!(stays.tick(1_000_000), 0);
+    assert!(stays.dismiss(id));
+    let off = stack().min_show(0);
+    off.push_at(Toast::new(Severity::Info, "e").lasts(10), 0);
+    assert_eq!(off.tick(10), 1, "min_show(0) switches the floor off");
 }

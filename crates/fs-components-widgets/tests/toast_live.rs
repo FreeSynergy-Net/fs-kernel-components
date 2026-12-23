@@ -33,7 +33,7 @@ fn every_toast_is_a_live_region_that_reads_whole() {
 #[test]
 fn the_time_of_each_kind_is_a_setting() {
     let _g = serial();
-    let t = stack().times(Times {
+    let t = stack().min_show(0).times(Times {
         info: Some(100),
         error: Some(200),
         ..Times::default()

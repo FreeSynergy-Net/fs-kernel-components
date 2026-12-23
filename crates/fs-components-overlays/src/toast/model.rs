@@ -13,6 +13,11 @@ pub type Act = Arc<dyn Fn() + Send + Sync>;
 /// How many toasts are shown at once, unless told otherwise; older ones wait behind a count.
 pub const MAX_VISIBLE: usize = 4;
 
+/// The least time a toast that goes by itself stays in view, in milliseconds, so that a person can read it (a message that flashes
+/// under a second cannot be read). It lifts every own time (`lasts`) and every time of [`Times`] up to this value; a toast that
+/// stays until it is closed is not touched. A setting of the stack ([`super::Toasts::min_show`]); 0 switches the floor off.
+pub const MIN_SHOW_MS: u64 = 3_000;
+
 /// One short message.
 #[derive(Clone)]
 pub struct Toast {
@@ -134,6 +139,8 @@ pub(super) struct Stack {
     next: u64,
     pub max: usize,
     pub times: Times,
+    /// The floor of the time a toast stays in view ([`MIN_SHOW_MS`]).
+    pub min_show: u64,
 }
 
 impl Stack {
@@ -143,6 +150,7 @@ impl Stack {
             next: 1,
             max: MAX_VISIBLE,
             times: Times::default(),
+            min_show: MIN_SHOW_MS,
         }
     }
 
@@ -154,7 +162,7 @@ impl Stack {
         } else {
             self.times.of(toast.kind)
         };
-        let expires = lasts.map(|ms| now.saturating_add(ms));
+        let expires = lasts.map(|ms| now.saturating_add(ms.max(self.min_show)));
         self.items.push(Item {
             id,
             toast,

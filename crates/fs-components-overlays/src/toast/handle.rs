@@ -59,6 +59,14 @@ impl Toasts {
         self
     }
 
+    /// The least time in milliseconds a toast that goes by itself stays in view (default [`super::MIN_SHOW_MS`]; 0: no floor). Toasts
+    /// already on the stack keep their time.
+    #[must_use]
+    pub fn min_show(self, ms: u64) -> Self {
+        self.stack().min_show = ms;
+        self
+    }
+
     pub(super) fn stack(&self) -> MutexGuard<'_, Stack> {
         self.stack.lock().unwrap_or_else(PoisonError::into_inner)
     }
