@@ -5,7 +5,7 @@
 
 /// A key a widget may act on.
 #[non_exhaustive]
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Key {
     /// Arrow up.
     Up,
@@ -58,6 +58,49 @@ impl Key {
             40 => Self::Down,
             46 => Self::Delete,
             other => Self::Other(other),
+        }
+    }
+}
+
+impl Key {
+    /// The key for a key NAME as a stored chord spells it (the `aria-keyshortcuts` names of `Shortcut`: `ArrowUp`, `Enter`, `Space`,
+    /// `F10`, one upper-case character). The names are the adapter's: the data of the key map never names a platform code.
+    pub fn from_name(name: &str) -> Option<Self> {
+        let named = match name {
+            "ArrowUp" => Self::Up,
+            "ArrowDown" => Self::Down,
+            "ArrowLeft" => Self::Left,
+            "ArrowRight" => Self::Right,
+            "Home" => Self::Home,
+            "End" => Self::End,
+            "PageUp" => Self::PageUp,
+            "PageDown" => Self::PageDown,
+            "Enter" => Self::Enter,
+            "Space" => Self::Space,
+            "Escape" => Self::Escape,
+            "Delete" => Self::Delete,
+            "Backspace" => Self::Backspace,
+            "Tab" => Self::Other(9),
+            "Insert" => Self::Other(45),
+            "ContextMenu" => Self::Other(93),
+            _ => return Self::from_character_or_function(name),
+        };
+        Some(named)
+    }
+
+    /// `F1`..`F24` (DOM codes 112..), or one upper-case character (its DOM code is its ASCII code).
+    fn from_character_or_function(name: &str) -> Option<Self> {
+        if let Some(n) = name.strip_prefix('F').and_then(|n| n.parse::<u32>().ok())
+            && (1..=24).contains(&n)
+        {
+            return Some(Self::Other(111 + n));
+        }
+        let mut chars = name.chars();
+        match (chars.next(), chars.next()) {
+            (Some(c), None) if c.is_ascii_alphanumeric() => {
+                Some(Self::Other(u32::from(c.to_ascii_uppercase())))
+            }
+            _ => None,
         }
     }
 }

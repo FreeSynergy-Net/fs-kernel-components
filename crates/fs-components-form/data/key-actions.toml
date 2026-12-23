@@ -1,0 +1,66 @@
+# What a key means to a widget (CLAUDE.md 7a.10: data, not code; cut CUT-key-actions-e2.md).
+# The left side of every entry is a CHORD in the shortcut spelling of fs-components-commands (`ArrowUp`, `Shift+ArrowUp`, `Primary+S`, `Space`).
+# A handler matches the WORDS; no widget names a key. The floor (Tab, Shift+Tab, F1, F6, F10, Escape) can never be bound by a person.
+
+# `Primary` is the Ctrl key where the platform's own shortcuts use Ctrl and the Cmd key (Meta) on the Mac.
+[primary]
+linux = "control"
+windows = "control"
+mac = "meta"
+
+# The vocabulary, in two families. `navigation` words are handled by the widget itself (trait `Acts`);
+# `object-action` words are the object's own actions: a key starts the bound workflow like the button does, a widget never handles them.
+[words]
+navigation = [
+  "move-up", "move-down", "move-left", "move-right", "line-start", "line-end", "page-up", "page-down",
+  "confirm", "activate", "cancel", "delete-back", "menu", "choose",
+  "step-up", "step-down", "step-left", "step-right", "quick-entry",
+]
+object-action = ["delete", "open"]
+
+# The map every kind starts from.
+[default]
+ArrowUp = "move-up"
+ArrowDown = "move-down"
+ArrowLeft = "move-left"
+ArrowRight = "move-right"
+Home = "line-start"
+End = "line-end"
+PageUp = "page-up"
+PageDown = "page-down"
+Enter = "confirm"
+Space = "activate"
+Escape = "cancel"
+Delete = "delete"
+Backspace = "delete-back"
+ContextMenu = "menu"
+"Shift+F10" = "menu"
+
+# Per kind: `handles` lists the words the widget acts on (a word a kind does not list is left to the container or the window);
+# `keys` adds or replaces chords for this kind only.
+[kind.card]
+handles = [
+  "move-up", "move-down", "move-left", "move-right", "line-start", "line-end", "page-up", "page-down",
+  "confirm", "activate", "cancel", "menu", "delete",
+]
+
+[kind.sortable-list]
+handles = [
+  "move-up", "move-down", "move-left", "move-right", "line-start", "line-end", "page-up", "page-down",
+  "confirm", "activate", "cancel", "choose",
+]
+[kind.sortable-list.keys]
+"Shift+Enter" = "choose"
+
+[kind.kanban]
+handles = [
+  "move-up", "move-down", "move-left", "move-right", "line-start", "line-end", "page-up", "page-down",
+  "confirm", "activate", "cancel", "menu", "delete",
+  "step-up", "step-down", "step-left", "step-right", "quick-entry",
+]
+[kind.kanban.keys]
+"Shift+ArrowUp" = "step-up"
+"Shift+ArrowDown" = "step-down"
+"Shift+ArrowLeft" = "step-left"
+"Shift+ArrowRight" = "step-right"
+N = "quick-entry"

@@ -23,6 +23,7 @@ pub mod form_read;
 pub mod form_view;
 pub mod form_write;
 pub mod key;
+pub mod keymap;
 pub mod load_state;
 pub mod menu;
 pub mod named_children;
