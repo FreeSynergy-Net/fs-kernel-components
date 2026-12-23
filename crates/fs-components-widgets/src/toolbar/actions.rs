@@ -18,7 +18,7 @@ use super::{Item, Toolbar};
 use crate::Element;
 use crate::disabled::Why;
 use crate::keys::{Handled, Key};
-use fs_components_form::keymap::{ActionWord, ObjectActions};
+use fs_components_form::keymap::ObjectActions;
 
 /// The items of a bar: one button per drawn word, a locked one disabled with its reason as the tooltip; all pressable ones are disabled while a run is pending (draw again when it ends).
 #[must_use]
@@ -80,7 +80,7 @@ impl Starts {
 
 impl ObjectActions for Starts {
     /// A word the bar draws is pressed like its button (a locked one does nothing there); a word it does not draw starts nothing.
-    fn start(&self, word: &ActionWord) -> Handled {
+    fn start(&self, word: &CommandWord) -> Handled {
         let Ok(command) = CommandWord::parse(word.as_str()) else {
             return false;
         };

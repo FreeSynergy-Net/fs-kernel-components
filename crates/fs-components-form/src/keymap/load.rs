@@ -4,12 +4,13 @@
 //! load (unknown word, two words on one chord, a handled word without a chord, a chord for a word the kind does not handle, the
 //! floor for a person) are what the kit rows hold with mutants.
 
+use fs_kernel_types::contract_name::CommandWord;
 use std::collections::{BTreeMap, BTreeSet};
 
 use fs_components_commands::Platform;
 
 use super::map::{Chords, KeyMap, KindRow};
-use super::{ActionWord, Chord, Family, KeyMapError, PrimaryIs, WidgetKind};
+use super::{Chord, Family, KeyMapError, PrimaryIs, WidgetKind, parse_word};
 
 fn shape(what: &str) -> KeyMapError {
     KeyMapError::Shape(what.to_owned())
@@ -107,7 +108,7 @@ fn primary_of(root: &toml::Table, platform: Platform) -> Result<PrimaryIs, KeyMa
     }
 }
 
-fn families_of(root: &toml::Table) -> Result<BTreeMap<ActionWord, Family>, KeyMapError> {
+fn families_of(root: &toml::Table) -> Result<BTreeMap<CommandWord, Family>, KeyMapError> {
     let words = root
         .get("words")
         .ok_or_else(|| shape("[words]"))
@@ -118,7 +119,7 @@ fn families_of(root: &toml::Table) -> Result<BTreeMap<ActionWord, Family>, KeyMa
         ("object-action", Family::ObjectAction),
     ] {
         for text in texts(words.get(key).ok_or_else(|| shape(key))?, key)? {
-            let word = ActionWord::parse(&text)?;
+            let word = parse_word(&text)?;
             if out.insert(word, family).is_some() {
                 return Err(KeyMapError::TwoFamilies(text));
             }
@@ -127,8 +128,11 @@ fn families_of(root: &toml::Table) -> Result<BTreeMap<ActionWord, Family>, KeyMa
     Ok(out)
 }
 
-fn word_of(text: &str, families: &BTreeMap<ActionWord, Family>) -> Result<ActionWord, KeyMapError> {
-    let word = ActionWord::parse(text)?;
+fn word_of(
+    text: &str,
+    families: &BTreeMap<CommandWord, Family>,
+) -> Result<CommandWord, KeyMapError> {
+    let word = parse_word(text)?;
     if families.contains_key(&word) {
         Ok(word)
     } else {
@@ -139,7 +143,7 @@ fn word_of(text: &str, families: &BTreeMap<ActionWord, Family>) -> Result<Action
 fn chords_of(
     value: Option<&toml::Value>,
     primary: PrimaryIs,
-    families: &BTreeMap<ActionWord, Family>,
+    families: &BTreeMap<CommandWord, Family>,
     what: &str,
 ) -> Result<Chords, KeyMapError> {
     let mut out: Chords = Vec::new();

@@ -124,8 +124,8 @@ fn a_locked_delete_does_nothing_by_key_too() {
     );
 }
 
-fn delete_word() -> fs_components_form::keymap::ActionWord {
-    fs_components_form::keymap::ActionWord::fixed("delete")
+fn delete_word() -> fs_kernel_types::contract_name::CommandWord {
+    fs_components_form::keymap::command("delete")
 }
 
 #[test]

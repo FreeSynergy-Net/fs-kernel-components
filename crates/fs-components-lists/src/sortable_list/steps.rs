@@ -1,9 +1,10 @@
 //! The action words of a keyboard (or any other caller) applied to a [`Sorter`].
 //!
-//! Pattern: Command — one `match` from an [`ActionWord`] (the navigation words of the key map, `data/key-actions.toml` of
+//! Pattern: Command — one `match` from an [`CommandWord`] (the navigation words of the key map, `data/key-actions.toml` of
 //! `fs-components-form`) to the same methods a pointer uses. The words ARE the steps of the sorter: there is no enum beside them.
 
-use fs_components_form::keymap::{ActionWord, word};
+use fs_components_form::keymap::word;
+use fs_kernel_types::contract_name::{CheckedName, CommandWord};
 
 use super::model::{Chosen, Outcome, Pos, Refusal, Source};
 use super::state::Sorter;
@@ -14,7 +15,7 @@ const PAGE: usize = 10;
 impl Sorter {
     /// Do one step, told as an action word. `confirm` and `activate` pick up the item under the cursor or put the held one down,
     /// `cancel` gives up the hold, `choose` reports the item under the cursor, the move words walk; any other word is ignored.
-    pub fn command(&mut self, command: &ActionWord) -> Outcome {
+    pub fn command(&mut self, command: &CommandWord) -> Outcome {
         let toggles = matches!(command.as_str(), word::CONFIRM | word::ACTIVATE);
         match (self.grab.is_some(), command.as_str()) {
             (true, _) if toggles => self.drop_grabbed(),
@@ -48,7 +49,7 @@ impl Sorter {
     }
 
     /// Up, down, first, last, pages: within the lane of the cursor.
-    fn along(&mut self, command: &ActionWord) -> Outcome {
+    fn along(&mut self, command: &CommandWord) -> Outcome {
         let Some(at) = self.cursor.or_else(|| self.first_item()) else {
             return Outcome::Refused(Refusal::Empty);
         };

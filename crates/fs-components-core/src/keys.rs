@@ -12,6 +12,7 @@
 //! that click (only when it comes from the keyboard: a mouse press clears the keyboard mode) and reports the press as
 //! [`Key::Enter`] or [`Key::Space`] when the key comes up. The two are told apart; nothing reports [`Key::Activate`] any more.
 
+use fs_kernel_types::contract_name::CommandWord;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
@@ -19,7 +20,7 @@ use blinc_layout::div::Div;
 use blinc_layout::event_router::keyboard_focused_node;
 
 pub use fs_components_form::key::{Handled, Key, KeyEvent};
-use fs_components_form::keymap::{ActionWord, Acts, KeyRoute};
+use fs_components_form::keymap::{Acts, KeyRoute};
 
 /// Make `div` a tab stop whose key handler runs only while `div` itself has the keyboard.
 ///
@@ -68,10 +69,10 @@ pub fn bind_keys(div: Div, handler: Arc<dyn Fn(KeyEvent) -> Handled + Send + Syn
 }
 
 /// An [`Acts`] over a closure: what a handle that is shared (`&self`) hands the adapter.
-struct FnActs<'a>(&'a (dyn Fn(ActionWord) -> Handled + Send + Sync));
+struct FnActs<'a>(&'a (dyn Fn(CommandWord) -> Handled + Send + Sync));
 
 impl Acts for FnActs<'_> {
-    fn act(&mut self, word: ActionWord) -> Handled {
+    fn act(&mut self, word: CommandWord) -> Handled {
         (self.0)(word)
     }
 }
@@ -82,7 +83,7 @@ impl Acts for FnActs<'_> {
 pub fn bind_words(
     div: Div,
     route: KeyRoute,
-    acts: Arc<dyn Fn(ActionWord) -> Handled + Send + Sync>,
+    acts: Arc<dyn Fn(CommandWord) -> Handled + Send + Sync>,
 ) -> Div {
     bind_keys(
         div,

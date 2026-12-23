@@ -4,7 +4,8 @@
 //! the family `object-action` (`delete`) never reaches the card: it starts the BOUND WORKFLOW through the object port of the route, the
 //! way the button of the same object does, so a key cannot skip what the button does.
 
-use fs_components_form::keymap::{ActionWord, Acts, KeyRoute, Meaning, WidgetKind};
+use fs_components_form::keymap::{Acts, KeyRoute, Meaning, WidgetKind};
+use fs_kernel_types::contract_name::CommandWord;
 
 use super::keys::{Mode, Step, step};
 use super::widget::{Card, Outcome};
@@ -48,7 +49,7 @@ impl Card {
     }
 
     /// What the card does with a navigation word in the mode it stands in.
-    pub fn word(&self, word: &ActionWord) -> Outcome {
+    pub fn word(&self, word: &CommandWord) -> Outcome {
         let mode = self.mode();
         match step(mode, word) {
             Step::Pass => Outcome::Nothing,
@@ -70,7 +71,7 @@ impl Card {
 }
 
 impl Acts for Card {
-    fn act(&mut self, word: ActionWord) -> bool {
+    fn act(&mut self, word: CommandWord) -> bool {
         self.word(&word) != Outcome::Nothing
     }
 }

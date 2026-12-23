@@ -3,6 +3,7 @@
 //! Pattern: State (the gesture and the keys, both pure tables) + Observer (what happens goes to [`CardEvents`]). The card does not know what
 //! it shows (the caller hands the parts) nor where it falls (a [`DropTargets`] answers). Without targets it is only clickable.
 
+use fs_kernel_types::contract_name::CommandWord;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use super::gesture::{Gesture, Moved, Release};
@@ -10,7 +11,7 @@ use super::keys::Mode;
 use super::refs::{CardRef, Carry, Target};
 use super::targets::{CardEvents, DropTargets, NoEvents, Via};
 use crate::refusal::{Refusal, RequestAnswer};
-use fs_components_form::keymap::{ActionWord, KeyRoute};
+use fs_components_form::keymap::KeyRoute;
 
 /// What a gesture or a key came to.
 #[derive(Clone, Debug, PartialEq)]
@@ -24,9 +25,9 @@ pub enum Outcome {
     /// The card was lifted by the keyboard.
     Lifted,
     /// A held card is to go to the next place in this direction: the container walks and says the place with [`Card::choose`].
-    Walk(ActionWord),
+    Walk(CommandWord),
     /// A key of an object action (`delete`) started the workflow bound to it, as the button of the object does.
-    Started(ActionWord),
+    Started(CommandWord),
     /// Put down; the owner's answer.
     Dropped(RequestAnswer),
     /// Given up or put down over no place: the card stays where it was.

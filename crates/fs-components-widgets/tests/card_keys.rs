@@ -5,10 +5,11 @@
 #![allow(clippy::pedantic)]
 mod card_support;
 
+use fs_kernel_types::contract_name::CommandWord;
 use std::sync::{Arc, Mutex};
 
 use card_support::{at, card};
-use fs_components_form::keymap::{ActionWord, Chord, KeyMap, word};
+use fs_components_form::keymap::{Chord, KeyMap, command, word};
 use fs_components_widgets::card::keys::{Mode, Step, step};
 use fs_components_widgets::card::{Card, CardEvents, CardRef, Carry, DropTargets, Outcome, Target};
 use fs_components_widgets::refusal::{Refusal, RequestAnswer, accepted, refusal, sentence};
@@ -23,8 +24,8 @@ fn shift_f10() -> KeyEvent {
     e
 }
 
-fn w(name: &'static str) -> ActionWord {
-    ActionWord::fixed(name)
+fn w(name: &'static str) -> CommandWord {
+    command(name)
 }
 
 #[test]

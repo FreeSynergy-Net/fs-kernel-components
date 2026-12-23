@@ -21,7 +21,8 @@
 //! | locked | `activate` | `Refuse` (the reason is said, nothing is lifted) |
 //! | locked | `menu` | `Menu`; every other word `Pass` |
 
-use fs_components_form::keymap::{ActionWord, word};
+use fs_components_form::keymap::word;
+use fs_kernel_types::contract_name::{CheckedName, CommandWord};
 
 /// How the card stands, as far as the keys are concerned.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -51,13 +52,13 @@ pub enum Step {
     /// Give up the hold.
     Cancel,
     /// Walk the held card toward the next place in this direction (the word is one of the moves of the key map).
-    Walk(ActionWord),
+    Walk(CommandWord),
     /// A locked card was asked to be lifted: say why.
     Refuse,
 }
 
 /// Is `word` one of the words that move a cursor or a held item?
-fn walks(word: &ActionWord) -> bool {
+fn walks(word: &CommandWord) -> bool {
     matches!(
         word.as_str(),
         word::MOVE_UP
@@ -72,7 +73,7 @@ fn walks(word: &ActionWord) -> bool {
 }
 
 /// What `word` means to a card in `mode`.
-pub fn step(mode: Mode, word: &ActionWord) -> Step {
+pub fn step(mode: Mode, word: &CommandWord) -> Step {
     let text = word.as_str();
     match mode {
         Mode::Rest => match text {

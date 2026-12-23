@@ -8,10 +8,11 @@
 use crate::requests::refusal;
 use crate::source::BoardSource;
 use crate::state::{Action, BoardState};
-use fs_components_form::keymap::{ActionWord, KeyRoute, Meaning, WidgetKind, word};
+use fs_components_form::keymap::{KeyRoute, Meaning, WidgetKind, command, word};
 use fs_components_widgets::card::keys::{Mode, Step, step};
 use fs_components_widgets::keys::KeyEvent;
 use fs_components_widgets::sortable_list::{Outcome, Refusal};
+use fs_kernel_types::contract_name::{CheckedName, CommandWord};
 
 /// The kind of widget of the key map (`[kind.kanban]` of the data file).
 const KIND: &str = "kanban";
@@ -36,7 +37,7 @@ impl BoardState {
     pub fn key(&mut self, route: &KeyRoute, event: &KeyEvent, source: &dyn BoardSource) -> Action {
         let meaning = route.resolve(event);
         if self.quick.is_some() {
-            return if meaning == Meaning::Word(ActionWord::fixed(word::CANCEL)) {
+            return if meaning == Meaning::Word(command(word::CANCEL)) {
                 self.quick = None;
                 Action::Redraw
             } else {
@@ -51,7 +52,7 @@ impl BoardState {
     }
 
     /// What the board does with a navigation word.
-    pub fn word(&mut self, w: &ActionWord, source: &dyn BoardSource) -> Action {
+    pub fn word(&mut self, w: &CommandWord, source: &dyn BoardSource) -> Action {
         let mode = self.mode_of_cursor();
         match step(mode, w) {
             Step::Activate => {
@@ -81,7 +82,7 @@ impl BoardState {
             word::STEP_UP | word::STEP_DOWN | word::STEP_LEFT | word::STEP_RIGHT
                 if self.sorter.grabbed().is_some() =>
             {
-                self.walk(&ActionWord::fixed(match w.as_str() {
+                self.walk(&command(match w.as_str() {
                     word::STEP_UP => word::MOVE_UP,
                     word::STEP_DOWN => word::MOVE_DOWN,
                     word::STEP_LEFT => word::MOVE_LEFT,
@@ -130,7 +131,7 @@ impl BoardState {
         Action::None
     }
 
-    pub(crate) fn walk(&mut self, command: &ActionWord) -> Action {
+    pub(crate) fn walk(&mut self, command: &CommandWord) -> Action {
         match self.sorter.command(command) {
             Outcome::Refused(_) | Outcome::Ignored => Action::None,
             _ => Action::Redraw,
@@ -147,7 +148,7 @@ impl BoardState {
         let holding = self.sorter.grabbed().map(str::to_owned);
         let before = holding.as_deref().and_then(|k| self.predecessor(k));
         let origin = self.grab_origin.take();
-        match self.sorter.command(&ActionWord::fixed(word::ACTIVATE)) {
+        match self.sorter.command(&command(word::ACTIVATE)) {
             Outcome::Grabbed(card) => {
                 self.grab_origin = Some((
                     self.predecessor(&card),
@@ -179,7 +180,7 @@ impl BoardState {
 
     /// Shift+arrow: one step of the card under the cursor (up or down in its column; left or right into the next column, at the
     /// same index or the end).
-    pub(crate) fn step(&mut self, direction: &ActionWord, source: &dyn BoardSource) -> Action {
+    pub(crate) fn step(&mut self, direction: &CommandWord, source: &dyn BoardSource) -> Action {
         if !self.can_move || self.sorter.grabbed().is_some() {
             return Action::None;
         }

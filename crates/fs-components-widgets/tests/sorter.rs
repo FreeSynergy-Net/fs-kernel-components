@@ -3,13 +3,14 @@
 //! Tests: Pure state-machine tests, including a long pseudo-random run that checks nothing is
 //! ever lost or doubled.
 
-use fs_components_form::keymap::{ActionWord, word};
+use fs_components_form::keymap::{command, word};
 use fs_components_widgets::sortable_list::{
     Item, Lane, Moved, Outcome, Place, Refusal, Sorter, window,
 };
+use fs_kernel_types::contract_name::CommandWord;
 
-fn cmd(name: &'static str) -> ActionWord {
-    ActionWord::fixed(name)
+fn cmd(name: &'static str) -> CommandWord {
+    command(name)
 }
 
 fn lane(key: &str, items: &[&str]) -> Lane {

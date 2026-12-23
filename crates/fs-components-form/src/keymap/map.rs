@@ -5,21 +5,22 @@
 //! Built and checked at load ([`KeyMap::from_toml`]); a person's layer is laid over with [`KeyMap::with_layer`] and refused on the
 //! reserved floor. The person layer has its shape here; reading it from the settings is the next wave.
 
+use fs_kernel_types::contract_name::CommandWord;
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::{Arc, OnceLock};
 
 use fs_components_commands::{Platform, ReservedKeys, Shortcut};
 
-use super::{ActionWord, Acts, Chord, Family, KeyMapError, ObjectActions, PrimaryIs, WidgetKind};
+use super::{Acts, Chord, Family, KeyMapError, ObjectActions, PrimaryIs, WidgetKind, parse_word};
 use crate::key::{Handled, KeyEvent};
 
 /// Chords with their words, in the order of the file.
-pub(super) type Chords = Vec<(Chord, ActionWord)>;
+pub(super) type Chords = Vec<(Chord, CommandWord)>;
 
 /// One kind's row: the words it handles and the chords it adds or replaces.
 #[derive(Clone, Debug, Default)]
 pub(super) struct KindRow {
-    pub(super) handles: BTreeSet<ActionWord>,
+    pub(super) handles: BTreeSet<CommandWord>,
     pub(super) keys: Chords,
 }
 
@@ -27,9 +28,9 @@ pub(super) struct KindRow {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Meaning {
     /// A navigation word: the widget handles it.
-    Word(ActionWord),
+    Word(CommandWord),
     /// An object-action word: the bound workflow starts, the widget never handles it.
-    Object(ActionWord),
+    Object(CommandWord),
     /// Not bound for this kind: the container or the window has the key.
     Free,
 }
@@ -54,13 +55,13 @@ impl Layer {
 pub struct KeyMap {
     pub(super) platform: Platform,
     pub(super) primary: PrimaryIs,
-    pub(super) families: BTreeMap<ActionWord, Family>,
+    pub(super) families: BTreeMap<CommandWord, Family>,
     pub(super) default: Chords,
     pub(super) kinds: BTreeMap<WidgetKind, KindRow>,
     pub(super) person: BTreeMap<WidgetKind, Chords>,
 }
 
-fn find<'a>(chords: &'a Chords, chord: &Chord) -> Option<&'a ActionWord> {
+fn find<'a>(chords: &'a Chords, chord: &Chord) -> Option<&'a CommandWord> {
     chords.iter().find(|(c, _)| c == chord).map(|(_, w)| w)
 }
 
@@ -100,13 +101,18 @@ impl KeyMap {
 
     /// Which family a word is in; `None` for a word the vocabulary does not list.
     #[must_use]
-    pub fn family_of(&self, word: &ActionWord) -> Option<Family> {
+    pub fn family_of(&self, word: &CommandWord) -> Option<Family> {
         self.families.get(word).copied()
+    }
+
+    /// Every word of the vocabulary with its family, in word order.
+    pub fn words(&self) -> impl Iterator<Item = (&CommandWord, Family)> {
+        self.families.iter().map(|(word, family)| (word, *family))
     }
 
     /// The words `kind` handles.
     #[must_use]
-    pub fn handled(&self, kind: &WidgetKind) -> Vec<ActionWord> {
+    pub fn handled(&self, kind: &WidgetKind) -> Vec<CommandWord> {
         self.kinds
             .get(kind)
             .map(|row| row.handles.iter().cloned().collect())
@@ -115,7 +121,7 @@ impl KeyMap {
 
     /// The word `chord` means to `kind`: the person's chord, else the kind's own, else the default; only a word the kind handles.
     #[must_use]
-    pub fn word_for(&self, kind: &WidgetKind, chord: &Chord) -> Option<ActionWord> {
+    pub fn word_for(&self, kind: &WidgetKind, chord: &Chord) -> Option<CommandWord> {
         let row = self.kinds.get(kind)?;
         let word = self
             .person
@@ -173,7 +179,7 @@ impl KeyMap {
                 return Err(KeyMapError::Reserved(spelling.clone()));
             }
             let chord = Chord::parse(spelling, self.primary)?;
-            let word = ActionWord::parse(text)?;
+            let word = parse_word(text)?;
             if !self.families.contains_key(&word) {
                 return Err(KeyMapError::UnknownWord(text.clone()));
             }

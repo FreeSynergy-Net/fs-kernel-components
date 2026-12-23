@@ -66,7 +66,7 @@ impl KeyRoute {
 
     /// Start the workflow bound to an object-action word.
     #[must_use]
-    pub fn start(&self, word: &super::ActionWord) -> Handled {
+    pub fn start(&self, word: &fs_kernel_types::contract_name::CommandWord) -> Handled {
         self.objects.start(word)
     }
 

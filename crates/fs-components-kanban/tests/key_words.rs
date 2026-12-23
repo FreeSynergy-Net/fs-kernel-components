@@ -8,12 +8,13 @@
 //! Pattern: none (tests).
 #![allow(clippy::pedantic)]
 
-use fs_components_form::keymap::{ActionWord, Family, KeyMap, WidgetKind};
+use fs_components_form::keymap::{Family, KeyMap, WidgetKind, parse_word};
 use fs_components_kanban::{Action, BoardState, Card as BoardCard, Column, MemoryBoard};
 use fs_components_widgets::card::keys::{Mode, Step, step};
 use fs_components_widgets::sortable_list::{Item, Lane, Outcome, Sorter};
+use fs_kernel_types::contract_name::CommandWord;
 
-fn navigation_words(kind: &WidgetKind) -> Vec<ActionWord> {
+fn navigation_words(kind: &WidgetKind) -> Vec<CommandWord> {
     let map = KeyMap::standard();
     let words = map.handled(kind);
     assert!(
@@ -94,7 +95,7 @@ fn every_word_the_board_handles_has_a_handler() {
         let used = [0, 1, 2, 3].into_iter().any(|stage| {
             let mut state = BoardState::new(&source);
             let tell = |state: &mut BoardState, name: &str| {
-                state.word(&ActionWord::parse(name).unwrap(), &source)
+                state.word(&parse_word(name).unwrap(), &source)
             };
             match stage {
                 1 => {

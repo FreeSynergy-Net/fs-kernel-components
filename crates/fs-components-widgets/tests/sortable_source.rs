@@ -4,15 +4,16 @@
 
 mod common;
 
+use fs_kernel_types::contract_name::CommandWord;
 use std::sync::{Arc, Mutex};
 
 use common::{Input, layout, serial};
-use fs_components_form::keymap::{ActionWord, KeyMap, Layer, word};
+use fs_components_form::keymap::{KeyMap, Layer, command, word};
 use fs_components_widgets::SortableList;
 use fs_components_widgets::sortable_list::{Chosen, Content, Item, Lane, Outcome, Source};
 
-fn cmd(name: &'static str) -> ActionWord {
-    ActionWord::fixed(name)
+fn cmd(name: &'static str) -> CommandWord {
+    command(name)
 }
 
 fn board(id: &str) -> SortableList {

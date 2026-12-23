@@ -8,13 +8,14 @@
 //! - a kind's chord may name a word the kind does not handle -> `a_chord_for_a_word_the_kind_does_not_handle_is_refused`
 //! - `route` hands an object-action word to the widget       -> `an_object_action_word_never_reaches_the_widget`
 
+use fs_kernel_types::contract_name::{CheckedName, CommandWord};
 use std::sync::Mutex;
 
 use fs_components_commands::Platform;
 use fs_components_form::key::{Key, KeyEvent};
 use fs_components_form::keymap::{
-    ActionWord, Acts, Chord, KeyMap, KeyMapError, Layer, Meaning, ObjectActions, PrimaryIs,
-    WidgetKind, word,
+    Acts, Chord, KeyMap, KeyMapError, Layer, Meaning, ObjectActions, PrimaryIs, WidgetKind,
+    command, parse_word, word,
 };
 
 fn kind(text: &str) -> WidgetKind {
@@ -58,7 +59,7 @@ fn the_shipped_file_is_accepted_and_binds_the_defaults() {
 }
 
 #[test]
-fn every_handler_word_is_in_the_data() {
+fn every_handler_word_is_a_command_word_and_in_the_data() {
     let map = shipped();
     for name in [
         word::MOVE_UP,
@@ -82,7 +83,8 @@ fn every_handler_word_is_in_the_data() {
         word::STEP_RIGHT,
         word::QUICK_ENTRY,
     ] {
-        let parsed = ActionWord::parse(name).expect("kebab");
+        let parsed = parse_word(name).expect("a command word");
+        assert_eq!(command(name), parsed, "{name}");
         assert!(
             map.family_of(&parsed).is_some(),
             "{name} is not in the data"
@@ -91,9 +93,20 @@ fn every_handler_word_is_in_the_data() {
 }
 
 #[test]
+fn every_word_of_the_data_is_a_command_word() {
+    let map = shipped();
+    for (word, _) in map.words() {
+        assert_eq!(parse_word(word.as_str()).as_ref(), Ok(word));
+    }
+}
+
+#[test]
 fn a_bad_word_is_refused_when_parsed() {
-    for bad in ["Move-Up", "move_up", "-up", "up-", "a--b", "", "1up"] {
-        assert!(ActionWord::parse(bad).is_err(), "{bad:?}");
+    for bad in ["Move-Up", "move up", "-up.", "a..b", ".a", "", "up!"] {
+        assert!(parse_word(bad).is_err(), "{bad:?}");
+    }
+    for good in ["move_up", "move-up", "member.add", "1up"] {
+        assert!(parse_word(good).is_ok(), "{good:?}");
     }
 }
 
@@ -214,7 +227,7 @@ fn a_chord_with_ctrl_or_alt_is_not_bound_by_the_arrows() {
 
 struct Widget(Vec<String>);
 impl Acts for Widget {
-    fn act(&mut self, word: ActionWord) -> bool {
+    fn act(&mut self, word: CommandWord) -> bool {
         self.0.push(word.to_string());
         true
     }
@@ -223,7 +236,7 @@ impl Acts for Widget {
 #[derive(Default)]
 struct Starter(Mutex<Vec<String>>);
 impl ObjectActions for Starter {
-    fn start(&self, word: &ActionWord) -> bool {
+    fn start(&self, word: &CommandWord) -> bool {
         self.0.lock().expect("lock").push(word.to_string());
         true
     }

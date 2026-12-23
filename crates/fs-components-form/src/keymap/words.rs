@@ -1,10 +1,10 @@
-//! The words of the key map: an action word and the kind of widget it is asked of.
+//! The words of the key map: the action words (one vocabulary with the buttons) and the kind of widget it is asked of.
 //!
-//! Pattern: Value Object (parse, don't validate) – a word or a kind is a kebab-case name, checked ONCE where it comes in (the data
+//! Pattern: Value Object (parse, don't validate) – a word is a [`CommandWord`] and a kind a kebab-case name, checked ONCE where it comes in (the data
 //! file, a person's setting); everything after that holds the checked value. The vocabulary itself is data (`data/key-actions.toml`):
 //! the constants of [`word`] are only the NAMES a handler matches on, and a kit row holds every one of them to the file.
 
-use std::fmt;
+use fs_kernel_types::contract_name::{CheckedName, CommandWord};
 
 use super::KeyMapError;
 
@@ -63,42 +63,23 @@ fn is_kebab(text: &str) -> bool {
         && !text.contains("--")
 }
 
-/// What a key means to a widget, as a name (`move-up`, `delete`). Which family it is in comes from the data, never from the name.
-#[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
-pub struct ActionWord(String);
-
-impl ActionWord {
-    /// The word for `text`.
-    ///
-    /// # Errors
-    /// [`KeyMapError::BadWord`] when `text` is not kebab-case.
-    pub fn parse(text: &str) -> Result<Self, KeyMapError> {
-        if is_kebab(text) {
-            Ok(Self(text.to_owned()))
-        } else {
-            Err(KeyMapError::BadWord(text.to_owned()))
-        }
-    }
-
-    /// One of the constants of [`word`]: the name a handler matches on, as a value to tell a state machine. A constant that is not
-    /// kebab-case is a mistake of the code, caught by the kit row that parses every one of them.
-    #[must_use]
-    pub fn fixed(name: &'static str) -> Self {
-        debug_assert!(is_kebab(name), "{name} is not kebab-case");
-        Self(name.to_owned())
-    }
-
-    /// The word as text (a handler matches it against the constants of [`word`]).
-    #[must_use]
-    pub fn as_str(&self) -> &str {
-        &self.0
-    }
+/// The word `name` as a [`CommandWord`]: one of the constants of [`word`], as the value a state machine is told. A constant that
+/// is no command word is a mistake of the code, caught by the kit row that parses every one of them.
+///
+/// # Panics
+/// When `name` is no command word (never for a constant of [`word`]).
+#[must_use]
+pub fn command(name: &'static str) -> CommandWord {
+    CommandWord::parse(name).expect("a constant of keymap::word is a command word")
 }
 
-impl fmt::Display for ActionWord {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        f.write_str(&self.0)
-    }
+/// The word for `text` read from a file or a person's setting: the SAME word type as the button of that action
+/// (`fs-components-actions`), so a key and a button name one vocabulary.
+///
+/// # Errors
+/// [`KeyMapError::BadWord`] when `text` is no command word.
+pub fn parse_word(text: &str) -> Result<CommandWord, KeyMapError> {
+    CommandWord::parse(text).map_err(|_| KeyMapError::BadWord(text.to_owned()))
 }
 
 /// The kind of widget a map is asked for (`card`, `kanban`, `sortable-list`): the key of the per-kind overrides.

@@ -18,4 +18,4 @@ pub use chord::{Chord, PrimaryIs};
 pub use error::KeyMapError;
 pub use map::{KeyMap, Layer, Meaning};
 pub use route::KeyRoute;
-pub use words::{ActionWord, Family, WidgetKind, word};
+pub use words::{Family, WidgetKind, command, parse_word, word};

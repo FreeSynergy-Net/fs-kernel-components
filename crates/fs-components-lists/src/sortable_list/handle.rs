@@ -4,9 +4,10 @@
 //! something answers with an [`Outcome`], tells the caller's callback, and draws the view again.
 //! No method returns a lock guard: data comes out as copies.
 
+use fs_kernel_types::contract_name::CommandWord;
 use std::sync::{Arc, Mutex, PoisonError};
 
-use fs_components_form::keymap::{ActionWord, Acts, KeyRoute, Meaning, WidgetKind};
+use fs_components_form::keymap::{Acts, KeyRoute, Meaning, WidgetKind};
 
 use super::model::{Lane, Outcome, Place};
 use super::state::Sorter;
@@ -204,7 +205,7 @@ impl SortableList {
     }
 
     /// Do one step, told as an action word (see [`Sorter::command`]).
-    pub fn command(&self, command: &ActionWord) -> Outcome {
+    pub fn command(&self, command: &CommandWord) -> Outcome {
         self.run(|s| s.command(command))
     }
 
@@ -220,7 +221,7 @@ impl SortableList {
 
 impl Acts for SortableList {
     /// The navigation words of the list; used when the step changed something the caller should hear of.
-    fn act(&mut self, word: ActionWord) -> bool {
+    fn act(&mut self, word: CommandWord) -> bool {
         self.command(&word) != Outcome::Ignored
     }
 }
