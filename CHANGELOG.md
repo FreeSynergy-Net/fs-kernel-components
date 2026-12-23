@@ -2,6 +2,10 @@
 
 Version = tag.
 
+## Unreleased
+
+- **Changed (behaviour): while the `splitter` divider is dragged its panes are drawn at most once per 33 ms (`splitter::DRAG_GAP_MS`), the last move always, and the release draws the final size at once.** A pane that is costly to draw (a table: 240 cell texts) no longer draws for every pointer step. Measured headless (`tests/splitter_drag_perf.rs`, a table of 8 columns x 30 rows beside a detail pane, 100 moves of 4 px, 8 ms apart, debug build on a busy machine, no GPU): BEFORE every move drew the table and the detail once (1.00 + 1.00 per move, 240 cells measured per move, median 15.5 ms, p95 19.2 ms per move); AFTER 0.73 + 0.73 per move, 175 cells (median 13.3 ms, p95 32.3 ms: the tail is the trailing draw). In a burst of moves faster than the gap the draws fall to about one per gap. Keys and `set` still draw at once. The cost per draw is not changed: the table pane is 94 percent of it (headless: 5.9 ms with the table, 0.37 ms with an empty list). Written with AI help (Claude Sonnet 5.5).
+
 ## 0.16.0
 
 - Fixed (tests only): `fs-components-words` `tests/setting.rs` no longer fails to compile on Windows: the symbolic-link and named-pipe tests are Unix-only (`#[cfg(unix)]`). Written with AI help (Claude Sonnet 5.5, worker).

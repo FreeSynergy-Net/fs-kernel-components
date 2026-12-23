@@ -19,6 +19,11 @@ type Pane = Arc<dyn Fn() -> Div + Send + Sync>;
 /// How thick the divider is, in pixels.
 pub const BAR: f32 = 8.0;
 
+/// The least time between two draws of the panes while the divider is dragged, in milliseconds. A drag sends a move for every
+/// pointer step; a pane that costs more to draw than the gap between two moves (a table of many cells) would queue draws and the
+/// divider would trail the pointer. The last move always gets its draw, and the release draws at once.
+pub const DRAG_GAP_MS: u64 = 33;
+
 /// A splitter. Clones share the state and the callback.
 #[derive(Clone)]
 pub struct Splitter {
@@ -50,7 +55,7 @@ impl Splitter {
             start: Arc::new(Mutex::new((state.position(), 0.0, 0.0))),
             state: Arc::new(Mutex::new(state)),
             held: Arc::new(Mutex::new(false)),
-            live: Live::new(),
+            live: Live::new().gap(DRAG_GAP_MS),
             on_move: None,
         }
     }
@@ -109,11 +114,16 @@ impl Splitter {
         }
     }
 
+    /// The pointer moved the divider: the panes are drawn again at most once per [`DRAG_GAP_MS`] (the last move always), the
+    /// handler hears every move.
     fn drag_to(&self, percent: f64) {
         let moved = self.slot().set(percent);
         if moved {
             let to = self.position();
-            self.said(to);
+            self.live.refresh();
+            if let Some(handler) = &self.on_move {
+                handler(to);
+            }
         }
     }
 
