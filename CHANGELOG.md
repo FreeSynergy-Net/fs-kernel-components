@@ -2,7 +2,7 @@
 
 Version = tag.
 
-## Unreleased
+## 0.16.0
 
 - Fixed (tests only): `fs-components-words` `tests/setting.rs` no longer fails to compile on Windows: the symbolic-link and named-pipe tests are Unix-only (`#[cfg(unix)]`). Written with AI help (Claude Sonnet 5.5, worker).
 - **Changed (breaking): the crate-local Clock types of fs-components-form, fs-components-widgets (tool_call) and fs-admin-frontend are removed; they use fs_kernel_types::Clock / Monotonic.** No adapter. `fs_components_form::clock` (and its re-export `fs_components_core::clock`) is gone: `DrawCtx.clock` is an `Arc<dyn fs_kernel_types::Clock>` (`SystemClock`, `FixedClock::at(Utc)`); the day comes from the new `fs_components_form::today` (`days_of`, `minute_of_day`, `noon_of`). `Approvals::with_clock` takes an `Arc<dyn Monotonic>`; `tool_call::{Clock, SystemClock}` are gone. `fs_admin_frontend::{Clock, SystemClock, ManualClock}` are gone; `Session::new` takes an `Arc<dyn Monotonic>`. Tests step `fs_kernel_types_conformance::StepMonotonic`. Written with the help of Claude (Anthropic).
