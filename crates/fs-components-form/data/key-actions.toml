@@ -55,7 +55,7 @@ handles = [
 [kind.kanban]
 handles = [
   "move-up", "move-down", "move-left", "move-right", "line-start", "line-end", "page-up", "page-down",
-  "confirm", "activate", "cancel", "menu", "delete",
+  "confirm", "activate", "cancel",
   "step-up", "step-down", "step-left", "step-right", "quick-entry",
 ]
 [kind.kanban.keys]

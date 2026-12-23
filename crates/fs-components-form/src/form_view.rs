@@ -15,6 +15,7 @@ use crate::contents::{Contents, NoContents};
 use crate::drive::{Drive, InlineDrive};
 use crate::form_read::FormInput;
 use crate::form_write::FormWrite;
+use crate::keymap::{KeyMap, NoObjectActions, ObjectActions};
 use crate::overlays::{NoOverlays, Overlays};
 use crate::page_scope::{NoScope, PageScope};
 use crate::tile_port::{NoTilePort, TilePort};
@@ -66,6 +67,12 @@ pub struct DrawCtx {
     /// The content a record refers to (a picture by its reference): resolved by the host, never fetched by a block.
     /// [`DrawCtx::new`] gives [`NoContents`] (nothing resolves); the host replaces it ([`DrawCtx::with_contents`]).
     pub contents: Arc<dyn Contents>,
+    /// What a key means to a kind of widget (data: default, per kind, person). [`DrawCtx::new`] gives the standard map
+    /// ([`KeyMap::standard`]); the host replaces it ([`DrawCtx::with_keymap`]) with a person's layer laid over it.
+    pub keymap: Arc<KeyMap>,
+    /// The port a key of the family `object-action` (`delete`, `open`) starts the bound workflow through, like the button does.
+    /// [`DrawCtx::new`] gives [`NoObjectActions`] (such a key starts nothing); the host replaces it ([`DrawCtx::with_object_actions`]).
+    pub object_actions: Arc<dyn ObjectActions>,
     /// Who reads the page and in which zone ([`DrawCtx::with_viewer`]): what "mine" and "midnight" mean. [`DrawCtx::new`] gives none
     /// (nothing is mine, days are cut at UTC midnight); the host replaces it.
     pub viewer: Option<Viewer>,
@@ -100,6 +107,8 @@ impl DrawCtx {
             scope: Arc::new(NoScope),
             window_views: None,
             contents: Arc::new(NoContents),
+            keymap: KeyMap::standard(),
+            object_actions: Arc::new(NoObjectActions),
             viewer: None,
             tiles: Arc::new(NoTilePort),
             drive: Arc::new(InlineDrive),
@@ -172,6 +181,20 @@ impl DrawCtx {
     #[must_use]
     pub fn with_contents(mut self, contents: Arc<dyn Contents>) -> Self {
         self.contents = contents;
+        self
+    }
+
+    /// The same context with a key map (Dependency Injection: the standard map with the person's chords laid over it).
+    #[must_use]
+    pub fn with_keymap(mut self, keymap: Arc<KeyMap>) -> Self {
+        self.keymap = keymap;
+        self
+    }
+
+    /// The same context with the port a key of an object action starts its bound workflow through.
+    #[must_use]
+    pub fn with_object_actions(mut self, objects: Arc<dyn ObjectActions>) -> Self {
+        self.object_actions = objects;
         self
     }
 

@@ -19,6 +19,7 @@ use blinc_layout::div::Div;
 use blinc_layout::event_router::keyboard_focused_node;
 
 pub use fs_components_form::key::{Handled, Key, KeyEvent};
+use fs_components_form::keymap::{ActionWord, Acts, KeyRoute};
 
 /// Make `div` a tab stop whose key handler runs only while `div` itself has the keyboard.
 ///
@@ -64,6 +65,29 @@ pub fn bind_keys(div: Div, handler: Arc<dyn Fn(KeyEvent) -> Handled + Send + Syn
                 handler(event);
             }
         })
+}
+
+/// An [`Acts`] over a closure: what a handle that is shared (`&self`) hands the adapter.
+struct FnActs<'a>(&'a (dyn Fn(ActionWord) -> Handled + Send + Sync));
+
+impl Acts for FnActs<'_> {
+    fn act(&mut self, word: ActionWord) -> Handled {
+        (self.0)(word)
+    }
+}
+
+/// Like [`bind_keys`], but the widget is told the WORD the key means to its kind, never the key: `route` (kind, map, object port) says
+/// what a press means; a navigation word goes to `acts`, an object-action word starts the bound workflow through the route's port and
+/// never reaches `acts`. A press the map does not bind for the kind (Ctrl or Alt with an arrow, say) is left to the container.
+pub fn bind_words(
+    div: Div,
+    route: KeyRoute,
+    acts: Arc<dyn Fn(ActionWord) -> Handled + Send + Sync>,
+) -> Div {
+    bind_keys(
+        div,
+        Arc::new(move |event| route.tell(&event, &mut FnActs(acts.as_ref()))),
+    )
 }
 
 /// DOM code of the `F10` key.

@@ -80,6 +80,14 @@ impl ActionWord {
         }
     }
 
+    /// One of the constants of [`word`]: the name a handler matches on, as a value to tell a state machine. A constant that is not
+    /// kebab-case is a mistake of the code, caught by the kit row that parses every one of them.
+    #[must_use]
+    pub fn fixed(name: &'static str) -> Self {
+        debug_assert!(is_kebab(name), "{name} is not kebab-case");
+        Self(name.to_owned())
+    }
+
     /// The word as text (a handler matches it against the constants of [`word`]).
     #[must_use]
     pub fn as_str(&self) -> &str {

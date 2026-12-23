@@ -10,10 +10,12 @@ mod chord;
 mod error;
 mod load;
 mod map;
+mod route;
 mod words;
 
 pub use acts::{Acts, NoObjectActions, ObjectActions};
 pub use chord::{Chord, PrimaryIs};
 pub use error::KeyMapError;
 pub use map::{KeyMap, Layer, Meaning};
+pub use route::KeyRoute;
 pub use words::{ActionWord, Family, WidgetKind, word};
