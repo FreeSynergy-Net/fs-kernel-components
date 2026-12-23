@@ -146,7 +146,7 @@ pub enum Refusal {
 pub enum Source {
     /// A click (or tap) on the row.
     Pointer,
-    /// A key, through [`Command::Open`](super::Command::Open).
+    /// A key, through the action word `choose`.
     Keyboard,
 }
 
@@ -177,7 +177,7 @@ pub enum Outcome {
     /// The cursor moved (nothing changed in the data).
     Cursor,
     /// An item was chosen to be opened: by a click (the cursor is there now too) or by
-    /// [`Command::Open`](super::Command::Open). The list does nothing more with it.
+    /// the action word `choose`. The list does nothing more with it.
     Chosen(Chosen),
     /// An item is now held (key).
     Grabbed(String),

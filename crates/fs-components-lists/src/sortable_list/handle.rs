@@ -6,11 +6,15 @@
 
 use std::sync::{Arc, Mutex, PoisonError};
 
-use super::bindings::{Bindings, Command};
+use fs_components_form::keymap::{ActionWord, Acts, KeyRoute, Meaning, WidgetKind};
+
 use super::model::{Lane, Outcome, Place};
 use super::state::Sorter;
 use crate::keys::KeyEvent;
 use crate::live::Live;
+
+/// The kind of widget of the key map (`[kind.sortable-list]` of the data file).
+const KIND: &str = "sortable-list";
 
 /// Called with what every step did.
 pub type OnOutcome = Arc<dyn Fn(&Outcome) + Send + Sync>;
@@ -49,7 +53,7 @@ pub struct SortableList {
     shared: Arc<Mutex<Inner>>,
     pub(super) live: Live,
     pub(super) id: String,
-    pub(super) bindings: Option<Bindings>,
+    pub(super) route: Option<KeyRoute>,
     pub(super) labels: Labels,
     pub(super) max_rows: usize,
     pub(super) content: Option<super::view::Content>,
@@ -65,7 +69,7 @@ impl SortableList {
             })),
             live: Live::new(),
             id: "fs-sortable".into(),
-            bindings: None,
+            route: None,
             labels: Labels::default(),
             max_rows: 200,
             content: None,
@@ -79,10 +83,23 @@ impl SortableList {
         self
     }
 
-    /// Let the list take keys while it has the keyboard, by these bindings (e.g. the default).
+    /// The route of the keys of a list over the standard key map (kind `sortable-list`): give it to [`SortableList::keys`], or put
+    /// another map in it first (`KeyRoute::with_map`).
     #[must_use]
-    pub fn keys(mut self, bindings: Bindings) -> Self {
-        self.bindings = Some(bindings);
+    pub fn standard_keys() -> KeyRoute {
+        KeyRoute::new(Self::kind())
+    }
+
+    /// The kind of widget the key map is asked for.
+    #[must_use]
+    pub fn kind() -> WidgetKind {
+        WidgetKind::parse(KIND).unwrap_or_else(|_| unreachable!("the kind is a kebab word"))
+    }
+
+    /// Let the list take keys while it has the keyboard, told as action words by this route (e.g. [`SortableList::standard_keys`]).
+    #[must_use]
+    pub fn keys(mut self, route: KeyRoute) -> Self {
+        self.route = Some(route);
         self
     }
 
@@ -112,7 +129,7 @@ impl SortableList {
     }
 
     /// Run `f` on the sorter, tell the callback, draw again.
-    fn act(&self, f: impl FnOnce(&mut Sorter) -> Outcome) -> Outcome {
+    fn run(&self, f: impl FnOnce(&mut Sorter) -> Outcome) -> Outcome {
         let (outcome, handler) = {
             let mut inner = self.lock();
             (f(&mut inner.sorter), inner.on_outcome.clone())
@@ -152,50 +169,58 @@ impl SortableList {
 
     /// Pick up an item (a gesture's start).
     pub fn grab(&self, key: &str) -> Outcome {
-        self.act(|s| s.grab(key))
+        self.run(|s| s.grab(key))
     }
 
     /// Carry the held item to a place (a gesture's move).
     pub fn hover(&self, to: &Place) -> Outcome {
-        self.act(|s| s.hover(to))
+        self.run(|s| s.hover(to))
     }
 
     /// Put the held item down (a gesture's end).
     pub fn drop_grabbed(&self) -> Outcome {
-        self.act(Sorter::drop_grabbed)
+        self.run(Sorter::drop_grabbed)
     }
 
     /// Give up the hold.
     pub fn cancel(&self) -> Outcome {
-        self.act(Sorter::cancel)
+        self.run(Sorter::cancel)
     }
 
     /// Move an item in one step.
     pub fn move_item(&self, key: &str, to: &Place) -> Outcome {
-        self.act(|s| s.move_item(key, to))
+        self.run(|s| s.move_item(key, to))
     }
 
     /// A click on an item (the view calls this for a row): reports `Outcome::Chosen` with
     /// `Source::Pointer`.
     pub fn click(&self, key: &str) -> Outcome {
-        self.act(|s| s.click(key))
+        self.run(|s| s.click(key))
     }
 
     /// Put the cursor on an item.
     pub fn set_cursor(&self, key: &str) -> Outcome {
-        self.act(|s| s.set_cursor(key))
+        self.run(|s| s.set_cursor(key))
     }
 
-    /// Do one step.
-    pub fn command(&self, command: Command) -> Outcome {
-        self.act(|s| s.command(command))
+    /// Do one step, told as an action word (see [`Sorter::command`]).
+    pub fn command(&self, command: &ActionWord) -> Outcome {
+        self.run(|s| s.command(command))
     }
 
-    /// A key press: through the bindings if there are any ([`Outcome::Ignored`] otherwise).
+    /// A key press: the route says what it means to this kind ([`Outcome::Ignored`] when it means nothing, or when no keys are bound).
+    /// A sorted list has no object action of its own: such a word is the object's, never handled here.
     pub fn press(&self, event: &KeyEvent) -> Outcome {
-        match self.bindings.as_ref().and_then(|b| b.command(event)) {
-            Some(command) => self.command(command),
-            None => Outcome::Ignored,
+        match self.route.as_ref().map(|r| r.resolve(event)) {
+            Some(Meaning::Word(word)) => self.command(&word),
+            _ => Outcome::Ignored,
         }
+    }
+}
+
+impl Acts for SortableList {
+    /// The navigation words of the list; used when the step changed something the caller should hear of.
+    fn act(&mut self, word: ActionWord) -> bool {
+        self.command(&word) != Outcome::Ignored
     }
 }

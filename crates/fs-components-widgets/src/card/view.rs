@@ -8,7 +8,7 @@ use blinc_layout::div::{Div, div};
 
 use super::keys::Mode;
 use super::widget::{Card, Outcome};
-use crate::keys::{KeyEvent, bind_keys};
+use crate::keys::bind_words;
 
 impl Card {
     /// The element: the parts (header, title, body, footer, as the caller made them with the classes `fs-card-header` ...) inside the
@@ -60,9 +60,10 @@ impl Card {
             return root.child(inner);
         }
         let keys = self.clone();
-        bind_keys(
+        bind_words(
             root.child(inner),
-            Arc::new(move |e: KeyEvent| keys.key_press(&e) != Outcome::Nothing),
+            self.route.clone(),
+            Arc::new(move |word| keys.word(&word) != Outcome::Nothing),
         )
     }
 }

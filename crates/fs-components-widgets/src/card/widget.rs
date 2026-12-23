@@ -6,12 +6,11 @@
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use super::gesture::{Gesture, Moved, Release};
-use super::keys::{Mode, Step, step};
+use super::keys::Mode;
 use super::refs::{CardRef, Carry, Target};
 use super::targets::{CardEvents, DropTargets, NoEvents, Via};
-use crate::keys::KeyEvent;
 use crate::refusal::{Refusal, RequestAnswer};
-use crate::sortable_list::Command;
+use fs_components_form::keymap::{ActionWord, KeyRoute};
 
 /// What a gesture or a key came to.
 #[derive(Clone, Debug, PartialEq)]
@@ -25,7 +24,9 @@ pub enum Outcome {
     /// The card was lifted by the keyboard.
     Lifted,
     /// A held card is to go to the next place in this direction: the container walks and says the place with [`Card::choose`].
-    Walk(Command),
+    Walk(ActionWord),
+    /// A key of an object action (`delete`) started the workflow bound to it, as the button of the object does.
+    Started(ActionWord),
     /// Put down; the owner's answer.
     Dropped(RequestAnswer),
     /// Given up or put down over no place: the card stays where it was.
@@ -53,6 +54,7 @@ pub struct Card {
     pub(super) roving: bool,
     pub(super) events: Arc<dyn CardEvents>,
     pub(super) targets: Option<Arc<dyn DropTargets>>,
+    pub(super) route: KeyRoute,
     pub(super) inner: Arc<Mutex<Inner>>,
 }
 
@@ -68,6 +70,7 @@ impl Card {
             roving: false,
             events: Arc::new(NoEvents),
             targets: None,
+            route: Self::standard_keys(),
             inner: Arc::new(Mutex::new(Inner {
                 gesture: Gesture::Idle,
                 held: None,
@@ -212,47 +215,31 @@ impl Card {
     }
 
     // ---- the keyboard ----------------------------------------------------------------------------------------------------
+    // The keys are in `acts.rs`: the key map says the word, the table of `keys.rs` says what the card does with it.
 
-    /// A key. The table is `keys.rs`; `Outcome::Nothing` = not the card's.
-    pub fn key_press(&self, event: &KeyEvent) -> Outcome {
-        let mode = self.mode();
-        match step(mode, event) {
-            Step::Pass => Outcome::Nothing,
-            Step::Activate => {
-                self.events.activate(&self.key);
-                Outcome::Activated
-            }
-            Step::Menu => {
-                self.events.menu(&self.key, self.anchor());
-                Outcome::Menu
-            }
-            Step::Refuse => {
-                let reason = self.lock().locked.clone();
-                reason.map_or(Outcome::Nothing, |r| {
-                    self.lock().blocked = Some(r.clone());
-                    Outcome::Refused(r)
-                })
-            }
-            Step::Sort(Command::Toggle) if self.targets.is_none() && mode != Mode::Held => {
-                Outcome::Nothing
-            }
-            Step::Sort(Command::Toggle) => self.toggle(),
-            Step::Sort(Command::Cancel) => {
-                let mut s = self.lock();
-                let was = s.is_held || s.gesture.cancel();
-                s.is_held = false;
-                s.held = None;
-                s.blocked = None;
-                drop(s);
-                let _ = was.then(|| self.events.cancelled(&self.key));
-                self.events.changed(&self.key);
-                if was { Outcome::Back } else { Outcome::Nothing }
-            }
-            Step::Sort(walk) => Outcome::Walk(walk),
-        }
+    /// A locked card was asked to be lifted: the reason is kept and said.
+    pub(super) fn refuse_lift(&self) -> Outcome {
+        let reason = self.lock().locked.clone();
+        reason.map_or(Outcome::Nothing, |r| {
+            self.lock().blocked = Some(r.clone());
+            Outcome::Refused(r)
+        })
     }
 
-    fn toggle(&self) -> Outcome {
+    /// Give up the hold (or the carry): the card stays where it was.
+    pub(super) fn give_up(&self) -> Outcome {
+        let mut s = self.lock();
+        let was = s.is_held || s.gesture.cancel();
+        s.is_held = false;
+        s.held = None;
+        s.blocked = None;
+        drop(s);
+        let _ = was.then(|| self.events.cancelled(&self.key));
+        self.events.changed(&self.key);
+        if was { Outcome::Back } else { Outcome::Nothing }
+    }
+
+    pub(super) fn toggle(&self) -> Outcome {
         let to = {
             let mut s = self.lock();
             if !s.is_held {
@@ -292,7 +279,7 @@ impl Card {
     }
 
     /// Where a menu opens: under the card's left edge, from its measured place; `(0, 0)` while it is not laid out.
-    fn anchor(&self) -> (f32, f32) {
+    pub(super) fn anchor(&self) -> (f32, f32) {
         blinc_layout::selector::query(&self.id)
             .and_then(|q| q.bounds())
             .map_or((0.0, 0.0), |b| (b.x, b.y + b.height))

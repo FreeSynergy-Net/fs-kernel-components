@@ -8,9 +8,7 @@ use std::collections::HashMap;
 use std::sync::{Arc, Mutex, PoisonError};
 
 use fs_components_widgets::Element;
-use fs_components_widgets::sortable_list::{
-    Bindings, Content, Item, Labels, Lane, Outcome, SortableList,
-};
+use fs_components_widgets::sortable_list::{Content, Item, Labels, Lane, Outcome, SortableList};
 use fs_components_widgets::task_card::TaskCard;
 
 use super::context::TaskView;
@@ -129,7 +127,7 @@ impl Board {
         let list = SortableList::new(lanes_of(state))
             .id(id)
             .labels(words)
-            .keys(Bindings::default())
+            .keys(SortableList::standard_keys())
             .content(content);
         Self {
             list,

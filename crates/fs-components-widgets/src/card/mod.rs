@@ -4,6 +4,7 @@
 //! (the pointer machine), [`hit`] (the place under a point), [`targets`] (container and owner), [`keys`] (the table of the keys),
 //! [`widget`], `variants` and `view` (the card), [`layer`] (ghost and line), [`measured`] (places from the laid-out tree).
 
+mod acts;
 pub mod gesture;
 pub mod hit;
 pub mod keys;

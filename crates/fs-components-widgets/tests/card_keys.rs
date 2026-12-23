@@ -8,10 +8,10 @@ mod card_support;
 use std::sync::{Arc, Mutex};
 
 use card_support::{at, card};
+use fs_components_form::keymap::{ActionWord, Chord, KeyMap, word};
 use fs_components_widgets::card::keys::{Mode, Step, step};
 use fs_components_widgets::card::{Card, CardEvents, CardRef, Carry, DropTargets, Outcome, Target};
 use fs_components_widgets::refusal::{Refusal, RequestAnswer, accepted, refusal, sentence};
-use fs_components_widgets::sortable_list::Command;
 use fs_components_widgets::{Key, KeyEvent};
 
 fn k(key: Key) -> KeyEvent {
@@ -23,69 +23,81 @@ fn shift_f10() -> KeyEvent {
     e
 }
 
+fn w(name: &'static str) -> ActionWord {
+    ActionWord::fixed(name)
+}
+
 #[test]
-fn the_table_mode_by_key() {
-    use Command as C;
-    use Step::{Activate, Menu, Pass, Refuse, Sort};
-    let arrows = [
-        (Key::Up, C::Up),
-        (Key::Down, C::Down),
-        (Key::Left, C::Left),
-        (Key::Right, C::Right),
-        (Key::Home, C::First),
-        (Key::End, C::Last),
-        (Key::PageUp, C::PageUp),
-        (Key::PageDown, C::PageDown),
+fn the_table_mode_by_word() {
+    use Step::{Activate, Cancel, Menu, Pass, Refuse, Toggle, Walk};
+    let walks = [
+        word::MOVE_UP,
+        word::MOVE_DOWN,
+        word::MOVE_LEFT,
+        word::MOVE_RIGHT,
+        word::LINE_START,
+        word::LINE_END,
+        word::PAGE_UP,
+        word::PAGE_DOWN,
     ];
     // rest
-    assert_eq!(step(Mode::Rest, &k(Key::Enter)), Activate);
-    assert_eq!(step(Mode::Rest, &k(Key::Space)), Sort(C::Toggle));
-    assert_eq!(step(Mode::Rest, &shift_f10()), Menu);
-    assert_eq!(step(Mode::Rest, &k(Key::Other(93))), Menu);
-    assert_eq!(
-        step(Mode::Rest, &k(Key::Other(121))),
-        Pass,
-        "F10 without Shift is the window's"
-    );
-    for key in [Key::Escape, Key::Up, Key::Delete, Key::Other(65)] {
-        assert_eq!(step(Mode::Rest, &k(key)), Pass, "{key:?}");
+    assert_eq!(step(Mode::Rest, &w(word::CONFIRM)), Activate);
+    assert_eq!(step(Mode::Rest, &w(word::ACTIVATE)), Toggle);
+    assert_eq!(step(Mode::Rest, &w(word::MENU)), Menu);
+    for name in walks.into_iter().chain([word::CANCEL, word::DELETE]) {
+        assert_eq!(step(Mode::Rest, &w(name)), Pass, "{name}");
     }
     // held: the same words as the sorter's
-    for (key, c) in arrows {
-        assert_eq!(step(Mode::Held, &k(key)), Sort(c), "{key:?}");
+    for name in walks {
+        assert_eq!(step(Mode::Held, &w(name)), Walk(w(name)), "{name}");
     }
     assert_eq!(
-        step(Mode::Held, &k(Key::Enter)),
-        Sort(C::Toggle),
-        "Enter puts down, it does not open"
+        step(Mode::Held, &w(word::CONFIRM)),
+        Toggle,
+        "confirm puts down, it does not open"
     );
-    assert_eq!(step(Mode::Held, &k(Key::Space)), Sort(C::Toggle));
-    assert_eq!(step(Mode::Held, &k(Key::Escape)), Sort(C::Cancel));
+    assert_eq!(step(Mode::Held, &w(word::ACTIVATE)), Toggle);
+    assert_eq!(step(Mode::Held, &w(word::CANCEL)), Cancel);
     assert_eq!(
-        step(Mode::Held, &shift_f10()),
+        step(Mode::Held, &w(word::MENU)),
         Pass,
         "a held card is not opened"
     );
     // carried by the pointer
-    assert_eq!(step(Mode::Carried, &k(Key::Escape)), Sort(C::Cancel));
-    for key in [Key::Enter, Key::Space, Key::Up, Key::Other(93)] {
-        assert_eq!(step(Mode::Carried, &k(key)), Pass, "{key:?}");
+    assert_eq!(step(Mode::Carried, &w(word::CANCEL)), Cancel);
+    for name in [word::CONFIRM, word::ACTIVATE, word::MOVE_UP, word::MENU] {
+        assert_eq!(step(Mode::Carried, &w(name)), Pass, "{name}");
     }
     // locked
-    assert_eq!(step(Mode::Locked, &k(Key::Enter)), Activate);
-    assert_eq!(step(Mode::Locked, &k(Key::Space)), Refuse);
-    assert_eq!(step(Mode::Locked, &shift_f10()), Menu);
-    assert_eq!(step(Mode::Locked, &k(Key::Up)), Pass);
+    assert_eq!(step(Mode::Locked, &w(word::CONFIRM)), Activate);
+    assert_eq!(step(Mode::Locked, &w(word::ACTIVATE)), Refuse);
+    assert_eq!(step(Mode::Locked, &w(word::MENU)), Menu);
+    assert_eq!(step(Mode::Locked, &w(word::MOVE_UP)), Pass);
+}
+
+#[test]
+fn the_key_map_says_which_word_a_key_is_to_a_card() {
+    let map = KeyMap::standard();
+    let kind = Card::kind();
+    let says = |e: &KeyEvent| map.word_for(&kind, &Chord::of(e)).map(|w| w.to_string());
+    assert_eq!(says(&k(Key::Enter)).as_deref(), Some("confirm"));
+    assert_eq!(says(&k(Key::Space)).as_deref(), Some("activate"));
+    assert_eq!(says(&shift_f10()).as_deref(), Some("menu"));
+    assert_eq!(says(&k(Key::Other(93))).as_deref(), Some("menu"));
+    assert_eq!(
+        says(&k(Key::Other(121))),
+        None,
+        "F10 without Shift is the window's"
+    );
+    assert_eq!(says(&k(Key::Other(65))), None);
     // Ctrl and Alt are never the card's (undo etc. belong to the host)
-    for mode in [Mode::Rest, Mode::Held, Mode::Carried, Mode::Locked] {
-        for key in [Key::Enter, Key::Space, Key::Escape, Key::Up] {
-            let mut e = k(key);
-            e.ctrl = true;
-            assert_eq!(step(mode, &e), Pass);
-            e.ctrl = false;
-            e.alt = true;
-            assert_eq!(step(mode, &e), Pass);
-        }
+    for key in [Key::Enter, Key::Space, Key::Escape, Key::Up] {
+        let mut e = k(key);
+        e.ctrl = true;
+        assert_eq!(says(&e), None, "{key:?} with Ctrl");
+        e.ctrl = false;
+        e.alt = true;
+        assert_eq!(says(&e), None, "{key:?} with Alt");
     }
 }
 
@@ -150,7 +162,10 @@ fn enter_activates_space_lifts_the_container_walks_enter_puts_down() {
     );
     assert_eq!(c.key_press(&k(Key::Space)), Outcome::Lifted);
     assert_eq!(c.mode(), Mode::Held);
-    assert_eq!(c.key_press(&k(Key::Right)), Outcome::Walk(Command::Right));
+    assert_eq!(
+        c.key_press(&k(Key::Right)),
+        Outcome::Walk(w(word::MOVE_RIGHT))
+    );
     c.choose(at("doing", None, None));
     assert_eq!(c.over().unwrap().0, Some(at("doing", None, None)));
     assert!(c.blocked().is_none());

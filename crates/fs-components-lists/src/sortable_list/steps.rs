@@ -1,8 +1,10 @@
-//! The commands of a keyboard (or any other caller) applied to a [`Sorter`].
+//! The action words of a keyboard (or any other caller) applied to a [`Sorter`].
 //!
-//! Pattern: Command — one `match` from [`Command`] to the same methods a pointer uses.
+//! Pattern: Command — one `match` from an [`ActionWord`] (the navigation words of the key map, `data/key-actions.toml` of
+//! `fs-components-form`) to the same methods a pointer uses. The words ARE the steps of the sorter: there is no enum beside them.
 
-use super::bindings::Command;
+use fs_components_form::keymap::{ActionWord, word};
+
 use super::model::{Chosen, Outcome, Pos, Refusal, Source};
 use super::state::Sorter;
 
@@ -10,20 +12,22 @@ use super::state::Sorter;
 const PAGE: usize = 10;
 
 impl Sorter {
-    /// Do one step.
-    pub fn command(&mut self, command: Command) -> Outcome {
-        match (self.grab.is_some(), command) {
-            (true, Command::Toggle) => self.drop_grabbed(),
-            (true, Command::Cancel) => self.cancel(),
-            (false, Command::Cancel) => Outcome::Ignored,
-            (_, Command::Open) => self.open(),
-            (false, Command::Toggle) => match self.cursor.or_else(|| self.first_item()) {
+    /// Do one step, told as an action word. `confirm` and `activate` pick up the item under the cursor or put the held one down,
+    /// `cancel` gives up the hold, `choose` reports the item under the cursor, the move words walk; any other word is ignored.
+    pub fn command(&mut self, command: &ActionWord) -> Outcome {
+        let toggles = matches!(command.as_str(), word::CONFIRM | word::ACTIVATE);
+        match (self.grab.is_some(), command.as_str()) {
+            (true, _) if toggles => self.drop_grabbed(),
+            (true, word::CANCEL) => self.cancel(),
+            (false, word::CANCEL) => Outcome::Ignored,
+            (_, word::CHOOSE) => self.open(),
+            (false, _) if toggles => match self.cursor.or_else(|| self.first_item()) {
                 Some(pos) => self.grab_at(pos),
                 None => Outcome::Refused(Refusal::Empty),
             },
-            (_, Command::Left) => self.sideways(false),
-            (_, Command::Right) => self.sideways(true),
-            (_, c) => self.along(c),
+            (_, word::MOVE_LEFT) => self.sideways(false),
+            (_, word::MOVE_RIGHT) => self.sideways(true),
+            _ => self.along(command),
         }
     }
 
@@ -44,19 +48,20 @@ impl Sorter {
     }
 
     /// Up, down, first, last, pages: within the lane of the cursor.
-    fn along(&mut self, command: Command) -> Outcome {
+    fn along(&mut self, command: &ActionWord) -> Outcome {
         let Some(at) = self.cursor.or_else(|| self.first_item()) else {
             return Outcome::Refused(Refusal::Empty);
         };
         let len = self.lanes[at.lane].items.len();
         let last = len.saturating_sub(1);
-        let target = match command {
-            Command::Up => at.index.saturating_sub(1),
-            Command::Down => (at.index + 1).min(last),
-            Command::PageUp => at.index.saturating_sub(PAGE),
-            Command::PageDown => (at.index + PAGE).min(last),
-            Command::First => 0,
-            _ => last,
+        let target = match command.as_str() {
+            word::MOVE_UP => at.index.saturating_sub(1),
+            word::MOVE_DOWN => (at.index + 1).min(last),
+            word::PAGE_UP => at.index.saturating_sub(PAGE),
+            word::PAGE_DOWN => (at.index + PAGE).min(last),
+            word::LINE_START => 0,
+            word::LINE_END => last,
+            _ => return Outcome::Ignored,
         };
         if target == at.index && self.cursor.is_some() {
             return Outcome::Refused(Refusal::AtEdge);

@@ -1,7 +1,7 @@
 //! The state of a sortable list: lanes, a cursor, the item held.
 //!
 //! Pattern: State machine, pure — no Blinc, no clock, no thread. Everything a person can do is
-//! a method here (the gestures of a frontend and the keys of [`Bindings`](super::Bindings) end up
+//! a method here (the gestures of a frontend and the keys of the key map (as action words) end up
 //! in the same ones), and every method answers with an [`Outcome`].
 
 use super::model::{Lane, Outcome, Place, Pos, Refusal};

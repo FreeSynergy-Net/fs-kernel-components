@@ -55,7 +55,10 @@ fn ctrl_z_on_the_board_writes_nothing_undo_by_the_button_writes_once() {
         let mut ctrl = key(Key::Other(code), shift);
         ctrl.ctrl = true;
         let mut state = BoardState::new(&b);
-        assert_eq!(state.key(&ctrl, &b), Action::None);
+        assert_eq!(
+            state.key(&BoardState::standard_keys(), &ctrl, &b),
+            Action::None
+        );
         assert!(!bench.press_key(&ctrl), "the key stays free for the host");
         assert_eq!(b.log().len(), written, "a key writes no counter-move");
     }

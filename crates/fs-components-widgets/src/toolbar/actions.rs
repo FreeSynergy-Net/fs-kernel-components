@@ -18,6 +18,7 @@ use super::{Item, Toolbar};
 use crate::Element;
 use crate::disabled::Why;
 use crate::keys::{Handled, Key};
+use fs_components_form::keymap::{ActionWord, ObjectActions};
 
 /// The items of a bar: one button per drawn word, a locked one disabled with its reason as the tooltip; all pressable ones are disabled while a run is pending (draw again when it ends).
 #[must_use]
@@ -49,6 +50,46 @@ type Shown = Arc<dyn Fn(&CommandWord, Outcome) + Send + Sync>;
 /// Pattern: Facade - the bar, the starter and the place the outcome goes, behind one `build`.
 pub struct ActionRow {
     toolbar: Toolbar,
+    starts: Arc<Starts>,
+}
+
+/// Presses the button of a word: what the toolbar item and a key of the same object (`delete`) both go through, so the key starts the
+/// same bound workflow as the button, with the same confirm step, and never anything else.
+struct Starts {
+    bar: ActionBar,
+    starter: Arc<dyn ActionStarter + Send + Sync>,
+    drive: Arc<dyn Fn(Drive) + Send + Sync>,
+    shown: Shown,
+}
+
+impl Starts {
+    fn press(&self, word: &CommandWord) {
+        let (bar, starter, shown) = (
+            self.bar.clone(),
+            Arc::clone(&self.starter),
+            Arc::clone(&self.shown),
+        );
+        let word = word.clone();
+        (self.drive)(Box::pin(async move {
+            if let Some(outcome) = bar.press(&word, starter.as_ref()).await {
+                shown(&word, outcome);
+            }
+        }));
+    }
+}
+
+impl ObjectActions for Starts {
+    /// A word the bar draws is pressed like its button (a locked one does nothing there); a word it does not draw starts nothing.
+    fn start(&self, word: &ActionWord) -> Handled {
+        let Ok(command) = CommandWord::parse(word.as_str()) else {
+            return false;
+        };
+        if !self.bar.buttons().iter().any(|b| *b.word() == command) {
+            return false;
+        }
+        self.press(&command);
+        true
+    }
 }
 
 impl ActionRow {
@@ -63,19 +104,27 @@ impl ActionRow {
         drive: impl Fn(Drive) + Send + Sync + 'static,
         shown: impl Fn(&CommandWord, Outcome) + Send + Sync + 'static,
     ) -> Self {
-        let shown: Shown = Arc::new(shown);
-        let toolbar = Toolbar::new(items(&bar, around)).on_press(move |key, _| {
-            let Ok(word) = CommandWord::parse(key) else {
-                return;
-            };
-            let (bar, starter, shown) = (bar.clone(), Arc::clone(&starter), Arc::clone(&shown));
-            drive(Box::pin(async move {
-                if let Some(outcome) = bar.press(&word, starter.as_ref()).await {
-                    shown(&word, outcome);
-                }
-            }));
+        let items = items(&bar, around);
+        let starts = Arc::new(Starts {
+            bar,
+            starter,
+            drive: Arc::new(drive),
+            shown: Arc::new(shown),
         });
-        Self { toolbar }
+        let pressed = Arc::clone(&starts);
+        let toolbar = Toolbar::new(items).on_press(move |key, _| {
+            if let Ok(word) = CommandWord::parse(key) {
+                pressed.press(&word);
+            }
+        });
+        Self { toolbar, starts }
+    }
+
+    /// The port a key of an object action (`delete`) starts its workflow through: the very row of buttons, so the key does what the
+    /// button does. Hand it to the keys of the object (`KeyRoute::with_objects`).
+    #[must_use]
+    pub fn objects(&self) -> Arc<dyn ObjectActions> {
+        Arc::clone(&self.starts) as Arc<dyn ObjectActions>
     }
 
     /// The prefix of the ids of the row (the default is the toolbar's), for a page with several rows.

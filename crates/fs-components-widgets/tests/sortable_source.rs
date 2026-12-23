@@ -7,11 +7,13 @@ mod common;
 use std::sync::{Arc, Mutex};
 
 use common::{Input, layout, serial};
+use fs_components_form::keymap::{ActionWord, KeyMap, Layer, word};
 use fs_components_widgets::SortableList;
-use fs_components_widgets::keys::Key;
-use fs_components_widgets::sortable_list::{
-    Bindings, Chosen, Command, Content, Item, Lane, Outcome, Source,
-};
+use fs_components_widgets::sortable_list::{Chosen, Content, Item, Lane, Outcome, Source};
+
+fn cmd(name: &'static str) -> ActionWord {
+    ActionWord::fixed(name)
+}
 
 fn board(id: &str) -> SortableList {
     SortableList::new(vec![Lane::new(
@@ -61,7 +63,13 @@ fn a_click_says_it_was_a_click() {
 fn a_key_says_it_was_a_key_and_only_the_focused_list_speaks() {
     let _g = serial();
     // Enter opens instead of picking up
-    let keys = || Bindings::default().bind(Key::Enter, Command::Open);
+    let map = KeyMap::standard()
+        .with_layer(Layer::person(
+            SortableList::kind(),
+            vec![("Enter".to_owned(), "choose".to_owned())],
+        ))
+        .expect("the person's Enter");
+    let keys = || SortableList::standard_keys().with_map(Arc::new(map.clone()));
     let (a, got_a) = watch(board("ka").keys(keys()));
     let (b, got_b) = watch(board("kb").keys(keys()));
     let ui = blinc_layout::div::div()
@@ -88,5 +96,8 @@ fn a_key_says_it_was_a_key_and_only_the_focused_list_speaks() {
 fn open_with_nothing_to_open_is_refused() {
     let _g = serial();
     let empty = SortableList::new(vec![]);
-    assert!(matches!(empty.command(Command::Open), Outcome::Refused(_)));
+    assert!(matches!(
+        empty.command(&cmd(word::CHOOSE)),
+        Outcome::Refused(_)
+    ));
 }

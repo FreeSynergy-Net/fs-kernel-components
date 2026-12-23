@@ -7,8 +7,13 @@ mod common;
 use std::sync::{Arc, Mutex};
 
 use common::{Input, background, draw, ink, layout, serial};
+use fs_components_form::keymap::{ActionWord, word};
 use fs_components_widgets::SortableList;
-use fs_components_widgets::sortable_list::{Bindings, Command, Item, Lane, Moved, Outcome, Place};
+use fs_components_widgets::sortable_list::{Item, Lane, Moved, Outcome, Place};
+
+fn cmd(name: &'static str) -> ActionWord {
+    ActionWord::fixed(name)
+}
 
 fn lane(key: &str, items: &[&str]) -> Lane {
     Lane::new(
@@ -46,9 +51,9 @@ fn the_board_is_drawn_with_cursor_and_held_row() {
     for id in ["b1-todo-a", "b1-todo-b", "b1-todo-c", "b1-doing-x"] {
         assert!(idle.query_by_id(id).is_some(), "row {id} is not drawn");
     }
-    list.command(Command::Toggle); // pick up "a"
-    list.command(Command::Down);
-    list.command(Command::Right);
+    list.command(&cmd(word::ACTIVATE)); // pick up "a"
+    list.command(&cmd(word::MOVE_DOWN));
+    list.command(&cmd(word::MOVE_RIGHT));
     let held = list.build();
     let tree = layout(held, 600.0, 260.0);
     let img2 = common::draw_tree(&tree, 600, 260, "sortable-board-carrying.png");
@@ -65,9 +70,9 @@ fn keys_work_only_when_bound_and_only_on_the_list_that_has_the_keyboard() {
     let got: Arc<Mutex<Vec<Outcome>>> = Arc::default();
     let sink = Arc::clone(&got);
     let a = board("ka")
-        .keys(Bindings::default())
+        .keys(SortableList::standard_keys())
         .on_outcome(Arc::new(move |o| sink.lock().unwrap().push(o.clone())));
-    let b = board("kb").keys(Bindings::default());
+    let b = board("kb").keys(SortableList::standard_keys());
     let plain = board("kc"); // no keys bound at all
     let ui = blinc_layout::div::div()
         .flex_col()
@@ -147,7 +152,7 @@ fn a_huge_lane_draws_a_window_that_follows_the_cursor() {
     assert!(tree.query_by_id("hg-big-k0").is_some());
     assert!(tree.query_by_id("hg-big-k29").is_some());
     assert!(tree.query_by_id("hg-big-k30").is_none());
-    list.command(Command::Last);
+    list.command(&cmd(word::LINE_END));
     let img = draw(list.build(), 400, 900, "sortable-huge-end.png");
     let tree = layout(list.build(), 400.0, 900.0);
     assert!(tree.query_by_id("hg-big-k99999").is_some());
@@ -184,7 +189,7 @@ fn odd_content_and_sizes_do_not_crash() {
         Outcome::Ignored
     );
     assert_eq!(
-        empty.command(Command::Down),
+        empty.command(&cmd(word::MOVE_DOWN)),
         Outcome::Refused(fs_components_widgets::sortable_list::Refusal::Empty)
     );
 }
@@ -215,7 +220,7 @@ fn a_long_label_wraps_instead_of_being_cut() {
 #[test]
 fn every_default_key_does_its_job_through_the_element() {
     let _g = serial();
-    let list = board("ek").keys(Bindings::default());
+    let list = board("ek").keys(SortableList::standard_keys());
     let mut tree = layout(list.build(), 600.0, 260.0);
     let mut input = Input::new();
     input.focus(&tree, "ek");
@@ -246,7 +251,7 @@ fn every_default_key_does_its_job_through_the_element() {
 #[test]
 fn a_mouse_click_is_not_taken_for_enter_or_space() {
     let _g = serial();
-    let list = board("mc").keys(Bindings::default());
+    let list = board("mc").keys(SortableList::standard_keys());
     let mut tree = layout(list.build(), 600.0, 260.0);
     let mut input = Input::new();
     input.focus(&tree, "mc"); // keyboard mode

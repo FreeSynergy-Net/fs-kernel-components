@@ -36,6 +36,8 @@ pub type HostMenu = Arc<dyn Fn(&str, &str, (f32, f32)) -> bool + Send + Sync>;
 #[derive(Clone)]
 pub struct BoardBench {
     pub(crate) id: String,
+    /// Where the keys of the board are looked up (kind `kanban`): the key map and the object-action port.
+    pub(crate) keys: fs_components_form::keymap::KeyRoute,
     pub(crate) state: Arc<Mutex<BoardState>>,
     pub(crate) source: Arc<dyn BoardSource>,
     pub(crate) events: Arc<dyn BoardEvents>,
@@ -71,6 +73,7 @@ impl BoardBench {
         let state = BoardState::new(source.as_ref());
         Self {
             id: "fs-board".into(),
+            keys: BoardState::standard_keys(),
             state: Arc::new(Mutex::new(state)),
             source,
             events: Arc::new(NoEvents),
@@ -99,6 +102,13 @@ impl BoardBench {
     #[must_use]
     pub fn id(mut self, id: impl Into<String>) -> Self {
         self.id = id.into();
+        self
+    }
+
+    /// Look the keys up in this route (the key map of the window, a person's chords laid over it).
+    #[must_use]
+    pub fn keys(mut self, keys: fs_components_form::keymap::KeyRoute) -> Self {
+        self.keys = keys;
         self
     }
 
@@ -217,7 +227,7 @@ impl BoardBench {
     /// A key press. True if the board used it (the caller may stop it travelling on).
     pub fn press_key(&self, event: &KeyEvent) -> bool {
         self.sync_rights();
-        let action = self.with_source(|s| s.key(event, self.source.as_ref()));
+        let action = self.with_source(|s| s.key(&self.keys, event, self.source.as_ref()));
         let used = action != Action::None;
         self.perform(action);
         used

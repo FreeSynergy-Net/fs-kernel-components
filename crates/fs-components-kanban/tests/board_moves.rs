@@ -277,11 +277,7 @@ fn enter_opens_the_card_under_the_cursor() {
     let bench = bench(&b);
     let mut state = BoardState::new(&b);
     assert_eq!(
-        state.key(&key(Key::Enter, false), &b),
-        Action::Open("a".into())
-    );
-    assert_eq!(
-        state.key(&key(Key::Activate, false), &b),
+        state.key(&BoardState::standard_keys(), &key(Key::Enter, false), &b),
         Action::Open("a".into())
     );
     assert!(bench.press_key(&key(Key::Enter, false)));
