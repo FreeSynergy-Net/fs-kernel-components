@@ -1,13 +1,15 @@
 //! The splitter as an element and its handle.
 //!
-//! Pattern: Observer + Facade — a clonable handle over the pure `State`; every change draws the panes again through `Live`. The
+//! Pattern: Observer + Facade — a clonable handle over the pure `State`; a key or the release draws the contents of the panes again through `Live`, a drag only resizes the pane containers in place. The
 //! divider element carries the pointer handlers and stays while the panes are drawn again.
 
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
+use blinc_core::reactive::Signal;
 use blinc_layout::div::{Div, div};
 
 use super::model::{Outcome, State};
+use super::sizes::Sizes;
 use crate::Element;
 use crate::keys::{KeyEvent, bind_keys};
 use crate::live::Live;
@@ -19,11 +21,6 @@ type Pane = Arc<dyn Fn() -> Div + Send + Sync>;
 /// How thick the divider is, in pixels.
 pub const BAR: f32 = 8.0;
 
-/// The least time between two draws of the panes while the divider is dragged, in milliseconds. A drag sends a move for every
-/// pointer step; a pane that costs more to draw than the gap between two moves (a table of many cells) would queue draws and the
-/// divider would trail the pointer. The last move always gets its draw, and the release draws at once.
-pub const DRAG_GAP_MS: u64 = 33;
-
 /// A splitter. Clones share the state and the callback.
 #[derive(Clone)]
 pub struct Splitter {
@@ -33,6 +30,9 @@ pub struct Splitter {
     start: Arc<Mutex<(f64, f32, f32)>>,
     held: Arc<Mutex<bool>>,
     live: Live,
+    /// Draws the contents of the panes: at the end of a drag, never during it.
+    panes: Live,
+    sizes: Sizes,
     on_move: Option<OnMove>,
 }
 
@@ -55,7 +55,9 @@ impl Splitter {
             start: Arc::new(Mutex::new((state.position(), 0.0, 0.0))),
             state: Arc::new(Mutex::new(state)),
             held: Arc::new(Mutex::new(false)),
-            live: Live::new().gap(DRAG_GAP_MS),
+            live: Live::new(),
+            panes: Live::new(),
+            sizes: Sizes::new(),
             on_move: None,
         }
     }
@@ -91,12 +93,19 @@ impl Splitter {
     /// Put the divider at `percent` from the program (held to the limits; no callback).
     pub fn set(&self, percent: f64) {
         if self.slot().set(percent) {
-            self.live.refresh_now();
+            self.redraw();
         }
     }
 
-    fn said(&self, to: f64) {
+    /// Everything follows the position: the sizes, the divider's state and the contents of the panes.
+    fn redraw(&self) {
+        self.sizes.follow(self.position());
         self.live.refresh_now();
+        self.panes.refresh_now();
+    }
+
+    fn said(&self, to: f64) {
+        self.redraw();
         if let Some(handler) = &self.on_move {
             handler(to);
         }
@@ -114,13 +123,14 @@ impl Splitter {
         }
     }
 
-    /// The pointer moved the divider: the panes are drawn again at most once per [`DRAG_GAP_MS`] (the last move always), the
-    /// handler hears every move.
+    /// The pointer moved the divider: the panes change their size in place (their contents stay as they are until the divider is
+    /// let go), the divider's state is drawn again, the handler hears it.
     fn drag_to(&self, percent: f64) {
         let moved = self.slot().set(percent);
         if moved {
             let to = self.position();
-            self.live.refresh();
+            self.sizes.follow(to);
+            self.live.refresh_now();
             if let Some(handler) = &self.on_move {
                 handler(to);
             }
@@ -143,7 +153,7 @@ impl Splitter {
         let run = (size - BAR).max(1.0);
         let (first, second): (Pane, Pane) = (Arc::new(first), Arc::new(second));
         let (down, drag, up) = (self.clone(), self.clone(), self.clone());
-        let (one, two, bar) = (self.clone(), self.clone(), self.clone());
+        let bar = self.clone();
         // The grip carries the pointer and stays; the separator inside it carries the ARIA state and the keys and is drawn again.
         let grip = div()
             .id(format!("{}-grip", self.id))
@@ -178,18 +188,29 @@ impl Splitter {
         } else {
             root.flex_col().class("fs-splitter-horizontal")
         };
-        root.child(self.live.region("first", move || {
-            one.pane(true, vertical, run, across, &first)
-        }))
+        let at = self.position();
+        let (size_one, size_two) = (
+            self.sizes.bind(true, run, at),
+            self.sizes.bind(false, run, at),
+        );
+        root.child(
+            self.frame(true, (vertical, across), size_one)
+                .child(self.panes.region("first", move || first())),
+        )
         .child(grip)
-        .child(self.live.region("second", move || {
-            two.pane(false, vertical, run, across, &second)
-        }))
+        .child(
+            self.frame(false, (vertical, across), size_two)
+                .child(self.panes.region("second", move || second())),
+        )
     }
 
     fn hold(&self, on: bool) {
         *self.held.lock().unwrap_or_else(PoisonError::into_inner) = on;
         self.live.refresh_now();
+        if !on {
+            // let go: the contents are drawn once, at the size the panes have now
+            self.panes.refresh_now();
+        }
     }
 
     /// The divider with the ARIA state of the moment: a focusable `separator`.
@@ -225,23 +246,25 @@ impl Splitter {
         bar
     }
 
-    fn pane(&self, first: bool, vertical: bool, run: f32, across: f32, content: &Pane) -> Div {
-        let percent = self.position();
-        #[allow(clippy::cast_possible_truncation)]
-        let along = (run * (percent / 100.0) as f32).max(0.0);
-        let along = if first { along } else { (run - along).max(0.0) };
+    /// The container of a pane: its size along the axis follows `size`, so a drag resizes it without drawing its content again.
+    fn frame(
+        &self,
+        first: bool,
+        (vertical, across): (bool, f32),
+        size: Option<Signal<f32>>,
+    ) -> Div {
         let pane = div()
             .id(format!(
                 "{}-{}",
                 self.id,
                 if first { "first" } else { "second" }
             ))
-            .class("fs-splitter-pane");
-        let pane = if vertical {
-            pane.w(along).h(across)
-        } else {
-            pane.h(along).w(across)
-        };
-        pane.child(content())
+            .class("fs-splitter-pane")
+            .overflow_clip();
+        match (size, vertical) {
+            (Some(size), true) => pane.w(size).h(across),
+            (Some(size), false) => pane.h(size).w(across),
+            (None, _) => pane,
+        }
     }
 }
