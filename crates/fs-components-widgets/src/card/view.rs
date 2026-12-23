@@ -11,6 +11,16 @@ use super::widget::{Card, Outcome};
 use crate::keys::{KeyEvent, bind_keys};
 
 impl Card {
+    /// The card of an earlier build of the same element: its gesture, held mark and blocked reason go on in this one, so that a
+    /// rebuild between the press and the first move (or during a carry) does not reset the drag. The lock is the new build's own
+    /// (it is cleared here; apply [`Card::locked`] after this).
+    #[must_use]
+    pub fn sharing_state(mut self, earlier: &Self) -> Self {
+        self.inner = Arc::clone(&earlier.inner);
+        self.lock().locked = None;
+        self
+    }
+
     /// The element: the parts (header, title, body, footer, as the caller made them with the classes `fs-card-header` ...) inside the
     /// frame of the card. The look follows the state at this moment; the owner draws again when [`CardEvents::changed`] says so.
     pub fn build(&self, parts: Vec<Div>) -> Div {

@@ -95,6 +95,16 @@ impl BoardBench {
             .at(Target::cell(lane, &column))
             .events(Arc::new(Events(self.clone())))
             .roving();
+        // the card of the earlier build with this id goes on: a rebuild never resets a press or a carry
+        let earlier = self
+            .cards
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .get(&card_id)
+            .cloned();
+        if let Some(earlier) = earlier {
+            widget = widget.sharing_state(&earlier);
+        }
         if let Some(places) = self.current_places() {
             widget = widget.targets(places);
         }
