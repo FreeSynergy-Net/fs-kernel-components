@@ -197,15 +197,19 @@ impl Rig {
     }
 
     pub fn move_to(&mut self, x: f32, y: f32) {
-        let ev = self.router.on_mouse_move(&self.tree, x, y);
+        let r = &mut self.router; // a window takes the drag fast path while a press is in flight
+        let ev = if r.is_press_in_flight() {
+            r.on_mouse_drag_fast(&self.tree, x, y)
+        } else {
+            r.on_mouse_move(&self.tree, x, y)
+        };
         self.send(ev, x, y);
     }
 
     pub fn down(&mut self, x: f32, y: f32) {
         self.move_to(x, y);
-        let ev = self
-            .router
-            .on_mouse_down(&self.tree, x, y, MouseButton::Left);
+        let r = &mut self.router;
+        let ev = r.on_mouse_down(&self.tree, x, y, MouseButton::Left);
         self.send(ev, x, y);
     }
 
