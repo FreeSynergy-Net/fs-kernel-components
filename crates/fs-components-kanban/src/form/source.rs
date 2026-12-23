@@ -8,10 +8,10 @@ use crate::requests::{Refusal, refusal};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
 
-use fs_components_core::form_read::{FormInput, Heads};
-use fs_components_core::form_write::trigger::{DROP, QUICK_ADD};
-use fs_components_core::form_write::{FormWrite, Gesture};
 use fs_components_fields::Say;
+use fs_components_form::form_read::{FormInput, Heads};
+use fs_components_form::form_write::{FormWrite, Gesture};
+use fs_components_form::form_write::{trigger::DROP, trigger::QUICK_ADD};
 
 use super::events::{COLUMN_CREATE, COLUMN_LIMIT, COLUMN_RENAME};
 use super::read::columns_said;

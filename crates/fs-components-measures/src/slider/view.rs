@@ -10,8 +10,9 @@ use blinc_layout::prelude::text;
 
 use super::scale::{Scale, number};
 use crate::Element;
-use crate::keys::{KeyEvent, bind_keys};
+use crate::keys::bind_keys;
 use crate::live::Live;
+use fs_components_form::key::KeyEvent;
 
 type OnChange = Arc<dyn Fn(f64) + Send + Sync>;
 type Words = Arc<dyn Fn(f64) -> String + Send + Sync>;

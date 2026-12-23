@@ -9,9 +9,9 @@ use fs_kernel_mf2::{Source, language_files};
 use fs_kernel_registry::Registry;
 
 use super::kinds::{ActorKindMark, Ai, KindKey, Unnamed, Unreadable};
-use crate::form_read::FormRow;
-use crate::form_view::DrawCtx;
 use crate::icon_named::IconName;
+use fs_components_form::form_read::FormRow;
+use fs_components_form::form_view::DrawCtx;
 
 /// The channel of `rows` and `single-record` that carries the kind of actor (0 or 1 value).
 pub const MARK: &str = "mark";

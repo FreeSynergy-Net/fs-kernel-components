@@ -7,10 +7,12 @@
 use std::sync::{Arc, Mutex, PoisonError};
 
 use blinc_layout::div::{Div, div};
-use fs_components_core::form_read::{FormInput, FormRow};
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::keys::{Key, KeyEvent};
+use fs_components_core::form_view::prelude::{BlincFormView, BlincMounted};
 use fs_components_core::row_commands::ChoosingRows;
+use fs_components_form::form_read::{FormInput, FormRow};
+use fs_components_form::form_view::{DrawCtx, Mounted};
+use fs_components_form::key::{Key, KeyEvent};
+use fs_components_form::unit_view;
 
 use super::{Grid, Row};
 use crate::list::ListBinding;

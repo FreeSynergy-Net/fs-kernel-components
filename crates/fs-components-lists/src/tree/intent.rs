@@ -5,7 +5,7 @@
 //! to the intents it knows and every other one costs nothing.
 
 use super::model::{Outcome, State};
-use crate::keys::Key;
+use fs_components_form::key::Key;
 
 /// One thing a person asked of the tree. `key` is the key the caller gave the node.
 #[non_exhaustive]

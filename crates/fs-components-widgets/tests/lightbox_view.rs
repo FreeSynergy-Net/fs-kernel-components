@@ -17,10 +17,10 @@ mod common;
 mod record_rig;
 
 use common::{Input, Scratch, draw_settled, layout, serial, size_of, write_png};
-use fs_components_core::form_read::{FormInput, FormRow};
-use fs_components_core::keys::Key;
-use fs_components_core::page_scope::PageScope;
-use fs_components_core::states::Load;
+use fs_components_form::form_read::{FormInput, FormRow};
+use fs_components_form::key::Key;
+use fs_components_form::load_state::Load;
+use fs_components_form::page_scope::PageScope;
 use fs_components_widgets::Media;
 use fs_components_widgets::lightbox::form_view::{View, slides};
 use record_rig::{Rig, rig_over};

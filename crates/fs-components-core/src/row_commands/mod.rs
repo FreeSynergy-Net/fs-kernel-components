@@ -27,8 +27,6 @@ pub use events::{NoRowEvents, RowEvents};
 pub use fire::{FireRow, OpenMenu, SaidTo};
 pub use open_key::is_open;
 
-pub use crate::form_write::trigger::{ACTIVATE, MENU, OPEN};
-
 use fs_kernel_decision::Refusal;
 
 /// What a key or a gesture on a row came to.

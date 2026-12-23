@@ -3,7 +3,7 @@
 //! Pattern: none — a pure function, the list's answer to a [`Key`]; `view.rs` connects it through
 //! `bind_keys`, which already keeps a press from reaching two widgets.
 
-use crate::keys::Key;
+use fs_components_form::key::Key;
 
 /// The row `key` leads to, from the row `cursor` (none chosen yet: the first), in a list of `count`
 /// rows with `page` rows in view. `None` if there are no rows or the list does not use this key.

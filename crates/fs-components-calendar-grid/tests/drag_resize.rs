@@ -17,8 +17,8 @@ use fs_components_calendar_grid::{
 };
 use fs_components_core::refusal::{Refusal, RequestAnswer, accepted, refusal};
 use fs_components_fields::{KeysAsText, Look};
+use fs_components_form::key::Key;
 use fs_components_styles::StyleId;
-use fs_components_widgets::Key;
 use support::drag_host::{Host, items, sync, timed, week, whole};
 use support::{at, d};
 

@@ -14,7 +14,7 @@ use std::time::Duration;
 
 use async_trait::async_trait;
 use fs_components_app::Surface;
-use fs_components_core::drive::Drive;
+use fs_components_form::drive::Drive;
 use fs_components_map::{
     Limits, MapData, MapPosition, MapSurface, MapViewLabels, Marker, Stopwatch, TileId,
 };

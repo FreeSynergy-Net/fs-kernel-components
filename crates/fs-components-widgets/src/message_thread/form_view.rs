@@ -12,9 +12,11 @@ use std::sync::{Arc, Mutex, PoisonError};
 use blinc_layout::div::{Div, div};
 use blinc_layout::prelude::NoState;
 use blinc_layout::stateful::stateful;
-use fs_components_core::form_read::FormInput;
-use fs_components_core::form_view::prelude::*;
+use fs_components_core::form_view::prelude::{BlincFormView, BlincMounted};
 use fs_components_core::row_commands::{ChoosingRows, RowEvents};
+use fs_components_form::form_read::FormInput;
+use fs_components_form::form_view::{DrawCtx, Mounted};
+use fs_components_form::unit_view;
 
 use super::draw;
 use super::draw_message::Cx;

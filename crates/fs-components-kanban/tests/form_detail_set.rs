@@ -22,9 +22,9 @@ use std::sync::{Arc, Mutex};
 
 use board_common::Rig;
 use detail_set_host::{Host, Lock, input, opened, state};
-use fs_components_core::form_write::WriteArg;
 use fs_components_core::row_commands::FireRow;
 use fs_components_fields::Say;
+use fs_components_form::form_write::WriteArg;
 use fs_components_kanban::{
     BoardBench, Card, Column, DetailContent, DetailFrame, FieldSlot, Fill, FormDetail, FormSource,
     Labels, MemoryBoard,

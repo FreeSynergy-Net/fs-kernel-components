@@ -5,13 +5,14 @@
 
 use std::sync::{Arc, Mutex};
 
-use fs_components_core::ask::{AskField, AskItem, AskKind, CommandAsk};
-use fs_components_core::form_read::{ChannelInfo, FieldInfo, FormInput, FormRow};
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::form_write::{FormWrite, Gesture, WriteArg, WriteDone, WriteRefused};
-use fs_components_core::menu::MenuLine;
-use fs_components_core::overlays::{AskRequest, MenuRequest, Overlays};
-use fs_components_core::states::Load;
+use fs_components_core::form_view::prelude::BlincFormView;
+use fs_components_form::ask::{AskField, AskItem, AskKind, CommandAsk};
+use fs_components_form::form_read::{ChannelInfo, FieldInfo, FormInput, FormRow};
+use fs_components_form::form_view::DrawCtx;
+use fs_components_form::form_write::{FormWrite, Gesture, WriteArg, WriteDone, WriteRefused};
+use fs_components_form::load_state::Load;
+use fs_components_form::menu::MenuLine;
+use fs_components_form::overlays::{AskRequest, MenuRequest, Overlays};
 use fs_components_kanban::View;
 use fs_components_styles::StyleId;
 
@@ -147,7 +148,7 @@ pub type Mount = Arc<dyn fs_components_core::form_view::BlincMounted>;
 pub fn opened(host: Arc<Host>) -> (Rig, Mount, Arc<Asked>) {
     let asked = Arc::new(Asked::default());
     let ctx = DrawCtx::new(
-        fs_components_core::form_view::PlaceInfo::default(),
+        fs_components_form::form_view::PlaceInfo::default(),
         (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(str::to_owned),
         fs_kernel_words::Locale::english(),

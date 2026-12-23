@@ -7,8 +7,8 @@
 use std::sync::Arc;
 
 use blinc_layout::div::{Div, div};
+use fs_components_form::key::Key;
 use fs_components_styles::{Palette, Rgba};
-use fs_components_widgets::keys::Key;
 use fs_components_widgets::text_view::open_external;
 
 use super::Look;

@@ -17,8 +17,8 @@ use blinc_layout::div::{Div, div};
 use blinc_layout::prelude::RenderTree;
 use blinc_theme::{SpacingToken, ThemeState};
 use common::{attr, layout_with, serial, size_of};
+use fs_components_form::key::{Key, KeyEvent};
 use fs_components_widgets::grid::{CellAt, CellView, Column, Grid, Row, STYLES};
-use fs_components_widgets::{Key, KeyEvent};
 
 const W: f32 = 100.0;
 

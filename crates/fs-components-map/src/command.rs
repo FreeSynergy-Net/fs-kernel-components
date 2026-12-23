@@ -5,7 +5,7 @@
 //! values.
 
 use super::position::MapPosition;
-use fs_components_widgets::{Key, KeyEvent};
+use fs_components_form::key::{Key, KeyEvent};
 
 /// Pixels one key press or button press moves the view.
 pub const PAN_STEP: f64 = 96.0;

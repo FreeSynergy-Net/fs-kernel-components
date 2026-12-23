@@ -16,8 +16,8 @@ use fs_components_calendar_grid::{
 };
 use fs_components_core::refusal::{Refusal, RequestAnswer, accepted, refusal, sentence};
 use fs_components_fields::{KeysAsText, Look};
+use fs_components_form::key::Key;
 use fs_components_styles::StyleId;
-use fs_components_widgets::Key;
 
 pub fn timed(day: Day, minute: u16) -> Slot {
     Slot {

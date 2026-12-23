@@ -12,12 +12,14 @@ use std::sync::{Arc, OnceLock};
 use fs_components_canvas::{CanvasFormBinding, CanvasPainter, SlotSender};
 use fs_components_catalog::{BLOCK_FILES, BlockCatalog, CONTRACT};
 use fs_components_core::flat::{FlatCtx, FormBinding, MountedForm, ValueOnFlat};
-use fs_components_core::form_read::FormInput;
-use fs_components_core::form_view::prelude::*;
+use fs_components_core::form_view::prelude::{BlincFormView, BlincMounted};
 use fs_components_form::component::{
     ChooseComponent, ComponentChoice, ComponentName, ComponentRole,
 };
+use fs_components_form::form_read::FormInput;
+use fs_components_form::form_view::DrawCtx;
 use fs_components_form::state::Reason;
+use fs_components_form::unit_view;
 use fs_kernel_types::contract_name::CheckedName;
 use fs_kernel_types::value_kind::ValueKindName;
 

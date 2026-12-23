@@ -12,17 +12,19 @@
 
 use std::sync::Arc;
 
-use crate::form_write::trigger::{ACTIVATE, MENU, OPEN, QUICK_ADD};
-use crate::form_write::{
+use fs_components_form::form_write::{
     FormWrite, GESTURE_AMBIGUOUS, GESTURE_UNBOUND, Gesture, WriteArg, WriteRefused,
+};
+use fs_components_form::form_write::{
+    trigger::ACTIVATE, trigger::MENU, trigger::OPEN, trigger::QUICK_ADD,
 };
 
 use super::RowEvents;
 use super::flow::Flow;
-use crate::form_view::DrawCtx;
-use crate::menu::{Asks, MenuLine};
-use crate::overlays::Overlays;
 use crate::refusal::refusal;
+use fs_components_form::form_view::DrawCtx;
+use fs_components_form::menu::{Asks, MenuLine};
+use fs_components_form::overlays::Overlays;
 use fs_kernel_decision::Refusal;
 
 type Say = Arc<dyn Fn(&str) -> String + Send + Sync>;

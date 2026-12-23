@@ -7,9 +7,9 @@
 //!
 //! Pattern: Adapter (rows by channel in, columns and cells out) – one function for every view of `rows`, so no view keeps a copy.
 
-use fs_components_core::form_read::{FieldInfo, FormInput};
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::referent::ShownText;
+use fs_components_form::form_read::{FieldInfo, FormInput};
+use fs_components_form::form_view::{DrawCtx, said_or};
+use fs_components_form::referent::ShownText;
 
 use crate::grid::Column;
 

@@ -22,6 +22,7 @@ use blinc_layout::div::{Div, div};
 use blinc_layout::prelude::{RenderTree, text};
 use card_support::{at, card};
 use common::serial;
+use fs_components_form::key::{Key, KeyEvent};
 use fs_components_styles::StyleId;
 use fs_components_widgets::card::BlincBounds;
 use fs_components_widgets::card::layer::{drop_line, ghost, within};
@@ -29,7 +30,6 @@ use fs_components_widgets::card::{
     Bounds, Card, DropTargets, MeasuredTargets, Mode, Outcome, Rect, Target,
 };
 use fs_components_widgets::refusal::{Refusal, refusal};
-use fs_components_widgets::{Key, KeyEvent};
 use styled::{STRIP, SWATCH, draw_styled_tree, ground_of, layout_styled};
 
 const LOOKS: [(StyleId, bool); 4] = [

@@ -7,7 +7,7 @@ use std::collections::BTreeMap;
 use std::sync::{Arc, Mutex, PoisonError};
 
 use blinc_layout::div::{Div, div};
-use fs_components_widgets::keys::Key;
+use fs_components_form::key::Key;
 use fs_components_widgets::live::Live;
 use fs_kernel_types::{RecordIssue, Revision};
 

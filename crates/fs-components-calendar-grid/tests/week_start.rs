@@ -13,7 +13,7 @@ use dates::{host_ctx, input};
 use fs_components_calendar_grid::Day;
 use fs_components_calendar_grid::form_view::View;
 use fs_components_calendar_grid::place::week_start_of;
-use fs_components_core::form_view::{DrawCtx, PlaceInfo};
+use fs_components_form::form_view::{DrawCtx, PlaceInfo};
 use ui::{layout, serial};
 
 fn first_head(ctx: DrawCtx) -> String {

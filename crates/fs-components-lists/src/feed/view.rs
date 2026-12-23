@@ -9,8 +9,9 @@ use blinc_layout::prelude::text;
 
 use super::model::{Outcome, State};
 use crate::Element;
-use crate::keys::{Handled, KeyEvent, bind_keys};
+use crate::keys::bind_keys;
 use crate::live::Live;
+use fs_components_form::key::{Handled, KeyEvent};
 
 type OnMove = Arc<dyn Fn(&str) + Send + Sync>;
 

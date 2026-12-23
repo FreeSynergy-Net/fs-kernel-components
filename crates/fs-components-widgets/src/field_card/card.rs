@@ -10,7 +10,7 @@ use std::sync::Arc;
 use blinc_layout::div::{Div, div};
 use blinc_layout::text;
 
-use fs_components_core::form_write::WriteRefused;
+use fs_components_form::form_write::WriteRefused;
 use fs_components_overlays::disabled::{Disabled, Labels, Why};
 
 use crate::icon::{IconName, Tone, icon_stroked};

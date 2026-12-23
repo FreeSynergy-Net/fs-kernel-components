@@ -12,8 +12,9 @@ use super::cell::{CellView, TextCells};
 use super::model::{Column, Outcome, Row, State};
 use crate::Element;
 use crate::fit::Columns;
-use crate::keys::{Handled, KeyEvent, bind_keys};
+use crate::keys::bind_keys;
 use crate::live::Live;
+use fs_components_form::key::{Handled, KeyEvent};
 
 type OnActivate = Arc<dyn Fn(&str, &str) + Send + Sync>;
 type FirstKey = Arc<dyn Fn(&KeyEvent) -> Handled + Send + Sync>;

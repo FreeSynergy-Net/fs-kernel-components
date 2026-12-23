@@ -11,11 +11,12 @@ use std::path::PathBuf;
 use std::process::Command;
 use std::sync::Arc;
 
-use fs_components_core::form_read::{ChannelInfo, FieldInfo, FormInput, FormRow};
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::form_write::{FormWrite, WriteArg, WriteDone, WriteRefused};
-use fs_components_core::menu::{Asks, MenuLine};
-use fs_components_core::states::Load;
+use fs_components_core::form_view::prelude::BlincFormView;
+use fs_components_form::form_read::{ChannelInfo, FieldInfo, FormInput, FormRow};
+use fs_components_form::form_view::DrawCtx;
+use fs_components_form::form_write::{FormWrite, WriteArg, WriteDone, WriteRefused};
+use fs_components_form::load_state::Load;
+use fs_components_form::menu::{Asks, MenuLine};
 use fs_components_render::{Canvas, RenderError, draw_to_png};
 use fs_components_styles::StyleId;
 use fs_components_widgets::detail_page::form_view::{FIELDS, View as PageView};
@@ -108,7 +109,7 @@ impl FormWrite for Buttons {
 
 fn ctx(data: FormInput) -> DrawCtx {
     DrawCtx::new(
-        fs_components_core::form_view::PlaceInfo::default(),
+        fs_components_form::form_view::PlaceInfo::default(),
         (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(|k: &str| match k {
             "person.phones" => "Phone".to_owned(),

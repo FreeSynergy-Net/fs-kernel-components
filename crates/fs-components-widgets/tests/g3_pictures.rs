@@ -40,11 +40,11 @@ fn listbox() -> Div {
     ])
     .id("g3-lb")
     .name("Letters");
-    l.press(fs_components_widgets::KeyEvent::new(
-        fs_components_widgets::Key::Space,
+    l.press(fs_components_form::key::KeyEvent::new(
+        fs_components_form::key::Key::Space,
     ));
-    l.press(fs_components_widgets::KeyEvent::new(
-        fs_components_widgets::Key::Down,
+    l.press(fs_components_form::key::KeyEvent::new(
+        fs_components_form::key::Key::Down,
     ));
     div().w(300.0).child(l.build())
 }
@@ -60,11 +60,11 @@ fn tree() -> Div {
     .id("g3-tr")
     .name("Folders");
     t.set_open("docs", true);
-    t.press(fs_components_widgets::KeyEvent::new(
-        fs_components_widgets::Key::Down,
+    t.press(fs_components_form::key::KeyEvent::new(
+        fs_components_form::key::Key::Down,
     ));
-    t.press(fs_components_widgets::KeyEvent::new(
-        fs_components_widgets::Key::Enter,
+    t.press(fs_components_form::key::KeyEvent::new(
+        fs_components_form::key::Key::Enter,
     ));
     div().w(300.0).child(t.build())
 }
@@ -94,11 +94,11 @@ fn grid() -> Div {
         ],
     )
     .id("g3-gr");
-    g.press(fs_components_widgets::KeyEvent::new(
-        fs_components_widgets::Key::Down,
+    g.press(fs_components_form::key::KeyEvent::new(
+        fs_components_form::key::Key::Down,
     ));
-    g.press(fs_components_widgets::KeyEvent::new(
-        fs_components_widgets::Key::Right,
+    g.press(fs_components_form::key::KeyEvent::new(
+        fs_components_form::key::Key::Right,
     ));
     div().w(460.0).child(g.build())
 }
@@ -110,8 +110,8 @@ fn treegrid() -> Div {
     ]);
     let g = Grid::treegrid(cols(), &[top, row("pics", "Pictures", "3 MB")]).id("g3-tg");
     g.set_open("docs", true);
-    g.press(fs_components_widgets::KeyEvent::new(
-        fs_components_widgets::Key::Down,
+    g.press(fs_components_form::key::KeyEvent::new(
+        fs_components_form::key::Key::Down,
     ));
     div().w(460.0).child(g.build())
 }
@@ -142,8 +142,8 @@ fn feed() -> Div {
     let f = Feed::new(vec![art("May"), art("June"), art("July")])
         .id("g3-fd")
         .name("News");
-    f.press(fs_components_widgets::KeyEvent::new(
-        fs_components_widgets::Key::PageDown,
+    f.press(fs_components_form::key::KeyEvent::new(
+        fs_components_form::key::Key::PageDown,
     ));
     div().w(460.0).flex_col().child(f.build())
 }

@@ -27,8 +27,7 @@ mod disabled_state;
 pub mod disclosure;
 pub use disabled_state::why_from_state;
 pub use fs_components_core::{
-    drafts, focus, icon, icon_theme, keys, landmark, live, refusal, roving, source_error, states,
-    text,
+    drafts, focus, icon, icon_theme, keys, landmark, live, refusal, source_error, states, text,
 };
 pub(crate) use fs_components_core::{picture, softwrap};
 pub use fs_components_lists::{
@@ -88,7 +87,6 @@ pub use fs_components_core::icon_kind::{PinnedKind, pinned_icon, sheet_edge, she
 pub use fs_components_core::icon_named::{icon_named, icon_named_stroked, set_icon_theme};
 pub use head_bar::{HeadBar, head_button, head_face};
 pub use icon_theme::{IconTheme, default_base_dirs};
-pub use keys::{Handled, Key, KeyEvent};
 pub use landmark::Landmark;
 pub use lightbox::{LightBox, Media};
 pub use list_view::{

@@ -21,7 +21,8 @@ use super::position::ListPosition;
 use super::window::column_widths;
 use crate::Element;
 use crate::icon::{Tone, icon};
-use crate::keys::{Key, KeyEvent, bind_keys};
+use crate::keys::bind_keys;
+use fs_components_form::key::{Key, KeyEvent};
 
 /// The size of the icon before the first text of a row, and what it takes of the cell.
 const GLYPH_SIZE: f32 = 20.0;

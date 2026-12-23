@@ -5,15 +5,16 @@
 
 use std::sync::{Arc, Mutex};
 
-use fs_components_core::ask::{AskField, AskItem, AskKind, CommandAsk};
-use fs_components_core::form_read::{FormInput, FormRow};
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::form_write::{
+use fs_components_core::form_view::prelude::{BlincFormView, BlincMounted};
+use fs_components_form::ask::{AskField, AskItem, AskKind, CommandAsk};
+use fs_components_form::form_read::{FormInput, FormRow};
+use fs_components_form::form_view::DrawCtx;
+use fs_components_form::form_write::{
     FormWrite, Gesture, WriteArg, WriteDone, WriteRefused, WriteValue,
 };
-use fs_components_core::overlays::{AskRequest, MenuRequest, Overlays};
-use fs_components_core::page_scope::MemoryScope;
-use fs_components_core::states::Load;
+use fs_components_form::load_state::Load;
+use fs_components_form::overlays::{AskRequest, MenuRequest, Overlays};
+use fs_components_form::page_scope::MemoryScope;
 use fs_components_styles::StyleId;
 use fs_components_widgets::select::form_view::View;
 use fs_kernel_words::Locale;
@@ -175,7 +176,7 @@ pub fn rig(place: &Place, may: bool, rows: &[(&str, &str)]) -> Rig {
     });
     let after = input(&[(&place.record, "Made")]);
     let ctx = DrawCtx::new(
-        fs_components_core::form_view::PlaceInfo::default()
+        fs_components_form::form_view::PlaceInfo::default()
             .with_option("scope", place.scope.clone()),
         (fs_components_themes::style(StyleId::Admin), false),
         Arc::new({

@@ -4,7 +4,7 @@
 
 use super::hold::{Hold, hold};
 use super::model::{Outcome, State};
-use crate::keys::{Key, KeyEvent};
+use fs_components_form::key::{Key, KeyEvent};
 
 impl State {
     /// The cursor: the index among the VISIBLE rows and the column.

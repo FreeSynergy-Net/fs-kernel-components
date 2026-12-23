@@ -2,7 +2,7 @@
 //!
 //! Pattern: State — how many articles, where the cursor is, whether more are coming; no element, no callback.
 
-use crate::keys::Key;
+use fs_components_form::key::Key;
 
 /// What a key did.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

@@ -5,8 +5,8 @@
 
 use std::sync::{Arc, Mutex, PoisonError};
 
-use fs_components_core::form_write::{FormWrite, Gesture, WriteArg, WriteDone, WriteRefused};
 use fs_components_fields::KeysAsText;
+use fs_components_form::form_write::{FormWrite, Gesture, WriteArg, WriteDone, WriteRefused};
 
 use super::events::FormEvents;
 use crate::{BoardEvents, Card, Column, MemoryBoard, MoveRequest, NewCard};

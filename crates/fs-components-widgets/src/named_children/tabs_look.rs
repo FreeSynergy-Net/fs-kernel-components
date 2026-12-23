@@ -8,13 +8,13 @@
 use std::sync::{Arc, Mutex, PoisonError};
 
 use blinc_layout::div::{Div, div};
-use fs_components_core::named_children::{Named, NamedChildren};
+use fs_components_form::named_children::{Named, NamedChildren};
 use fs_kernel_registry::Keyed;
 
 use super::{DEFAULT, Edge, MountedLook, NamedChildrenLook, Panel};
-use crate::keys::Key;
-use crate::roving::Axis;
 use crate::tabs::{Tab, Tabs};
+use fs_components_form::key::Key;
+use fs_components_form::roving::Axis;
 
 /// The height of the row of names at the top or the bottom, in logical px.
 pub const LIST_HEIGHT: f32 = 48.0;

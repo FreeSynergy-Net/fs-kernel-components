@@ -12,8 +12,9 @@ use blinc_layout::widgets::scroll::Scroll;
 
 use super::tile::FileTile;
 use crate::Element;
-use crate::keys::{Key, KeyEvent, bind_keys};
+use crate::keys::bind_keys;
 use crate::list_view::{ListPosition, OnSelect};
+use fs_components_form::key::{Key, KeyEvent};
 
 /// The tile a key leads to, from `cursor` (none chosen yet: the first), among `count` tiles in rows of
 /// `columns`, with `page` rows in view. `None` if there are none or the grid does not use this key.

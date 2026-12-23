@@ -4,9 +4,9 @@
 //! (`label`, `done`, `sub`, `facts`, `group`, `order`), never the fields of a module; the words of a group come from the
 //! host (`task.group.<name>`), the module's name for it is the fallback.
 
-use fs_components_core::form_read::{FormInput, FormRow};
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::referent::ShownText;
+use fs_components_form::form_read::{FormInput, FormRow};
+use fs_components_form::form_view::said_or;
+use fs_components_form::referent::ShownText;
 
 use super::chip::{Chip, Tone};
 use super::line::{TaskLine, Tick};

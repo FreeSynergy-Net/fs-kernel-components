@@ -18,7 +18,7 @@ use thread_support::{ANNA, BOT, count, count_in, drawn, host, input, message_id,
 
 const AI: &str = "core.ai";
 
-fn thread(bodies: &[(&str, &str, &str, &str)]) -> fs_components_core::form_read::FormInput {
+fn thread(bodies: &[(&str, &str, &str, &str)]) -> fs_components_form::form_read::FormInput {
     input(
         bodies
             .iter()

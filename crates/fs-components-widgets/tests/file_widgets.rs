@@ -7,13 +7,13 @@ mod common;
 use std::sync::{Arc, Mutex};
 
 use common::{Input, layout, serial};
+use fs_components_form::key::Key;
 use fs_components_widgets::breadcrumb::{Breadcrumb, Crumb, plan};
 use fs_components_widgets::file_preview::{
     FilePreview, MAX_LINE_CHARS, MAX_LINES, PreviewContent, picture_address, picture_fits,
     safe_text,
 };
 use fs_components_widgets::file_tile::{FileTile, TileGrid, grid_target};
-use fs_components_widgets::keys::Key;
 use fs_components_widgets::list_view::ListPosition;
 
 fn way(count: usize) -> Vec<Crumb> {

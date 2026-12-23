@@ -16,12 +16,13 @@ mod common;
 use std::sync::{Arc, Mutex};
 
 use common::{Input, layout_with, serial};
-use fs_components_core::form_read::{FormInput, FormRow};
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::form_write::{
+use fs_components_core::form_view::prelude::BlincFormView;
+use fs_components_form::form_read::{FormInput, FormRow};
+use fs_components_form::form_view::DrawCtx;
+use fs_components_form::form_write::{
     FormWrite, Gesture, WriteArg, WriteDone, WriteRefused, trigger,
 };
-use fs_components_core::states::Load;
+use fs_components_form::load_state::Load;
 use fs_components_styles::StyleId;
 use fs_components_widgets::plan::STYLES;
 use fs_components_widgets::plan::form_view::View;
@@ -152,7 +153,7 @@ fn a_locked_line_says_why_at_the_line_in_the_real_mount() {
     let _g = serial();
     let log = Log::default();
     let ctx = DrawCtx::new(
-        fs_components_core::form_view::PlaceInfo::default(),
+        fs_components_form::form_view::PlaceInfo::default(),
         (fs_components_themes::style(StyleId::Admin), false),
         say(),
         Locale::english(),

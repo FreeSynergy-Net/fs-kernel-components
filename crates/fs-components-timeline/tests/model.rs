@@ -6,12 +6,12 @@
 #[path = "support/mod.rs"]
 mod host;
 
+use fs_components_form::key::Key;
 use fs_components_timeline::layout::{
     Rect, Rows, Scale, TickLabel, item_rect, month_marks, progress_rect, range, ticks,
 };
 use fs_components_timeline::route::{GAP, route};
 use fs_components_timeline::*;
-use fs_components_widgets::Key;
 use host::{d, items};
 
 const G: Rows = Rows {

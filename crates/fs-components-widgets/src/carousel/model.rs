@@ -2,7 +2,7 @@
 //!
 //! Pattern: State — how many slides, which is shown, whether the ends join, what a key does.
 
-use crate::keys::Key;
+use fs_components_form::key::Key;
 
 /// What a key did.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

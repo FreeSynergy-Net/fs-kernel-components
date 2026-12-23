@@ -14,13 +14,13 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use fs_components_core::form_write::{
-    FormWrite, Gesture, WriteArg, WriteDone, WriteRefused, trigger,
-};
-use fs_components_core::keys::{Key, KeyEvent};
 use fs_components_core::row_commands::{
     ClickClock, ClickInterval, DoubleClick, FireRow, IntervalError, Outcome, RowCommands,
 };
+use fs_components_form::form_write::{
+    FormWrite, Gesture, WriteArg, WriteDone, WriteRefused, trigger,
+};
+use fs_components_form::key::{Key, KeyEvent};
 
 /// A clock the test moves.
 #[derive(Default)]

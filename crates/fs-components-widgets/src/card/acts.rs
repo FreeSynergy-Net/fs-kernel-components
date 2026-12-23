@@ -11,7 +11,7 @@ use fs_kernel_types::contract_name::CommandWord;
 
 use super::keys::{Mode, Step, step};
 use super::widget::{Card, Outcome};
-use crate::keys::{Handled, KeyEvent};
+use fs_components_form::key::{Handled, KeyEvent};
 
 /// The kind of widget of the key map (`[kind.card]` of the data file).
 const KIND: &str = "card";

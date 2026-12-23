@@ -6,7 +6,7 @@
 //! - the grid keeps text cells (no mark) or marks every column -> `only_the_label_cell_of_a_marked_record_is_drawn_by_the_mark`
 
 use fs_components_core::actor_mark::Mark;
-use fs_components_core::form_read::FormRow;
+use fs_components_form::form_read::FormRow;
 
 use crate::grid::{CellAt, CellView};
 use crate::marked::Marked;

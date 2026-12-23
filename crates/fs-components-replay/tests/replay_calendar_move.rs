@@ -12,13 +12,13 @@ use blinc_recorder::Headless;
 use blinc_theme::ColorScheme;
 use fs_components_calendar_grid::Day;
 use fs_components_calendar_grid::form_view::View;
-use fs_components_core::form_read::{FormInput, FormRow};
-use fs_components_core::form_view::PlaceInfo;
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::form_write::{
+use fs_components_form::form_read::{FormInput, FormRow};
+use fs_components_form::form_view::DrawCtx;
+use fs_components_form::form_view::PlaceInfo;
+use fs_components_form::form_write::{
     FormWrite, Gesture, WriteArg, WriteDone, WriteRefused, WriteValue,
 };
-use fs_components_core::states::Load;
+use fs_components_form::load_state::Load;
 use fs_components_replay::{HeadlessDriver, parse, perform};
 use fs_components_styles::StyleId;
 use fs_kernel_types::{FixedClock, Utc};

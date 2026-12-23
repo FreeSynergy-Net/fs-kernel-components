@@ -15,8 +15,8 @@ use std::sync::{Arc, Mutex};
 
 use blinc_layout::div::{Div, div};
 use common::{Input, attr, frame, layout_with, serial};
+use fs_components_form::key::{Key, KeyEvent};
 use fs_components_widgets::grid::{CellAt, CellView, Column, Grid, Hold, Row, STYLES, hold};
-use fs_components_widgets::{Key, KeyEvent};
 
 type Log = Arc<Mutex<Vec<String>>>;
 

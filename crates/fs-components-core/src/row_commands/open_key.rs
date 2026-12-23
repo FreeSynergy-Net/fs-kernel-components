@@ -9,7 +9,7 @@ use std::sync::OnceLock;
 use fs_components_commands::standard::OPEN_ROW;
 use fs_components_commands::{Modifiers, Platform, Shortcut, standard_commands};
 
-use crate::keys::{Key, KeyEvent};
+use fs_components_form::key::{Key, KeyEvent};
 
 /// The name of a key as a shortcut spells it; `None` = a key no shortcut of the shared set names here.
 fn name_of(key: Key) -> Option<&'static str> {

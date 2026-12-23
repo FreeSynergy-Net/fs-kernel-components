@@ -2,7 +2,7 @@
 //!
 //! Pattern: Value object, as `sortable-list/bindings`: plain data, the keys and the step each one names.
 
-use crate::keys::{Key, KeyEvent};
+use fs_components_form::key::{Key, KeyEvent};
 
 /// One step of the lightbox.
 #[non_exhaustive]

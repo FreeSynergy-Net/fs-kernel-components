@@ -13,8 +13,8 @@ use super::labels::Labels;
 use super::model::{Outcome, Refusal, Selection};
 use super::source::CandidateSource;
 use super::state::Picking;
-use crate::keys::KeyEvent;
 use crate::live::Live;
+use fs_components_form::key::KeyEvent;
 
 /// Called with what every step did.
 pub type OnOutcome = Arc<dyn Fn(&Outcome) + Send + Sync>;

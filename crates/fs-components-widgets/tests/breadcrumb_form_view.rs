@@ -16,14 +16,15 @@ mod styled;
 use std::sync::{Arc, Mutex};
 
 use common::{Input, serial};
-use fs_components_core::form_read::{FormInput, FormRow};
-use fs_components_core::form_view::PlaceInfo;
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::form_write::{
+use fs_components_core::form_view::prelude::{BlincFormView, BlincMounted};
+use fs_components_form::form_read::{FormInput, FormRow};
+use fs_components_form::form_view::PlaceInfo;
+use fs_components_form::form_view::{DrawCtx, FormView};
+use fs_components_form::form_write::{
     FormWrite, Gesture, WriteArg, WriteDone, WriteRefused, trigger,
 };
-use fs_components_core::overlays::{AskRequest, MenuRequest, Overlays};
-use fs_components_core::states::Load;
+use fs_components_form::load_state::Load;
+use fs_components_form::overlays::{AskRequest, MenuRequest, Overlays};
 use fs_components_styles::StyleId;
 use fs_components_widgets::breadcrumb::form_view::{View, crumbs};
 use fs_kernel_words::Locale;

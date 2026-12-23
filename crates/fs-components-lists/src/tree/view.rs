@@ -12,9 +12,10 @@ use fs_components_core::row_commands::{RowCommands, RowEvents, is_open};
 use super::intent::{TreeEvents, TreeIntent, from_outcome};
 use super::model::{Outcome, State};
 use crate::Element;
-use crate::keys::{Handled, Key, KeyEvent, bind_keys, is_menu};
 use crate::live::Live;
 use crate::tree_view::TreeNode;
+use crate::{keys::bind_keys, keys::is_menu};
+use fs_components_form::key::{Handled, Key, KeyEvent};
 
 type OnPick = Arc<dyn Fn(&str) + Send + Sync>;
 

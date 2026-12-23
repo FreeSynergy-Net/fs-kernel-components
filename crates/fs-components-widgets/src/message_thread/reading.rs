@@ -4,9 +4,12 @@
 //! (a message with no readable moment comes after those that have one, in the order the source gave); a day line stands where the
 //! day of the VIEWER's zone changes.
 
-use fs_components_core::form_read::FormInput;
-use fs_components_core::form_view::{DrawCtx, UtcOffset, Viewer};
-use fs_components_core::states::Load;
+use fs_components_form::form_read::FormInput;
+use fs_components_form::load_state::Load;
+use fs_components_form::{
+    form_view::DrawCtx,
+    viewer::{UtcOffset, Viewer},
+};
 
 use super::day::{Day, instant};
 use super::limits::ThreadLimits;

@@ -6,7 +6,7 @@
 
 mod select_removal_rig;
 
-use fs_components_core::page_scope::PageScope;
+use fs_components_form::page_scope::PageScope;
 use select_removal_rig::{SCOPE, entries, select};
 
 #[test]

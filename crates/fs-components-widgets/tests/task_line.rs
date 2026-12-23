@@ -9,8 +9,8 @@ use std::sync::{Arc, Mutex};
 
 use blinc_core::events::event_types::KEY_DOWN;
 use common::{Input, attr, frame, layout_with, serial};
+use fs_components_form::key::{Key, KeyEvent};
 use fs_components_widgets::plan::{Chip, Events, STYLES, TaskLine, Tone};
-use fs_components_widgets::{Key, KeyEvent};
 
 type Log = Arc<Mutex<Vec<String>>>;
 

@@ -11,8 +11,8 @@ use fs_components_primitives::SearchField;
 use super::bindings::{Bindings, Command};
 use super::model::{Choice, Grant, Outcome, Permission};
 use super::state::Sharing;
-use crate::keys::KeyEvent;
 use crate::live::Live;
+use fs_components_form::key::KeyEvent;
 
 /// Called with what every step did.
 pub type OnOutcome = Arc<dyn Fn(&Outcome) + Send + Sync>;

@@ -10,8 +10,9 @@ use blinc_layout::prelude::text;
 
 use super::model::{Opt, Outcome, State};
 use crate::Element;
-use crate::keys::{Handled, KeyEvent, bind_keys};
+use crate::keys::bind_keys;
 use crate::live::Live;
+use fs_components_form::key::{Handled, KeyEvent};
 
 type OnChange = Arc<dyn Fn(&[String]) + Send + Sync>;
 

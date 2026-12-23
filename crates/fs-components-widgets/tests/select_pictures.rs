@@ -9,7 +9,7 @@ mod common;
 use std::sync::Arc;
 
 use common::{background, draw, ink, serial, set_dark};
-use fs_components_core::page_scope::MemoryScope;
+use fs_components_form::page_scope::MemoryScope;
 use fs_components_widgets::select::{Entry, Labels, Props, Select};
 use fs_kernel_words::Locale;
 use image::RgbaImage;

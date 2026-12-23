@@ -16,7 +16,7 @@ mod thread_support;
 
 use common::{Input, layout, serial};
 use fs_components_core::form_view::BlincFormView;
-use fs_components_core::states::Load;
+use fs_components_form::load_state::Load;
 use fs_components_widgets::message_thread::form_view::View;
 use fs_components_widgets::message_thread::{KEYS, TEXTS, pairs_missing};
 use fs_kernel_words::Locale;
@@ -25,7 +25,7 @@ use thread_support::{ANNA, ME, count, ctx, drawn, host, input, mount, msg, texts
 #[test]
 fn reactions_are_grouped_with_counts() {
     let _one = serial();
-    let row = fs_components_core::form_read::FormRow::of("a", &[("author", ANNA)]).with_values(
+    let row = fs_components_form::form_read::FormRow::of("a", &[("author", ANNA)]).with_values(
         "reactions",
         &[("r", "+1"), ("r", "ok"), ("r", "+1"), ("r", "+1")],
     );

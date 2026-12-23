@@ -11,10 +11,12 @@ use crate::requests::{RequestAnswer, accepted, sentence};
 use std::sync::{Arc, OnceLock};
 
 use blinc_layout::div::{Div, div};
-use fs_components_core::form_read::FormInput;
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::form_write::{FormWrite, WriteArg};
+use fs_components_core::form_view::prelude::{BlincFormView, BlincMounted};
 use fs_components_fields::{Look, Say};
+use fs_components_form::form_read::FormInput;
+use fs_components_form::form_view::{DrawCtx, Mounted};
+use fs_components_form::form_write::{FormWrite, WriteArg};
+use fs_components_form::unit_view;
 use fs_components_widgets::dialogs::{Labels, modal};
 use fs_components_widgets::row_commands::{FireRow, RowEvents};
 use fs_kernel_words::Localized;
@@ -178,9 +180,9 @@ impl Wiring {
 mod tests {
     use std::sync::Mutex;
 
-    use fs_components_core::form_read::{ChannelInfo, FormRow};
-    use fs_components_core::form_write::{WriteDone, WriteRefused, WriteValue};
-    use fs_components_core::states::Load;
+    use fs_components_form::form_read::{ChannelInfo, FormRow};
+    use fs_components_form::form_write::{WriteDone, WriteRefused, WriteValue};
+    use fs_components_form::load_state::Load;
     use fs_components_styles::StyleId;
 
     use super::*;
@@ -227,7 +229,7 @@ mod tests {
         let module = Arc::new(Module(Mutex::new(input())));
         let again = module.clone();
         let ctx = DrawCtx::new(
-            fs_components_core::form_view::PlaceInfo::default(),
+            fs_components_form::form_view::PlaceInfo::default(),
             (fs_components_themes::style(StyleId::Admin), false),
             Arc::new(str::to_owned),
             fs_kernel_words::Locale::english(),

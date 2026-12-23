@@ -14,12 +14,12 @@ use std::time::Duration;
 
 use common::{Input, attr, layout_with, serial};
 use fs_components_core::form_view::BlincMounted;
-use fs_components_core::page_scope::PageScope;
-use fs_components_core::states::Load;
+use fs_components_form::load_state::Load;
+use fs_components_form::page_scope::PageScope;
 use fs_components_widgets::select::STYLES;
 use select_form_rig::{input, places, rig};
 
-fn with_load(rows: &[(&str, &str)], load: Load) -> fs_components_core::form_read::FormInput {
+fn with_load(rows: &[(&str, &str)], load: Load) -> fs_components_form::form_read::FormInput {
     let mut i = input(rows);
     i.load = load;
     i

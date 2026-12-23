@@ -9,11 +9,11 @@ use fs_kernel_types::contract_name::CommandWord;
 use std::sync::{Arc, Mutex};
 
 use card_support::{at, card};
+use fs_components_form::key::{Key, KeyEvent};
 use fs_components_form::keymap::{Chord, KeyMap, command, word};
 use fs_components_widgets::card::keys::{Mode, Step, step};
 use fs_components_widgets::card::{Card, CardEvents, CardRef, Carry, DropTargets, Outcome, Target};
 use fs_components_widgets::refusal::{Refusal, RequestAnswer, accepted, refusal, sentence};
-use fs_components_widgets::{Key, KeyEvent};
 
 fn k(key: Key) -> KeyEvent {
     KeyEvent::new(key)

@@ -2,7 +2,7 @@
 //!
 //! Pattern: State — the items, the cursor, what a key does.
 
-use crate::keys::{Key, KeyEvent};
+use fs_components_form::key::{Key, KeyEvent};
 
 /// One item.
 #[non_exhaustive]

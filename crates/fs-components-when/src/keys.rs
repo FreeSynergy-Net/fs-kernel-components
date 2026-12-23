@@ -10,7 +10,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 
 use blinc_layout::div::Div;
 use blinc_layout::event_router::keyboard_focused_node;
-use fs_components_widgets::Key;
+use fs_components_form::key::Key;
 
 /// DOM code of the `F10` key.
 const F10: u32 = 121;

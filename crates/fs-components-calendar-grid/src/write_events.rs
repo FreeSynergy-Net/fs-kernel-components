@@ -7,14 +7,14 @@
 
 use std::sync::Arc;
 
-use fs_components_core::form_view::DrawCtx;
-use fs_components_core::form_write::{WriteArg, WriteValue};
 use fs_components_core::row_commands::{FireRow, RowCommands};
+use fs_components_form::form_view::DrawCtx;
+use fs_components_form::form_write::{WriteArg, WriteValue};
 
-use fs_components_core::form_write::trigger::{DROP, QUICK_ADD};
-use fs_components_core::form_write::{FormWrite, GESTURE_UNBOUND, Gesture};
-use fs_components_core::overlays::Overlays;
 use fs_components_core::refusal::{Refusal, RequestAnswer, Ruling, accepted, refusal, sentence};
+use fs_components_form::form_write::{FormWrite, GESTURE_UNBOUND, Gesture};
+use fs_components_form::form_write::{trigger::DROP, trigger::QUICK_ADD};
+use fs_components_form::overlays::Overlays;
 
 use crate::GridEvents;
 use crate::drag::{
@@ -80,7 +80,7 @@ pub fn resize_args(r: &ResizeIntent) -> Vec<WriteArg> {
 /// A refusal of the port as a reason in the reader's words; a gesture no action binds is `unsupported`.
 fn refused(
     say: &dyn Fn(&str) -> String,
-    r: &fs_components_core::form_write::WriteRefused,
+    r: &fs_components_form::form_write::WriteRefused,
 ) -> Refusal {
     if r.code == GESTURE_UNBOUND {
         unsupported()

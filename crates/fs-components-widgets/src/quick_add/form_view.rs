@@ -11,9 +11,11 @@ use blinc_cn::components::button::{ButtonBuilder, ButtonVariant};
 use blinc_layout::div::{Div, div};
 use blinc_layout::prelude::text;
 use fs_components_core::focus::FocusTo;
-use fs_components_core::form_read::FormInput;
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::form_write::WriteArg;
+use fs_components_core::form_view::prelude::{BlincFormView, BlincMounted};
+use fs_components_form::form_read::FormInput;
+use fs_components_form::form_view::{DrawCtx, Mounted, said_or};
+use fs_components_form::form_write::WriteArg;
+use fs_components_form::unit_view;
 
 use super::{Quick, submit};
 use crate::plan::{Entry, redraw};

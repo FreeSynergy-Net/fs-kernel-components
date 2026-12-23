@@ -3,10 +3,10 @@
 //! Pattern: State — the items, where the cursor is, which toggles are pressed, what a key does; no element, no callback.
 
 use crate::disabled::Why;
-use crate::keys::Key;
-use crate::roving::{Axis, next};
-use fs_components_core::form_write::UNSUPPORTED;
-use fs_components_core::menu::MenuLine;
+use fs_components_form::form_write::UNSUPPORTED;
+use fs_components_form::key::Key;
+use fs_components_form::menu::MenuLine;
+use fs_components_form::roving::{Axis, next};
 
 /// What an item is.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

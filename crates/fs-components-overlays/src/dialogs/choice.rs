@@ -15,8 +15,9 @@ use super::choice_option::ChoiceOption;
 use super::frame::{Act, Parts, button, frame};
 use super::labels::Labels;
 use crate::Element;
-use crate::keys::{Key, bind_keys};
+use crate::keys::bind_keys;
 use crate::live::Live;
+use fs_components_form::key::Key;
 
 /// Called with the key of the picked option.
 type OnChoose = Arc<dyn Fn(&str) + Send + Sync>;
@@ -165,7 +166,7 @@ impl ChoiceDialog {
         }
     }
 
-    fn keys(&self, event: &crate::keys::KeyEvent) -> bool {
+    fn keys(&self, event: &fs_components_form::key::KeyEvent) -> bool {
         match event.key {
             Key::Up | Key::Left => self.step(-1),
             Key::Down | Key::Right => self.step(1),

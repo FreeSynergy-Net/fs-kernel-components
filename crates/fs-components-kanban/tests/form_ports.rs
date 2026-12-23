@@ -15,7 +15,7 @@
 #[macro_use]
 mod common;
 
-use fs_components_core::form_write::{ASK_UNSUPPORTED, GESTURE_UNBOUND};
+use fs_components_form::form_write::{ASK_UNSUPPORTED, GESTURE_UNBOUND};
 use fs_components_kanban::{REFUSED_CODES, WORD_KEYS, WORD_TEXTS, carried_channels, word_id};
 use fs_kernel_mf2::{Mf2Texts, check_pairs};
 use fs_kernel_words::Locale;
@@ -132,8 +132,8 @@ fn the_gestures_carry_these_channels() {
 fn lane_is_not_carried_for_move_but_a_new_card_in_a_laned_column_sends_it() {
     use std::sync::{Arc, Mutex};
 
-    use fs_components_core::form_write::{FormWrite, WriteArg, WriteDone, WriteRefused};
     use fs_components_fields::KeysAsText;
+    use fs_components_form::form_write::{FormWrite, WriteArg, WriteDone, WriteRefused};
     use fs_components_kanban::{
         BoardEvents, Card, Column, FormEvents, MemoryBoard, MoveRequest, NewCard,
     };

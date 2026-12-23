@@ -3,10 +3,10 @@
 
 use std::sync::Arc;
 
-use fs_components_core::form_read::FormInput;
-use fs_components_core::form_view::{DrawCtx, PlaceInfo};
-use fs_components_core::form_write::NoWrite;
-use fs_components_core::states::Load;
+use fs_components_form::form_read::FormInput;
+use fs_components_form::form_view::{DrawCtx, PlaceInfo};
+use fs_components_form::form_write::NoWrite;
+use fs_components_form::load_state::Load;
 use fs_components_styles::StyleId;
 use fs_kernel_mf2::{DateDir, date_names};
 use fs_kernel_words::{Locale, Weekday, Width, with_week_start};

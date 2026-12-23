@@ -9,17 +9,18 @@ use std::sync::Arc;
 use blinc_cn::components::context_menu::context_menu;
 use blinc_layout::div::{Div, div};
 use blinc_layout::text;
-use fs_components_core::form_view::DrawCtx;
 use fs_components_core::icon::Tone;
 use fs_components_core::icon_named::icon_named;
 use fs_components_form::capability::Told;
+use fs_components_form::form_view::DrawCtx;
 use fs_components_form::sorting::{ColumnKey, SortDirection, SortState};
 use fs_kernel_types::contract_name::CheckedName;
 use fs_kernel_words::TextId;
 
 use super::{ColumnLayout, HeadMetrics, LayoutProblem, Place, RowTableState, words};
-use crate::keys::{Key, KeyEvent, bind_keys};
+use crate::keys::bind_keys;
 use crate::table::kind::ColumnWidth;
+use fs_components_form::key::{Key, KeyEvent};
 
 /// What the head needs from its owner.
 #[derive(Clone)]

@@ -2,7 +2,7 @@
 //!
 //! Pattern: State — the position of the divider in percent of the whole, its limits, the size before a collapse, and what a key does.
 
-use crate::keys::Key;
+use fs_components_form::key::Key;
 
 /// What a key did.
 #[derive(Clone, Copy, Debug, PartialEq)]

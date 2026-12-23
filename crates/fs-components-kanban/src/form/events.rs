@@ -11,9 +11,9 @@
 use crate::requests::{RequestAnswer, Ruling, accepted};
 use std::sync::Arc;
 
-use fs_components_core::form_write::trigger::{DROP, QUICK_ADD};
-use fs_components_core::form_write::{FormWrite, Gesture, WriteArg, WriteDone, WriteRefused};
 use fs_components_fields::Say;
+use fs_components_form::form_write::{FormWrite, Gesture, WriteArg, WriteDone, WriteRefused};
+use fs_components_form::form_write::{trigger::DROP, trigger::QUICK_ADD};
 
 use super::source::reason;
 use crate::{BoardEvents, BoardSource, MoveRequest, NewCard};

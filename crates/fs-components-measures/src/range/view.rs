@@ -8,9 +8,9 @@ use blinc_layout::div::div;
 use blinc_layout::prelude::text;
 
 use crate::Element;
-use crate::keys::KeyEvent;
 use crate::live::Live;
 use crate::slider::{Scale, THUMB, number};
+use fs_components_form::key::KeyEvent;
 
 type OnChange = Arc<dyn Fn(f64, f64) + Send + Sync>;
 

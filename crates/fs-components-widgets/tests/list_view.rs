@@ -11,7 +11,7 @@ use std::sync::{Arc, Mutex};
 use blinc_layout::event_router::EventRouter;
 use blinc_layout::prelude::RenderTree;
 use common::{Input, layout, serial};
-use fs_components_widgets::Key;
+use fs_components_form::key::Key;
 use fs_components_widgets::list_view::{OnSelect, column_widths, key_target, visible_rows};
 use fs_components_widgets::{Column, ColumnWidth, ListPosition, ListView, Row, RowSource, VecRows};
 

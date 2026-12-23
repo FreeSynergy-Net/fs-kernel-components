@@ -2,8 +2,8 @@
 //!
 //! Pattern: State — which tab is chosen, where the cursor is, what a key does; no element, no callback.
 
-use crate::keys::Key;
-use crate::roving::{Axis, next};
+use fs_components_form::key::Key;
+use fs_components_form::roving::{Axis, next};
 
 /// One tab.
 #[non_exhaustive]

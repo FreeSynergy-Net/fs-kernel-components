@@ -5,7 +5,7 @@
 //! the shared date names of the context (`DrawCtx::dates`); this file formats nothing.
 
 use chrono::{DateTime, Datelike};
-use fs_components_core::form_view::{DrawCtx, UtcOffset};
+use fs_components_form::{form_view::DrawCtx, viewer::UtcOffset};
 use fs_kernel_words::Width;
 
 /// A calendar day.

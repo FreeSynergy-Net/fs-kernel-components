@@ -22,7 +22,7 @@ pub const STROKE: f32 = 1.8;
 pub use alert::{Act, Alert};
 pub use empty::EmptyState;
 pub use labels::{Labels, TEXTS};
-pub use load::{Load, Surface};
+pub use load::Surface;
 pub use partial::PartialNotice;
 pub use severity::Severity;
 pub use skeleton::Skeleton;

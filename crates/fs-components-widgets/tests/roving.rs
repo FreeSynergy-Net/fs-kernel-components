@@ -2,8 +2,8 @@
 //!
 //! Tests: model tests over `next`; no element, no window. Each branch (direction, ends, wrap, skip, nothing on the row) has its own line.
 
-use fs_components_widgets::keys::Key;
-use fs_components_widgets::roving::{Axis, next};
+use fs_components_form::key::Key;
+use fs_components_form::roving::{Axis, next};
 
 const H: Axis = Axis::Horizontal;
 const V: Axis = Axis::Vertical;

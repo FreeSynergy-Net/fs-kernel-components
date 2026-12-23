@@ -18,8 +18,8 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicU32, Ordering};
 
 use common::{Input, attr, layout_with, serial};
-use fs_components_core::form_read::TargetType;
-use fs_components_core::form_write::WriteRefused;
+use fs_components_form::form_read::TargetType;
+use fs_components_form::form_write::WriteRefused;
 use fs_components_widgets::detail_page::Field;
 use fs_components_widgets::field_card::STYLES;
 use fs_components_widgets::{CardAction, FieldCard, icon_names};

@@ -3,7 +3,7 @@
 //! Pattern: State — one struct with transitions; pure, no Blinc. Buttons, clicks and keys end in
 //! the same transitions.
 
-use fs_components_widgets::Key;
+use fs_components_form::key::Key;
 
 use crate::model::{Day, Item, Zoom};
 

@@ -10,10 +10,10 @@ use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use blinc_layout::selector::ScrollRef;
 
-use fs_components_core::page_scope::Subscription;
-use fs_components_core::view_choice::ViewChoice;
 use fs_components_fields::{Look, Say};
-use fs_components_widgets::Key;
+use fs_components_form::key::Key;
+use fs_components_form::page_scope::Subscription;
+use fs_components_form::view_choice::ViewChoice;
 use fs_components_widgets::live::Live;
 use fs_kernel_mf2::NeutralDateNames;
 use fs_kernel_words::{DateNames, Locale};

@@ -8,7 +8,7 @@ mod select_removal_rig;
 
 use std::sync::Arc;
 
-use fs_components_core::page_scope::{MemoryScope, PageScope};
+use fs_components_form::page_scope::{MemoryScope, PageScope};
 use fs_components_widgets::select::{Labels, Nothing, Props, Select};
 use select_removal_rig::{SCOPE, entries, input, mounted};
 

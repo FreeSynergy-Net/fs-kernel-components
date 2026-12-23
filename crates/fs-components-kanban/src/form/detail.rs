@@ -14,12 +14,12 @@
 
 use std::sync::Arc;
 
-use fs_components_core::ask::AskItem;
-use fs_components_core::form_read::{FormInput, FormRow};
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::form_write::Gesture;
 use fs_components_core::row_commands::FireRow;
 use fs_components_fields::Say;
+use fs_components_form::ask::AskItem;
+use fs_components_form::form_read::{FormInput, FormRow};
+use fs_components_form::form_view::said_or;
+use fs_components_form::form_write::Gesture;
 
 use super::read::fact_label;
 use super::source::FormSource;

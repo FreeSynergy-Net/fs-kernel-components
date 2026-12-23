@@ -8,9 +8,9 @@
 use crate::requests::refusal;
 use crate::source::BoardSource;
 use crate::state::{Action, BoardState};
+use fs_components_form::key::KeyEvent;
 use fs_components_form::keymap::{KeyRoute, Meaning, WidgetKind, command, word};
 use fs_components_widgets::card::keys::{Mode, Step, step};
-use fs_components_widgets::keys::KeyEvent;
 use fs_components_widgets::sortable_list::{Outcome, Refusal};
 use fs_kernel_types::contract_name::{CheckedName, CommandWord};
 

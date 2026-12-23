@@ -9,9 +9,9 @@ use std::sync::{Arc, OnceLock};
 
 use fs_components_canvas::{SlotReport, SlotSender, payload_arg};
 use fs_components_core::flat::MountedForm;
-use fs_components_core::form_read::FormInput;
-use fs_components_core::form_write::{FormWrite, Gesture, WriteArg, WriteRefused};
 use fs_components_form::capability::{Done, Told};
+use fs_components_form::form_read::FormInput;
+use fs_components_form::form_write::{FormWrite, Gesture, WriteArg, WriteRefused};
 use fs_components_form::state::Reason;
 use fs_kernel_decision::Ruling;
 use fs_kernel_types::contract_name::CheckedName;

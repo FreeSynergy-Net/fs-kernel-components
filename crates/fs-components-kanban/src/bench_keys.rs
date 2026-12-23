@@ -4,8 +4,8 @@
 
 use crate::bench::BoardBench;
 use crate::state::Action;
+use fs_components_form::key::KeyEvent;
 use fs_components_form::keymap::KeyRoute;
-use fs_components_widgets::keys::KeyEvent;
 
 impl BoardBench {
     /// Look the keys up in this route (the key map of the window, a person's chords laid over it).

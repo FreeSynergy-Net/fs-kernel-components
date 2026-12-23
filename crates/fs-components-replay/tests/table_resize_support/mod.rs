@@ -8,10 +8,11 @@ use std::sync::atomic::{AtomicU32, Ordering};
 use blinc_layout::div::div;
 use blinc_recorder::Headless;
 use blinc_theme::ColorScheme;
-use fs_components_core::form_read::{ChannelInfo, FieldInfo, FormInput, FormRow};
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::form_write::NoWrite;
-use fs_components_core::states::Load;
+use fs_components_core::form_view::prelude::BlincFormView;
+use fs_components_form::form_read::{ChannelInfo, FieldInfo, FormInput, FormRow};
+use fs_components_form::form_view::DrawCtx;
+use fs_components_form::form_write::NoWrite;
+use fs_components_form::load_state::Load;
 use fs_components_form::page_scope::{MemoryScope, PageScope};
 use fs_components_lists::grid::STYLES as GRID_STYLES;
 use fs_components_lists::table::STYLES as TABLE_STYLES;
@@ -100,7 +101,7 @@ pub fn input() -> FormInput {
 
 pub fn ctx(scope: Arc<dyn PageScope>) -> DrawCtx {
     DrawCtx::new(
-        fs_components_core::form_view::PlaceInfo::default().with_option("scope", "offers"),
+        fs_components_form::form_view::PlaceInfo::default().with_option("scope", "offers"),
         (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(|k| match k {
             "offers.version" => "Version".to_owned(),

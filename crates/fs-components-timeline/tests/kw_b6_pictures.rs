@@ -12,7 +12,7 @@ mod support;
 #[path = "../../fs-components-widgets/tests/common/mod.rs"]
 mod ui;
 
-use fs_components_core::form_view::PlaceInfo;
+use fs_components_form::form_view::PlaceInfo;
 use fs_components_timeline::*;
 use fs_kernel_words::Width;
 use host::{bars_timeline, seed_records};

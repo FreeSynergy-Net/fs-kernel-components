@@ -11,8 +11,8 @@ use fs_components_form::keymap::{Acts, KeyRoute, Meaning, WidgetKind};
 
 use super::model::{Lane, Outcome, Place};
 use super::state::Sorter;
-use crate::keys::KeyEvent;
 use crate::live::Live;
+use fs_components_form::key::KeyEvent;
 
 /// The kind of widget of the key map (`[kind.sortable-list]` of the data file).
 const KIND: &str = "sortable-list";

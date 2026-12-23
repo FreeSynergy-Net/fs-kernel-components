@@ -9,7 +9,7 @@
 use std::sync::{Arc, Mutex, PoisonError};
 
 use fs_components_actions::{ActionBar, ActionStarter, ActionWords, Outcome, Start, StartReply};
-use fs_components_widgets::Key;
+use fs_components_form::key::Key;
 use fs_components_widgets::toolbar::actions::{ActionRow, items};
 use fs_kernel_interfaces::module::RecordId;
 use fs_kernel_interfaces::object::{Locked, Offer, Offers, OffersScope, Resolved};

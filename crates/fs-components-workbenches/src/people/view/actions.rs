@@ -7,7 +7,7 @@ use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
 
 use fs_components_commands::Trigger;
-use fs_components_widgets::keys::KeyEvent;
+use fs_components_form::key::KeyEvent;
 
 /// A plain action.
 pub(in crate::people) type Act = Arc<dyn Fn() + Send + Sync>;

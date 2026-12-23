@@ -11,9 +11,10 @@ use blinc_layout::div::{Div, div};
 use super::labels::Labels;
 use crate::focus::FocusTo;
 use crate::icon::{Tone, icon_names, icon_stroked};
-use crate::keys::{Key, bind_keys};
+use crate::keys::bind_keys;
 use crate::live::Live;
 use crate::states::STROKE;
+use fs_components_form::key::Key;
 
 /// What the popover calls when it closed.
 type Act = Arc<dyn Fn() + Send + Sync>;

@@ -9,10 +9,10 @@ use std::sync::Arc;
 use blinc_layout::div::div;
 use blinc_layout::prelude::RenderTree;
 use fs_components_core::actor_mark::{Mark, element};
-use fs_components_core::form_read::{FormInput, FormRow};
-use fs_components_core::form_view::{DrawCtx, PlaceInfo};
-use fs_components_core::form_write::NoWrite;
-use fs_components_core::states::Load;
+use fs_components_form::form_read::{FormInput, FormRow};
+use fs_components_form::form_view::{DrawCtx, PlaceInfo};
+use fs_components_form::form_write::NoWrite;
+use fs_components_form::load_state::Load;
 use fs_components_styles::StyleId;
 use fs_kernel_words::Locale;
 

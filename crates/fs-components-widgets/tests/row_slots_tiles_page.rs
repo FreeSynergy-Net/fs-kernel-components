@@ -12,9 +12,10 @@ mod common;
 use std::sync::{Arc, Mutex};
 
 use common::{Input, layout, serial};
-use fs_components_core::form_read::{FormInput, FormRow};
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::states::Load;
+use fs_components_core::form_view::prelude::BlincFormView;
+use fs_components_form::form_read::{FormInput, FormRow};
+use fs_components_form::form_view::DrawCtx;
+use fs_components_form::load_state::Load;
 use fs_components_widgets::detail_page::form_view::View as PageView;
 use fs_components_widgets::refusal::Refusal;
 use fs_components_widgets::row_commands::RowEvents;
@@ -76,7 +77,7 @@ fn page_input() -> FormInput {
 /// null ones here: the click is what is looked at, the question is `row_menu_flow` of the app).
 struct Lines(Log);
 
-impl fs_components_core::form_write::FormWrite for Lines {
+impl fs_components_form::form_write::FormWrite for Lines {
     fn can(&self, _c: &str, _r: Option<&str>) -> bool {
         true
     }
@@ -84,19 +85,19 @@ impl fs_components_core::form_write::FormWrite for Lines {
         &self,
         _c: &str,
         _r: Option<&str>,
-        _a: &[fs_components_core::form_write::WriteArg],
+        _a: &[fs_components_form::form_write::WriteArg],
     ) -> Result<
-        fs_components_core::form_write::WriteDone,
-        fs_components_core::form_write::WriteRefused,
+        fs_components_form::form_write::WriteDone,
+        fs_components_form::form_write::WriteRefused,
     > {
-        Ok(fs_components_core::form_write::WriteDone::default())
+        Ok(fs_components_form::form_write::WriteDone::default())
     }
-    fn menu_lines(&self, record: Option<&str>) -> Vec<fs_components_core::menu::MenuLine> {
+    fn menu_lines(&self, record: Option<&str>) -> Vec<fs_components_form::menu::MenuLine> {
         self.0
             .lock()
             .unwrap()
             .push(format!("lines {}", record.unwrap_or("-")));
-        vec![fs_components_core::menu::MenuLine::plain(
+        vec![fs_components_form::menu::MenuLine::plain(
             "person.edit".to_owned(),
         )]
     }
@@ -107,7 +108,7 @@ fn a_right_click_on_the_page_tells_menu_for_its_record() {
     let _g = serial();
     let log = Log::default();
     let ctx = DrawCtx::new(
-        fs_components_core::form_view::PlaceInfo::default(),
+        fs_components_form::form_view::PlaceInfo::default(),
         (
             fs_components_themes::style(fs_components_styles::StyleId::Admin),
             false,

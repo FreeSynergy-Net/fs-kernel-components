@@ -1,5 +1,5 @@
 //! A set of named children as it is SHOWN: the looks, and the edge the names stand on. The neutral half (the names and the choice)
-//! is `fs_components_core::named_children`.
+//! is `fs_components_form::named_children`.
 //!
 //! Pattern: Strategy in a Registry — one object per look behind [`NamedChildrenLook`], found by the word of the setting `look` in
 //! the ONE registry type; [`TabsLook`] is the first and the default. A new look is a new object and one line in [`looks`].
@@ -10,7 +10,7 @@ mod look;
 mod tabs_look;
 
 pub use edge::Edge;
-pub use fs_components_core::named_children::{Named, NamedChildren};
+pub use fs_components_form::named_children::{Named, NamedChildren};
 pub use fs_kernel_registry::{Keyed, Registry};
 pub use look::{
     DEFAULT, MountedLook, NamedChildrenLook, Panel, Resolved, UNKNOWN_LOOK, looks, resolve,

@@ -11,9 +11,10 @@ use blinc_layout::prelude::text;
 use super::model::{Item, Kind, Outcome, State};
 use crate::Element;
 use crate::disabled::{Disabled, Labels};
-use crate::keys::{Handled, Key, KeyEvent, bind_keys};
+use crate::keys::bind_keys;
 use crate::live::Live;
-use crate::roving::Axis;
+use fs_components_form::key::{Handled, Key, KeyEvent};
+use fs_components_form::roving::Axis;
 use fs_kernel_words::{Locale, Localized};
 
 type OnPress = Arc<dyn Fn(&str, bool) + Send + Sync>;

@@ -10,9 +10,9 @@ use fs_kernel_mf2::{Source, language_files};
 pub const REFUSED_CODES: &[&str] = &[
     "locked",
     "unsupported",
-    fs_components_core::form_write::ASK_UNSUPPORTED,
-    fs_components_core::form_write::GESTURE_AMBIGUOUS,
-    fs_components_core::form_write::GESTURE_UNBOUND,
+    fs_components_form::form_write::ASK_UNSUPPORTED,
+    fs_components_form::form_write::GESTURE_AMBIGUOUS,
+    fs_components_form::form_write::GESTURE_UNBOUND,
     "unreachable",
     "conflict",
     "rejected",

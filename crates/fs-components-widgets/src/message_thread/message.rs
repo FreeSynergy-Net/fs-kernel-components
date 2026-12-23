@@ -6,9 +6,9 @@
 //!   A quote is drawn ONLY from the rows in the set: a message that is not in it is [`Quote::Missing`], and nothing asks for it.
 
 use fs_components_core::actor_mark::Mark;
-use fs_components_core::contents::ContentOutcome;
-use fs_components_core::form_read::{FormInput, FormRow};
-use fs_components_core::form_view::DrawCtx;
+use fs_components_form::contents::ContentOutcome;
+use fs_components_form::form_read::{FormInput, FormRow};
+use fs_components_form::form_view::DrawCtx;
 use fs_kernel_types::{BasicValue, Reference};
 
 use super::body::Body;
@@ -110,7 +110,7 @@ pub struct Message {
 fn author_name(row: &FormRow, ctx: &DrawCtx) -> String {
     row.first_shown(AUTHOR, &*ctx.say).map_or_else(
         || super::words::Words::new(ctx).say(UNKNOWN_AUTHOR),
-        fs_components_core::referent::ShownText::into_string,
+        fs_components_form::referent::ShownText::into_string,
     )
 }
 

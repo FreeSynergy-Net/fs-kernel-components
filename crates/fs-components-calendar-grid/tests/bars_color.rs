@@ -3,8 +3,8 @@
 //! Tests: Table tests over `read_bars` (the colour as given in every CSS writing, absent, unreadable counted, the row stays).
 
 use fs_components_calendar_grid::calendar_core::read_bars;
-use fs_components_core::form_read::{FormInput, FormRow};
-use fs_components_core::states::Load;
+use fs_components_form::form_read::{FormInput, FormRow};
+use fs_components_form::load_state::Load;
 use fs_components_styles::Rgba;
 
 fn input(rows: Vec<FormRow>) -> FormInput {

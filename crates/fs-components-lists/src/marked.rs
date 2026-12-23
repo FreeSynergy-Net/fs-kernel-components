@@ -6,8 +6,8 @@ use std::collections::HashMap;
 
 use blinc_layout::div::Div;
 use fs_components_core::actor_mark::{Mark, beside};
-use fs_components_core::form_read::FormInput;
-use fs_components_core::form_view::prelude::*;
+use fs_components_form::form_read::FormInput;
+use fs_components_form::form_view::DrawCtx;
 
 use crate::grid::{CellAt, CellView};
 use crate::list_view::FIRST_CELL_MARK_ROOM;

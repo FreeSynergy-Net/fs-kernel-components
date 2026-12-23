@@ -123,8 +123,8 @@ fn picture_carried_in_the_middle() {
 fn picture_keyboard_holds() {
     let b = sample();
     let bench = bench(&b);
-    bench.press_key(&fs_components_widgets::keys::KeyEvent::new(
-        fs_components_widgets::keys::Key::Space,
+    bench.press_key(&fs_components_form::key::KeyEvent::new(
+        fs_components_form::key::Key::Space,
     ));
     shoot(&bench, "keyboard-grab");
 }

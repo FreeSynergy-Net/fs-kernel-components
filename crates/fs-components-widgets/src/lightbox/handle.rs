@@ -7,9 +7,9 @@ use std::sync::{Arc, Mutex, PoisonError};
 
 use super::bindings::{Bindings, Command};
 use super::model::{Media, Outcome, Viewer};
-use crate::keys::KeyEvent;
 use crate::live::Live;
 use crate::row_commands::{RowCommands, RowEvents, Rows};
+use fs_components_form::key::KeyEvent;
 
 /// Called with what every step did.
 pub type OnOutcome = Arc<dyn Fn(&Outcome) + Send + Sync>;

@@ -55,8 +55,8 @@ fn tabs() -> Div {
 fn tabs_manual() -> Div {
     // The cursor is on "Settings" while "Overview" is chosen: a raw key moves it without choosing.
     let t = tab_row("g1-tabsm").manual();
-    t.press(fs_components_widgets::Key::Right);
-    t.press(fs_components_widgets::Key::Right);
+    t.press(fs_components_form::key::Key::Right);
+    t.press(fs_components_form::key::Key::Right);
     div()
         .w(520.0)
         .flex_col()

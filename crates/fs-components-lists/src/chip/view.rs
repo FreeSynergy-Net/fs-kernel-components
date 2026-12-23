@@ -10,8 +10,9 @@ use blinc_layout::prelude::text;
 use super::labels::Labels;
 use super::model::{Chip, Outcome, State};
 use crate::Element;
-use crate::keys::{KeyEvent, bind_keys};
+use crate::keys::bind_keys;
 use crate::live::Live;
+use fs_components_form::key::KeyEvent;
 
 type OnRemove = Arc<dyn Fn(&str) + Send + Sync>;
 

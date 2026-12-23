@@ -4,7 +4,7 @@
 //! (`PeopleState::keymap`) decides what a press means, nothing here does.
 
 use fs_components_commands::{KeyPress, Modifiers};
-use fs_components_widgets::keys::{Key, KeyEvent};
+use fs_components_form::key::{Key, KeyEvent};
 
 /// The key press of the model for a key of the window; `None` for a key the model has no name for (modifiers alone, unknown codes).
 pub fn press_from(event: &KeyEvent) -> Option<KeyPress> {

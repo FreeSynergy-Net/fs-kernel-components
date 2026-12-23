@@ -13,13 +13,13 @@
 use fs_components_kanban::{Ruling, accepted, sentence};
 use std::sync::{Arc, Mutex};
 
-use fs_components_core::form_read::{FormInput, FormRow};
-use fs_components_core::form_write::trigger::{DROP, QUICK_ADD};
-use fs_components_core::form_write::{
+use fs_components_fields::KeysAsText;
+use fs_components_form::form_read::{FormInput, FormRow};
+use fs_components_form::form_write::{
     FormWrite, Gesture, NoWrite, WriteArg, WriteDone, WriteRefused,
 };
-use fs_components_core::states::Load;
-use fs_components_fields::KeysAsText;
+use fs_components_form::form_write::{trigger::DROP, trigger::QUICK_ADD};
+use fs_components_form::load_state::Load;
 use fs_components_kanban::{BoardEvents, BoardSource, MemoryBoard, MoveRequest, NewCard};
 use fs_components_kanban::{Card, Column, FormEvents, FormSource, Operation};
 

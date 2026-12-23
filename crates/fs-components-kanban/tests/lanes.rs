@@ -5,8 +5,8 @@
 //! Pattern: none (tests).
 #![allow(clippy::pedantic)]
 
-use fs_components_core::form_read::{FormInput, FormRow};
-use fs_components_core::states::Load;
+use fs_components_form::form_read::{FormInput, FormRow};
+use fs_components_form::load_state::Load;
 use fs_components_kanban::columns_of;
 
 #[test]

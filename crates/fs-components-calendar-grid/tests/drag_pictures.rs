@@ -74,7 +74,7 @@ fn a_refusal_or_escape_takes_the_preview_away() {
     g.drag_begin(slot(1, Some(9 * 60)));
     g.drag_point(slot(1, Some(11 * 60)));
     assert!(lay(&g).query_by_id("cal-drag-0").is_some());
-    assert!(g.key(fs_components_widgets::Key::Escape));
+    assert!(g.key(fs_components_form::key::Key::Escape));
     assert!(lay(&g).query_by_id("cal-drag-0").is_none(), "Escape: gone");
 }
 

@@ -3,8 +3,8 @@
 //! Pattern: State — the nodes in an arena (no references between them, only indices), the open marks, the cursor, the pick, and
 //! what a key does; no element, no callback.
 
-use crate::keys::Key;
 use crate::tree_view::TreeNode;
+use fs_components_form::key::Key;
 
 struct Node {
     key: String,

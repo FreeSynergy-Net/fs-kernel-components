@@ -3,7 +3,7 @@
 //! Pattern: Value Object — what an edge means (which way the names run, whether they come before the child) is in ONE table of
 //! words; nothing else asks which word it was.
 
-use crate::roving::Axis;
+use fs_components_form::roving::Axis;
 
 /// word, the way the row of names runs, the names come before the child.
 const EDGES: [(&str, Axis, bool); 4] = [

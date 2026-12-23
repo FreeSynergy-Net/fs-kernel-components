@@ -7,7 +7,7 @@ use fs_components_calendar_grid::axis::{day_segments, lanes, minute_at, y_of};
 use fs_components_calendar_grid::layout::{shown_days, week_of};
 use fs_components_calendar_grid::spans::span_rows;
 use fs_components_calendar_grid::*;
-use fs_components_widgets::Key;
+use fs_components_form::key::Key;
 
 mod support;
 use support::{Ymd, at, d};

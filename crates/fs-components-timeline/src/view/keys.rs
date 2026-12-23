@@ -10,7 +10,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 
 use blinc_layout::div::Div;
 use blinc_layout::event_router::keyboard_focused_node;
-use fs_components_widgets::Key;
+use fs_components_form::key::Key;
 
 /// Make `div` a tab stop whose handler runs while `div` itself has the keyboard.
 pub fn bind_keys(div: Div, handler: Arc<dyn Fn(Key) -> bool + Send + Sync>) -> Div {

@@ -4,7 +4,7 @@
 //! (`row-table.layout-column-kept`, ...); the host's `say` answers it in the reader's language, and where the host has no such text the
 //! component's own pair of files does. Nothing the person reads is a literal of the code.
 
-use fs_components_core::form_view::DrawCtx;
+use fs_components_form::form_view::DrawCtx;
 use fs_components_form::sorting::SortState;
 use fs_kernel_mf2::{Mf2Texts, Source, language_files};
 use fs_kernel_words::{Args, TextId, Words};

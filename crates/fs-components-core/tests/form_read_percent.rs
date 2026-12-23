@@ -1,7 +1,7 @@
 //! `form_read::percent`: the one reading of a percentage channel (kanban cards, calendar and timeline bars).
 //!
 //! Tests: Table test (rounding, cutting, text, not finite).
-use fs_components_core::form_read::percent;
+use fs_components_form::form_read::percent;
 
 #[test]
 fn a_number_is_rounded_and_cut_to_0_to_100() {

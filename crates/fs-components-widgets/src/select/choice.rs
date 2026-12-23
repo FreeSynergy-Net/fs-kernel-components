@@ -7,7 +7,7 @@
 
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
-use fs_components_core::page_scope::{NoScope, PageScope, Subscription};
+use fs_components_form::page_scope::{NoScope, PageScope, Subscription};
 
 use super::model::{Entry, Props, State, Wait};
 use crate::live::Live;

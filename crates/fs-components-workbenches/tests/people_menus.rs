@@ -17,7 +17,7 @@ mod people_common;
 use std::sync::{Arc, Mutex};
 
 use fs_components_commands::{Area, Point, Resolved, Target, Trigger};
-use fs_components_widgets::keys::{Key, KeyEvent};
+use fs_components_form::key::{Key, KeyEvent};
 use fs_components_workbenches::people::{
     MAIL, MenuFor, PeopleCapabilities, PeopleLabels, PeopleRequest, PeopleWidget,
 };

@@ -15,10 +15,12 @@ use std::sync::{Arc, Mutex, PoisonError};
 
 use blinc_layout::div::Div;
 use fs_components_core::actor_mark::Mark;
-use fs_components_core::form_read::{FormInput, FormRow};
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::keys::{Key, KeyEvent};
-use fs_components_core::referent::ShownText;
+use fs_components_core::form_view::prelude::{BlincFormView, BlincMounted};
+use fs_components_form::form_read::{FormInput, FormRow};
+use fs_components_form::form_view::{DrawCtx, Mounted};
+use fs_components_form::key::{Key, KeyEvent};
+use fs_components_form::referent::ShownText;
+use fs_components_form::unit_view;
 use fs_components_lists::grid::Grid;
 
 use super::{Tile, TileGrid};

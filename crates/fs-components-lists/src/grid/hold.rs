@@ -12,7 +12,7 @@
 //! | inside a cell | Escape | back to the cursor (`Left`) |
 //! | inside a cell | every other key | nothing: the content has them (Enter, arrows between its elements, Space) |
 
-use crate::keys::Key;
+use fs_components_form::key::Key;
 
 /// What the table says to do with one key.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

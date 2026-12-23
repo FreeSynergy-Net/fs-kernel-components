@@ -8,11 +8,11 @@ mod select_removal_rig;
 
 use std::sync::Arc;
 
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::form_write::{FormWrite, WriteArg, WriteDone, WriteRefused};
-use fs_components_core::named_children::NamedChildren;
-use fs_components_core::page_scope::{MemoryScope, PageScope};
-use fs_components_core::states::Load;
+use fs_components_form::form_view::DrawCtx;
+use fs_components_form::form_write::{FormWrite, WriteArg, WriteDone, WriteRefused};
+use fs_components_form::load_state::Load;
+use fs_components_form::named_children::NamedChildren;
+use fs_components_form::page_scope::{MemoryScope, PageScope};
 use fs_components_styles::StyleId;
 use fs_components_widgets::select::{ONE_CHILD, RecordNames};
 use fs_kernel_words::Locale;
@@ -32,7 +32,7 @@ impl FormWrite for ReadOnly {
 
 /// The place at `names`: its scope, and the first record at the start.
 fn ctx() -> DrawCtx {
-    let place = fs_components_core::form_view::PlaceInfo::default()
+    let place = fs_components_form::form_view::PlaceInfo::default()
         .with_option("scope", SCOPE)
         .with_option("at-start", "first");
     DrawCtx::new(

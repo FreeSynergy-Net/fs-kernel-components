@@ -8,9 +8,9 @@
 use fs_components_calendar_grid::calendar_core::read_bars;
 use fs_components_calendar_grid::write_events::preset;
 use fs_components_calendar_grid::{Day, Slot};
-use fs_components_core::form_read::{FormInput, FormRow};
-use fs_components_core::form_write::WriteValue;
-use fs_components_core::states::Load;
+use fs_components_form::form_read::{FormInput, FormRow};
+use fs_components_form::form_write::WriteValue;
+use fs_components_form::load_state::Load;
 
 fn texts(slot: Slot) -> Vec<(String, String)> {
     preset(slot)

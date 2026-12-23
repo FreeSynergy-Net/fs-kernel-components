@@ -20,11 +20,11 @@ mod common;
 mod record_rig;
 
 use common::{Input, draw, layout, serial};
-use fs_components_core::form_read::{FormInput, FormRow};
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::keys::Key;
-use fs_components_core::page_scope::PageScope;
-use fs_components_core::states::Load;
+use fs_components_core::form_view::prelude::BlincFormView;
+use fs_components_form::form_read::{FormInput, FormRow};
+use fs_components_form::key::Key;
+use fs_components_form::load_state::Load;
+use fs_components_form::page_scope::PageScope;
 use fs_components_lists::{grid, table, tree_view};
 use fs_components_widgets::tile_grid;
 use record_rig::{Rig, rig_over};

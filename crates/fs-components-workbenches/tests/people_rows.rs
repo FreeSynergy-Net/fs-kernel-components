@@ -155,7 +155,7 @@ fn a_row_the_program_refuses_does_nothing_and_says_why() {
 
 // ---- the real owner (`FireRow`) against a host like the gate of `fs-forms-run` ----------------------------------------------------
 
-use fs_components_core::form_write::{
+use fs_components_form::form_write::{
     FormWrite, Gesture, WriteArg, WriteDone, WriteRefused, trigger,
 };
 use fs_components_widgets::row_commands::FireRow;

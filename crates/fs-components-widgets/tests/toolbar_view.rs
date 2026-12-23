@@ -12,15 +12,16 @@ mod common;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
 
-use fs_components_core::form_read::FormInput;
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::form_write::{
+use fs_components_core::form_view::prelude::BlincFormView;
+use fs_components_form::form_read::FormInput;
+use fs_components_form::form_view::DrawCtx;
+use fs_components_form::form_write::{
     FormWrite, Gesture, WriteArg, WriteDone, WriteRefused, trigger,
 };
-use fs_components_core::keys::Key;
-use fs_components_core::menu::{Asks, MenuLine};
-use fs_components_core::page_scope::{PageScope, ScopeListener, Subscription};
-use fs_components_core::states::Load;
+use fs_components_form::key::Key;
+use fs_components_form::load_state::Load;
+use fs_components_form::menu::{Asks, MenuLine};
+use fs_components_form::page_scope::{PageScope, ScopeListener, Subscription};
 use fs_components_styles::StyleId;
 use fs_components_widgets::disabled::Why;
 use fs_components_widgets::toolbar::form_view::{View, items};
@@ -115,7 +116,7 @@ fn a_press_fires_the_line_about_no_record() {
     let host = Arc::new(Host::default());
     *host.lines.lock().unwrap_or_else(PoisonError::into_inner) = vec![line("person.create", "Add")];
     let ctx = DrawCtx::new(
-        fs_components_core::form_view::PlaceInfo::default(),
+        fs_components_form::form_view::PlaceInfo::default(),
         (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(|k: &str| k.to_owned()),
         Locale::english(),
@@ -157,7 +158,7 @@ fn the_bar_listens_to_the_page_while_it_is_there() {
     common::init_runtime();
     let listening = Arc::new(AtomicUsize::new(0));
     let ctx = DrawCtx::new(
-        fs_components_core::form_view::PlaceInfo::default(),
+        fs_components_form::form_view::PlaceInfo::default(),
         (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(|k: &str| k.to_owned()),
         Locale::english(),

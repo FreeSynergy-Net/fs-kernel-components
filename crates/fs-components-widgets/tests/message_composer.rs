@@ -9,9 +9,9 @@ use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 
 use common::{Input, draw, layout, serial};
+use fs_components_form::key::{Key, KeyEvent};
 use fs_components_primitives::FieldData;
 use fs_components_widgets::drafts::{Draft, DraftStore};
-use fs_components_widgets::keys::{Key, KeyEvent};
 use fs_components_widgets::message_composer::{
     Attachment, Composing, MessageComposer, Outcome, Refusal,
 };

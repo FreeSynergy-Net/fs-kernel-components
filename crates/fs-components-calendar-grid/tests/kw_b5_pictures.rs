@@ -13,8 +13,8 @@ mod ui;
 use dates::{host_ctx, input};
 use fs_components_calendar_grid::Day;
 use fs_components_calendar_grid::form_view::View;
-use fs_components_core::form_read::FormRow;
-use fs_components_core::form_view::PlaceInfo;
+use fs_components_form::form_read::FormRow;
+use fs_components_form::form_view::PlaceInfo;
 use ui::{draw_tree, layout, serial};
 
 const W: f32 = 900.0;

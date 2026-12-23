@@ -20,12 +20,13 @@ use ask_common::{say, sheet};
 use fs_components_app::{AppWidget, AskEnv, AskWords, BlincOverlays, Element, Screen, Surface};
 use fs_components_calendar_grid::Day;
 use fs_components_calendar_grid::form_view::View;
-use fs_components_core::form_read::{FormInput, FormRow};
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::states::Load;
+use fs_components_core::form_view::prelude::BlincMounted;
 use fs_components_fields::Look;
 use fs_components_form::ask::{AskField, AskItem, AskKind, CommandAsk};
+use fs_components_form::form_read::{FormInput, FormRow};
+use fs_components_form::form_view::DrawCtx;
 use fs_components_form::form_write::{FormWrite, Gesture, WriteArg, WriteDone, WriteRefused};
+use fs_components_form::load_state::Load;
 use fs_components_form::menu::{Asks, MenuLine};
 use fs_components_render::{Canvas, RenderError, draw_to_png};
 use fs_components_styles::StyleId;
@@ -141,7 +142,7 @@ fn rig_with(style: StyleId, dark: bool, title_only: bool) -> Rig {
             .words(AskWords::default()),
     );
     let ctx = DrawCtx::new(
-        fs_components_core::form_view::PlaceInfo::default(),
+        fs_components_form::form_view::PlaceInfo::default(),
         (fs_components_themes::style(style), dark),
         Arc::new(|k: &str| k.to_owned()),
         Locale::english(),

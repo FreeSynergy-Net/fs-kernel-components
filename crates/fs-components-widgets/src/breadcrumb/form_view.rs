@@ -11,13 +11,15 @@ use crate::refusal::sentence;
 use std::sync::{Arc, Mutex, PoisonError};
 
 use blinc_layout::div::{Div, div};
-use fs_components_core::form_read::FormInput;
-use fs_components_core::form_view::prelude::*;
+use fs_components_core::form_view::prelude::{BlincFormView, BlincMounted};
 use fs_components_core::row_commands::{FireRow, RowEvents};
+use fs_components_form::form_read::FormInput;
+use fs_components_form::form_view::{DrawCtx, Mounted};
+use fs_components_form::unit_view;
 use fs_kernel_words::Localized;
 
 use super::{Breadcrumb, Crumb, Labels};
-use fs_components_core::form_write::trigger::ACTIVATE;
+use fs_components_form::form_write::trigger::ACTIVATE;
 
 /// The widget this view is (`widget` of the block `breadcrumb`).
 pub const WIDGET: &str = "Breadcrumb";

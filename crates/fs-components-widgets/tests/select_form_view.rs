@@ -12,9 +12,9 @@ mod select_form_rig;
 use std::sync::Arc;
 
 use common::{Input, attr, layout_with, serial};
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::form_write::{WriteArg, WriteValue};
-use fs_components_core::page_scope::PageScope;
+use fs_components_form::form_view::FormView;
+use fs_components_form::form_write::{WriteArg, WriteValue};
+use fs_components_form::page_scope::PageScope;
 use fs_components_widgets::select::STYLES;
 use fs_components_widgets::select::form_view::{View, WIDGET};
 use select_form_rig::{input, places, rig};

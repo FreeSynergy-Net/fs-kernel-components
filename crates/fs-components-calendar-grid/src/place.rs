@@ -5,7 +5,7 @@
 //! unknown word is the contract default of `calendar-grid` (the month), a normal case with no special branch. `agenda` is
 //! a view of the grid like the others.
 
-use fs_components_core::form_view::PlaceInfo;
+use fs_components_form::form_view::PlaceInfo;
 
 use fs_kernel_words::DateNames;
 

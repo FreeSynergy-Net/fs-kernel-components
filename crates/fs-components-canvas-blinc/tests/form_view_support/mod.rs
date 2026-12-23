@@ -8,10 +8,10 @@ use std::sync::{Arc, Mutex};
 
 use fs_components_canvas::{Canvas, ToolName};
 use fs_components_canvas_blinc::form_view::{Assembled, View};
-use fs_components_core::form_read::{FormInput, FormRow};
-use fs_components_core::form_view::DrawCtx;
-use fs_components_core::form_view::PlaceInfo;
-use fs_components_core::form_write::{FormWrite, Gesture, WriteArg, WriteDone, WriteRefused};
+use fs_components_form::form_read::{FormInput, FormRow};
+use fs_components_form::form_view::DrawCtx;
+use fs_components_form::form_view::PlaceInfo;
+use fs_components_form::form_write::{FormWrite, Gesture, WriteArg, WriteDone, WriteRefused};
 use fs_components_form::load_state::Load;
 use fs_components_styles::StyleId;
 use fs_kernel_types::contract_name::CheckedName;
@@ -87,7 +87,7 @@ impl FormWrite for FakeHost {
         let named = args
             .iter()
             .map(|a| match &a.value {
-                fs_components_core::form_write::WriteValue::Text(t) => (a.name.clone(), t.clone()),
+                fs_components_form::form_write::WriteValue::Text(t) => (a.name.clone(), t.clone()),
                 other => (a.name.clone(), format!("{other:?}")),
             })
             .collect();

@@ -6,10 +6,12 @@
 use std::sync::{Mutex, PoisonError};
 
 use blinc_layout::div::{Div, div};
-use fs_components_core::form_read::FormInput;
-use fs_components_core::form_view::prelude::*;
+use fs_components_core::form_view::prelude::{BlincFormView, BlincMounted};
 use fs_components_core::icon::icon_names;
-use fs_components_core::referent::ShownText;
+use fs_components_form::form_read::FormInput;
+use fs_components_form::form_view::{DrawCtx, Mounted};
+use fs_components_form::referent::ShownText;
+use fs_components_form::unit_view;
 
 use super::FieldCard;
 

@@ -11,11 +11,11 @@ use std::sync::Arc;
 
 use blinc_layout::prelude::RenderTree;
 use fs_components_calendar_grid::calendar_core::{Day, partial_notice, read_bars};
-use fs_components_core::form_read::{FormInput, FormRow};
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::form_write::NoWrite;
-use fs_components_core::keys::Key;
-use fs_components_core::states::Load;
+use fs_components_form::form_read::{FormInput, FormRow};
+use fs_components_form::form_view::{DrawCtx, FormView};
+use fs_components_form::form_write::NoWrite;
+use fs_components_form::key::Key;
+use fs_components_form::load_state::Load;
 use fs_components_styles::StyleId;
 use fs_components_timeline::form_view::{View, WIDGET};
 use fs_kernel_words::Locale;
@@ -74,7 +74,7 @@ fn input(rows: Vec<FormRow>) -> FormInput {
 
 fn ctx(dark: bool) -> DrawCtx {
     DrawCtx::new(
-        fs_components_core::form_view::PlaceInfo::default(),
+        fs_components_form::form_view::PlaceInfo::default(),
         (fs_components_themes::style(StyleId::Admin), dark),
         Arc::new(|k| k.to_owned()),
         Locale::english(),

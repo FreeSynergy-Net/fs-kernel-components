@@ -3,8 +3,8 @@
 //!
 //! Pattern: Property test (proptest) over the Adapter.
 
-use fs_components_core::form_read::{ChannelInfo, FieldInfo, FormInput, FormRow};
-use fs_components_core::states::Load;
+use fs_components_form::form_read::{ChannelInfo, FieldInfo, FormInput, FormRow};
+use fs_components_form::load_state::Load;
 use proptest::prelude::*;
 
 use crate::rows_form::columns_and_cells;

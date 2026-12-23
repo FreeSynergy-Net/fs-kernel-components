@@ -3,8 +3,8 @@
 //! Pattern: Adapter (the context of the host in, the notice and the day out) – one place for `calendar-grid` and
 //! `timeline`, so none keeps a copy.
 
-use fs_components_core::form_view::DrawCtx;
 use fs_components_core::states::{Labels, PartialNotice};
+use fs_components_form::form_view::DrawCtx;
 
 use fs_kernel_words::Localized;
 

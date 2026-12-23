@@ -17,7 +17,7 @@ use fs_kernel_words::Readable;
 use super::{Item, Toolbar};
 use crate::Element;
 use crate::disabled::Why;
-use crate::keys::{Handled, Key};
+use fs_components_form::key::{Handled, Key};
 use fs_components_form::keymap::ObjectActions;
 
 /// The items of a bar: one button per drawn word, a locked one disabled with its reason as the tooltip; all pressable ones are disabled while a run is pending (draw again when it ends).

@@ -6,7 +6,7 @@
 use std::sync::Arc;
 
 use blinc_layout::div::{Div, div};
-use fs_components_core::keys::KeyEvent;
+use fs_components_form::key::KeyEvent;
 use fs_components_lists::grid::{CellAt, CellView, Column, Grid, Row};
 
 use super::{Tile, tile};

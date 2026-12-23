@@ -17,11 +17,12 @@ use std::path::PathBuf;
 use std::sync::Arc;
 
 use board_common::Rig;
-use fs_components_core::form_read::{ChannelInfo, FieldInfo, FormInput, FormRow};
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::form_write::{FormWrite, WriteArg, WriteDone, WriteRefused};
-use fs_components_core::states::Load;
+use fs_components_core::form_view::prelude::BlincFormView;
 use fs_components_fields::Say;
+use fs_components_form::form_read::{ChannelInfo, FieldInfo, FormInput, FormRow};
+use fs_components_form::form_view::DrawCtx;
+use fs_components_form::form_write::{FormWrite, WriteArg, WriteDone, WriteRefused};
+use fs_components_form::load_state::Load;
 use fs_components_kanban::{DetailContent, FormDetail, FormSource, View};
 use fs_components_render::{Canvas, RenderError, draw_to_png};
 use fs_components_styles::StyleId;
@@ -183,7 +184,7 @@ fn several_values_of_one_field_stand_under_its_own_name() {
 
 fn mounted() -> (Rig, Arc<dyn fs_components_core::form_view::BlincMounted>) {
     let ctx = DrawCtx::new(
-        fs_components_core::form_view::PlaceInfo::default(),
+        fs_components_form::form_view::PlaceInfo::default(),
         (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(str::to_owned),
         fs_kernel_words::Locale::english(),

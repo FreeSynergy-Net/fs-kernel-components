@@ -3,7 +3,7 @@
 //!
 //! Pattern: Value Object ([`Step`]: which way, and what it makes of a position) + Specification (the key that is a step).
 
-use fs_components_core::keys::{Key, KeyEvent};
+use fs_components_form::key::{Key, KeyEvent};
 
 use super::model::State;
 
@@ -48,7 +48,7 @@ impl Step {
 
 #[cfg(test)]
 mod tests {
-    use fs_components_core::keys::{Key, KeyEvent};
+    use fs_components_form::key::{Key, KeyEvent};
 
     use super::Step;
     use crate::select::{Entry, Props, State};

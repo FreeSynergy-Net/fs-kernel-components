@@ -11,13 +11,15 @@
 
 use std::sync::Arc;
 
-use crate::ask::AskRefused;
-use crate::ask::{AskItem, AskKind};
-use crate::form_view::said_or;
-use crate::form_write::trigger::{ACTIVATE, QUICK_ADD};
-use crate::form_write::{FormWrite, GESTURE_UNBOUND, Gesture, WriteArg, WriteRefused, WriteValue};
-use crate::menu::{Asks, MenuLine};
-use crate::overlays::{AskRequest, MenuRequest, Overlays};
+use fs_components_form::ask::AskRefused;
+use fs_components_form::ask::{AskItem, AskKind};
+use fs_components_form::form_view::said_or;
+use fs_components_form::form_write::{
+    FormWrite, GESTURE_UNBOUND, Gesture, WriteArg, WriteRefused, WriteValue,
+};
+use fs_components_form::form_write::{trigger::ACTIVATE, trigger::QUICK_ADD};
+use fs_components_form::menu::{Asks, MenuLine};
+use fs_components_form::overlays::{AskRequest, MenuRequest, Overlays};
 
 use super::fire::SaidTo;
 use crate::refusal::refusal;

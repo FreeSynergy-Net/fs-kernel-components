@@ -15,10 +15,10 @@ mod common;
 use std::sync::Arc;
 
 use board_common::Rig;
-use fs_components_core::form_read::{ChannelInfo, FormInput, FormRow, HeadRow, Heads};
-use fs_components_core::form_write::{FormWrite, WriteArg, WriteDone, WriteRefused};
-use fs_components_core::states::Load;
 use fs_components_fields::KeysAsText;
+use fs_components_form::form_read::{ChannelInfo, FormInput, FormRow, HeadRow, Heads};
+use fs_components_form::form_write::{FormWrite, WriteArg, WriteDone, WriteRefused};
+use fs_components_form::load_state::Load;
 use fs_components_kanban::{BoardBench, BoardSource, FormSource, Labels, LanePlan};
 
 struct Host;

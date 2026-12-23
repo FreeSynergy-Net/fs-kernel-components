@@ -184,8 +184,8 @@ fn odd_content_and_sizes_do_not_crash() {
     let img = draw(empty.build(), 100, 50, "sortable-empty.png");
     assert_eq!(ink(&img, (0, 0, 100, 50), background(&img)), 0);
     assert_eq!(
-        empty.press(&fs_components_widgets::KeyEvent::new(
-            fs_components_widgets::Key::Down
+        empty.press(&fs_components_form::key::KeyEvent::new(
+            fs_components_form::key::Key::Down
         )),
         Outcome::Ignored
     );

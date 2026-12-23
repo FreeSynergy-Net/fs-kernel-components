@@ -5,8 +5,8 @@
 
 use std::sync::{Mutex, PoisonError};
 
-use fs_components_core::form_read::{FormInput, FormRow};
-use fs_components_core::form_write::{
+use fs_components_form::form_read::{FormInput, FormRow};
+use fs_components_form::form_write::{
     FormWrite, Gesture, WriteArg, WriteDone, WriteRefused, WriteValue,
 };
 use fs_components_form::load_state::Load;

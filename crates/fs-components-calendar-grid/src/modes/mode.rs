@@ -5,7 +5,7 @@
 use std::fmt;
 use std::sync::LazyLock;
 
-use fs_components_core::view_choice::ViewName;
+use fs_components_form::view_choice::ViewName;
 use fs_kernel_registry::Registry;
 use fs_kernel_types::CheckedName;
 

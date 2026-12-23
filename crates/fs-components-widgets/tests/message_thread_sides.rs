@@ -14,13 +14,13 @@ mod common;
 mod thread_support;
 
 use common::serial;
-use fs_components_core::form_view::{DrawCtx, PlaceInfo};
-use fs_components_core::form_write::NoWrite;
+use fs_components_form::form_view::{DrawCtx, PlaceInfo};
+use fs_components_form::form_write::NoWrite;
 use fs_components_widgets::message_thread::{Item, Reading, Side};
 use fs_kernel_words::{DateNames, Width};
 use thread_support::{ANNA, ME, count, ctx, drawn, host, input, msg};
 
-fn sides(data: &fs_components_core::form_read::FormInput, east: i16) -> Vec<(String, Side)> {
+fn sides(data: &fs_components_form::form_read::FormInput, east: i16) -> Vec<(String, Side)> {
     let h = host(&[]);
     Reading::of(data, &ctx(&h, fs_kernel_words::Locale::english(), east))
         .items

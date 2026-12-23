@@ -3,8 +3,8 @@
 //!
 //! Tests: model tests over `State`; no element, no window.
 
+use fs_components_form::key::{Key, KeyEvent};
 use fs_components_widgets::checklist::{Item, Outcome, State};
-use fs_components_widgets::keys::{Key, KeyEvent};
 
 #[test]
 fn the_model_refuses_blanks_and_never_reuses_a_key() {

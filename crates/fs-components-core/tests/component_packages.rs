@@ -8,8 +8,9 @@ use fs_components_core::components::{
     Component, ComponentPackage, ComponentRegistry, LinkedComponents, PackageAssets, PackageSource,
     StyleSheet, WidgetName, WordKey, check_component_registry,
 };
-use fs_components_core::form_read::FormInput;
-use fs_components_core::form_view::{BlincFormView, BlincMounted, DrawCtx, FormView, Mounted};
+use fs_components_core::{form_view::BlincFormView, form_view::BlincMounted};
+use fs_components_form::form_read::FormInput;
+use fs_components_form::form_view::{DrawCtx, FormView, Mounted};
 use fs_kernel_types::CheckedName;
 
 struct Nothing;

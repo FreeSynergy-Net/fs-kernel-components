@@ -17,7 +17,7 @@
 use std::collections::HashSet;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
-use fs_components_core::drive::Drive;
+use fs_components_form::drive::Drive;
 use fs_components_widgets::live::Live;
 use fs_tiles::TileSource;
 

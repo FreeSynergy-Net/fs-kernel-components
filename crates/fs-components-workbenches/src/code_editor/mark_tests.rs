@@ -11,7 +11,7 @@ use std::sync::{Arc, Mutex, Once};
 
 use blinc_layout::div::div;
 use blinc_layout::prelude::RenderTree;
-use fs_components_core::form_read::{FormInput, FormRow};
+use fs_components_form::form_read::{FormInput, FormRow};
 
 use super::draw;
 use super::tests::{ctx, host, input};

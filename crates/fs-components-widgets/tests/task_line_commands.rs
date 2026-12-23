@@ -126,7 +126,7 @@ fn a_locked_line_does_nothing_and_says_why() {
 
 #[test]
 fn space_does_not_tick_a_locked_line() {
-    use fs_components_widgets::{Key, KeyEvent};
+    use fs_components_form::key::{Key, KeyEvent};
     let log = Log::default();
     let ticked = Arc::clone(&log);
     let ev = Events {

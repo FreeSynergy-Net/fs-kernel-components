@@ -1,10 +1,10 @@
 //! `map-view`: the arithmetic, with no graphics. Extreme values must give numbers on the map.
 
+use fs_components_form::key::{Key, KeyEvent};
 use fs_components_map::{
     MAX_LAT, MAX_ZOOM, MOST_TILES, MapCommand, MapPosition, TILE_SIZE, command_for_key,
     needed_tiles, project, tile_zoom, unproject, world_size, wrap_lon,
 };
-use fs_components_widgets::{Key, KeyEvent};
 
 fn near(a: f64, b: f64) -> bool {
     (a - b).abs() < 1e-6

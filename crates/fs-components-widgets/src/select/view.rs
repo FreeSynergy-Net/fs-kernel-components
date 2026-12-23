@@ -5,7 +5,7 @@
 use std::sync::{Arc, MutexGuard};
 
 use blinc_layout::div::div;
-use fs_components_core::page_scope::PageScope;
+use fs_components_form::page_scope::PageScope;
 
 use super::after_removal::AfterRemoval;
 use super::choice::Choice;

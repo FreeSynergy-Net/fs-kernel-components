@@ -207,8 +207,8 @@ fn leap_day_is_a_date_only_in_a_leap_year() {
 fn page_down_in_december_goes_to_january_of_the_next_year() {
     let _g = serial();
     let p = picker(Some(d(2026, 12, 15)), &Log::default());
-    p.month().key(fs_components_widgets::Key::PageDown);
+    p.month().key(fs_components_form::key::Key::PageDown);
     assert_eq!(p.month().snapshot().anchor, d(2027, 1, 15));
-    p.month().key(fs_components_widgets::Key::PageUp);
+    p.month().key(fs_components_form::key::Key::PageUp);
     assert_eq!(p.month().snapshot().anchor, d(2026, 12, 15));
 }

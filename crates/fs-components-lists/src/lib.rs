@@ -10,7 +10,8 @@
 #![allow(clippy::must_use_candidate, clippy::module_name_repetitions)]
 
 // The modules reach the core by `crate::<name>` as they did inside the widgets.
-use fs_components_core::{Element, icon, keys, live, roving};
+use fs_components_core::{Element, icon, keys, live};
+use fs_components_form::roving;
 
 pub mod chip;
 pub mod feed;

@@ -11,11 +11,12 @@ use std::sync::{Arc, Mutex, PoisonError};
 use blinc_layout::div::{Div, div};
 use fs_components_catalog::{BLOCK_FILES, BlockCatalog, CONTRACT};
 use fs_components_core::flat::{FlatCtx, FormBinding, MountedForm, ValueOnFlat};
-use fs_components_core::form_read::{FormInput, FormRow};
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::keys::{Key, KeyEvent};
+use fs_components_core::form_view::prelude::{BlincFormView, BlincMounted};
 use fs_components_core::row_commands::ChoosingRows;
 use fs_components_form::component::{ChooseComponent, ComponentChoice, ComponentRole, Room};
+use fs_components_form::form_read::{FormInput, FormRow};
+use fs_components_form::form_view::{DrawCtx, FormView, Mounted};
+use fs_components_form::key::{Key, KeyEvent};
 use fs_components_form::state::Reason;
 use fs_kernel_types::value_kind::ValueKindName;
 

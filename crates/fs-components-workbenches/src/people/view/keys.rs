@@ -10,7 +10,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use blinc_layout::div::Div;
 use blinc_layout::event_router::keyboard_focused_node;
 use fs_components_commands::{Area, Trigger};
-use fs_components_widgets::keys::{Key, KeyEvent};
+use fs_components_form::key::{Key, KeyEvent};
 
 use crate::people::keypress::asks_for_menu;
 

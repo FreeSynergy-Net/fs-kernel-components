@@ -10,11 +10,12 @@ mod select_removal_rig;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
-use fs_components_core::form_read::FormInput;
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::form_write::{FormWrite, Gesture, WriteArg, WriteDone, WriteRefused};
-use fs_components_core::page_scope::{MemoryScope, PageScope, Subscription};
-use fs_components_core::states::Load;
+use fs_components_core::form_view::prelude::{BlincFormView, BlincMounted};
+use fs_components_form::form_read::FormInput;
+use fs_components_form::form_view::DrawCtx;
+use fs_components_form::form_write::{FormWrite, Gesture, WriteArg, WriteDone, WriteRefused};
+use fs_components_form::load_state::Load;
+use fs_components_form::page_scope::{MemoryScope, PageScope, Subscription};
 use fs_components_styles::StyleId;
 use fs_components_widgets::select::at_start_named;
 use fs_components_widgets::select::form_view::View;
@@ -61,7 +62,7 @@ fn mount_as(
     scope: &MemoryScope,
     may: &Arc<AtomicBool>,
 ) -> Box<dyn BlincMounted> {
-    let mut place = fs_components_core::form_view::PlaceInfo::default().with_option("scope", SCOPE);
+    let mut place = fs_components_form::form_view::PlaceInfo::default().with_option("scope", SCOPE);
     for (name, value) in set {
         place = place.with_option(*name, *value);
     }

@@ -15,8 +15,8 @@ use super::labels::Labels;
 use super::model::{Attachment, Outcome};
 use super::state::Composing;
 use crate::drafts::DraftStore;
-use crate::keys::{Key, KeyEvent};
 use crate::live::Live;
+use fs_components_form::key::{Key, KeyEvent};
 
 /// Called with every outcome.
 pub type OnOutcome = Arc<dyn Fn(&Outcome) + Send + Sync>;

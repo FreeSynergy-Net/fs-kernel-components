@@ -9,10 +9,12 @@
 use std::sync::{Arc, Mutex, PoisonError};
 
 use blinc_layout::div::{Div, div};
-use fs_components_core::form_read::FormInput;
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::form_write::FormWrite;
-use fs_components_core::keys::Key;
+use fs_components_core::form_view::prelude::{BlincFormView, BlincMounted};
+use fs_components_form::form_read::FormInput;
+use fs_components_form::form_view::{DrawCtx, Mounted};
+use fs_components_form::form_write::FormWrite;
+use fs_components_form::key::Key;
+use fs_components_form::unit_view;
 
 use super::{Tab, Tabs};
 

@@ -6,11 +6,11 @@ use std::fmt::Debug;
 use std::sync::Arc;
 
 use blinc_layout::div::Div;
-use fs_components_core::named_children::NamedChildren;
+use fs_components_form::named_children::NamedChildren;
 use fs_kernel_registry::{Keyed, Registry};
 
 use super::{Edge, TabsLook};
-use crate::keys::Key;
+use fs_components_form::key::Key;
 
 /// The word of the look that is used when the setting is not set (or not known).
 pub const DEFAULT: &str = "tabs";

@@ -10,10 +10,10 @@ use board_common::{Spot, carry};
 use fs_components_kanban::{question_of, refusal};
 use std::sync::Arc;
 
+use fs_components_form::key::{Key, KeyEvent};
 use fs_components_kanban::{
     Action, BoardBench, BoardState, Card, Column, Labels, MemoryBoard, wip_mark,
 };
-use fs_components_widgets::keys::{Key, KeyEvent};
 
 fn column(key: &str, cards: &[&str]) -> Column {
     let mut c = Column::new(key, key);

@@ -4,11 +4,12 @@
 
 use std::sync::{Arc, Mutex};
 
-use fs_components_core::form_read::FormInput;
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::form_write::{FormWrite, Gesture, WriteArg, WriteDone, WriteRefused};
-use fs_components_core::menu::MenuLine;
-use fs_components_core::page_scope::{MemoryScope, PageScope};
+use fs_components_core::form_view::prelude::{BlincFormView, BlincMounted};
+use fs_components_form::form_read::FormInput;
+use fs_components_form::form_view::DrawCtx;
+use fs_components_form::form_write::{FormWrite, Gesture, WriteArg, WriteDone, WriteRefused};
+use fs_components_form::menu::MenuLine;
+use fs_components_form::page_scope::{MemoryScope, PageScope};
 use fs_components_styles::StyleId;
 use fs_kernel_words::Locale;
 
@@ -57,9 +58,9 @@ impl FormWrite for Host {
 /// The overlays of a window that only note nothing: the menu opens elsewhere (`row_menu_flow` of the app).
 struct Silent;
 
-impl fs_components_core::overlays::Overlays for Silent {
-    fn open_menu(&self, _r: fs_components_core::overlays::MenuRequest) {}
-    fn ask(&self, _r: fs_components_core::overlays::AskRequest) {}
+impl fs_components_form::overlays::Overlays for Silent {
+    fn open_menu(&self, _r: fs_components_form::overlays::MenuRequest) {}
+    fn ask(&self, _r: fs_components_form::overlays::AskRequest) {}
     fn toast(&self, _text: &str, _undo: bool) {}
 }
 
@@ -74,7 +75,7 @@ pub fn rig_over(view: &dyn BlincFormView, refuse: bool, input: FormInput) -> Rig
     let (log, scope) = (Log::default(), MemoryScope::default());
     let again = input.clone();
     let ctx = DrawCtx::new(
-        fs_components_core::form_view::PlaceInfo::default().with_option("scope", "people"),
+        fs_components_form::form_view::PlaceInfo::default().with_option("scope", "people"),
         (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(str::to_owned),
         Locale::english(),

@@ -3,7 +3,7 @@
 //! Pattern: none; tests (fixed cases of the Adapter `FormRow::from_values` and a property over it).
 #![allow(clippy::pedantic)]
 
-use fs_components_core::form_read::{FieldInfo, FormRow};
+use fs_components_form::form_read::{FieldInfo, FormRow};
 use proptest::prelude::*;
 
 fn map() -> Vec<(String, Vec<String>)> {

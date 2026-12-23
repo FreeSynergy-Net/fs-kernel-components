@@ -74,7 +74,7 @@ pub(super) fn panel(core: &Arc<Core>, name: &str) -> Div {
             .attr("aria-label", name)
             .child(core.list.region("times", move || rows_of(&rows))),
         Arc::new(move |key| {
-            use fs_components_widgets::Key;
+            use fs_components_form::key::Key;
             match key {
                 Key::Up => keys.step(-1),
                 Key::Down => keys.step(1),

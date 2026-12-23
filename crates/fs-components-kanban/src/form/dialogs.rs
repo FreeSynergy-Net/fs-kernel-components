@@ -6,7 +6,7 @@
 use crate::requests::RequestAnswer;
 use std::sync::Arc;
 
-use fs_components_core::form_write::WriteArg;
+use fs_components_form::form_write::WriteArg;
 use fs_components_widgets::dialogs::{ChoiceDialog, ChoiceOption};
 
 use super::ask::{Text, Words};

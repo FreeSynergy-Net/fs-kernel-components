@@ -14,7 +14,7 @@ mod support;
 use fs_components_calendar_grid::Variant;
 use fs_components_calendar_grid::form_view::View;
 use fs_components_calendar_grid::place::variant_of;
-use fs_components_core::form_view::PlaceInfo;
+use fs_components_form::form_view::PlaceInfo;
 use mini::{ctx, day, indexes, input, mini, tree_of};
 use support::texts_under;
 use ui::{draw_tree, layout, serial};

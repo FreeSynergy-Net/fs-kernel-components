@@ -10,10 +10,11 @@ mod common;
 use std::sync::Arc;
 
 use common::{background, draw, ink, serial, set_dark};
-use fs_components_core::form_read::{FormInput, FormRow};
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::form_write::NoWrite;
-use fs_components_core::states::Load;
+use fs_components_core::form_view::prelude::BlincFormView;
+use fs_components_form::form_read::{FormInput, FormRow};
+use fs_components_form::form_view::DrawCtx;
+use fs_components_form::form_write::NoWrite;
+use fs_components_form::load_state::Load;
 use fs_components_styles::StyleId;
 use fs_components_widgets::plan::form_view::View;
 use fs_kernel_words::Locale;
@@ -58,7 +59,7 @@ fn the_list_draws_in_both_schemes_and_the_chips_stand_at_the_right() {
     for dark in [false, true] {
         set_dark(dark);
         let ctx = DrawCtx::new(
-            fs_components_core::form_view::PlaceInfo::default(),
+            fs_components_form::form_view::PlaceInfo::default(),
             (fs_components_themes::style(StyleId::Admin), dark),
             Arc::new(|k| k.to_owned()),
             Locale::english(),

@@ -6,11 +6,11 @@
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use fs_components_core::actor_mark::Mark;
-use fs_components_core::form_read::{FormInput, FormRow};
-use fs_components_core::form_view::DrawCtx;
-use fs_components_core::form_write::{FormWrite, WriteArg};
 use fs_components_core::live::Live;
-use fs_components_core::referent::ShownText;
+use fs_components_form::form_read::{FormInput, FormRow};
+use fs_components_form::form_view::DrawCtx;
+use fs_components_form::form_write::{FormWrite, WriteArg};
+use fs_components_form::referent::ShownText;
 
 use super::draft::Draft;
 

@@ -10,9 +10,9 @@ use form_view_support::{FakeHost, Host, ctx, form, mounted, use_tool};
 use fs_components_canvas::tool::{Button, Phase};
 use fs_components_canvas::{CanvasCommand, Payload, Slots, ToolName, frame_arg, slot};
 use fs_components_canvas_blinc::form_view::{View, WIDGET};
-use fs_components_core::form_view::FormView;
 use fs_components_form::form_read::FormRow;
 use fs_components_form::form_view::DrawCtx;
+use fs_components_form::form_view::FormView;
 use fs_components_form::state::HasState;
 use fs_components_form::view2d::Offset;
 use fs_kernel_decision::{Ruling, Why};
@@ -119,7 +119,7 @@ fn a_gesture_the_host_locks_is_no_and_nothing_is_fired() {
     let Ruling::No(reason) = canvas.order(&command) else {
         panic!("the host locked it");
     };
-    let unbound = fs_components_core::form_write::WriteRefused::unbound("create").code;
+    let unbound = fs_components_form::form_write::WriteRefused::unbound("create").code;
     assert_eq!(reason.code().to_string(), unbound);
     assert!(host.calls().is_empty(), "a locked control sends nothing");
 }

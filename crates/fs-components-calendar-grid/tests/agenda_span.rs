@@ -7,7 +7,7 @@ use fs_components_calendar_grid::layout::{AGENDA_DAYS, shown_days_in, step_in};
 use fs_components_calendar_grid::place::{agenda_days_of, agenda_empty_days_of};
 use fs_components_calendar_grid::state::GridState;
 use fs_components_calendar_grid::{Day, Mode, Nav};
-use fs_components_core::form_view::PlaceInfo;
+use fs_components_form::form_view::PlaceInfo;
 
 fn d(y: i32, m: u8, dd: u8) -> Day {
     Day::new(y, m, dd).unwrap()

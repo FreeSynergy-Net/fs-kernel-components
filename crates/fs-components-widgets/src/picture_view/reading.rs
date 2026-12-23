@@ -5,10 +5,10 @@
 //! block reads no module field and never fetches an address itself.
 
 use fs_components_core::actor_mark::Mark;
-use fs_components_core::contents::ContentOutcome;
-use fs_components_core::form_read::{FormInput, FormRow};
-use fs_components_core::form_view::DrawCtx;
-use fs_components_core::states::Load;
+use fs_components_form::contents::ContentOutcome;
+use fs_components_form::form_read::{FormInput, FormRow};
+use fs_components_form::form_view::DrawCtx;
+use fs_components_form::load_state::Load;
 use fs_kernel_types::{BasicValue, Reference};
 
 use super::limits::PictureLimits;
@@ -86,7 +86,7 @@ impl Reading {
         let say = &*ctx.say;
         let text = |channel: &str| {
             row.first_shown(channel, say)
-                .map(fs_components_core::referent::ShownText::into_string)
+                .map(fs_components_form::referent::ShownText::into_string)
         };
         Self {
             title: row.label_in("label", say),

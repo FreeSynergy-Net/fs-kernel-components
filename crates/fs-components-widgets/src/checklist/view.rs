@@ -14,8 +14,9 @@ use fs_components_primitives::FieldData;
 use super::labels::Labels;
 use super::model::{Item, Outcome, State};
 use crate::Element;
-use crate::keys::{KeyEvent, bind_keys};
+use crate::keys::bind_keys;
 use crate::live::Live;
+use fs_components_form::key::KeyEvent;
 
 type OnChange = Arc<dyn Fn(&[Item]) + Send + Sync>;
 

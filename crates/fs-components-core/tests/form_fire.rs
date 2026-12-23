@@ -3,7 +3,7 @@
 //! Pattern: none (tests).
 use std::sync::Mutex;
 
-use fs_components_core::form_write::{
+use fs_components_form::form_write::{
     FormWrite, GESTURE_UNBOUND, Gesture, NoWrite, WriteArg, WriteDone, WriteRefused, trigger,
 };
 

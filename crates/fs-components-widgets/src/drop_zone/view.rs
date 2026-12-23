@@ -11,8 +11,9 @@ use blinc_layout::prelude::text;
 
 use super::labels::Labels;
 use crate::Element;
-use crate::keys::{Key, bind_keys};
+use crate::keys::bind_keys;
 use crate::live::Live;
+use fs_components_form::key::Key;
 
 /// What the zone calls.
 type Act = Arc<dyn Fn() + Send + Sync>;

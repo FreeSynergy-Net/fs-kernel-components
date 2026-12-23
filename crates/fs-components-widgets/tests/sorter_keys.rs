@@ -2,9 +2,9 @@
 //!
 //! Pattern: none (tests).
 
+use fs_components_form::key::{Key, KeyEvent};
 use fs_components_form::keymap::{Chord, KeyMap, Layer};
 use fs_components_widgets::SortableList;
-use fs_components_widgets::keys::{Key, KeyEvent};
 
 #[test]
 fn the_key_map_is_optional_replaceable_and_leaves_ctrl_alone() {

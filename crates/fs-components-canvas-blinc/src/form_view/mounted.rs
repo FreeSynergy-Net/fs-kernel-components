@@ -5,9 +5,10 @@
 
 use blinc_layout::div::{Div, div};
 use fs_components_core::flat::MountedForm;
-use fs_components_core::form_read::FormInput;
-use fs_components_core::form_view::prelude::*;
+use fs_components_core::form_view::prelude::BlincMounted;
 use fs_components_form::component::Room;
+use fs_components_form::form_read::FormInput;
+use fs_components_form::form_view::Mounted;
 use std::sync::Arc;
 
 use super::permits::Permits;

@@ -1,7 +1,7 @@
 //! SW-2: the write port. `NoWrite` allows nothing and refuses every call; `WriteDone` carries the `result` of an invoke.
 //!
 //! Pattern: none (tests).
-use fs_components_core::form_write::{
+use fs_components_form::form_write::{
     FormWrite, NoWrite, WriteArg, WriteDone, WriteRefused, WriteValue,
 };
 

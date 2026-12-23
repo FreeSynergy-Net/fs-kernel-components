@@ -10,11 +10,11 @@ use std::sync::Arc;
 
 use fs_components_calendar_grid::Day;
 use fs_components_calendar_grid::form_view::View;
-use fs_components_core::form_read::{FormInput, FormRow};
-use fs_components_core::form_view::{DrawCtx, PlaceInfo};
-use fs_components_core::form_write::NoWrite;
-use fs_components_core::states::Load;
-use fs_components_core::today::noon_of;
+use fs_components_form::form_read::{FormInput, FormRow};
+use fs_components_form::form_view::{DrawCtx, PlaceInfo};
+use fs_components_form::form_write::NoWrite;
+use fs_components_form::load_state::Load;
+use fs_components_form::today::noon_of;
 use fs_components_styles::StyleId;
 use fs_kernel_types::FixedClock;
 use fs_kernel_words::Locale;

@@ -10,12 +10,13 @@ mod common;
 use std::sync::{Arc, Mutex};
 
 use common::{Input, attr, background, draw, ink, layout_with, serial, set_dark};
-use fs_components_core::form_read::FormInput;
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::form_write::{
+use fs_components_core::form_view::prelude::{BlincFormView, BlincMounted};
+use fs_components_form::form_read::FormInput;
+use fs_components_form::form_view::{DrawCtx, FormView, Mounted};
+use fs_components_form::form_write::{
     FormWrite, NoWrite, WriteArg, WriteDone, WriteRefused, WriteValue,
 };
-use fs_components_core::states::Load;
+use fs_components_form::load_state::Load;
 use fs_components_styles::StyleId;
 use fs_components_widgets::plan::STYLES;
 use fs_components_widgets::quick_add::form_view::{QuickForm, View, WIDGET};
@@ -63,7 +64,7 @@ fn input(may: &[&str]) -> FormInput {
 fn ctx(log: &Log, write: Arc<dyn FormWrite>) -> DrawCtx {
     let _ = log;
     DrawCtx::new(
-        fs_components_core::form_view::PlaceInfo::default(),
+        fs_components_form::form_view::PlaceInfo::default(),
         (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(|k| k.to_owned()),
         Locale::english(),

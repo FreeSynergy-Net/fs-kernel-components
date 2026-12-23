@@ -17,11 +17,11 @@ mod board_common;
 use std::sync::{Arc, OnceLock};
 
 use board_common::{Rig, sample};
+use fs_components_form::key::{Key, KeyEvent};
 use fs_components_kanban::{
     BoardBench, BoardSource, Card, Column, DetailContent, DetailFrame, Labels, MemoryBoard,
     Operation,
 };
-use fs_components_widgets::keys::{Key, KeyEvent};
 
 const SIZE: (f32, f32) = (1100.0, 640.0);
 

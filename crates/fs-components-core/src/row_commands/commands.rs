@@ -4,11 +4,11 @@
 
 use std::sync::Arc;
 
-use super::{ACTIVATE, MENU, OPEN};
 use super::{ClickInterval, Outcome, RowEvents};
 use super::{DoubleClick, is_open};
 use crate::keys::is_menu;
-use crate::keys::{Key, KeyEvent};
+use fs_components_form::form_write::trigger::{ACTIVATE, MENU, OPEN};
+use fs_components_form::key::{Key, KeyEvent};
 use fs_kernel_decision::Refusal;
 
 /// The two words of one row. Cheap to clone.

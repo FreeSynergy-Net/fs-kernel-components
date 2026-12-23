@@ -17,7 +17,8 @@ use blinc_layout::widgets::scroll::Scroll;
 use super::frame::{Act, Parts, button, frame};
 use super::labels::Labels;
 use crate::Element;
-use crate::keys::{Key, bind_keys};
+use crate::keys::bind_keys;
+use fs_components_form::key::Key;
 
 /// The height of the text area in pixels (the dialog grows no further, the text scrolls).
 pub const TEXT_HEIGHT: f32 = 260.0;

@@ -14,7 +14,7 @@ mod picture_support;
 
 use std::sync::Arc;
 
-use fs_components_core::contents::ContentOutcome;
+use fs_components_form::contents::ContentOutcome;
 use fs_components_widgets::picture_view::{
     CEILING_BYTES, CEILING_PIXELS, PictureLimits, Reading, Shown,
 };

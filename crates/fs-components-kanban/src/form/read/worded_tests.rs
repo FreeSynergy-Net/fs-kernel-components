@@ -2,9 +2,9 @@
 //!
 //! Pattern: none (tests).
 
-use fs_components_core::form_read::FormInput;
-use fs_components_core::form_read::{ChannelInfo, FormRow};
-use fs_components_core::states::Load;
+use fs_components_form::form_read::FormInput;
+use fs_components_form::form_read::{ChannelInfo, FormRow};
+use fs_components_form::load_state::Load;
 
 use super::columns_said;
 

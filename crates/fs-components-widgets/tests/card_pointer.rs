@@ -146,8 +146,8 @@ fn over_no_place_the_card_goes_back_and_escape_gives_up() {
     c.press((10.0, 10.0));
     c.pointer((250.0, 30.0));
     assert_eq!(
-        c.key_press(&fs_components_widgets::KeyEvent::new(
-            fs_components_widgets::Key::Escape
+        c.key_press(&fs_components_form::key::KeyEvent::new(
+            fs_components_form::key::Key::Escape
         )),
         Outcome::Back
     );

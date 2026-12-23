@@ -13,9 +13,9 @@ use blinc_core::{BlincContextState, HookState};
 use blinc_layout::div::{ElementBuilder, div};
 use blinc_layout::widgets::overlay_stack::OverlayHandle;
 use fs_components_core::actor_mark::Mark;
-use fs_components_core::form_read::FormRow;
-use fs_components_core::form_view::{DrawCtx, PlaceInfo};
-use fs_components_core::form_write::NoWrite;
+use fs_components_form::form_read::FormRow;
+use fs_components_form::form_view::{DrawCtx, PlaceInfo};
+use fs_components_form::form_write::NoWrite;
 use fs_components_styles::StyleId;
 use fs_kernel_words::Locale;
 
@@ -183,7 +183,7 @@ fn a_closed_select_has_one_tab_stop_and_it_takes_the_arrow_keys() {
 
 #[test]
 fn down_and_up_on_the_trigger_pick_the_next_and_the_previous_option() {
-    use fs_components_core::keys::{Key, KeyEvent};
+    use fs_components_form::key::{Key, KeyEvent};
     let picked = Arc::new(Mutex::new(Vec::new()));
     let log = Arc::clone(&picked);
     let pick: Arc<dyn Fn(&str) + Send + Sync> =

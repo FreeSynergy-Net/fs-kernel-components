@@ -239,7 +239,7 @@ impl BoardBench {
     }
 
     /// Escape while a card is carried by the pointer gives the carry up (the cards are no tab stops, so the grid hands the key on).
-    pub(crate) fn cancel_carry(&self, event: &fs_components_widgets::keys::KeyEvent) -> bool {
+    pub(crate) fn cancel_carry(&self, event: &fs_components_form::key::KeyEvent) -> bool {
         let active = self
             .active
             .lock()

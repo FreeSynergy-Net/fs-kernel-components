@@ -10,7 +10,7 @@ use std::sync::{Arc, Mutex};
 use blinc_core::events::event_types::KEY_DOWN;
 use blinc_layout::prelude::RenderTree;
 use common::{Input, attr, frame, layout_with, serial};
-use fs_components_widgets::keys::{Key, KeyEvent};
+use fs_components_form::key::{Key, KeyEvent};
 use fs_components_widgets::range::{Range, Which};
 use fs_components_widgets::slider::{STYLES, Scale, THUMB};
 

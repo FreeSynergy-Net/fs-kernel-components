@@ -10,8 +10,8 @@ use std::sync::{Arc, Mutex};
 use blinc_layout::div::div;
 use blinc_layout::prelude::{RenderTree, text};
 use common::{Input, attr, frame, layout_with, serial};
+use fs_components_form::key::{Key, KeyEvent};
 use fs_components_widgets::feed::{Article, Feed, STYLES, State};
-use fs_components_widgets::keys::{Key, KeyEvent};
 
 type Log = Arc<Mutex<Vec<String>>>;
 

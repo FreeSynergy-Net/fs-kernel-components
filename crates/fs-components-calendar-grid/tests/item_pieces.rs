@@ -14,8 +14,8 @@ use std::sync::Arc;
 
 use fs_components_calendar_grid::{CalendarGrid, GridItem, GridState, Mode, VecSource};
 use fs_components_fields::{KeysAsText, Look};
+use fs_components_form::key::Key;
 use fs_components_styles::StyleId;
-use fs_components_widgets::Key;
 use host::{H, Log, W, at, d, last, texts_under};
 use ui::{Input, frame, layout, serial};
 

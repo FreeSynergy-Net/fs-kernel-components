@@ -6,10 +6,11 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use blinc_layout::div::{Div, div};
-use fs_components_core::form_read::FormInput;
-use fs_components_core::form_view::{BlincMounted, Mounted};
-use fs_components_core::keys::Key;
-use fs_components_core::states::Load;
+use fs_components_core::form_view::BlincMounted;
+use fs_components_form::form_read::FormInput;
+use fs_components_form::form_view::Mounted;
+use fs_components_form::key::Key;
+use fs_components_form::load_state::Load;
 
 struct Counting(Arc<AtomicUsize>);
 

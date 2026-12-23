@@ -6,10 +6,10 @@
 
 use std::sync::Arc;
 
-use fs_components_core::form_read::FormInput;
-use fs_components_core::form_view::DrawCtx;
-use fs_components_core::named_children::{Named, NamedChildren};
-use fs_components_core::page_scope::PageScope;
+use fs_components_form::form_read::FormInput;
+use fs_components_form::form_view::DrawCtx;
+use fs_components_form::named_children::{Named, NamedChildren};
+use fs_components_form::page_scope::PageScope;
 
 use super::choice::Choice;
 use super::form_create::entries_of;

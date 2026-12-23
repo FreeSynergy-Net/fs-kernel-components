@@ -5,7 +5,7 @@
 //! program runs, so a hook may call back into the widget.
 
 use fs_components_commands::{FocusContext, Outcome, Platform, Target, Trigger, target_for};
-use fs_components_widgets::keys::KeyEvent;
+use fs_components_form::key::KeyEvent;
 use fs_components_widgets::row_commands::{Outcome as RowOutcome, RowCommands};
 
 use super::commands::{KIND, Ran};

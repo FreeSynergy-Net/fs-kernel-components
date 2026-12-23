@@ -9,9 +9,9 @@ use std::sync::Arc;
 use blinc_layout::div::{Div, div};
 use blinc_layout::prelude::text;
 use fs_components_core::actor_mark::beside;
-use fs_components_core::form_view::DrawCtx;
-use fs_components_core::form_write::{Gesture, trigger};
 use fs_components_core::row_commands::RowEvents;
+use fs_components_form::form_view::DrawCtx;
+use fs_components_form::form_write::{Gesture, trigger};
 
 use super::delivery::Delivery;
 use super::draw_body;

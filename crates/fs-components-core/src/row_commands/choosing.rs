@@ -6,10 +6,10 @@
 use std::sync::Arc;
 
 use super::{FireRow, RowEvents};
-use crate::form_read::{FormInput, FormRow};
-use crate::form_view::DrawCtx;
-use crate::page_scope::PageScope;
-use crate::states::Load;
+use fs_components_form::form_read::{FormInput, FormRow};
+use fs_components_form::form_view::DrawCtx;
+use fs_components_form::load_state::Load;
+use fs_components_form::page_scope::PageScope;
 use fs_kernel_decision::Refusal;
 
 /// Row events that report the chosen record to the page. Cheap to clone.

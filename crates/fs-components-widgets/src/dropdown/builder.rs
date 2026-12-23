@@ -17,7 +17,7 @@ use blinc_layout::overlay_state::overlay_stack;
 use blinc_layout::widgets::overlay_stack::{OverlayBuilder, OverlayHandle};
 use fs_components_commands::{CommandId, Resolved, TextKey};
 use fs_components_core::actor_mark::Mark;
-use fs_components_core::keys::{Key, KeyEvent};
+use fs_components_form::key::{Key, KeyEvent};
 use fs_kernel_words::{Locale, Localized};
 
 type Trigger = Arc<dyn Fn(bool) -> Div + Send + Sync>;

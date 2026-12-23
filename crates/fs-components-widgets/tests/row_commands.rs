@@ -11,9 +11,9 @@
 
 use std::sync::{Arc, Mutex};
 
+use fs_components_form::key::{Key, KeyEvent};
 use fs_components_widgets::refusal::{Refusal, refusal};
 use fs_components_widgets::row_commands::{Outcome, RowCommands, RowEvents};
-use fs_components_widgets::{Key, KeyEvent};
 
 #[derive(Default)]
 struct Owner {
@@ -130,7 +130,7 @@ fn a_menu_by_key_hangs_under_the_left_edge_of_the_row() {
 
 // ---- the adapter on the write port --------------------------------------------------------------------------------------
 
-use fs_components_core::form_write::{FormWrite, Gesture, WriteArg, WriteDone, WriteRefused};
+use fs_components_form::form_write::{FormWrite, Gesture, WriteArg, WriteDone, WriteRefused};
 use fs_components_widgets::row_commands::FireRow;
 
 /// A host that records the gestures; the record `locked` may fire nothing.
@@ -194,7 +194,7 @@ fn the_rows_activate_becomes_the_gesture_of_the_record() {
 fn a_place_that_binds_no_action_is_no_refusal() {
     // `NoWrite` fires nothing and answers `gesture-unbound`: the row has nothing to do, it does not complain
     let events = Arc::new(FireRow::new(
-        Arc::new(fs_components_core::form_write::NoWrite),
+        Arc::new(fs_components_form::form_write::NoWrite),
         Arc::new(|c: &str| c.to_owned()),
     ));
     let r = RowCommands::new("r", "k", events);

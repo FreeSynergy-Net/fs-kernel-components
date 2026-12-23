@@ -14,9 +14,10 @@ use blinc_layout::prelude::text;
 use super::chip::{Chip, chip_element};
 use super::events::{Events, tell};
 use super::model::Detail;
-use crate::keys::{Handled, Key, KeyEvent, bind_keys};
+use crate::keys::bind_keys;
 use crate::refusal::Refusal;
 use crate::row_commands::{Outcome, RowCommands};
+use fs_components_form::key::{Handled, Key, KeyEvent};
 
 /// Whether the box of a line may be ticked.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]

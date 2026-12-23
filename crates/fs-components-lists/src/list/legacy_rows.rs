@@ -5,9 +5,9 @@
 //! refused here: the old views never refused it and showed every row, so they keep the plain columns and cells (the legacy
 //! behaviour; card in CHECKLIST.md "legacy rows the binding refuses").
 
-use fs_components_core::form_read::FormInput;
-use fs_components_core::form_view::DrawCtx;
 use fs_components_form::component::{Content, ShownValue};
+use fs_components_form::form_read::FormInput;
+use fs_components_form::form_view::DrawCtx;
 
 use super::rows_model::model_of;
 use super::{ListBinding, ListModel};

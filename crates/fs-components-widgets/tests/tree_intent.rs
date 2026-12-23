@@ -5,9 +5,9 @@
 
 use std::sync::{Arc, Mutex};
 
+use fs_components_form::key::{Key, KeyEvent};
 use fs_components_widgets::tree::{Tree, TreeEvents, TreeIntent};
 use fs_components_widgets::tree_view::TreeNode;
-use fs_components_widgets::{Key, KeyEvent};
 
 type Seen = Arc<Mutex<Vec<TreeIntent>>>;
 

@@ -10,9 +10,10 @@ use blinc_layout::prelude::text;
 
 use super::model::{Outcome, State, Tab};
 use crate::Element;
-use crate::keys::{Handled, Key, KeyEvent, bind_keys};
+use crate::keys::bind_keys;
 use crate::live::Live;
-use crate::roving::Axis;
+use fs_components_form::key::{Handled, Key, KeyEvent};
+use fs_components_form::roving::Axis;
 
 type OnSelect = Arc<dyn Fn(&str) + Send + Sync>;
 

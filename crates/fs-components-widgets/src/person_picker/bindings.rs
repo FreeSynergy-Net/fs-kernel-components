@@ -3,7 +3,7 @@
 //! Pattern: Value object, as `share-dialog/bindings`: plain data. A key typed into the search field never reaches these (the
 //! key guard ignores keys while a text input has the keyboard).
 
-use crate::keys::{Key, KeyEvent};
+use fs_components_form::key::{Key, KeyEvent};
 
 /// One step of the picker.
 #[non_exhaustive]

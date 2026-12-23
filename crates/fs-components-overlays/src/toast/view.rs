@@ -13,8 +13,9 @@ use blinc_layout::prelude::text;
 use super::handle::Toasts;
 use super::model::Item;
 use crate::icon::{Tone, icon_stroked};
-use crate::keys::{Key, bind_keys};
+use crate::keys::bind_keys;
 use crate::states::STROKE;
+use fs_components_form::key::Key;
 
 impl Toasts {
     pub(super) fn render(&self) -> Div {

@@ -11,7 +11,7 @@ use blinc_layout::text;
 use blinc_theme::{ColorToken, ThemeState};
 
 use crate::avatar_group::initials;
-use fs_components_core::form_read::FormInput;
+use fs_components_form::form_read::FormInput;
 
 /// The channel of a form that carries the picture of a record.
 const PREVIEW: &str = "preview";

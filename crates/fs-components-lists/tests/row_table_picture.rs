@@ -7,10 +7,11 @@
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use fs_components_core::form_read::{ChannelInfo, FieldInfo, FormInput, FormRow};
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::form_write::NoWrite;
-use fs_components_core::states::Load;
+use fs_components_core::form_view::prelude::BlincFormView;
+use fs_components_form::form_read::{ChannelInfo, FieldInfo, FormInput, FormRow};
+use fs_components_form::form_view::DrawCtx;
+use fs_components_form::form_write::NoWrite;
+use fs_components_form::load_state::Load;
 use fs_components_form::page_scope::{MemoryScope, PageScope};
 use fs_components_form::sorting::{ColumnKey, ColumnSort, SortDirection};
 use fs_components_lists::row_table::form_view::View;
@@ -56,7 +57,7 @@ fn input() -> FormInput {
 
 fn ctx(scope: Arc<dyn PageScope>) -> DrawCtx {
     DrawCtx::new(
-        fs_components_core::form_view::PlaceInfo::default().with_option("scope", "files-list"),
+        fs_components_form::form_view::PlaceInfo::default().with_option("scope", "files-list"),
         (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(|k| match k {
             "files.size" => "Size".to_owned(),

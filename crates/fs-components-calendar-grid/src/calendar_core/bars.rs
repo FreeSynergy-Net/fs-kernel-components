@@ -11,7 +11,7 @@
 //! Pattern: Adapter (rows by channel in, entries out) as a pure function – every view of `bars-in-time` calls it, none keeps a copy.
 
 use chrono::{DateTime, Datelike, NaiveDateTime, Timelike};
-use fs_components_core::form_read::{FormInput, FormRow, percent};
+use fs_components_form::form_read::{FormInput, FormRow, percent};
 use fs_components_styles::Rgba;
 
 use super::{Day, Moment};

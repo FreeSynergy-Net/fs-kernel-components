@@ -7,11 +7,11 @@ use std::sync::Arc;
 
 use blinc_layout::div::{Div, div};
 use fs_components_core::flat::{MountedFlat, MountedModel};
-use fs_components_core::form_view::DrawCtx;
 use fs_components_form::capability::{
     Capabilities, Pages, Paging, Selection, ShowsMany, Sorts, Told,
 };
 use fs_components_form::component::{Mounted, Room, ViewState};
+use fs_components_form::form_view::DrawCtx;
 use fs_components_form::key::KeyEvent;
 use fs_components_form::sorting::{ColumnKey, SortProblem, Sorting};
 use fs_components_form::state::{HasState, States};

@@ -8,11 +8,11 @@
 
 use std::sync::Arc;
 
-use fs_components_core::form_read::{FormInput, FormRow, HeadRow, Heads};
-use fs_components_core::form_write::NoWrite;
-use fs_components_core::referent::{ReasonWord, Referent};
-use fs_components_core::states::Load;
 use fs_components_fields::Say;
+use fs_components_form::form_read::{FormInput, FormRow, HeadRow, Heads};
+use fs_components_form::form_write::NoWrite;
+use fs_components_form::load_state::Load;
+use fs_components_form::referent::{ReasonWord, Referent};
 
 use super::detail::FormDetail;
 use super::source::FormSource;

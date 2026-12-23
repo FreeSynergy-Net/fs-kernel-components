@@ -12,9 +12,10 @@
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use blinc_layout::div::{Div, div};
-use fs_components_core::form_read::FormInput;
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::page_scope::PageScope;
+use fs_components_core::form_view::prelude::{BlincFormView, BlincMounted};
+use fs_components_form::form_read::FormInput;
+use fs_components_form::form_view::{DrawCtx, FormView, Mounted, said_or};
+use fs_components_form::page_scope::PageScope;
 
 use super::form_create::{can_create, entries_of, open};
 use super::from_rows::{choice_of, wait_of};

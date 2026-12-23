@@ -9,9 +9,9 @@
 use std::cmp::Ordering;
 use std::collections::HashMap;
 
-use fs_components_core::form_read::{FieldInfo, FormInput, FormRow, percent};
-use fs_components_core::referent::ShownText;
 use fs_components_fields::{FieldSlot, Kind};
+use fs_components_form::form_read::{FieldInfo, FormInput, FormRow, percent};
+use fs_components_form::referent::ShownText;
 
 use crate::model::{Card, Column};
 

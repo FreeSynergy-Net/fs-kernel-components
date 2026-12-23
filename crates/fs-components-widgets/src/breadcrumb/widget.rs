@@ -10,9 +10,10 @@ use blinc_layout::div::{Div, div};
 use blinc_layout::prelude::text;
 
 use crate::Element;
-use crate::keys::{Key, bind_keys};
+use crate::keys::bind_keys;
 use crate::list_view::fit_cell;
 use blinc_layout::event_router::keyboard_focused_node;
+use fs_components_form::key::Key;
 
 /// About how wide a step is at most, in pixels; a longer label is cut with an ellipsis.
 const MAX_STEP: f32 = 220.0;

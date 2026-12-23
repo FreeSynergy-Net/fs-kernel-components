@@ -7,14 +7,14 @@
 use std::sync::Arc;
 
 use fs_components_core::actor_mark::Mark;
-use fs_components_core::ask::AskRefused;
-use fs_components_core::form_read::FormInput;
-use fs_components_core::form_view::{DrawCtx, said_or};
-use fs_components_core::form_write::{
+use fs_components_form::ask::AskRefused;
+use fs_components_form::form_read::FormInput;
+use fs_components_form::form_view::{DrawCtx, said_or};
+use fs_components_form::form_write::{
     GESTURE_UNBOUND, Gesture, WriteArg, WriteDone, WriteRefused, trigger,
 };
-use fs_components_core::overlays::AskRequest;
-use fs_components_core::page_scope::PageScope;
+use fs_components_form::overlays::AskRequest;
+use fs_components_form::page_scope::PageScope;
 
 use super::{Entry, Select};
 

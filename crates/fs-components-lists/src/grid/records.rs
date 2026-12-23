@@ -7,7 +7,8 @@ use std::sync::Arc;
 use fs_components_core::row_commands::{RowCommands, RowEvents, is_open};
 
 use super::view::Grid;
-use crate::keys::{Handled, KeyEvent, is_menu};
+use crate::keys::is_menu;
+use fs_components_form::key::{Handled, KeyEvent};
 
 impl Grid {
     /// The rows are records: click, Enter and Space tell `activate`, a right click, Shift+F10 and the Menu key tell `menu`, and the

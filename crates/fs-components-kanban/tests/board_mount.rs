@@ -17,10 +17,11 @@ mod common;
 use std::sync::{Arc, Mutex};
 
 use board_common::Rig;
-use fs_components_core::form_read::{ChannelInfo, FormInput, FormRow};
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::form_write::{FormWrite, WriteArg, WriteDone, WriteRefused, WriteValue};
-use fs_components_core::states::Load;
+use fs_components_core::form_view::prelude::BlincFormView;
+use fs_components_form::form_read::{ChannelInfo, FormInput, FormRow};
+use fs_components_form::form_view::DrawCtx;
+use fs_components_form::form_write::{FormWrite, WriteArg, WriteDone, WriteRefused, WriteValue};
+use fs_components_form::load_state::Load;
 use fs_components_kanban::View;
 use fs_components_styles::StyleId;
 use fs_kernel_words::Locale;
@@ -107,7 +108,7 @@ fn rig(allow: bool) -> (Rig, Arc<Host>) {
     });
     let reread = host.clone();
     let ctx = DrawCtx::new(
-        fs_components_core::form_view::PlaceInfo::default(),
+        fs_components_form::form_view::PlaceInfo::default(),
         (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(str::to_owned),
         Locale::english(),

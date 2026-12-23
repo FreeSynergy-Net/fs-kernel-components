@@ -9,7 +9,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 
 use blinc_layout::div::Div;
 use blinc_layout::event_router::keyboard_focused_node;
-use fs_components_widgets::{Handled, Key, KeyEvent};
+use fs_components_form::key::{Handled, Key, KeyEvent};
 
 pub(crate) fn bind_keys(div: Div, handler: Arc<dyn Fn(KeyEvent) -> Handled + Send + Sync>) -> Div {
     let focused = Arc::new(AtomicBool::new(false));

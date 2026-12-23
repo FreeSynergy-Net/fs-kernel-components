@@ -19,7 +19,8 @@ use std::sync::Arc;
 
 use blinc_layout::div::Div;
 use blinc_layout::event_router::keyboard_focused_node;
-use fs_components_widgets::keys::{Handled, KeyEvent, bind_keys};
+use fs_components_form::key::{Handled, KeyEvent};
+use fs_components_widgets::keys::bind_keys;
 
 /// `root` as a tab stop. `keys` gets every key while `root` has the keyboard (Enter and Space arrive as `Key::Enter` and `Key::Space`, on release);
 /// `press` runs on a click of the pointer. A press of the keyboard is NOT also a click: the window turns Enter and Space into a

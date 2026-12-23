@@ -5,7 +5,7 @@
 
 use fs_components_calendar_grid::Mode;
 use fs_components_calendar_grid::place::{DEFAULT, mode_of};
-use fs_components_core::form_view::PlaceInfo;
+use fs_components_form::form_view::PlaceInfo;
 
 #[test]
 fn nothing_asked_and_unknown_words_are_the_contract_default() {

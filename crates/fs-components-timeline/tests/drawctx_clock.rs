@@ -9,11 +9,13 @@ mod ui;
 
 use std::sync::Arc;
 
-use fs_components_core::form_read::{FormInput, FormRow};
-use fs_components_core::form_view::{PlaceInfo, prelude::*};
-use fs_components_core::form_write::NoWrite;
-use fs_components_core::states::Load;
-use fs_components_core::today::noon_of;
+use fs_components_core::form_view::prelude::BlincFormView;
+use fs_components_form::form_read::{FormInput, FormRow};
+use fs_components_form::form_view::DrawCtx;
+use fs_components_form::form_view::PlaceInfo;
+use fs_components_form::form_write::NoWrite;
+use fs_components_form::load_state::Load;
+use fs_components_form::today::noon_of;
 use fs_components_styles::StyleId;
 use fs_components_timeline::form_view::View;
 use fs_kernel_types::FixedClock;

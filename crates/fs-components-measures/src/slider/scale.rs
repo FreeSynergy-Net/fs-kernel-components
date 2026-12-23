@@ -2,7 +2,7 @@
 //!
 //! Pattern: State — pure functions over `(min, max, step, page)`; no element, no callback.
 
-use crate::keys::Key;
+use fs_components_form::key::Key;
 
 /// A scale: the least and the greatest value, the step and the page.
 #[derive(Clone, Copy, Debug, PartialEq)]

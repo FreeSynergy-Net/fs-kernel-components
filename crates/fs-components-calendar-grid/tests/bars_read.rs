@@ -4,8 +4,8 @@
 
 use fs_components_calendar_grid::calendar_core::{BarEntry, read_bars};
 use fs_components_calendar_grid::{Day, Moment};
-use fs_components_core::form_read::{FormInput, FormRow};
-use fs_components_core::states::Load;
+use fs_components_form::form_read::{FormInput, FormRow};
+use fs_components_form::load_state::Load;
 
 fn input(rows: Vec<FormRow>) -> FormInput {
     FormInput {

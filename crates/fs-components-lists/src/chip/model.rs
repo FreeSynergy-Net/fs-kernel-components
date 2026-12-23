@@ -2,7 +2,7 @@
 //!
 //! Pattern: State — the chips, the cursor, what a key does.
 
-use crate::keys::Key;
+use fs_components_form::key::Key;
 
 /// One chip.
 #[non_exhaustive]

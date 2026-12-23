@@ -18,7 +18,7 @@ mod common;
 mod picture_support;
 
 use common::serial;
-use fs_components_core::states::Load;
+use fs_components_form::load_state::Load;
 use fs_components_widgets::picture_view::{KEYS, Reading, Shown, TEXTS, pairs_missing};
 use fs_kernel_words::Locale;
 use picture_support::{KNOWN, ctx, drawn, host, images, input, marks, png, texts};

@@ -17,8 +17,8 @@ use fs_components_kanban::refusal;
 use std::sync::Arc;
 
 use board_common::{Rig, Spot, carry, sample};
+use fs_components_form::key::{Key, KeyEvent};
 use fs_components_kanban::{BoardBench, DetailContent, DetailFrame, Labels, MemoryBoard};
-use fs_components_widgets::keys::{Key, KeyEvent};
 
 const SIZE: (f32, f32) = (1100.0, 640.0);
 

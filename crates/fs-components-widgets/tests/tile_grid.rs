@@ -12,8 +12,8 @@
 
 mod common;
 
-use fs_components_core::form_read::{ChannelInfo, FieldInfo, FormInput, FormRow};
-use fs_components_core::states::Load;
+use fs_components_form::form_read::{ChannelInfo, FieldInfo, FormInput, FormRow};
+use fs_components_form::load_state::Load;
 use fs_components_widgets::tile_grid::form_view::{FACTS, tiles};
 use fs_components_widgets::tile_grid::{Tile, TileGrid};
 

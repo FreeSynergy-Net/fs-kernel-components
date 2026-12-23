@@ -7,7 +7,7 @@
 
 mod select_removal_rig;
 
-use fs_components_core::page_scope::PageScope;
+use fs_components_form::page_scope::PageScope;
 use select_removal_rig::{SCOPE, mounted, select};
 
 #[test]
@@ -33,7 +33,7 @@ fn a_stale_scope_without_options_is_emptied() {
 
 #[test]
 fn the_block_takes_back_a_stale_scope_when_it_is_made() {
-    let scope = fs_components_core::page_scope::MemoryScope::default();
+    let scope = fs_components_form::page_scope::MemoryScope::default();
     scope.choose(SCOPE, Some("gone"));
     let _m = mounted(None, &["x", "y"], &scope);
     assert_eq!(scope.chosen(SCOPE).as_deref(), Some("x"));

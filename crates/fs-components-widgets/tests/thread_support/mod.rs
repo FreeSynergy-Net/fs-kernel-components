@@ -8,13 +8,15 @@ use std::sync::{Arc, Mutex};
 use blinc_layout::prelude::RenderTree;
 use blinc_layout::renderer::ElementType;
 use blinc_layout::tree::LayoutNodeId;
-use fs_components_core::contents::{ContentOutcome, Contents};
-use fs_components_core::form_read::{FormInput, FormRow};
-use fs_components_core::form_view::{
-    BlincFormView, BlincMounted, DrawCtx, PlaceInfo, UtcOffset, Viewer,
+use fs_components_core::{form_view::BlincFormView, form_view::BlincMounted};
+use fs_components_form::contents::{ContentOutcome, Contents};
+use fs_components_form::form_read::{FormInput, FormRow};
+use fs_components_form::form_write::{FormWrite, Gesture, WriteArg, WriteDone, WriteRefused};
+use fs_components_form::load_state::Load;
+use fs_components_form::{
+    form_view::{DrawCtx, PlaceInfo},
+    viewer::{UtcOffset, Viewer},
 };
-use fs_components_core::form_write::{FormWrite, Gesture, WriteArg, WriteDone, WriteRefused};
-use fs_components_core::states::Load;
 use fs_components_styles::StyleId;
 use fs_components_widgets::message_thread::form_view::View;
 use fs_kernel_types::{BasicValue, Reference};

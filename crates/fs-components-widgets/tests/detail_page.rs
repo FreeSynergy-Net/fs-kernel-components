@@ -19,10 +19,10 @@ use std::sync::Arc;
 
 use blinc_layout::prelude::RenderTree;
 use fs_components_core::actor_mark::Mark;
-use fs_components_core::form_read::{ChannelInfo, FieldInfo, FormInput, FormRow};
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::form_write::NoWrite;
-use fs_components_core::states::Load;
+use fs_components_form::form_read::{ChannelInfo, FieldInfo, FormInput, FormRow};
+use fs_components_form::form_view::DrawCtx;
+use fs_components_form::form_write::NoWrite;
+use fs_components_form::load_state::Load;
 use fs_components_styles::StyleId;
 use fs_components_widgets::detail_page::form_view::{FIELDS, sheet};
 use fs_components_widgets::detail_page::{Field, FieldKind, Section, Sheet, page};
@@ -69,7 +69,7 @@ fn input(form: &str, values: &[(&str, &str)]) -> FormInput {
 
 fn ctx(locale: Locale) -> DrawCtx {
     DrawCtx::new(
-        fs_components_core::form_view::PlaceInfo::default(),
+        fs_components_form::form_view::PlaceInfo::default(),
         (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(|k: &str| k.to_owned()),
         locale,

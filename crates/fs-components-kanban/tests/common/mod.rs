@@ -6,8 +6,8 @@
 //!
 //! Pattern: Adapter (the test double of a host behind the port `FormWrite`), as a macro so that no double repeats it.
 
-use fs_components_core::form_write::Gesture;
-use fs_components_core::form_write::trigger::{DROP, QUICK_ADD};
+use fs_components_form::form_write::Gesture;
+use fs_components_form::form_write::{trigger::DROP, trigger::QUICK_ADD};
 
 /// The channel of the form a gesture of the board goes to.
 ///
@@ -26,13 +26,13 @@ macro_rules! gestures_by_channel {
     () => {
         fn may_fire(
             &self,
-            gesture: ::fs_components_core::form_write::Gesture<'_>,
+            gesture: ::fs_components_form::form_write::Gesture<'_>,
             record: Option<&str>,
-        ) -> Result<(), ::fs_components_core::form_write::WriteRefused> {
+        ) -> Result<(), ::fs_components_form::form_write::WriteRefused> {
             if self.can(common::channel_of(gesture), record) {
                 Ok(())
             } else {
-                Err(::fs_components_core::form_write::WriteRefused::new(
+                Err(::fs_components_form::form_write::WriteRefused::new(
                     "locked",
                 ))
             }
@@ -40,12 +40,12 @@ macro_rules! gestures_by_channel {
 
         fn fire(
             &self,
-            gesture: ::fs_components_core::form_write::Gesture<'_>,
+            gesture: ::fs_components_form::form_write::Gesture<'_>,
             record: Option<&str>,
-            args: &[::fs_components_core::form_write::WriteArg],
+            args: &[::fs_components_form::form_write::WriteArg],
         ) -> Result<
-            ::fs_components_core::form_write::WriteDone,
-            ::fs_components_core::form_write::WriteRefused,
+            ::fs_components_form::form_write::WriteDone,
+            ::fs_components_form::form_write::WriteRefused,
         > {
             self.send(common::channel_of(gesture), record, args)
         }

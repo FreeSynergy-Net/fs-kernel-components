@@ -11,7 +11,7 @@ use blinc_core::events::event_types::KEY_DOWN;
 use blinc_layout::div::div;
 use blinc_layout::prelude::{RenderTree, text};
 use common::{Input, attr, frame, layout_with, serial};
-use fs_components_widgets::keys::Key;
+use fs_components_form::key::Key;
 use fs_components_widgets::splitter::{Outcome, STYLES, Splitter, State};
 
 type Log = Arc<Mutex<Vec<String>>>;

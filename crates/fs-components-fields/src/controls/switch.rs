@@ -8,8 +8,8 @@ use std::sync::{Arc, Mutex, PoisonError};
 
 use blinc_layout::div::{Div, div};
 use blinc_layout::prelude::text;
+use fs_components_form::key::Key;
 use fs_components_widgets::Element;
-use fs_components_widgets::keys::Key;
 use fs_components_widgets::live::Live;
 
 use super::activatable;

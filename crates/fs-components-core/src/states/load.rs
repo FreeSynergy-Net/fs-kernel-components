@@ -18,7 +18,7 @@ use super::labels::Labels;
 use super::partial::PartialNotice;
 use super::skeleton::Skeleton;
 
-pub use fs_components_form::load_state::Load;
+use fs_components_form::load_state::Load;
 
 /// The surfaces for one place (a list, a grid): its empty surface, its retry and its placeholder.
 #[derive(Clone)]

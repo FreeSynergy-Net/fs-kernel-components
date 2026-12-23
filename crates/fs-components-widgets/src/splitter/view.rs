@@ -12,9 +12,10 @@ use super::catch_up::CatchUp;
 use super::model::{Outcome, State};
 use super::sizes::Sizes;
 use crate::Element;
-use crate::keys::{KeyEvent, bind_keys};
+use crate::keys::bind_keys;
 use crate::live::Live;
 use crate::slider::number;
+use fs_components_form::key::KeyEvent;
 
 type OnMove = Arc<dyn Fn(f64) + Send + Sync>;
 type Pane = Arc<dyn Fn() -> Div + Send + Sync>;

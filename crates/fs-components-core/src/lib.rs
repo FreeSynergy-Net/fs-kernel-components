@@ -32,7 +32,6 @@ pub mod landmark;
 pub mod live;
 pub mod picture;
 pub mod refusal;
-pub mod roving;
 pub mod row_commands;
 pub mod softwrap;
 pub mod source_error;
@@ -41,9 +40,3 @@ pub mod text;
 
 /// What a widget returns to be placed in a layout: the one place a Blinc type is visible.
 pub use blinc_layout::prelude::ElementBuilder as Element;
-
-// The neutral part of the form contract lives in `fs-components-form` (no toolkit); every module keeps its old path here.
-pub use fs_components_form::{
-    ask, choice_source, contents, drive, form_read, form_write, menu, named_children, overlays,
-    page_scope, place_info, referent, tile_port, today, view_choice,
-};

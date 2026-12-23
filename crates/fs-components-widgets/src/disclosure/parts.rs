@@ -9,7 +9,8 @@ use blinc_layout::div::{Div, div};
 use blinc_layout::event_router::keyboard_focused_node;
 use blinc_layout::prelude::text;
 
-use crate::keys::{Key, bind_keys};
+use crate::keys::bind_keys;
+use fs_components_form::key::Key;
 
 /// What a press on a header does.
 pub type Press = Arc<dyn Fn() + Send + Sync>;

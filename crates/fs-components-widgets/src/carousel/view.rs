@@ -12,8 +12,9 @@ use blinc_layout::prelude::text;
 use super::labels::Labels;
 use super::model::{Outcome, State};
 use crate::Element;
-use crate::keys::{Key, KeyEvent, bind_keys};
+use crate::keys::bind_keys;
 use crate::live::Live;
+use fs_components_form::key::{Key, KeyEvent};
 
 type Slide = Arc<dyn Fn() -> Div + Send + Sync>;
 type OnShow = Arc<dyn Fn(usize) + Send + Sync>;

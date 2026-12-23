@@ -11,10 +11,12 @@ use blinc_layout::div::{Div, div};
 use fs_components_calendar_grid::calendar_core::{
     BarsRead, Day, partial_notice, read_bars_said, today,
 };
-use fs_components_core::form_read::FormInput;
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::keys::Key;
+use fs_components_core::form_view::prelude::{BlincFormView, BlincMounted};
 use fs_components_fields::{Look, Say};
+use fs_components_form::form_read::FormInput;
+use fs_components_form::form_view::{DrawCtx, Mounted};
+use fs_components_form::key::Key;
+use fs_components_form::unit_view;
 
 use crate::Timeline;
 use crate::bars::{BarRecord, BarsSource};

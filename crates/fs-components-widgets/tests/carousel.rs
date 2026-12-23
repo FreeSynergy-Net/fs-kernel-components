@@ -190,10 +190,10 @@ fn the_model_holds_its_edges_and_an_empty_carousel_does_nothing() {
     assert!(s.wraps() && s.go(2) && !s.go(2) && !s.go(3));
     let mut e = State::new(0, true);
     for k in [
-        fs_components_widgets::Key::Right,
-        fs_components_widgets::Key::Left,
-        fs_components_widgets::Key::Home,
-        fs_components_widgets::Key::End,
+        fs_components_form::key::Key::Right,
+        fs_components_form::key::Key::Left,
+        fs_components_form::key::Key::Home,
+        fs_components_form::key::Key::End,
     ] {
         assert_eq!(
             e.press(k),

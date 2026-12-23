@@ -5,7 +5,7 @@
 
 use crate::icon::{IconName, icon_names};
 use fs_components_core::actor_mark::Mark;
-use fs_components_core::form_read::TargetType;
+use fs_components_form::form_read::TargetType;
 
 /// What kind of thing a field holds, so its card has the right symbol and the right actions. The source says it (from the type of
 /// the field, the block of the contract); the page never guesses it from the value.

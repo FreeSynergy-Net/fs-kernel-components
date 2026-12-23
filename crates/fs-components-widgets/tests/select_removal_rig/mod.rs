@@ -5,11 +5,12 @@
 
 use std::sync::Arc;
 
-use fs_components_core::form_read::{FormInput, FormRow};
-use fs_components_core::form_view::prelude::*;
-use fs_components_core::form_write::NoWrite;
-use fs_components_core::page_scope::{MemoryScope, PageScope};
-use fs_components_core::states::Load;
+use fs_components_core::form_view::prelude::{BlincFormView, BlincMounted};
+use fs_components_form::form_read::{FormInput, FormRow};
+use fs_components_form::form_view::DrawCtx;
+use fs_components_form::form_write::NoWrite;
+use fs_components_form::load_state::Load;
+use fs_components_form::page_scope::{MemoryScope, PageScope};
 use fs_components_styles::StyleId;
 use fs_components_widgets::select::form_view::View;
 use fs_components_widgets::select::{Entry, Labels, Props, Select};
@@ -46,7 +47,7 @@ pub fn select(keys: &[&str], held: Option<&str>) -> (Select, MemoryScope) {
 
 /// A select mounted as the block does, with the attribute `after-removal` set to `way` (`None`: not set).
 pub fn mounted(way: Option<&str>, keys: &[&str], scope: &MemoryScope) -> Box<dyn BlincMounted> {
-    let mut place = fs_components_core::form_view::PlaceInfo::default().with_option("scope", SCOPE);
+    let mut place = fs_components_form::form_view::PlaceInfo::default().with_option("scope", SCOPE);
     if let Some(way) = way {
         place = place.with_option("after-removal", way);
     }

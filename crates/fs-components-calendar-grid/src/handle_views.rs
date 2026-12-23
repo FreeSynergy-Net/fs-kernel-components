@@ -5,7 +5,7 @@
 use std::sync::atomic::Ordering;
 use std::sync::{Arc, PoisonError};
 
-use fs_components_core::view_choice::ViewChoice;
+use fs_components_form::view_choice::ViewChoice;
 
 use crate::handle::CalendarGrid;
 use crate::model::Mode;

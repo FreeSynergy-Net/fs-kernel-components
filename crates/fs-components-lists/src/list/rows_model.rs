@@ -5,9 +5,9 @@
 //! holds a bare string. A cell with several values (lines) becomes `Many`, an empty cell `Missing`.
 
 use fs_components_commands::TextKey;
-use fs_components_core::form_read::FormInput;
-use fs_components_core::form_view::DrawCtx;
 use fs_components_form::component::{Content, ShownPart, ShownValue};
+use fs_components_form::form_read::FormInput;
+use fs_components_form::form_view::DrawCtx;
 use fs_kernel_types::contract_name::CheckedName;
 use fs_kernel_types::value_kind::{BasicKind, Canonical, PartName, ValueKindName, Written};
 use fs_kernel_types::{BasicType, TypeProblem};

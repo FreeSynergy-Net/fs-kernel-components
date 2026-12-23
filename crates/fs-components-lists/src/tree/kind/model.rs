@@ -3,9 +3,9 @@
 //! Pattern: Value Object + Adapter – the model HOLDS a [`ListModel`] and delegates to it (a kind with more facts extends by
 //! holding); the edges come from the channel `parent` of the form `tree` (the key of the item above, none for a root).
 
-use fs_components_core::form_read::FormInput;
-use fs_components_core::form_view::DrawCtx;
 use fs_components_form::capability::{Edge, LinkKind, Listed, Listing};
+use fs_components_form::form_read::FormInput;
+use fs_components_form::form_view::DrawCtx;
 use fs_kernel_types::contract_name::CheckedName;
 
 use crate::list::{ListModel, ListShaped, RowsRefused, item_key, model_of};

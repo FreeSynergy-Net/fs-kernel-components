@@ -10,7 +10,7 @@ use std::sync::{Arc, Mutex};
 
 use blinc_layout::prelude::RenderTree;
 use common::{Input, attr, layout_with, serial};
-use fs_components_core::page_scope::{MemoryScope, PageScope};
+use fs_components_form::page_scope::{MemoryScope, PageScope};
 use fs_components_widgets::select::{Entry, Labels, Props, STYLES, Select};
 
 fn three() -> Vec<Entry> {

@@ -15,7 +15,8 @@ use blinc_layout::text;
 
 use super::layout::{ColumnLayout, LEAST_WIDTH};
 use super::model::{ListView, OnLayout};
-use crate::keys::{Key, bind_keys};
+use crate::keys::bind_keys;
+use fs_components_form::key::Key;
 
 /// Height of the row of headings in pixels.
 pub(super) const HEAD_HEIGHT: f32 = 28.0;
@@ -131,7 +132,7 @@ fn keyed(
     press: Option<Arc<dyn Fn(bool) + Send + Sync>>,
 ) -> Div {
     let (parts, key) = (Arc::clone(parts), key.to_string());
-    let handler = Arc::new(move |event: crate::keys::KeyEvent| {
+    let handler = Arc::new(move |event: fs_components_form::key::KeyEvent| {
         match (event.key, event.alt, event.shift) {
             (Key::Left, true, _) => changed(&parts, |l| l.move_by(&key, -1)),
             (Key::Right, true, _) => changed(&parts, |l| l.move_by(&key, 1)),

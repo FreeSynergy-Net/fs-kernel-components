@@ -2,8 +2,8 @@
 //!
 //! Pattern: State — the options, the cursor, the picks, what a key does; no element, no callback.
 
-use crate::keys::{Key, KeyEvent};
 use crate::roving::{Axis, next};
+use fs_components_form::key::{Key, KeyEvent};
 
 /// One option.
 #[non_exhaustive]

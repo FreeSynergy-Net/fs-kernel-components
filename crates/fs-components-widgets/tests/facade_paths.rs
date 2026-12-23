@@ -8,28 +8,29 @@
 #![allow(unused_imports)]
 
 // Every `pub mod` of lib.rs.
+use fs_components_form::roving;
 use fs_components_widgets::{
     agent_tree, avatar_group, badge, banner, breadcrumb, carousel, checklist, chip, column_table,
     craft, dialogs, disclosure, drafts, drop_zone, dropdown, feed, field_card, file_preview,
     file_tile, focus, grid, head_bar, help, icon, icon_theme, keys, landmark, lightbox, list_view,
     listbox, live, message_composer, message_list, meter, name_dialog, page_title, participant,
-    person_face, person_picker, plan, popover, progress, range, roving, share_dialog, slash_menu,
-    slider, sortable_list, source_error, splitter, states, table, tabs, task_card, text, text_view,
-    toast, tool_call, toolbar, tooltip, transfer_list, tree, tree_view,
+    person_face, person_picker, plan, popover, progress, range, share_dialog, slash_menu, slider,
+    sortable_list, source_error, splitter, states, table, tabs, task_card, text, text_view, toast,
+    tool_call, toolbar, tooltip, transfer_list, tree, tree_view,
 };
 
 // Every `pub use` of lib.rs, name for name (renames included).
+use fs_components_form::key::{Handled, Key, KeyEvent};
 use fs_components_widgets::{
     AVATAR_GROUP_MAX_SHOWN, Accordion, Align, AvatarGroup, Block, Breadcrumb, CandidateSource,
     CardAction, Choice, Column, ColumnLayout, ColumnWidth, Crumb, Disclosure, Document, Element,
-    Fact, FieldCard, FilePreview, FileStore, FileTile, Handled, HeadBar, IconName, IconTheme,
-    Inline, Item, Key, KeyEvent, KindLabels, Landmark, Lane, LayoutStore, LightBox, LinkHandler,
-    ListItem, ListPosition, ListView, Mark, MarkKind, Media, NameDialog, NamePurpose, NoStore,
-    PageTitle, Permission, Person, PersonFace, PersonOffer, PersonPicker, PinnedKind, Presence,
-    PreviewContent, Row, RowSource, SafeText, Section, Sender, SenderKind, ShareDialog, Size,
-    SlashLabels, SortableContent, SortableList, Tab, Tabs, TaskHandler, TextView, TileGrid,
-    TitleLabels, Tone, ToolCall, ToolCallView, ToolItem, Toolbar, Transfer, TransferList, TreeNode,
-    TreeView, VecRows,
+    Fact, FieldCard, FilePreview, FileStore, FileTile, HeadBar, IconName, IconTheme, Inline, Item,
+    KindLabels, Landmark, Lane, LayoutStore, LightBox, LinkHandler, ListItem, ListPosition,
+    ListView, Mark, MarkKind, Media, NameDialog, NamePurpose, NoStore, PageTitle, Permission,
+    Person, PersonFace, PersonOffer, PersonPicker, PinnedKind, Presence, PreviewContent, Row,
+    RowSource, SafeText, Section, Sender, SenderKind, ShareDialog, Size, SlashLabels,
+    SortableContent, SortableList, Tab, Tabs, TaskHandler, TextView, TileGrid, TitleLabels, Tone,
+    ToolCall, ToolCallView, ToolItem, Toolbar, Transfer, TransferList, TreeNode, TreeView, VecRows,
 };
 
 // The functions are reached through `let`, so a changed signature shows too.

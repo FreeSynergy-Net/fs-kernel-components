@@ -3,7 +3,7 @@
 //! Pattern: State — one struct with transitions; pure, no Blinc. Navigation messages
 //! (`Nav`) and keys both end in the same transitions, so the buttons and the keyboard cannot disagree.
 
-use fs_components_widgets::Key;
+use fs_components_form::key::Key;
 
 use crate::layout::{AGENDA_DAYS, shown_days_in, step_in};
 use crate::model::{Mode, Nav, Slot, Variant};

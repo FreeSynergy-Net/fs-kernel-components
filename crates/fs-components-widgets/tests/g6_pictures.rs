@@ -41,8 +41,8 @@ fn chips() -> Div {
         ],
     )
     .id("g6-ch");
-    c.press(fs_components_widgets::KeyEvent::new(
-        fs_components_widgets::Key::Right,
+    c.press(fs_components_form::key::KeyEvent::new(
+        fs_components_form::key::Key::Right,
     ));
     div().w(500.0).child(c.build())
 }

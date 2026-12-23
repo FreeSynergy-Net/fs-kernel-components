@@ -4,8 +4,8 @@
 //! Pattern: Adapter (rows in, cards out). Mutant: `card_of` reads only `facts` -> the first test fails.
 #![allow(clippy::pedantic)]
 
-use fs_components_core::form_read::{ChannelInfo, FieldInfo, FormInput, FormRow};
-use fs_components_core::states::Load;
+use fs_components_form::form_read::{ChannelInfo, FieldInfo, FormInput, FormRow};
+use fs_components_form::load_state::Load;
 use fs_components_kanban::columns_of;
 
 fn input(rows: Vec<FormRow>) -> FormInput {

@@ -145,7 +145,7 @@ impl AvatarGroup {
 
 /// The letters shown for `name`: [`Monogram::of_name`] of the form contract, the one rule of every round mark.
 pub fn initials(name: &str) -> String {
-    fs_components_core::referent::Monogram::of_name(name)
+    fs_components_form::referent::Monogram::of_name(name)
         .as_str()
         .to_owned()
 }

@@ -10,10 +10,10 @@ use std::sync::Arc;
 
 use common::{layout, serial};
 use fs_components_core::components::{Component, ComponentPackage, LinkedComponents, WidgetName};
-use fs_components_core::form_read::{FormInput, FormRow};
-use fs_components_core::form_view::{DrawCtx, PlaceInfo};
-use fs_components_core::tile_port::{NoTilePort, TilePort};
+use fs_components_form::form_read::{FormInput, FormRow};
+use fs_components_form::form_view::{DrawCtx, PlaceInfo};
 use fs_components_form::load_state::Load;
+use fs_components_form::tile_port::{NoTilePort, TilePort};
 use fs_components_map::{TEXTS, package};
 use fs_components_styles::StyleId;
 use fs_kernel_components::check_component_registry;
@@ -45,7 +45,7 @@ fn ctx() -> DrawCtx {
         (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(|k: &str| k.to_owned()),
         Locale::english(),
-        Arc::new(fs_components_core::form_write::NoWrite),
+        Arc::new(fs_components_form::form_write::NoWrite),
         Arc::new(input),
     )
 }

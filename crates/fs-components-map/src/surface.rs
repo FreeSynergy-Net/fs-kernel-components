@@ -8,7 +8,7 @@
 use std::sync::{Arc, Mutex, PoisonError};
 
 use fs_components_app::{Element, Surface};
-use fs_components_core::drive::Drive;
+use fs_components_form::drive::Drive;
 use fs_components_widgets::live::Live;
 use fs_tiles::TileSource;
 

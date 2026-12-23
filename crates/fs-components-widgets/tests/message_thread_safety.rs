@@ -36,7 +36,7 @@ fn links(tree: &RenderTree) -> usize {
         .count()
 }
 
-fn body(text: &str, media_type: &str) -> fs_components_core::form_read::FormInput {
+fn body(text: &str, media_type: &str) -> fs_components_form::form_read::FormInput {
     input(vec![msg(
         "a",
         &[

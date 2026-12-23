@@ -7,7 +7,7 @@
 use std::sync::Arc;
 
 use fs_components_core::flat::MountedForm;
-use fs_components_core::form_write::{FormWrite, Gesture, WriteRefused};
+use fs_components_form::form_write::{FormWrite, Gesture, WriteRefused};
 use fs_components_form::state::{Allowed, Aspect, Reason};
 use fs_kernel_decision::Ruling;
 
