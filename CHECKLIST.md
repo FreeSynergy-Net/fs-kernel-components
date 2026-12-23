@@ -2,6 +2,8 @@
 
 These are the open items for this repo, moved here from the program checklist.
 
+- [ ] 23.12. (A1 N1) A lock arriving during a carry should END the carry and show the reason (today the ghost stays and `drop_at` -> `place_in` refuses, so no move is sent).
+- [ ] 23.12. (A1 N2) `BoardBench.cards` only grows: prune the ids that are not in the current build.
 - [ ] 22.12. Interactive classes without hover, focus or pressed rules: the 50 classes of `crates/fs-components-styles/tests/interactive_states_old_stock.txt` (most have `:hover`, few `:focus`, none `:active`); give each its rules from theme tokens and remove it from the list (the kit row `interactive_states.rs` goes red for a completed class still listed).
 - [ ] 22.12. State rules of the non-Craft sheets: `.fs-plan-card:hover` and `.fs-rd-hit:hover` use `--surface-elevated`, `.fs-seg-item:hover` uses `--secondary-hover` (no theme list knows them: define them or take a known token), then widen the known-token row of `interactive_states.rs` from the Craft classes to all; five classes keep a literal focus outline width or offset (`crates/fs-components-styles/tests/focus_tokens_old_stock.txt`, may only get shorter).
 - [ ] 23.12. `ReservedKeys` (commands crate, data `reserved-keys.toml`, floor in code) is released: then `fs-forms-bind` reads it instead of its own `RESERVED` list (C14, fs-kernel-forms), and a settings profile may ADD reserved keys later (never remove a floor key).
