@@ -124,13 +124,18 @@ fn a_file_larger_than_a_tag_or_no_regular_file_is_refused_unread() {
     assert!(s.load().unwrap_err().contains("too large"));
     std::fs::write(s.file(), [0xff, 0xfe, b'd']).unwrap();
     assert!(s.load().unwrap_err().contains("not text"));
-    // A link to a folder (a stand-in for a pipe or a device) is no regular file.
-    std::fs::remove_file(s.file()).unwrap();
-    std::os::unix::fs::symlink(&d, s.file()).unwrap();
-    assert!(s.load().unwrap_err().contains("not a regular file"));
+    // A link to a folder (a stand-in for a pipe or a device) is no regular file (symbolic links are a Unix test; the Windows
+    // build has no `std::os::unix`).
+    #[cfg(unix)]
+    {
+        std::fs::remove_file(s.file()).unwrap();
+        std::os::unix::fs::symlink(&d, s.file()).unwrap();
+        assert!(s.load().unwrap_err().contains("not a regular file"));
+    }
     let _ = std::fs::remove_dir_all(d);
 }
 
+#[cfg(unix)]
 #[test]
 fn a_planted_link_at_the_temporary_name_is_not_followed() {
     let d = dir("planted");
@@ -149,6 +154,7 @@ fn a_planted_link_at_the_temporary_name_is_not_followed() {
     let _ = std::fs::remove_dir_all(d);
 }
 
+#[cfg(unix)]
 #[test]
 fn a_named_pipe_is_refused_without_being_opened() {
     let d = dir("fifo");
