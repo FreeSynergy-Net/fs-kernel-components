@@ -13,7 +13,7 @@ use fs_components_app::{
     AppWidget, FileLanguageControl, FrontendItem, LanguageControl, Menu, Screen, StandardCallbacks,
     StandardMenus,
 };
-use fs_components_words::{LanguageSetting, Locale};
+use fs_kernel_words::{LanguageSetting, Locale};
 
 use super::Harness;
 use super::fixture::Target;

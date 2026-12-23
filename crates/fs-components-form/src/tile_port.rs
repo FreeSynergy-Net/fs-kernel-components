@@ -30,7 +30,7 @@ mod tests {
     use std::sync::Arc;
 
     use fs_components_styles::StyleId;
-    use fs_components_words::Locale;
+    use fs_kernel_words::Locale;
 
     use super::{NoTilePort, TilePort};
     use crate::drive::Drive;

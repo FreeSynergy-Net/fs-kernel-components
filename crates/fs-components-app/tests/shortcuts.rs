@@ -12,7 +12,7 @@ use fs_components_app::commands::{
     Command, FocusContext, KeyPress, Keymap, Modifiers, Outcome, Platform, Shortcut,
 };
 use fs_components_app::{AppWidget, Status};
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 use menu_model_common::{commands, say};
 use shortcuts_common::{C, DELETE, N, S, key, log, program, release, status};
 

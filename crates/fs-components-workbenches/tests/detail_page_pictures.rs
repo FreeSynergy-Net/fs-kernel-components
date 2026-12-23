@@ -22,7 +22,7 @@ use fs_components_core::states::Load;
 use fs_components_render::{Canvas, RenderError, draw_to_png};
 use fs_components_styles::StyleId;
 use fs_components_widgets::detail_page::form_view::{FIELDS, View};
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 
 const SIZE: (u32, u32) = (640, 720);
 

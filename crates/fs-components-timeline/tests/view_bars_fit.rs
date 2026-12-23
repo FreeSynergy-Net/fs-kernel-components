@@ -114,9 +114,9 @@ fn picture_of_the_gantt_with_german_texts() {
     let Some(dir) = std::env::var_os("FS_BARS_PICTURES") else {
         return;
     };
-    let de = fs_components_words::Locale::parse("de").unwrap();
+    let de = fs_kernel_words::Locale::parse("de").unwrap();
     let t = bars_timeline(StyleId::Admin, seed_records())
-        .localised(&de, Arc::new(fs_components_mf2::NeutralDateNames));
+        .localised(&de, Arc::new(fs_kernel_mf2::NeutralDateNames));
     let tree = layout(t.build(GW, GH), GW, GH);
     draw_tree(&tree, GW as u32, GH as u32, "x.png")
         .save(std::path::Path::new(&dir).join("gantt_three_lanes_de_heute-2026-11-16.png"))

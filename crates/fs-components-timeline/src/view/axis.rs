@@ -12,7 +12,7 @@ use blinc_core::{
 use blinc_layout::canvas::canvas;
 use blinc_layout::div::{Div, div};
 use fs_components_fields::Look;
-use fs_components_words::Width;
+use fs_kernel_words::Width;
 
 use super::parts::at;
 use crate::handle::Timeline;

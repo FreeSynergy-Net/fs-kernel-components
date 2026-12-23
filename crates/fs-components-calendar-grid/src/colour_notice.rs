@@ -6,7 +6,7 @@
 use blinc_layout::div::{Div, div};
 use blinc_layout::prelude::text;
 use fs_components_styles::{ContentLook, Palette};
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 
 use crate::calendar_core::BarEntry;
 use crate::texts::CalendarTexts;

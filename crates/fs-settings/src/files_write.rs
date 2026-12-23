@@ -3,7 +3,7 @@
 //!
 //! Write: read the whole table (an unreadable or broken file is NEVER overwritten: other blocks' keys would be lost),
 //! set or remove the one key, write a new file beside it (`create_new`, 0600), sync, rename over the old one, sync the
-//! folder (as fs-components-words `setting.rs:122-140`). Two programs writing the same file at the same moment lose no
+//! folder (as fs-kernel-words `setting.rs:122-140`). Two programs writing the same file at the same moment lose no
 //! change (b7 decision O16, not "last wins"): the whole read-change-replace runs under an exclusive file lock
 //! (`flock` on Unix, `LockFileEx` on Windows; `std::fs::File::lock`) on `.settings.lock` beside the profile; the lock
 //! is on that file, not on the profile, because the rename replaces the profile. The index files of the named profiles

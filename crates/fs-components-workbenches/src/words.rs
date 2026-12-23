@@ -4,9 +4,9 @@
 //! the block menu; `Default` is English. A program may still fill the fields with its own words (the wiki does, from its own
 //! files); the point of these files is that a frontend shown in German is German everywhere, also without a program's words.
 
-use fs_components_mf2::{Mf2Texts, Source, check_pairs, language_files};
+use fs_kernel_mf2::{Mf2Texts, Source, check_pairs, language_files};
 use fs_components_widgets::{SlashLabels, TitleLabels};
-use fs_components_words::{Args, Locale, Localized, TextId, Words};
+use fs_kernel_words::{Args, Locale, Localized, TextId, Words};
 
 use crate::{Labels, WikiLabels};
 

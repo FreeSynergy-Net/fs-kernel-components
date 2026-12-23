@@ -19,7 +19,7 @@ use fs_components_core::states::Load;
 use fs_components_styles::StyleId;
 use fs_components_widgets::plan::STYLES;
 use fs_components_widgets::quick_add::form_view::{QuickForm, View, WIDGET};
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 
 type Log = Arc<Mutex<Vec<String>>>;
 

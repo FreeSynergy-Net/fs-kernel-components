@@ -9,7 +9,7 @@
 use fs_components_styles::{IconName, icon_names};
 use fs_kernel_types::values::{ContactValue, EmailAddress};
 
-use fs_components_words::TextId;
+use fs_kernel_words::TextId;
 
 use super::email_line::EmailLine;
 use crate::field::{BasicField, Segment, is_blank};

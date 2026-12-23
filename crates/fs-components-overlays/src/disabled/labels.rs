@@ -2,8 +2,8 @@
 //!
 //! Pattern: Factory method (`Localized::for_locale`) over embedded `MessageFormat` 2 files (ADR 0057); `Default` is English.
 
-use fs_components_mf2::{Mf2Texts, Source, language_files};
-use fs_components_words::{Locale, Localized};
+use fs_kernel_mf2::{Mf2Texts, Source, language_files};
+use fs_kernel_words::{Locale, Localized};
 
 /// The words of a disabled control.
 #[non_exhaustive]
@@ -13,7 +13,7 @@ pub struct Labels {
     pub unsupported: String,
 }
 
-/// The two language files; `fs_components_mf2::check_pairs(TEXTS)` must be empty (a test asserts it).
+/// The two language files; `fs_kernel_mf2::check_pairs(TEXTS)` must be empty (a test asserts it).
 pub const TEXTS: &[Source] = language_files!("texts/en.mf2", "texts/de.mf2");
 
 impl Localized for Labels {

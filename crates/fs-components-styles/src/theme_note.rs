@@ -6,8 +6,8 @@
 
 use std::fmt;
 
-use fs_components_mf2::{Source, language_files};
-use fs_components_words::{Args, Said, TextId, Words};
+use fs_kernel_mf2::{Source, language_files};
+use fs_kernel_words::{Args, Said, TextId, Words};
 
 use crate::theme_css::CssThemeError;
 

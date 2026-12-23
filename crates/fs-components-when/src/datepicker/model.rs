@@ -2,7 +2,7 @@
 //!
 //! Pattern: Value object functions — text and names in, a value out; no Blinc, nothing remembered.
 
-use fs_components_words::{DateNames, Width};
+use fs_kernel_words::{DateNames, Width};
 
 use crate::Day;
 use crate::texts::DayWords;

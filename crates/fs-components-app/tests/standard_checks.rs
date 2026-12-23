@@ -10,7 +10,7 @@ use fs_components_app::{
     AppError, AppWidget, FrontendItem, LanguageChoice, LanguageControl, MenuEntry, Scope, Screen,
     StandardCallbacks, StandardMenus,
 };
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 use menu_common::fixture::Target;
 use menu_common::standard::{fixture, labels, menus};
 

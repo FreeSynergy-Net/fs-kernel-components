@@ -3,9 +3,9 @@
 //!
 //! Tests: no drawing.
 
-use fs_components_mf2::check_pairs;
+use fs_kernel_mf2::check_pairs;
 use fs_components_widgets::select::{Entry, Labels, Mode, Props, State, TEXTS};
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 
 fn three() -> Vec<Entry> {
     vec![

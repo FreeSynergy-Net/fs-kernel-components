@@ -14,7 +14,7 @@ use fs_components_core::icon::Tone;
 use fs_components_core::icon_named::icon_named;
 use fs_components_form::capability::Told;
 use fs_components_form::sorting::{ColumnKey, SortDirection, SortState};
-use fs_components_words::TextId;
+use fs_kernel_words::TextId;
 use fs_kernel_types::contract_name::CheckedName;
 
 use super::{ColumnLayout, HeadMetrics, LayoutProblem, Place, RowTableState, words};

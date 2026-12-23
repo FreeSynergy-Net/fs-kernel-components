@@ -24,7 +24,7 @@ use fs_components_core::states::Load;
 use fs_components_styles::StyleId;
 use fs_components_widgets::disabled::Why;
 use fs_components_widgets::toolbar::form_view::{View, items};
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 
 /// What was fired: the trigger, the entry and the record.
 type Fired = (String, Option<String>, Option<String>);

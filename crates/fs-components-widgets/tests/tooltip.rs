@@ -171,7 +171,7 @@ fn a_press_opens_the_bubble_and_it_stays_until_escape() {
 #[test]
 fn the_words_of_a_disabled_control_come_in_both_languages() {
     use fs_components_widgets::disabled::TEXTS;
-    assert_eq!(fs_components_mf2::check_pairs(TEXTS), Vec::<String>::new());
+    assert_eq!(fs_kernel_mf2::check_pairs(TEXTS), Vec::<String>::new());
 }
 
 #[test]

@@ -4,7 +4,7 @@
 
 use blinc_layout::div::{Div, div};
 use fs_components_fields::Look;
-use fs_components_words::Width;
+use fs_kernel_words::Width;
 
 use super::item_drag;
 use super::parts::{Pieces, at, bar_text, chip, item_look};

@@ -5,8 +5,8 @@
 
 use std::collections::BTreeMap;
 
-use fs_components_mf2::{Mf2Texts, Source, language_files};
-use fs_components_words::{Locale, Localized};
+use fs_kernel_mf2::{Mf2Texts, Source, language_files};
+use fs_kernel_words::{Locale, Localized};
 
 use crate::kinds::Decimal;
 use crate::number_format::{CldrNumberFormats, NumberFormat, NumberFormatSource};

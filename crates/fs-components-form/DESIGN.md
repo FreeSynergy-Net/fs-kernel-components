@@ -1,6 +1,6 @@
 # fs-components-form - Design
 
-The neutral part of the contract between a component and its host: no toolkit type, no `blinc*` crate (checked with `cargo tree -p fs-components-form | grep -i blinc`, which must be empty). Dependencies: `fs-components-mf2`, `-styles`, `-words`.
+The neutral part of the contract between a component and its host: no toolkit type, no `blinc*` crate (checked with `cargo tree -p fs-components-form | grep -i blinc`, which must be empty). Dependencies: `fs-kernel-mf2`, `-styles`, `-words`.
 
 ## Pattern, chosen first (and why)
 

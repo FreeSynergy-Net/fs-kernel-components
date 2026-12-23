@@ -16,7 +16,7 @@ use fs_components_core::keys::Key;
 use fs_components_core::states::Load;
 use fs_components_styles::StyleId;
 use fs_components_widgets::tabs::form_view::View;
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 
 /// Records every call; `open` is allowed for the keys in `allowed`.
 struct Host {

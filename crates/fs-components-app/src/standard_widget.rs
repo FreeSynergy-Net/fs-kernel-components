@@ -4,7 +4,7 @@
 
 use std::sync::Arc;
 
-use fs_components_words::{Args, Locale, TextId, Words};
+use fs_kernel_words::{Args, Locale, TextId, Words};
 
 use crate::AppWidget;
 use crate::error::AppError;

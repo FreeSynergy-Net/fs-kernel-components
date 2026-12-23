@@ -9,7 +9,7 @@ use std::path::PathBuf;
 use fs_components_filepicker::{
     Answer, ChooserError, FakeChooser, FileChooser, Filter, Labels, Mode, OpenRequest, ProblemCode,
 };
-use fs_components_words::{Locale, Localized};
+use fs_kernel_words::{Locale, Localized};
 
 fn request(mode: Mode) -> OpenRequest {
     OpenRequest::new(mode, &Labels::default())

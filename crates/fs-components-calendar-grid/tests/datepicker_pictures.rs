@@ -10,9 +10,9 @@ use std::sync::Arc;
 use blinc_layout::div::div;
 use fs_components_calendar_grid::{DatePicker, Day};
 use fs_components_fields::{KeysAsText, Look};
-use fs_components_mf2::{DateDir, date_names};
+use fs_kernel_mf2::{DateDir, date_names};
 use fs_components_styles::StyleId;
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 use ui::{draw_tree, layout_with, serial};
 
 const W: f32 = 600.0;
@@ -21,7 +21,7 @@ const H: f32 = 330.0;
 fn picture(tag: &str, open: bool, dark: bool, stem: &str) {
     let dir = DateDir::new(
         std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("../fs-components-mf2/tests/data/packed"),
+            .join("../fs-components-core/tests/data/packed"),
     );
     let locale = Locale::parse(tag).unwrap();
     ui::set_dark(dark);

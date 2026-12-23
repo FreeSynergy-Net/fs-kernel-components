@@ -14,7 +14,7 @@ use blinc_layout::div::{Div, div};
 use fs_components_core::form_read::FormInput;
 use fs_components_core::form_view::prelude::*;
 use fs_components_core::row_commands::{FireRow, RowEvents};
-use fs_components_words::Localized;
+use fs_kernel_words::Localized;
 
 use super::{Breadcrumb, Crumb, Labels};
 use fs_components_core::form_write::trigger::ACTIVATE;

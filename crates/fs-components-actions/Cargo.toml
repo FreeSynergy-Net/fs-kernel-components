@@ -13,7 +13,7 @@ fs-kernel-types.workspace = true
 # The offers (`OffersSource`, `Offers`, `OffersScope`): released in 0.7.17 (kit cards 0.7.18).
 fs-kernel-interfaces = { version = "0.8.6", registry = "freesynergy" }
 # `Common`: the one reference to a shared text object.
-fs-components-words = { path = "../fs-components-words", version = "0.18.0" }
+fs-kernel-words = { version = "0.17.0", registry = "freesynergy" }
 serde = { version = "1", features = ["derive"] }
 toml = "0.8"
 

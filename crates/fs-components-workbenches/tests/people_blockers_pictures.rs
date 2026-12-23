@@ -23,7 +23,7 @@ use fs_components_widgets::grid::form_view::View as ListView;
 use fs_components_widgets::table::form_view::View as TableView;
 use fs_components_widgets::toolbar::form_view::View as BarView;
 use fs_components_widgets::{IconTheme, set_icon_theme};
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 
 const SIZE: (u32, u32) = (900, 520);
 

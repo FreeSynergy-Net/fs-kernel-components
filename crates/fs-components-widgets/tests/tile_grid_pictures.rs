@@ -25,7 +25,7 @@ use fs_components_core::form_write::NoWrite;
 use fs_components_core::states::Load;
 use fs_components_styles::StyleId;
 use fs_components_widgets::tile_grid::form_view::View;
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 
 const FACTS: [(&str, &str); 4] = [
     ("organizations", "Organization"),

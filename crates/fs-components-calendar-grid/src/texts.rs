@@ -2,18 +2,18 @@
 //!
 //! Pattern: Chain of Responsibility — the sentence of the host (`ctx.say`) answers first; when it answers with the key itself
 //! (it has no sentence, the rule of `said_or`), the catalog of the calendar components (`texts/*.mf2`, ADR 0057, read by
-//! `fs-components-mf2`) answers; when that has none either, the key stays. There is no table of words in code. The keys are the
+//! `fs-kernel-mf2`) answers; when that has none either, the key stays. There is no table of words in code. The keys are the
 //! ids of the catalog (`calendar-view-day`); the names of weekdays and months are not here, they are the CLDR names of
-//! `DrawCtx.dates` (`fs_components_words::DateNames`).
+//! `DrawCtx.dates` (`fs_kernel_words::DateNames`).
 
 use std::sync::Arc;
 
 use fs_components_fields::Say;
-use fs_components_mf2::{Mf2Texts, Source, check_pairs, language_files};
+use fs_kernel_mf2::{Mf2Texts, Source, check_pairs, language_files};
 use fs_components_when::{DayWords, WhenTexts};
-use fs_components_words::{Args, Locale, TextId, Words};
+use fs_kernel_words::{Args, Locale, TextId, Words};
 
-/// The two language files; `fs_components_mf2::check_pairs(TEXTS)` must be empty (a test asserts it).
+/// The two language files; `fs_kernel_mf2::check_pairs(TEXTS)` must be empty (a test asserts it).
 pub const TEXTS: &[Source] = language_files!("texts/en.mf2", "texts/de.mf2");
 
 /// The ids the grid asks for (a test holds them equal to the catalog).

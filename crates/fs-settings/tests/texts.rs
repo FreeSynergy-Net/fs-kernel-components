@@ -1,7 +1,7 @@
 //! L8: the text files of the crate (MessageFormat 2) are sound and complete.
 mod support;
 
-use fs_components_mf2::{Source, check_pairs};
+use fs_kernel_mf2::{Source, check_pairs};
 use fs_settings::{Declares, TEXT_DE, TEXT_EN};
 use support::shell;
 

@@ -15,7 +15,7 @@ use fs_components_core::page_scope::{MemoryScope, PageScope};
 use fs_components_core::states::Load;
 use fs_components_styles::StyleId;
 use fs_components_widgets::select::{ONE_CHILD, RecordNames};
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 use select_removal_rig::{SCOPE, input};
 
 struct ReadOnly;

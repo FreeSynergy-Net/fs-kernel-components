@@ -23,7 +23,7 @@ use fs_components_form::state::{Allowed, Aspect, HasState, Reason};
 use fs_components_primitives::FIELD_FONT_CLASS;
 use fs_components_styles::StyleId;
 use fs_components_when::{Day, MonthEvents, MonthSetup, SmallMonth, WhenComponent, WhenSetup};
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 use fs_kernel_decision::Ruling;
 use fs_kernel_types::BasicType;
 use fs_kernel_types::contract_name::CheckedName;

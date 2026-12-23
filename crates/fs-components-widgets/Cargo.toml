@@ -31,8 +31,8 @@ fs-components-lists = { path = "../fs-components-lists", version = "0.18.0" }
 fs-components-measures ={ path = "../fs-components-measures", version = "0.18.0" }
 fs-components-overlays ={ path = "../fs-components-overlays", version = "0.18.0" }
 fs-components-styles = { path = "../fs-components-styles", version = "0.18.0" }
-fs-components-words = { path = "../fs-components-words", version = "0.18.0" }
-fs-components-mf2 = { path = "../fs-components-mf2", version = "0.18.0" }
+fs-kernel-words = { version = "0.17.0", registry = "freesynergy" }
+fs-kernel-mf2 = { version = "0.17.0", registry = "freesynergy" }
 base64 = "0.22"
 # `message-thread`: a message in markdown is drawn by the reading view of the rich-text component (its blocks are `fs-components-editor`'s).
 fs-components-rich = { path = "../fs-components-rich", version = "0.18.0" }

@@ -2,9 +2,9 @@
 //!
 //! Tests: Model tests over the words.
 
-use fs_components_mf2::check_pairs;
+use fs_kernel_mf2::check_pairs;
 use fs_components_widgets::slash_menu::{SlashLabels, TEXTS};
-use fs_components_words::{Locale, Localized};
+use fs_kernel_words::{Locale, Localized};
 
 #[test]
 fn the_menu_has_german_and_english_words_for_every_block_type() {

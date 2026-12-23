@@ -18,7 +18,7 @@ use fs_components_form::form_read::{FormInput, FormRow};
 use fs_components_form::form_write::NoWrite;
 use fs_components_form::load_state::Load;
 use fs_components_styles::StyleId;
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 pub use menu_common::Harness;
 
 /// The words the settings are shown with (a key nobody knows is shown as it is).

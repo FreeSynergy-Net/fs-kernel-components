@@ -5,7 +5,7 @@
 use std::collections::HashMap;
 use std::sync::LazyLock;
 
-use fs_components_mf2::{Source, language_files};
+use fs_kernel_mf2::{Source, language_files};
 use fs_kernel_registry::Registry;
 
 use super::kinds::{ActorKindMark, Ai, KindKey, Unnamed, Unreadable};

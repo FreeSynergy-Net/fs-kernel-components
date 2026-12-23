@@ -11,7 +11,7 @@ use super::menu_model_common::{arrangement, commands, say};
 use blinc_core::events::event_types::{KEY_DOWN, KEY_UP};
 use fs_components_app::commands::{Command, KeyNames, Keymap, MenuItem, Platform, resolve};
 use fs_components_app::{AppWidget, Menu, ModelTexts, Status};
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 
 pub type Log = Arc<Mutex<Vec<String>>>;
 

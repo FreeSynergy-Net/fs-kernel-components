@@ -8,7 +8,7 @@
 
 use fs_components_styles::IconName;
 
-use fs_components_words::TextId;
+use fs_kernel_words::TextId;
 
 use crate::count::Counting;
 use crate::keyboard::KeyboardKind;

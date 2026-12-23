@@ -22,9 +22,9 @@ use fs_components_app::{
     AppWidget, FileLanguageControl, FrontendItem, MenuEntry, Screen, StandardCallbacks,
     StandardMenus,
 };
-use fs_components_mf2::{Mf2Texts, Source};
+use fs_kernel_mf2::{Mf2Texts, Source};
 use fs_components_render::{Canvas, RenderError, draw_to_png};
-use fs_components_words::{LanguageSetting, Locale};
+use fs_kernel_words::{LanguageSetting, Locale};
 use image::RgbaImage;
 use menu_common::fixture::{Target, entry};
 use menu_common::{Harness, composed};
@@ -192,7 +192,7 @@ fn a_narrow_window_folds_the_next_level_to_the_left_and_keeps_the_panel_under_it
 
 #[test]
 fn the_demo_words_are_paired_so_no_word_of_the_picture_is_in_one_language_only() {
-    assert_eq!(fs_components_mf2::check_pairs(DEMO), Vec::<String>::new());
+    assert_eq!(fs_kernel_mf2::check_pairs(DEMO), Vec::<String>::new());
 }
 
 /// The View menu alone, open: the program's own views in the language (Kacheln, Liste / Tiles, List), then Frontends.

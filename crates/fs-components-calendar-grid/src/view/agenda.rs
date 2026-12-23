@@ -7,7 +7,7 @@
 use blinc_layout::div::{Div, div};
 use blinc_layout::widgets::scroll::scroll;
 use fs_components_fields::Look;
-use fs_components_words::Width;
+use fs_kernel_words::Width;
 
 use super::parts::{item_look, stripe, time_of};
 use crate::Day;

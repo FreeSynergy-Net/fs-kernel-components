@@ -15,7 +15,7 @@ use fs_components_core::states::Load;
 use fs_components_core::view_choice::{ViewChoice, ViewName};
 use fs_components_fields::{Look, Say};
 use fs_components_styles::StyleId;
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 use fs_kernel_types::CheckedName;
 
 fn view(word: &str) -> ViewName {

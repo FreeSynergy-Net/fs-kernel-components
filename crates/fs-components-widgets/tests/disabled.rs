@@ -49,7 +49,7 @@ fn g2_the_reason_is_a_tooltip_the_control_names() {
         Labels::default().unsupported,
         "Not finished yet. Coming in a later version."
     );
-    assert_eq!(fs_components_mf2::check_pairs(TEXTS), Vec::<String>::new());
+    assert_eq!(fs_kernel_mf2::check_pairs(TEXTS), Vec::<String>::new());
 }
 
 #[test]

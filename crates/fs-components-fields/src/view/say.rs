@@ -4,7 +4,7 @@
 //! comes out. The keys are `field.<type>`, `label.<type>.<part>`, `hint.<type>.<part>` and the
 //! `problem.*` keys of [`crate::Problem::key`].
 
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 
 use crate::number_format::{CldrNumberFormats, NumberFormat, NumberFormatSource};
 

@@ -11,7 +11,7 @@
 //!
 //! The program's folder is its short name WITHOUT `fs-` (`texts`, not `fs-texts`): `freesynergy/texts/settings.toml`.
 //!
-//! As in fs-components-words `setting.rs:25-33`: a relative `$XDG_*` is ignored. Checked before opening: a regular file of
+//! As in fs-kernel-words `setting.rs:25-33`: a relative `$XDG_*` is ignored. Checked before opening: a regular file of
 //! at most 64 KiB. One handle serves one program (`program`); [`SettingsStore::write`] refuses another program's profile (the
 //! crate's promise, not a security border: same user, same files; draft O9).
 //!

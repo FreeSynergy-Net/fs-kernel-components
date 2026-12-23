@@ -12,7 +12,7 @@ mod ui;
 use colour::{Shot, draw, look, rgb, rows, stripe};
 use fs_components_calendar_grid::colour_notice::lines;
 use fs_components_styles::StyleId;
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 use ui::serial;
 
 #[test]

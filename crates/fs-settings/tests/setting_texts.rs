@@ -2,7 +2,7 @@
 //! package without names.
 mod support;
 
-use fs_components_words::{
+use fs_kernel_words::{
     Args, CommonTexts, Said, Templates, TextId, Words, add_texts, common_texts,
 };
 use fs_kernel_types::{BasicValue, CommonSets, Language, LanguageChain, ObjectName, Surroundings};

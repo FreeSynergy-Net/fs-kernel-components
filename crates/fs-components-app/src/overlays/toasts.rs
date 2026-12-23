@@ -9,7 +9,7 @@ use blinc_layout::widgets::overlay_stack::{OverlayBuilder, OverlayHandle};
 use fs_components_form::form_view::said_or;
 use fs_components_widgets::states::Severity;
 use fs_components_widgets::toast::{Toast, Toasts};
-use fs_components_words::Words;
+use fs_kernel_words::Words;
 
 use std::sync::{Arc, Mutex, PoisonError};
 
@@ -30,10 +30,10 @@ impl BlincOverlays {
         if said != key {
             return said;
         }
-        crate::texts::shell_texts(&fs_components_words::Locale::english())
+        crate::texts::shell_texts(&fs_kernel_words::Locale::english())
             .say(
-                &fs_components_words::TextId::new(key),
-                &fs_components_words::Args::new(),
+                &fs_kernel_words::TextId::new(key),
+                &fs_kernel_words::Args::new(),
             )
             .text()
             .to_owned()

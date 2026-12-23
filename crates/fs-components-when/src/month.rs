@@ -7,7 +7,7 @@ use std::sync::Arc;
 
 use blinc_layout::div::Div;
 use fs_components_fields::{Look, Say};
-use fs_components_words::{DateNames, Locale};
+use fs_kernel_words::{DateNames, Locale};
 
 use crate::Day;
 

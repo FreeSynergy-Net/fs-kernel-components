@@ -3,13 +3,13 @@
 //! Pattern: Factory method (`Localized::for_locale`) over embedded `MessageFormat` 2 files (ADR 0057); `Default` is English.
 //! Problems are made into a sentence here from their code and parameters, nowhere else.
 
-use fs_components_mf2::{Mf2Texts, Source, language_files};
-use fs_components_words::{Args, Locale, Localized, TextId, Words};
+use fs_kernel_mf2::{Mf2Texts, Source, language_files};
+use fs_kernel_words::{Args, Locale, Localized, TextId, Words};
 
 use crate::problem::Problem;
 use crate::request::Mode;
 
-/// The two language files; `fs_components_mf2::check_pairs(TEXTS)` must be empty (a test asserts it).
+/// The two language files; `fs_kernel_mf2::check_pairs(TEXTS)` must be empty (a test asserts it).
 pub const TEXTS: &[Source] = language_files!("texts/en.mf2", "texts/de.mf2");
 
 /// The words, made for one language.

@@ -17,8 +17,8 @@ mod common;
 
 use fs_components_core::form_write::{ASK_UNSUPPORTED, GESTURE_UNBOUND};
 use fs_components_kanban::{REFUSED_CODES, WORD_KEYS, WORD_TEXTS, carried_channels, word_id};
-use fs_components_mf2::{Mf2Texts, check_pairs};
-use fs_components_words::Locale;
+use fs_kernel_mf2::{Mf2Texts, check_pairs};
+use fs_kernel_words::Locale;
 
 fn texts(lang: &str) -> Mf2Texts {
     Mf2Texts::new(WORD_TEXTS, &Locale::parse(lang).unwrap())

@@ -12,7 +12,7 @@ use fs_components_core::form_read::FormInput;
 use fs_components_core::form_view::{
     BlincFormView, BlincMounted, DrawCtx, FormView, Mounted, said_or,
 };
-use fs_components_mf2::{Mf2Texts, Source, language_files};
+use fs_kernel_mf2::{Mf2Texts, Source, language_files};
 
 use crate::{MapData, MapPosition, MapSurface, MapViewLabels, Marker};
 

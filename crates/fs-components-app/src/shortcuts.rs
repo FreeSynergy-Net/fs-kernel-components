@@ -10,7 +10,7 @@ use std::sync::Arc;
 
 use blinc_layout::widgets::text_input::has_focused_text_input;
 use fs_components_commands::{CommandId, FocusContext, KeyPress, Keymap, Outcome, TextKey};
-use fs_components_words::{Args, Locale, TextId, Words};
+use fs_kernel_words::{Args, Locale, TextId, Words};
 
 use crate::key_events::press_from_code;
 use crate::menu_overlay;

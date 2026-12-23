@@ -110,7 +110,7 @@ fn a_right_click_on_the_page_tells_menu_for_its_record() {
         fs_components_core::form_view::PlaceInfo::default(),
         (fs_components_styles::StyleId::Admin, false),
         Arc::new(str::to_owned),
-        fs_components_words::Locale::english(),
+        fs_kernel_words::Locale::english(),
         Arc::new(Lines(Arc::clone(&log))),
         Arc::new(page_input),
     );

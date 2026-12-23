@@ -12,7 +12,7 @@ use fs_components_widgets::focus::FocusTo;
 use fs_components_widgets::live::Live;
 use fs_components_widgets::popover::{Labels, Popover};
 use fs_components_widgets::{Tone, icon_names, icon_stroked};
-use fs_components_words::{DateNames, Locale, Localized};
+use fs_kernel_words::{DateNames, Locale, Localized};
 
 use super::core::Core;
 use super::model::{Typed, read_typed, shown};

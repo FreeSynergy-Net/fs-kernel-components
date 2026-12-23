@@ -19,7 +19,7 @@ use fs_components_core::form_view::BlincFormView;
 use fs_components_core::states::Load;
 use fs_components_widgets::message_thread::form_view::View;
 use fs_components_widgets::message_thread::{KEYS, TEXTS, pairs_missing};
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 use thread_support::{ANNA, ME, count, ctx, drawn, host, input, mount, msg, texts, texts_in};
 
 #[test]

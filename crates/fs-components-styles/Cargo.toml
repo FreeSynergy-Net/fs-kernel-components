@@ -23,9 +23,9 @@ fs-kernel-catalogs.workspace = true
 # The descriptors of the built-in styles (`themes/<name>/theme.toml`).
 toml = "0.8"
 # Display words of the stack notes go through `Words` (ADR 0057); std only.
-fs-components-words = { path = "../fs-components-words", version = "0.18.0" }
+fs-kernel-words = { version = "0.17.0", registry = "freesynergy" }
 # The language files of the stack notes are MessageFormat 2 (`theme_note::TEXTS`).
-fs-components-mf2 = { path = "../fs-components-mf2", version = "0.18.0" }
+fs-kernel-mf2 = { version = "0.17.0", registry = "freesynergy" }
 
 [dev-dependencies]
 # The surroundings the style texts are read in.

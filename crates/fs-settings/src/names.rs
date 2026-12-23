@@ -203,7 +203,7 @@ fn windows_device(w: &str) -> bool {
 }
 
 /// The name of a program whose profile is meant (`tasks`), the same form as the folder name of ADR 0057
-/// (fs-components-words `setting.rs:37`), at most 32 bytes. It becomes a folder name: no `/`, no `..`. The word `language`
+/// (fs-kernel-words `setting.rs:37`), at most 32 bytes. It becomes a folder name: no `/`, no `..`. The word `language`
 /// is reserved: `freesynergy/language` is the old language file of ADR 0057 (review N4).
 ///
 /// Read tolerantly, written strictly (the principle, as for the persons and times at the border): `fs-texts` and `texts` are the same program, the name is kept as the SHORT

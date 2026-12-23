@@ -11,7 +11,7 @@ use fs_components_core::form_view::prelude::*;
 use fs_components_fields::Look;
 use fs_components_form::form_read::FormInput;
 use fs_components_widgets::disabled::Labels;
-use fs_components_words::Localized;
+use fs_kernel_words::Localized;
 
 use super::adapt::items;
 use super::env::Env;

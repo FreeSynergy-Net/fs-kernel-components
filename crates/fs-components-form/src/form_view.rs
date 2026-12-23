@@ -6,9 +6,9 @@
 
 use std::sync::Arc;
 
-use fs_components_mf2::NeutralDateNames;
+use fs_kernel_mf2::NeutralDateNames;
 use fs_components_styles::{Style, StyleId};
-use fs_components_words::{DateNames, Locale};
+use fs_kernel_words::{DateNames, Locale};
 use fs_kernel_types::{Clock, SystemClock};
 
 use crate::contents::{Contents, NoContents};
@@ -47,8 +47,8 @@ pub struct DrawCtx {
     pub reread: Arc<dyn Fn() -> FormInput + Send + Sync>,
     /// The names of weekdays and months, the titles of months and days, and the first day of the week, in the language of
     /// `locale` (CLDR over ICU4X, from the same language package as the texts). The host builds it ONCE per language
-    /// (`fs_components_mf2::date_names`); the setting `fs.shell.week-start` comes in as `-u-fw-<day>` of the locale
-    /// (`fs_components_words::with_week_start`). A component never holds a table of such words. [`DrawCtx::new`] gives the
+    /// (`fs_kernel_mf2::date_names`); the setting `fs.shell.week-start` comes in as `-u-fw-<day>` of the locale
+    /// (`fs_kernel_words::with_week_start`). A component never holds a table of such words. [`DrawCtx::new`] gives the
     /// neutral names (ISO forms, week on Monday); [`DrawCtx::with_dates`] replaces them.
     pub dates: Arc<dyn DateNames>,
     /// What "now" is: a component reads the day of today from here and never from the system time. [`DrawCtx::new`] gives

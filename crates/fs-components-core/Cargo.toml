@@ -14,8 +14,8 @@ blinc_layout.workspace = true
 blinc_cn.workspace = true
 blinc_theme.workspace = true
 fs-components-styles = { path = "../fs-components-styles", version = "0.18.0" }
-fs-components-words = { path = "../fs-components-words", version = "0.18.0" }
-fs-components-mf2 = { path = "../fs-components-mf2", version = "0.18.0" }
+fs-kernel-words = { version = "0.17.0", registry = "freesynergy" }
+fs-kernel-mf2 = { version = "0.17.0", registry = "freesynergy" }
 fs-components-form = { path = "../fs-components-form", version = "0.18.0" }
 # `standard_commands()`: the key of the gesture `open` is a command of the shared set.
 fs-components-commands = { path = "../fs-components-commands", version = "0.18.0" }

@@ -2,7 +2,7 @@
 //!
 //! Pattern: Value object functions — values and names in, a state out; no Blinc, nothing remembered.
 
-use fs_components_words::DateNames;
+use fs_kernel_words::DateNames;
 
 use crate::Day;
 use crate::model::{Mode, Slot, Variant};

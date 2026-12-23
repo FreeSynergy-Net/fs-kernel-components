@@ -24,8 +24,8 @@ use fs_components_kanban::scroll;
 use fs_components_kanban::{
     Action, BoardBench, BoardState, Card, Column, Labels, MemoryBoard, TEXTS,
 };
-use fs_components_mf2::check_pairs;
-use fs_components_words::{Locale, Localized};
+use fs_kernel_mf2::check_pairs;
+use fs_kernel_words::{Locale, Localized};
 
 fn column(key: &str, cards: &[&str]) -> Column {
     let mut c = Column::new(key, key);

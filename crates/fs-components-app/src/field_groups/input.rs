@@ -19,7 +19,7 @@ use fs_components_when::WhenFace;
 use fs_components_widgets::disabled::Labels;
 use fs_components_widgets::live::Live;
 use fs_components_widgets::person_picker::CandidateSource;
-use fs_components_words::DateNames;
+use fs_kernel_words::DateNames;
 
 pub(super) use super::input_parts::text_of;
 use super::input_parts::{choice, count, palette_of, quiet};

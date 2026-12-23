@@ -15,9 +15,9 @@ use fs_components_calendar_grid::datepicker::{Typed, read_typed, shown};
 use fs_components_calendar_grid::texts::Chain;
 use fs_components_calendar_grid::{DatePicker, Day, Slot};
 use fs_components_fields::{KeysAsText, Look};
-use fs_components_mf2::{DateDir, NeutralDateNames, date_names};
+use fs_kernel_mf2::{DateDir, NeutralDateNames, date_names};
 use fs_components_styles::StyleId;
-use fs_components_words::{DateNames, Locale};
+use fs_kernel_words::{DateNames, Locale};
 use ui::{Input, frame, layout, serial};
 
 fn d(y: i32, m: u8, dd: u8) -> Day {
@@ -49,7 +49,7 @@ fn heard(log: &Log) -> Vec<String> {
 fn german() -> Arc<dyn DateNames> {
     let dir = DateDir::new(
         std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("../fs-components-mf2/tests/data/packed"),
+            .join("../fs-components-core/tests/data/packed"),
     );
     date_names(&dir, &Locale::parse("de").unwrap())
 }
@@ -160,7 +160,7 @@ fn the_head_of_the_month_says_the_month_in_the_language() {
         let locale = Locale::parse(tag).unwrap();
         let dir = DateDir::new(
             std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-                .join("../fs-components-mf2/tests/data/packed"),
+                .join("../fs-components-core/tests/data/packed"),
         );
         let p = DatePicker::new(
             "dp",

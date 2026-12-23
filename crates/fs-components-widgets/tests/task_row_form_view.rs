@@ -18,7 +18,7 @@ use fs_components_core::states::Load;
 use fs_components_styles::StyleId;
 use fs_components_widgets::plan::form_view::{View, WIDGET};
 use fs_components_widgets::plan::{STYLES, Tick, read_rows};
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 
 const W: f32 = 700.0;
 const H: f32 = 400.0;

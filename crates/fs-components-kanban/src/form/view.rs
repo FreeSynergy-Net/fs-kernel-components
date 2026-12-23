@@ -17,7 +17,7 @@ use fs_components_core::form_write::{FormWrite, WriteArg};
 use fs_components_fields::{Look, Say};
 use fs_components_widgets::dialogs::{Labels, modal};
 use fs_components_widgets::row_commands::{FireRow, RowEvents};
-use fs_components_words::Localized;
+use fs_kernel_words::Localized;
 
 use super::ask::Ask;
 use super::detail::FormDetail;
@@ -230,7 +230,7 @@ mod tests {
             fs_components_core::form_view::PlaceInfo::default(),
             (StyleId::Admin, false),
             Arc::new(str::to_owned),
-            fs_components_words::Locale::english(),
+            fs_kernel_words::Locale::english(),
             module,
             Arc::new(move || again.0.lock().unwrap().clone()),
         );

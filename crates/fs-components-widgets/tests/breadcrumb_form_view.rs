@@ -26,7 +26,7 @@ use fs_components_core::overlays::{AskRequest, MenuRequest, Overlays};
 use fs_components_core::states::Load;
 use fs_components_styles::StyleId;
 use fs_components_widgets::breadcrumb::form_view::{View, crumbs};
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 
 /// Records the gestures that went through; the key in `refuse` is refused with a code.
 struct Host {

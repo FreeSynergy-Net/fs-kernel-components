@@ -27,7 +27,7 @@ use fs_components_widgets::plan::STYLES;
 use fs_components_widgets::plan::form_view::View;
 use fs_components_widgets::refusal::sentence;
 use fs_components_widgets::row_commands::{FireRow, Outcome, RowCommands};
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 
 type Log = Arc<Mutex<Vec<String>>>;
 

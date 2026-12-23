@@ -7,11 +7,11 @@ use std::sync::Arc;
 use fs_components_fields::{KeysAsText, Look, Say};
 use fs_components_form::choice_source::{ChoiceSource, NoChoices};
 use fs_components_form::secret::{NoSecretSink, SecretSink};
-use fs_components_mf2::NeutralDateNames;
+use fs_kernel_mf2::NeutralDateNames;
 use fs_components_widgets::disabled::Labels;
 use fs_components_widgets::live::Live;
 use fs_components_widgets::person_picker::CandidateSource;
-use fs_components_words::DateNames;
+use fs_kernel_words::DateNames;
 
 use super::input::Ctx;
 use super::sourced::Changed;

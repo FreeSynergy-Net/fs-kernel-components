@@ -14,7 +14,7 @@ use crate::menu_view::{Callbacks, OnChoose, OnSub, OnTrigger};
 use crate::shell::{Shell, Status};
 use crate::texts::shell_texts;
 use crate::widget::{AppWidget, locked};
-use fs_components_words::Locale;
+use fs_kernel_words::Locale;
 
 impl AppWidget {
     /// Put these menus into the title bar; the one handler receives the id of a chosen entry, with no

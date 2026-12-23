@@ -10,7 +10,7 @@ use std::pin::Pin;
 use std::sync::Arc;
 
 use fs_components_actions::{ActionBar, ActionStarter, Outcome};
-use fs_components_words::Readable;
+use fs_kernel_words::Readable;
 use fs_kernel_types::Surroundings;
 use fs_kernel_types::contract_name::{CheckedName, CommandWord};
 

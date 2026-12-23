@@ -13,7 +13,7 @@ use fs_components_widgets::focus::FocusTo;
 use fs_components_widgets::live::Live;
 use fs_components_widgets::popover::{Labels, Popover};
 use fs_components_widgets::{Tone, icon_names, icon_stroked};
-use fs_components_words::{Locale, Localized};
+use fs_kernel_words::{Locale, Localized};
 
 use super::core::Core;
 use super::model::{self, Typed, format};

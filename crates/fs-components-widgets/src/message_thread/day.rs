@@ -6,7 +6,7 @@
 
 use chrono::{DateTime, Datelike};
 use fs_components_core::form_view::{DrawCtx, UtcOffset};
-use fs_components_words::Width;
+use fs_kernel_words::Width;
 
 /// A calendar day.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
