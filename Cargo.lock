@@ -1843,7 +1843,7 @@ dependencies = [
 
 [[package]]
 name = "fs-admin-frontend"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "blinc_animation",
  "blinc_app",
@@ -1865,7 +1865,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "blinc_animation",
  "blinc_app",
@@ -1892,7 +1892,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-actions"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "fs-components-words",
  "fs-kernel-interfaces",
@@ -1904,7 +1904,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-app"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "blinc_app",
  "blinc_cn",
@@ -1938,7 +1938,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-calendar-grid"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "blinc_animation",
  "blinc_app",
@@ -1965,7 +1965,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-canvas"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "blinc_layout",
  "fs-components-catalog",
@@ -1980,7 +1980,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-canvas-blinc"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "blinc_app",
  "blinc_core",
@@ -2001,7 +2001,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-catalog"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "fs-components-contract",
  "fs-kernel-types",
@@ -2012,7 +2012,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-charts"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "blinc_app",
  "blinc_cn",
@@ -2029,7 +2029,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-commands"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "fs-kernel-types",
  "toml 1.2.3+spec-1.1.0",
@@ -2037,14 +2037,14 @@ dependencies = [
 
 [[package]]
 name = "fs-components-contract"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "toml 0.8.23",
 ]
 
 [[package]]
 name = "fs-components-core"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "blinc_cn",
  "blinc_core",
@@ -2069,7 +2069,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-editor"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "pulldown-cmark 0.13.6",
  "syntect",
@@ -2078,7 +2078,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-fields"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "blinc_animation",
  "blinc_app",
@@ -2104,7 +2104,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-filepicker"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "ashpd",
  "blinc_cn",
@@ -2121,7 +2121,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-form"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "fs-components-commands",
  "fs-components-contract",
@@ -2138,7 +2138,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-kanban"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "blinc_animation",
  "blinc_app",
@@ -2164,7 +2164,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-lists"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "blinc_cn",
  "blinc_core",
@@ -2188,7 +2188,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-map"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "async-trait",
  "blinc_app",
@@ -2218,7 +2218,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-measures"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "blinc_cn",
  "blinc_core",
@@ -2232,7 +2232,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-mf2"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "fs-components-words",
  "fs-kernel-types",
@@ -2248,7 +2248,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-overlays"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "blinc_cn",
  "blinc_core",
@@ -2263,7 +2263,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-pictures"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "blinc_core",
  "blinc_layout",
@@ -2281,7 +2281,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-primitives"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "blinc_cn",
  "blinc_core",
@@ -2294,7 +2294,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-render"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "blinc_app",
  "blinc_cn",
@@ -2317,7 +2317,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-replay"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "blinc_cn",
  "blinc_core",
@@ -2341,7 +2341,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-rich"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "blinc_app",
  "blinc_core",
@@ -2356,7 +2356,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-sound"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "fs-components-core",
  "fs-components-styles",
@@ -2366,7 +2366,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-styles"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "blinc_css",
  "csscolorparser",
@@ -2381,7 +2381,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-timeline"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "blinc_animation",
  "blinc_app",
@@ -2406,7 +2406,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-when"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "blinc_cn",
  "blinc_core",
@@ -2428,7 +2428,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-widgets"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "base64",
  "blinc_animation",
@@ -2469,7 +2469,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-words"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "fs-kernel-types",
  "serde",
@@ -2478,7 +2478,7 @@ dependencies = [
 
 [[package]]
 name = "fs-components-workbenches"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "blinc_app",
  "blinc_cn",
@@ -2558,7 +2558,7 @@ dependencies = [
 
 [[package]]
 name = "fs-kernel-components"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "fs-kernel-registry",
  "fs-kernel-types",
@@ -2566,7 +2566,7 @@ dependencies = [
 
 [[package]]
 name = "fs-kernel-components-looks"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "fs-kernel-registry",
  "fs-kernel-types",
@@ -2574,7 +2574,7 @@ dependencies = [
 
 [[package]]
 name = "fs-kernel-components-scene"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "blinc_app",
  "blinc_cn",
@@ -2753,7 +2753,7 @@ dependencies = [
 
 [[package]]
 name = "fs-notification"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "fs-components-commands",
  "fs-components-mf2",
@@ -2784,7 +2784,7 @@ dependencies = [
 
 [[package]]
 name = "fs-settings"
-version = "0.16.0"
+version = "0.16.1"
 dependencies = [
  "async-trait",
  "fs-components-mf2",

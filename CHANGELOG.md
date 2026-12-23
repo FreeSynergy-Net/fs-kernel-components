@@ -2,6 +2,11 @@
 
 Version = tag.
 
+## 0.16.1
+
+- **Changed (behaviour): the divider of the splitter follows the pointer.** While the divider is dragged the panes are resized in place by signals; the contents are drawn once on release, or after a 120 ms pause, and at most every 250 ms (catch-up). The headless drag benchmark went from 15.5 ms to 0.69 ms median per move (test `tests/splitter_drag_perf.rs`). Written with AI help (Claude Sonnet 5.5, worker).
+- **Changed (behaviour): a self-closing toast stays at least `MIN_SHOW_MS` = 3000 ms so it can be read.** `Toasts::min_show(ms)` changes the time; 0 switches it off. Written with AI help (Claude Sonnet 5.5, worker).
+
 ## 0.16.0
 
 - Fixed (tests only): `fs-components-words` `tests/setting.rs` no longer fails to compile on Windows: the symbolic-link and named-pipe tests are Unix-only (`#[cfg(unix)]`). Written with AI help (Claude Sonnet 5.5, worker).
