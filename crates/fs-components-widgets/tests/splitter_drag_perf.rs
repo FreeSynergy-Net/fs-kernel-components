@@ -95,8 +95,6 @@ fn window() -> Window {
         },
     );
     let tree = layout_with(ui, WIDTH, HEIGHT, STYLES);
-    // the gap a window has (`layout_with` sets 0, as the tests of the other widgets want every refresh drawn)
-    fs_components_widgets::live::set_min_gap_ms(u64::MAX);
     let at = Input::centre(&tree, "sp-bar");
     Window {
         tree,
@@ -190,23 +188,35 @@ fn a_drag_move_draws_at_most_the_two_panes() {
 }
 
 #[test]
-fn moves_that_come_faster_than_the_gap_draw_once_and_the_last_one_is_drawn() {
+fn a_drag_move_draws_no_pane_content_at_all_and_the_panes_still_follow() {
     let _g = serial();
     let mut window = window();
     window.press();
-    for _ in 0..MOVES {
+    let width = |window: &Window| {
+        let node = window.tree.query_by_id("sp-first").expect("the first pane");
+        window.tree.get_bounds(node).expect("laid out").width
+    };
+    let before = width(&window);
+    for _ in 0..MOVES / 4 {
         window.move_by(STEP);
     }
-    let [table, _, _] = window.counts.take();
-    assert!(
-        table < MOVES / 4,
-        "{table} table builds for {MOVES} moves in a burst"
+    let [table, detail, cells] = window.counts.take();
+    assert_eq!(
+        (table, detail, cells),
+        (0, 0, 0),
+        "no builder ran during the drag"
     );
-    // the trailing draw lands after the gap
-    std::thread::sleep(Duration::from_millis(120));
-    window.frame();
-    let [trailing, _, _] = window.counts.take();
-    assert_eq!(trailing, 1, "the last move is drawn once, after the gap");
+    assert!(
+        (width(&window) - before - 25.0 * STEP).abs() < 1.0,
+        "the pane follows in place"
+    );
+    window.release();
+    let [table, detail, _] = window.counts.take();
+    assert_eq!(
+        (table, detail),
+        (1, 1),
+        "the contents are drawn once when the divider is let go"
+    );
 }
 
 #[test]
