@@ -18,7 +18,7 @@ use fs_components_actions::{
 use fs_components_widgets::card::{Card, Outcome};
 use fs_components_widgets::toolbar::actions::ActionRow;
 use fs_components_widgets::{Key, KeyEvent};
-use fs_components_words::common_texts;
+use fs_kernel_words::common_texts;
 use fs_kernel_interfaces::module::RecordId;
 use fs_kernel_interfaces::object::{Locked, Offer, Offers, OffersScope, Resolved};
 use fs_kernel_types::contract_name::{CheckedName, CommandWord, KindName, WorkflowName};

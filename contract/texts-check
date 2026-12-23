@@ -9,7 +9,7 @@ Usage: contract/texts-check [root] [--all] [--warn] [--selftest]. Exit 1 on any 
   R3  `.mf2` text files (ADR 0057, Unicode MessageFormat 2, one `en.mf2` and one `de.mf2` per folder, entries `id = message`):
       every id in en AND de, the same `$variables`, no empty message, de differs from en unless the id is listed under [same]
       in contract/texts-exceptions.toml (a name, a unit). Heuristic (the variables are found by text, not by the MF2 parser);
-      the exact check is `fs_components_mf2::check_pairs`, which every crate with texts runs as a test.
+      the exact check is `fs_kernel_mf2::check_pairs`, which every crate with texts runs as a test.
   Tests and examples are skipped (they use English fixtures on purpose), EXCEPT a file that says `texts-check: scan` in a comment:
       a demo or picture test that shows a window to a person in two languages (`tests/language_picture.rs`) must take every
       visible word from `.mf2` files, because a hard coded English menu word there is exactly the "mixed language" finding.
@@ -77,7 +77,7 @@ COUNT_VARIABLES = {"n", "count", "number", "total", "amount", "num"}
 
 def counts_without_plural(message):
     """A message that talks about a number (`$count`, `$n` ...) but has no `.match`: "1 pages" is wrong in every language
-    that has a singular. The exact proof is a render of n = 0, 1, 2 (`fs_components_mf2::check_counts`)."""
+    that has a singular. The exact proof is a render of n = 0, 1, 2 (`fs_kernel_mf2::check_counts`)."""
     return bool(variables(message) & COUNT_VARIABLES) and ".match" not in message
 
 

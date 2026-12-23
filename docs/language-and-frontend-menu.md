@@ -4,7 +4,7 @@ Status: draft for the strategy; step 1 (language base, section 2.1) is built in 
 
 ## 1. What is there today (evidence)
 
-**Words.** `fs-kernel-words` exists (`Words`, `Catalog`, `Fallback`, template language, `Cargo.toml` std only) but **no crate uses it**: `grep fs_components_words` finds only its own tests and example. Every widget and workbench has a `*Labels` struct with an English `Default` (20 structs, 19 `impl Default`; about 694 `pub ...: String` fields in 91 files of the component crates, an upper bound because it also counts non-label fields). Programs fill these in. `fs-components-app` says of itself "It brings no words" (`crates/fs-components-app/src/lib.rs:5-6`).
+**Words.** `fs-kernel-words` exists (`Words`, `Catalog`, `Fallback`, template language, `Cargo.toml` std only) but **no crate uses it**: `grep fs_kernel_words` finds only its own tests and example. Every widget and workbench has a `*Labels` struct with an English `Default` (20 structs, 19 `impl Default`; about 694 `pub ...: String` fields in 91 files of the component crates, an upper bound because it also counts non-label fields). Programs fill these in. `fs-components-app` says of itself "It brings no words" (`crates/fs-components-app/src/lib.rs:5-6`).
 
 **Language is decided three different ways, and the shell does not know it:**
 
