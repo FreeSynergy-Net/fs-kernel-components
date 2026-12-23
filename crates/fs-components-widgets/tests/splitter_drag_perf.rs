@@ -14,7 +14,7 @@ use std::time::{Duration, Instant};
 use blinc_layout::div::div;
 use blinc_layout::prelude::{RenderTree, text};
 use common::{Input, frame, layout_with, serial};
-use fs_components_widgets::splitter::{STYLES, Splitter};
+use fs_components_widgets::splitter::{CAP_MS, PAUSE_MS, STYLES, Splitter};
 use fs_components_widgets::{Column, ColumnWidth, ListPosition, ListView, Row, RowSource};
 
 const WIDTH: f32 = 1000.0;
@@ -188,34 +188,65 @@ fn a_drag_move_draws_at_most_the_two_panes() {
 }
 
 #[test]
-fn a_drag_move_draws_no_pane_content_at_all_and_the_panes_still_follow() {
+fn a_drag_without_a_pause_draws_the_contents_only_at_the_cap_and_a_move_never_builds_a_pane_twice()
+{
     let _g = serial();
     let mut window = window();
     window.press();
-    let width = |window: &Window| {
-        let node = window.tree.query_by_id("sp-first").expect("the first pane");
-        window.tree.get_bounds(node).expect("laid out").width
-    };
-    let before = width(&window);
-    for _ in 0..MOVES / 4 {
+    let start = Instant::now();
+    let (mut table, mut detail) = (0, 0);
+    for _ in 0..MOVES {
+        window.move_by(STEP);
+        let [t, d, _] = window.counts.take();
+        assert!(t <= 1 && d <= 1, "{t} table, {d} detail builds in one move");
+        (table, detail) = (table + t, detail + d);
+        std::thread::sleep(Duration::from_millis(8));
+    }
+    let most = usize::try_from(start.elapsed().as_millis() / u128::from(CAP_MS)).unwrap() + 1;
+    assert!(
+        table <= most && detail <= most,
+        "{table} + {detail} builds, the cap allows {most} each"
+    );
+    println!("DRAG-BUILDS per drag of {MOVES} moves: table {table}, detail {detail}");
+}
+
+#[test]
+fn after_a_pause_the_panes_are_drawn_once_at_the_size_they_have() {
+    let _g = serial();
+    let mut window = window();
+    window.press();
+    for _ in 0..10 {
         window.move_by(STEP);
     }
-    let [table, detail, cells] = window.counts.take();
     assert_eq!(
-        (table, detail, cells),
-        (0, 0, 0),
-        "no builder ran during the drag"
+        window.counts.take()[..2],
+        [0, 0],
+        "nothing is drawn while the pointer moves"
     );
-    assert!(
-        (width(&window) - before - 25.0 * STEP).abs() < 1.0,
-        "the pane follows in place"
-    );
-    window.release();
+    std::thread::sleep(Duration::from_millis(PAUSE_MS + 150));
+    window.frame();
     let [table, detail, _] = window.counts.take();
     assert_eq!(
         (table, detail),
         (1, 1),
-        "the contents are drawn once when the divider is let go"
+        "the contents catch up once, in the pause"
+    );
+    let first = window.tree.query_by_id("sp-first").expect("the first pane");
+    let width = window.tree.get_bounds(first).expect("laid out").width;
+    #[allow(clippy::cast_possible_truncation)]
+    let expected = (WIDTH - 8.0) * (window.splitter.position() / 100.0) as f32;
+    assert!(
+        (width - expected).abs() < 0.6,
+        "the catch-up does not move the divider: {width} vs {expected}"
+    );
+    window.release();
+    std::thread::sleep(Duration::from_millis(PAUSE_MS + 100));
+    window.frame();
+    let [table, detail, _] = window.counts.take();
+    assert_eq!(
+        (table, detail),
+        (1, 1),
+        "the release draws once, no pause draw follows it"
     );
 }
 

@@ -8,6 +8,7 @@ use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 use blinc_core::reactive::Signal;
 use blinc_layout::div::{Div, div};
 
+use super::catch_up::CatchUp;
 use super::model::{Outcome, State};
 use super::sizes::Sizes;
 use crate::Element;
@@ -33,6 +34,7 @@ pub struct Splitter {
     /// Draws the contents of the panes: at the end of a drag, never during it.
     panes: Live,
     sizes: Sizes,
+    catch_up: CatchUp,
     on_move: Option<OnMove>,
 }
 
@@ -58,6 +60,7 @@ impl Splitter {
             live: Live::new(),
             panes: Live::new(),
             sizes: Sizes::new(),
+            catch_up: CatchUp::new(),
             on_move: None,
         }
     }
@@ -102,6 +105,7 @@ impl Splitter {
         self.sizes.follow(self.position());
         self.live.refresh_now();
         self.panes.refresh_now();
+        self.catch_up.drawn();
     }
 
     fn said(&self, to: f64) {
@@ -131,6 +135,7 @@ impl Splitter {
             let to = self.position();
             self.sizes.follow(to);
             self.live.refresh_now();
+            self.catch_up.moved(self.panes);
             if let Some(handler) = &self.on_move {
                 handler(to);
             }
@@ -211,6 +216,7 @@ impl Splitter {
             // let go: the contents are drawn once, at the size the panes have now
             self.panes.refresh_now();
         }
+        self.catch_up.drawn();
     }
 
     /// The divider with the ARIA state of the moment: a focusable `separator`.
