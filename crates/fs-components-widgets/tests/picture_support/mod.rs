@@ -65,7 +65,7 @@ pub fn ctx(host: &Arc<Host>, locale: Locale) -> DrawCtx {
     let again = input(&[]);
     DrawCtx::new(
         PlaceInfo::default(),
-        (StyleId::Admin, false),
+        (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(str::to_owned),
         locale,
         Arc::new(NoWrite),

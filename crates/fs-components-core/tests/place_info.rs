@@ -12,7 +12,7 @@ use fs_kernel_words::Locale;
 fn ctx(place: PlaceInfo) -> DrawCtx {
     DrawCtx::new(
         place,
-        (StyleId::Admin, false),
+        (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(|k: &str| k.to_string()),
         Locale::english(),
         Arc::new(NoWrite),

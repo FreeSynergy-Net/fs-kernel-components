@@ -8,8 +8,9 @@ use std::collections::BTreeSet;
 use std::path::PathBuf;
 
 use fs_components_catalog::CONTRACT_VERSION;
+use fs_components_styles::StyleId;
 use fs_components_styles::styles::block_tokens::{BLOCK_TOKENS, NAMES, look, sheet, tokens};
-use fs_components_styles::{StyleId, style};
+use fs_components_themes::style;
 
 fn contract_dir() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../contract")

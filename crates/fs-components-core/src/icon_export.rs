@@ -9,7 +9,8 @@ use std::io;
 use std::path::Path;
 
 use fs_components_styles::styles::colour_roles;
-use fs_components_styles::{IconContext, StyleId, builtin_icons, style};
+use fs_components_styles::{IconContext, StyleId, builtin_icons};
+use fs_components_themes::style;
 
 /// The contexts that have at least one glyph, in a fixed order.
 const CONTEXTS: [IconContext; 6] = [

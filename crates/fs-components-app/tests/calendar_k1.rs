@@ -142,7 +142,7 @@ fn rig_with(style: StyleId, dark: bool, title_only: bool) -> Rig {
     );
     let ctx = DrawCtx::new(
         fs_components_core::form_view::PlaceInfo::default(),
-        (style, dark),
+        (fs_components_themes::style(style), dark),
         Arc::new(|k: &str| k.to_owned()),
         Locale::english(),
         Arc::new(Host(Arc::clone(&log), title_only)),

@@ -3,8 +3,8 @@
 //! Pattern: Adapter (`include_str!` text behind [`ThemeRegistry`], a [`MemoryRegistry`]). Why: a built-in theme is the same file a
 //! package or the user would bring, so the reader has one path; the file is the one source of its values.
 
-use crate::style::StyleId;
-use crate::theme_registry::{MemoryRegistry, Origin, ThemeKind, ThemeName};
+use fs_components_styles::style::StyleId;
+use fs_components_styles::theme_registry::{MemoryRegistry, Origin, ThemeKind, ThemeName};
 
 /// One theme added: its three texts under `<name>`, `<name>.light`, `<name>.dark`. A built-in name is always a good name; one
 /// that is not (never, it is a constant of this crate) adds nothing.

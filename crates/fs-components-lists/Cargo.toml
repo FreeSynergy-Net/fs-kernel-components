@@ -29,5 +29,6 @@ fs-kernel-decision.workspace = true
 fs-kernel-registry.workspace = true
 
 [dev-dependencies]
+fs-components-themes = { path = "../fs-components-themes", version = "0.18.0" }
 fs-components-render = { path = "../fs-components-render", version = "0.18.0" }
 proptest = "1"

@@ -7,8 +7,9 @@
 use blinc_layout::div::div;
 use blinc_layout::svg::svg;
 use blinc_theme::{ColorToken, ThemeState};
+use fs_components_styles::Rgba;
 use fs_components_styles::styles::colour_roles::{self, IconKind};
-use fs_components_styles::{Rgba, current_style, style};
+use fs_components_themes::{current_style, style};
 
 pub use fs_components_styles::{IconName, icon_names};
 
@@ -64,7 +65,7 @@ fn kind_of(glyph: IconName) -> Option<IconKind> {
     })
 }
 
-/// The colour of the kind of file a glyph shows, in the style in use ([`fs_components_styles::current_style`]); other glyphs
+/// The colour of the kind of file a glyph shows, in the style in use ([`fs_components_themes::current_style`]); other glyphs
 /// have none and read as text. The colours are tokens of the style (`styles::colour_roles`), so a change of style changes them.
 pub fn kind_colour(glyph: IconName) -> Option<Rgba> {
     kind_of(glyph).map(|kind| colour_roles::kind_colour(current_style(), kind))

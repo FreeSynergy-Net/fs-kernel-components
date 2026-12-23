@@ -9,6 +9,7 @@ rust-version.workspace = true
 publish = false
 
 [dependencies]
+fs-components-themes = { path = "../fs-components-themes", version = "0.18.0" }
 blinc_core.workspace = true
 blinc_layout.workspace = true
 blinc_theme.workspace = true

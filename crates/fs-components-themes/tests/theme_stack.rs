@@ -4,14 +4,14 @@
 
 mod stack_support;
 
+#[path = "../../fs-components-styles/tests/name_support/mod.rs"]
 mod name_support;
 #[allow(unused_imports)]
 use name_support::{n, words};
 
-use fs_components_styles::{
-    Below, CssThemeError, Layered, MemoryRegistry, Origin, StackNote, ThemeKind, builtin_registry,
-    registry_of,
-};
+use fs_components_styles::{Layered, MemoryRegistry, Origin, ThemeKind, registry_of};
+
+use fs_components_themes::{Below, CssThemeError, StackNote, builtin_registry};
 use stack_support::{SOFT, full, read, registry};
 
 #[test]

@@ -10,14 +10,14 @@ use std::borrow::Cow;
 
 use blinc_css::Stylesheet;
 
-use crate::color::Rgba;
-use crate::effects::{Effects, FocusRing, Surface};
-use crate::style::{Provenance, Style};
 use crate::theme_defaults::ThemeDefaults;
-use crate::theme_registry::{ThemeError, ThemeKind, ThemeName, ThemeRegistry};
 use crate::theme_tokens as tokens;
 use crate::theme_values::{colour, provenance, px, shadow};
-use crate::tokens::{Heights, Palette, Radii, Spacing, Type};
+use fs_components_styles::color::Rgba;
+use fs_components_styles::effects::{Effects, FocusRing, Surface};
+use fs_components_styles::style::{Provenance, Style};
+use fs_components_styles::theme_registry::{ThemeError, ThemeKind, ThemeName, ThemeRegistry};
+use fs_components_styles::tokens::{Heights, Palette, Radii, Spacing, Type};
 
 /// Why a theme file could not be read.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -164,7 +164,7 @@ fn style_from(
 ) -> Result<Style, CssThemeError> {
     let m = |token: &str, pick: fn(&Style) -> f32| l.get(token, px, base.map(pick));
     Ok(Style {
-        id: base.map_or(crate::style::StyleId::Admin, |b| b.id),
+        id: base.map_or(fs_components_styles::style::StyleId::Admin, |b| b.id),
         name: Cow::Owned(name.to_owned()),
         provenance: l.get(
             "--fs-provenance",

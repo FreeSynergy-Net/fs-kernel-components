@@ -169,20 +169,8 @@ pub trait StyleCatalog {
     fn get(&self, id: StyleId) -> Option<&Style>;
 }
 
-/// The styles built in.
-#[derive(Debug, Clone, Copy, Default)]
-pub struct Builtin;
-
-impl StyleCatalog for Builtin {
-    fn get(&self, id: StyleId) -> Option<&Style> {
-        Some(style(id))
-    }
-}
-
-/// The built-in style with this id.
-///
-/// # Panics
-/// When the built-in theme file `themes/admin.css` does not read (a test keeps it readable).
-pub fn style(id: StyleId) -> &'static Style {
+/// The built-in style with this id when its rules are a Rust table (Simple, Apple, Windows, Craft); `None` for Admin, whose rules are a CSS file
+/// (the crate `fs-components-themes` answers for all five).
+pub fn table_style(id: StyleId) -> Option<&'static Style> {
     builtin_style::built(id)
 }

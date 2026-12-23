@@ -5,9 +5,9 @@
 
 use crate::name_support::n;
 
-use fs_components_styles::{
-    MemoryRegistry, Stacked, ThemeKind, ThemeRegistry, ThemeStack, builtin_registry, read_stack,
-};
+use fs_components_styles::{MemoryRegistry, ThemeKind, ThemeRegistry};
+
+use fs_components_themes::{Stacked, ThemeStack, builtin_registry, read_stack};
 
 pub const SOFT: [&str; 3] = [
     include_str!("../themes/styles/soft/soft.css"),

@@ -108,7 +108,7 @@ fn rig(allow: bool) -> (Rig, Arc<Host>) {
     let reread = host.clone();
     let ctx = DrawCtx::new(
         fs_components_core::form_view::PlaceInfo::default(),
-        (StyleId::Admin, false),
+        (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(str::to_owned),
         Locale::english(),
         host.clone(),

@@ -84,7 +84,7 @@ fn input() -> FormInput {
 fn ctx(log: &Log) -> DrawCtx {
     DrawCtx::new(
         fs_components_core::form_view::PlaceInfo::default(),
-        (StyleId::Admin, false),
+        (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(|k| k.to_owned()),
         Locale::english(),
         Arc::new(Host(Arc::clone(log))),

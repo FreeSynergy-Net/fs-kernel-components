@@ -59,7 +59,7 @@ fn the_list_draws_in_both_schemes_and_the_chips_stand_at_the_right() {
         set_dark(dark);
         let ctx = DrawCtx::new(
             fs_components_core::form_view::PlaceInfo::default(),
-            (StyleId::Admin, dark),
+            (fs_components_themes::style(StyleId::Admin), dark),
             Arc::new(|k| k.to_owned()),
             Locale::english(),
             Arc::new(NoWrite),

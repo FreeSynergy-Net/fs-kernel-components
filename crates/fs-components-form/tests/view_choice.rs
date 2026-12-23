@@ -6,7 +6,7 @@ use fs_components_form::form_view::{DrawCtx, PlaceInfo};
 use fs_components_form::form_write::NoWrite;
 use fs_components_form::load_state::Load;
 use fs_components_form::view_choice::{ViewChoice, ViewName};
-use fs_components_styles::StyleId;
+use fs_components_styles::{StyleId, table_style};
 use fs_kernel_types::contract_name::check_name;
 use fs_kernel_types::{CheckedName, TypeProblem};
 use fs_kernel_words::Locale;
@@ -81,7 +81,10 @@ fn the_start_is_always_a_view_and_a_fixed_choice_has_only_it() {
 fn ctx(place: PlaceInfo) -> DrawCtx {
     DrawCtx::new(
         place,
-        (StyleId::Admin, false),
+        (
+            table_style(StyleId::Simple).expect("Simple is a table style"),
+            false,
+        ),
         Arc::new(str::to_owned),
         Locale::english(),
         Arc::new(NoWrite),

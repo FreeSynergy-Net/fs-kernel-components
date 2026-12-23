@@ -59,7 +59,7 @@ fn input() -> FormInput {
 fn ctx(place: PlaceInfo, dark: bool) -> DrawCtx {
     DrawCtx::new(
         place,
-        (StyleId::Admin, dark),
+        (fs_components_themes::style(StyleId::Admin), dark),
         Arc::new(|k: &str| k.to_owned()),
         Locale::english(),
         Arc::new(NoWrite),

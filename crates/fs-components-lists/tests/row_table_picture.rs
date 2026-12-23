@@ -57,7 +57,7 @@ fn input() -> FormInput {
 fn ctx(scope: Arc<dyn PageScope>) -> DrawCtx {
     DrawCtx::new(
         fs_components_core::form_view::PlaceInfo::default().with_option("scope", "files-list"),
-        (StyleId::Admin, false),
+        (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(|k| match k {
             "files.size" => "Size".to_owned(),
             "files.modified" => "Modified".to_owned(),

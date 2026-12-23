@@ -17,16 +17,17 @@ use blinc_layout::prelude::{RenderTree, text};
 use blinc_theme::{ColorScheme, ColorToken, ThemeState};
 use common::{draw_tree, serial};
 use fs_components_render::style_bundle_of;
-use fs_components_styles::{Layered, ThemeStack, builtin_registry, read_stack, registry_of};
+use fs_components_styles::{Layered, registry_of};
+use fs_components_themes::{ThemeStack, builtin_registry, read_stack};
 
 const W: u32 = 520;
 const H: u32 = 260;
 
-fn picture(stack: &[&str], dark: bool) -> (fs_components_styles::Stacked, image::RgbaImage) {
+fn picture(stack: &[&str], dark: bool) -> (fs_components_themes::Stacked, image::RgbaImage) {
     common::init_runtime();
     blinc_layout::init_text_measurer();
     let fixtures =
-        Path::new(env!("CARGO_MANIFEST_DIR")).join("../fs-components-styles/tests/themes");
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("../fs-components-themes/tests/themes");
     let reg = Layered {
         system: builtin_registry(),
         user: registry_of(&fixtures, std::env::temp_dir().join("fs-no-user-themes")),

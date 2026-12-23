@@ -100,7 +100,7 @@ fn day_numbers_are_drawn_at_day_zoom_in_every_style() {
         let b = tree
             .get_absolute_bounds(tree.query_by_id("tl-axis").unwrap())
             .unwrap();
-        let rh = fs_components_styles::style(style).heights.row_dense;
+        let rh = fs_components_themes::style(style).heights.row_dense;
         // the lower row: ten days, each a tile of 40 px with its number at the left
         for day in 0..10u32 {
             let (x, y) = (b.x as u32 + day * 40 + 3, (b.y + rh) as u32);

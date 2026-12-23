@@ -58,7 +58,7 @@ pub fn input(rows: Vec<FormRow>) -> FormInput {
 pub fn ctx(style: StyleId, dark: bool, place: PlaceInfo) -> DrawCtx {
     DrawCtx::new(
         place,
-        (style, dark),
+        (fs_components_themes::style(style), dark),
         Arc::new(|k| k.to_owned()),
         Locale::english(),
         Arc::new(NoWrite),

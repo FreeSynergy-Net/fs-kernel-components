@@ -37,7 +37,7 @@ fn ctx() -> DrawCtx {
         .with_option("at-start", "first");
     DrawCtx::new(
         place,
-        (StyleId::Admin, false),
+        (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(|k| k.to_owned()),
         Locale::english(),
         Arc::new(ReadOnly),

@@ -15,7 +15,8 @@ fn rgb(c: Color) -> u32 {
 use blinc_core::Color;
 use blinc_theme::Theme;
 use fs_components_render::{StyleTheme, chosen_style, style_bundle, use_style};
-use fs_components_styles::{StyleId, style};
+use fs_components_styles::StyleId;
+use fs_components_themes::style;
 
 #[test]
 fn the_craft_theme_has_square_corners_a_white_primary_and_the_dark_ground() {

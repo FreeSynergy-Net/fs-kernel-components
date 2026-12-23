@@ -153,7 +153,7 @@ fn a_locked_line_says_why_at_the_line_in_the_real_mount() {
     let log = Log::default();
     let ctx = DrawCtx::new(
         fs_components_core::form_view::PlaceInfo::default(),
-        (StyleId::Admin, false),
+        (fs_components_themes::style(StyleId::Admin), false),
         say(),
         Locale::english(),
         Arc::new(Gate(Arc::clone(&log))),

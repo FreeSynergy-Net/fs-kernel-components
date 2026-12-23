@@ -76,7 +76,7 @@ fn input() -> FormInput {
 fn ctx(dark: bool) -> DrawCtx {
     DrawCtx::new(
         fs_components_core::form_view::PlaceInfo::default(),
-        (StyleId::Admin, dark),
+        (fs_components_themes::style(StyleId::Admin), dark),
         Arc::new(|k| {
             FIELDS
                 .iter()

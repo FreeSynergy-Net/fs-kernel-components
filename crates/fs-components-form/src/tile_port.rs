@@ -29,7 +29,7 @@ impl TilePort for NoTilePort {
 mod tests {
     use std::sync::Arc;
 
-    use fs_components_styles::StyleId;
+    use fs_components_styles::{StyleId, table_style};
     use fs_kernel_words::Locale;
 
     use super::{NoTilePort, TilePort};
@@ -53,7 +53,10 @@ mod tests {
     fn ctx() -> DrawCtx {
         DrawCtx::new(
             PlaceInfo::default(),
-            (StyleId::Admin, false),
+            (
+                table_style(StyleId::Simple).expect("Simple is a table style"),
+                false,
+            ),
             Arc::new(|k: &str| k.to_owned()),
             Locale::english(),
             Arc::new(NoWrite),

@@ -11,7 +11,8 @@ use fs_components_render::{
     FontChoice, FontFollows, FontRules, InstalledFonts, STYLE_OWN, current_font, set_style,
     use_font,
 };
-use fs_components_styles::{StyleId, style};
+use fs_components_styles::StyleId;
+use fs_components_themes::style;
 use fs_settings::{
     Catalog, DeclaredKind, Declares, FONT, Kind, MemoryStore, NoSystem, Place, ProgramName, Raw,
     Scope, Settings, SettingsStore, ShellSettings, Value,

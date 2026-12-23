@@ -11,6 +11,7 @@
 [layers]
 fs-kernel-components-looks = 0
 fs-components-styles = 5
+fs-components-themes = 8
 fs-components-commands = 0
 fs-components-catalog = 0
 fs-components-contract = -10

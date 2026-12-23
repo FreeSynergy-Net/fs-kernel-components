@@ -10,7 +10,7 @@
 use std::sync::{Mutex, PoisonError, RwLock};
 
 use blinc_core::BlincContextState;
-use fs_components_styles::current_style;
+use fs_components_themes::current_style;
 use fs_settings::{COMPACT, Change, DeclaredKind, OnChange, Value, ZOOM};
 
 use crate::StyleTheme;

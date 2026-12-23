@@ -125,7 +125,7 @@ pub fn ctx(host: &Arc<Host>, locale: Locale, east: i16) -> DrawCtx {
     let again = input(Vec::new());
     DrawCtx::new(
         PlaceInfo::default(),
-        (StyleId::Admin, false),
+        (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(str::to_owned),
         locale,
         host.clone(),

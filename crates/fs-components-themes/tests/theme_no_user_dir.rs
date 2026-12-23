@@ -2,6 +2,7 @@
 //!
 //! Pattern: none (tests). One test in its own file: it changes the working directory of the process.
 
+#[path = "../../fs-components-styles/tests/name_support/mod.rs"]
 mod name_support;
 #[allow(unused_imports)]
 use name_support::{n, words};

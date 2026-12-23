@@ -5,7 +5,8 @@
 use fs_components_styles::styles::colour_roles::{
     IconKind, NAMES, export_ink, icon_paper, icon_shade, kind_colour, plan_tile, sheet,
 };
-use fs_components_styles::{Rgba, StyleId, current_style, set_current_style};
+use fs_components_styles::{Rgba, StyleId};
+use fs_components_themes::{current_style, set_current_style};
 
 #[test]
 fn admin_is_the_base_table_the_widgets_had_before() {

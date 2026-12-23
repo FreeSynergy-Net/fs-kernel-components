@@ -10,8 +10,9 @@ use std::sync::{Arc, Mutex};
 use blinc_layout::prelude::{ElementBuilder, RenderTree};
 use common::{Input, layout_with, serial};
 use fs_components_fields::controls::{STYLES, Segmented, Switch, SwitchState};
+use fs_components_styles::StyleId;
 use fs_components_styles::styles::block_tokens;
-use fs_components_styles::{StyleId, style};
+use fs_components_themes::style;
 
 /// The element laid out with the sheet of the controls and the tokens of the Admin style.
 fn layout(ui: impl ElementBuilder + 'static, w: f32, h: f32) -> RenderTree {

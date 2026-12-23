@@ -16,7 +16,8 @@ use blinc_layout::css_parser::Stylesheet;
 use blinc_layout::prelude::{ElementBuilder, RenderTree};
 use blinc_theme::{ColorScheme, ColorToken, ThemeState};
 use fs_components_render::style_bundle;
-use fs_components_styles::{Rgba, StyleId, style};
+use fs_components_styles::{Rgba, StyleId};
+use fs_components_themes::style;
 use image::RgbaImage;
 
 /// Size of one swatch in the top left corner, in pixels; the strip is four of them (the theme's primary token, the reference accent,

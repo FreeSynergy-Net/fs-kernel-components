@@ -52,7 +52,7 @@ pub fn mounted(way: Option<&str>, keys: &[&str], scope: &MemoryScope) -> Box<dyn
     }
     let ctx = DrawCtx::new(
         place,
-        (StyleId::Admin, false),
+        (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(|k| k.to_owned()),
         Locale::english(),
         Arc::new(NoWrite),

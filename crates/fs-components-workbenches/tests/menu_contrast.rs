@@ -11,7 +11,8 @@
 use blinc_core::Color;
 use blinc_theme::{ColorScheme, ColorTokens, Theme, ThemeState};
 use fs_components_render::StyleTheme;
-use fs_components_styles::{StyleId, style};
+use fs_components_styles::StyleId;
+use fs_components_themes::style;
 
 /// The value of `property` in the rule of `selector` of the style sheet, as the name of its `var(--…)`.
 fn var_of(selector: &str, property: &str) -> String {

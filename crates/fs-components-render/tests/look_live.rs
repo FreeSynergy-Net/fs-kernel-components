@@ -14,8 +14,9 @@ use std::sync::Arc;
 
 use blinc_theme::{ColorScheme, ColorToken, ThemeState};
 use fs_components_render::{StyleFollows, chosen_style};
+use fs_components_styles::StyleId;
 use fs_components_styles::styles::block_tokens;
-use fs_components_styles::{StyleId, current_style, style};
+use fs_components_themes::{current_style, style};
 use fs_settings::{
     Catalog, Declares, MemoryStore, NoSystem, Place, ProgramName, Raw, SCHEME, STYLE, Scope,
     Settings, SettingsStore, ShellSettings,

@@ -228,7 +228,7 @@ mod tests {
         let again = module.clone();
         let ctx = DrawCtx::new(
             fs_components_core::form_view::PlaceInfo::default(),
-            (StyleId::Admin, false),
+            (fs_components_themes::style(StyleId::Admin), false),
             Arc::new(str::to_owned),
             fs_kernel_words::Locale::english(),
             module,

@@ -7,10 +7,11 @@ use std::collections::BTreeMap;
 use std::fmt;
 use std::sync::{Mutex, PoisonError};
 
-use crate::style::{Style, StyleId, style};
+use crate::lookup::style;
 use crate::theme_note::StackNote;
-use crate::theme_registry::{ThemeKind, ThemeRef, ThemeRegistry};
 use crate::theme_stack::{ThemeStack, read_stack};
+use fs_components_styles::theme_registry::{ThemeKind, ThemeRef, ThemeRegistry};
+use fs_components_styles::{Style, StyleId};
 
 /// The name of a style: of a built-in one or of an installed theme (`paper`, `soft@user`).
 #[derive(Debug, Clone, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -123,8 +124,8 @@ fn kept(name: &StyleName, read: Style) -> &'static Style {
 #[cfg(test)]
 mod tests {
     use super::{ChosenStyle, StyleName};
-    use crate::style::StyleId;
-    use crate::theme_registry::{MemoryRegistry, ThemeKind};
+    use fs_components_styles::style::StyleId;
+    use fs_components_styles::theme_registry::{MemoryRegistry, ThemeKind};
 
     #[test]
     fn a_built_in_name_is_the_built_in_and_an_unknown_name_is_nothing() {
@@ -142,7 +143,7 @@ mod tests {
     fn a_theme_is_read_once_and_listed_after_the_built_ins() {
         let themes = MemoryRegistry::default().with(
             ThemeKind::Style,
-            &crate::theme_registry::ThemeName::parse("paper").expect("name"),
+            &fs_components_styles::theme_registry::ThemeName::parse("paper").expect("name"),
             ":root { --background: #fbf7ee; }",
         );
         let paper = StyleName::parse("paper").expect("name");

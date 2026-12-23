@@ -46,6 +46,7 @@ image = { version = "0.25", default-features = false, features = ["png", "jpeg",
 # RFC 8984 `color` (a CSS colour value) of `bars-in-time@1.1.0`: read by the crate, not by a parser of our own
 
 [dev-dependencies]
+fs-components-themes = { path = "../fs-components-themes", version = "0.18.0" }
 # The steppable test clock (`StepMonotonic`).
 fs-kernel-types-conformance = { version = "0.2.5", registry = "freesynergy" }
 pollster = "0.4"

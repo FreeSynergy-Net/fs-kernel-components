@@ -105,7 +105,7 @@ fn the_state_rules_of_an_interactive_class_use_theme_tokens_only() {
 #[test]
 fn the_state_rules_use_only_tokens_a_theme_defines() {
     use fs_components_styles::styles::control_tokens::{CRAFT_TOKENS, NAMES};
-    use fs_components_styles::theme_tokens::is_known;
+    use fs_components_themes::theme_tokens::is_known;
     let all = sheets();
     let mut bad = Vec::new();
     for n in interactive(&all) {

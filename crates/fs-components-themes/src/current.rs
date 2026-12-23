@@ -6,7 +6,8 @@
 
 use std::sync::{PoisonError, RwLock};
 
-use crate::style::{Style, StyleId, style};
+use crate::lookup::style;
+use fs_components_styles::{Style, StyleId};
 
 /// The style in use; `None` is Admin, until one is chosen.
 static CURRENT: RwLock<Option<&'static Style>> = RwLock::new(None);

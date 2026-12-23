@@ -75,7 +75,10 @@ fn without_a_viewer_nothing_is_own() {
     let _one = serial();
     let bare = DrawCtx::new(
         PlaceInfo::default(),
-        (fs_components_styles::StyleId::Admin, false),
+        (
+            fs_components_themes::style(fs_components_styles::StyleId::Admin),
+            false,
+        ),
         std::sync::Arc::new(str::to_owned),
         fs_kernel_words::Locale::english(),
         std::sync::Arc::new(NoWrite),

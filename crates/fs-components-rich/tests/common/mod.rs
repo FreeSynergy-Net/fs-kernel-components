@@ -17,7 +17,8 @@ use blinc_layout::prelude::RenderTree;
 use fs_components_editor::Doc;
 use fs_components_render::{Canvas, draw_to_png};
 use fs_components_rich::{RichSurface, STYLES};
-use fs_components_styles::{StyleId, style};
+use fs_components_styles::StyleId;
+use fs_components_themes::style;
 
 /// The room around the surface in the picture: a click at `(x, y)` of the geometry is at `(PAD + x, PAD + y)` of the window.
 pub const PAD: f32 = 24.0;

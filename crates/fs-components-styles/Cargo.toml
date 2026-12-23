@@ -15,17 +15,13 @@ conformance = []
 [dependencies]
 # The one reader of CSS colour text (RFC 8984 `color`); names and functions, no serde/rgb/cint.
 csscolorparser = { version = "0.9", default-features = false, features = ["named-colors"] }
-# The one reader of CSS text: Blinc's own parser (`Stylesheet::parse`, `get_variable`); no parser of ours.
-blinc_css.workspace = true
 # Where the data folders are (XDG on Linux, the known folders on Windows and macOS).
 dirs = "6"
 fs-kernel-catalogs.workspace = true
 # The descriptors of the built-in styles (`themes/<name>/theme.toml`).
 toml = "0.8"
-# Display words of the stack notes go through `Words` (ADR 0057); std only.
+# The names of the built-in styles are texts (`add_style_texts`); std only.
 fs-kernel-words = { version = "0.17.1", registry = "freesynergy" }
-# The language files of the stack notes are MessageFormat 2 (`theme_note::TEXTS`).
-fs-kernel-mf2 = { version = "0.17.1", registry = "freesynergy" }
 
 [dev-dependencies]
 # The surroundings the style texts are read in.

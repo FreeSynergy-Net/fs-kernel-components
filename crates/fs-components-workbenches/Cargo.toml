@@ -26,6 +26,7 @@ fs-components-core = { path = "../fs-components-core", version = "0.18.0" }
 fs-components-styles = { path = "../fs-components-styles", version = "0.18.0" }
 
 [dev-dependencies]
+fs-components-themes = { path = "../fs-components-themes", version = "0.16.1" }
 # The steppable test clock (`StepMonotonic`).
 fs-kernel-types-conformance = { version = "0.2.5", registry = "freesynergy" }
 # Only for the size of the smallest window: the app crate knows no workbench.

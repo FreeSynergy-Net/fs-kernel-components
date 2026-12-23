@@ -4,8 +4,10 @@
 #![cfg(feature = "conformance")]
 
 use fs_components_styles::{
-    IconLookup, IconName, IconPicture, IconSize, Icons, StyleId, builtin_icons, icons_kit, style,
+    IconLookup, IconName, IconPicture, IconSize, Icons, StyleId, builtin_icons, icons_kit,
 };
+
+use fs_components_themes::style;
 
 #[test]
 fn the_drawn_set_conforms() {

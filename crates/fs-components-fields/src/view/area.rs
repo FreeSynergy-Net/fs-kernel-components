@@ -6,7 +6,9 @@
 
 use std::fmt::Write as _;
 
-use fs_components_styles::{StyleId, current_look, style};
+use fs_components_styles::StyleId;
+
+use fs_components_themes::{current_look, style};
 
 use super::Look;
 

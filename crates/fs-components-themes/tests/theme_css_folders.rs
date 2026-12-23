@@ -3,6 +3,7 @@
 //!
 //! Pattern: none (tests). Against the public API only; the system folder is the fixture `tests/themes/` (`styles/soft/`).
 
+#[path = "../../fs-components-styles/tests/name_support/mod.rs"]
 mod name_support;
 #[allow(unused_imports)]
 use name_support::{n, words};
@@ -11,9 +12,9 @@ use std::path::{Path, PathBuf};
 
 use fs_components_styles::theme_registry::ThemeName;
 use fs_components_styles::{
-    Origin, StyleId, ThemeError, ThemeKind, ThemeRef, ThemeRegistry, read_from, registry_of, style,
-    unknown_tokens,
+    Origin, StyleId, ThemeError, ThemeKind, ThemeRef, ThemeRegistry, registry_of,
 };
+use fs_components_themes::{read_from, style, unknown_tokens};
 
 fn system() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/themes")

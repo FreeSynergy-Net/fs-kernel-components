@@ -75,7 +75,7 @@ pub fn rig_over(view: &dyn BlincFormView, refuse: bool, input: FormInput) -> Rig
     let again = input.clone();
     let ctx = DrawCtx::new(
         fs_components_core::form_view::PlaceInfo::default().with_option("scope", "people"),
-        (StyleId::Admin, false),
+        (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(str::to_owned),
         Locale::english(),
         Arc::new(Host {

@@ -40,7 +40,7 @@ fn marks_of(view: &dyn BlincFormView, form: &str, mark: &str) -> (usize, usize) 
     let again = data.clone();
     let ctx = DrawCtx::new(
         PlaceInfo::default(),
-        (StyleId::Admin, false),
+        (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(str::to_owned),
         Locale::english(),
         Arc::new(NoWrite),

@@ -14,7 +14,7 @@ use fs_kernel_words::{Locale, Weekday, Width, with_week_start};
 fn ctx() -> DrawCtx {
     DrawCtx::new(
         PlaceInfo::default(),
-        (StyleId::Admin, false),
+        (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(|k: &str| k.to_owned()),
         Locale::english(),
         Arc::new(NoWrite),

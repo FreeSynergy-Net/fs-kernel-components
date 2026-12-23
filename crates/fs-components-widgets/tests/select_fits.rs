@@ -13,8 +13,9 @@ mod select_form_rig;
 
 use blinc_layout::div::div;
 use common::{Input, draw_tree, extent_x, frame, ink, layout_with, serial};
+use fs_components_styles::StyleId;
 use fs_components_styles::styles::block_tokens;
-use fs_components_styles::{StyleId, style};
+use fs_components_themes::style;
 use fs_components_widgets::select::{Entry, Labels, Props, STYLES, Select};
 use select_form_rig::{places, rig};
 

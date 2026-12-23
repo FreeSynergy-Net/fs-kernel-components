@@ -2,7 +2,8 @@
 //!
 //! Pattern: none (tests). Tests: against the public API only.
 
-use crate::{Builtin, Demand, StyleCatalog, StyleId, Surface, style};
+use fs_components_styles::{Demand, StyleCatalog, StyleId, Surface};
+use fs_components_themes::{Builtin, style};
 
 #[test]
 fn every_id_resolves_and_names_round_trip() {
@@ -138,7 +139,7 @@ fn icon_sets_are_distinct_per_style() {
 
 #[test]
 fn the_numbers_of_the_measurement_sheets_are_kept() {
-    use crate::Provenance;
+    use fs_components_styles::Provenance;
     let a = style(StyleId::Admin);
     assert_eq!((a.heights.control, a.heights.control_dense), (36.0, 26.0)); // fiori.md section 3
     assert_eq!((a.heights.row, a.heights.row_dense), (44.0, 32.0));
@@ -182,14 +183,14 @@ fn the_numbers_of_the_measurement_sheets_are_kept() {
 
 #[test]
 fn craft_is_sharp_dark_and_has_a_mono_face_and_stable_accents() {
-    use crate::styles::{craft, craft_sheet};
+    use fs_components_styles::styles::{craft, craft_sheet};
     let s = style(StyleId::Craft);
     assert_eq!(
         (s.radii.control, s.radii.card, s.radii.overlay),
         (0.0, 0.0, 0.0)
     );
     assert!(s.effects_dark.card_shadow.is_none() && s.effects_dark.overlay_shadow.is_none());
-    assert_eq!(s.dark.ground, crate::Rgba::hex(0x121316));
+    assert_eq!(s.dark.ground, fs_components_styles::Rgba::hex(0x0012_1316));
     assert_eq!(craft::MONO[0], "JetBrains Mono");
     assert_eq!(craft::MONO.last(), Some(&"monospace"));
     // the sheet names the same list in every font-family, so the face is chosen in one order everywhere

@@ -6,11 +6,14 @@
 use std::collections::BTreeMap;
 use std::path::Path;
 
-use fs_components_styles::{MemoryRegistry, StyleId, StyleName, style};
+use fs_components_styles::{MemoryRegistry, StyleId};
+
+use fs_components_themes::{StyleName, style};
 
 /// Folder name to descriptor, as the settings module lists them: the folders directly below.
 fn shipped() -> BTreeMap<String, toml::Table> {
-    let themes = Path::new(env!("CARGO_MANIFEST_DIR")).join("themes/styles");
+    let themes =
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("../fs-components-styles/themes/styles");
     std::fs::read_dir(themes)
         .unwrap()
         .map(Result::unwrap)

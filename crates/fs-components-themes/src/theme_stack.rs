@@ -9,12 +9,14 @@ use std::collections::BTreeSet;
 
 use blinc_css::Stylesheet;
 
-use crate::style::Style;
 use crate::theme_builtin::builtin_registry;
 use crate::theme_css::{CssThemeError, style_of, unknown_in};
 use crate::theme_note::{Below, StackNote};
-use crate::theme_registry::{ThemeError, ThemeFile, ThemeKind, ThemeName, ThemeRef, ThemeRegistry};
 use crate::theme_tokens as tokens;
+use fs_components_styles::style::Style;
+use fs_components_styles::theme_registry::{
+    ThemeError, ThemeFile, ThemeKind, ThemeName, ThemeRef, ThemeRegistry,
+};
 
 /// The theme that lies below when nothing complete does. The anchor in an emergency, not a setting.
 pub const DEFAULT_BOTTOM: &str = "admin";

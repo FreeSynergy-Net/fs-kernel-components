@@ -28,7 +28,7 @@ fn grid() -> CalendarGrid {
         GridState::new(Mode::Month, Day::new(2026, 12, 8).expect("a day")),
         Arc::new(VecSource(Vec::new())),
         say,
-        Look::of(fs_components_styles::style(StyleId::Admin), false),
+        Look::of(fs_components_themes::style(StyleId::Admin), false),
     )
 }
 
@@ -109,7 +109,7 @@ fn the_form_view_follows_the_window_and_a_pinned_place_keeps_its_view() {
     let mount = |place: PlaceInfo| {
         let ctx = DrawCtx::new(
             place,
-            (StyleId::Admin, false),
+            (fs_components_themes::style(StyleId::Admin), false),
             Arc::new(str::to_owned),
             Locale::english(),
             Arc::new(NoWrite),

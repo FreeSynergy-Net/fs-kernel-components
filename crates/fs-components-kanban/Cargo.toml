@@ -31,6 +31,7 @@ fs-kernel-words = { version = "0.17.1", registry = "freesynergy" }
 fs-kernel-mf2 = { version = "0.17.1", registry = "freesynergy" }
 
 [dev-dependencies]
+fs-components-themes = { path = "../fs-components-themes", version = "0.18.0" }
 fs-components-core = { path = "../fs-components-core", version = "0.18.0" }
 fs-components-render = { path = "../fs-components-render", version = "0.18.0" }
 fs-components-catalog = { path = "../fs-components-catalog", version = "0.18.0" }

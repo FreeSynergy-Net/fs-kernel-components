@@ -76,7 +76,7 @@ fn input() -> FormInput {
 fn ctx(place: PlaceInfo, dark: bool) -> DrawCtx {
     DrawCtx::new(
         place,
-        (StyleId::Admin, dark), // A host without sentences: the grid must still show words.
+        (fs_components_themes::style(StyleId::Admin), dark), // A host without sentences: the grid must still show words.
         Arc::new(|k| k.to_owned()),
         Locale::english(),
         Arc::new(NoWrite),

@@ -116,7 +116,7 @@ fn a_press_fires_the_line_about_no_record() {
     *host.lines.lock().unwrap_or_else(PoisonError::into_inner) = vec![line("person.create", "Add")];
     let ctx = DrawCtx::new(
         fs_components_core::form_view::PlaceInfo::default(),
-        (StyleId::Admin, false),
+        (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(|k: &str| k.to_owned()),
         Locale::english(),
         host.clone(),
@@ -158,7 +158,7 @@ fn the_bar_listens_to_the_page_while_it_is_there() {
     let listening = Arc::new(AtomicUsize::new(0));
     let ctx = DrawCtx::new(
         fs_components_core::form_view::PlaceInfo::default(),
-        (StyleId::Admin, false),
+        (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(|k: &str| k.to_owned()),
         Locale::english(),
         Arc::new(Host::default()),

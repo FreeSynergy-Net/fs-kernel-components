@@ -83,11 +83,12 @@ pub struct DrawCtx {
 }
 
 impl DrawCtx {
-    /// A context with the neutral date names (no language package): what a test or a host without date data gets.
+    /// A context with the neutral date names (no language package): what a test or a host without date data gets. `look` is the style the host
+    /// drew with (it comes from the host: reading the Admin style needs a CSS parser, which this neutral crate does not carry) and whether it is dark.
     #[must_use]
     pub fn new(
         place: PlaceInfo,
-        look: (StyleId, bool),
+        look: (&'static Style, bool),
         say: Arc<dyn Fn(&str) -> String + Send + Sync>,
         locale: Locale,
         write: Arc<dyn FormWrite>,
@@ -95,8 +96,8 @@ impl DrawCtx {
     ) -> Self {
         Self {
             place,
-            look,
-            style: fs_components_styles::style(look.0),
+            look: (look.0.id, look.1),
+            style: look.0,
             say,
             locale,
             write,

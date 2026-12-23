@@ -108,7 +108,10 @@ fn a_right_click_on_the_page_tells_menu_for_its_record() {
     let log = Log::default();
     let ctx = DrawCtx::new(
         fs_components_core::form_view::PlaceInfo::default(),
-        (fs_components_styles::StyleId::Admin, false),
+        (
+            fs_components_themes::style(fs_components_styles::StyleId::Admin),
+            false,
+        ),
         Arc::new(str::to_owned),
         fs_kernel_words::Locale::english(),
         Arc::new(Lines(Arc::clone(&log))),

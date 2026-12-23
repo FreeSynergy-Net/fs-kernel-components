@@ -7,7 +7,8 @@
 
 use blinc_theme::Theme;
 use fs_components_render::StyleTheme;
-use fs_components_styles::{StyleId, style};
+use fs_components_styles::StyleId;
+use fs_components_themes::style;
 use fs_components_widgets::card::STYLES;
 
 /// The token the rule of `.fs-card-ghost` takes its ground from.

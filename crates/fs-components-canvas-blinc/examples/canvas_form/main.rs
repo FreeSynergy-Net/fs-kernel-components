@@ -46,7 +46,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let again = Arc::clone(&module);
     let ctx = DrawCtx::new(
         PlaceInfo::default(),
-        (options.style, false),
+        (fs_components_themes::style(options.style), false),
         Arc::new(str::to_owned),
         Locale::english(),
         Arc::clone(&module) as Arc<dyn FormWrite>,

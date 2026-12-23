@@ -1,0 +1,28 @@
+[package]
+name = "fs-components-themes"
+description = "FreeSynergy themes on Blinc: reads theme CSS files and stacks (Blinc's own parser), the Admin style, the style in use; the plain-data styles stay in fs-components-styles"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[features]
+# The conformance kit of the port `Icons` (`icons_kit`) in the tests; std only.
+conformance = ["fs-components-styles/conformance"]
+
+[dependencies]
+fs-components-styles = { path = "../fs-components-styles", version = "0.18.0" }
+# The one reader of CSS text: Blinc's own parser (`Stylesheet::parse`, `get_variable`); no parser of ours.
+blinc_css.workspace = true
+# The descriptors of the theme defaults (`data/theme-defaults.toml`).
+toml = "0.8"
+# Display words of the stack notes go through `Words` (ADR 0057); std only.
+fs-kernel-words = { version = "0.17.1", registry = "freesynergy" }
+# The language files of the stack notes are MessageFormat 2 (`theme_note::TEXTS`).
+fs-kernel-mf2 = { version = "0.17.1", registry = "freesynergy" }
+
+[dev-dependencies]
+fs-kernel-types = { workspace = true }
+fs-components-catalog = { path = "../fs-components-catalog", version = "0.18.0" }

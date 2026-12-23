@@ -4,7 +4,8 @@
 //! reads on the ground (4.5:1), the mark is the colour as given, `faint` exactly below 3:1 (then an outline), `quiet` reads too.
 
 use fs_components_styles::StyleId;
-use fs_components_styles::{ContentLook, Rgba, style};
+use fs_components_styles::{ContentLook, Rgba};
+use fs_components_themes::style;
 
 #[test]
 fn four_spellings_are_one_colour() {

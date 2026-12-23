@@ -184,7 +184,7 @@ fn several_values_of_one_field_stand_under_its_own_name() {
 fn mounted() -> (Rig, Arc<dyn fs_components_core::form_view::BlincMounted>) {
     let ctx = DrawCtx::new(
         fs_components_core::form_view::PlaceInfo::default(),
-        (StyleId::Admin, false),
+        (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(str::to_owned),
         fs_kernel_words::Locale::english(),
         Arc::new(Host),

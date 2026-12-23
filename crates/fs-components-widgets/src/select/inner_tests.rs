@@ -72,7 +72,7 @@ fn the_list_of_several_choices_keeps_its_signal_when_the_build_is_discarded() {
 fn with_an_ai(props: Props) -> State {
     let ctx = DrawCtx::new(
         PlaceInfo::default(),
-        (StyleId::Admin, false),
+        (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(str::to_owned),
         Locale::english(),
         Arc::new(NoWrite),

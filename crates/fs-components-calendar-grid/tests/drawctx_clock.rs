@@ -48,7 +48,7 @@ fn input() -> FormInput {
 fn ctx(day: Day) -> DrawCtx {
     DrawCtx::new(
         PlaceInfo::default(),
-        (StyleId::Admin, false),
+        (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(|k: &str| k.to_owned()),
         Locale::english(),
         Arc::new(NoWrite),

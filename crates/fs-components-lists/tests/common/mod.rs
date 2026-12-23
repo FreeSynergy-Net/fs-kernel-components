@@ -54,7 +54,7 @@ pub fn ctx_reading(reread: Arc<dyn Fn() -> FormInput + Send + Sync>) -> FlatCtx 
     FlatCtx {
         draw: DrawCtx::new(
             PlaceInfo::default(),
-            (StyleId::Admin, false),
+            (fs_components_themes::style(StyleId::Admin), false),
             Arc::new(str::to_owned),
             Locale::english(),
             Arc::new(NoWrite),

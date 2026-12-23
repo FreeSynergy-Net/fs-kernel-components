@@ -132,14 +132,14 @@ impl Surface for Page {
 pub fn window(style: StyleId, dark: bool, size: (f32, f32)) -> Harness {
     let ctx = DrawCtx::new(
         PlaceInfo::default(),
-        (style, dark),
+        (fs_components_themes::style(style), dark),
         Arc::new(say),
         Locale::english(),
         Arc::new(NoWrite),
         Arc::new(settings),
     );
     let sheet =
-        fs_components_styles::styles::block_tokens::sheet(fs_components_styles::style(style));
+        fs_components_styles::styles::block_tokens::sheet(fs_components_themes::style(style));
     let page = Page {
         sheet,
         mounted: FieldGroupsView.mount(settings(), ctx),

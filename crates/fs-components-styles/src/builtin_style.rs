@@ -17,7 +17,8 @@ pub(crate) struct BuiltinStyle {
     descriptor: &'static str,
     /// The text object its descriptor names (`texts.as2.json` beside it).
     texts: &'static str,
-    build: fn() -> Style,
+    /// How its rules are built; `None`: they are a CSS file, read by `fs-components-themes` (this crate reads no CSS).
+    build: Option<fn() -> Style>,
 }
 
 /// How many styles are built in.
@@ -29,43 +30,33 @@ pub(crate) const BUILTINS: [BuiltinStyle; COUNT] = [
         id: StyleId::Admin,
         descriptor: include_str!("../themes/styles/admin/theme.toml"),
         texts: include_str!("../themes/styles/admin/texts.as2.json"),
-        build: admin,
+        build: None,
     },
     BuiltinStyle {
         id: StyleId::Simple,
         descriptor: include_str!("../themes/styles/simple/theme.toml"),
         texts: include_str!("../themes/styles/simple/texts.as2.json"),
-        build: styles::simple::build,
+        build: Some(styles::simple::build),
     },
     BuiltinStyle {
         id: StyleId::Apple,
         descriptor: include_str!("../themes/styles/apple/theme.toml"),
         texts: include_str!("../themes/styles/apple/texts.as2.json"),
-        build: styles::apple::build,
+        build: Some(styles::apple::build),
     },
     BuiltinStyle {
         id: StyleId::Windows,
         descriptor: include_str!("../themes/styles/windows/theme.toml"),
         texts: include_str!("../themes/styles/windows/texts.as2.json"),
-        build: styles::windows::build,
+        build: Some(styles::windows::build),
     },
     BuiltinStyle {
         id: StyleId::Craft,
         descriptor: include_str!("../themes/styles/craft/theme.toml"),
         texts: include_str!("../themes/styles/craft/texts.as2.json"),
-        build: styles::craft::build,
+        build: Some(styles::craft::build),
     },
 ];
-
-/// Admin is the one whose rules are CSS files already.
-fn admin() -> Style {
-    crate::theme_css::read_from(
-        &crate::theme_builtin::builtin_registry(),
-        name(StyleId::Admin),
-        None,
-    )
-    .expect("the built-in theme file admin.css reads")
-}
 
 fn at(id: StyleId) -> usize {
     BUILTINS
@@ -97,8 +88,8 @@ pub fn add_style_texts(set: &mut CommonTexts) -> Result<(), TextsError> {
         .try_for_each(|b| add_texts(set, b.texts, &Templates))
 }
 
-/// The built style.
-pub(crate) fn built(id: StyleId) -> &'static Style {
-    static ALL: OnceLock<[Style; COUNT]> = OnceLock::new();
-    &ALL.get_or_init(|| BUILTINS.map(|b| (b.build)()))[at(id)]
+/// The built style of the four whose rules are a Rust table; `None` for Admin, whose rules are the CSS file `fs-components-themes` reads.
+pub(crate) fn built(id: StyleId) -> Option<&'static Style> {
+    static ALL: OnceLock<[Option<Style>; COUNT]> = OnceLock::new();
+    ALL.get_or_init(|| BUILTINS.map(|b| b.build.map(|build| build())))[at(id)].as_ref()
 }

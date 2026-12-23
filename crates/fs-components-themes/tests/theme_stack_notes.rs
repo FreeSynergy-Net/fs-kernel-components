@@ -4,12 +4,13 @@
 
 mod stack_support;
 
+#[path = "../../fs-components-styles/tests/name_support/mod.rs"]
 mod name_support;
 #[allow(unused_imports)]
 use name_support::{n, words};
 
 use fs_components_styles::theme_registry::ThemeName;
-use fs_components_styles::{CssThemeError, StackNote, ThemeStack, theme_note};
+use fs_components_themes::{CssThemeError, StackNote, ThemeStack, theme_note};
 use fs_kernel_mf2::{Mf2Texts, check_pairs};
 use fs_kernel_words::{Locale, Words};
 use stack_support::{full, read, registry};

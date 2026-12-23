@@ -5,7 +5,8 @@
 
 use blinc_theme::{ColorScheme, ColorToken, ThemeState};
 use fs_components_render::{StyleFollows, chosen_style, set_style};
-use fs_components_styles::{StyleId, current_style};
+use fs_components_styles::StyleId;
+use fs_components_themes::current_style;
 use fs_settings::Value;
 
 fn primary() -> [u8; 3] {

@@ -66,4 +66,4 @@ jobs:
       - name: The sets of the repository read over admin
         env:
           FS_THEMES_DIR: ${{ github.workspace }}/fs-theme-base
-        run: cargo test -p fs-components-styles --test repo_base_sets --locked -- --ignored
+        run: cargo test -p fs-components-themes --test repo_base_sets --locked -- --ignored

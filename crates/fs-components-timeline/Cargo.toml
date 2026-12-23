@@ -9,6 +9,7 @@ rust-version.workspace = true
 publish = false
 
 [dependencies]
+fs-components-form = { path = "../fs-components-form", version = "0.18.0" }
 blinc_core.workspace = true
 blinc_layout.workspace = true
 blinc_cn.workspace = true
@@ -23,6 +24,7 @@ fs-kernel-words = { version = "0.17.1", registry = "freesynergy" }
 fs-components-core = { path = "../fs-components-core", version = "0.18.0" }
 
 [dev-dependencies]
+fs-components-themes = { path = "../fs-components-themes", version = "0.18.0" }
 fs-kernel-types.workspace = true
 fs-components-render = { path = "../fs-components-render", version = "0.18.0" }
 blinc_theme.workspace = true

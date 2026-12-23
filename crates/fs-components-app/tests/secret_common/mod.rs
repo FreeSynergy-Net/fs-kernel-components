@@ -177,7 +177,7 @@ pub fn rig_with(host_takes: bool) -> Rig {
             })
         }
     });
-    let sheet = fs_components_styles::styles::block_tokens::sheet(fs_components_styles::style(
+    let sheet = fs_components_styles::styles::block_tokens::sheet(fs_components_themes::style(
         StyleId::Admin,
     ));
     let app = AppWidget::new(

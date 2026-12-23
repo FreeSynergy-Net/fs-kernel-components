@@ -3,9 +3,9 @@
 //! Pattern: Adapter (text of a CSS value to a field type of `Style`); each reader gives `None` for what is not a value of its kind,
 //! and `theme_css.rs` turns that into an error with the name of the variable.
 
-use crate::color::Rgba;
-use crate::effects::Shadow;
-use crate::style::Provenance;
+use fs_components_styles::color::Rgba;
+use fs_components_styles::effects::Shadow;
+use fs_components_styles::style::Provenance;
 
 pub(crate) fn px(v: &str) -> Option<f32> {
     v.strip_suffix("px").unwrap_or(v).trim().parse().ok()

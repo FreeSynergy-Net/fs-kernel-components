@@ -81,7 +81,7 @@ pub fn say() -> Arc<dyn Say> {
 }
 
 pub fn sheet(style: StyleId) -> String {
-    fs_components_styles::styles::block_tokens::sheet(fs_components_styles::style(style))
+    fs_components_styles::styles::block_tokens::sheet(fs_components_themes::style(style))
 }
 
 /// A window of `size` with the sheet of `style`; the dialog is opened with `ask`.

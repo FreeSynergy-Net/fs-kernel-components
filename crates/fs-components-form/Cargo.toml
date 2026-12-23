@@ -1,6 +1,6 @@
 [package]
 name = "fs-components-form"
-description = "FreeSynergy neutral form contract (no toolkit): FormInput, FormWrite, PlaceInfo, Clock, Key, Load and DrawCtx; fs-components-core re-exports it under the old paths."
+description = "FreeSynergy neutral form contract (no toolkit): FormInput, FormWrite, PlaceInfo, Clock, Key, Load and DrawCtx."
 version.workspace = true
 edition.workspace = true
 license.workspace = true

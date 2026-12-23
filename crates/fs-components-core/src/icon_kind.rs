@@ -8,8 +8,9 @@
 use blinc_core::{Brush, Color, Gradient};
 use blinc_layout::div::{Div, div};
 use blinc_layout::svg::svg;
+use fs_components_styles::Rgba;
 use fs_components_styles::styles::colour_roles::{self, IconKind};
-use fs_components_styles::{Rgba, current_style, style};
+use fs_components_themes::{current_style, style};
 
 use crate::icon::{IconName, icon_names, kind_colour};
 

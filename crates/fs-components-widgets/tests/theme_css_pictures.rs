@@ -1,4 +1,4 @@
-//! A picture of each theme read from CSS files: admin (the built-in file) and soft (an overlay over admin, `fs-components-styles/tests/themes`),
+//! A picture of each theme read from CSS files: admin (the built-in file) and soft (an overlay over admin, `fs-components-themes/tests/themes`),
 //! light and dark, side by side as cells of the palette with the corners and gaps of the theme.
 //!
 //! Tests: the picture of the Soft theme differs from the Admin one (its corners and heights are its own), the ground of each picture is
@@ -18,7 +18,8 @@ use blinc_layout::prelude::{RenderTree, text};
 use blinc_theme::{ColorScheme, ColorToken, ThemeState};
 use common::{draw_tree, serial};
 use fs_components_render::style_bundle_of;
-use fs_components_styles::{StyleId, builtin_registry, read_from, registry_of, style};
+use fs_components_styles::{StyleId, registry_of};
+use fs_components_themes::{builtin_registry, read_from, style};
 
 const W: u32 = 520;
 const H: u32 = 260;
@@ -104,7 +105,7 @@ fn admin_and_soft_from_css_files_are_drawn() {
     let _g = serial();
     let admin = read_from(&builtin_registry(), "admin", None).unwrap();
     let fixtures =
-        Path::new(env!("CARGO_MANIFEST_DIR")).join("../fs-components-styles/tests/themes");
+        Path::new(env!("CARGO_MANIFEST_DIR")).join("../fs-components-themes/tests/themes");
     let soft = read_from(
         &registry_of(&fixtures, std::env::temp_dir().join("fs-no-user-themes")),
         "soft",

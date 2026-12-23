@@ -41,6 +41,7 @@ blinc_recorder = { workspace = true, optional = true, features = ["headless"] }
 tracing = "0.1"
 
 [dev-dependencies]
+fs-components-themes = { path = "../fs-components-themes", version = "0.18.0" }
 # the problem kind of the test reasons (`setting_states/tests.rs`)
 fs-kernel-registry.workspace = true
 image = { version = "0.25", default-features = false, features = ["png"] }

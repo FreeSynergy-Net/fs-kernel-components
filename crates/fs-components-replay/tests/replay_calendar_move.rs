@@ -124,7 +124,7 @@ fn block(view: &str, bound: bool) -> Option<(Arc<Port>, Headless)> {
     place.view = Some(view.to_owned());
     let ctx = DrawCtx::new(
         place,
-        (StyleId::Admin, false),
+        (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(|k: &str| k.to_owned()),
         Locale::english(),
         port.clone(),

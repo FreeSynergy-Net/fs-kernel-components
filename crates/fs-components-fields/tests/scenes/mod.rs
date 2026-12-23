@@ -243,5 +243,5 @@ fn states_scene() -> Div {
 
 /// The sheet of the Admin tokens for a harness that has no bundle of a style.
 pub fn admin_tokens() -> String {
-    block_tokens::sheet(fs_components_styles::style(StyleId::Admin))
+    block_tokens::sheet(fs_components_themes::style(StyleId::Admin))
 }

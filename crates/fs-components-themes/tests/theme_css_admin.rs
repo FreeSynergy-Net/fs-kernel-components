@@ -2,13 +2,15 @@
 //!
 //! Pattern: none (tests). Against the public API only.
 
+#[path = "../../fs-components-styles/tests/name_support/mod.rs"]
 mod name_support;
 #[allow(unused_imports)]
 use name_support::{n, words};
 
-use fs_components_styles::{
-    CssThemeError, StyleId, ThemeKind, ThemeRegistry, builtin_registry, read_from, read_style,
-    style, unknown_tokens,
+use fs_components_styles::{StyleId, ThemeKind, ThemeRegistry};
+
+use fs_components_themes::{
+    CssThemeError, builtin_registry, read_from, read_style, style, unknown_tokens,
 };
 
 const COMMON: &str = include_str!("../themes/admin.css");

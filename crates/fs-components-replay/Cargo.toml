@@ -22,6 +22,7 @@ blinc_recorder = { workspace = true, optional = true, features = ["headless"] }
 blinc_core = { workspace = true, optional = true }
 
 [dev-dependencies]
+fs-components-themes = { path = "../fs-components-themes", version = "0.18.0" }
 fs-kernel-types.workspace = true
 fs-components-render = { path = "../fs-components-render", version = "0.18.0" }
 blinc_core.workspace = true

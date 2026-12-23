@@ -45,7 +45,7 @@ pub(crate) fn input() -> FormInput {
 pub(crate) fn ctx() -> DrawCtx {
     DrawCtx::new(
         fs_components_core::form_view::PlaceInfo::default(),
-        (StyleId::Admin, false),
+        (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(|k| {
             if k == "person.owner" {
                 "Owner".to_owned()

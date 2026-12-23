@@ -42,7 +42,7 @@ pub fn host_ctx(
     let dates = date_names(&dir, &locale);
     DrawCtx::new(
         place,
-        (StyleId::Admin, dark),
+        (fs_components_themes::style(StyleId::Admin), dark),
         Arc::new(|k: &str| k.to_owned()),
         locale,
         Arc::new(NoWrite),

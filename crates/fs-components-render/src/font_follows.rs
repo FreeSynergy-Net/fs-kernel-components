@@ -8,7 +8,7 @@ use std::collections::BTreeSet;
 use std::sync::{Mutex, PoisonError};
 
 use blinc_core::BlincContextState;
-use fs_components_styles::current_style;
+use fs_components_themes::current_style;
 use fs_settings::{Change, DeclaredKind, FONT, OnChange, Value};
 
 use crate::font::{FontChoice, FontRules, InstalledFonts, SystemFonts, current_font, use_font};

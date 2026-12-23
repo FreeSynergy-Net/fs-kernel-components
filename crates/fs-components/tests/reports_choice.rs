@@ -58,7 +58,7 @@ fn a_view_reports_a_choice_exactly_when_its_block_says_so() {
             page.choose(place.scope_name(), Some("urn:x:a"));
             let ctx = DrawCtx::new(
                 place.clone(),
-                (StyleId::Admin, false),
+                (fs_components_themes::style(StyleId::Admin), false),
                 Arc::new(str::to_owned),
                 Locale::english(),
                 Arc::new(NoWrite),

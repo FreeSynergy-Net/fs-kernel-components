@@ -8,7 +8,8 @@ use blinc_layout::div::GenericFont;
 use blinc_layout::prelude::text;
 use blinc_layout::svg::svg;
 use blinc_layout::text::Text;
-use fs_components_styles::{IconName, Palette, Rgba, Style, StyleId, style};
+use fs_components_styles::{IconName, Palette, Rgba, Style, StyleId};
+use fs_components_themes::style;
 
 /// How a component looks: a style and whether it is dark.
 #[derive(Debug, Clone, Copy)]

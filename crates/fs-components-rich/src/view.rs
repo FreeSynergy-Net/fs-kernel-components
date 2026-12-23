@@ -13,7 +13,8 @@ use blinc_layout::svg::svg;
 use blinc_layout::text;
 use blinc_layout::widgets::text_input::set_focused_editable_node;
 use fs_components_editor::Doc;
-use fs_components_styles::{Rgba, StyleId, icon_names, style};
+use fs_components_styles::{Rgba, StyleId, icon_names};
+use fs_components_themes::style;
 
 use crate::geometry::{Geometry, Leaf, Marker, Shape, Sort};
 use crate::look::Look;

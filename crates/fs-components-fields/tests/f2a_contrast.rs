@@ -6,7 +6,9 @@
 //! Tests: model tests over `fs_components_styles::Rgba::contrast` of the palette each view reads; no drawing.
 #![allow(clippy::pedantic)]
 
-use fs_components_styles::{StyleId, style};
+use fs_components_styles::StyleId;
+
+use fs_components_themes::style;
 
 const TEXT: f32 = 4.5;
 const MARK: f32 = 3.0;

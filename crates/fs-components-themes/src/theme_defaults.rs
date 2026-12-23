@@ -5,7 +5,7 @@
 
 use std::sync::OnceLock;
 
-use crate::icons::{Cap, IconSet, Join};
+use fs_components_styles::{Cap, IconSet, Join};
 
 const DATA: &str = include_str!("../data/theme-defaults.toml");
 

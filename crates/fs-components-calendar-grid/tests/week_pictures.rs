@@ -44,7 +44,7 @@ fn input() -> FormInput {
 fn ctx(dark: bool, place: PlaceInfo, day: Day) -> DrawCtx {
     DrawCtx::new(
         place,
-        (StyleId::Admin, dark),
+        (fs_components_themes::style(StyleId::Admin), dark),
         Arc::new(|k: &str| k.to_owned()),
         Locale::english(),
         Arc::new(NoWrite),
@@ -139,7 +139,7 @@ fn a_long_title_in_the_week_ends_with_an_ellipsis_not_a_hard_cut() {
     let place = PlaceInfo::default().with_view("week");
     let c = DrawCtx::new(
         place,
-        (StyleId::Admin, false),
+        (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(|k: &str| k.to_owned()),
         Locale::english(),
         Arc::new(NoWrite),

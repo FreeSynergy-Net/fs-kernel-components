@@ -9,6 +9,7 @@ rust-version.workspace = true
 publish = false
 
 [dependencies]
+fs-components-form = { path = "../fs-components-form", version = "0.18.0" }
 blinc_core.workspace = true
 blinc_layout.workspace = true
 blinc_cn.workspace = true
@@ -26,6 +27,7 @@ fs-kernel-mf2 = { version = "0.17.1", registry = "freesynergy" }
 chrono = { version = "0.4", default-features = false, features = ["alloc"] }
 
 [dev-dependencies]
+fs-components-themes = { path = "../fs-components-themes", version = "0.18.0" }
 fs-components-render = { path = "../fs-components-render", version = "0.18.0" }
 # The kit row: the views of the registry are the `views` of the block contract.
 fs-components-catalog = { path = "../fs-components-catalog", version = "0.18.0" }

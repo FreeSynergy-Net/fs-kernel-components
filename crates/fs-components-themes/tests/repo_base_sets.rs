@@ -5,16 +5,16 @@
 //! `FS_THEMES_DIR` is a failure, never a silent pass. The CI job `theme-base` checks the repository out at a fixed commit and sets it.
 //! (The file name has no `theme`: nextest would move a file with it into the picture level.)
 
+#[path = "../../fs-components-styles/tests/name_support/mod.rs"]
 mod name_support;
 #[allow(unused_imports)]
 use name_support::{n, words};
 
 use std::path::{Path, PathBuf};
 
-use fs_components_styles::{
-    CssThemeError, FolderRegistry, Layered, Origin, StackNote, ThemeKind, ThemeRegistry,
-    ThemeStack, builtin_registry, read_stack,
-};
+use fs_components_styles::{FolderRegistry, Layered, Origin, ThemeKind, ThemeRegistry};
+
+use fs_components_themes::{CssThemeError, StackNote, ThemeStack, builtin_registry, read_stack};
 
 /// Sets the reader refuses today: `pane` writes `--shadow-sm: 0 0 2px rgba(..), 0 2px 4px rgba(..)`, the layers have no spread (CSS allows it), `theme_values::shadow` wants four numbers.
 /// Not a fault of the repository; the reader is to be fixed (P7/P12 of the stack draft), then this line goes.

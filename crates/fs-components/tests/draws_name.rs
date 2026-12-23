@@ -109,7 +109,7 @@ fn drawn(view: &dyn BlincFormView, data: FormInput) -> (Vec<String>, Vec<Arc<str
     };
     let ctx = DrawCtx::new(
         PlaceInfo::default(),
-        (StyleId::Admin, false),
+        (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(say),
         Locale::english(),
         Arc::new(NoWrite),

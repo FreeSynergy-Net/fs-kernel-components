@@ -19,7 +19,7 @@ use fs_kernel_words::Locale;
 fn mark(kind: &str) -> Mark {
     let ctx = DrawCtx::new(
         PlaceInfo::default(),
-        (StyleId::Admin, false),
+        (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(str::to_owned),
         Locale::english(),
         Arc::new(NoWrite),

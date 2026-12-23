@@ -8,7 +8,8 @@ use std::sync::Mutex;
 use std::sync::PoisonError;
 
 use blinc_core::BlincContextState;
-use fs_components_styles::{StyleId, current_style};
+use fs_components_styles::StyleId;
+use fs_components_themes::current_style;
 use fs_settings::{Change, OnChange, SCHEME, STYLE, Value};
 
 /// The full key (`fs.look.style`) of a `(block, name)` pair the settings crate declares; the names are defined there once.

@@ -109,7 +109,7 @@ impl FormWrite for Buttons {
 fn ctx(data: FormInput) -> DrawCtx {
     DrawCtx::new(
         fs_components_core::form_view::PlaceInfo::default(),
-        (StyleId::Admin, false),
+        (fs_components_themes::style(StyleId::Admin), false),
         Arc::new(|k: &str| match k {
             "person.phones" => "Phone".to_owned(),
             "channel.label" => "Name".to_owned(),

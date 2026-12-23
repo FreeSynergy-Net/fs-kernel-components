@@ -12,7 +12,8 @@ use blinc_theme::{
     SpacingTokens, Theme, ThemeBundle, TypographyTokens,
 };
 use fs_components_styles::styles::{block_colors, craft};
-use fs_components_styles::{Rgba, Style, StyleId, style};
+use fs_components_styles::{Rgba, Style, StyleId};
+use fs_components_themes::style;
 
 static CHOSEN: RwLock<Option<StyleId>> = RwLock::new(None);
 
@@ -21,7 +22,7 @@ static CHOSEN: RwLock<Option<StyleId>> = RwLock::new(None);
 pub fn use_style(id: Option<StyleId>) {
     *CHOSEN.write().unwrap_or_else(PoisonError::into_inner) = id;
     // the widgets that read their colours and icons from the style (not from the theme) ask this value
-    fs_components_styles::set_current_style(id.unwrap_or(StyleId::Admin));
+    fs_components_themes::set_current_style(id.unwrap_or(StyleId::Admin));
     if id == Some(StyleId::Craft) {
         // Whichever of this and `register_fonts` comes first: the missing mono face is said once.
         crate::mono::warn_when_missing();
@@ -32,7 +33,7 @@ pub fn use_style(id: Option<StyleId>) {
 /// [`use_style`] for any style, a theme read from a file included: window and pictures made afterwards draw with it.
 pub fn use_style_of(s: &'static Style) {
     use_style(Some(s.id));
-    fs_components_styles::set_current_look(s);
+    fs_components_themes::set_current_look(s);
 }
 
 static SCHEME: RwLock<Option<ColorScheme>> = RwLock::new(None);
@@ -246,7 +247,7 @@ pub fn style_bundle(id: StyleId, css: &str) -> ThemeBundle {
     style_bundle_of(style(id), css)
 }
 
-/// The bundle of a style that is NOT one of the built-ins: one read from a theme file (`fs_components_styles::read_from`). It has the
+/// The bundle of a style that is NOT one of the built-ins: one read from a theme file (`fs_components_themes::read_from`). It has the
 /// name of the style; its block tokens and colours are those of the built-in it was derived from (`Style::id`) until the file carries its own.
 pub fn style_bundle_of(s: &Style, css: &str) -> ThemeBundle {
     let id = s.id;

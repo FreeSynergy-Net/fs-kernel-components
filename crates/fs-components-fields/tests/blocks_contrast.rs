@@ -14,7 +14,8 @@ mod styled;
 
 use blinc_layout::prelude::RenderTree;
 use common::serial;
-use fs_components_styles::{Rgba, StyleId, style};
+use fs_components_styles::{Rgba, StyleId};
+use fs_components_themes::style;
 use image::RgbaImage;
 use scenes::THEMES;
 use styled::{draw_styled_tree, ground_of, layout_styled};
