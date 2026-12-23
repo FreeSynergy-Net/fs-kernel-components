@@ -67,7 +67,14 @@ impl CatchUp {
         };
         if spawn {
             let me = self.clone();
-            std::thread::spawn(move || me.wait(panes));
+            // an operating system that refuses a thread must not panic a drag: the contents are drawn at once instead
+            let started = std::thread::Builder::new()
+                .name("splitter-catch-up".to_owned())
+                .spawn(move || me.wait(panes));
+            if started.is_err() {
+                self.clock().waiting = false;
+                panes.refresh_now();
+            }
         }
     }
 
