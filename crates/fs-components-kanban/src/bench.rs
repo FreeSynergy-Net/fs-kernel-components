@@ -14,7 +14,6 @@ use std::sync::{Arc, Mutex, PoisonError};
 use blinc_layout::selector::ScrollRef;
 use fs_components_fields::Look;
 use fs_components_styles::StyleId;
-use fs_components_widgets::keys::KeyEvent;
 use fs_components_widgets::live::Live;
 use fs_components_widgets::plan::Entry;
 
@@ -102,13 +101,6 @@ impl BoardBench {
     #[must_use]
     pub fn id(mut self, id: impl Into<String>) -> Self {
         self.id = id.into();
-        self
-    }
-
-    /// Look the keys up in this route (the key map of the window, a person's chords laid over it).
-    #[must_use]
-    pub fn keys(mut self, keys: fs_components_form::keymap::KeyRoute) -> Self {
-        self.keys = keys;
         self
     }
 
@@ -220,17 +212,6 @@ impl BoardBench {
             .lock()
             .unwrap_or_else(PoisonError::into_inner)
             .clone()
-    }
-
-    // ---- the keyboard -----------------------------------------------------------------------------------------------------
-
-    /// A key press. True if the board used it (the caller may stop it travelling on).
-    pub fn press_key(&self, event: &KeyEvent) -> bool {
-        self.sync_rights();
-        let action = self.with_source(|s| s.key(&self.keys, event, self.source.as_ref()));
-        let used = action != Action::None;
-        self.perform(action);
-        used
     }
 
     // ---- doing ------------------------------------------------------------------------------------------------------------

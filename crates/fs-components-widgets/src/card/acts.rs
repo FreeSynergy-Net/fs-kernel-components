@@ -36,13 +36,14 @@ impl Card {
     /// A key. The map says what it means to a card; `Outcome::Nothing` = not the card's.
     pub fn key_press(&self, event: &KeyEvent) -> Outcome {
         match self.route.resolve(event) {
-            Meaning::Free => Outcome::Nothing,
             Meaning::Word(word) => self.word(&word),
-            Meaning::Object(word) => match self.mode() {
-                Mode::Held | Mode::Carried => Outcome::Nothing,
-                Mode::Rest | Mode::Locked if self.route.start(&word) => Outcome::Started(word),
-                Mode::Rest | Mode::Locked => Outcome::Nothing,
-            },
+            // Only a card at rest (or locked, which the bar answers) has an object action; a held or carried one is moving.
+            Meaning::Object(word)
+                if matches!(self.mode(), Mode::Rest | Mode::Locked) && self.route.start(&word) =>
+            {
+                Outcome::Started(word)
+            }
+            Meaning::Free | Meaning::Object(_) => Outcome::Nothing,
         }
     }
 
