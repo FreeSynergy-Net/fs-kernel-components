@@ -169,3 +169,31 @@ fn without_any_right_the_button_asks_nothing() {
     );
     assert!(host.sent.lock().unwrap().is_empty());
 }
+
+#[test]
+fn the_ghost_follows_the_pointer_in_the_mounted_board() {
+    let (mut rig, _host) = rig(true);
+    let start = rig.centre("fs-board-card-a");
+    let done = rig.bounds("fs-board-col-done");
+    rig.down(start.0, start.1);
+    let mut seen = Vec::new();
+    for i in 1..=12 {
+        let t = i as f32 / 12.0;
+        let at = (
+            start.0 + (done.0 + done.2 / 2.0 - start.0) * t,
+            start.1 + (done.1 + 60.0 - start.1) * t,
+        );
+        rig.move_to(at.0, at.1);
+        rig.frame(); // a window draws a frame between two pointer events
+        if i >= 4 {
+            assert!(rig.has("fs-board-ghost"), "no ghost at step {i}");
+            seen.push(rig.bounds("fs-board-ghost"));
+        }
+    }
+    assert!(
+        seen.windows(2).all(|p| p[0] != p[1]),
+        "the ghost stood still between two pointer positions: {seen:?}"
+    );
+    let end = rig.centre("fs-board-ghost");
+    rig.up(end.0, end.1);
+}

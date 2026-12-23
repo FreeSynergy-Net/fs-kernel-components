@@ -4,6 +4,7 @@ Version = tag.
 
 ## Unreleased
 
+- Tests only (the carried card of the board, repaint): the test rig of the kanban crate now takes Blinc's drag fast path while a button is held (what a window does), and two new rows (`board_drag_follows`, `board_mount`) check that the layer of the carried card is built again on every pointer move with a frame in between: the ghost box moves and the drop line is there, bare and mounted. They pass: the defect seen in a window (no ghost, a frozen drop line while the button is held) is not in the tree/router path; card in CHECKLIST for the window and pixel proof. Written with AI help (Claude Sonnet 5.5).
 - Tests only (the carried card of the board): the pixel test of the carried card now runs in every style, light and dark, and with the card over the line between two columns (it ran in the default theme only); a new row checks that the ground of `.fs-card-ghost` resolves to alpha 1.0 in every shipped style. The ghost was found opaque in all of them (also in 0.11.0); no code change. Written with AI help (Claude Sonnet 5.5).
 
 ## 0.16.0
