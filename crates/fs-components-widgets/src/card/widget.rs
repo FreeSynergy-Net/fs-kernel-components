@@ -40,7 +40,7 @@ pub(super) struct Inner {
     gesture: Gesture<CardRef, Target, Target>,
     held: Option<Target>,
     is_held: bool,
-    locked: Option<Refusal>,
+    pub(super) locked: Option<Refusal>,
     blocked: Option<Refusal>,
 }
 

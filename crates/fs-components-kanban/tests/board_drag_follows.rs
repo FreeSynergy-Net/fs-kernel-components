@@ -58,3 +58,29 @@ fn the_ghost_follows_the_pointer_while_the_button_is_held() {
     assert!(line.is_some(), "no drop line at the first position");
     rig.up(to.0, to.1);
 }
+
+/// Every card is built again between the press and the first move (a window did so in the same millisecond as the press):
+/// the carry must still start and the ghost must follow.
+#[test]
+fn a_rebuild_between_press_and_move_keeps_the_drag() {
+    let mut rig = rig();
+    let start = rig.centre("B-card-a");
+    let d = rig.centre("B-card-d");
+    rig.down(start.0, start.1);
+    rig.bench.reload(); // a new `Card` for every id, as a board rebuild makes them
+    rig.frame();
+    glide(&mut rig, start, d);
+    assert!(rig.has("B-ghost"), "the rebuild lost the drag: no ghost");
+    let first = rig.bounds("B-ghost");
+    let to = (d.0 + 120.0, d.1 + 30.0);
+    glide(&mut rig, d, to);
+    let second = rig.bounds("B-ghost");
+    assert!(first != second, "ghost did not move after the rebuild");
+    rig.bench.reload(); // a rebuild DURING the carry keeps the layer
+    rig.frame();
+    assert!(
+        rig.has("B-ghost"),
+        "a rebuild during the carry dropped the ghost"
+    );
+    rig.up(to.0, to.1);
+}
