@@ -89,10 +89,7 @@ pub fn stored(w: &World) -> Vec<Node> {
 }
 
 fn context(actor: Actor) -> Context {
-    let caller = Caller::Connection {
-        system_id: "1000".into(),
-        system_name: None,
-    };
+    let caller = Caller::Connection(fs_kernel_way::Caller::made_up("1000", None));
     let person = PersonRef {
         id: Reference::parse("https://example.org/ada").unwrap(),
         art: PersonArt::Person,

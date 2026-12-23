@@ -21,7 +21,7 @@ fs-kernel-types.workspace = true
 fs-kernel-decision.workspace = true
 fs-kernel-registry.workspace = true
 # the contract of the kind `Profile` (ProfileSubject, Permit, refuse_profile_write)
-fs-kernel-interfaces = { version = "0.8.6", registry = "freesynergy" }
+fs-kernel-interfaces = { version = "0.9.0", registry = "freesynergy" }
 # the choices of `fs.shell.week-start` are the list of the words crate (one truth with `with_week_start`)
 fs-kernel-words = { version = "0.17.1", registry = "freesynergy" }
 # the package file is read with serde, `deny_unknown_fields`
@@ -37,6 +37,8 @@ serde_json = "1"
 toml = "0.8"
 
 [dev-dependencies]
+# a test caller made by hand (`Caller::made_up`, feature `fake`, tests only): the 0.9.0 `Caller::Connection` holds the way crate's caller
+fs-kernel-way = { version = "0.15.1", registry = "freesynergy", features = ["fake"] }
 # the kit of the decision standard, run on every write rule (`src/decision_kit_tests.rs`)
 fs-kernel-decision = { workspace = true, features = ["kit"] }
 tokio = { version = "1", features = ["rt", "macros"] }
