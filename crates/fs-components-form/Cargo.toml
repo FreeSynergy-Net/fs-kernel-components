@@ -24,7 +24,6 @@ fs-kernel-registry.workspace = true
 # The trigger words are the contract file `contract/triggers.toml` (`trigger::all`).
 fs-components-contract = { path = "../../contract", version = "0.18.0", registry = "freesynergy" }
 # The tile source interface (trait crate only, never a reader): `TilePort` hands one to a map component.
-fs-tiles = { version = "0.0.2", registry = "freesynergy" }
 # The default limits of a 2D view are data (`data/viewport.toml`).
 toml = "0.8"
 

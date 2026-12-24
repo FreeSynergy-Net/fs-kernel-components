@@ -39,6 +39,7 @@ mod scene;
 mod slots;
 mod stopwatch;
 mod surface;
+pub mod tile_port;
 mod tiles;
 mod widget;
 mod wire;

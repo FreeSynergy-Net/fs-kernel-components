@@ -36,7 +36,6 @@ pub mod roving;
 pub mod secret;
 pub mod sorting;
 pub mod state;
-pub mod tile_port;
 pub mod today;
 mod unit_view;
 pub mod view2d;

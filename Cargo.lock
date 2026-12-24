@@ -2141,7 +2141,6 @@ dependencies = [
  "fs-kernel-registry",
  "fs-kernel-types",
  "fs-kernel-words",
- "fs-tiles",
  "toml 0.8.23",
 ]
 

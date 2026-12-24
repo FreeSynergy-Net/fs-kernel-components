@@ -1,5 +1,5 @@
 //! The package of the widget `map`: the kit is green, a host with no source gets the notice (and the markers), a source given
-//! through `DrawCtx::with_tiles` + `with_drive` reaches the surface, the two language files are a pair.
+//! through `MapPackage::with_tiles` + `DrawCtx::with_drive` reaches the surface, the two language files are a pair.
 //!
 //! Pattern: none (tests). The source is the scripted one of `loading_support`; the host runs the futures when the test says so.
 
@@ -13,8 +13,8 @@ use fs_components_core::components::{Component, ComponentPackage, LinkedComponen
 use fs_components_form::form_read::{FormInput, FormRow};
 use fs_components_form::form_view::{DrawCtx, PlaceInfo};
 use fs_components_form::load_state::Load;
-use fs_components_form::tile_port::{NoTilePort, TilePort};
-use fs_components_map::{TEXTS, package};
+use fs_components_map::tile_port::{NoTilePort, TilePort};
+use fs_components_map::{MapPackage, TEXTS, package};
 use fs_components_styles::StyleId;
 use fs_kernel_components::check_component_registry;
 use fs_kernel_types::CheckedName;
@@ -59,7 +59,11 @@ impl TilePort for One {
 }
 
 fn texts(ctx: DrawCtx) -> Vec<String> {
-    let mounted = package().view().mount(input(), ctx);
+    texts_of(&package(), ctx)
+}
+
+fn texts_of(package: &MapPackage, ctx: DrawCtx) -> Vec<String> {
+    let mounted = package.view().mount(input(), ctx);
     layout(mounted.build(W, H), W, H)
         .text_elements()
         .into_iter()
@@ -86,13 +90,11 @@ fn a_host_with_no_source_gets_the_notice() {
 }
 
 #[test]
-fn a_source_given_through_the_context_reaches_the_surface_and_says_no_notice() {
+fn a_source_given_through_the_package_reaches_the_surface_and_says_no_notice() {
     let _g = serial();
     let source = Scripted::new(Mode::Answer);
-    let given = ctx()
-        .with_tiles(Arc::new(One(source.clone())))
-        .with_drive(Arc::new(ManualDrive));
-    let said = texts(given);
+    let given = ctx().with_drive(Arc::new(ManualDrive));
+    let said = texts_of(&package().with_tiles(Arc::new(One(source.clone()))), given);
     assert!(
         !said.iter().any(|t| t == "No map source is set."),
         "{said:?}"

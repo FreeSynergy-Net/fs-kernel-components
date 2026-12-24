@@ -18,7 +18,6 @@ use crate::form_write::FormWrite;
 use crate::keymap::{KeyMap, NoObjectActions, ObjectActions};
 use crate::overlays::{NoOverlays, Overlays};
 use crate::page_scope::{NoScope, PageScope};
-use crate::tile_port::{NoTilePort, TilePort};
 use crate::view_choice::{ViewChoice, ViewName};
 use crate::viewer::Viewer;
 use fs_kernel_types::CheckedName;
@@ -76,8 +75,6 @@ pub struct DrawCtx {
     /// Who reads the page and in which zone ([`DrawCtx::with_viewer`]): what "mine" and "midnight" mean. [`DrawCtx::new`] gives none
     /// (nothing is mine, days are cut at UTC midnight); the host replaces it.
     pub viewer: Option<Viewer>,
-    /// Where a map component gets its tile source ([`DrawCtx::with_tiles`]); read it through [`DrawCtx::tiles`].
-    tiles: Arc<dyn TilePort>,
     /// The host that runs the futures a component hands over ([`DrawCtx::with_drive`]); read it through [`DrawCtx::drive`].
     drive: Arc<dyn Drive>,
 }
@@ -111,7 +108,6 @@ impl DrawCtx {
             keymap: KeyMap::standard(),
             object_actions: Arc::new(NoObjectActions),
             viewer: None,
-            tiles: Arc::new(NoTilePort),
             drive: Arc::new(InlineDrive),
         }
     }
@@ -145,24 +141,11 @@ impl DrawCtx {
         self
     }
 
-    /// The same context with the tile port of the host (Dependency Injection: where a map component asks for its source).
-    #[must_use]
-    pub fn with_tiles(mut self, tiles: Arc<dyn TilePort>) -> Self {
-        self.tiles = tiles;
-        self
-    }
-
     /// The same context with the host that runs the futures of a component ([`InlineDrive`] until then).
     #[must_use]
     pub fn with_drive(mut self, drive: Arc<dyn Drive>) -> Self {
         self.drive = drive;
         self
-    }
-
-    /// The tile port of the host ([`NoTilePort`] until the host gives one).
-    #[must_use]
-    pub fn tiles(&self) -> Arc<dyn TilePort> {
-        Arc::clone(&self.tiles)
     }
 
     /// The host that runs the futures of a component.
