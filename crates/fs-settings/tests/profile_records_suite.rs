@@ -3,7 +3,7 @@
 //! Pattern: Conformance test (the reference run of the suite and its proof).
 #![cfg(feature = "conformance")]
 
-use fs_conformance::{Options, prove, run};
+use fs_kernel_types_conformance::{Options, prove, run};
 use fs_settings::suite::{ProfileRecordsSuite, RecordsBench, records_bench_mutants};
 
 #[allow(dead_code)] // the fixtures of the store tests; only `person` is used here

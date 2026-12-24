@@ -9,8 +9,8 @@ rust-version.workspace = true
 publish = ["freesynergy"]
 
 [features]
-# The suite `settings` (rules + bench + mutants). Never in `default`: fs-conformance stays out of the normal graph (review A4).
-conformance = ["dep:fs-conformance", "dep:async-trait"]
+# The suite `settings` (rules + bench + mutants). Never in `default`: fs-kernel-types-conformance stays out of the normal graph (review A4).
+conformance = ["dep:fs-kernel-types-conformance", "dep:async-trait"]
 # The old file store (`XdgFiles`, TOML). Not in `default`; the database replaces it, and it is removed in the lift once the
 # program fs-settings has its own round-trip test (import/export is the program's job, not this library's).
 xdg-files = []
@@ -28,7 +28,7 @@ fs-kernel-words = { version = "0.17.1", registry = "freesynergy" }
 serde = { version = "1.0.229", features = ["derive"] }
 # TOML 1.0: the package file (`catalog/settings.toml`) and the old file store (feature `xdg-files`).
 toml = "0.8"
-fs-conformance = { workspace = true, optional = true }
+fs-kernel-types-conformance = { workspace = true, optional = true }
 async-trait = { version = "0.1", optional = true }
 
 [build-dependencies]

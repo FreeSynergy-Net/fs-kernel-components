@@ -2,7 +2,7 @@
 //!
 //! Pattern: Abstract factory (makes the rules).
 
-use fs_conformance::{Rule, Suite, SuiteId};
+use fs_kernel_types_conformance::{Rule, Suite, SuiteId};
 
 /// The suite `store`: the behaviour every settings store keeps, whether it lives in memory, behind a socket or in a
 /// database (run by `fs-settings-rpc` over the client, by the program `fs-settings` over the database).

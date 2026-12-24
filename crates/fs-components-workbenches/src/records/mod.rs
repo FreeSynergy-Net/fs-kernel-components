@@ -4,7 +4,7 @@
 //!
 //! Pattern: none (declares modules and re-exports only). The adapter is [`RecordsRows`] (a `RowSource`). It reads one [`Snapshot`] that
 //! a worker thread keeps current: the records are asked for through the narrow mirror [`RecordsRead`] (asynchronous, not `Send`), the
-//! widget is synchronous and `Send + Sync`. The mirror is this crate's own copy of the read side of `fs-records` (not pinned until
+//! widget is synchronous and `Send + Sync`. The mirror is this crate's own copy of the read side of `fs-kernel-types-records` (not pinned until
 //! that crate has a tag); the real client of `fs-rpc` implements it later. Nothing here knows a program: types and fields are names of
 //! the binding. Nothing here decides why a field is hidden or a record locked: the plan does (`fs-forms-bind`), the host hands its
 //! rules in as a [`Judge`] and this module only turns the states it names into the texts of the cells.

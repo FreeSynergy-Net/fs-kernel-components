@@ -4,7 +4,7 @@
 
 use std::sync::{Arc, Mutex, PoisonError};
 
-use fs_conformance::Coded;
+use fs_kernel_types_conformance::Coded;
 
 use super::check::{expect, fail, ok, rule, std_key, two_others};
 use super::codes::{SuiteCode, keys};

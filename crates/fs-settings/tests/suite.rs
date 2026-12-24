@@ -104,7 +104,7 @@ fn a4_conformance_not_in_normal_graph() {
     );
     assert!(
         // interfaces 0.8 brings `async-trait` itself (normal dependency), so only the frame is checked
-        !tree.contains("fs-conformance"),
+        !tree.contains("fs-kernel-types-conformance"),
         "{tree}"
     );
     let manifest =
@@ -118,7 +118,7 @@ fn a4_conformance_not_in_normal_graph() {
 
 #[cfg(feature = "conformance")]
 mod with_suite {
-    use fs_conformance::{ErrorCode, Options, RuleId, Suite, message_key, prove, run};
+    use fs_kernel_types_conformance::{ErrorCode, Options, RuleId, Suite, message_key, prove, run};
     use fs_settings::suite::{
         Bench, BenchMutation, SettingsFixture, SettingsSuite, SuiteCode, bench_mutants,
     };
@@ -170,7 +170,7 @@ mod with_suite {
             let mut b = bench();
             b.reset();
             let applied = m.apply(&mut b);
-            assert!(matches!(applied, fs_conformance::Applied::Yes));
+            assert!(matches!(applied, fs_kernel_types_conformance::Applied::Yes));
             let r = run(&SettingsSuite, &mut b, &Options::default()).await;
             let red: Vec<String> = r
                 .failures

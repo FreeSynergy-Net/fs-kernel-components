@@ -2,7 +2,7 @@
 //!
 //! Pattern: Specification (small predicates) + a macro that makes a rule of a body.
 
-use fs_conformance::Coded as Fault;
+use fs_kernel_types_conformance::Coded as Fault;
 
 use fs_kernel_types::coded::Coded;
 
@@ -23,16 +23,16 @@ macro_rules! store_rule {
         pub(crate) struct $t;
 
         #[async_trait::async_trait(?Send)]
-        impl<F: $crate::suite::StoreFixture + ?Sized> fs_conformance::Rule<F> for $t {
-            fn id(&self) -> fs_conformance::RuleId {
-                fs_conformance::RuleId::new($id)
+        impl<F: $crate::suite::StoreFixture + ?Sized> fs_kernel_types_conformance::Rule<F> for $t {
+            fn id(&self) -> fs_kernel_types_conformance::RuleId {
+                fs_kernel_types_conformance::RuleId::new($id)
             }
 
-            async fn check(&self, $f: &mut F, _cx: &fs_conformance::Cx) -> fs_conformance::Verdict {
+            async fn check(&self, $f: &mut F, _cx: &fs_kernel_types_conformance::Cx) -> fs_kernel_types_conformance::Verdict {
                 fn body<F: $crate::suite::StoreFixture + ?Sized>($f: &mut F) -> $crate::suite::check::Checked $body
                 match body($f) {
-                    Ok(()) => fs_conformance::Verdict::Pass,
-                    Err(code) => fs_conformance::Verdict::Fail(code.erase()),
+                    Ok(()) => fs_kernel_types_conformance::Verdict::Pass,
+                    Err(code) => fs_kernel_types_conformance::Verdict::Fail(code.erase()),
                 }
             }
         }

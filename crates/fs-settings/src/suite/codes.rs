@@ -1,10 +1,10 @@
 //! The codes of the suite's failures. Message key: `settings-suite-` and the name.
 //!
-//! `fs_conformance` re-exports the codes of `fs_kernel_types::coded`, the same ones the rest of the crate uses.
+//! `fs_kernel_types_conformance` re-exports the codes of `fs_kernel_types::coded`, the same ones the rest of the crate uses.
 //!
 //! Pattern: none, an enum with total `match`es.
 
-use fs_conformance::ErrorCode;
+use fs_kernel_types_conformance::ErrorCode;
 
 /// What a rule of the suite found wrong.
 #[non_exhaustive]

@@ -1,4 +1,4 @@
-//! The read side of `fs-records` as this crate needs it: the same names and meanings, narrower (no filter tree, no changes feed).
+//! The read side of `fs-kernel-types-records` as this crate needs it: the same names and meanings, narrower (no filter tree, no changes feed).
 //!
 //! Whether a hidden field may carry a value, and what the reader is told, is the plan's rule (`Judge`), not this mirror's.
 //!

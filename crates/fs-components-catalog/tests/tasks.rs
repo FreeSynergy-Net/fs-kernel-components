@@ -53,7 +53,7 @@ fn k19_board_bindings() {
 /// K48: `relevant` is not allowed until the relevance module exists.
 #[test]
 fn k40_k48_task_search_policy() {
-    use fs_records::SearchKind;
+    use fs_kernel_types_records::SearchKind;
     let policy = task_shape().search;
     assert_eq!(policy.default_kind(), SearchKind::Complete);
     for kind in [
@@ -72,6 +72,6 @@ fn k40_k48_task_search_policy() {
             .choose(Some(SearchKind::Relevant))
             .unwrap_err()
             .code(),
-        fs_records::RecordsCode::SearchKindRefused
+        fs_kernel_types_records::RecordsCode::SearchKindRefused
     );
 }

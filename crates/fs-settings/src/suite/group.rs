@@ -2,7 +2,7 @@
 //!
 //! Pattern: Abstract factory (makes the rules).
 
-use fs_conformance::{Rule, Suite, SuiteId};
+use fs_kernel_types_conformance::{Rule, Suite, SuiteId};
 
 /// The suite `settings`.
 #[derive(Clone, Copy, Debug, Default)]

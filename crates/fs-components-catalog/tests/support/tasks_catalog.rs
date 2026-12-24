@@ -14,7 +14,9 @@ use fs_kernel_types::{
     BasicType, CommandDescription, CommandKind, FieldDescription, TypeDescription,
 };
 
-use fs_records::{GroupingDescription, OrderDescription, SearchKind, SearchPolicy, Shape, path};
+use fs_kernel_types_records::{
+    GroupingDescription, OrderDescription, SearchKind, SearchPolicy, Shape, path,
+};
 
 /// The name of the data type.
 pub const TASK: &str = "Task";

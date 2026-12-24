@@ -1,8 +1,8 @@
-//! The store bench mutants: one wrong behaviour each, and the rule that must catch it (`fs_conformance::prove`).
+//! The store bench mutants: one wrong behaviour each, and the rule that must catch it (`fs_kernel_types_conformance::prove`).
 //!
 //! Pattern: Strategy (`Mutant<StoreBench>`; a switch on the fake).
 
-use fs_conformance::{Applied, Mutant, MutantId, RuleId};
+use fs_kernel_types_conformance::{Applied, Mutant, MutantId, RuleId};
 
 use super::store_bench::{StoreBench, StoreFault};
 

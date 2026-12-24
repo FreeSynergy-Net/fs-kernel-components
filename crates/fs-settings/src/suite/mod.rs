@@ -1,10 +1,10 @@
-//! The conformance suite `settings` (feature `conformance`; fs-conformance review condition C1: the suite lives in the
-//! crate it checks; A4: the feature is in no `default`, fs-conformance never in a shipped program's normal graph).
+//! The conformance suite `settings` (feature `conformance`; fs-kernel-types-conformance review condition C1: the suite lives in the
+//! crate it checks; A4: the feature is in no `default`, fs-kernel-types-conformance never in a shipped program's normal graph).
 //!
 //! What it checks is a program's WIRING of settings: its declarations (with its blocks'), its texts in both languages,
 //! the standard keys, the layers, the two save buttons, the lock and the lock button, live changes, the frontend
 //! choice, the named profiles. Fixture: [`SettingsFixture`]; standard: [`Bench`] (two programs `demo` and `other` over one memory store, a
-//! fault switch per mutant). Every rule is named by at least one mutant of [`bench_mutants`] (`fs_conformance::prove`).
+//! fault switch per mutant). Every rule is named by at least one mutant of [`bench_mutants`] (`fs_kernel_types_conformance::prove`).
 //!
 //! A second suite, `store` ([`StoreSuite`], 13 rules, fixture [`StoreFixture`], provider [`StoreBench`], 13 mutants), checks what
 //! every settings store keeps, wherever it lives (memory, behind a socket, in a database).

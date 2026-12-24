@@ -1,11 +1,11 @@
 //! The bench mutants of the suite `profile-records`: a wrong keeper each, and the rule that must catch it
-//! (`fs_conformance::prove`).
+//! (`fs_kernel_types_conformance::prove`).
 //!
 //! Pattern: Strategy (`Mutant<RecordsBench>`; the fault object is put into the bench).
 
 use std::sync::Arc;
 
-use fs_conformance::{Applied, Mutant, MutantId, RuleId};
+use fs_kernel_types_conformance::{Applied, Mutant, MutantId, RuleId};
 
 use super::records_bench::{RecordsBench, RecordsFault};
 use super::records_faults as f;

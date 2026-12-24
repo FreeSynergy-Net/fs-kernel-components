@@ -8,7 +8,7 @@ use fs_kernel_types::TypeDescription;
 
 use super::range::ContractRange;
 use super::slot::{Role, SlotKind};
-use fs_records::Shape;
+use fs_kernel_types_records::Shape;
 use semver::Version;
 
 /// What a binding takes from the data type.

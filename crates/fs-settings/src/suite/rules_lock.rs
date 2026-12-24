@@ -2,7 +2,7 @@
 //!
 //! Pattern: one rule per behaviour (macro `rule!`).
 
-use fs_conformance::Coded;
+use fs_kernel_types_conformance::Coded;
 
 use super::check::{expect, fail, ok, refused, rule, std_key, two_others};
 use super::codes::SuiteCode;

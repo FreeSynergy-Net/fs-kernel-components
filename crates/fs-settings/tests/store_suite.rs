@@ -1,7 +1,7 @@
 //! KB7: the suite `store` on the store bench: 13 rules conformant; every one of the 13 bench mutants is caught by its rule.
 #![cfg(feature = "conformance")]
 
-use fs_conformance::{Need, Options, Report, RuleId, Suite, prove, run};
+use fs_kernel_types_conformance::{Need, Options, Report, RuleId, Suite, prove, run};
 use fs_settings::suite::{StoreBench, StoreFixture, StoreSuite, store_bench_mutants};
 
 fn rules_of(r: &Report) -> Vec<String> {

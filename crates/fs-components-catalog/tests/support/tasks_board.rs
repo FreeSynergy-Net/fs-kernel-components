@@ -7,7 +7,7 @@
 use super::tasks_catalog::{TASK, task_shape, task_type};
 use fs_components_catalog::{AcceptsCode, Binding, ContractRange, Provider, Role, Source};
 use fs_kernel_types::coded::Coded;
-use fs_records::path;
+use fs_kernel_types_records::path;
 use semver::Version;
 
 /// The contract range the description binds to: the tasks contract after the `tasks_v2` follow-up (assumed `0.2`, draft O6).

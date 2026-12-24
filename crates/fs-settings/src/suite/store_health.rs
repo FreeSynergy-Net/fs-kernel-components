@@ -3,7 +3,7 @@
 //! Pattern: Strategy (a rule written out, because it may be skipped: only a provider that can damage its storage runs it).
 
 use async_trait::async_trait;
-use fs_conformance::{Coded, Cx, Need, Rule, RuleId, Verdict};
+use fs_kernel_types_conformance::{Coded, Cx, Need, Rule, RuleId, Verdict};
 
 use super::StoreFixture;
 use super::check::std_key;

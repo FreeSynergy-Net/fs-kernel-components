@@ -2013,7 +2013,7 @@ version = "0.18.0"
 dependencies = [
  "fs-components-contract",
  "fs-kernel-types",
- "fs-records",
+ "fs-kernel-types-records",
  "semver",
  "toml 0.8.23",
 ]
@@ -2854,15 +2854,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "fs-records"
-version = "0.2.1"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "518a4efc175c916295d635c13068874c7b1938432f0b4f1efc05b8d8e695fd65"
-dependencies = [
- "fs-kernel-types-records",
-]
-
-[[package]]
 name = "fs-scene-transport-shm"
 version = "0.2.1"
 source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
@@ -2878,12 +2869,12 @@ name = "fs-settings"
 version = "0.18.0"
 dependencies = [
  "async-trait",
- "fs-conformance",
  "fs-kernel-decision",
  "fs-kernel-interfaces 0.9.0",
  "fs-kernel-mf2",
  "fs-kernel-registry",
  "fs-kernel-types",
+ "fs-kernel-types-conformance",
  "fs-kernel-way",
  "fs-kernel-words",
  "jsonschema",
