@@ -13,5 +13,5 @@ mod words;
 
 pub use bar::ActionBar;
 pub use button::{ActionButton, ButtonState};
-pub use starter::{ActionStarter, Outcome, Start, StartReply};
+pub use starter::{ActionStarter, Made, Outcome, Start, StartReply};
 pub use words::{ActionWord, ActionWords, WordsError};

@@ -60,8 +60,15 @@ fn done_carries_the_made_id_and_the_new_revision_only() {
     applied.record = "r9".to_owned();
     applied.change = Some(change("4"));
     let outcome = Outcome::done(applied);
-    assert_eq!(outcome.made_record(), Some("r9"));
-    assert_eq!(outcome.new_revision(), Some("4"));
+    assert_eq!(outcome.made_record(), RecordId::parse("r9").as_ref());
+    assert_eq!(
+        outcome.new_revision(),
+        RevisionToken::from_wire_text("4").as_ref()
+    );
+    assert!(
+        matches!(&outcome, Outcome::Done { made, .. } if made.record().is_some() && made.revision().is_some())
+    );
+    assert_eq!(Outcome::done(Applied::default()).made_record(), None);
     assert_eq!(outcome.current_revision(), None);
 }
 
@@ -94,8 +101,8 @@ fn the_types_are_non_exhaustive_and_have_no_default() {
     let source = include_str!("../src/starter.rs");
     assert_eq!(
         source.matches("#[non_exhaustive]").count(),
-        5,
-        "Start, Outcome and its three variants"
+        6,
+        "Start, Outcome, its three variants and Made"
     );
     assert!(
         source

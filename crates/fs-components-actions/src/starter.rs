@@ -8,7 +8,7 @@ use std::future::Future;
 use std::pin::Pin;
 
 use fs_kernel_interfaces::decision::NeedKey;
-use fs_kernel_interfaces::module::{Applied, Refusal, RevisionToken, Value};
+use fs_kernel_interfaces::module::{Applied, RecordId, Refusal, RevisionToken, Value};
 use fs_kernel_interfaces::object::OffersScope;
 use fs_kernel_types::SecretId;
 use fs_kernel_types::contract_name::{CommandWord, WorkflowName};
@@ -133,19 +133,27 @@ impl Start {
 #[derive(Debug, PartialEq, Eq)]
 #[non_exhaustive]
 pub enum Outcome {
-    /// It ran to its end; the kernel's answer of the write (the made record id and the new revision, see [`Outcome::made_record`]
-    /// and [`Outcome::new_revision`]).
+    /// It ran to its end; ONLY the made record id and the new revision ([`Made`]), by type: the kernel's whole answer (origin, time,
+    /// scopes) never leaves this crate, so a display cannot reach it.
+    ///
+    /// ```compile_fail
+    /// fn origin(outcome: fs_components_actions::Outcome) {
+    ///     if let fs_components_actions::Outcome::Done { made, .. } = outcome {
+    ///         let _ = made.change;
+    ///     }
+    /// }
+    /// ```
     #[non_exhaustive]
     Done {
-        /// What the write made or changed.
-        answer: Applied,
+        /// The made record and the new revision.
+        made: Made,
     },
     /// The door or the gate refused: the kernel's typed refusal. A record the person may not see and a record that is not there
     /// come as the SAME refusal (the gate builds it; floor 2); a conflict is the conflict kind of the refusal.
     #[non_exhaustive]
     Refused {
         /// The refusal.
-        code: Refusal,
+        code: Box<Refusal>,
     },
     /// The run is paused until a PERSON acts; `need` is the key of what it waits for (never another person's identity). A run that
     /// is merely busy is the PENDING state of the bar, not an outcome.
@@ -160,13 +168,22 @@ impl Outcome {
     /// The write is done.
     #[must_use]
     pub fn done(answer: Applied) -> Self {
-        Self::Done { answer }
+        Self::Done {
+            made: Made {
+                id: RecordId::parse(&answer.record),
+                revision: answer
+                    .change
+                    .and_then(|change| RevisionToken::from_wire_text(&change.revision)),
+            },
+        }
     }
 
     /// The write was refused.
     #[must_use]
     pub fn refused(code: Refusal) -> Self {
-        Self::Refused { code }
+        Self::Refused {
+            code: Box::new(code),
+        }
     }
 
     /// The run waits for `need`.
@@ -175,23 +192,20 @@ impl Outcome {
         Self::Waiting { need }
     }
 
-    /// The id of the record a done write made or changed; `None` when not done or the write points at no record.
+    /// The record a done write made or changed; `None` when not done or the write points at no record (a delete).
     #[must_use]
-    pub fn made_record(&self) -> Option<&str> {
+    pub fn made_record(&self) -> Option<&RecordId> {
         match self {
-            Self::Done { answer, .. } => Some(answer.record.as_str()).filter(|id| !id.is_empty()),
+            Self::Done { made, .. } => made.id.as_ref(),
             _ => None,
         }
     }
 
-    /// The revision after a done write (decimal text of the recorded change); `None` when not done or no change was recorded.
+    /// The revision after a done write; `None` when not done or no change was recorded.
     #[must_use]
-    pub fn new_revision(&self) -> Option<&str> {
+    pub fn new_revision(&self) -> Option<&RevisionToken> {
         match self {
-            Self::Done { answer, .. } => answer
-                .change
-                .as_ref()
-                .map(|change| change.revision.as_str()),
+            Self::Done { made, .. } => made.revision.as_ref(),
             _ => None,
         }
     }
@@ -205,6 +219,36 @@ impl Outcome {
             Self::Refused { code, .. } => code.clash().map(|clash| clash.by.revision.as_str()),
             _ => None,
         }
+    }
+}
+
+/// Pattern: Value Object - what a done write made: the record id and the new revision, parsed once from the kernel's answer at
+/// [`Outcome::done`]. Private fields, no `Default`, no `Clone`: no field value, origin or scope travels with it. Either part is
+/// `None` when the kernel's answer has none (a delete points at no record; a write with no recorded change has no revision).
+///
+/// ```compile_fail
+/// fn field(made: fs_components_actions::Made) {
+///     let _ = made.id;
+/// }
+/// ```
+#[derive(Debug, PartialEq, Eq)]
+#[non_exhaustive]
+pub struct Made {
+    id: Option<RecordId>,
+    revision: Option<RevisionToken>,
+}
+
+impl Made {
+    /// The record.
+    #[must_use]
+    pub fn record(&self) -> Option<&RecordId> {
+        self.id.as_ref()
+    }
+
+    /// The new revision.
+    #[must_use]
+    pub fn revision(&self) -> Option<&RevisionToken> {
+        self.revision.as_ref()
     }
 }
 
