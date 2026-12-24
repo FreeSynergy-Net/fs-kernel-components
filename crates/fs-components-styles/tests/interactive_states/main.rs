@@ -100,19 +100,15 @@ fn the_state_rules_of_an_interactive_class_use_theme_tokens_only() {
     );
 }
 
-/// Every `var(--x)` of a state rule of an interactive Craft class names a token a theme defines (`theme_tokens::is_known`, a control
-/// token or a Craft token), so no state is drawn from an unset variable. The other sheets are held later (card: `.fs-plan-card`,
-/// `.fs-rd-hit` use `--surface-elevated` and `.fs-seg-item` uses `--secondary-hover`, which this list does not know).
+/// Every `var(--x)` of a state rule of an interactive class names a token a theme defines (`theme_tokens::is_known`, a control
+/// token or a Craft token), so no state is drawn from an unset variable.
 #[test]
 fn the_state_rules_use_only_tokens_a_theme_defines() {
     use fs_components_styles::styles::control_tokens::{CRAFT_TOKENS, NAMES};
     use fs_components_styles::theme_tokens::is_known;
     let all = sheets();
     let mut bad = Vec::new();
-    for n in interactive(&all)
-        .into_iter()
-        .filter(|n| n.starts_with("craft-"))
-    {
+    for n in interactive(&all) {
         for (state, rules) in &all[&n].states {
             for r in rules {
                 for part in r.split("var(--").skip(1) {
