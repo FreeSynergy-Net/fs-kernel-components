@@ -383,7 +383,7 @@ border 1
 
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
-| crates/fs-components-widgets/src/disclosure/styles.rs:17 | border | `1px` | `border-width` | line | `border.width.default` |
+| crates/fs-components-widgets/src/disclosure/styles.rs:18 | border | `1px` | `border-width` | line | `border.width.default` |
 
 ### actor-mark
 
@@ -413,15 +413,15 @@ radius 2, spacing 5, font 2, border 1, size 5
 
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
-| crates/fs-components-widgets/src/plan/styles.rs:72 | radius | `6px` | `border-radius` | line | `radius.control` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:33 | radius | `6px` | `border-radius` | line | `radius.control` |
-| crates/fs-components-widgets/src/plan/styles.rs:72 | spacing | `10px` | `padding` | line | `space.s (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:72 | spacing | `8px` | `padding` | line | `space.s` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:33 | spacing | `10px` | `gap` | line | `space.s (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:33 | spacing | `10px` | `padding` | line | `space.s (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:33 | spacing | `14px` | `padding` | line | `space.m (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:72 | font | `14px` | `font-size` | line | `font.size.body (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:33 | font | `14px` | `font-size` | line | `font.size.body (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:82 | radius | `6px` | `border-radius` | line | `radius.control` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:39 | radius | `6px` | `border-radius` | line | `radius.control` |
+| crates/fs-components-widgets/src/plan/styles.rs:82 | spacing | `10px` | `padding` | line | `space.s (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:82 | spacing | `8px` | `padding` | line | `space.s` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:39 | spacing | `10px` | `gap` | line | `space.s (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:39 | spacing | `10px` | `padding` | line | `space.s (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:39 | spacing | `14px` | `padding` | line | `space.m (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:82 | font | `14px` | `font-size` | line | `font.size.body (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:39 | font | `14px` | `font-size` | line | `font.size.body (nearest)` |
 | crates/fs-components-core/src/states/styles.rs:7 | border | `1px` | `border-width` | line | `border.width.default` |
 | crates/fs-components-workbenches/src/file_manager/view/work.rs:173 | size | `0.0` | `min_h` | file | `size.alert.min-h` |
 | crates/fs-components-workbenches/src/people/view/list.rs:48 | size | `0.0` | `min_h` | line | `size.alert.min-h` |
@@ -446,11 +446,11 @@ radius 1, spacing 1, font 1, size 2
 
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
-| crates/fs-components-widgets/src/plan/styles.rs:45 | radius | `14px` | `border-radius` | line | `radius.overlay` |
-| crates/fs-components-widgets/src/plan/styles.rs:45 | spacing | `2px` | `margin-left` | line | `space.xs (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:46 | font | `11px` | `font-size` | line | `font.size.caption` |
-| crates/fs-components-widgets/src/plan/styles.rs:45 | size | `28px` | `height` | line | `size.avatar.height` |
-| crates/fs-components-widgets/src/plan/styles.rs:45 | size | `28px` | `width` | line | `size.avatar.width` |
+| crates/fs-components-widgets/src/plan/styles.rs:51 | radius | `14px` | `border-radius` | line | `radius.overlay` |
+| crates/fs-components-widgets/src/plan/styles.rs:51 | spacing | `2px` | `margin-left` | line | `space.xs (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:52 | font | `11px` | `font-size` | line | `font.size.caption` |
+| crates/fs-components-widgets/src/plan/styles.rs:51 | size | `28px` | `height` | line | `size.avatar.height` |
+| crates/fs-components-widgets/src/plan/styles.rs:51 | size | `28px` | `width` | line | `size.avatar.width` |
 
 ### badge
 
@@ -481,8 +481,8 @@ radius 1, spacing 3, font 3, border 4, size 4
 |---|---|---|---|---|---|
 | crates/fs-components-kanban/src/styles.rs:60 | radius | `0px` | `border-radius` | line | `radius.control` |
 | crates/fs-components-kanban/src/styles.rs:61 | spacing | `0px` | `padding` | line | `space.xs (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:35 | spacing | `16px` | `gap` | line | `space.m (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:35 | spacing | `16px` | `padding` | line | `space.m (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:39 | spacing | `16px` | `gap` | line | `space.m (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:39 | spacing | `16px` | `padding` | line | `space.m (nearest)` |
 | crates/fs-components-kanban/src/styles.rs:15 | font | `28px` | `font-size` | line | `font.size.headline` |
 | crates/fs-components-kanban/src/styles.rs:32 | font | `14px` | `font-size` | line | `font.size.body (nearest)` |
 | crates/fs-components-kanban/src/styles.rs:42 | font | `15px` | `font-size` | line | `font.size.body (nearest)` |
@@ -513,18 +513,18 @@ radius 2, spacing 10, font 11, border 2, size 1
 
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
-| crates/fs-components-widgets/src/plan/styles.rs:36 | radius | `10px` | `border-radius` | line | `radius.card` |
-| crates/fs-components-widgets/src/plan/styles.rs:62 | radius | `6px` | `border-radius` | line | `radius.control` |
+| crates/fs-components-widgets/src/plan/styles.rs:40 | radius | `10px` | `border-radius` | line | `radius.card` |
+| crates/fs-components-widgets/src/plan/styles.rs:68 | radius | `6px` | `border-radius` | line | `radius.control` |
 | crates/fs-components-kanban/src/styles.rs:18 | spacing | `2px` | `padding` | line | `space.xs (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:36 | spacing | `8px` | `gap` | line | `space.s` |
-| crates/fs-components-widgets/src/plan/styles.rs:36 | spacing | `10px` | `padding` | line | `space.s (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:37 | spacing | `10px` | `gap` | line | `space.s (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:37 | spacing | `4px` | `padding` | line | `space.xs` |
-| crates/fs-components-widgets/src/plan/styles.rs:37 | spacing | `6px` | `padding` | line | `space.xs (nearest)` |
 | crates/fs-components-widgets/src/plan/styles.rs:40 | spacing | `8px` | `gap` | line | `space.s` |
-| crates/fs-components-widgets/src/plan/styles.rs:62 | spacing | `8px` | `padding` | line | `space.s` |
-| crates/fs-components-widgets/src/plan/styles.rs:65 | spacing | `4px` | `padding` | line | `space.xs` |
-| crates/fs-components-widgets/src/plan/styles.rs:67 | spacing | `4px` | `padding-top` | line | `space.xs` |
+| crates/fs-components-widgets/src/plan/styles.rs:40 | spacing | `10px` | `padding` | line | `space.s (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:41 | spacing | `10px` | `gap` | line | `space.s (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:41 | spacing | `4px` | `padding` | line | `space.xs` |
+| crates/fs-components-widgets/src/plan/styles.rs:41 | spacing | `6px` | `padding` | line | `space.xs (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:44 | spacing | `8px` | `gap` | line | `space.s` |
+| crates/fs-components-widgets/src/plan/styles.rs:68 | spacing | `8px` | `padding` | line | `space.s` |
+| crates/fs-components-widgets/src/plan/styles.rs:73 | spacing | `4px` | `padding` | line | `space.xs` |
+| crates/fs-components-widgets/src/plan/styles.rs:75 | spacing | `4px` | `padding-top` | line | `space.xs` |
 | crates/fs-components-kanban/src/styles.rs:16 | font | `18px` | `font-size` | line | `font.size.title` |
 | crates/fs-components-kanban/src/styles.rs:17 | font | `14px` | `font-size` | line | `font.size.body (nearest)` |
 | crates/fs-components-kanban/src/styles.rs:19 | font | `11px` | `font-size` | line | `font.size.caption` |
@@ -532,10 +532,10 @@ radius 2, spacing 10, font 11, border 2, size 1
 | crates/fs-components-kanban/src/styles.rs:21 | font | `18px` | `font-size` | line | `font.size.title` |
 | crates/fs-components-kanban/src/styles.rs:33 | font | `14px` | `font-size` | line | `font.size.body (nearest)` |
 | crates/fs-components-kanban/src/styles.rs:38 | font | `14px` | `font-size` | line | `font.size.body (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:38 | font | `15px` | `font-size` | line | `font.size.body (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:39 | font | `13px` | `font-size` | line | `font.size.body` |
-| crates/fs-components-widgets/src/plan/styles.rs:64 | font | `15px` | `font-size` | line | `font.size.body (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:67 | font | `13px` | `font-size` | line | `font.size.body` |
+| crates/fs-components-widgets/src/plan/styles.rs:42 | font | `15px` | `font-size` | line | `font.size.body (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:43 | font | `13px` | `font-size` | line | `font.size.body` |
+| crates/fs-components-widgets/src/plan/styles.rs:72 | font | `15px` | `font-size` | line | `font.size.body (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:75 | font | `13px` | `font-size` | line | `font.size.body` |
 | crates/fs-components-kanban/src/styles.rs:24 | border | `1px` | `border-width` | line | `border.width.default` |
 | crates/fs-components-kanban/src/styles.rs:35 | border | `1px` | `border-width` | line | `border.width.default` |
 | crates/fs-components-widgets/src/plan/board.rs:181 | size | `0.0` | `min_h` | file | `size.board-column.min-h` |
@@ -562,16 +562,16 @@ spacing 5, font 1, border 2, size 3
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
 | crates/fs-components-workbenches/src/file_manager/view/nav.rs:92 | spacing | `1.0` | `gap` | line | `space.xs (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:34 | spacing | `6px` | `gap` | line | `space.xs (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:58 | spacing | `28px` | `padding` | line | `space.xl` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:75 | spacing | `24px` | `padding` | line | `space.l (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:75 | spacing | `30px` | `padding` | line | `space.xl (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:34 | font | `13px` | `font-size` | line | `font.size.body` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:40 | spacing | `6px` | `gap` | line | `space.xs (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:68 | spacing | `28px` | `padding` | line | `space.xl` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:85 | spacing | `24px` | `padding` | line | `space.l (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:85 | spacing | `30px` | `padding` | line | `space.xl (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:40 | font | `13px` | `font-size` | line | `font.size.body` |
 | crates/fs-components-workbenches/src/file_manager/view/styles.rs:16 | border | `1px` | `border-bottom-width` | line | `border.width.default` |
-| crates/fs-components-workbenches/src/file_manager/view/styles.rs:37 | border | `1px` | `border-width` | line | `border.width.default` |
+| crates/fs-components-workbenches/src/file_manager/view/styles.rs:39 | border | `1px` | `border-width` | line | `border.width.default` |
 | crates/fs-components-widgets/src/breadcrumb/widget.rs:202 | size | `28px` | `min-height` | line | `size.breadcrumb.min-height` |
 | crates/fs-components-workbenches/src/view/wiki/head.rs:85 | size | `64.0` | `size` | file | `size.breadcrumb.size` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:58 | size | `44px` | `height` | line | `size.breadcrumb.height` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:68 | size | `44px` | `height` | line | `size.breadcrumb.height` |
 
 ### button
 
@@ -579,23 +579,23 @@ radius 2, spacing 7, font 1, border 2, size 3, opacity 2
 
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
-| crates/fs-components-widgets/src/plan/styles.rs:69 | radius | `6px` | `border-radius` | line | `radius.control` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:36 | radius | `6px` | `border-radius` | line | `radius.control` |
+| crates/fs-components-widgets/src/plan/styles.rs:77 | radius | `6px` | `border-radius` | line | `radius.control` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:42 | radius | `6px` | `border-radius` | line | `radius.control` |
 | crates/fs-components-widgets/src/craft/parts.rs:49 | spacing | `3.5` | `px` | line | `space.xs (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:69 | spacing | `10px` | `padding` | line | `space.s (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:69 | spacing | `6px` | `padding` | line | `space.xs (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:77 | spacing | `10px` | `padding` | line | `space.s (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:77 | spacing | `6px` | `padding` | line | `space.xs (nearest)` |
 | crates/fs-components-workbenches/src/file_manager/view/actions.rs:232 | spacing | `1.5` | `gap` | file | `space.xs (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:36 | spacing | `6px` | `gap` | line | `space.xs (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:36 | spacing | `12px` | `padding` | line | `space.m` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:36 | spacing | `5px` | `padding` | line | `space.xs (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:36 | font | `13px` | `font-size` | line | `font.size.body` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:42 | spacing | `6px` | `gap` | line | `space.xs (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:42 | spacing | `12px` | `padding` | line | `space.m` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:42 | spacing | `5px` | `padding` | line | `space.xs (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:42 | font | `13px` | `font-size` | line | `font.size.body` |
 | crates/fs-components-widgets/src/tool_call/styles.rs:28 | border | `1px` | `border-width` | line | `border.width.default` |
 | crates/fs-components-widgets/src/tool_call/styles.rs:31 | border | `2px` | `border-width` | line | `border.width.strong` |
 | crates/fs-components-widgets/src/craft/parts.rs:93 | size | `36.0` | `w` | line | `size.button.w` |
 | crates/fs-components-widgets/src/tool_call/styles.rs:28 | size | `28px` | `min-height` | line | `size.button.min-height` |
 | crates/fs-components-workbenches/src/file_manager/view/actions.rs:120 | size | `13.0` | `size` | file | `size.button.size` |
 | crates/fs-components-widgets/src/tool_call/styles.rs:32 | opacity | `0.45` | `opacity` | line | `opacity.disabled` |
-| crates/fs-components-workbenches/src/file_manager/view/styles.rs:44 | opacity | `0.4` | `opacity` | line | `opacity.disabled` |
+| crates/fs-components-workbenches/src/file_manager/view/styles.rs:50 | opacity | `0.4` | `opacity` | line | `opacity.disabled` |
 
 ### calendar-grid
 
@@ -621,10 +621,10 @@ radius 2, spacing 5, font 1, border 7, size 1, opacity 1
 | crates/fs-components-widgets/src/card/styles.rs:22 | radius | `2px` | `border-radius` | line | `radius.control` |
 | crates/fs-components-widgets/src/tile_grid/tile.rs:39 | spacing | `8.0` | `gap` | line | `space.s` |
 | crates/fs-components-widgets/src/tile_grid/tile.rs:45 | spacing | `12.0` | `gap` | line | `space.m` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:17 | spacing | `6px` | `gap` | line | `space.xs (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:17 | spacing | `16px` | `padding` | line | `space.m (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:18 | spacing | `4px` | `padding-bottom` | line | `space.xs` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:18 | font | `12px` | `font-size` | line | `font.size.caption (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:19 | spacing | `6px` | `gap` | line | `space.xs (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:19 | spacing | `16px` | `padding` | line | `space.m (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:20 | spacing | `4px` | `padding-bottom` | line | `space.xs` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:20 | font | `12px` | `font-size` | line | `font.size.caption (nearest)` |
 | crates/fs-components-widgets/src/card/styles.rs:8 | border | `1px` | `border-width` | line | `border.width.default` |
 | crates/fs-components-widgets/src/card/styles.rs:13 | border | `1px` | `border-bottom-width` | line | `border.width.default` |
 | crates/fs-components-widgets/src/card/styles.rs:13 | border | `1px` | `border-right-width` | line | `border.width.default` |
@@ -642,7 +642,7 @@ border 2
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
 | crates/fs-components-widgets/src/carousel/styles.rs:10 | border | `1px` | `border-width` | line | `border.width.default` |
-| crates/fs-components-widgets/src/carousel/styles.rs:15 | border | `1px` | `border-width` | line | `border.width.default` |
+| crates/fs-components-widgets/src/carousel/styles.rs:16 | border | `1px` | `border-width` | line | `border.width.default` |
 
 ### chat
 
@@ -660,14 +660,14 @@ radius 1, spacing 1, font 1, border 2, size 2, opacity 1
 
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
-| crates/fs-components-widgets/src/plan/styles.rs:99 | radius | `11px` | `border-radius` | line | `radius.card` |
-| crates/fs-components-widgets/src/plan/styles.rs:99 | spacing | `8px` | `margin-top` | line | `space.s` |
-| crates/fs-components-widgets/src/plan/styles.rs:105 | font | `13px` | `font-size` | line | `font.size.body` |
+| crates/fs-components-widgets/src/plan/styles.rs:113 | radius | `11px` | `border-radius` | line | `radius.card` |
+| crates/fs-components-widgets/src/plan/styles.rs:113 | spacing | `8px` | `margin-top` | line | `space.s` |
+| crates/fs-components-widgets/src/plan/styles.rs:121 | font | `13px` | `font-size` | line | `font.size.body` |
 | crates/fs-components-rich/src/styles.rs:14 | border | `1.5px` | `border-width` | line | `border.width.strong` |
-| crates/fs-components-widgets/src/plan/styles.rs:99 | border | `2px` | `border-width` | line | `border.width.strong` |
-| crates/fs-components-widgets/src/plan/styles.rs:99 | size | `22px` | `height` | line | `size.checkbox.height` |
-| crates/fs-components-widgets/src/plan/styles.rs:99 | size | `22px` | `width` | line | `size.checkbox.width` |
-| crates/fs-components-widgets/src/plan/styles.rs:101 | opacity | `0.4` | `opacity` | line | `opacity.disabled` |
+| crates/fs-components-widgets/src/plan/styles.rs:113 | border | `2px` | `border-width` | line | `border.width.strong` |
+| crates/fs-components-widgets/src/plan/styles.rs:113 | size | `22px` | `height` | line | `size.checkbox.height` |
+| crates/fs-components-widgets/src/plan/styles.rs:113 | size | `22px` | `width` | line | `size.checkbox.width` |
+| crates/fs-components-widgets/src/plan/styles.rs:117 | opacity | `0.4` | `opacity` | line | `opacity.disabled` |
 
 ### checklist
 
@@ -675,9 +675,9 @@ spacing 1, border 2, size 1
 
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
-| crates/fs-components-widgets/src/checklist/styles.rs:16 | spacing | `0px` | `padding` | line | `space.xs (nearest)` |
+| crates/fs-components-widgets/src/checklist/styles.rs:18 | spacing | `0px` | `padding` | line | `space.xs (nearest)` |
 | crates/fs-components-widgets/src/checklist/styles.rs:9 | border | `2px` | `border-width` | line | `border.width.strong` |
-| crates/fs-components-widgets/src/checklist/styles.rs:15 | border | `1px` | `border-width` | line | `border.width.default` |
+| crates/fs-components-widgets/src/checklist/styles.rs:17 | border | `1px` | `border-width` | line | `border.width.default` |
 | crates/fs-components-widgets/src/checklist/view.rs:154 | size | `360.0` | `w` | line | `size.checklist.w` |
 
 ### chip
@@ -696,12 +696,12 @@ border 2, size 4, opacity 1
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
 | crates/fs-components-overlays/src/dialogs/styles.rs:27 | border | `1px` | `border-width` | line | `border.width.default` |
-| crates/fs-components-overlays/src/dialogs/styles.rs:31 | border | `2px` | `border-width` | line | `border.width.strong` |
-| crates/fs-components-overlays/src/dialogs/styles.rs:31 | size | `16px` | `height` | line | `size.choice-dialog.height` |
-| crates/fs-components-overlays/src/dialogs/styles.rs:31 | size | `16px` | `width` | line | `size.choice-dialog.width` |
-| crates/fs-components-overlays/src/dialogs/styles.rs:33 | size | `8px` | `height` | line | `size.choice-dialog.height` |
-| crates/fs-components-overlays/src/dialogs/styles.rs:33 | size | `8px` | `width` | line | `size.choice-dialog.width` |
-| crates/fs-components-overlays/src/dialogs/styles.rs:30 | opacity | `0.5` | `opacity` | line | `opacity.disabled` |
+| crates/fs-components-overlays/src/dialogs/styles.rs:33 | border | `2px` | `border-width` | line | `border.width.strong` |
+| crates/fs-components-overlays/src/dialogs/styles.rs:33 | size | `16px` | `height` | line | `size.choice-dialog.height` |
+| crates/fs-components-overlays/src/dialogs/styles.rs:33 | size | `16px` | `width` | line | `size.choice-dialog.width` |
+| crates/fs-components-overlays/src/dialogs/styles.rs:35 | size | `8px` | `height` | line | `size.choice-dialog.height` |
+| crates/fs-components-overlays/src/dialogs/styles.rs:35 | size | `8px` | `width` | line | `size.choice-dialog.width` |
+| crates/fs-components-overlays/src/dialogs/styles.rs:32 | opacity | `0.5` | `opacity` | line | `opacity.disabled` |
 
 ### code-editor
 
@@ -734,7 +734,7 @@ spacing 2, border 1, size 1
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
 | crates/fs-components-workbenches/src/file_manager/view/commands.rs:69 | spacing | `2.0` | `gap` | file | `space.xs (nearest)` |
-| crates/fs-components-workbenches/src/file_manager/view/styles.rs:45 | spacing | `4px` | `gap` | line | `space.xs` |
+| crates/fs-components-workbenches/src/file_manager/view/styles.rs:51 | spacing | `4px` | `gap` | line | `space.xs` |
 | crates/fs-components-workbenches/src/file_manager/view/styles.rs:25 | border | `1px` | `border-top-width` | line | `border.width.default` |
 | crates/fs-components-workbenches/src/file_manager/view/commands.rs:77 | size | `1.0` | `h` | file | `size.command-band.h` |
 
@@ -756,7 +756,7 @@ border 1, size 1
 
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
-| crates/fs-components-workbenches/src/people/view/styles.rs:25 | border | `2px` | `border-width` | line | `border.width.strong` |
+| crates/fs-components-workbenches/src/people/view/styles.rs:26 | border | `2px` | `border-width` | line | `border.width.strong` |
 | crates/fs-components-workbenches/src/people/view/list.rs:110 | size | `0.0` | `min_h` | file | `size.contact-row.min-h` |
 
 ### detail-page
@@ -765,42 +765,42 @@ spacing 17, font 3, border 5, size 11
 
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
-| crates/fs-components-widgets/src/plan/styles.rs:68 | spacing | `12px` | `gap` | line | `space.m` |
-| crates/fs-components-widgets/src/plan/styles.rs:68 | spacing | `16px` | `padding` | line | `space.m (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:80 | spacing | `8px` | `gap` | line | `space.s` |
-| crates/fs-components-widgets/src/plan/styles.rs:80 | spacing | `32px` | `padding` | line | `space.xl (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:80 | spacing | `48px` | `padding` | line | `space.xl (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:59 | spacing | `14px` | `gap` | line | `space.m (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:59 | spacing | `40px` | `padding` | line | `space.xl (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:59 | spacing | `48px` | `padding` | line | `space.xl (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:59 | spacing | `8px` | `padding` | line | `space.s` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:76 | spacing | `14px` | `gap` | line | `space.m (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:76 | spacing | `120px` | `padding` | line | `space.xl (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:76 | spacing | `24px` | `padding` | line | `space.l (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:76 | spacing | `72px` | `padding` | line | `space.xl (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:78 | spacing | `6px` | `padding-left` | line | `space.xs (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:79 | spacing | `5px` | `padding-left` | line | `space.xs (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:81 | spacing | `8px` | `padding-bottom` | line | `space.s` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:81 | spacing | `6px` | `padding-left` | line | `space.xs (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:71 | font | `22px` | `font-size` | line | `font.size.title (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:81 | font | `30px` | `font-size` | line | `font.size.headline (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:60 | font | `34px` | `font-size` | line | `font.size.headline (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:76 | spacing | `12px` | `gap` | line | `space.m` |
+| crates/fs-components-widgets/src/plan/styles.rs:76 | spacing | `16px` | `padding` | line | `space.m (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:92 | spacing | `8px` | `gap` | line | `space.s` |
+| crates/fs-components-widgets/src/plan/styles.rs:92 | spacing | `32px` | `padding` | line | `space.xl (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:92 | spacing | `48px` | `padding` | line | `space.xl (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:69 | spacing | `14px` | `gap` | line | `space.m (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:69 | spacing | `40px` | `padding` | line | `space.xl (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:69 | spacing | `48px` | `padding` | line | `space.xl (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:69 | spacing | `8px` | `padding` | line | `space.s` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:86 | spacing | `14px` | `gap` | line | `space.m (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:86 | spacing | `120px` | `padding` | line | `space.xl (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:86 | spacing | `24px` | `padding` | line | `space.l (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:86 | spacing | `72px` | `padding` | line | `space.xl (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:88 | spacing | `6px` | `padding-left` | line | `space.xs (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:89 | spacing | `5px` | `padding-left` | line | `space.xs (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:91 | spacing | `8px` | `padding-bottom` | line | `space.s` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:91 | spacing | `6px` | `padding-left` | line | `space.xs (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:81 | font | `22px` | `font-size` | line | `font.size.title (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:93 | font | `30px` | `font-size` | line | `font.size.headline (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:70 | font | `34px` | `font-size` | line | `font.size.headline (nearest)` |
 | crates/fs-admin-frontend/src/view/chrome.rs:146 | border | `1.0` | `border` | file | `border.width.default` |
 | crates/fs-admin-frontend/src/view/chrome.rs:195 | border | `1.0` | `border` | file | `border.width.default` |
-| crates/fs-components-widgets/src/plan/styles.rs:68 | border | `1px` | `border-left-width` | line | `border.width.default` |
-| crates/fs-components-workbenches/src/people/view/styles.rs:34 | border | `1px` | `border-bottom-width` | line | `border.width.default` |
-| crates/fs-components-workbenches/src/tasks/view/styles.rs:25 | border | `1px` | `border-bottom-width` | line | `border.width.default` |
+| crates/fs-components-widgets/src/plan/styles.rs:76 | border | `1px` | `border-left-width` | line | `border.width.default` |
+| crates/fs-components-workbenches/src/people/view/styles.rs:37 | border | `1px` | `border-bottom-width` | line | `border.width.default` |
+| crates/fs-components-workbenches/src/tasks/view/styles.rs:27 | border | `1px` | `border-bottom-width` | line | `border.width.default` |
 | crates/fs-admin-frontend/src/view/chrome.rs:90 | size | `0.0` | `min_w` | line | `size.detail-page.min-w` |
 | crates/fs-admin-frontend/src/view/chrome.rs:95 | size | `0.0` | `min_w` | line | `size.detail-page.min-w` |
 | crates/fs-admin-frontend/src/view/chrome.rs:153 | size | `0.0` | `min_w` | file | `size.detail-page.min-w` |
 | crates/fs-components-widgets/src/detail_page/view.rs:28 | size | `520px` | `max-width` | line | `size.detail-page.max-width` |
 | crates/fs-components-workbenches/src/people/view/detail.rs:95 | size | `0.0` | `min_h` | file | `size.detail-page.min-h` |
 | crates/fs-components-workbenches/src/people/view/detail.rs:100 | size | `0.0` | `min_h` | file | `size.detail-page.min-h` |
-| crates/fs-components-workbenches/src/people/view/styles.rs:34 | size | `60px` | `min-height` | line | `size.detail-page.min-height` |
+| crates/fs-components-workbenches/src/people/view/styles.rs:37 | size | `60px` | `min-height` | line | `size.detail-page.min-height` |
 | crates/fs-components-workbenches/src/tasks/view/detail.rs:82 | size | `0.0` | `min_h` | file | `size.detail-page.min-h` |
-| crates/fs-components-workbenches/src/tasks/view/styles.rs:25 | size | `60px` | `min-height` | line | `size.detail-page.min-height` |
+| crates/fs-components-workbenches/src/tasks/view/styles.rs:27 | size | `60px` | `min-height` | line | `size.detail-page.min-height` |
 | crates/fs-components-workbenches/src/view/styles.rs:23 | size | `900px` | `max-width` | line | `size.detail-page.max-width` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:59 | size | `760px` | `max-width` | line | `size.detail-page.max-width` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:69 | size | `760px` | `max-width` | line | `size.detail-page.max-width` |
 
 ### dialog
 
@@ -895,15 +895,15 @@ spacing 1, font 2, size 6
 
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
-| crates/fs-components-widgets/src/plan/styles.rs:73 | spacing | `12px` | `gap` | line | `space.m` |
-| crates/fs-components-widgets/src/plan/styles.rs:74 | font | `14px` | `font-size` | line | `font.size.body (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:75 | font | `14px` | `font-size` | line | `font.size.body (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:83 | spacing | `12px` | `gap` | line | `space.m` |
+| crates/fs-components-widgets/src/plan/styles.rs:84 | font | `14px` | `font-size` | line | `font.size.body (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:85 | font | `14px` | `font-size` | line | `font.size.body (nearest)` |
 | crates/fs-admin-frontend/src/view/detail.rs:21 | size | `0.0` | `min_w` | file | `size.form-field.min-w` |
 | crates/fs-admin-frontend/src/view/form.rs:85 | size | `0.0` | `min_w` | file | `size.form-field.min-w` |
 | crates/fs-admin-frontend/src/view/form.rs:159 | size | `0.0` | `min_w` | file | `size.form-field.min-w` |
-| crates/fs-components-widgets/src/plan/styles.rs:74 | size | `110px` | `width` | line | `size.form-field.width` |
-| crates/fs-components-workbenches/src/people/view/styles.rs:42 | size | `120px` | `width` | line | `size.form-field.width` |
-| crates/fs-components-workbenches/src/tasks/view/styles.rs:37 | size | `120px` | `width` | line | `size.form-field.width` |
+| crates/fs-components-widgets/src/plan/styles.rs:84 | size | `110px` | `width` | line | `size.form-field.width` |
+| crates/fs-components-workbenches/src/people/view/styles.rs:45 | size | `120px` | `width` | line | `size.form-field.width` |
+| crates/fs-components-workbenches/src/tasks/view/styles.rs:39 | size | `120px` | `width` | line | `size.form-field.width` |
 
 ### grid
 
@@ -928,9 +928,9 @@ radius 1, size 2
 
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
-| crates/fs-components-widgets/src/head_bar/bar.rs:62 | radius | `2.0` | `rounded` | file | `radius.control` |
-| crates/fs-components-widgets/src/head_bar/bar.rs:62 | size | `4.0` | `h` | file | `size.head-bar.h` |
-| crates/fs-components-widgets/src/head_bar/bar.rs:62 | size | `4.0` | `w` | file | `size.head-bar.w` |
+| crates/fs-components-widgets/src/head_bar/bar.rs:63 | radius | `2.0` | `rounded` | file | `radius.control` |
+| crates/fs-components-widgets/src/head_bar/bar.rs:63 | size | `4.0` | `h` | file | `size.head-bar.h` |
+| crates/fs-components-widgets/src/head_bar/bar.rs:63 | size | `4.0` | `w` | file | `size.head-bar.w` |
 
 ### help
 
@@ -957,7 +957,7 @@ spacing 1, border 1
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
 | crates/fs-components-overlays/src/dialogs/license.rs:164 | spacing | `1.0` | `gap` | line | `space.xs (nearest)` |
-| crates/fs-components-overlays/src/dialogs/styles.rs:41 | border | `1px` | `border-width` | line | `border.width.default` |
+| crates/fs-components-overlays/src/dialogs/styles.rs:43 | border | `1px` | `border-width` | line | `border.width.default` |
 
 ### listbox
 
@@ -976,8 +976,8 @@ border 3, size 1
 
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
-| crates/fs-components-workbenches/src/file_manager/view/styles.rs:47 | border | `1px` | `border-top-width` | line | `border.width.default` |
-| crates/fs-components-workbenches/src/people/view/styles.rs:30 | border | `1px` | `border-top-width` | line | `border.width.default` |
+| crates/fs-components-workbenches/src/file_manager/view/styles.rs:53 | border | `1px` | `border-top-width` | line | `border.width.default` |
+| crates/fs-components-workbenches/src/people/view/styles.rs:31 | border | `1px` | `border-top-width` | line | `border.width.default` |
 | crates/fs-components-workbenches/src/tasks/view/styles.rs:21 | border | `1px` | `border-top-width` | line | `border.width.default` |
 | crates/fs-components-workbenches/src/tasks/view/list.rs:134 | size | `0.0` | `min_h` | file | `size.load-more.min-h` |
 
@@ -997,30 +997,30 @@ radius 2, spacing 15, font 2, border 3, size 3
 
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
-| crates/fs-components-widgets/src/plan/styles.rs:77 | radius | `16px` | `border-radius` | line | `radius.overlay` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:44 | radius | `4px` | `border-radius` | line | `radius.control` |
+| crates/fs-components-widgets/src/plan/styles.rs:87 | radius | `16px` | `border-radius` | line | `radius.overlay` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:52 | radius | `4px` | `border-radius` | line | `radius.control` |
 | crates/fs-components-app/src/menu_line.rs:107 | spacing | `8.0` | `pl` | file | `space.s` |
 | crates/fs-components-app/src/menu_line.rs:146 | spacing | `3.0` | `px` | file | `space.xs (nearest)` |
 | crates/fs-components-app/src/menu_line.rs:217 | spacing | `2.0` | `py` | file | `space.xs (nearest)` |
 | crates/fs-components-app/src/menu_line.rs:218 | spacing | `3.0` | `px` | file | `space.xs (nearest)` |
 | crates/fs-components-widgets/src/dropdown/panel.rs:115 | spacing | `2.0` | `gap` | file | `space.xs (nearest)` |
 | crates/fs-components-widgets/src/dropdown/panel.rs:145 | spacing | `12.0` | `px` | file | `space.m` |
-| crates/fs-components-widgets/src/plan/styles.rs:76 | spacing | `6px` | `gap` | line | `space.xs (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:77 | spacing | `12px` | `padding` | line | `space.m` |
-| crates/fs-components-widgets/src/plan/styles.rs:77 | spacing | `6px` | `padding` | line | `space.xs (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:43 | spacing | `1px` | `gap` | line | `space.xs (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:43 | spacing | `4px` | `padding` | line | `space.xs` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:44 | spacing | `12px` | `gap` | line | `space.m` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:44 | spacing | `10px` | `padding` | line | `space.s (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:44 | spacing | `6px` | `padding` | line | `space.xs (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:44 | spacing | `7px` | `padding` | line | `space.s (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:44 | font | `14px` | `font-size` | line | `font.size.body (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:47 | font | `12px` | `font-size` | line | `font.size.caption (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:77 | border | `1px` | `border-width` | line | `border.width.default` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:43 | border | `1px` | `border-width` | line | `border.width.default` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:44 | border | `3px` | `border-left-width` | line | `border.width.strong` |
+| crates/fs-components-widgets/src/plan/styles.rs:86 | spacing | `6px` | `gap` | line | `space.xs (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:87 | spacing | `12px` | `padding` | line | `space.m` |
+| crates/fs-components-widgets/src/plan/styles.rs:87 | spacing | `6px` | `padding` | line | `space.xs (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:51 | spacing | `1px` | `gap` | line | `space.xs (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:51 | spacing | `4px` | `padding` | line | `space.xs` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:52 | spacing | `12px` | `gap` | line | `space.m` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:52 | spacing | `10px` | `padding` | line | `space.s (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:52 | spacing | `6px` | `padding` | line | `space.xs (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:52 | spacing | `7px` | `padding` | line | `space.s (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:52 | font | `14px` | `font-size` | line | `font.size.body (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:57 | font | `12px` | `font-size` | line | `font.size.caption (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:87 | border | `1px` | `border-width` | line | `border.width.default` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:51 | border | `1px` | `border-width` | line | `border.width.default` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:52 | border | `3px` | `border-left-width` | line | `border.width.strong` |
 | crates/fs-components-widgets/src/dropdown/panel.rs:128 | size | `1.0` | `h` | line | `size.menu.h` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:47 | size | `40px` | `width` | line | `size.menu.width` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:57 | size | `40px` | `width` | line | `size.menu.width` |
 | crates/fs-components-workbenches/src/view/wiki/surface_menu.rs:155 | size | `280.0` | `w` | line | `size.menu.w` |
 
 ### message-composer
@@ -1068,14 +1068,14 @@ spacing 6, font 2
 
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
-| crates/fs-components-widgets/src/plan/styles.rs:82 | spacing | `8px` | `padding-bottom` | line | `space.s` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:61 | spacing | `18px` | `gap` | line | `space.l (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:61 | spacing | `6px` | `padding-bottom` | line | `space.xs (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:82 | spacing | `14px` | `gap` | line | `space.m (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:82 | spacing | `8px` | `padding-bottom` | line | `space.s` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:82 | spacing | `6px` | `padding-left` | line | `space.xs (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:94 | spacing | `8px` | `padding-bottom` | line | `space.s` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:71 | spacing | `18px` | `gap` | line | `space.l (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:71 | spacing | `6px` | `padding-bottom` | line | `space.xs (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:92 | spacing | `14px` | `gap` | line | `space.m (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:92 | spacing | `8px` | `padding-bottom` | line | `space.s` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:92 | spacing | `6px` | `padding-left` | line | `space.xs (nearest)` |
 | crates/fs-components-widgets/src/plan/styles.rs:11 | font | `13px` | `font-size` | line | `font.size.body` |
-| crates/fs-components-widgets/src/plan/styles.rs:82 | font | `16px` | `font-size` | line | `font.size.title (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:94 | font | `16px` | `font-size` | line | `font.size.title (nearest)` |
 
 ### page-block
 
@@ -1083,9 +1083,9 @@ radius 1, spacing 2
 
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:39 | radius | `4px` | `border-radius` | line | `radius.control` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:39 | spacing | `3px` | `padding` | line | `space.xs (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:39 | spacing | `6px` | `padding` | line | `space.xs (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:47 | radius | `4px` | `border-radius` | line | `radius.control` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:47 | spacing | `3px` | `padding` | line | `space.xs (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:47 | spacing | `6px` | `padding` | line | `space.xs (nearest)` |
 
 ### page-tree-row
 
@@ -1094,30 +1094,30 @@ radius 4, spacing 8, font 2, border 3, size 8
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
 | crates/fs-components-workbenches/src/view/wiki/styles.rs:11 | radius | `6px` | `border-radius` | line | `radius.control` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:29 | radius | `5px` | `border-radius` | line | `radius.control` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:38 | radius | `1px` | `border-radius` | line | `radius.control` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:72 | radius | `5px` | `border-radius` | line | `radius.control` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:35 | radius | `5px` | `border-radius` | line | `radius.control` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:46 | radius | `1px` | `border-radius` | line | `radius.control` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:82 | radius | `5px` | `border-radius` | line | `radius.control` |
 | crates/fs-components-workbenches/src/view/wiki/styles.rs:11 | spacing | `8px` | `padding-right` | line | `space.s` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:28 | spacing | `6px` | `gap` | line | `space.xs (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:42 | spacing | `6px` | `padding-bottom` | file | `space.xs (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:42 | spacing | `24px` | `padding-left` | file | `space.l (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:42 | spacing | `2px` | `padding-top` | file | `space.xs (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:84 | spacing | `9px` | `gap` | line | `space.s (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:84 | spacing | `10px` | `padding` | line | `space.s (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:84 | spacing | `120px` | `padding` | line | `space.xl (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:28 | font | `13px` | `font-size` | line | `font.size.body` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:72 | font | `14px` | `font-size` | line | `font.size.body (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:64 | border | `3px` | `border-left-width` | line | `border.width.strong` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:83 | border | `1px` | `border-bottom-width` | file | `border.width.default` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:83 | border | `0px` | `border-right-width` | file | `border.width.default` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:34 | spacing | `6px` | `gap` | line | `space.xs (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:50 | spacing | `6px` | `padding-bottom` | file | `space.xs (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:50 | spacing | `24px` | `padding-left` | file | `space.l (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:50 | spacing | `2px` | `padding-top` | file | `space.xs (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:94 | spacing | `9px` | `gap` | line | `space.s (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:94 | spacing | `10px` | `padding` | line | `space.s (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:94 | spacing | `120px` | `padding` | line | `space.xl (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:34 | font | `13px` | `font-size` | line | `font.size.body` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:82 | font | `14px` | `font-size` | line | `font.size.body (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:74 | border | `3px` | `border-left-width` | line | `border.width.strong` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:93 | border | `1px` | `border-bottom-width` | file | `border.width.default` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:93 | border | `0px` | `border-right-width` | file | `border.width.default` |
 | crates/fs-components-workbenches/src/view/wiki/rows.rs:92 | size | `0.0` | `min_h` | file | `size.page-tree-row.min-h` |
 | crates/fs-components-workbenches/src/view/wiki/styles.rs:11 | size | `30px` | `height` | line | `size.page-tree-row.height` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:29 | size | `9px` | `height` | line | `size.page-tree-row.height` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:29 | size | `9px` | `width` | line | `size.page-tree-row.width` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:38 | size | `2px` | `height` | line | `size.page-tree-row.height` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:63 | size | `1px` | `height` | file | `size.page-tree-row.height` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:72 | size | `28px` | `height` | line | `size.page-tree-row.height` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:84 | size | `40px` | `width` | line | `size.page-tree-row.width` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:35 | size | `9px` | `height` | line | `size.page-tree-row.height` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:35 | size | `9px` | `width` | line | `size.page-tree-row.width` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:46 | size | `2px` | `height` | line | `size.page-tree-row.height` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:73 | size | `1px` | `height` | file | `size.page-tree-row.height` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:82 | size | `28px` | `height` | line | `size.page-tree-row.height` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:94 | size | `40px` | `width` | line | `size.page-tree-row.width` |
 
 ### participant
 
@@ -1151,7 +1151,7 @@ spacing 3, size 2, opacity 1
 | crates/fs-components-workbenches/src/file_manager/view/sidebar.rs:158 | spacing | `2.0` | `gap` | file | `space.xs (nearest)` |
 | crates/fs-components-workbenches/src/file_manager/view/sidebar.rs:76 | size | `0.0` | `min_h` | file | `size.place.min-h` |
 | crates/fs-components-workbenches/src/file_manager/view/sidebar.rs:91 | size | `0.0` | `min_h` | file | `size.place.min-h` |
-| crates/fs-components-workbenches/src/file_manager/view/styles.rs:40 | opacity | `0.5` | `opacity` | line | `opacity.disabled` |
+| crates/fs-components-workbenches/src/file_manager/view/styles.rs:44 | opacity | `0.5` | `opacity` | line | `opacity.disabled` |
 
 ### popover
 
@@ -1181,13 +1181,13 @@ spacing 5, font 1, border 1
 
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
-| crates/fs-components-widgets/src/plan/styles.rs:106 | spacing | `12px` | `gap` | line | `space.m` |
-| crates/fs-components-widgets/src/plan/styles.rs:106 | spacing | `12px` | `padding` | line | `space.m` |
-| crates/fs-components-widgets/src/plan/styles.rs:106 | spacing | `16px` | `padding` | line | `space.m (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:106 | spacing | `32px` | `padding` | line | `space.xl (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:107 | spacing | `4px` | `padding-left` | line | `space.xs` |
-| crates/fs-components-widgets/src/plan/styles.rs:107 | font | `24px` | `font-size` | line | `font.size.headline (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:106 | border | `1px` | `border-top-width` | line | `border.width.default` |
+| crates/fs-components-widgets/src/plan/styles.rs:122 | spacing | `12px` | `gap` | line | `space.m` |
+| crates/fs-components-widgets/src/plan/styles.rs:122 | spacing | `12px` | `padding` | line | `space.m` |
+| crates/fs-components-widgets/src/plan/styles.rs:122 | spacing | `16px` | `padding` | line | `space.m (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:122 | spacing | `32px` | `padding` | line | `space.xl (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:123 | spacing | `4px` | `padding-left` | line | `space.xs` |
+| crates/fs-components-widgets/src/plan/styles.rs:123 | font | `24px` | `font-size` | line | `font.size.headline (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:122 | border | `1px` | `border-top-width` | line | `border.width.default` |
 
 ### revision-row
 
@@ -1195,10 +1195,10 @@ radius 1, spacing 2, font 1
 
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:22 | radius | `4px` | `border-radius` | line | `radius.control` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:22 | spacing | `4px` | `padding` | line | `space.xs` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:22 | spacing | `6px` | `padding` | line | `space.xs (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:22 | font | `13px` | `font-size` | line | `font.size.body` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:26 | radius | `4px` | `border-radius` | line | `radius.control` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:26 | spacing | `4px` | `padding` | line | `space.xs` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:26 | spacing | `6px` | `padding` | line | `space.xs (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:26 | font | `13px` | `font-size` | line | `font.size.body` |
 
 ### row-table
 
@@ -1206,8 +1206,8 @@ border 2
 
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
-| crates/fs-components-lists/src/row_table/styles.rs:13 | border | `0px` | `border-width` | line | `border.width.default` |
-| crates/fs-components-lists/src/row_table/styles.rs:16 | border | `1px` | `border-width` | line | `border.width.default` |
+| crates/fs-components-lists/src/row_table/styles.rs:15 | border | `0px` | `border-width` | line | `border.width.default` |
+| crates/fs-components-lists/src/row_table/styles.rs:18 | border | `1px` | `border-width` | line | `border.width.default` |
 
 ### scene
 
@@ -1232,12 +1232,12 @@ spacing 4, font 1, border 1, size 2
 
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
-| crates/fs-components-widgets/src/plan/styles.rs:83 | spacing | `22px` | `padding-top` | line | `space.l (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:84 | spacing | `4px` | `margin-bottom` | line | `space.xs` |
-| crates/fs-components-widgets/src/plan/styles.rs:84 | spacing | `6px` | `padding-bottom` | line | `space.xs (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:95 | spacing | `22px` | `padding-top` | line | `space.l (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:96 | spacing | `4px` | `margin-bottom` | line | `space.xs` |
+| crates/fs-components-widgets/src/plan/styles.rs:96 | spacing | `6px` | `padding-bottom` | line | `space.xs (nearest)` |
 | crates/fs-components-workbenches/src/file_manager/view/places.rs:93 | spacing | `1.0` | `gap` | line | `space.xs (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:85 | font | `16px` | `font-size` | line | `font.size.title (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:84 | border | `1px` | `border-bottom-width` | line | `border.width.default` |
+| crates/fs-components-widgets/src/plan/styles.rs:97 | font | `16px` | `font-size` | line | `font.size.title (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:96 | border | `1px` | `border-bottom-width` | line | `border.width.default` |
 | crates/fs-components-widgets/src/plan/list.rs:126 | size | `0.0` | `min_h` | file | `size.section.min-h` |
 | crates/fs-components-widgets/src/plan/list.rs:130 | size | `0.0` | `min_h` | file | `size.section.min-h` |
 
@@ -1247,8 +1247,8 @@ spacing 1, border 1
 
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
-| crates/fs-components-fields/src/controls/styles.rs:22 | spacing | `1px` | `gap` | line | `space.xs (nearest)` |
-| crates/fs-components-fields/src/controls/styles.rs:20 | border | `1px` | `border-width` | line | `border.width.default` |
+| crates/fs-components-fields/src/controls/styles.rs:25 | spacing | `1px` | `gap` | line | `space.xs (nearest)` |
+| crates/fs-components-fields/src/controls/styles.rs:23 | border | `1px` | `border-width` | line | `border.width.default` |
 
 ### select
 
@@ -1258,7 +1258,7 @@ border 3
 |---|---|---|---|---|---|
 | crates/fs-components-widgets/src/select/styles.rs:12 | border | `1px` | `border-width` | line | `border.width.default` |
 | crates/fs-components-widgets/src/select/styles.rs:18 | border | `2px` | `border-width` | line | `border.width.strong` |
-| crates/fs-components-widgets/src/select/styles.rs:21 | border | `1px` | `border-width` | line | `border.width.default` |
+| crates/fs-components-widgets/src/select/styles.rs:23 | border | `1px` | `border-width` | line | `border.width.default` |
 
 ### share-dialog
 
@@ -1279,36 +1279,36 @@ radius 1, spacing 20, font 5, border 4, size 19
 
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
-| crates/fs-components-widgets/src/plan/styles.rs:30 | radius | `6px` | `border-radius` | line | `radius.control` |
-| crates/fs-components-widgets/src/plan/styles.rs:28 | spacing | `2px` | `gap` | line | `space.xs (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:28 | spacing | `12px` | `padding` | line | `space.m` |
-| crates/fs-components-widgets/src/plan/styles.rs:28 | spacing | `8px` | `padding` | line | `space.s` |
-| crates/fs-components-widgets/src/plan/styles.rs:29 | spacing | `10px` | `padding` | line | `space.s (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:29 | spacing | `14px` | `padding` | line | `space.m (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:29 | spacing | `4px` | `padding` | line | `space.xs` |
-| crates/fs-components-widgets/src/plan/styles.rs:30 | spacing | `10px` | `gap` | line | `space.s (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:30 | spacing | `10px` | `padding` | line | `space.s (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:32 | radius | `6px` | `border-radius` | line | `radius.control` |
+| crates/fs-components-widgets/src/plan/styles.rs:30 | spacing | `2px` | `gap` | line | `space.xs (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:30 | spacing | `12px` | `padding` | line | `space.m` |
 | crates/fs-components-widgets/src/plan/styles.rs:30 | spacing | `8px` | `padding` | line | `space.s` |
+| crates/fs-components-widgets/src/plan/styles.rs:31 | spacing | `10px` | `padding` | line | `space.s (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:31 | spacing | `14px` | `padding` | line | `space.m (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:31 | spacing | `4px` | `padding` | line | `space.xs` |
+| crates/fs-components-widgets/src/plan/styles.rs:32 | spacing | `10px` | `gap` | line | `space.s (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:32 | spacing | `10px` | `padding` | line | `space.s (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:32 | spacing | `8px` | `padding` | line | `space.s` |
 | crates/fs-components-workbenches/src/view/wiki/notion.rs:199 | spacing | `1.0` | `gap` | file | `space.xs (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:56 | spacing | `2px` | `gap` | line | `space.xs (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:56 | spacing | `14px` | `padding` | line | `space.m (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:56 | spacing | `16px` | `padding` | line | `space.m (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:56 | spacing | `6px` | `padding` | line | `space.xs (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:69 | spacing | `10px` | `gap` | line | `space.s (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:69 | spacing | `14px` | `padding` | line | `space.m (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:69 | spacing | `6px` | `padding` | line | `space.xs (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:70 | spacing | `14px` | `padding` | line | `space.m (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:70 | spacing | `16px` | `padding` | line | `space.m (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:70 | spacing | `4px` | `padding` | line | `space.xs` |
-| crates/fs-components-widgets/src/plan/styles.rs:29 | font | `12px` | `font-size` | line | `font.size.caption (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:33 | font | `15px` | `font-size` | line | `font.size.body (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:34 | font | `13px` | `font-size` | line | `font.size.body` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:57 | font | `15px` | `font-size` | line | `font.size.body (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:71 | font | `12px` | `font-size` | line | `font.size.caption (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:28 | border | `1px` | `border-right-width` | line | `border.width.default` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:55 | border | `1px` | `border-right-width` | line | `border.width.default` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:62 | border | `1px` | `border-left-width` | line | `border.width.default` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:68 | border | `1px` | `border-right-width` | line | `border.width.default` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:66 | spacing | `2px` | `gap` | line | `space.xs (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:66 | spacing | `14px` | `padding` | line | `space.m (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:66 | spacing | `16px` | `padding` | line | `space.m (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:66 | spacing | `6px` | `padding` | line | `space.xs (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:79 | spacing | `10px` | `gap` | line | `space.s (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:79 | spacing | `14px` | `padding` | line | `space.m (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:79 | spacing | `6px` | `padding` | line | `space.xs (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:80 | spacing | `14px` | `padding` | line | `space.m (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:80 | spacing | `16px` | `padding` | line | `space.m (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:80 | spacing | `4px` | `padding` | line | `space.xs` |
+| crates/fs-components-widgets/src/plan/styles.rs:31 | font | `12px` | `font-size` | line | `font.size.caption (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:37 | font | `15px` | `font-size` | line | `font.size.body (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:38 | font | `13px` | `font-size` | line | `font.size.body` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:67 | font | `15px` | `font-size` | line | `font.size.body (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:81 | font | `12px` | `font-size` | line | `font.size.caption (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:30 | border | `1px` | `border-right-width` | line | `border.width.default` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:65 | border | `1px` | `border-right-width` | line | `border.width.default` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:72 | border | `1px` | `border-left-width` | line | `border.width.default` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:78 | border | `1px` | `border-right-width` | line | `border.width.default` |
 | crates/fs-components-workbenches/src/view/sidebar.rs:42 | size | `0.0` | `min_h` | line | `size.sidebar.min-h` |
 | crates/fs-components-workbenches/src/view/wiki/confluence.rs:43 | size | `0.0` | `min_w` | file | `size.sidebar.min-w` |
 | crates/fs-components-workbenches/src/view/wiki/confluence.rs:60 | size | `0.0` | `min_h` | line | `size.sidebar.min-h` |
@@ -1367,7 +1367,7 @@ spacing 2, border 2, size 1
 | crates/fs-components-widgets/src/craft/frame.rs:122 | spacing | `4.0` | `gap` | line | `space.xs` |
 | crates/fs-components-app/src/styles.rs:85 | border | `1px` | `border-top-width` | line | `border.width.default` |
 | crates/fs-components-workbenches/src/file_manager/view/styles.rs:29 | border | `1px` | `border-top-width` | line | `border.width.default` |
-| crates/fs-components-app/src/styles.rs:87 | size | `16px` | `width` | line | `size.status.width` |
+| crates/fs-components-app/src/styles.rs:90 | size | `16px` | `width` | line | `size.status.width` |
 
 ### swatch
 
@@ -1375,11 +1375,11 @@ border 2, size 2, opacity 1
 
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
-| crates/fs-components-fields/src/controls/styles.rs:37 | border | `2px` | `border-width` | line | `border.width.strong` |
-| crates/fs-components-fields/src/controls/styles.rs:39 | border | `3px` | `border-width` | line | `border.width.strong` |
-| crates/fs-components-fields/src/controls/styles.rs:37 | size | `24px` | `height` | line | `size.swatch.height` |
-| crates/fs-components-fields/src/controls/styles.rs:37 | size | `24px` | `width` | line | `size.swatch.width` |
-| crates/fs-components-fields/src/controls/styles.rs:40 | opacity | `0.5` | `opacity` | line | `opacity.disabled` |
+| crates/fs-components-fields/src/controls/styles.rs:42 | border | `2px` | `border-width` | line | `border.width.strong` |
+| crates/fs-components-fields/src/controls/styles.rs:46 | border | `3px` | `border-width` | line | `border.width.strong` |
+| crates/fs-components-fields/src/controls/styles.rs:42 | size | `24px` | `height` | line | `size.swatch.height` |
+| crates/fs-components-fields/src/controls/styles.rs:42 | size | `24px` | `width` | line | `size.swatch.width` |
+| crates/fs-components-fields/src/controls/styles.rs:47 | opacity | `0.5` | `opacity` | line | `opacity.disabled` |
 
 ### switch
 
@@ -1387,10 +1387,10 @@ spacing 1, border 1, size 2
 
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
-| crates/fs-components-fields/src/controls/styles.rs:11 | spacing | `2px` | `padding` | line | `space.xs (nearest)` |
-| crates/fs-components-fields/src/controls/styles.rs:11 | border | `1px` | `border-width` | line | `border.width.default` |
-| crates/fs-components-fields/src/controls/styles.rs:12 | size | `8px` | `height` | line | `size.switch.height` |
-| crates/fs-components-fields/src/controls/styles.rs:12 | size | `8px` | `width` | line | `size.switch.width` |
+| crates/fs-components-fields/src/controls/styles.rs:14 | spacing | `2px` | `padding` | line | `space.xs (nearest)` |
+| crates/fs-components-fields/src/controls/styles.rs:14 | border | `1px` | `border-width` | line | `border.width.default` |
+| crates/fs-components-fields/src/controls/styles.rs:15 | size | `8px` | `height` | line | `size.switch.height` |
+| crates/fs-components-fields/src/controls/styles.rs:15 | size | `8px` | `width` | line | `size.switch.width` |
 
 ### tab
 
@@ -1398,19 +1398,19 @@ radius 1, spacing 6, font 2, border 2, size 1, opacity 1
 
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:25 | radius | `12px` | `border-radius` | line | `radius.card` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:29 | radius | `12px` | `border-radius` | line | `radius.card` |
 | crates/fs-components-widgets/src/craft/parts.rs:119 | spacing | `1.5` | `gap` | line | `space.xs (nearest)` |
 | crates/fs-components-widgets/src/plan/styles.rs:22 | spacing | `10px` | `padding` | line | `space.s (nearest)` |
 | crates/fs-components-widgets/src/plan/styles.rs:22 | spacing | `14px` | `padding` | line | `space.m (nearest)` |
 | crates/fs-components-workbenches/src/file_manager/view/tabs.rs:32 | spacing | `2.0` | `gap` | line | `space.xs (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:25 | spacing | `10px` | `padding` | line | `space.s (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:25 | spacing | `2px` | `padding` | line | `space.xs (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:29 | spacing | `10px` | `padding` | line | `space.s (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:29 | spacing | `2px` | `padding` | line | `space.xs (nearest)` |
 | crates/fs-components-widgets/src/plan/styles.rs:23 | font | `15px` | `font-size` | line | `font.size.body (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:25 | font | `13px` | `font-size` | line | `font.size.body` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:29 | font | `13px` | `font-size` | line | `font.size.body` |
 | crates/fs-components-widgets/src/plan/styles.rs:22 | border | `2px` | `border-bottom-width` | line | `border.width.strong` |
 | crates/fs-components-widgets/src/tabs/styles.rs:11 | border | `2px` | `border-width` | line | `border.width.strong` |
-| crates/fs-components-workbenches/src/file_manager/view/styles.rs:35 | size | `30px` | `height` | line | `size.tab.height` |
-| crates/fs-components-widgets/src/plan/styles.rs:27 | opacity | `0.4` | `opacity` | line | `opacity.disabled` |
+| crates/fs-components-workbenches/src/file_manager/view/styles.rs:37 | size | `30px` | `height` | line | `size.tab.height` |
+| crates/fs-components-widgets/src/plan/styles.rs:29 | opacity | `0.4` | `opacity` | line | `opacity.disabled` |
 
 ### table
 
@@ -1435,7 +1435,7 @@ spacing 4, border 2
 | crates/fs-components-widgets/src/plan/styles.rs:21 | spacing | `4px` | `gap` | line | `space.xs` |
 | crates/fs-components-widgets/src/plan/styles.rs:21 | spacing | `16px` | `padding-left` | line | `space.m (nearest)` |
 | crates/fs-components-widgets/src/plan/styles.rs:21 | spacing | `8px` | `padding-top` | line | `space.s` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:24 | spacing | `4px` | `gap` | line | `space.xs` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:28 | spacing | `4px` | `gap` | line | `space.xs` |
 | crates/fs-components-widgets/src/plan/styles.rs:21 | border | `1px` | `border-bottom-width` | line | `border.width.default` |
 | crates/fs-components-widgets/src/tabs/styles.rs:8 | border | `1px` | `border-width` | line | `border.width.default` |
 
@@ -1456,12 +1456,12 @@ radius 1, spacing 3, font 1, border 1
 
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
-| crates/fs-components-widgets/src/plan/styles.rs:41 | radius | `8px` | `border-radius` | line | `radius.card` |
+| crates/fs-components-widgets/src/plan/styles.rs:45 | radius | `8px` | `border-radius` | line | `radius.card` |
 | crates/fs-components-widgets/src/plan/styles.rs:13 | spacing | `6px` | `gap` | line | `space.xs (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:41 | spacing | `8px` | `gap` | line | `space.s` |
-| crates/fs-components-widgets/src/plan/styles.rs:41 | spacing | `12px` | `padding` | line | `space.m` |
-| crates/fs-components-widgets/src/plan/styles.rs:44 | font | `15px` | `font-size` | line | `font.size.body (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:41 | border | `2px` | `border-width` | line | `border.width.strong` |
+| crates/fs-components-widgets/src/plan/styles.rs:45 | spacing | `8px` | `gap` | line | `space.s` |
+| crates/fs-components-widgets/src/plan/styles.rs:45 | spacing | `12px` | `padding` | line | `space.m` |
+| crates/fs-components-widgets/src/plan/styles.rs:50 | font | `15px` | `font-size` | line | `font.size.body (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:45 | border | `2px` | `border-width` | line | `border.width.strong` |
 
 ### task-row
 
@@ -1469,23 +1469,23 @@ radius 1, spacing 12, font 4, opacity 1
 
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
-| crates/fs-components-widgets/src/plan/styles.rs:93 | radius | `8px` | `border-radius` | line | `radius.card` |
+| crates/fs-components-widgets/src/plan/styles.rs:105 | radius | `8px` | `border-radius` | line | `radius.card` |
 | crates/fs-components-widgets/src/plan/styles.rs:12 | spacing | `8px` | `margin-right` | line | `space.s` |
-| crates/fs-components-widgets/src/plan/styles.rs:61 | spacing | `4px` | `gap` | line | `space.xs` |
-| crates/fs-components-widgets/src/plan/styles.rs:91 | spacing | `4px` | `padding` | line | `space.xs` |
-| crates/fs-components-widgets/src/plan/styles.rs:92 | spacing | `12px` | `gap` | line | `space.m` |
-| crates/fs-components-widgets/src/plan/styles.rs:93 | spacing | `12px` | `gap` | line | `space.m` |
-| crates/fs-components-widgets/src/plan/styles.rs:93 | spacing | `6px` | `padding` | line | `space.xs (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:93 | spacing | `8px` | `padding` | line | `space.s` |
-| crates/fs-components-widgets/src/plan/styles.rs:98 | spacing | `6px` | `gap` | line | `space.xs (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:98 | spacing | `10px` | `padding` | line | `space.s (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:98 | spacing | `44px` | `padding` | line | `space.xl (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:98 | spacing | `4px` | `padding` | line | `space.xs` |
-| crates/fs-components-widgets/src/plan/styles.rs:98 | spacing | `8px` | `padding` | line | `space.s` |
+| crates/fs-components-widgets/src/plan/styles.rs:67 | spacing | `4px` | `gap` | line | `space.xs` |
+| crates/fs-components-widgets/src/plan/styles.rs:103 | spacing | `4px` | `padding` | line | `space.xs` |
+| crates/fs-components-widgets/src/plan/styles.rs:104 | spacing | `12px` | `gap` | line | `space.m` |
+| crates/fs-components-widgets/src/plan/styles.rs:105 | spacing | `12px` | `gap` | line | `space.m` |
+| crates/fs-components-widgets/src/plan/styles.rs:105 | spacing | `6px` | `padding` | line | `space.xs (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:105 | spacing | `8px` | `padding` | line | `space.s` |
+| crates/fs-components-widgets/src/plan/styles.rs:112 | spacing | `6px` | `gap` | line | `space.xs (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:112 | spacing | `10px` | `padding` | line | `space.s (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:112 | spacing | `44px` | `padding` | line | `space.xl (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:112 | spacing | `4px` | `padding` | line | `space.xs` |
+| crates/fs-components-widgets/src/plan/styles.rs:112 | spacing | `8px` | `padding` | line | `space.s` |
 | crates/fs-components-widgets/src/plan/styles.rs:12 | font | `13px` | `font-size` | line | `font.size.body` |
-| crates/fs-components-widgets/src/plan/styles.rs:95 | font | `17px` | `font-size` | line | `font.size.title (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:96 | font | `13px` | `font-size` | line | `font.size.body` |
-| crates/fs-components-widgets/src/plan/styles.rs:97 | font | `12px` | `font-size` | line | `font.size.caption (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:109 | font | `17px` | `font-size` | line | `font.size.title (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:110 | font | `13px` | `font-size` | line | `font.size.body` |
+| crates/fs-components-widgets/src/plan/styles.rs:111 | font | `12px` | `font-size` | line | `font.size.caption (nearest)` |
 | crates/fs-components-widgets/src/plan/styles.rs:10 | opacity | `0.55` | `opacity` | line | `opacity.muted` |
 
 ### text
@@ -1495,7 +1495,7 @@ spacing 1, font 1
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
 | crates/fs-components-widgets/src/craft/parts.rs:235 | spacing | `1.0` | `gap` | file | `space.xs (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:19 | font | `13px` | `font-size` | line | `font.size.body` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:21 | font | `13px` | `font-size` | line | `font.size.body` |
 
 ### text-view
 
@@ -1523,7 +1523,7 @@ radius 1, font 2, border 8, size 4
 |---|---|---|---|---|---|
 | crates/fs-components-primitives/src/search_field/field.rs:229 | radius | `6.0` | `rounded` | file | `radius.control` |
 | crates/fs-components-primitives/src/search_field/field.rs:33 | font | `14px` | `font-size` | line | `font.size.body (nearest)` |
-| crates/fs-components-widgets/src/plan/styles.rs:66 | font | `15px` | `font-size` | line | `font.size.body (nearest)` |
+| crates/fs-components-widgets/src/plan/styles.rs:74 | font | `15px` | `font-size` | line | `font.size.body (nearest)` |
 | crates/fs-components-fields/src/view/input.rs:218 | border | `1.0` | `border` | file | `border.width.default` |
 | crates/fs-components-fields/src/view/input.rs:256 | border | `1.0` | `border` | file | `border.width.default` |
 | crates/fs-components-fields/src/view/keywords.rs:141 | border | `1.0` | `border` | file | `border.width.default` |
@@ -1531,7 +1531,7 @@ radius 1, font 2, border 8, size 4
 | crates/fs-components-fields/src/view/secret.rs:133 | border | `1.0` | `border` | file | `border.width.default` |
 | crates/fs-components-primitives/src/search_field/field.rs:210 | border | `0.0` | `border` | file | `border.width.default` |
 | crates/fs-components-primitives/src/search_field/field.rs:230 | border | `1.0` | `border` | file | `border.width.default` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:41 | border | `0px` | `border-width` | line | `border.width.default` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:49 | border | `0px` | `border-width` | line | `border.width.default` |
 | crates/fs-components-fields/src/measure/input.rs:168 | size | `0.0` | `min_w` | file | `size.textbox.min-w` |
 | crates/fs-components-fields/src/view/input.rs:225 | size | `0.0` | `min_w` | file | `size.textbox.min-w` |
 | crates/fs-components-fields/src/view/input.rs:267 | size | `0.0` | `min_w` | file | `size.textbox.min-w` |
@@ -1587,25 +1587,25 @@ spacing 6, font 1, border 6, size 10
 |---|---|---|---|---|---|
 | crates/fs-components-widgets/src/craft/frame.rs:95 | spacing | `3.5` | `px` | line | `space.xs (nearest)` |
 | crates/fs-components-workbenches/src/file_manager/view/nav.rs:37 | spacing | `1.0` | `gap` | line | `space.xs (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:52 | spacing | `16px` | `gap` | line | `space.m (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:52 | spacing | `16px` | `padding` | line | `space.m (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:53 | spacing | `8px` | `gap` | line | `space.s` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:62 | spacing | `16px` | `gap` | line | `space.m (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:62 | spacing | `16px` | `padding` | line | `space.m (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:63 | spacing | `8px` | `gap` | line | `space.s` |
 | crates/fs-components-workbenches/src/view/wiki/top.rs:36 | spacing | `12.0` | `gap` | file | `space.m` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:53 | font | `16px` | `font-size` | line | `font.size.title (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:63 | font | `16px` | `font-size` | line | `font.size.title (nearest)` |
 | crates/fs-components-widgets/src/toolbar/styles.rs:11 | border | `2px` | `border-width` | line | `border.width.strong` |
 | crates/fs-components-workbenches/src/file_manager/view/styles.rs:23 | border | `1px` | `border-bottom-width` | line | `border.width.default` |
-| crates/fs-components-workbenches/src/file_manager/view/styles.rs:54 | border | `1px` | `border-top-width` | line | `border.width.default` |
-| crates/fs-components-workbenches/src/people/view/styles.rs:29 | border | `0px` | `border-bottom-width` | line | `border.width.default` |
+| crates/fs-components-workbenches/src/file_manager/view/styles.rs:62 | border | `1px` | `border-top-width` | line | `border.width.default` |
+| crates/fs-components-workbenches/src/people/view/styles.rs:30 | border | `0px` | `border-bottom-width` | line | `border.width.default` |
 | crates/fs-components-workbenches/src/view/styles.rs:21 | border | `1px` | `border-bottom-width` | line | `border.width.default` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:52 | border | `1px` | `border-bottom-width` | line | `border.width.default` |
-| crates/fs-components-widgets/src/toolbar/styles.rs:20 | size | `1px` | `width` | line | `size.toolbar.width` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:62 | border | `1px` | `border-bottom-width` | line | `border.width.default` |
+| crates/fs-components-widgets/src/toolbar/styles.rs:21 | size | `1px` | `width` | line | `size.toolbar.width` |
 | crates/fs-components-workbenches/src/file_manager/view/nav.rs:94 | size | `36.0` | `h` | file | `size.toolbar.h` |
 | crates/fs-components-workbenches/src/view/wiki/confluence.rs:46 | size | `460.0` | `max_w` | line | `size.toolbar.max-w` |
 | crates/fs-components-workbenches/src/view/wiki/confluence.rs:46 | size | `0.0` | `min_w` | line | `size.toolbar.min-w` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:52 | size | `52px` | `height` | line | `size.toolbar.height` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:53 | size | `268px` | `width` | line | `size.toolbar.width` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:54 | size | `22px` | `width` | line | `size.toolbar.width` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:74 | size | `44px` | `height` | line | `size.toolbar.height` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:62 | size | `52px` | `height` | line | `size.toolbar.height` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:63 | size | `268px` | `width` | line | `size.toolbar.width` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:64 | size | `22px` | `width` | line | `size.toolbar.width` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:84 | size | `44px` | `height` | line | `size.toolbar.height` |
 | crates/fs-components-workbenches/src/view/wiki/top.rs:33 | size | `44.0` | `h` | file | `size.toolbar.h` |
 | crates/fs-components-workbenches/src/view/wiki/top.rs:83 | size | `44.0` | `h` | file | `size.toolbar.h` |
 
@@ -1623,10 +1623,10 @@ radius 1, spacing 2, font 1, border 2, size 1
 
 | Where | Kind | Value | Property | Block found by | Token proposal |
 |---|---|---|---|---|---|
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:20 | radius | `4px` | `border-radius` | line | `radius.control` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:20 | spacing | `3px` | `padding` | line | `space.xs (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:20 | spacing | `6px` | `padding` | line | `space.xs (nearest)` |
-| crates/fs-components-workbenches/src/view/wiki/styles.rs:20 | font | `13px` | `font-size` | line | `font.size.body` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:22 | radius | `4px` | `border-radius` | line | `radius.control` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:22 | spacing | `3px` | `padding` | line | `space.xs (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:22 | spacing | `6px` | `padding` | line | `space.xs (nearest)` |
+| crates/fs-components-workbenches/src/view/wiki/styles.rs:22 | font | `13px` | `font-size` | line | `font.size.body` |
 | crates/fs-components-lists/src/tree/styles.rs:8 | border | `1px` | `border-width` | line | `border.width.default` |
 | crates/fs-components-lists/src/tree/styles.rs:10 | border | `2px` | `border-width` | line | `border.width.strong` |
 | crates/fs-components-lists/src/tree/draw.rs:82 | size | `1.0` | `h` | line | `size.tree.h` |
