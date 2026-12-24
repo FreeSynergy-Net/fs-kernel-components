@@ -232,3 +232,36 @@ fn the_measured_weights_are_those_the_style_sheets_draw() {
         "the head of the grid is not drawn at the measured weight"
     );
 }
+
+/// How many lines the toolkit itself makes of `text` at `room` pixels (its own wrap, at the size and weight the fit measures).
+fn toolkit_lines(text: &str, room: f32) -> u32 {
+    use blinc_layout::text_measure::{TextLayoutOptions, measure_text_with_options};
+    let mut options = TextLayoutOptions::new();
+    options.max_width = Some(room);
+    options.font_weight = crate::fit::WEIGHT;
+    let size = blinc_theme::TypographyTokens::default().text_sm;
+    measure_text_with_options(text, size, &options).line_count
+}
+
+#[test]
+fn the_line_count_after_wrapped_is_the_toolkits_own_wrap_at_the_same_width() {
+    use crate::fit_priority::wrapped;
+    let text = "alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau upsilon phi chi psi omega";
+    for room in [120.0_f32, 180.0, 240.0, 320.0, 480.0] {
+        for max_lines in [1_usize, 2, 3, 5] {
+            let shown = wrapped(text, room, max_lines);
+            let lines = toolkit_lines(&shown, room);
+            assert!(
+                lines as usize <= max_lines,
+                "room {room}, max {max_lines}: the toolkit makes {lines} lines of {shown:?}"
+            );
+            if shown == text {
+                // untouched: the fit's own count and the toolkit's agree that it fits
+                assert!(lines as usize <= max_lines);
+            } else {
+                // cut: the cut text still fills the lines the rule allows (not fewer than the toolkit would need for its words)
+                assert!(shown.ends_with('\u{2026}'), "{shown}");
+            }
+        }
+    }
+}

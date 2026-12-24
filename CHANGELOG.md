@@ -2,6 +2,10 @@
 
 Version = tag.
 
+## Unreleased
+
+- **Changed (behaviour, accessibility; AI-assisted by Claude Sonnet 5.5): `Table` that drops a column for want of room sets `aria-colcount` to the number of ALL its columns** (a caller's `Table::of(rows, cols)` still wins), so a screen reader knows columns are hidden. Test: the line count after `wrapped()` is within the toolkit's own wrap of the same text at the same width (`fit_tests.rs`).
+
 ## 0.16.1
 
 - **Changed (behaviour): the divider of the splitter follows the pointer.** While the divider is dragged the panes are resized in place by signals; the contents are drawn once on release, or after a 120 ms pause, and at most every 250 ms (catch-up). The headless drag benchmark went from 15.5 ms to 0.69 ms median per move (test `tests/splitter_drag_perf.rs`). Written with AI help (Claude Sonnet 5.5, worker).

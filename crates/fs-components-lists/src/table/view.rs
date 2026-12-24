@@ -200,11 +200,13 @@ impl Table {
         } else if let Some(name) = &self.name {
             root = root.attr("aria-label", name);
         }
-        if let Some((rows, cols)) = self.of {
+        if let Some((rows, _)) = self.of {
             // the head is a row of its own
-            root = root
-                .attr("aria-rowcount", (rows + 1).to_string())
-                .attr("aria-colcount", cols.to_string());
+            root = root.attr("aria-rowcount", (rows + 1).to_string());
+        }
+        let dropped = (0..self.cols.len()).any(|c| self.dropped(c));
+        if let Some(count) = colcount(self.of, self.cols.len(), dropped) {
+            root = root.attr("aria-colcount", count.to_string());
         }
         if let Some(caption) = &self.caption {
             root = root.child(
@@ -287,5 +289,23 @@ impl Table {
             cell = cell.attr("aria-colindex", (c + 1).to_string());
         }
         cell
+    }
+}
+
+/// `aria-colcount` of a table: the caller's own total when it gave one; else, when a column is dropped for want of room, the number
+/// of ALL columns (a screen reader then knows some are hidden); else none (every column is shown).
+fn colcount(of: Option<(usize, usize)>, cols: usize, dropped: bool) -> Option<usize> {
+    of.map(|(_, all)| all).or_else(|| dropped.then_some(cols))
+}
+
+#[cfg(test)]
+mod colcount_tests {
+    use super::colcount;
+
+    #[test]
+    fn a_dropped_column_still_counts_and_the_callers_total_wins() {
+        assert_eq!(colcount(None, 5, true), Some(5));
+        assert_eq!(colcount(None, 5, false), None);
+        assert_eq!(colcount(Some((10, 8)), 5, true), Some(8));
     }
 }
