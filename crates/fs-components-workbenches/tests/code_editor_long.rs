@@ -27,7 +27,8 @@ fn lines() -> usize {
 
 fn init() {
     // one small picture first: it starts the context state of Blinc the widgets need (no graphics needed, as in `page_scroll.rs`)
-    let tmp = std::env::temp_dir().join(format!("fs-long-{}.png", std::process::id()));
+    let tmp = std::path::PathBuf::from(env!("CARGO_TARGET_TMPDIR"))
+        .join(format!("fs-long-{}.png", std::process::id()));
     let _ = snapshot(Picture::new(Arc::new(Fake), 200, 100), &tmp);
     let _ = std::fs::remove_file(&tmp);
     fs_components_render::init_host_theme();
