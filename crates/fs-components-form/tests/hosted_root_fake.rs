@@ -1,98 +1,101 @@
-//! The hosted-root contract compiles and works with no toolkit: a fake root keeps what a host tells it.
+//! The hosted-root contract works with no toolkit: the kit's fake root keeps what a host tells it and answers like a real root.
 //!
-//! Tests: Fake object behind the port – the shape of every method is plain data.
+//! Tests: the kit fake (`fs_components_form::hosted_root_kit::FakeRoot`) behind the port, through the trait object. Mutants: a `select`
+//! that answers `true` for an unknown screen -> red; a `set_menus` that takes two entries of one id -> red; a `quit` that answers
+//! `true` with no close request set -> red; a status set with a privacy that is not kept -> red.
 
 use std::sync::{Arc, Mutex};
 
-use fs_components_commands::{Keymap, TextKey};
-use fs_components_form::hosted_menu::Menu;
-use fs_components_form::hosted_root::{
-    BeforeBuild, HostedRoot, OnChoose, RootError, RootId, RootMenus, RootStatus,
-};
+use fs_components_form::hosted_menu::{Menu, MenuEntry};
+use fs_components_form::hosted_root::{HostedRoot, RootError, RootId};
+use fs_components_form::hosted_root_kit::FakeRoot;
 use fs_components_form::privacy::Privacy;
 use fs_components_form::status::Status;
-use fs_kernel_words::Locale;
 
-#[derive(Default)]
-struct Fake {
-    title: Mutex<String>,
-    status: Mutex<Option<(Status, Privacy)>>,
-    close: Mutex<Option<Box<dyn Fn() + Send + Sync>>>,
-    hook: Mutex<Option<BeforeBuild>>,
+fn root() -> (Arc<FakeRoot>, Arc<dyn HostedRoot>) {
+    let fake = Arc::new(FakeRoot::new(7, "T", &["main", "side"]));
+    let root: Arc<dyn HostedRoot> = Arc::clone(&fake) as Arc<dyn HostedRoot>;
+    (fake, root)
 }
 
-impl RootStatus for Fake {
-    fn status(&self) -> Option<Status> {
-        self.status.lock().unwrap().clone().map(|(s, _)| s)
-    }
-    fn set_status(&self, status: Option<Status>) {
-        self.set_status_with(status, Privacy::Open);
-    }
-    fn set_status_with(&self, status: Option<Status>, privacy: Privacy) {
-        *self.status.lock().unwrap() = status.map(|s| (s, privacy));
-    }
-}
-
-impl RootMenus for Fake {
-    fn set_menus(&self, menus: Vec<Menu>, _on_choose: OnChoose) -> Result<(), RootError> {
-        if menus.len() > 1 {
-            return Err(RootError::Refused("one menu only".to_owned()));
-        }
-        Ok(())
-    }
-    fn set_shortcuts(
-        &self,
-        _keymap: Keymap,
-        _say: Box<dyn Fn(&TextKey) -> String + Send + Sync>,
-        _locale: Locale,
-    ) {
-    }
-}
-
-impl HostedRoot for Fake {
-    fn id(&self) -> RootId {
-        RootId(7)
-    }
-    fn title(&self) -> String {
-        self.title.lock().unwrap().clone()
-    }
-    fn set_title(&self, title: String) -> bool {
-        let mut mine = self.title.lock().unwrap();
-        let changed = *mine != title;
-        *mine = title;
-        changed
-    }
-    fn set_quit(&self, close: Box<dyn Fn() + Send + Sync>) {
-        *self.close.lock().unwrap() = Some(close);
-    }
-    fn quit(&self) -> bool {
-        self.close.lock().unwrap().as_ref().is_some_and(|close| {
-            close();
-            true
-        })
-    }
-    fn select(&self, id: &str) -> bool {
-        id == "main"
-    }
-    fn set_before_build(&self, hook: BeforeBuild) {
-        *self.hook.lock().unwrap() = Some(hook);
-    }
+fn menu(ids: &[&str]) -> Menu {
+    Menu::new(
+        "File",
+        ids.iter()
+            .map(|id| MenuEntry::new(*id, id.to_uppercase()))
+            .collect(),
+    )
 }
 
 #[test]
 fn a_fake_root_works_through_the_trait_object() {
-    let root: Arc<dyn HostedRoot> = Arc::new(Fake::default());
+    let (_fake, root) = root();
     assert!(root.set_title("A".to_owned()));
     assert!(!root.set_title("A".to_owned()));
     assert_eq!(root.title(), "A");
-    assert!(!root.quit());
+    assert!(!root.quit(), "no close request set: nothing was asked");
     root.set_quit(Box::new(|| {}));
     assert!(root.quit());
-    assert!(root.select("main") && !root.select("other"));
+    assert_eq!(root.id(), RootId(7));
+}
+
+#[test]
+fn select_knows_only_the_screens_it_was_made_with() {
+    let (fake, root) = root();
+    assert!(root.select("side"));
+    assert_eq!(fake.selected().as_deref(), Some("side"));
+    assert!(!root.select("elsewhere"));
+    assert_eq!(
+        fake.selected().as_deref(),
+        Some("side"),
+        "a refused select changes nothing"
+    );
+}
+
+#[test]
+fn the_status_keeps_its_words_and_its_privacy() {
+    let (fake, root) = root();
     root.set_status(Some(Status::Problem("bad".to_owned())));
     assert_eq!(root.status(), Some(Status::Problem("bad".to_owned())));
-    assert_eq!(root.id(), RootId(7));
-    let hooked = Arc::new(Mutex::new(false));
-    let seen = Arc::clone(&hooked);
-    root.set_before_build(Arc::new(move |_root| *seen.lock().unwrap() = true));
+    assert_eq!(fake.status_privacy(), Some(Privacy::Open));
+    root.set_status_with(Some(Status::Info("x".to_owned())), Privacy::default());
+    root.set_status(None);
+    assert_eq!(root.status(), None);
+}
+
+#[test]
+fn menus_go_in_and_a_choice_reaches_the_host() {
+    let (fake, root) = root();
+    assert!(!fake.choose("open"), "no menus yet: nobody to tell");
+    let chosen = Arc::new(Mutex::new(Vec::new()));
+    let seen = Arc::clone(&chosen);
+    root.set_menus(
+        vec![menu(&["open", "save"])],
+        Box::new(move |id| seen.lock().unwrap().push(id.to_owned())),
+    )
+    .unwrap();
+    assert_eq!(fake.menus().len(), 1);
+    assert!(fake.choose("save"));
+    assert_eq!(*chosen.lock().unwrap(), ["save"]);
+}
+
+#[test]
+fn two_entries_of_one_id_are_refused_and_nothing_changes() {
+    let (fake, root) = root();
+    let err = root
+        .set_menus(vec![menu(&["a", "b"]), menu(&["a"])], Box::new(|_| {}))
+        .unwrap_err();
+    assert_eq!(err, RootError::DuplicateMenuEntry("a".to_owned()));
+    assert_eq!(fake.menus().len(), 0);
+}
+
+#[test]
+fn the_before_build_hook_gets_the_root() {
+    let (fake, root) = root();
+    assert!(!fake.build_again(), "no hook yet");
+    let titles = Arc::new(Mutex::new(Vec::new()));
+    let seen = Arc::clone(&titles);
+    root.set_before_build(Arc::new(move |r| seen.lock().unwrap().push(r.title())));
+    assert!(fake.build_again());
+    assert_eq!(*titles.lock().unwrap(), ["T"]);
 }

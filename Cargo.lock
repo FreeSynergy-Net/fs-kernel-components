@@ -2135,6 +2135,7 @@ version = "0.18.0"
 dependencies = [
  "fs-components-commands",
  "fs-components-contract",
+ "fs-components-form",
  "fs-components-styles",
  "fs-kernel-decision",
  "fs-kernel-interfaces 0.9.0",

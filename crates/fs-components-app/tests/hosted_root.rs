@@ -104,3 +104,38 @@ fn the_before_build_hook_gets_the_root() {
     let _ = widget.build(100.0, 100.0);
     assert_eq!(*titles.lock().unwrap(), vec!["T".to_owned()]);
 }
+
+#[test]
+fn an_id_that_this_engine_did_not_mint_is_refused_while_real_roots_live() {
+    let (roots, root, _) = root();
+    let mut forged = (0..2000_u64).map(RootId).filter(|id| *id != root.id());
+    let guess = forged.next().unwrap();
+    let why = roots.widget(guess).err().unwrap().to_string();
+    assert!(why.contains("not made by this toolkit"), "{why}");
+    assert!(
+        !roots.forget(guess),
+        "forgetting a forged id lets go of nothing"
+    );
+    assert!(
+        roots.widget(root.id()).is_ok(),
+        "the live root is still there after a forged forget"
+    );
+}
+
+#[test]
+fn a_retired_id_is_refused_and_cannot_be_forgotten_twice() {
+    let (roots, root, _) = root();
+    let id = root.id();
+    assert!(roots.forget(id));
+    assert!(roots.widget(id).is_err(), "a retired id is refused");
+    assert!(!roots.forget(id), "the second forget finds nothing");
+}
+
+#[test]
+fn the_ids_of_two_roots_differ_and_each_engine_knows_only_its_own() {
+    let (roots_a, a, _) = root();
+    let (roots_b, b, _) = root();
+    assert_ne!(a.id(), b.id());
+    assert!(roots_a.widget(b.id()).is_err());
+    assert!(roots_b.widget(a.id()).is_err());
+}

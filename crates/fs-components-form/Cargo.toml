@@ -27,6 +27,12 @@ fs-components-contract = { path = "../../contract", version = "0.18.0", registry
 # The default limits of a 2D view are data (`data/viewport.toml`).
 toml = "0.8"
 
+[features]
+# Test doubles for the tests of a host (a fake hosted root); enable in dev-dependencies, never in a product.
+kit = []
+
 [dev-dependencies]
+# The kit (test doubles of this crate) for its own tests.
+fs-components-form = { path = ".", version = "0.18.0", features = ["kit"] }
 # The kit row of `ViewName` (`check_name`).
 fs-kernel-types = { workspace = true, features = ["conformance"] }

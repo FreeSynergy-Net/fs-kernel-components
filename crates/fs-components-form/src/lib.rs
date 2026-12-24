@@ -24,6 +24,8 @@ pub mod form_view;
 pub mod form_write;
 pub mod hosted_menu;
 pub mod hosted_root;
+#[cfg(feature = "kit")]
+pub mod hosted_root_kit;
 pub mod key;
 pub mod keymap;
 pub mod load_state;
