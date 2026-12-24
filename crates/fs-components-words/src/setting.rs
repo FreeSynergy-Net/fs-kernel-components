@@ -193,6 +193,7 @@ fn open_for_reading(path: &Path) -> std::io::Result<std::fs::File> {
 
 #[cfg(test)]
 mod tests {
+    #[cfg(target_os = "linux")]
     use super::open_for_reading;
 
     #[cfg(target_os = "linux")]
