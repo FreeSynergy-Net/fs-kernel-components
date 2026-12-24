@@ -2,13 +2,11 @@
 //!
 //! Pattern: Adapter (split from `widget.rs`): the Blinc events are turned into the calls of the card's own methods; no rule lives here.
 
-use std::sync::Arc;
-
 use blinc_layout::div::{Div, div};
 
 use super::keys::Mode;
-use super::widget::{Card, Outcome};
-use crate::keys::bind_words;
+use super::widget::Card;
+use crate::keys::bind_keys;
 
 impl Card {
     /// The element: the parts (header, title, body, footer, as the caller made them with the classes `fs-card-header` ...) inside the
@@ -59,11 +57,6 @@ impl Card {
         if self.roving {
             return root.child(inner);
         }
-        let keys = self.clone();
-        bind_words(
-            root.child(inner),
-            self.route.clone(),
-            Arc::new(move |word| keys.word(&word) != Outcome::Nothing),
-        )
+        bind_keys(root.child(inner), self.key_handler())
     }
 }

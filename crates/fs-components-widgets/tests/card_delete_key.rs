@@ -133,3 +133,62 @@ fn a_card_without_an_object_behind_it_ignores_delete() {
     let c = Card::new("c", card("a"));
     assert_eq!(c.key_press(&KeyEvent::new(Key::Delete)), Outcome::Nothing);
 }
+
+struct AnyPlace;
+impl fs_components_widgets::card::DropTargets for AnyPlace {
+    fn target_at(
+        &self,
+        _: (f32, f32),
+        _: &fs_components_widgets::card::CardRef,
+    ) -> Option<fs_components_widgets::card::Target> {
+        None
+    }
+    fn can_drop(
+        &self,
+        _: &fs_components_widgets::card::CardRef,
+        _: &fs_components_widgets::card::Target,
+    ) -> Result<(), fs_components_widgets::refusal::Refusal> {
+        Ok(())
+    }
+}
+
+/// The drawn card binds `key_handler`; held, Delete starts nothing through it (the element path, not only `key_press`).
+#[test]
+fn a_held_card_starts_no_delete_through_the_bound_handler() {
+    let spy = Arc::new(Spy::default());
+    let row = row(&spy, offer("delete", "object.delete.confirmed"));
+    let c = card_over(&row).targets(Arc::new(AnyPlace));
+    let handler = c.key_handler();
+    assert!(handler(KeyEvent::new(Key::Space)), "Space lifts the card");
+    assert_eq!(c.mode(), fs_components_widgets::card::Mode::Held);
+    assert!(
+        !handler(KeyEvent::new(Key::Delete)),
+        "Delete is not the held card's"
+    );
+    assert!(started(&spy).is_empty(), "a held card starts no workflow");
+}
+
+/// At rest the same bound handler does start it (the guard is the mode, not the path).
+#[test]
+fn a_card_at_rest_starts_delete_through_the_bound_handler() {
+    let spy = Arc::new(Spy::default());
+    let row = row(&spy, offer("delete", "object.delete.confirmed"));
+    let c = card_over(&row);
+    assert!(c.key_handler()(KeyEvent::new(Key::Delete)));
+    assert_eq!(started(&spy), ["object.delete.confirmed"]);
+}
+
+/// The element binds the one handler (`key_handler`), never a second key path that skips the mode rule.
+#[test]
+fn the_element_of_the_card_binds_the_one_key_handler() {
+    let source = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/src/card/view.rs"))
+        .expect("view.rs");
+    assert!(
+        source.contains("key_handler()"),
+        "the element binds key_handler"
+    );
+    assert!(
+        !source.contains("bind_words"),
+        "no second key path in the element"
+    );
+}

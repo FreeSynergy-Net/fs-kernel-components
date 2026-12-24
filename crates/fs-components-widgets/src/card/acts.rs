@@ -4,12 +4,14 @@
 //! the family `object-action` (`delete`) never reaches the card: it starts the BOUND WORKFLOW through the object port of the route, the
 //! way the button of the same object does, so a key cannot skip what the button does.
 
+use std::sync::Arc;
+
 use fs_components_form::keymap::{Acts, KeyRoute, Meaning, WidgetKind};
 use fs_kernel_types::contract_name::CommandWord;
 
 use super::keys::{Mode, Step, step};
 use super::widget::{Card, Outcome};
-use crate::keys::KeyEvent;
+use crate::keys::{Handled, KeyEvent};
 
 /// The kind of widget of the key map (`[kind.card]` of the data file).
 const KIND: &str = "card";
@@ -46,6 +48,14 @@ impl Card {
             }
             Meaning::Free | Meaning::Object(_) => Outcome::Nothing,
         }
+    }
+
+    /// The handler the element binds to its keys: THE `key_press` above (never a second path), so the mode rule of the object actions
+    /// (a held or carried card starts no workflow) holds for the drawn card as it does for a direct call.
+    #[must_use]
+    pub fn key_handler(&self) -> Arc<dyn Fn(KeyEvent) -> Handled + Send + Sync> {
+        let card = self.clone();
+        Arc::new(move |event| card.key_press(&event) != Outcome::Nothing)
     }
 
     /// What the card does with a navigation word in the mode it stands in.
