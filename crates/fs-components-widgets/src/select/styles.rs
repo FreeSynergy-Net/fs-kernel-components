@@ -17,6 +17,8 @@ pub const STYLES: &str = r"
 .fs-select-empty .fs-select-trigger { border-color: var(--border-focus); }
 .fs-select-option { display: flex; flex-direction: row; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-2); border-radius: var(--radius-default); border-width: 2px; border-color: transparent; cursor: pointer; }
 .fs-select-option:hover { background: var(--accent-subtle); }
+.fs-select-option:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
+.fs-select-option:active { background: var(--control-pressed-bg); }
 .fs-select-label { color: var(--text-primary); font-size: var(--text-sm); }
 .fs-select-field { padding: var(--space-1) var(--space-2); border-radius: var(--radius-default); border-width: 1px; border-color: var(--border); background: var(--surface); max-width: var(--select-width, 260px); }
 .fs-select .cn-combobox-box, .fs-select .cn-combobox, .fs-select .cn-combobox-content { max-width: var(--select-width, 260px); }

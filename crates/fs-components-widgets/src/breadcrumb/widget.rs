@@ -202,6 +202,8 @@ pub const STYLES: &str = r"
 .fs-crumbs { gap: var(--space-1); min-height: 28px; font-size: var(--text-sm); }
 .fs-crumb { padding: var(--space-1) var(--space-2); border-radius: var(--radius-default); cursor: pointer; color: var(--text-link); }
 .fs-crumb:hover { background: var(--accent-subtle); }
+.fs-crumb:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
+.fs-crumb:active { background: var(--control-pressed-bg); }
 .fs-crumb-here { padding: var(--space-1) var(--space-2); color: var(--text-primary); font-weight: 600; }
 .fs-crumb-gap { color: var(--text-secondary); }
 ";

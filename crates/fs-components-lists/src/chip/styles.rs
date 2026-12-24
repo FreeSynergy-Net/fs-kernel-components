@@ -11,5 +11,7 @@ pub const STYLES: &str = r"
 .fs-chip-label { color: var(--text-primary); font-size: var(--text-sm); }
 .fs-chip-remove { padding: 0px var(--space-1); border-radius: var(--radius-full); cursor: pointer; }
 .fs-chip-remove:hover { background: var(--surface); }
+.fs-chip-remove:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
+.fs-chip-remove:active { background: var(--control-pressed-bg); }
 .fs-chip-remove-mark { color: var(--text-secondary); font-size: var(--text-sm); }
 ";

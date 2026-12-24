@@ -9,5 +9,6 @@ pub const STYLES: &str = r"
 .fs-popover-head { display: flex; flex-direction: row; justify-content: flex-end; }
 .fs-popover-close { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: var(--radius-default); cursor: pointer; }
 .fs-popover-close:hover { background: var(--accent-subtle); }
-.fs-popover-close:focus { outline-width: 2px; outline-color: var(--border-focus); outline-offset: 1px; }
+.fs-popover-close:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
+.fs-popover-close:active { background: var(--control-pressed-bg); }
 ";

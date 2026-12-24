@@ -14,6 +14,7 @@ pub const STYLES: &str = r"
 .fs-tool-on .fs-tool-label { font-weight: 600; }
 .fs-tool-live:hover { background: var(--control-hover-bg); }
 .fs-tool-live:active { background: var(--control-pressed-bg); }
+.fs-tool-live:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
 .fs-tool-current { border-color: var(--border-focus); }
 .fs-tool-disabled { cursor: default; }
 .fs-tool-disabled .fs-tool-label { color: var(--text-tertiary); }

@@ -8,6 +8,8 @@ pub const STYLES: &str = r"
 .fs-tile-plain { border-width: 0px; background: transparent; }
 .fs-tile-plain.fs-tile-selected { background: var(--selection); }
 .fs-tile:hover { background: var(--accent-subtle); }
+.fs-tile:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
+.fs-tile:active { background: var(--control-pressed-bg); }
 .fs-tile-selected { background: var(--selection); border-color: var(--accent); }
 .fs-tile-icon { padding: var(--space-2); }
 .fs-tile-badge { padding: var(--space-2); border-radius: var(--radius-default); background: var(--surface-elevated); color: var(--text-secondary); font-size: var(--text-sm); }

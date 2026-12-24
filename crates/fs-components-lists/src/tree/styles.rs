@@ -9,6 +9,8 @@ pub const STYLES: &str = r"
 .fs-tree-root:focus { outline-width: 2px; outline-color: var(--border-focus); outline-offset: 2px; }
 .fs-treeitem-row { display: flex; flex-direction: row; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-2); border-radius: var(--radius-default); border-width: 2px; border-color: transparent; cursor: pointer; }
 .fs-treeitem-row:hover { background: var(--accent-subtle); }
+.fs-treeitem-row:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
+.fs-treeitem-row:active { background: var(--control-pressed-bg); }
 .fs-treeitem-mark { color: var(--text-secondary); font-size: var(--text-sm); }
 .fs-treeitem-label { color: var(--text-primary); font-size: var(--text-sm); }
 .fs-treeitem-picked { background: var(--accent-subtle); }

@@ -10,6 +10,8 @@ const SHARED: &str = r"
 .fs-wk-root { display: flex; background: var(--surface); color: var(--text-primary); font-family: var(--font-sans); }
 .fs-wk-row { height: 30px; gap: var(--space-1); padding-left: var(--space-1); padding-right: 8px; border-radius: 6px; cursor: pointer; }
 .fs-wk-row:hover { background: var(--accent-subtle); }
+.fs-wk-row:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
+.fs-wk-row:active { background: var(--control-pressed-bg); }
 .fs-wk-row-here { background: var(--selection); color: var(--accent); }
 .fs-wk-body { gap: var(--space-1); }
 .fs-wk-indent { width: var(--space-3); flex-shrink: 0; }
@@ -19,11 +21,15 @@ const SHARED: &str = r"
 .fs-wk-quiet { color: var(--text-secondary); font-size: 13px; }
 .fs-wk-outline-row { padding: 3px 6px; border-radius: 4px; font-size: 13px; color: var(--text-secondary); cursor: pointer; }
 .fs-wk-outline-row:hover { background: var(--accent-subtle); color: var(--text-primary); }
+.fs-wk-outline-row:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
+.fs-wk-outline-row:active { background: var(--control-pressed-bg); }
 .fs-wk-rev-row { padding: 4px 6px; border-radius: 4px; font-size: 13px; }
 .fs-wk-rev-current { background: var(--selection); }
 .fs-wk-langs { gap: 4px; }
 .fs-wk-lang { padding: 2px 10px; border-radius: 12px; font-size: 13px; cursor: pointer; color: var(--text-secondary); }
 .fs-wk-lang:hover { background: var(--accent-subtle); }
+.fs-wk-lang:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
+.fs-wk-lang:active { background: var(--control-pressed-bg); }
 .fs-wk-lang-on { background: var(--selection); color: var(--accent); font-weight: 600; }
 .fs-wk-state { gap: 6px; font-size: 13px; color: var(--text-secondary); }
 .fs-wk-dot { width: 9px; height: 9px; border-radius: 5px; }
@@ -35,6 +41,8 @@ const SHARED: &str = r"
 .fs-wk-crumb-last { color: var(--text-primary); font-weight: 600; }
 .fs-wk-btn { padding: 5px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; gap: 6px; }
 .fs-wk-btn:hover { background: var(--accent-subtle); }
+.fs-wk-btn:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
+.fs-wk-btn:active { background: var(--control-pressed-bg); }
 .fs-wk-tick { height: 2px; border-radius: 1px; background: var(--border); }
 .fs-wk-block { padding: 3px 6px; border-radius: 4px; }
 .fs-wk-block:hover { background: var(--accent-subtle); }
@@ -43,6 +51,8 @@ const SHARED: &str = r"
 .fs-wk-slash { background: var(--surface); border-width: 1px; border-color: var(--border); border-radius: var(--radius-default); padding: 4px; gap: 1px; box-shadow: var(--menu-shadow); }
 .fs-wk-slash-item { padding: 6px 10px 6px 7px; gap: 12px; border-radius: 4px; border-left-width: 3px; border-left-color: transparent; cursor: pointer; font-size: 14px; color: var(--text-primary); }
 .fs-wk-slash-item:hover { background: var(--accent-subtle); }
+.fs-wk-slash-item:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
+.fs-wk-slash-item:active { background: var(--control-pressed-bg); }
 .fs-wk-slash-on { background: var(--selection); border-left-color: var(--accent); }
 .fs-wk-slash-mark { width: 40px; font-size: 12px; color: var(--text-secondary); }
 .fs-wk-slash-on .fs-wk-slash-mark, .fs-wk-slash-item:hover .fs-wk-slash-mark { color: var(--text-primary); }

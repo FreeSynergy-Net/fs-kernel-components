@@ -15,5 +15,6 @@ pub const STYLES: &str = r"
 .fs-toast-text { flex-grow: 1; color: var(--text-primary); font-size: var(--text-sm); }
 .fs-toast-close { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 24px; height: 24px; border-radius: var(--radius-default); cursor: pointer; }
 .fs-toast-close:hover { background: var(--accent-subtle); }
-.fs-toast-close:focus { outline-width: 2px; outline-color: var(--border-focus); outline-offset: 1px; }
+.fs-toast-close:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
+.fs-toast-close:active { background: var(--control-pressed-bg); }
 ";

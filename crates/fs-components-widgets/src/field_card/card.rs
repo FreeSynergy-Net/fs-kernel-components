@@ -26,6 +26,7 @@ pub const STYLES: &str = r"
 .fs-field-card-action { width: var(--space-9); height: var(--space-9); border-radius: var(--radius-default); align-items: center; justify-content: center; cursor: pointer; }
 .fs-field-card-action:hover { background: var(--accent-subtle); }
 .fs-field-card-action:focus { background: var(--accent-subtle); }
+.fs-field-card-action:active { background: var(--control-pressed-bg); }
 ";
 
 /// What an action does.

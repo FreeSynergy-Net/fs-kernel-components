@@ -11,6 +11,8 @@ pub const STYLES: &str = r"
 .fs-slider-fill { height: var(--space-2); border-radius: var(--radius-full); background: var(--accent); }
 .fs-slider-thumb { width: var(--space-5); height: var(--space-5); border-radius: var(--radius-full); border-width: 2px; border-color: var(--accent); background: var(--surface); cursor: pointer; }
 .fs-slider-thumb:hover { background: var(--accent-subtle); }
+.fs-slider-thumb:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
+.fs-slider-thumb:active { background: var(--control-pressed-bg); }
 .fs-slider-keys:focus { outline-width: 2px; outline-color: var(--border-focus); outline-offset: 2px; border-radius: var(--radius-full); }
 .fs-slider-thumb-focus { border-color: var(--border-focus); }
 .fs-slider-thumb-active { background: var(--accent-subtle); }

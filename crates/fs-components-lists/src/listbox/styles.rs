@@ -9,6 +9,8 @@ pub const STYLES: &str = r"
 .fs-listbox:focus { outline-width: 2px; outline-color: var(--border-focus); outline-offset: 2px; }
 .fs-option { padding: var(--space-1) var(--space-3); border-radius: var(--radius-default); border-width: 2px; border-color: transparent; cursor: pointer; }
 .fs-option:hover { background: var(--accent-subtle); }
+.fs-option:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
+.fs-option:active { background: var(--control-pressed-bg); }
 .fs-option-label { color: var(--text-primary); font-size: var(--text-sm); }
 .fs-option-picked { background: var(--accent-subtle); }
 .fs-option-picked .fs-option-label { font-weight: 600; }

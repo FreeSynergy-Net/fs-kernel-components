@@ -72,4 +72,7 @@ pub const STYLES: &str = r"
 .fs-map-controls { z-index: 2; }
 .fs-map-attribution { z-index: 2; padding: 1px 6px; border-radius: var(--radius-default); background: var(--surface-elevated); color: var(--text-secondary); font-size: var(--text-xs); }
 .fs-map-control { display: flex; align-items: center; justify-content: center; border-radius: var(--radius-default); background: var(--surface-elevated); color: var(--text-primary); border-width: 1px; border-color: var(--border); cursor: pointer; font-size: var(--text-lg); }
+.fs-map-control:hover { background: var(--accent-subtle); }
+.fs-map-control:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
+.fs-map-control:active { background: var(--control-pressed-bg); }
 ";

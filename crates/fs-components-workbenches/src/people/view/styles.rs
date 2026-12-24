@@ -18,6 +18,7 @@ const LAYOUT: &str = r"
 .fs-contact-row { gap: var(--space-3); height: var(--space-14); padding: 0 var(--space-3); margin: 0 var(--space-2); border-radius: var(--radius-lg); cursor: pointer; }
 .fs-contact-row:hover { background: var(--accent-subtle); }
 .fs-contact-row:focus { background: var(--accent-subtle); }
+.fs-contact-row:active { background: var(--control-pressed-bg); }
 .fs-contact-row-selected { background: var(--accent-subtle); }
 .fs-contact-row-marked { background: var(--accent-subtle); }
 .fs-contact-face { flex-shrink: 0; }
@@ -30,6 +31,8 @@ const LAYOUT: &str = r"
 .fs-people-more { flex-shrink: 0; display: flex; flex-direction: row; align-items: center; justify-content: center; border-top-width: 1px; border-top-color: var(--border); }
 .fs-people-more-button { margin: var(--space-2) var(--space-3); padding: var(--space-2) var(--space-3); border-radius: var(--radius-default); background: var(--surface-elevated); cursor: pointer; }
 .fs-people-more-button:hover { background: var(--accent-subtle); }
+.fs-people-more-button:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
+.fs-people-more-button:active { background: var(--control-pressed-bg); }
 .fs-people-main { min-width: 0; }
 .fs-people-bar { flex-shrink: 0; align-items: center; gap: var(--space-3); padding: var(--space-3); min-height: 60px; border-bottom-width: 1px; border-bottom-color: var(--border); }
 .fs-people-really { flex-shrink: 0; padding: var(--space-3); gap: var(--space-3); }

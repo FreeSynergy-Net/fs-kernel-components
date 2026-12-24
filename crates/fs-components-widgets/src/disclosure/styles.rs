@@ -9,6 +9,7 @@ pub const STYLES: &str = r"
 .fs-disc-head { display: flex; flex-direction: row; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); border-radius: var(--radius-default); border-width: 2px; border-color: transparent; cursor: pointer; }
 .fs-disc-head:hover { background: var(--accent-subtle); }
 .fs-disc-head:focus { border-color: var(--border-focus); }
+.fs-disc-head:active { background: var(--control-pressed-bg); }
 .fs-disc-mark { color: var(--text-secondary); font-size: var(--text-sm); }
 .fs-disc-title { color: var(--text-primary); font-size: var(--text-base); }
 .fs-disclosure-open .fs-disc-title { font-weight: 600; }

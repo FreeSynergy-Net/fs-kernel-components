@@ -24,7 +24,9 @@ const LAYOUT: &str = r"
 .fs-rd-notice { padding: var(--space-2) var(--space-3); background: var(--warning-bg); color: var(--text-primary); }
 .fs-rd-failed { padding: var(--space-4); background: var(--error-bg); border-radius: var(--radius-default); }
 .fs-rd-hit { display: flex; flex-direction: column; padding: var(--space-2); border-radius: var(--radius-default); cursor: pointer; }
-.fs-rd-hit:hover { background: var(--surface-elevated); }
+.fs-rd-hit:hover { background: var(--accent-subtle); }
+.fs-rd-hit:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
+.fs-rd-hit:active { background: var(--control-pressed-bg); }
 .fs-rd-hit-path { color: var(--text-secondary); font-size: var(--text-xs); }
 .fs-rd-editor { padding: var(--space-3); font-family: var(--font-mono); }
 .fs-rd-empty { padding: var(--space-3); color: var(--text-secondary); }

@@ -21,6 +21,8 @@ const LAYOUT: &str = r"
 .fs-tasks-more { flex-shrink: 0; display: flex; flex-direction: row; align-items: center; justify-content: center; border-top-width: 1px; border-top-color: var(--border); }
 .fs-tasks-more-button { padding: var(--space-2) var(--space-3); border-radius: var(--radius-default); background: var(--surface-elevated); cursor: pointer; }
 .fs-tasks-more-button:hover { background: var(--accent-subtle); }
+.fs-tasks-more-button:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
+.fs-tasks-more-button:active { background: var(--control-pressed-bg); }
 .fs-tasks-empty { padding: var(--space-4); color: var(--text-secondary); }
 .fs-tasks-bar { flex-shrink: 0; align-items: center; gap: var(--space-3); padding: var(--space-3); min-height: 60px; border-bottom-width: 1px; border-bottom-color: var(--border); }
 .fs-tasks-really { flex-shrink: 0; padding: var(--space-3); }

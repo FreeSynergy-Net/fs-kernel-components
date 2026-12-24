@@ -10,6 +10,8 @@ pub const STYLES: &str = r"
 .fs-tabs:focus { outline-width: 2px; outline-color: var(--border-focus); outline-offset: 2px; }
 .fs-tab { padding: var(--space-1) var(--space-3); border-radius: var(--radius-default); border-width: 2px; border-color: transparent; cursor: pointer; }
 .fs-tab:hover { background: var(--accent-subtle); }
+.fs-tab:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
+.fs-tab:active { background: var(--control-pressed-bg); }
 .fs-tab-label { color: var(--text-secondary); font-size: var(--text-sm); }
 .fs-tab-selected { background: var(--accent-subtle); }
 .fs-tab-selected .fs-tab-label { color: var(--text-primary); font-weight: 600; }

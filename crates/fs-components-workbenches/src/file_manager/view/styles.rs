@@ -29,6 +29,8 @@ const LAYOUT: &str = r"
 .fs-files-status { padding: 0 var(--space-3); border-top-width: 1px; border-top-color: var(--border); background: var(--surface); color: var(--text-secondary); font-size: var(--text-sm); }
 .fs-files-place { padding: var(--space-1) var(--space-3); border-radius: var(--radius-default); cursor: pointer; }
 .fs-files-place:hover { background: var(--accent-subtle); }
+.fs-files-place:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
+.fs-files-place:active { background: var(--control-pressed-bg); }
 .fs-files-place-current { background: var(--selection); color: var(--accent); }
 .fs-files-tabs-row { background: var(--surface-elevated); }
 .fs-files-tabs { padding: 0 var(--space-3); gap: var(--space-1); }
@@ -37,9 +39,13 @@ const LAYOUT: &str = r"
 .fs-files-pathbox { padding: 0 var(--space-2); border-width: 1px; border-color: var(--border); border-radius: var(--radius-default); background: var(--surface); }
 .fs-files-new-btn { padding: 0 var(--space-3); border-radius: var(--radius-default); cursor: pointer; }
 .fs-files-new-btn:hover { background: var(--accent-subtle); }
+.fs-files-new-btn:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
+.fs-files-new-btn:active { background: var(--control-pressed-bg); }
 .fs-files-place-off { opacity: 0.5; }
 .fs-files-icon-btn { border-radius: var(--radius-default); cursor: pointer; }
 .fs-files-icon-btn:hover { background: var(--accent-subtle); }
+.fs-files-icon-btn:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
+.fs-files-icon-btn:active { background: var(--control-pressed-bg); }
 .fs-files-icon-btn-on { background: var(--selection); }
 .fs-files-icon-btn-off { opacity: 0.4; cursor: default; }
 .fs-files-command-row { padding: 0; gap: 4px; }
@@ -47,6 +53,8 @@ const LAYOUT: &str = r"
 .fs-files-more { justify-content: center; border-top-width: 1px; border-top-color: var(--border); }
 .fs-files-press { padding: var(--space-1) var(--space-3); border-radius: var(--radius-default); background: var(--surface-elevated); cursor: pointer; }
 .fs-files-press:hover { background: var(--accent-subtle); }
+.fs-files-press:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
+.fs-files-press:active { background: var(--control-pressed-bg); }
 .fs-files-panel { padding: var(--space-3); gap: var(--space-2); }
 .fs-files-section-title { color: var(--text-secondary); font-size: var(--text-sm); font-weight: 600; }
 .fs-files-note { color: var(--text-secondary); font-size: var(--text-sm); }

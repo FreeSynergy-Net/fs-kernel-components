@@ -84,7 +84,13 @@ pub(crate) const STYLES: &str = r"
 .fs-app-status-line { flex-shrink: 0; overflow: hidden; }
 .fs-app-status { display: flex; flex-direction: row; align-items: center; overflow: hidden; padding-left: var(--space-3); padding-right: var(--space-3); border-top-width: 1px; border-top-color: var(--border); color: var(--text-secondary); font-size: var(--text-sm); }
 .fs-app-status-more { cursor: pointer; }
+.fs-app-status-more:hover { background: var(--accent-subtle); }
+.fs-app-status-more:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
+.fs-app-status-more:active { background: var(--control-pressed-bg); }
 .fs-app-status-copy { display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-left: auto; width: 16px; cursor: pointer; }
+.fs-app-status-copy:hover { background: var(--accent-subtle); }
+.fs-app-status-copy:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
+.fs-app-status-copy:active { background: var(--control-pressed-bg); }
 .fs-app-status-problem { background: var(--error-bg); color: var(--text-primary); }
 .fs-app-empty { padding: var(--space-6); color: var(--text-secondary); }
 /* Blinc 0.6.0 measures text without the letter spacing the cn style sheet gives inputs (tracking-tight) but

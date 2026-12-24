@@ -24,6 +24,7 @@ pub const STYLES: &str = r"
 .fs-head-button:hover { background: var(--accent-subtle); }
 .fs-head-button-on { background: var(--accent-subtle); }
 .fs-head-button:focus { background: var(--accent-subtle); }
+.fs-head-button:active { background: var(--control-pressed-bg); }
 ";
 
 /// What a press on a button does.

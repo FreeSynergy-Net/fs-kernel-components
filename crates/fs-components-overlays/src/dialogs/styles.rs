@@ -26,6 +26,8 @@ pub const STYLES: &str = r"
 .fs-ch-options { display: flex; flex-direction: column; width: 100%; gap: var(--space-1); }
 .fs-ch-opt { display: flex; flex-direction: row; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-radius: var(--radius-default); border-width: 1px; border-color: var(--border-secondary); cursor: pointer; }
 .fs-ch-opt:hover { background: var(--accent-subtle); }
+.fs-ch-opt:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
+.fs-ch-opt:active { background: var(--control-pressed-bg); }
 .fs-ch-opt-on { border-color: var(--accent); background: var(--accent-subtle); }
 .fs-ch-opt-off { opacity: 0.5; cursor: default; }
 .fs-ch-mark { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 16px; height: 16px; border-radius: var(--radius-full); border-width: 2px; border-color: var(--control-border); }
