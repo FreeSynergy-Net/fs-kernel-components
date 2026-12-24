@@ -6,7 +6,7 @@
 //!
 //! Pattern: Adapter (form in, [`ListBinding`] mounted, the handle behind [`BlincMounted`]) + Null Object ([`NoPrimitives`]).
 
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::{Arc, Mutex, OnceLock, PoisonError};
 
 use blinc_layout::div::{Div, div};
 use fs_components_catalog::{BLOCK_FILES, BlockCatalog, CONTRACT};
@@ -82,7 +82,11 @@ impl BlincFormView for View {
 
 /// The binding of the block `list`, reporting into the page scope of `ctx`; none if the contract has no such block.
 fn binding(ctx: &DrawCtx) -> Option<ListBinding> {
-    let catalog = BlockCatalog::read(CONTRACT, BLOCK_FILES).ok()?;
+    // the catalog is read once for the process (it is the contract's own files, which never change while it runs)
+    static CATALOG: OnceLock<Option<BlockCatalog>> = OnceLock::new();
+    let catalog = CATALOG
+        .get_or_init(|| BlockCatalog::read(CONTRACT, BLOCK_FILES).ok())
+        .as_ref()?;
     let block = catalog.block("list")?;
     ListBinding::of(block)
         .ok()

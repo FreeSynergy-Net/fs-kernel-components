@@ -95,7 +95,6 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] 15.12. LR-2 starter card: delete the starter catalog's own copy of `fs.look.font` (declared here now with its reader); repo fs-starter, not edited from this repo.
 - [ ] 15.12. LR-2 the choices of `fs.look.font` are a fixed list (`data/fonts.toml`, five families of open licence); offer the fonts that are really installed instead (needs a `fonts:installed` choice source of `ShellSettings`, fed from the system font database, and a way to turn a family name into a choice word) and let fs-software's `kind = font` packages add choices. Also: only the sans family follows; Craft's mono face (`styles::craft::MONO`) and the emoji font are not part of the choice.
 - [ ] 15.12. LR-2 a missing family is said once on stderr (the render crate has no other log path); route it to the shell's notice/log once the app has one.
-- [ ] 15.12. `full_key` stands three times (`style_follows.rs`, `scale.rs`, `font_follows.rs` of fs-components-render): make it one function in fs-settings when touched.
 - [ ] 15.12. N1: add the semver-baseline job for the three published crates `fs-kernel-words`, `fs-kernel-mf2`, `fs-settings` (the repo has only `check` and `windows`).
 - [ ] 15.12. K2 (advisor rows own-bar-det): the check-then-init copies of Blinc's context state become one call of `fs_components_render::ensure_context_state()`: 3 in library/tests (fs-admin-frontend `src/view/inputs.rs:218`, charts `tests/common/mod.rs:139`, core `tests/live_leak.rs:19`) and about 20 `init`/`init_with_callback` sites in the test harnesses (fields, filepicker, kanban, map, when, widgets, workbenches, fs-components). Owner C4, refactor on touch; not a tag gate (fixing `inputs.rs` before the tag is a normal row).
 - [x] 15.12. H-1 W2 `List` mount (`mount_list`, `Widget::mount_model` as the one line `self.mount_list(..)`, handle with `Selection` + `Paging`); acceptance: the kit rows below in `crates/fs-components-lists/tests/list_kit.rs`. Done 15.12.
@@ -106,7 +105,6 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] 15.12. H-1 K-list-5: keys move by `FocusShape` (line: Up/Down; Tiles later: grid rows); `List::focus()` and `FocusShape` (in `fs-components-form` beside `roving`, `grid/cursor.rs` moved into it) are added with it.
 - [x] 15.12. H-1 K-list-6 (advisor R1): with a slow `PageSource` drawing frames keep coming, `load_more` runs off the draw thread (the end-of-window rule TELLS the host a command), a second end-of-window while loading gives `NotYet`. Done 15.12.
 - [x] 15.12. H-1 R3 kit row: `check_capabilities` on the handle from `mount_model` AND from `mount_list`; both report exactly ShowsMany + Pages (a kind that overrides `mount_model` differently is red). Done 15.12.
-- [ ] 15.12. H-1 N1: `ListModel::item(key)` is a linear search; add an index for big windows.
 - [ ] 15.12. H-1 W2 follow-up: the mounted list mounts a primitive per cell on every frame (no cache of mounted primitives); `RowPages` ends a page silently when the old `RowSource::rows` fails (no failure channel in `PageSource`).
 - [x] 15.12. H-1 W3: `ListBinding: FormBinding` (form `rows`): channels become `ShownValue` items inside the binding; the host side of `MoreAsked` (`WorkerAsk`). Done 15.12.
 - [ ] 15.12. H-1 W3 follow-up: set the block key `mark` of `list` (the `state` channel is shown as a text part today; `mark = "drawn"` needs a mark drawn beside the name and a contract bump) and decide whether `rows_form` moves out of the string shape when W4 replaces the legacy views.
@@ -152,7 +150,6 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] 15.12. H-1 OKF: add the component kind `list` (base of table, tree, tiles) to the Component-kinds pages of `fs-documentation/knowledge/` (owner C6; not edited from this repo).
 - [ ] 15.12. BLOCKS fs-draw D1 and fs-paint P1: the host catalog for the List view (the block `list` is named by their descriptions); it must exist before any description naming `list` runs with the starter.
 - [ ] 15.12. N1 (H-1 K1 review): a refused binding mounts an empty div silently; show a failed/partial notice instead.
-- [ ] 15.12. N2 (H-1 K1 review): `binding()` parses the block catalog on every mount; read it once.
 - [ ] 15.12. Allow line in fs-crates (C5): `allowed-sources.txt` line 82 still names the old repo `fs-components` 0.1.2; replace it with `FreeSynergy-Net/fs-kernel-components 0.8.1` and the eight packages (fs-components-contract, fs-components-catalog, fs-components-commands, fs-components-editor, fs-kernel-mf2, fs-kernel-words, fs-settings, fs-notification), in dependency order; the old line goes to the retired list.
 - [ ] 15.12. Gate (fs-tool-release): every package with `publish = ["freesynergy"]` has a name on an allow line of its repo and vice versa; no gate for the allow-line side exists today (gate 4 only checks the key).
 - [ ] 15.12. `fs-components-replay` is used by `fs-forms-run` non-test code behind the feature `play` (off by default): move it behind a test-only path when the play mode gets its own module.
@@ -397,7 +394,6 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] 21.12. Drift and silent fallback to text (bug) · one type has three spellings; five mapping functions fall silently to text for unknown kinds; the key table knows 20 of 25 words, so time, colour, time zone and object id become "unknown"
 - [ ] 21.12. Drop the total from the list model; the paging object is the one source of the total; a known-ahead total becomes a page fact (card at the types crate)
 - [ ] 21.12. Due date shown in the viewer's time zone · The due date is shown as raw UTC; show it in the viewer's zone with a date format
-- [ ] 21.12. Duplicate full-key function · The function that builds a full setting key is written three times in the look readers; one function in the settings crate should replace them
 - [ ] 21.12. Editor components extendable by modules · SourceEditor, BlockEditor and RichTextEditor are different and each can be extended by modules (ADR 0084)
 - [ ] 21.12. Element states for settings rows · locked, global only, shipped read-only, invalid, hidden: one ruling per state with a reason text
 - [ ] 21.12. Ellipse renderer and canvas refusal texts · Add an ellipse renderer and the canvas.refused texts as text objects
@@ -487,7 +483,6 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] 21.12. Import and rename of profiles are not atomic · A failure in the middle leaves a partial state; use one database transaction with the database adapter
 - [ ] 21.12. Import the picture into the UI's GPU device · Not tried: importing the engine's texture into the UI device, which is known only after the first paint
 - [ ] 21.12. In-process settings doors and storage ports are unguarded · No outside caller of the in-process doors was found, but the layer is unguarded; the service must lead every connection through the guarded door
-- [ ] 21.12. Index for list item lookup (N1) · ListModel::item(key) is a linear search; add an index for big windows.
 - [ ] 21.12. Index-file reader adapter · Built on branch using the freedesktop entry parser without defaults; open: an empty group fails the whole file, a line without equals sign is glued to the next key; upstream card needed (started)
 - [ ] 21.12. Input, display and table cell for quantity fields · Unit chooser filtered by dimension, preferred unit from settings, stored value unchanged
 - [ ] 21.12. Installer buttons show no hover or pressed state · Buttons in the installer show no hover or pressed state
@@ -594,7 +589,6 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] 21.12. Offer installed fonts for the font setting · The font setting's choices are a fixed list of five open-licence families; offer the fonts really installed (a fonts:installed choice source in ShellSettings, fed from the system font database) and let fs-software's font packages add choices; only the sans family follows, not Craft's mono face or the emoji font.
 - [ ] 21.12. Offscreen image tests use their own runtime directory · rule from 8 Aug: offscreen image runs use their own runtime directory under the scratch folder; check the offscreen runs once
 - [ ] 21.12. Old answer, reason and question types become a deprecated adapter (if-072-e) · keep the old types for one release as a deprecated adapter with conversions both ways to the decision request types; every component switches; the old types are deleted in the next release; the codes and numbered statuses of the canvas components become catalog data
-- [ ] 21.12. Old fork name in the design text · The design text still names the old fork and tag in its first lines
 - [ ] 21.12. Old glyph and icon code to deprecate later · Glyph enum mapping, the svg icon set builder, colour role icon kinds, facades and the one-off export are replaced once the set is the only source
 - [ ] 21.12. Old grid name becomes a deprecated alias · The old `grid` name should become a deprecated alias of grid-table
 - [ ] 21.12. Old list view deprecated later · the old list view with its column layout stays as adapter and is deprecated at the next breaking release
@@ -603,7 +597,6 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] 21.12. One Blinc through a patch in our workspace · Probe first: compile the canvas kit, node editor and portal under a patch to our pin, with one example per kit on Linux and Windows; list errors
 - [ ] 21.12. One board element for every program (plan) · the plan is one board for every program, built from the board bench
 - [ ] 21.12. One dialog component with answers as data (default, cancel, danger); the four old dialog structs become adapters, then deleted · Alert, confirm, choice and input become the one dialog
-- [ ] 21.12. One full_key function · The helper full_key exists three times (style_follows.rs, scale.rs, font_follows.rs in fs-components-render); make it one function in fs-settings when touched.
 - [ ] 21.12. One motion key or two · Decide: one key for a level (none, subtle, normal) or two keys for level and speed; reader proposes one profile key (decision needed)
 - [ ] 21.12. one ProgramName type and typed refusals · Use one ProgramName type (fs_interfaces::module::ProgramName) and convert once at the edge; the 0.7 line must use typed Refusal accessors; Refusal::from_wire is acceptable only as a labelled stopgap (decision needed)
 - [ ] 21.12. One shared test helper for enter and space release · The release broadcast for Enter and Space is copied in six test harnesses; use one shared test helper
@@ -661,9 +654,7 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] 21.12. Quick-add focus target is the wrapper · The focus target is the wrapping div, not the input field, and no host calls the focus hook yet
 - [ ] 21.12. Quick-add remainder after refusal · After a refusal the quick-add form returns the rest with newlines into a one-line field; the test checks neither the rest nor the note; decide how multi-line rest is handled
 - [ ] 21.12. Raw view component: show control characters visibly, no bidi text reordering, no active links; one read-only component for all programs
-- [ ] 21.12. Read the block catalog once · binding() parses the block catalog on every mount; read it once (review N2).
 - [ ] 21.12. Readable texts, shared common texts and the common text file · Add the readable text kind (message, sentence, common reference, override), replace the old per-component label structs by it, and create one shared file of about 30 common UI words (OK, Cancel, Save, New, Delete …) with one owner
-- [ ] 21.12. README names an old tag · README says latest tag v0.0.28, but the tag is v0.8.1
 - [ ] 21.12. Real chooser over the catalog and component packages · The two tables (block `renders` and component `serves`) are not joined, `when-input` is chosen in code, and a package does not say what it serves (gaps a, c and d)
 - [ ] 21.12. Real-engine picture test with a form-driven menu · The scene block still needs a reproducible picture test with the real engine (software GPU), a menu built from the form pipeline, and a window-surface picture; only an offscreen target was measured
 - [ ] 21.12. ReasonCode words for refused 404 and 409 · Reason::refused answers for 404 and 409 need ReasonCode words in components
@@ -843,7 +834,6 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] 21.12. Tile block name tiles or tile-grid · The task named the block tiles, but the existing test says tile-grid is the tiles kind; the code follows the test; a decision is needed (decision needed)
 - [ ] 21.12. Tile columns come only from the host · Tiles count one per row until the host gives columns; the old tile grid view does not use the new focus shape yet
 - [ ] 21.12. Tile grid draws only person faces · screenshot previews are not drawn; facts without a field show the raw word "facts"
-- [ ] 21.12. Tile grid module doc line wrong · tile_grid/form_view.rs: module doc "chosen by the catalog from the contract" to become "block empty equals face (transition)"
 - [ ] 21.12. Tile grid reports its choice to the page scope · the tile grid reports the chosen item to the page scope, as the manager template needs
 - [ ] 21.12. Tile grid wraps values in the middle of a word (an email breaks as "amara@example.o|rg") · Wrap only at spaces, @ or dots, or use an ellipsis with tooltip, or widen the fact column; min-width wrap rule.
 - [ ] 21.12. Tiles kind (W7) · Tiles extends List with TilesComponent on the block tile-grid and the 2D focus FocusShape in fs-components-form; open: no row layout yet (the host tells arrange), the old tile-grid view stays, and Grid: Table with the same FocusShape is not built (card below). (started)
@@ -893,7 +883,6 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] 21.12. Workaround register cleanup and still-needed workarounds · Delete the numpad key-events entry after review; still needed: svg stroke (measured defect), italic, ellipsis, table width, overlay click, field data scope; input tracking is unclear
 - [ ] 21.12. Workbench theme preview · preview of the theme in the workbench, approved on 30.11 (question 84b yes), after the layout work
 - [ ] 21.12. Workbench variants become profiles · The workbench full, picker and compact enum should become profiles in the 0.7.0 release; a larger breaking change, separate bundle
-- [ ] 21.12. Workspace dependency for dirs · Keep the dirs crate version as a workspace dependency
 - [ ] 21.12. Wrapper combobox real-window proof and CI · needs real window test (sealed), Windows and check CI on exact head; upstream limits (No results found English, ghost text case-sensitive, no new line)
 - [ ] 21.12. Wrapper for choose-from-source and text-with-suggestion fields · Wrappers now hold the simple Blinc parts (dropdown, checkboxes, input field); only the inside is swapped later, when Blinc offers ghost text and multi-select
 - [ ] 21.12. Yanked serde version in lock · The lock file pins a yanked serde version; cargo warns on packaging; a card was added

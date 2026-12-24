@@ -3,6 +3,8 @@
 //! Pattern: Value Object – the parts that are shown and the items that are known, in order. How many there are in all is NOT
 //! said here: [`Paging::total`](fs_components_form::capability::Paging::total) is the one truth (advisor R2).
 
+use std::collections::HashMap;
+
 use fs_components_form::capability::{Listed, Listing};
 use fs_components_form::component::ItemKey;
 
@@ -15,6 +17,8 @@ use super::{ListItem, ListProblem, ListShaped, PartSpec};
 pub struct ListModel {
     parts: Vec<PartSpec>,
     items: Vec<ListItem>,
+    /// The place of every key in `items`: `item(key)` is one lookup, not a search (built once in `new`, the items never change).
+    place: HashMap<ItemKey, usize>,
 }
 
 impl ListModel {
@@ -27,7 +31,16 @@ impl ListModel {
         if let Some(twice) = items.iter().find(|item| !seen.insert(item.key())) {
             return Err(ListProblem::DuplicateKey(twice.key().clone()));
         }
-        Ok(Self { parts, items })
+        let place = items
+            .iter()
+            .enumerate()
+            .map(|(at, item)| (item.key().clone(), at))
+            .collect();
+        Ok(Self {
+            parts,
+            items,
+            place,
+        })
     }
 
     /// The parts that are shown, in order.
@@ -48,10 +61,10 @@ impl ListModel {
         self.items.iter().map(|item| item.key().clone()).collect()
     }
 
-    /// The item with this key, if it is known (a linear search: an index for big windows is card N1).
+    /// The item with this key, if it is known (one lookup in the index built by `new`).
     #[must_use]
     pub fn item(&self, key: &ItemKey) -> Option<&ListItem> {
-        self.items.iter().find(|item| item.key() == key)
+        self.place.get(key).and_then(|at| self.items.get(*at))
     }
 }
 
