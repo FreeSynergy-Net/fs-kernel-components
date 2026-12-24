@@ -71,7 +71,7 @@ fn fnv(bytes: &[u8]) -> u64 {
     })
 }
 
-/// Golden: the style sheet of all widgets is byte-equal to the one before the split. The order of the
+/// Golden (24.12.: the cell text of `list_view` gets its own class `.fs-list-cell-text`, so the cell draws at the size the fit measures): the style sheet of all widgets is byte-equal to this one. The order of the
 /// parts is the cascade; moving a module into another crate must not change a byte.
 #[test]
 fn styles_are_byte_equal_to_the_golden() {
@@ -91,5 +91,5 @@ fn styles_are_byte_equal_to_the_golden() {
 /// plus `message_thread::STYLES` (+1913 bytes: the block message-thread, contract 0.23.0).
 /// plus the focus and pressed rules of the six interactive Craft classes (+1011 bytes: kit row `interactive_states.rs`).
 /// plus the focus tokens and the known pressed ground in those rules (+227 bytes: review of 6aed18b6).
-const GOLDEN_LEN: usize = 72856;
-const GOLDEN_FNV: u64 = 12_053_308_492_746_489_470;
+const GOLDEN_LEN: usize = 72906;
+const GOLDEN_FNV: u64 = 14_446_040_169_222_171_037;

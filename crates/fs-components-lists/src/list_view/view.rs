@@ -179,7 +179,14 @@ impl Shared {
                         .child(text(mark).no_wrap().no_cursor()),
                 );
             }
-            element = element.child(holder.child(text(fit_cell(cell, room)).no_wrap().no_cursor()));
+            element = element.child(
+                holder.child(
+                    text(fit_cell(cell, room))
+                        .class("fs-list-cell-text")
+                        .no_wrap()
+                        .no_cursor(),
+                ),
+            );
         }
         let (key, on_select, position) = (
             row.key.clone(),

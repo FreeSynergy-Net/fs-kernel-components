@@ -14,6 +14,7 @@ pub const STYLES: &str = r"
 .fs-list-cell-sortable { cursor: pointer; }
 .fs-list-cell-sortable:hover { color: var(--text-primary); }
 .fs-list-cell { display: flex; flex-direction: row; align-items: center; flex-shrink: 0; height: 100%; overflow: hidden; padding-left: var(--space-3); padding-right: var(--space-2); }
+.fs-list-cell-text { font-size: var(--text-sm); }
 .fs-list-mark { flex-shrink: 0; margin-right: var(--space-2); padding-left: var(--space-1); padding-right: var(--space-1); border-radius: var(--radius-default); background: var(--warning-bg); color: var(--text-primary); font-size: var(--text-xs); }
 .fs-list-failed { display: flex; flex-direction: row; align-items: center; padding-left: var(--space-3); background: var(--error-bg); }
 .fs-list-empty { padding: var(--space-3); color: var(--text-secondary); }

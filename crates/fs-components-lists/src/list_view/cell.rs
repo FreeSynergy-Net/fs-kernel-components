@@ -22,7 +22,7 @@ pub fn fit_cell(text: &str, width: f32) -> String {
 }
 
 /// The size the text of a cell is drawn at: `--text-sm` of the theme that is on (the style sheets of the lists say so), the default token
-/// when no theme is on. Measured at this size, a theme with another size moves no cut.
+/// when no theme is on. The style sheet draws the text of a list cell at the same token (`.fs-list-cell-text`), so measure and draw agree: a theme with another size moves the cut with the drawing.
 pub(crate) fn text_size() -> f32 {
     ThemeState::try_get().map_or_else(
         || TypographyTokens::default().text_sm,

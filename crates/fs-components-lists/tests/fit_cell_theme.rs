@@ -91,3 +91,15 @@ fn the_cut_of_a_cell_follows_the_text_size_of_the_theme() {
         "a smaller text is cut later"
     );
 }
+
+#[test]
+fn the_cells_of_a_list_draw_at_the_size_the_fit_measures() {
+    // measure and draw name the same token: the style sheet gives the text of a cell `--text-sm`
+    let sheet = fs_components_lists::list_view::STYLES;
+    assert!(
+        sheet
+            .lines()
+            .any(|l| l.starts_with(".fs-list-cell-text") && l.contains("font-size: var(--text-sm)")),
+        "the text of a list cell is drawn at --text-sm"
+    );
+}
