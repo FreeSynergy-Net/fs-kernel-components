@@ -1,4 +1,4 @@
-//! Property of `rows_form`: the cell under a head belongs to the field of that head, whatever the other fields carry (none, one or
+//! Property of `ListBinding::read_rows`: the cell under a head belongs to the field of that head, whatever the other fields carry (none, one or
 //! several values, in any interleaving on the wire).
 //!
 //! Pattern: Property test (proptest) over the Adapter.
@@ -7,8 +7,8 @@ use fs_components_form::form_read::{ChannelInfo, FieldInfo, FormInput, FormRow};
 use fs_components_form::load_state::Load;
 use proptest::prelude::*;
 
-use crate::rows_form::columns_and_cells;
-use crate::rows_form_tests::ctx;
+use crate::list::ListBinding;
+use crate::rows_read_tests::ctx;
 
 const FIELDS: [&str; 4] = ["emails", "phones", "organizations", "titles"];
 
@@ -39,7 +39,8 @@ proptest! {
             load: Load::Ready,
             heads: None,
         };
-        let (cols, cells) = columns_and_cells(&input, &ctx());
+        let read = ListBinding::read_rows(&input, &ctx()).expect("the binding reads the form");
+        let (cols, cells) = (read.columns, read.rows);
         prop_assert_eq!(cols.len(), 1 + FIELDS.len());
         prop_assert_eq!(cells[0].1.len(), cols.len());
         for (i, f) in FIELDS.iter().enumerate() {

@@ -26,6 +26,7 @@ use crate::grid::Column;
 use crate::list::ListBinding;
 use crate::live::Live;
 use crate::marked::Marked;
+use crate::refused_notice::refused_notice;
 use crate::table::Table;
 
 /// The widget this view is (`widget` of the block `row-table`).
@@ -70,8 +71,7 @@ impl FormView for View {
 
 impl BlincFormView for View {
     fn mount(&self, input: FormInput, ctx: DrawCtx) -> Box<dyn BlincMounted> {
-        let legacy = ListBinding::legacy_rows(&input, &ctx);
-        let state = state_of(&legacy.columns, &self.store, &ctx);
+        let state = state_of(&ListBinding::columns_of(&input, &ctx), &self.store, &ctx);
         if let (Some(state), Some(sort)) = (&state, &self.sort) {
             let _ = state.sorting().set(Some(sort.clone()));
         }
@@ -133,7 +133,15 @@ impl BlincMounted for MountedRowTable {
         }
         self.live.view("row-table", move || {
             let input = held.lock().unwrap_or_else(PoisonError::into_inner).clone();
-            let legacy = ListBinding::legacy_rows(&input, &ctx);
+            let legacy = match ListBinding::read_rows(&input, &ctx) {
+                Ok(read) => read,
+                Err(refused) => {
+                    return div()
+                        .class("fs-row-table")
+                        .w(width)
+                        .child(refused_notice(&ctx, &refused).build());
+                }
+            };
             let (marks, keys, rows) = {
                 let marks = Marked::of(&input, &ctx);
                 let (keys, rows): (Vec<String>, Vec<Vec<String>>) = legacy.rows.into_iter().unzip();

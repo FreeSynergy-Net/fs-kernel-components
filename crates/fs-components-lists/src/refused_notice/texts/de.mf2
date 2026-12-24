@@ -1,0 +1,5 @@
+# Die Wörter der Listenbindung, Deutsch (ADR 0057: MessageFormat 2). Jede Kennung braucht ihr Gegenstück in en.mf2. Ein Text des Hosts mit derselben Kennung gilt zuerst.
+list.not-shown = Diese Zeilen können nicht angezeigt werden
+state.refused.list.key-not-an-item = Eine Zeile hat einen Schlüssel, der keinen Eintrag benennt (weder IRI noch Wort).
+state.refused.list.cell-not-text = Eine Zelle enthält Text, den die Art Text ablehnt.
+state.refused.list.key-twice = Zwei Zeilen haben denselben Schlüssel.

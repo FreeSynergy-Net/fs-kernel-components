@@ -23,8 +23,8 @@ fs-components-lists/src/list_view/keys.rs
 fs-components-lists/src/list_view/view.rs
 fs-components-lists/src/listbox/model.rs
 fs-components-lists/src/row_table/head.rs
-fs-components-lists/src/rows_form_cursor_tests.rs
-fs-components-lists/src/rows_form_tests.rs
+fs-components-lists/src/grid_refresh_tests.rs
+fs-components-lists/src/rows_read_tests.rs
 fs-components-lists/src/tiles/mounted.rs
 fs-components-lists/src/tree/intent.rs
 fs-components-lists/src/tree/model.rs

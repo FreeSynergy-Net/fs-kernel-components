@@ -1,4 +1,4 @@
-//! The table as a [`FormView`] of the form `rows`: the columns and cells come through the list binding (`ListBinding::legacy_rows`). A row is a
+//! The table as a [`FormView`] of the form `rows`: the columns and cells come through the list binding (`ListBinding::read_rows`; a form it refuses is told as a notice). A row is a
 //! record: it reports the choice to the page scope and sends `activate` and `menu` ([`ChoosingRows`]).
 //!
 //! Pattern: Abstract Factory (`View`) + Adapter (rows by channel in, a [`Table`] out).
@@ -17,6 +17,7 @@ use crate::list::ListBinding;
 use crate::live::Live;
 use crate::marked::Marked;
 use crate::measure_watch::MeasureWatch;
+use crate::refused_notice::refused_notice;
 
 /// The widget this view is (`widget` of the block `table`).
 pub const WIDGET: &str = "Table";
@@ -53,8 +54,13 @@ impl BlincMounted for MountedTable {
         }
         self.live.view("table", move || {
             let input = held.lock().unwrap_or_else(PoisonError::into_inner).clone();
-            let legacy = ListBinding::legacy_rows(&input, &ctx);
-            let (cols, rows) = (legacy.columns, legacy.rows);
+            let read = match ListBinding::read_rows(&input, &ctx) {
+                Ok(read) => read,
+                Err(refused) => {
+                    return div().w(width).child(refused_notice(&ctx, &refused).build());
+                }
+            };
+            let (cols, rows) = (read.columns, read.rows);
             let room = width;
             let marks = Marked::of(&input, &ctx);
             let (keys, cells): (Vec<String>, Vec<Vec<String>>) = rows.into_iter().unzip();
