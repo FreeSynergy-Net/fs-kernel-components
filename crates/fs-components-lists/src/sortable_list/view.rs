@@ -14,7 +14,7 @@ use super::model::{Item, Lane, Pos};
 use super::state::Sorter;
 use super::window::window;
 use crate::Element;
-use fs_components_core::keys::bind_words;
+use fs_components_core::keys::bind_keys;
 
 /// Draws an item in place of the plain label.
 pub type Content = Arc<dyn Fn(&Item) -> Box<dyn Element> + Send + Sync>;
@@ -32,15 +32,8 @@ impl SortableList {
         let this = self.clone();
         let body = self.live.view("lanes", move || this.render());
         let root = div().id(&self.id).class("fs-sl-root").w_full().child(body);
-        match self.route.clone() {
-            Some(route) => {
-                let this = self.clone();
-                bind_words(
-                    root,
-                    route,
-                    Arc::new(move |word| this.command(&word) != super::model::Outcome::Ignored),
-                )
-            }
+        match self.route {
+            Some(_) => bind_keys(root, self.key_handler()),
             None => root,
         }
     }

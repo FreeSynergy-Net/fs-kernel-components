@@ -8,6 +8,8 @@
 //! [`Outcome`] and keeps its own data: a move that it does not accept is undone by `set_lanes`.
 
 mod handle;
+#[cfg(test)]
+mod key_handler_tests;
 mod model;
 mod moves;
 mod state;

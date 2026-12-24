@@ -12,7 +12,7 @@ use fs_components_form::keymap::{Acts, KeyRoute, Meaning, WidgetKind};
 use super::model::{Lane, Outcome, Place};
 use super::state::Sorter;
 use crate::live::Live;
-use fs_components_form::key::KeyEvent;
+use fs_components_form::key::{Handled, KeyEvent};
 
 /// The kind of widget of the key map (`[kind.sortable-list]` of the data file).
 const KIND: &str = "sortable-list";
@@ -216,6 +216,26 @@ impl SortableList {
             Some(Meaning::Word(word)) => self.command(&word),
             _ => Outcome::Ignored,
         }
+    }
+}
+
+impl SortableList {
+    /// The handler the element binds to its keys: ONE path for every press, the navigation words as [`SortableList::press`] does, and an
+    /// object-action word only while nothing is held (a list that carries an item is moving; a workflow starts at rest, as for the
+    /// card). A press the map does not bind for the kind is left to the container (`false`).
+    #[must_use]
+    pub fn key_handler(&self) -> Arc<dyn Fn(KeyEvent) -> Handled + Send + Sync> {
+        let list = self.clone();
+        Arc::new(move |event| {
+            let Some(route) = list.route.as_ref() else {
+                return false;
+            };
+            match route.resolve(&event) {
+                Meaning::Word(word) => list.command(&word) != Outcome::Ignored,
+                Meaning::Object(word) => list.grabbed().is_none() && route.start(&word),
+                Meaning::Free => false,
+            }
+        })
     }
 }
 

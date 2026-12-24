@@ -18,6 +18,21 @@ use crate::state::BoardState;
 use crate::wip::WipMark;
 
 impl BoardBench {
+    /// Lets go of the card components of cards that are no longer on the board (taken away, moved out of the shown set): the map of the
+    /// last drawn components only holds what the board still has, so it does not grow with every card that ever stood on it.
+    pub(crate) fn forget_gone_cards(&self, state: &BoardState) {
+        let id = &self.id;
+        let present: Vec<_> = state
+            .lanes()
+            .iter()
+            .flat_map(|lane| lane.items.iter().map(|card| ref_of(id, &card.key)))
+            .collect();
+        self.cards
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
+            .retain(|_, widget| present.contains(widget.key()));
+    }
+
     pub(crate) fn head_row(&self, state: &BoardState, n: usize) -> Div {
         let head = &state.heads()[n];
         let mark = state.wip(n);
@@ -135,5 +150,33 @@ impl BoardBench {
             d = d.class("fs-board-card-held").attr("aria-grabbed", "true");
         }
         d.attr("role", "listitem")
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    //! The map of drawn card components holds the cards of the board and no others (a card taken away is let go).
+    use std::sync::Arc;
+
+    use fs_components_widgets::card::Card as CardWidget;
+
+    use crate::places::ref_of;
+    use crate::{BoardBench, Card, Column, Labels, MemoryBoard};
+
+    #[test]
+    fn a_card_that_left_the_board_leaves_the_map_of_drawn_cards() {
+        let mut todo = Column::new("todo", "To do");
+        todo.cards = vec![Card::new("a", "Write")];
+        let bench = BoardBench::new(Arc::new(MemoryBoard::new(vec![todo])), Labels::default());
+        let id = bench.id.clone();
+        {
+            let mut cards = bench.cards.lock().unwrap();
+            cards.insert("kept".into(), CardWidget::new("kept", ref_of(&id, "a")));
+            cards.insert("gone".into(), CardWidget::new("gone", ref_of(&id, "zz")));
+        }
+        bench.forget_gone_cards(&bench.snapshot());
+        let cards = bench.cards.lock().unwrap();
+        assert!(cards.contains_key("kept"));
+        assert!(!cards.contains_key("gone"));
     }
 }
