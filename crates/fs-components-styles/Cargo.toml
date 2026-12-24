@@ -26,4 +26,4 @@ fs-kernel-words = { version = "0.17.1", registry = "freesynergy" }
 [dev-dependencies]
 # The surroundings the style texts are read in.
 fs-kernel-types = { workspace = true }
-fs-components-catalog = { path = "../fs-components-catalog", version = "0.18.0" }
+fs-components-catalog = { path = "../fs-components-catalog", version = "0.19.0" }
