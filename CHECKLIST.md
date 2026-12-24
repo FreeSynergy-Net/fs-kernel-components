@@ -260,8 +260,8 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] 21.12. Canvas anchors become fields of link values · Anchors are parallel channels to links by index; later make them fields of each link value object.
 - [ ] 21.12. Canvas binding dependencies move to the Blinc crate · Dependencies of the canvas binding on core, catalog and blinc_layout move to the canvas Blinc crate with the theme split
 - [ ] 21.12. Canvas binding for reading the canvas · Canvas implements the read binding; frame kinds come from a module form channel
-- [ ] 21.12. Canvas block (Forms block canvas) · the canvas block for the whiteboard and draw programs; the candidate is on r11 (868f1013) and waits for landing; a probe starter is needed after the landing (started)
-- [ ] 21.12. Canvas block gets a create slot and frame-kinds value slot · Block description changes; description check accepts the slot words
+- [x] 21.12. Canvas block (Forms block canvas) · the canvas block for the whiteboard and draw programs. Done 25.12.: the block `canvas` is declared in `contract/blocks/widgets.toml:353` (crate `fs-components-canvas`); tag v0.9.1 and later exist. (The probe starter named by the old card is not part of this card; open it as its own card if it is still wanted.)
+- [x] 21.12. Canvas block gets a create slot and frame-kinds value slot · Block description changes; description check accepts the slot words Done (checked 25.12.): `contract/blocks/widgets.toml` block `canvas` has the slots `create` (:380) and `frame-kinds` with `frame-kind-label` / `frame-kind-rule`; `contract/triggers.toml:8` names `create`, `:19` `open`.
 - [ ] 21.12. Canvas cards N1 to N4 · N1 draw gap into data; N2 parse test for draw.toml and toolbar.toml; N3 one real-window run of the demo (user); N4 window options as data
 - [ ] 21.12. Canvas component shared by whiteboard and drawing editor · Pan and zoom plus positioned child components; take the pan and zoom code path from the map component without copying it
 - [ ] 21.12. Canvas create-slot replay · the create-slot shape must be replayed onto components main after the frame tool lands, with a range-diff line
