@@ -2,6 +2,7 @@
 
 These are the open items for this repo, moved here from the program checklist.
 
+- [ ] 24.12. Code editor, long text: the wheel through the router did not move the text of the editor in a headless tree (the hit is found, the offset stays 0; `tests/code_editor_long.rs` drives the scroll with the cursor instead); add a real wheel and mouse picture test, and a pixel check of the minimap slider (it draws on a canvas: the test only measures the time to build it).
 - [ ] 22.12. Interactive classes without hover, focus or pressed rules: the 50 classes of `crates/fs-components-styles/tests/interactive_states_old_stock.txt` (most have `:hover`, few `:focus`, none `:active`); give each its rules from theme tokens and remove it from the list (the kit row `interactive_states.rs` goes red for a completed class still listed).
 - [ ] 22.12. State rules of the non-Craft sheets: `.fs-plan-card:hover` and `.fs-rd-hit:hover` use `--surface-elevated`, `.fs-seg-item:hover` uses `--secondary-hover` (no theme list knows them: define them or take a known token), then widen the known-token row of `interactive_states.rs` from the Craft classes to all; five classes keep a literal focus outline width or offset (`crates/fs-components-styles/tests/focus_tokens_old_stock.txt`, may only get shorter).
 - [ ] 23.12. `ReservedKeys` (commands crate, data `reserved-keys.toml`, floor in code) is released: then `fs-forms-bind` reads it instead of its own `RESERVED` list (C14, fs-kernel-forms), and a settings profile may ADD reserved keys later (never remove a floor key).
@@ -37,7 +38,6 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] Calendar grid review items: week-cell text check, duplicated row sizing, public type hardening, column width as theme token. The settings suite formatting item belongs to the settings crate.
 - [ ] Settings access button at the app bar end, four screen checks, owner parameter for answers, settings grouped by owner, old settings command path cleaned up.
 - [ ] Context accessors for settings wait for the 0.6.0 pin lift and a security review in the bundle.
-- [ ] 14.12. Code editor (Blinc 3.5): the editor behind `source_editor` now builds only the rows near its view, so a very long text should open without a pause; add a picture or timing test with a text of many thousand lines and check that scroll, selection and the minimap still work.
 - [ ] 14.12. Canvas drawings (Blinc 3.5): canvases that draw a gradient or sit under a moving node stay on the fast row path; use the canvas for the planned canvas component, the draw component and the node editor (viewports in the compositor draw in the right order), and re-measure the chart and map canvases on a big data set.
 - [ ] Table and split give the list half the window; narrow columns break words; the split divider is drawn as a thick bar.
 - [ ] Reset confirm button says "Delete": the confirm dialog needs its own word through an additive contract change, plus a shared reset text.
