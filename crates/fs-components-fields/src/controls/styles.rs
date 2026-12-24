@@ -42,7 +42,7 @@ pub const STYLES: &str = r"
 .fs-swatch { width: 24px; height: 24px; border-radius: var(--radius-full); border-width: 2px; border-color: var(--control-border); cursor: pointer; }
 .fs-swatch:hover { border-color: var(--text-secondary); }
 .fs-swatch:focus { outline-width: var(--fs-focus-width); outline-color: var(--border-focus); outline-offset: var(--fs-focus-offset); }
-.fs-swatch:active { background: var(--control-pressed-bg); }
+.fs-swatch:active { border-color: var(--text-primary); }
 .fs-swatch-on { border-width: 3px; border-color: var(--text-primary); }
 .fs-swatch-off { opacity: 0.5; cursor: default; }
 ";
