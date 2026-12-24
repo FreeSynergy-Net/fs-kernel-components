@@ -1,16 +1,16 @@
 //! The command model as menus: the adapter from `fs-components-commands` to [`Menu`] and [`MenuEntry`].
 //!
 //! Pattern: Adapter. A program that describes its commands and an arrangement (`fs-components-commands`) gets the title-bar menu
-//! from [`Menu::from_model`]; the words come from the program's MF2 texts (ADR 0057) through [`ModelTexts`], the shortcut
+//! from [`menu_from_model`]; the words come from the program's MF2 texts (ADR 0057) through [`ModelTexts`], the shortcut
 //! is shown for the platform and language. Programs that build [`MenuEntry`] by hand are unchanged; this is one more way in.
 
 use fs_components_commands::{Command, KeyNames, Platform, Resolved, TextKey, Toggle};
 
 use fs_kernel_words::Locale;
 
-use crate::menu::{Menu, MenuEntry};
 use crate::standard::say;
 use crate::texts::shell_texts;
+use fs_components_form::hosted_menu::{Menu, MenuEntry};
 
 /// What turns the keys of the model into what a line shows.
 pub struct ModelTexts<'a> {
@@ -22,19 +22,17 @@ pub struct ModelTexts<'a> {
     pub names: &'a KeyNames,
 }
 
-impl Menu {
-    /// A menu from resolved items (`fs_components_commands::resolve`). A placeholder is skipped: a menu has no place for
-    /// something that is no command. A submenu gets the id `fs.submenu.<position>` (its position in the tree).
-    pub fn from_model(
-        label: impl Into<String>,
-        items: &[Resolved],
-        texts: &ModelTexts<'_>,
-    ) -> Self {
-        Self::new(label, entries(items, "", texts, false))
-    }
+/// A menu from resolved items (`fs_components_commands::resolve`). A placeholder is skipped: a menu has no place for
+/// something that is no command. A submenu gets the id `fs.submenu.<position>` (its position in the tree).
+pub fn menu_from_model(
+    label: impl Into<String>,
+    items: &[Resolved],
+    texts: &ModelTexts<'_>,
+) -> Menu {
+    Menu::new(label, entries(items, "", texts, false))
 }
 
-/// The lines of a context menu: like [`Menu::from_model`], but a row of symbols (`inline_icons`) stays one line with a row.
+/// The lines of a context menu: like [`menu_from_model`], but a row of symbols (`inline_icons`) stays one line with a row.
 /// Item and entry keep the same position (the caller has dropped placeholders), so a press on a line names its item.
 pub(crate) fn context_entries(items: &[Resolved], texts: &ModelTexts<'_>) -> Vec<MenuEntry> {
     entries(items, "", texts, true)

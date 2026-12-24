@@ -8,8 +8,9 @@
 
 use std::sync::Arc;
 
-use fs_components_app::{AppError, AppWidget, Menu, MenuEntry, Screen};
+use fs_components_app::{AppError, AppWidget, Screen};
 use fs_components_fields::Say;
+use fs_components_form::hosted_menu::{Menu, MenuEntry};
 use fs_components_widgets::open_external;
 
 use crate::view::{AboutInfo, AdminSurface};

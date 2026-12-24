@@ -11,7 +11,8 @@ use fs_components_app::commands::{
     Arrangement, Command, Commands, KeyNames, MORE_KEY, MenuItem, Platform, Point, Resolved,
     Shortcut, Target, TextKey, Trigger, resolve,
 };
-use fs_components_app::{AppWidget, Element, Menu, MenuEntry, ModelTexts, Screen, Surface};
+use fs_components_app::{AppWidget, Element, ModelTexts, Screen, Surface};
+use fs_components_form::hosted_menu::{Menu, MenuEntry};
 
 use crate::menu_common::Harness;
 

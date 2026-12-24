@@ -1,6 +1,6 @@
 //! Whether the words of a status message may leave the window.
 //!
-//! Pattern: Value Object — privacy is its own value beside the kind of a message ([`crate::Status`]), so a private
+//! Pattern: Value Object — privacy is its own value beside the kind of a message ([`crate::status::Status`]), so a private
 //! problem can be said as well as a private note.
 
 /// Who may take the words of a message away (copy them).

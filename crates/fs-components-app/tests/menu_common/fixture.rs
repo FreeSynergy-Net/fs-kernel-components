@@ -9,7 +9,8 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 
 use blinc_layout::div::div;
-use fs_components_app::{AppWidget, Element, Menu, MenuEntry, Screen, Surface};
+use fs_components_app::{AppWidget, Element, Screen, Surface};
+use fs_components_form::hosted_menu::{Menu, MenuEntry};
 
 use super::Harness;
 

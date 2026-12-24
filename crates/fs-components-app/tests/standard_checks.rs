@@ -7,9 +7,10 @@ mod menu_common;
 use std::sync::Arc;
 
 use fs_components_app::{
-    AppError, AppWidget, FrontendItem, LanguageChoice, LanguageControl, MenuEntry, Scope, Screen,
+    AppError, AppWidget, FrontendItem, LanguageChoice, LanguageControl, Scope, Screen,
     StandardCallbacks, StandardMenus,
 };
+use fs_components_form::hosted_menu::MenuEntry;
 use fs_kernel_words::Locale;
 use menu_common::fixture::Target;
 use menu_common::standard::{fixture, labels, menus};

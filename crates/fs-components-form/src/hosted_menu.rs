@@ -150,12 +150,12 @@ impl MenuEntry {
     }
 
     /// Does this line carry a mark (tick or dot) of any kind, on or off?
-    pub(crate) fn has_mark(&self) -> bool {
+    pub fn has_mark(&self) -> bool {
         self.checked || self.mark != Mark::Plain
     }
 
     /// This entry and all below it, depth first.
-    pub(crate) fn walk<'a>(&'a self, out: &mut Vec<&'a MenuEntry>) {
+    pub fn walk<'a>(&'a self, out: &mut Vec<&'a MenuEntry>) {
         out.push(self);
         for child in self.children.iter().chain(&self.row) {
             child.walk(out);
@@ -192,7 +192,7 @@ impl Menu {
 
 impl Menu {
     /// All entries of this menu, also those of the next levels, depth first.
-    pub(crate) fn all_entries(&self) -> Vec<&MenuEntry> {
+    pub fn all_entries(&self) -> Vec<&MenuEntry> {
         let mut out = Vec::new();
         for entry in &self.entries {
             entry.walk(&mut out);

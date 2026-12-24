@@ -8,7 +8,8 @@ use blinc_layout::div::div;
 use fs_components_app::commands::{
     Arrangement, Command, Commands, KeyNames, MenuItem, Platform, Shortcut, TextKey, resolve,
 };
-use fs_components_app::{AppWidget, Element, Menu, ModelTexts, Screen, Surface};
+use fs_components_app::{AppWidget, Element, ModelTexts, Screen, Surface};
+use fs_components_form::hosted_menu::Menu;
 
 struct Plain;
 
@@ -123,7 +124,7 @@ pub fn file_menu(german: bool, platform: Platform) -> Menu {
         platform,
         names: &names,
     };
-    Menu::from_model(say(&TextKey::new("file")), &items, &texts)
+    fs_components_app::menu_from_model(say(&TextKey::new("file")), &items, &texts)
 }
 
 /// An app with the File menu and a Help menu.
@@ -132,7 +133,9 @@ pub fn app(german: bool) -> AppWidget {
     let app = AppWidget::new("Title", screens).unwrap();
     let help = Menu::new(
         "Help",
-        vec![fs_components_app::MenuEntry::new("about", "About")],
+        vec![fs_components_form::hosted_menu::MenuEntry::new(
+            "about", "About",
+        )],
     );
     app.set_menus(vec![file_menu(german, Platform::Linux), help], |_| {})
         .unwrap();

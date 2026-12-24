@@ -5,9 +5,9 @@
 
 use std::sync::Arc;
 
-use fs_components_app::{
-    AppWidget, Element, Menu, MenuEntry, Screen, Status, Surface, WindowOptions, launch,
-};
+use fs_components_app::{AppWidget, Element, Screen, Surface, WindowOptions, launch};
+use fs_components_form::hosted_menu::{Menu, MenuEntry};
+use fs_components_form::status::Status;
 use fs_components_widgets::{Block, Inline, TextView, styles};
 
 struct Page(&'static str);

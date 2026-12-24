@@ -12,8 +12,8 @@ use fs_components_widgets::disabled::Why;
 use fs_components_widgets::tooltip::Tooltip;
 use fs_components_widgets::{Tone, icon_named_stroked};
 
-use crate::menu::{Menu, MenuEntry};
 use crate::menu_line::lock;
+use fs_components_form::hosted_menu::{Menu, MenuEntry};
 
 /// The element id of the button.
 pub(crate) const BUTTON_ID: &str = "fs-app-head-settings";

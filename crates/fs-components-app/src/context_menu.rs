@@ -20,12 +20,12 @@ use fs_components_commands::{Choice, CommandId, ContextState, Point, Resolved, T
 use fs_components_widgets::dropdown::place_at_point;
 
 use crate::context_size::{estimate_height, panel_width};
-use crate::menu::MenuEntry;
 use crate::menu_model::{ModelTexts, context_entries};
 use crate::menu_overlay::{sub_position, window_width};
 use crate::menu_view::{Anchor, Callbacks, Look, arrows_left, content_width, one_panel};
-use crate::shell::Status;
 use crate::widget::{AppWidget, locked};
+use fs_components_form::hosted_menu::MenuEntry;
+use fs_components_form::status::Status;
 
 /// The element id of the panel of the context menu.
 pub(crate) const PANEL_ID: &str = "fs-app-context-panel";

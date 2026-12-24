@@ -9,11 +9,11 @@ use fs_kernel_words::{Args, Locale, TextId, Words};
 use crate::AppWidget;
 use crate::error::AppError;
 use crate::language::{LanguageChoice, LanguageControl, Scope};
-use crate::shell::Status;
 use crate::standard::{
     FRONTEND, FrontendItem, Installed, LANGUAGE, QUIT, StandardCallbacks, StandardMenus, build, say,
 };
 use crate::texts::shell_texts;
+use fs_components_form::status::Status;
 
 impl AppWidget {
     /// Put the standard menus of ADR 0065 into the title bar (see the module for their shape). Replaces menus set before. Call it

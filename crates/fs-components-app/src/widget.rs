@@ -23,8 +23,7 @@ use crate::error::AppError;
 use crate::head::{head_slot, settings_head};
 use crate::menu_overlay;
 use crate::menu_view::{OnTrigger, menu_bar};
-use crate::privacy::Privacy;
-use crate::shell::{Shell, Status};
+use crate::shell::Shell;
 use crate::status_panel;
 use crate::styles::STYLES;
 use crate::surface::{Screen, Surface};
@@ -33,13 +32,16 @@ use crate::view::{
     Chrome, OnCopy, OnSelect, OnStatus, frame, has_nav, main_area, nav, status_line, title_bar,
 };
 use fs_components_commands::Clipboard;
+use fs_components_form::hosted_root::BeforeBuild;
+use fs_components_form::privacy::Privacy;
+use fs_components_form::status::Status;
 
 static NEXT_ID: AtomicU64 = AtomicU64::new(1);
 
 /// The shell of one program. Cheap to clone; clones share the state.
 #[derive(Clone)]
 pub struct AppWidget {
-    id: u64,
+    pub(crate) id: u64,
     pub(crate) shell: Arc<Mutex<Shell>>,
     /// Closes the window; set by `launch` (see `quit.rs`).
     pub(crate) quit: crate::quit::QuitSlot,
@@ -47,17 +49,14 @@ pub struct AppWidget {
     pub(crate) standard: crate::standard::Slot,
     /// The open context menu, if any (see `context_menu.rs`).
     pub(crate) context: crate::context_menu::ContextSlot,
-    /// Asked at the start of every build (see [`AppWidget::set_before_build`]); shared by the clones.
-    before_build: Arc<Mutex<Option<BeforeBuild>>>,
+    /// Asked at the start of every build (see `HostedRoot::set_before_build`); shared by the clones.
+    pub(crate) before_build: Arc<Mutex<Option<BeforeBuild>>>,
     /// Where the copy of a message goes (see [`AppWidget::set_clipboard`]); shared by the clones.
     pub(crate) clipboard: Arc<Mutex<SharedClipboard>>,
 }
 
 /// The clipboard a window's messages are copied to.
 pub type SharedClipboard = Arc<dyn Clipboard + Send + Sync>;
-
-/// What a host wants to do before the shell is built again.
-pub type BeforeBuild = Arc<dyn Fn(&AppWidget) + Send + Sync>;
 
 impl AppWidget {
     /// A shell with this title and these screens, showing the first.
@@ -92,15 +91,6 @@ impl AppWidget {
             BlincContextState::get().request_rebuild();
         }
         true
-    }
-
-    /// `hook` runs at the start of EVERY build of the shell, with the widget (it holds none, so no cycle widget - hook - widget). A host
-    /// that must word the title, the menus or the status again when its language changed does it here. One hook; a second replaces it.
-    pub fn set_before_build(&self, hook: BeforeBuild) {
-        *self
-            .before_build
-            .lock()
-            .unwrap_or_else(PoisonError::into_inner) = Some(hook);
     }
 
     /// Read the state. Change it through [`AppWidget::select`] and [`AppWidget::set_status`], which

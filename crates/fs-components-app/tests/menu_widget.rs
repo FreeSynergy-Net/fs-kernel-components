@@ -8,7 +8,7 @@ mod menu_common;
 
 use std::sync::atomic::Ordering;
 
-use fs_components_app::Status;
+use fs_components_form::status::Status;
 use menu_common::fixture::{FILE, PANEL, VIEW, entry, harness, menus, open_menu};
 
 #[test]

@@ -18,7 +18,7 @@ mod context_common;
 mod menu_common;
 
 use context_common::{files, rig, right_click, shift_right_click};
-use fs_components_app::Status;
+use fs_components_form::status::Status;
 use menu_common::ESCAPE;
 
 const WINDOW: (f32, f32) = (800.0, 500.0);

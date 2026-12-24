@@ -24,8 +24,8 @@ use fs_components_widgets::toast::{Labels as ToastLabels, Toasts};
 use crate::command_dialog::{AskSlot, Env, open_ask};
 
 use crate::context_size::{estimate_height, panel_width};
-use crate::menu::MenuEntry;
 use crate::menu_view::{Callbacks, Look, one_panel};
+use fs_components_form::hosted_menu::MenuEntry;
 
 /// The element id of the panel of a menu opened through the port.
 pub const PANEL_ID: &str = "fs-app-overlay-menu-panel";

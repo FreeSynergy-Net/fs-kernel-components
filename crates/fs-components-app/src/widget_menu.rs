@@ -8,12 +8,13 @@ use std::sync::Arc;
 use blinc_core::BlincContextState;
 
 use crate::error::AppError;
-use crate::menu::Menu;
 use crate::menu_overlay;
 use crate::menu_view::{Callbacks, OnChoose, OnSub, OnTrigger};
-use crate::shell::{Shell, Status};
+use crate::shell::Shell;
 use crate::texts::shell_texts;
 use crate::widget::{AppWidget, locked};
+use fs_components_form::hosted_menu::Menu;
+use fs_components_form::status::Status;
 use fs_kernel_words::Locale;
 
 impl AppWidget {

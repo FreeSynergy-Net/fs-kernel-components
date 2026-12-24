@@ -7,7 +7,8 @@ use std::path::PathBuf;
 use std::sync::Arc;
 
 use blinc_layout::div::div;
-use fs_components_app::{AppError, AppWidget, Element, Screen, Status, Surface};
+use fs_components_app::{AppError, AppWidget, Element, Screen, Surface};
+use fs_components_form::status::Status;
 use fs_components_render::{Canvas, RenderError, draw_to_png};
 use image::{Rgba, RgbaImage};
 

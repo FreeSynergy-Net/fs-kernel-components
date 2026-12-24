@@ -11,13 +11,13 @@ use blinc_layout::div::{Div, div};
 use blinc_layout::text_measure::measure_text;
 use blinc_theme::{RadiusToken, ThemeState};
 
-use crate::menu::{Menu, MenuEntry};
 use crate::menu_line::label;
 pub(crate) use crate::menu_line::line;
 use crate::styles::{
     ARROW_WIDTH, ICON_WIDTH, MARK_WIDTH, MENU_CHROME, MENU_GAP, MENU_LINE_HEIGHT, MENU_TEXT,
     SHORTCUT_GAP, SIDE_MARGIN, SUB_MAX_WIDTH, SUB_MIN_WIDTH,
 };
+use fs_components_form::hosted_menu::{Menu, MenuEntry};
 
 /// What a press on a menu in the bar does: which menu, and where its panel would start.
 pub(crate) type OnTrigger = Arc<dyn Fn(usize, f32, f32) + Send + Sync>;

@@ -9,36 +9,11 @@ use std::sync::Arc;
 use crate::error::AppError;
 use fs_components_commands::FocusContext;
 
-use crate::menu::{Menu, MenuHandler};
-use crate::privacy::Privacy;
 use crate::shortcuts::Shortcuts;
 use crate::surface::{Screen, Surface};
-
-/// What the status line says.
-#[non_exhaustive]
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub enum Status {
-    /// Something a person may want to know.
-    Info(String),
-    /// Something failed; drawn so that it stands out, and it stays until replaced or cleared.
-    Problem(String),
-}
-
-impl Status {
-    /// The words, whatever the kind.
-    #[must_use]
-    pub fn text(&self) -> &str {
-        match self {
-            Self::Info(message) | Self::Problem(message) => message,
-        }
-    }
-
-    /// Whether there are any words at all.
-    #[must_use]
-    pub fn has_words(&self) -> bool {
-        !self.text().is_empty()
-    }
-}
+use fs_components_form::hosted_menu::{Menu, MenuHandler};
+use fs_components_form::privacy::Privacy;
+use fs_components_form::status::Status;
 
 /// Title, screens, the selected screen, the status line and the menus.
 pub struct Shell {

@@ -18,8 +18,8 @@ use fs_kernel_words::{Args, Locale, TextId, Words};
 
 use crate::error::AppError;
 use crate::language::{LanguageChoice, LanguageControl, Scope};
-use crate::menu::{Menu, MenuEntry};
 use crate::texts::{language_name, shell_texts};
+use fs_components_form::hosted_menu::{Menu, MenuEntry};
 
 pub(crate) const QUIT: &str = "fs.quit";
 const HELP: &str = "fs.help";

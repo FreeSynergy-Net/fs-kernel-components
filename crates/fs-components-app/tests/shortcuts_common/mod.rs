@@ -10,7 +10,8 @@ use super::menu_common::Harness;
 use super::menu_model_common::{arrangement, commands, say};
 use blinc_core::events::event_types::{KEY_DOWN, KEY_UP};
 use fs_components_app::commands::{Command, KeyNames, Keymap, MenuItem, Platform, resolve};
-use fs_components_app::{AppWidget, Menu, ModelTexts, Status};
+use fs_components_app::{AppWidget, ModelTexts};
+use fs_components_form::status::Status;
 use fs_kernel_words::Locale;
 
 pub type Log = Arc<Mutex<Vec<String>>>;
@@ -39,9 +40,12 @@ pub fn program(extra: Option<Command>) -> (Harness, Log) {
     let app = AppWidget::new("T", vec![]).unwrap();
     let log: Log = Log::default();
     let sink = Arc::clone(&log);
-    app.set_menus(vec![Menu::from_model("File", &items, &texts)], move |id| {
-        sink.lock().unwrap().push(id.to_owned());
-    })
+    app.set_menus(
+        vec![fs_components_app::menu_from_model("File", &items, &texts)],
+        move |id| {
+            sink.lock().unwrap().push(id.to_owned());
+        },
+    )
     .unwrap();
     app.set_shortcuts(
         Keymap::from_resolved(&items, Platform::Linux),

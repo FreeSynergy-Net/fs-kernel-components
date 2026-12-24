@@ -6,7 +6,7 @@
 #[path = "menu_common/mod.rs"]
 mod menu_common;
 
-use fs_components_app::{Menu, MenuEntry};
+use fs_components_form::hosted_menu::{Menu, MenuEntry};
 use menu_common::fixture::{FILE, PANEL, VIEW, entry, harness, open_menu};
 use menu_common::{DOWN, ENTER, ESCAPE, LEFT, RIGHT, TAB, UP};
 

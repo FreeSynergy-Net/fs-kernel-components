@@ -54,7 +54,7 @@ impl Keymap {
         Self::collect(commands.iter(), platform)
     }
 
-    /// The shortcuts of the commands in these resolved items (the arrangement of the active place, as `Menu::from_model` shows
+    /// The shortcuts of the commands in these resolved items (the arrangement of the active place, as `menu_from_model` shows
     /// it): a command that is not offered there has no shortcut there. A command that stands in two places counts once.
     #[must_use]
     pub fn from_resolved(items: &[Resolved], platform: Platform) -> Self {

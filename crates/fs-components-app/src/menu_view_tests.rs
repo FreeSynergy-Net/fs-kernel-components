@@ -4,9 +4,9 @@
 
 use std::sync::Arc;
 
-use crate::menu::MenuEntry;
 use crate::menu_line::arrow;
 use crate::menu_view::{Callbacks, Look, arrows_left, content_width, folds_left, line};
+use fs_components_form::hosted_menu::MenuEntry;
 
 fn calls() -> Callbacks {
     Callbacks {

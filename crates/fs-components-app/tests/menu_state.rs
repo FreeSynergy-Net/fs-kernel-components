@@ -5,9 +5,9 @@
 use std::sync::{Arc, Mutex};
 
 use blinc_layout::div::div;
-use fs_components_app::{
-    AppError, AppWidget, Element, Menu, MenuEntry, Screen, Shell, Status, Surface,
-};
+use fs_components_app::{AppError, AppWidget, Element, Screen, Shell, Surface};
+use fs_components_form::hosted_menu::{Menu, MenuEntry};
+use fs_components_form::status::Status;
 
 struct Empty;
 

@@ -11,11 +11,11 @@ use fs_components_commands::{Clip, ClipRefused, ClipSurface, Clipboard, EditComm
 
 use fs_kernel_words::{Locale, Words};
 
-use crate::privacy::Privacy;
-use crate::shell::Status;
 use crate::texts::shell_texts;
 use crate::view::OnCopy;
 use crate::widget::{AppWidget, SharedClipboard, locked};
+use fs_components_form::privacy::Privacy;
+use fs_components_form::status::Status;
 use std::sync::{Arc, PoisonError};
 
 /// How wide the copy zone at the right end of the status line is, in pixels (the symbol and room to press it).

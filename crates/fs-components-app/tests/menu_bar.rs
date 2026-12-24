@@ -7,7 +7,8 @@ mod menu_common;
 
 use std::sync::Arc;
 
-use fs_components_app::{AppWidget, Menu, MenuEntry, Screen};
+use fs_components_app::{AppWidget, Screen};
+use fs_components_form::hosted_menu::{Menu, MenuEntry};
 use menu_common::fixture::{FILE, Target, VIEW, app_with, entry, harness, open_menu};
 use menu_common::{Harness, TAB};
 

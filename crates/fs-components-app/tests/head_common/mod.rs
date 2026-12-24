@@ -10,7 +10,8 @@ pub mod menu_common;
 
 use std::sync::{Arc, Mutex};
 
-use fs_components_app::{AppWidget, Menu, MenuEntry};
+use fs_components_app::AppWidget;
+use fs_components_form::hosted_menu::{Menu, MenuEntry};
 pub use menu_common::Harness;
 
 /// The id of the button (a second view of the line, so another id than `fs-app-menu-entry-app.settings`).

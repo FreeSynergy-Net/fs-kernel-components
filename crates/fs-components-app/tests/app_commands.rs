@@ -21,7 +21,8 @@ use fs_components_app::commands::{
     Arrangement, Command, Commands, KeyNames, Keymap, MenuItem, Platform, TextKey, resolve,
     standard_menubar, with_standard,
 };
-use fs_components_app::{AppWidget, Menu, ModelTexts, shell_words};
+use fs_components_app::{AppWidget, ModelTexts, shell_words};
+use fs_components_form::hosted_menu::Menu;
 use fs_kernel_words::Locale;
 use menu_common::Harness;
 use shortcuts_common::{key, log};
@@ -58,7 +59,7 @@ fn program(locale: &Locale) -> Program {
         .map(|top| match top {
             fs_components_app::commands::Resolved::Submenu {
                 label, children, ..
-            } => Menu::from_model(say(label), children, &texts),
+            } => fs_components_app::menu_from_model(say(label), children, &texts),
             other => panic!("{other:?}"),
         })
         .collect();

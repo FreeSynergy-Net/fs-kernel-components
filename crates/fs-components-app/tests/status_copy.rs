@@ -8,8 +8,10 @@ mod menu_common;
 
 use std::sync::{Arc, Mutex};
 
-use fs_components_app::{Privacy, SharedClipboard, Status};
+use fs_components_app::SharedClipboard;
 use fs_components_commands::{Clip, ClipRefused, Clipboard, NoClipboard};
+use fs_components_form::privacy::Privacy;
+use fs_components_form::status::Status;
 use menu_common::Harness;
 use menu_common::fixture::harness;
 

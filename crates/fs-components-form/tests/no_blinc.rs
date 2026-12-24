@@ -41,3 +41,19 @@ fn the_normal_tree_of_the_form_contract_has_no_blinc() {
         "Blinc is back in the tree of fs-components-form: {blinc:?}"
     );
 }
+
+/// The row of the hosted-root contract: its signatures name no toolkit type, no drawn element and no app widget.
+#[test]
+fn the_hosted_root_contract_names_no_toolkit_type() {
+    let path = concat!(env!("CARGO_MANIFEST_DIR"), "/src/hosted_root.rs");
+    let source = std::fs::read_to_string(path).expect("the contract file is there");
+    let code: Vec<&str> = source
+        .lines()
+        .filter(|line| !line.trim_start().starts_with("//"))
+        .filter(|line| {
+            let lower = line.to_lowercase();
+            lower.contains("blinc") || lower.contains("element") || lower.contains("appwidget")
+        })
+        .collect();
+    assert!(code.is_empty(), "a toolkit type in the contract: {code:?}");
+}

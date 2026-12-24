@@ -12,7 +12,6 @@ use blinc_layout::click_outside;
 use blinc_layout::overlay_state::overlay_stack;
 use blinc_layout::widgets::overlay_stack::{OverlayBuilder, OverlayHandle};
 
-use crate::menu::MenuEntry;
 use crate::menu_view::{
     Anchor, BAR_ID, Callbacks, Look, PANEL_ID, SUB_PANEL_ID, arrows_left, content_width,
     content_width_max, folds_left, panel, panel_size, sub_panel,
@@ -20,6 +19,7 @@ use crate::menu_view::{
 use crate::shell::Shell;
 use crate::styles::{MENU_MAX_WIDTH, MENU_WIDTH, SIDE_MARGIN};
 use crate::widget::locked;
+use fs_components_form::hosted_menu::MenuEntry;
 
 /// The key of the one registration for a press outside.
 const OUTSIDE_KEY: &str = "fs-app-menu-outside";
@@ -123,7 +123,7 @@ pub(crate) fn watch_outside(shell: &Arc<Mutex<Shell>>) {
 fn show(
     shell: &Arc<Mutex<Shell>>,
     index: usize,
-    menu: crate::menu::Menu,
+    menu: fs_components_form::hosted_menu::Menu,
     (x, y): (f32, f32),
     calls: &Callbacks,
 ) -> u64 {

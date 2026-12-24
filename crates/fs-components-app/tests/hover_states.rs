@@ -14,7 +14,8 @@ use std::sync::Arc;
 
 use blinc_layout::div::div;
 use fs_components_app::replay::parse;
-use fs_components_app::{AppError, AppWidget, Element, Menu, MenuEntry, Screen, Surface};
+use fs_components_app::{AppError, AppWidget, Element, Screen, Surface};
+use fs_components_form::hosted_menu::{Menu, MenuEntry};
 use fs_components_render::{RenderError, use_style};
 use fs_components_styles::StyleId;
 use fs_components_widgets::toolbar::{Item, Toolbar};

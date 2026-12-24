@@ -4,7 +4,7 @@
 #[path = "menu_common/mod.rs"]
 mod menu_common;
 
-use fs_components_app::Status;
+use fs_components_form::status::Status;
 use menu_common::fixture::{FILE, harness, open_menu};
 use menu_common::{ENTER, ESCAPE, Harness};
 

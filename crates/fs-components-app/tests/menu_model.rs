@@ -8,7 +8,7 @@ mod menu_model_common;
 use fs_components_app::commands::{
     Arrangement, Command, Commands, MenuItem, Platform, Problem, resolve,
 };
-use fs_components_app::{Mark, Menu, MenuEntry};
+use fs_components_form::hosted_menu::{Mark, MenuEntry};
 use menu_common::{DOWN, Harness, TAB};
 use menu_model_common::{app, file_menu};
 
@@ -86,7 +86,12 @@ fn a_placeholder_is_skipped_and_a_bad_model_does_not_resolve() {
         platform: Platform::Linux,
         names: &names,
     };
-    assert_eq!(Menu::from_model("M", &items, &texts).entries.len(), 1);
+    assert_eq!(
+        fs_components_app::menu_from_model("M", &items, &texts)
+            .entries
+            .len(),
+        1
+    );
     let bad = Arrangement::new("m", vec![MenuItem::Separator, MenuItem::command("a")]);
     assert_eq!(
         resolve(&bad, &list),

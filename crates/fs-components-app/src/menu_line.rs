@@ -11,12 +11,12 @@ use blinc_theme::{ColorToken, ThemeState};
 use fs_components_widgets::disabled::{Disabled, Labels, Why};
 use fs_components_widgets::{Tone, icon_named_stroked};
 
-use crate::menu::{Mark, MenuEntry};
 use crate::menu_view::{Callbacks, Look};
 use crate::styles::{
     ARROW_WIDTH, ICON_LEAST_STROKE, ICON_SIZE, ICON_WIDTH, LINE_HEIGHT, MARK_WIDTH, MENU_TEXT,
     ROW_BUTTON, ROW_GAP, SEPARATOR_HEIGHT, SEPARATOR_MARGIN,
 };
+use fs_components_form::hosted_menu::{Mark, MenuEntry};
 
 /// The arrow on a line that opens a next level: to the right, or to the left where the next level folds to the left.
 pub(crate) fn arrow(left: bool) -> &'static str {

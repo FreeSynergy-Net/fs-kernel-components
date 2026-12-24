@@ -11,7 +11,8 @@ use std::path::PathBuf;
 use std::sync::Arc;
 
 use blinc_layout::div::div;
-use fs_components_app::{AppWidget, Element, Menu, MenuEntry, Screen, Surface};
+use fs_components_app::{AppWidget, Element, Screen, Surface};
+use fs_components_form::hosted_menu::{Menu, MenuEntry};
 use fs_components_render::{Canvas, RenderError, draw_to_png};
 use image::RgbaImage;
 use menu_common::{Harness, composed};

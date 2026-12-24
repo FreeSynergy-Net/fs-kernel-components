@@ -20,9 +20,9 @@ mod error;
 mod field_groups;
 mod frame_log;
 mod head;
+mod hosted;
 mod key_events;
 mod language;
-mod menu;
 mod menu_line;
 mod menu_model;
 mod menu_overlay;
@@ -34,7 +34,6 @@ mod new_file;
 mod overlays;
 #[cfg(feature = "play")]
 mod play;
-mod privacy;
 mod quit;
 mod setting_states;
 mod shell;
@@ -65,21 +64,21 @@ pub use frame_log::{FrameLog, VARIABLE as FRAME_LOG_VARIABLE};
 pub use fs_components_replay as replay;
 pub use fs_components_widgets::Element;
 pub use language::{FileLanguageControl, LanguageChoice, LanguageControl, Scope};
-pub use menu::{Mark, Menu, MenuEntry, MenuHandler};
-pub use menu_model::{ModelTexts, key_names, shell_words};
+
+pub use menu_model::{ModelTexts, key_names, menu_from_model, shell_words};
 
 /// The command model the menus can be built from (`Command`, `Arrangement`, `resolve`, shortcuts, conflicts).
 pub use fs_components_commands as commands;
 pub use fs_settings::{SETTINGS_COMMAND, ScopedView, SettingsAnswer};
+pub use hosted::BlincRoots;
 pub use new_file::{write_new_file, write_new_private_file};
 pub use overlays::{BlincOverlays, OverlayStyle, PANEL_ID as OVERLAY_MENU_PANEL_ID};
-pub use privacy::Privacy;
 pub use setting_states::TellStates;
-pub use shell::{Shell, Status};
+pub use shell::Shell;
 pub use standard::{FrontendItem, StandardCallbacks, StandardMenus};
 pub use styles::{MIN_WINDOW, min_surface};
 pub use surface::{Screen, Surface};
 pub use system_clipboard::SystemClipboard;
 pub use texts::TEXTS;
-pub use widget::{AppWidget, BeforeBuild, SharedClipboard};
+pub use widget::{AppWidget, SharedClipboard};
 pub use window::{WindowOptions, follow_settings, launch, open_more};

@@ -15,10 +15,11 @@ use fs_components_widgets::list_view::fit_cell;
 use fs_components_widgets::{Tone, icon_named_stroked};
 
 use crate::message_copy::{COPY_ICON, COPY_ID, COPY_SYMBOL, COPY_ZONE, in_copy_zone};
-use crate::shell::{Shell, Status};
+use crate::shell::Shell;
 use crate::status_panel::STATUS_ID;
 use crate::styles::{BAR_HEIGHT, NAV_WIDTH, STATUS_HEIGHT};
 use crate::surface::Surface;
+use fs_components_form::status::Status;
 
 /// The padding of the status text together, in pixels (`.fs-app-status`), with some room to spare.
 const STATUS_PADDING: f32 = 32.0;

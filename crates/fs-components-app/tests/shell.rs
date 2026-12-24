@@ -5,7 +5,8 @@
 use std::sync::Arc;
 
 use blinc_layout::div::div;
-use fs_components_app::{AppError, Element, Screen, Shell, Status, Surface};
+use fs_components_app::{AppError, Element, Screen, Shell, Surface};
+use fs_components_form::status::Status;
 
 struct Sheet(&'static str);
 

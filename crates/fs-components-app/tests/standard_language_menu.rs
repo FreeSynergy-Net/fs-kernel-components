@@ -8,7 +8,8 @@ mod menu_common;
 use std::collections::HashMap;
 use std::sync::Arc;
 
-use fs_components_app::{FileLanguageControl, LanguageChoice, LanguageControl, Scope, Status};
+use fs_components_app::{FileLanguageControl, LanguageChoice, LanguageControl, Scope};
+use fs_components_form::status::Status;
 use menu_common::fixture::entry;
 use menu_common::standard::{PROGRAM, SUB, fixture, labels, loc, menus};
 

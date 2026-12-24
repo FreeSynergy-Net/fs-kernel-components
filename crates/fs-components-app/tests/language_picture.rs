@@ -19,9 +19,9 @@ use std::path::PathBuf;
 use std::sync::Arc;
 
 use fs_components_app::{
-    AppWidget, FileLanguageControl, FrontendItem, MenuEntry, Screen, StandardCallbacks,
-    StandardMenus,
+    AppWidget, FileLanguageControl, FrontendItem, Screen, StandardCallbacks, StandardMenus,
 };
+use fs_components_form::hosted_menu::MenuEntry;
 use fs_components_render::{Canvas, RenderError, draw_to_png};
 use fs_kernel_mf2::{Mf2Texts, Source};
 use fs_kernel_words::{LanguageSetting, Locale};

@@ -14,9 +14,9 @@ use fs_kernel_words::{Args, Locale, TextId, Words};
 
 use crate::key_events::press_from_code;
 use crate::menu_overlay;
-use crate::shell::Status;
 use crate::texts::shell_texts;
 use crate::widget::{AppWidget, locked};
+use fs_components_form::status::Status;
 
 /// What the shell needs besides the keymap to answer a press.
 pub(crate) struct Shortcuts {

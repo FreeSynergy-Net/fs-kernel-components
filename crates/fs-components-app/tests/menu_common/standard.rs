@@ -10,9 +10,10 @@ use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 
 use fs_components_app::{
-    AppWidget, FileLanguageControl, FrontendItem, LanguageControl, Menu, Screen, StandardCallbacks,
+    AppWidget, FileLanguageControl, FrontendItem, LanguageControl, Screen, StandardCallbacks,
     StandardMenus,
 };
+use fs_components_form::hosted_menu::Menu;
 use fs_kernel_words::{LanguageSetting, Locale};
 
 use super::Harness;
@@ -84,8 +85,8 @@ pub fn fixture_in(name: &str, lang: &str, width: f32) -> Fixture {
     let (e, f, l) = (Arc::clone(&calls), Arc::clone(&calls), Arc::clone(&calls));
     let mut standard = StandardMenus::new(locale);
     standard.views = vec![
-        fs_components_app::MenuEntry::new("tiles", "Tiles"),
-        fs_components_app::MenuEntry::new("list", "List"),
+        fs_components_form::hosted_menu::MenuEntry::new("tiles", "Tiles"),
+        fs_components_form::hosted_menu::MenuEntry::new("list", "List"),
     ];
     standard.frontends = frontends();
     standard.active_frontend = Some("classic".into());
@@ -106,6 +107,6 @@ pub fn menus(app: &AppWidget) -> Vec<Menu> {
     app.with_shell(|s| s.menus().to_vec())
 }
 
-pub fn labels(entries: &[fs_components_app::MenuEntry]) -> Vec<&str> {
+pub fn labels(entries: &[fs_components_form::hosted_menu::MenuEntry]) -> Vec<&str> {
     entries.iter().map(|e| e.label.as_str()).collect()
 }

@@ -2,9 +2,9 @@
 //!
 //! Pattern: none (pure functions over the lines). The width decides the side of the point, the height decides above or below it.
 
-use crate::menu::MenuEntry;
 use crate::menu_view::content_width_max;
 use crate::styles::{LINE_HEIGHT, MENU_MAX_WIDTH, MENU_WIDTH, ROW_BUTTON};
+use fs_components_form::hosted_menu::MenuEntry;
 
 /// The width of the panel: the usual width, or as wide as the lines need where they have symbols, shortcuts or reasons, and wide
 /// enough for a row of symbols.
