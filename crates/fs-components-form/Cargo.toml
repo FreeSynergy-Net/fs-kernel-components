@@ -13,16 +13,16 @@ publish = false
 fs-kernel-types.workspace = true
 # `TargetType`, the type a reference field points to (`FieldInfo::target`).
 fs-kernel-interfaces = { version = "0.9.0", registry = "freesynergy" }
-fs-components-styles = { path = "../fs-components-styles", version = "0.18.0" }
+fs-components-styles = { path = "../fs-components-styles", version = "0.19.0" }
 fs-kernel-words = { version = "0.17.1", registry = "freesynergy" }
 fs-kernel-mf2 = { version = "0.17.1", registry = "freesynergy" }
 # The component interfaces (CV-3): the decision standard (a state is told as a `Ruling`) and the one `TextKey`. All neutral, no toolkit.
-fs-components-commands = { path = "../fs-components-commands", version = "0.18.0" }
+fs-components-commands = { path = "../fs-components-commands", version = "0.19.0" }
 fs-kernel-decision.workspace = true
 # `Keyed`, the key trait every problem kind has (the `no-say` kind of `Reason::no_say`).
 fs-kernel-registry.workspace = true
 # The trigger words are the contract file `contract/triggers.toml` (`trigger::all`).
-fs-components-contract = { path = "../../contract", version = "0.18.0", registry = "freesynergy" }
+fs-components-contract = { path = "../../contract", version = "0.19.0", registry = "freesynergy" }
 # The tile source interface (trait crate only, never a reader): `TilePort` hands one to a map component.
 # The default limits of a 2D view are data (`data/viewport.toml`).
 toml = "0.8"
@@ -33,6 +33,6 @@ kit = []
 
 [dev-dependencies]
 # The kit (test doubles of this crate) for its own tests.
-fs-components-form = { path = ".", version = "0.18.0", features = ["kit"] }
+fs-components-form = { path = ".", version = "0.19.0", features = ["kit"] }
 # The kit row of `ViewName` (`check_name`).
 fs-kernel-types = { workspace = true, features = ["conformance"] }
