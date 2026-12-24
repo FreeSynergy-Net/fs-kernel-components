@@ -104,7 +104,7 @@ fn the_arguments_of_a_move_are_declared_by_the_drop_of_the_board() {
 
 #[test]
 fn the_card_widget_names_what_the_contract_declares() {
-    use fs_components_widgets::card::{ACTIVATE, MENU};
+    use fs_components_form::form_write::trigger::{ACTIVATE, MENU};
     let cat = BlockCatalog::read(CONTRACT, &FILES).unwrap();
     let card = cat.block("card").unwrap();
     assert_eq!(
@@ -122,7 +122,8 @@ fn the_card_widget_names_what_the_contract_declares() {
 
 #[test]
 fn the_drop_target_of_the_card_widget_has_the_arguments_of_the_board_drop() {
-    use fs_components_widgets::card::{DROP, Target};
+    use fs_components_form::form_write::trigger::DROP;
+    use fs_components_widgets::card::Target;
     let cat = BlockCatalog::read(CONTRACT, &FILES).unwrap();
     // the card widget tells the word, the container declares the arguments (one place: the contract)
     let mut declared = cat.block("board").unwrap().slot(DROP).unwrap().args.clone();

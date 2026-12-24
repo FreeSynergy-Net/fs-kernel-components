@@ -2,19 +2,12 @@
 //!
 //! Pattern: Strategy ([`DropTargets`]: the container says which place lies under the pointer and whether it takes the card; the card
 //! only asks) + Observer ([`CardEvents`]: what the card tells its owner, every method has a default). The names of the three
-//! gestures are command slots (the words of the core: [`ACTIVATE`], [`MENU`] at the block `card`, [`DROP`] at the CONTAINER, which
+//! gestures are command slots (the words of `fs_components_form::form_write::trigger`: `ACTIVATE`, `MENU` at the block `card`, `DROP` at the CONTAINER, which
 //! declares the arguments of its form): the host binds an `[[action]]` by that trigger, the component knows no channel and no command.
 
 use super::gesture::Over;
 use super::refs::{CardRef, Carry, Target};
 use crate::refusal::{Refusal, RequestAnswer, Ruling, refusal};
-
-/// The trigger of a click without a carry and of Enter (slot `activate` of the block `card`); one word, defined in the core.
-pub use fs_components_form::form_write::trigger::ACTIVATE;
-/// The trigger of a card put down at a place (arguments [`Target::ARGS`]).
-pub use fs_components_form::form_write::trigger::DROP;
-/// The trigger of the context menu (slot `menu`).
-pub use fs_components_form::form_write::trigger::MENU;
 
 /// Pattern: Strategy - the container answers for its places. The methods run while the card holds its own state: they must not call
 /// back into the card.

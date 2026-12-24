@@ -22,5 +22,5 @@ pub use keys::{Mode, Step};
 pub use measured::{BlincBounds, Bounds, MeasuredTargets, Scrolled};
 pub use refs::{CardRef, Carry, Target};
 pub use styles::STYLES;
-pub use targets::{ACTIVATE, CardEvents, DROP, DropTargets, MENU, NoEvents};
+pub use targets::{CardEvents, DropTargets, NoEvents};
 pub use widget::{Card, Outcome};

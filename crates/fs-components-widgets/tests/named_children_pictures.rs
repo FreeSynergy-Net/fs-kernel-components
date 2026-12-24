@@ -10,7 +10,8 @@ use std::sync::{Arc, Mutex};
 use blinc_layout::div::div;
 use blinc_layout::prelude::text;
 use common::{background, draw, ink, serial, set_dark};
-use fs_components_widgets::named_children::{Edge, Named, NamedChildren, looks, resolve};
+use fs_components_form::named_children::{Named, NamedChildren};
+use fs_components_widgets::named_children::{Edge, looks, resolve};
 
 const W: u32 = 560;
 const H: u32 = 260;

@@ -10,8 +10,9 @@ use std::sync::{Arc, Mutex};
 use blinc_layout::div::div;
 use common::{attr, layout_with, serial};
 use fs_components_form::key::Key;
+use fs_components_form::named_children::{Named, NamedChildren};
 use fs_components_form::roving::Axis;
-use fs_components_widgets::named_children::{Edge, Named, NamedChildren, looks, resolve};
+use fs_components_widgets::named_children::{Edge, looks, resolve};
 use fs_components_widgets::tabs::STYLES;
 
 #[derive(Debug, Default)]

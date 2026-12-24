@@ -10,7 +10,6 @@ mod look;
 mod tabs_look;
 
 pub use edge::Edge;
-pub use fs_components_form::named_children::{Named, NamedChildren};
 pub use fs_kernel_registry::{Keyed, Registry};
 pub use look::{
     DEFAULT, MountedLook, NamedChildrenLook, Panel, Resolved, UNKNOWN_LOOK, looks, resolve,
