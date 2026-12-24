@@ -1,0 +1,5 @@
+# The words of the list binding, English (ADR 0057: MessageFormat 2). Every id needs a German twin in de.mf2. A host text of the same id wins.
+list.not-shown = These rows cannot be shown
+state.refused.list.key-not-an-item = A row has a key that names no item (it is neither an IRI nor a word).
+state.refused.list.cell-not-text = A cell holds text that the kind text refuses.
+state.refused.list.key-twice = Two rows have the same key.

@@ -1,19 +1,21 @@
 //! The form `rows` read as the model of a list.
 //!
-//! Pattern: Adapter (channels in, `ShownValue` items out) – the cells come from the one mapping of the form (`rows_form`, shared
-//! with table and grid); here the text of a cell is checked ONCE by the value kind `text` and becomes a leaf, so the list never
+//! Pattern: Adapter (channels in, `ShownValue` items out) – the cells come from the one mapping of the form (`columns_and_cells` below, shared
+//! with table, grid, tree and row table); here the text of a cell is checked ONCE by the value kind `text` and becomes a leaf, so the list never
 //! holds a bare string. A cell with several values (lines) becomes `Many`, an empty cell `Missing`.
 
 use fs_components_commands::TextKey;
+use fs_components_core::flat::BindRefused;
 use fs_components_form::component::{Content, ShownPart, ShownValue};
-use fs_components_form::form_read::FormInput;
-use fs_components_form::form_view::DrawCtx;
+use fs_components_form::form_read::{FieldInfo, FormInput};
+use fs_components_form::form_view::{DrawCtx, said_or};
+use fs_components_form::referent::ShownText;
 use fs_kernel_types::contract_name::CheckedName;
 use fs_kernel_types::value_kind::{BasicKind, Canonical, PartName, ValueKindName, Written};
 use fs_kernel_types::{BasicType, TypeProblem};
 
-use super::{ListItem, ListModel, PartSpec, RowsRefused};
-use crate::rows_form::columns_and_cells;
+use super::{ListBinding, ListItem, ListModel, PartSpec, RowsRefused};
+use crate::grid::Column;
 
 /// The value kind of a cell: text.
 fn text_kind() -> Option<ValueKindName> {
@@ -100,4 +102,99 @@ pub(crate) fn model_of(input: &FormInput, ctx: &DrawCtx) -> Result<ListModel, Ro
         items.push(ListItem::new(key, value));
     }
     ListModel::new(parts, items).map_err(|_| RowsRefused::KeyTwice)
+}
+
+/// Pattern: Value Object – the columns of a form `rows` and per row its key and the checked text of its cells (one per column).
+pub(crate) struct ReadRows {
+    pub(crate) columns: Vec<Column>,
+    pub(crate) rows: Vec<(String, Vec<String>)>,
+}
+
+impl ListBinding {
+    /// The columns of `input` (they depend on the channels only, so a refused form has them too).
+    pub(crate) fn columns_of(input: &FormInput, ctx: &DrawCtx) -> Vec<Column> {
+        columns_and_cells(input, ctx).0
+    }
+
+    /// The columns and cells of `input` as the binding reads them: what every view of `rows` shows.
+    ///
+    /// # Errors
+    /// [`BindRefused`] with the reason of the refusal when the binding cannot read the form (a row key that names no item, one key
+    /// on two rows, a cell the kind `text` refuses); the view tells the reason in words, it never shows the rows another way.
+    pub(crate) fn read_rows(input: &FormInput, ctx: &DrawCtx) -> Result<ReadRows, BindRefused> {
+        let model = model_of(input, ctx)?;
+        let columns = Self::columns_of(input, ctx);
+        let rows = input
+            .rows
+            .iter()
+            .zip(model.items())
+            .map(|(row, item)| (row.key.clone(), cells(item.value())))
+            .collect();
+        Ok(ReadRows { columns, rows })
+    }
+}
+
+/// The text of the cells of an item: several lines are joined by a line break, none is empty.
+fn cells(whole: &ShownValue) -> Vec<String> {
+    match &whole.content {
+        Content::Whole(parts) => parts.iter().map(|p| text(&p.value.content)).collect(),
+        other => vec![text(other)],
+    }
+}
+
+fn text(content: &Content) -> String {
+    match content {
+        Content::Leaf(leaf) => leaf.as_str().to_owned(),
+        Content::Many(many) => many.iter().map(text).collect::<Vec<_>>().join("\n"),
+        _ => String::new(),
+    }
+}
+
+/// The words of the head of a column of a channel (`label`, `state`): the host's sentence for `channel.<name>`, else the name.
+fn channel_head(ctx: &DrawCtx, name: &str) -> String {
+    let key = format!("channel.{name}");
+    said_or((ctx.say)(&key), &key, name)
+}
+
+/// The columns of `input` and, per row, its key and cells (one cell per column).
+///
+/// The one mapping of the form `rows`: the first column is the channel `label`, then one column per field of the channel
+/// `columns`, then the channel `state`. A cell holds the values of ITS field (found by the path of the value, never by position):
+/// several values are several lines in the cell, none is `""`. The head of a column is the word of the field, else its name.
+fn columns_and_cells(
+    input: &FormInput,
+    ctx: &DrawCtx,
+) -> (Vec<Column>, Vec<(String, Vec<String>)>) {
+    let fields: &[FieldInfo] = input.channel("columns").map_or(&[], |c| &c.fields);
+    // the channel `state` (the mark of a row, e.g. a level) is the last column, named by its field
+    let state: Option<&FieldInfo> = input.channel("state").and_then(|c| c.fields.first());
+    let mut cols = vec![Column::new("label", channel_head(ctx, "label"))];
+    cols.extend(
+        fields
+            .iter()
+            .map(|f| Column::new(f.name.as_str(), f.shown(&*ctx.say))),
+    );
+    cols.extend(
+        state
+            .iter()
+            .map(|f| Column::new(f.name.as_str(), f.shown(&*ctx.say))),
+    );
+    let rows = input
+        .rows
+        .iter()
+        .map(|r| {
+            let mut cells = vec![r.label_in("label", &*ctx.say)];
+            cells.extend(fields.iter().map(|f| {
+                let shown = r.field_shown("columns", &f.name, &*ctx.say);
+                let lines: Vec<&str> = shown.iter().map(ShownText::as_str).collect();
+                lines.join("\n")
+            }));
+            if state.is_some() {
+                let state = r.first_shown("state", &*ctx.say);
+                cells.push(state.map(ShownText::into_string).unwrap_or_default());
+            }
+            (r.key.clone(), cells)
+        })
+        .collect();
+    (cols, rows)
 }

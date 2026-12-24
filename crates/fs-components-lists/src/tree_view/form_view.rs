@@ -17,7 +17,10 @@ use fs_components_form::key::{Key, KeyEvent};
 use fs_components_form::unit_view;
 
 use super::TreeNode;
+use fs_components_core::states::Alert;
+
 use crate::list::ListBinding;
+use crate::refused_notice::refused_notice;
 use crate::tree::Tree;
 
 /// The widget this view is (`widget` of the block `tree`).
@@ -35,10 +38,11 @@ impl BlincFormView for View {
     }
 }
 
-/// The tree over `input`; every parent is open but the ones in `closed`.
-fn make(input: &FormInput, ctx: &DrawCtx, closed: &HashSet<String>) -> Tree {
-    // the labels come through the list binding (the one that checks the text); the shape (parent) stays the tree's
-    let labels: HashMap<String, String> = ListBinding::legacy_rows(input, ctx)
+/// The tree over `input`; every parent is open but the ones in `closed`. The labels come through the list binding (the one that
+/// checks the text); the shape (parent) stays the tree's. A form the binding refuses is the notice that tells why.
+fn make(input: &FormInput, ctx: &DrawCtx, closed: &HashSet<String>) -> Result<Tree, Alert> {
+    let labels: HashMap<String, String> = ListBinding::read_rows(input, ctx)
+        .map_err(|refused| refused_notice(ctx, &refused))?
         .rows
         .into_iter()
         .map(|(key, mut cells)| (key, cells.swap_remove(0)))
@@ -50,10 +54,10 @@ fn make(input: &FormInput, ctx: &DrawCtx, closed: &HashSet<String>) -> Tree {
             .unwrap_or_else(|| r.label_in("label", &*ctx.say))
     });
     close(&mut top, closed);
-    Tree::new(&top)
+    Ok(Tree::new(&top)
         .id("rows")
         .marked(Marks::of(&input.rows, ctx))
-        .rows_of(Arc::new(ChoosingRows::in_window(ctx)))
+        .rows_of(Arc::new(ChoosingRows::in_window(ctx))))
 }
 
 fn close(nodes: &mut [TreeNode], closed: &HashSet<String>) {
@@ -64,10 +68,10 @@ fn close(nodes: &mut [TreeNode], closed: &HashSet<String>) {
 }
 
 /// The context, the tree and the records it shows.
-struct MountedTree(Mutex<(DrawCtx, Tree, Vec<FormRow>)>);
+struct MountedTree(Mutex<(DrawCtx, Result<Tree, Alert>, Vec<FormRow>)>);
 
 impl MountedTree {
-    fn tree(&self) -> Tree {
+    fn tree(&self) -> Result<Tree, Alert> {
         self.0
             .lock()
             .unwrap_or_else(PoisonError::into_inner)
@@ -78,7 +82,10 @@ impl MountedTree {
 
 impl BlincMounted for MountedTree {
     fn build(&self, width: f32, _height: f32) -> Div {
-        div().w(width).flex_col().child(self.tree().build())
+        match self.tree() {
+            Ok(tree) => div().w(width).flex_col().child(tree.build()),
+            Err(notice) => div().w(width).flex_col().child(notice.build()),
+        }
     }
 }
 
@@ -91,11 +98,14 @@ impl Mounted for MountedTree {
                 .2
                 .iter()
                 .filter(|r| held.2.iter().any(|c| c.get("parent") == Some(&r.key)))
-                .filter(|r| !held.1.is_open(&r.key))
+                .filter(|r| held.1.as_ref().is_ok_and(|tree| !tree.is_open(&r.key)))
                 .map(|r| r.key.clone())
                 .collect();
             let fresh = make(&input, &held.0, &closed);
-            held.1 = fresh.in_place_of(&held.1);
+            held.1 = match (fresh, &held.1) {
+                (Ok(fresh), Ok(old)) => Ok(fresh.in_place_of(old)),
+                (fresh, _) => fresh,
+            };
             let before = std::mem::replace(&mut held.2, input.rows.clone());
             (ChoosingRows::in_window(&held.0), before)
         };
@@ -104,7 +114,7 @@ impl Mounted for MountedTree {
     }
 
     fn key(&self, key: Key) -> bool {
-        self.tree().press(KeyEvent::new(key))
+        self.tree().is_ok_and(|tree| tree.press(KeyEvent::new(key)))
     }
 }
 
