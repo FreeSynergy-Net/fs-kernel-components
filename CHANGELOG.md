@@ -4,6 +4,7 @@ Version = tag.
 
 ## Unreleased
 
+- **Changed (internal; AI help, Claude Sonnet 5.5; sweep cards): small cleanups, no behaviour.** `full_key` of the settings names stands once (`style_follows`, used by `scale` and `font_follows`; it was three copies); `dirs` is a workspace dependency; README no longer names an old tag; DESIGN names the Blinc fork and tag `fs-blinc-3.5` as the manifest does; the module doc of `tile_grid/form_view.rs` says an empty block equals face (a transition).
 - **Changed (behaviour): the buttons of the Craft look are smaller and their size is set by three tokens.** `--button-padding-block` (4 px), `--button-padding-inline` (10 px) and `--button-label-size` (11 px) are new theme tokens in `control_tokens` (`NAMES` 23 -> 26); the Craft sheet writes `.craft-btn` as `padding: var(--button-padding-block) var(--button-padding-inline)` with `min-height: 24px`, a floor that no token lowers (the fixed 34 px height and the `px(3.5)` of the part are gone), and the labels of both looks take `font-size: var(--button-label-size)` (the line look has its own class `.craft-btn-line-text`; the golden of `styles()` follows on purpose). The capitals stay as before (`caps()`): Blinc's CSS reader has no `text-transform`, so a case token waits for it (card). Kit row `fs-components-styles/tests/craft_button_size.rs`. Written with AI help (Claude Sonnet 5.5, C14).
 
 ## 0.18.0

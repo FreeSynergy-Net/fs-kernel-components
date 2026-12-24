@@ -24,6 +24,9 @@ blinc_recorder = { git = "https://github.com/FreeSynergy-Net/Blinc", tag = "fs-b
 blinc_theme = { git = "https://github.com/FreeSynergy-Net/Blinc", tag = "fs-blinc-3.5", version = "0.6.0" }
 blinc_text = { git = "https://github.com/FreeSynergy-Net/Blinc", tag = "fs-blinc-3.5", version = "0.6.0" }
 
+# Where the data folders are (XDG on Linux, the known folders on Windows and macOS); used by fs-components-styles.
+dirs = "6"
+
 # fs-types: the basic types and the type description, from the registry `freesynergy` (ADR 0093, fs-release docs/crate-index.md). The only source of the name in the tree; the
 # values (e-mail, phone, `ValueProblem`) and the Cap'n Proto code of the types are in it, so nothing here needs fs-interfaces.
 fs-kernel-types = { version = "0.2.5", registry = "freesynergy" }

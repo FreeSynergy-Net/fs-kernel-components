@@ -8,7 +8,7 @@ What is different here: the pieces know nothing about our programs. A contact li
 
 ## What it can do today
 
-Latest tag: `v0.0.28`.
+The newest tag is in the tag list of the repository; the version of the crates is in `Cargo.toml`.
 
 - Primitives and widgets: search field, text view, tree view, list view (only the visible rows exist), calendar grid (month, week, day, agenda), avatar group, transfer list, sortable list, lightbox, breadcrumb, file tile and preview, a share dialog (dialog only), task card.
 - Charts: a subset of Vega-Lite (bar, line, area, point, arc) with a text alternative and colour-blind-safe checking.

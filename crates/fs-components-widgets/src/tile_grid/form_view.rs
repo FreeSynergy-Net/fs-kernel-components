@@ -3,8 +3,8 @@
 //! so a fact without a value shifts nothing and a fact with two values shows both under one label) and, as in 1.0.0, `kind` and `time`
 //! as plain lines. An older Minor is read the same way (tolerant reader).
 //!
-//! The picture is drawn as a face only when the block of the type of `preview` says so (`person-face`, chosen by the catalog from the
-//! contract) or says nothing; a preview of another block is not drawn here.
+//! The picture is drawn as a face only when the block of the type of `preview` says so (`person-face`) or says nothing (an empty
+//! block equals face: a transition); a preview of another block is not drawn here.
 //!
 //! A tile is a record: it reports the choice to the page scope and sends `activate` and `menu` ([`ChoosingRows`], the same as grid,
 //! table and tree).

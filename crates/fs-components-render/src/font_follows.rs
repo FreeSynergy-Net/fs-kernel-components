@@ -12,11 +12,7 @@ use fs_components_themes::current_style;
 use fs_settings::{Change, DeclaredKind, FONT, OnChange, Value};
 
 use crate::font::{FontChoice, FontRules, InstalledFonts, SystemFonts, current_font, use_font};
-
-/// The full key of a setting (owner `fs`, block and name as the constants of `fs_settings` give them).
-fn full_key((block, name): (&str, &str)) -> String {
-    format!("fs.{block}.{name}")
-}
+use crate::style_follows::full_key;
 
 type Say = Box<dyn Fn(&str) + Send + Sync>;
 

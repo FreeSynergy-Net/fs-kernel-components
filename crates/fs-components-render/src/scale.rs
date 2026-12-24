@@ -14,12 +14,8 @@ use fs_components_themes::current_style;
 use fs_settings::{COMPACT, Change, DeclaredKind, OnChange, Value, ZOOM};
 
 use crate::StyleTheme;
+use crate::style_follows::full_key;
 use blinc_theme::SpacingTokens;
-
-/// The full key (`fs.look.zoom`) of a `(block, name)` pair the settings crate declares; the names are defined there once.
-fn full_key((block, name): (&str, &str)) -> String {
-    format!("fs.{block}.{name}")
-}
 
 /// A size in percent of the style's own (100 = unchanged).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
