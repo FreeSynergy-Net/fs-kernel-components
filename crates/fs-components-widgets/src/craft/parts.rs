@@ -38,7 +38,7 @@ pub enum Look {
     Line,
 }
 
-/// A square button: capitals in the mono face, 34 px high. `enabled` false dims it and does nothing (a locked part says why as a tooltip).
+/// A square button: capitals in the mono face; its size comes from the tokens `--button-padding-block`, `--button-padding-inline` and `--button-label-size` (at least 24 px high). `enabled` false dims it and does nothing (a locked part says why as a tooltip).
 pub fn button(id: &str, words: &str, look: Look, enabled: bool, act: Act) -> Div {
     let mut b = div()
         .id(id.to_owned())
@@ -46,11 +46,10 @@ pub fn button(id: &str, words: &str, look: Look, enabled: bool, act: Act) -> Div
         .flex_row()
         .items_center()
         .justify_center()
-        .px(3.5)
         .attr("tabindex", "0")
         .child(match look {
             Look::Fill => text(caps(words)).class("craft-btn-fill-text").no_wrap(),
-            Look::Line => text(caps(words)).class("craft-caps").no_wrap(),
+            Look::Line => text(caps(words)).class("craft-btn-line-text").no_wrap(),
         });
     b = match look {
         Look::Fill => b.class("craft-btn-fill"),

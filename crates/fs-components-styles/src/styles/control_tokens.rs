@@ -4,6 +4,7 @@
 //! `--board-lane-frame`: a column, a lane, the head of a lane and the frame of both; each a share of the text colour over the surface, so
 //! the board has drawn areas in light and in dark and a style may set its own), and the three grounds of a card (`--card-held-bg`, `--card-hover-bg`, `--card-slot-bg`: a held card, a card under
 //! the pointer and the empty place a carried card left; always opaque, never the 6 percent wash of `--accent-subtle`), and the ten tokens of the clock (`--fs-clock-*`: face, ticks, hands, night shade, digits, two line widths; the clock looks read them, never numbers in code).
+//! the three tokens of a button (`--button-padding-block`, `--button-padding-inline`, `--button-label-size`: the space around the label and the label size; a style may set smaller or larger values, the sheet keeps a minimum height of 24 px that no token lowers).
 //! Plain CSS text over the theme variables, so a token follows the scheme of the theme (light, dark) without a second table.
 //!
 //! Pattern: none (constants). The shares are measured: the tests of `fs-components-workbenches` (`wiki_tokens*.rs`) draw the
@@ -39,13 +40,16 @@ pub const TOKENS: &str = r"
     --fs-clock-hand-width: 3px;
     --fs-focus-width: 2px;
     --fs-focus-offset: 2px;
+    --button-padding-block: 4px;
+    --button-padding-inline: 10px;
+    --button-label-size: 11px;
 }
 .cn-checkbox { border-color: var(--control-border); }
 .cn-checkbox:hover:not(:checked) { border-color: var(--text-primary); }
 ";
 
 /// The names of the variables of [`TOKENS`] (without the leading `--`).
-pub const NAMES: [&str; 23] = [
+pub const NAMES: [&str; 26] = [
     "control-border",
     "code-bg",
     "control-hover-bg",
@@ -69,6 +73,9 @@ pub const NAMES: [&str; 23] = [
     "fs-clock-hand-width",
     "fs-focus-width",
     "fs-focus-offset",
+    "button-padding-block",
+    "button-padding-inline",
+    "button-label-size",
 ];
 
 /// Craft is dark with a ground of almost the same grey as the panel: the code ground needs more of the text colour to stand off.

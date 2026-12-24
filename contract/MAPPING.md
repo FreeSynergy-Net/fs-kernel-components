@@ -4,7 +4,7 @@ Generated from `contract/mapping/*.toml` by `contract/render`. Do not edit. Stat
 
 | Origin | mapped | provisional | remove |
 |---|---|---|---|
-| here | 680 | 374 | 67 |
+| here | 680 | 374 | 68 |
 | coming | 0 | 0 | 0 |
 | external | 0 | 45 | 45 |
 
@@ -485,6 +485,7 @@ Test-only names (outside the contract): 58. Exceptions: 40.
 | `fs-tc-btn` | `button` | general | mapped |
 | `fs-wk-btn` | `button` | general | provisional |
 | `craft-btn-fill-text` | `button.label` | general | remove |
+| `craft-btn-line-text` | `button.label` | general | remove |
 | `fs-tc-btn-text` | `button.label` | general | mapped |
 | `cn-button--destructive` | `button/destructive` | general | mapped |
 | `craft-btn-fill` | `button/fill` | general | remove |

@@ -206,7 +206,7 @@ fn craft_is_sharp_dark_and_has_a_mono_face_and_stable_accents() {
         .collect::<Vec<_>>()
         .join(", ");
     let families = craft_sheet::SHEET.matches("font-family:").count();
-    assert_eq!(families, 8);
+    assert_eq!(families, 9); // the button label of the line look has its own class (size from the token)
     assert_eq!(
         craft_sheet::SHEET
             .matches(&format!("font-family: {list};"))

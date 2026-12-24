@@ -2,6 +2,10 @@
 
 Version = tag.
 
+## Unreleased
+
+- **Changed (behaviour): the buttons of the Craft look are smaller and their size is set by three tokens.** `--button-padding-block` (4 px), `--button-padding-inline` (10 px) and `--button-label-size` (11 px) are new theme tokens in `control_tokens` (`NAMES` 23 -> 26); the Craft sheet writes `.craft-btn` as `padding: var(--button-padding-block) var(--button-padding-inline)` with `min-height: 24px`, a floor that no token lowers (the fixed 34 px height and the `px(3.5)` of the part are gone), and the labels of both looks take `font-size: var(--button-label-size)` (the line look has its own class `.craft-btn-line-text`; the golden of `styles()` follows on purpose). The capitals stay as before (`caps()`): Blinc's CSS reader has no `text-transform`, so a case token waits for it (card). Kit row `fs-components-styles/tests/craft_button_size.rs`. Written with AI help (Claude Sonnet 5.5, C14).
+
 ## 0.18.0
 
 - **Changed (breaking): `fs-components-widgets` no longer re-exports the form contract.** `card::{ACTIVATE, DROP, MENU}` (the trigger words) and `named_children::{Named, NamedChildren}` are gone, no adapter: import them from `fs_components_form::form_write::trigger` and `fs_components_form::named_children`. Importers moved in the same change (kanban and widgets tests). Written with AI help (Claude Sonnet 5.5, C14).

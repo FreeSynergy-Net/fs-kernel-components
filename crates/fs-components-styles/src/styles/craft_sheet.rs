@@ -27,9 +27,10 @@ pub const SHEET: &str = r#"
 .craft-number { height: 22px; min-width: 31px; padding: 0 6px; }
 .craft-number-text { font-family: "JetBrains Mono", "Noto Sans Mono", "DejaVu Sans Mono", "Liberation Mono", "Cascadia Mono", "Source Code Pro", monospace; font-size: 11px; font-weight: 700; color: #000000; }
 .craft-badge { padding: 4px 8px; border-width: 1px; border-color: var(--border); background: var(--input-bg); }
-.craft-btn { height: 34px; border-width: 1px; border-color: var(--border); cursor: pointer; }
+.craft-btn { min-height: 24px; padding: var(--button-padding-block) var(--button-padding-inline); border-width: 1px; border-color: var(--border); cursor: pointer; }
 .craft-btn-fill { background: var(--text-primary); border-color: var(--text-primary); }
-.craft-btn-fill-text { font-family: "JetBrains Mono", "Noto Sans Mono", "DejaVu Sans Mono", "Liberation Mono", "Cascadia Mono", "Source Code Pro", monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--background); }
+.craft-btn-line-text { font-family: "JetBrains Mono", "Noto Sans Mono", "DejaVu Sans Mono", "Liberation Mono", "Cascadia Mono", "Source Code Pro", monospace; font-size: var(--button-label-size); font-weight: 700; letter-spacing: 0.06em; color: var(--text-primary); }
+.craft-btn-fill-text { font-family: "JetBrains Mono", "Noto Sans Mono", "DejaVu Sans Mono", "Liberation Mono", "Cascadia Mono", "Source Code Pro", monospace; font-size: var(--button-label-size); font-weight: 700; letter-spacing: 0.06em; color: var(--background); }
 .craft-btn-line { border-color: #6C6B6C; }
 .craft-btn-off { opacity: 0.4; cursor: default; }
 .craft-btn-line-live:hover { background: var(--accent-subtle); }

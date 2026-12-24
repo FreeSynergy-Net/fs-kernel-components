@@ -44,13 +44,16 @@ fn sample() -> impl blinc_layout::prelude::ElementBuilder + 'static {
 }
 
 #[test]
-fn a_tile_is_as_wide_as_asked_and_its_button_is_34_high() {
+fn a_tile_is_as_wide_as_asked_and_its_button_is_small_but_not_below_the_floor() {
     let _g = serial();
     let tree = layout(sample(), 420.0, 320.0);
     let (w, _) = size_of(&tree, "go");
     assert!(w > 40.0);
     let (_, h) = size_of(&tree, "go");
-    assert!((h - 34.0).abs() < 1.5, "the button is 34 high, not {h}");
+    assert!(
+        (24.0 - 0.5..30.0).contains(&h),
+        "the button is at least 24 high (the floor) and well under the old 34, not {h}"
+    );
 }
 
 #[test]
