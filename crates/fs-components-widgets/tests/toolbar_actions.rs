@@ -11,6 +11,7 @@ use std::sync::{Arc, Mutex, PoisonError};
 use fs_components_actions::{ActionBar, ActionStarter, ActionWords, Outcome, Start, StartReply};
 use fs_components_form::key::Key;
 use fs_components_widgets::toolbar::actions::{ActionRow, items};
+use fs_kernel_interfaces::decision::NeedKey;
 use fs_kernel_interfaces::module::RecordId;
 use fs_kernel_interfaces::object::{Locked, Offer, Offers, OffersScope, Resolved};
 use fs_kernel_types::contract_name::{CheckedName, CommandWord, KindName, WorkflowName};
@@ -63,7 +64,7 @@ impl ActionStarter for Spy {
             .lock()
             .unwrap_or_else(PoisonError::into_inner)
             .push(start.workflow().to_string());
-        Box::pin(async { Outcome::Waiting })
+        Box::pin(async { Outcome::waiting(NeedKey::fixed("person.answer")) })
     }
 }
 
@@ -138,6 +139,9 @@ fn enter_starts_the_workflow_of_the_offer_and_the_outcome_is_shown() {
     assert_eq!(*spy.started.lock().unwrap(), ["object.update.confirmed"]);
     assert_eq!(
         *shown.lock().unwrap(),
-        [("update".to_owned(), Outcome::Waiting)]
+        [(
+            "update".to_owned(),
+            Outcome::waiting(NeedKey::fixed("person.answer"))
+        )]
     );
 }

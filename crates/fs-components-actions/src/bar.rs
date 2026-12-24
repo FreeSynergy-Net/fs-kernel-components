@@ -121,7 +121,11 @@ impl ActionBar {
         let _open = Open(Arc::clone(&self.pending));
         Some(
             starter
-                .start(&Start::new(workflow.clone(), self.scope.clone()))
+                .start(&Start::new(
+                    workflow.clone(),
+                    self.scope.clone(),
+                    word.clone(),
+                ))
                 .await,
         )
     }

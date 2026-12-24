@@ -8,7 +8,8 @@ use std::task::{Context, Poll, Waker};
 use fs_components_actions::{
     ActionBar, ActionStarter, ActionWords, ButtonState, Outcome, Start, StartReply,
 };
-use fs_kernel_interfaces::module::RecordId;
+use fs_kernel_interfaces::decision::NeedKey;
+use fs_kernel_interfaces::module::{Applied, RecordId, Refusal};
 use fs_kernel_interfaces::object::{FakeOffers, Locked, Offer, OffersScope, Resolved};
 use fs_kernel_types::ObjectName;
 use fs_kernel_types::contract_name::{CheckedName, CommandWord, KindName, WorkflowName};
@@ -46,20 +47,33 @@ fn source() -> FakeOffers {
 }
 
 struct Spy {
-    started: RefCell<Vec<Start>>,
-    said: Outcome,
+    started: RefCell<Vec<Seen>>,
+    said: fn() -> Outcome,
+}
+
+/// What a start handed over (a start itself is not `Clone`).
+struct Seen {
+    workflow: WorkflowName,
+    on: OffersScope,
+    command: CommandWord,
+}
+
+fn done() -> Outcome {
+    Outcome::done(Applied::default())
+}
+
+fn waiting() -> Outcome {
+    Outcome::waiting(NeedKey::fixed("person.answer"))
 }
 
 impl Default for Spy {
     fn default() -> Self {
-        Self::saying(Outcome::Done(
-            ObjectName::parse("common.done").expect("sample name"),
-        ))
+        Self::saying(done)
     }
 }
 
 impl Spy {
-    fn saying(said: Outcome) -> Self {
+    fn saying(said: fn() -> Outcome) -> Self {
         Self {
             started: RefCell::new(Vec::new()),
             said,
@@ -69,8 +83,12 @@ impl Spy {
 
 impl ActionStarter for Spy {
     fn start<'a>(&'a self, start: &'a Start) -> StartReply<'a> {
-        self.started.borrow_mut().push(start.clone());
-        let said = self.said.clone();
+        self.started.borrow_mut().push(Seen {
+            workflow: start.workflow().clone(),
+            on: start.on().clone(),
+            command: start.command().clone(),
+        });
+        let said = (self.said)();
         Box::pin(async move { said })
     }
 }
@@ -129,16 +147,12 @@ fn a_press_starts_the_workflow_of_the_offer_on_the_scope() {
     let bar = bar(&source());
     let spy = Spy::default();
     let outcome = pollster::block_on(bar.press(&word("update"), &spy));
-    assert_eq!(
-        outcome,
-        Some(Outcome::Done(
-            ObjectName::parse("common.done").expect("name")
-        ))
-    );
+    assert_eq!(outcome, Some(done()));
     let started = spy.started.borrow();
     assert_eq!(started.len(), 1);
-    assert_eq!(started[0].workflow().as_str(), "object.update.direct");
-    assert_eq!(started[0].on(), &scope());
+    assert_eq!(started[0].workflow.as_str(), "object.update.direct");
+    assert_eq!(started[0].on, scope());
+    assert_eq!(started[0].command, word("update"));
 }
 
 #[test]
@@ -169,7 +183,7 @@ fn the_variant_is_the_workflow_the_offer_carries() {
     let spy = Spy::default();
     pollster::block_on(bar.press(&word("delete"), &spy));
     assert_eq!(
-        spy.started.borrow()[0].workflow().as_str(),
+        spy.started.borrow()[0].workflow.as_str(),
         "object.delete.approved"
     );
 }
@@ -218,9 +232,7 @@ impl ActionStarter for Gated {
         self.starts.set(self.starts.get() + 1);
         Box::pin(std::future::poll_fn(|_| {
             if self.open.get() {
-                Poll::Ready(Outcome::Done(
-                    ObjectName::parse("common.done").expect("name"),
-                ))
+                Poll::Ready(done())
             } else {
                 Poll::Pending
             }
@@ -245,7 +257,7 @@ fn a_second_press_while_a_run_is_pending_starts_nothing() {
     gated.open.set(true);
     assert!(matches!(
         first.as_mut().poll(&mut cx),
-        Poll::Ready(Some(Outcome::Done(_)))
+        Poll::Ready(Some(Outcome::Done { .. }))
     ));
     assert!(!bar.is_pending());
     // Free again: the next press starts.
@@ -273,17 +285,16 @@ fn a_dropped_run_frees_the_bar() {
 #[test]
 fn a_refusal_shows_the_reason_of_the_door_and_waiting_is_a_pause_for_a_person() {
     let bar = bar(&source());
-    let reason = ObjectName::parse("rule.delete.not-allowed").expect("name");
-    let refused = Spy::saying(Outcome::Refused(reason.clone()));
+    let refused = Spy::saying(|| Outcome::refused(Refusal::forbidden("delete.not-allowed")));
     assert_eq!(
         pollster::block_on(bar.press(&word("update"), &refused)),
-        Some(Outcome::Refused(reason))
+        Some(Outcome::refused(Refusal::forbidden("delete.not-allowed")))
     );
     assert!(!bar.is_pending(), "a refusal ends the run");
-    let paused = Spy::saying(Outcome::Waiting);
+    let paused = Spy::saying(waiting);
     assert_eq!(
         pollster::block_on(bar.press(&word("update"), &paused)),
-        Some(Outcome::Waiting)
+        Some(waiting())
     );
     assert!(!bar.is_pending(), "a pause for a person is not a busy run");
 }

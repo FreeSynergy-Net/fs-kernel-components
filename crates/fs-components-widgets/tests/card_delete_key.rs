@@ -18,6 +18,7 @@ use fs_components_actions::{
 use fs_components_form::key::{Key, KeyEvent};
 use fs_components_widgets::card::{Card, Outcome};
 use fs_components_widgets::toolbar::actions::ActionRow;
+use fs_kernel_interfaces::decision::NeedKey;
 use fs_kernel_interfaces::module::RecordId;
 use fs_kernel_interfaces::object::{Locked, Offer, Offers, OffersScope, Resolved};
 use fs_kernel_types::contract_name::{CheckedName, CommandWord, KindName, WorkflowName};
@@ -59,7 +60,7 @@ impl ActionStarter for Shared {
             .lock()
             .unwrap_or_else(PoisonError::into_inner)
             .push(start.workflow().to_string());
-        Box::pin(async { Ran::Waiting })
+        Box::pin(async { Ran::waiting(NeedKey::fixed("person.answer")) })
     }
 }
 

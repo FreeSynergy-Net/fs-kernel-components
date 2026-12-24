@@ -7,22 +7,85 @@
 use std::future::Future;
 use std::pin::Pin;
 
+use fs_kernel_interfaces::decision::NeedKey;
+use fs_kernel_interfaces::module::{Applied, Refusal, RevisionToken, Value};
 use fs_kernel_interfaces::object::OffersScope;
-use fs_kernel_types::ObjectName;
-use fs_kernel_types::contract_name::WorkflowName;
+use fs_kernel_types::SecretId;
+use fs_kernel_types::contract_name::{CommandWord, WorkflowName};
 
-/// Pattern: Value Object - what to start: the workflow an offer named, and what it works on (a kind, and a record of it or none).
-#[derive(Clone, Debug, PartialEq, Eq)]
+/// Pattern: Value Object - what to start: the workflow an offer named, what it works on (a kind, and a record of it or none) and the
+/// TYPED arguments of the write: the command word, the values (kernel [`Value`]s keyed by field), a secret only as its [`SecretId`],
+/// and the revision the caller saw (the conflict guard).
+///
+/// There is NO digest field and no method that takes one: the gate recomputes the `ArgsDigest` from the arguments it receives, so a
+/// consent binds the exact values that run. No `Default`, no `Clone`: the fields are private, a start is built through [`Start::new`]
+/// and the `with_` methods, and handed to the starter by reference once.
+///
+/// ```compile_fail
+/// let _ = fs_components_actions::Start::default();
+/// ```
+///
+/// A secret field takes a `SecretId` only, and no method takes a digest:
+///
+/// ```compile_fail
+/// use fs_kernel_types::contract_name::{CheckedName, CommandWord, KindName, WorkflowName};
+/// let on = fs_kernel_interfaces::object::OffersScope::of_kind(KindName::parse("workflow").unwrap());
+/// let word = CommandWord::parse("update").unwrap();
+/// let flow = WorkflowName::parse("object.update.direct").unwrap();
+/// let _ = fs_components_actions::Start::new(flow, on, word).with_secret("password", "cleartext");
+/// ```
+///
+/// ```compile_fail
+/// use fs_kernel_types::contract_name::{CheckedName, CommandWord, KindName, WorkflowName};
+/// let on = fs_kernel_interfaces::object::OffersScope::of_kind(KindName::parse("workflow").unwrap());
+/// let word = CommandWord::parse("update").unwrap();
+/// let flow = WorkflowName::parse("object.update.direct").unwrap();
+/// let _ = fs_components_actions::Start::new(flow, on, word).with_digest([0u8; 32]);
+/// ```
+#[derive(Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub struct Start {
     workflow: WorkflowName,
     on: OffersScope,
+    command: CommandWord,
+    values: Vec<Value>,
+    secrets: Vec<(String, SecretId)>,
+    expected: Option<RevisionToken>,
 }
 
 impl Start {
-    /// Start `workflow` on `on`.
+    /// Start `workflow` on `on` with the command `command` and no arguments yet.
     #[must_use]
-    pub fn new(workflow: WorkflowName, on: OffersScope) -> Self {
-        Self { workflow, on }
+    pub fn new(workflow: WorkflowName, on: OffersScope, command: CommandWord) -> Self {
+        Self {
+            workflow,
+            on,
+            command,
+            values: Vec::new(),
+            secrets: Vec::new(),
+            expected: None,
+        }
+    }
+
+    /// Add the value of one field (a kernel [`Value`]: field name and canonical text).
+    #[must_use]
+    pub fn with_value(mut self, value: Value) -> Self {
+        self.values.push(value);
+        self
+    }
+
+    /// Add a secret field: ONLY its vault reference, never a cleartext value (there is no way to pass a string here).
+    #[must_use]
+    pub fn with_secret(mut self, field: &str, reference: SecretId) -> Self {
+        self.secrets.push((field.to_owned(), reference));
+        self
+    }
+
+    /// The revision the caller saw (the compare-and-set guard); without it the write is not guarded.
+    #[must_use]
+    pub fn with_expected_revision(mut self, revision: RevisionToken) -> Self {
+        self.expected = Some(revision);
+        self
     }
 
     /// The workflow.
@@ -36,18 +99,113 @@ impl Start {
     pub fn on(&self) -> &OffersScope {
         &self.on
     }
+
+    /// The command word.
+    #[must_use]
+    pub fn command(&self) -> &CommandWord {
+        &self.command
+    }
+
+    /// The values, in the order given.
+    #[must_use]
+    pub fn values(&self) -> &[Value] {
+        &self.values
+    }
+
+    /// The secret fields: field name and vault reference.
+    #[must_use]
+    pub fn secrets(&self) -> &[(String, SecretId)] {
+        &self.secrets
+    }
+
+    /// The revision the caller saw, if given.
+    #[must_use]
+    pub fn expected_revision(&self) -> Option<&RevisionToken> {
+        self.expected.as_ref()
+    }
 }
 
-/// Pattern: Value Object - what a start came to, to show. Texts are NAMES of text objects, never sentences.
-#[derive(Clone, Debug, PartialEq, Eq)]
+/// Pattern: Value Object - what a start came to. Every payload is a KERNEL type; this crate names them and defines no answer type.
+/// Build through [`Outcome::done`], [`Outcome::refused`], [`Outcome::waiting`]; match with `..` (the variants are `non_exhaustive`).
+///
+/// No `Default`. A value of a field never travels in an outcome: the display re-reads values through the normal read path, so what
+/// the seat's sight hides stays hidden.
+#[derive(Debug, PartialEq, Eq)]
+#[non_exhaustive]
 pub enum Outcome {
-    /// It ran to its end; the text to show.
-    Done(ObjectName),
-    /// The runner or the door refused; the text that says why.
-    Refused(ObjectName),
-    /// The run is paused until a PERSON acts (a step form is open, another person must approve). Never "it takes long": a run that
+    /// It ran to its end; the kernel's answer of the write (the made record id and the new revision, see [`Outcome::made_record`]
+    /// and [`Outcome::new_revision`]).
+    #[non_exhaustive]
+    Done {
+        /// What the write made or changed.
+        answer: Applied,
+    },
+    /// The door or the gate refused: the kernel's typed refusal. A record the person may not see and a record that is not there
+    /// come as the SAME refusal (the gate builds it; floor 2); a conflict is the conflict kind of the refusal.
+    #[non_exhaustive]
+    Refused {
+        /// The refusal.
+        code: Refusal,
+    },
+    /// The run is paused until a PERSON acts; `need` is the key of what it waits for (never another person's identity). A run that
     /// is merely busy is the PENDING state of the bar, not an outcome.
-    Waiting,
+    #[non_exhaustive]
+    Waiting {
+        /// The need key.
+        need: NeedKey,
+    },
+}
+
+impl Outcome {
+    /// The write is done.
+    #[must_use]
+    pub fn done(answer: Applied) -> Self {
+        Self::Done { answer }
+    }
+
+    /// The write was refused.
+    #[must_use]
+    pub fn refused(code: Refusal) -> Self {
+        Self::Refused { code }
+    }
+
+    /// The run waits for `need`.
+    #[must_use]
+    pub fn waiting(need: NeedKey) -> Self {
+        Self::Waiting { need }
+    }
+
+    /// The id of the record a done write made or changed; `None` when not done or the write points at no record.
+    #[must_use]
+    pub fn made_record(&self) -> Option<&str> {
+        match self {
+            Self::Done { answer, .. } => Some(answer.record.as_str()).filter(|id| !id.is_empty()),
+            _ => None,
+        }
+    }
+
+    /// The revision after a done write (decimal text of the recorded change); `None` when not done or no change was recorded.
+    #[must_use]
+    pub fn new_revision(&self) -> Option<&str> {
+        match self {
+            Self::Done { answer, .. } => answer
+                .change
+                .as_ref()
+                .map(|change| change.revision.as_str()),
+            _ => None,
+        }
+    }
+
+    /// The CURRENT revision a conflict names: the revision of the change that came in between. `None` for every other outcome, and
+    /// for a conflict the gate left without it: the gate fills it only for a reader who may see the record (floor 2), so a person
+    /// who may not see it gets the same refusal as for a record that is not there, with no revision.
+    #[must_use]
+    pub fn current_revision(&self) -> Option<&str> {
+        match self {
+            Self::Refused { code, .. } => code.clash().map(|clash| clash.by.revision.as_str()),
+            _ => None,
+        }
+    }
 }
 
 /// What a start answers once awaited.
