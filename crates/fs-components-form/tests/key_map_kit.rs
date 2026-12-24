@@ -252,3 +252,40 @@ fn an_object_action_word_never_reaches_the_widget() {
     assert!(map.route(&kind("card"), &press(Key::Up), &mut widget, &starter));
     assert_eq!(widget.0, ["move-up"]);
 }
+
+#[test]
+fn a_shipped_file_may_bind_a_key_of_the_floor_to_its_one_word_only() {
+    // Escape is `cancel` in the window itself: the shipped file may say so, and nothing else
+    let kind_rows = "[kind.k]\nhandles = [\"cancel\"]";
+    let same = file("Escape = \"cancel\"", kind_rows);
+    assert!(KeyMap::from_toml(&same, Platform::Linux).is_ok());
+    let other = file("Escape = \"delete\"", kind_rows);
+    let err = KeyMap::from_toml(&other, Platform::Linux).expect_err("refused");
+    assert_eq!(err.code(), "keymap-reserved-chord");
+    // a floor key missing from the file is fine: the floor works without it
+    assert!(KeyMap::from_toml(&file("ArrowUp = \"move-up\"", ""), Platform::Linux).is_ok());
+    // in a kind row too
+    let in_kind = file(
+        "ArrowUp = \"move-up\"",
+        "[kind.k]\nhandles = [\"delete\"]\n[kind.k.keys]\nEscape = \"delete\"",
+    );
+    assert_eq!(
+        KeyMap::from_toml(&in_kind, Platform::Linux)
+            .expect_err("refused")
+            .code(),
+        "keymap-reserved-chord"
+    );
+}
+
+#[test]
+fn a_person_layer_may_not_bind_the_floor_even_to_its_own_word() {
+    let map = shipped();
+    let layer = Layer::person(
+        kind("card"),
+        vec![("Escape".to_owned(), "cancel".to_owned())],
+    );
+    assert_eq!(
+        map.with_layer(layer).expect_err("refused").code(),
+        "keymap-reserved-chord"
+    );
+}
