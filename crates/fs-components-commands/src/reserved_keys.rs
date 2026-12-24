@@ -21,6 +21,19 @@ pub const FLOOR: [&str; 8] = [
     "Primary+Q",
 ];
 
+/// The ONE meaning of each key of the [`FLOOR`] (the window's own keys): a key map may bind such a key to this word only. Same order
+/// as [`FLOOR`]; the words are those of the key map vocabulary where it has one.
+const FLOOR_WORDS: [&str; 8] = [
+    "focus-next",
+    "focus-previous",
+    "help",
+    "pane-next",
+    "pane-previous",
+    "menu-bar",
+    "cancel",
+    "quit",
+];
+
 /// The data shipped with the crate: the default list, read by [`ReservedKeys::standard`].
 const SHIPPED: &str = include_str!("../data/reserved-keys.toml");
 
@@ -145,6 +158,19 @@ impl ReservedKeys {
         self.entries.iter().any(|e| {
             e.platform.is_none_or(|p| p == platform) && e.shortcut.same_as(shortcut, platform)
         })
+    }
+
+    /// The one word a reserved key stands for: `Some` for a key of the [`FLOOR`] (Escape is `cancel`), `None` for any other key, also a
+    /// key only the data reserves. The shipped key map may bind a floor key to this word and to no other; a person's layer binds none.
+    #[must_use]
+    pub fn fixed_word(shortcut: &Shortcut, platform: Platform) -> Option<&'static str> {
+        FLOOR
+            .iter()
+            .zip(FLOOR_WORDS)
+            .find(|(key, _)| {
+                Shortcut::parse(key).is_ok_and(|floor| floor.same_as(shortcut, platform))
+            })
+            .map(|(_, word)| word)
     }
 
     /// The reserved keys as stored text, each once, the ones for one platform included.

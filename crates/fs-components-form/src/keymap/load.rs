@@ -7,7 +7,7 @@
 use fs_kernel_types::contract_name::CommandWord;
 use std::collections::{BTreeMap, BTreeSet};
 
-use fs_components_commands::Platform;
+use fs_components_commands::{Platform, ReservedKeys, Shortcut};
 
 use super::map::{Chords, KeyMap, KindRow};
 use super::{Chord, Family, KeyMapError, PrimaryIs, WidgetKind, parse_word};
@@ -38,7 +38,12 @@ impl KeyMap {
             .map_err(|e: toml::de::Error| shape(e.message()))?;
         let primary = primary_of(&root, platform)?;
         let families = families_of(&root)?;
-        let default = chords_of(root.get("default"), primary, &families, "[default]")?;
+        let default = chords_of(
+            root.get("default"),
+            (primary, platform),
+            &families,
+            "[default]",
+        )?;
         let mut kinds = BTreeMap::new();
         if let Some(all) = root.get("kind") {
             for (name, row) in table(all, "[kind]")? {
@@ -52,7 +57,7 @@ impl KeyMap {
                     .iter()
                     .map(|w| word_of(w, &families))
                     .collect::<Result<BTreeSet<_>, _>>()?;
-                let keys = chords_of(row.get("keys"), primary, &families, name)?;
+                let keys = chords_of(row.get("keys"), (primary, platform), &families, name)?;
                 if let Some((chord, word)) = keys.iter().find(|(_, w)| !handles.contains(w)) {
                     return Err(KeyMapError::NotHandled(format!("{name}: {chord:?} {word}")));
                 }
@@ -140,9 +145,10 @@ fn word_of(
     }
 }
 
+/// The chords of one table; a key of the floor (the window's own keys) is accepted for its one word only.
 fn chords_of(
     value: Option<&toml::Value>,
-    primary: PrimaryIs,
+    (primary, platform): (PrimaryIs, Platform),
     families: &BTreeMap<CommandWord, Family>,
     what: &str,
 ) -> Result<Chords, KeyMapError> {
@@ -155,6 +161,14 @@ fn chords_of(
             .as_str()
             .ok_or_else(|| shape(what))
             .and_then(|w| word_of(w, families))?;
+        let shortcut =
+            Shortcut::parse(spelling).map_err(|_| KeyMapError::BadChord(spelling.clone()))?;
+        // a key of the window itself may stand in the shipped map for its ONE word only (Escape is `cancel`), never for another
+        if ReservedKeys::floor().reserved(&shortcut, platform)
+            && ReservedKeys::fixed_word(&shortcut, platform) != Some(word.to_string().as_str())
+        {
+            return Err(KeyMapError::Reserved(format!("{what}: {spelling}")));
+        }
         let chord = Chord::parse(spelling, primary)?;
         if out.iter().any(|(c, _)| *c == chord) {
             return Err(KeyMapError::DuplicateChord(format!("{what}: {spelling}")));
