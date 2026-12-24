@@ -87,7 +87,13 @@ impl KeyMap {
     pub fn standard() -> Arc<Self> {
         static STANDARD: OnceLock<Arc<KeyMap>> = OnceLock::new();
         Arc::clone(STANDARD.get_or_init(|| {
-            Arc::new(Self::shipped(Platform::current()).unwrap_or_else(|_| Self::empty()))
+            Arc::new(
+                Self::shipped(Platform::current()).unwrap_or_else(|refused| {
+                    // Once (the map is built once): every key would stay dead, so say why.
+                    eprintln!("key map: the shipped file is refused, no key is bound: {refused}");
+                    Self::empty()
+                }),
+            )
         }))
     }
 

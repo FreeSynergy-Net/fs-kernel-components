@@ -43,3 +43,28 @@ fn a_word_of_both_files_is_one_word_and_an_object_action() {
             .collect::<Vec<_>>()
     );
 }
+
+/// Object-action key words that have no button word yet. This list may only shrink: a word leaves it when its button exists.
+const KEY_WORDS_WITHOUT_BUTTON: &[&str] = &["open"];
+
+#[test]
+fn every_object_action_key_word_is_a_button_word_or_on_the_shrink_only_list() {
+    let keys = KeyMap::shipped(Platform::Linux).expect("shipped key map");
+    let buttons = ActionWords::shipped().expect("shipped button words");
+    let button_words: BTreeSet<&str> = buttons.all().map(|known| known.word().as_str()).collect();
+
+    for (word, family) in keys.words() {
+        if family != Family::ObjectAction {
+            continue;
+        }
+        let listed = KEY_WORDS_WITHOUT_BUTTON.contains(&word.as_str());
+        assert!(
+            button_words.contains(word.as_str()) || listed,
+            "{word} is an object-action key word with no button word: add the button word or (never) extend the shrink-only list"
+        );
+        assert!(
+            !(listed && button_words.contains(word.as_str())),
+            "{word} has a button word now: remove it from the shrink-only list"
+        );
+    }
+}
