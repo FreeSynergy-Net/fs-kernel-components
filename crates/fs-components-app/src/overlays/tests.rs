@@ -158,3 +158,17 @@ fn the_words_of_a_refused_copy_are_the_text_of_the_shell_in_the_window_language_
         "Es konnte nichts kopiert werden."
     );
 }
+
+#[test]
+fn a_refusal_after_the_overlay_closed_by_itself_opens_the_overlay_again() {
+    let o = overlays().with_clipboard(Arc::new(Refusing));
+    let id = o.show_toast(Severity::Error, "Import failed: line 3", false);
+    // The overlay of the stack is gone (a handle the stack does not hold).
+    *o.toast_raw.lock().unwrap() = Some(u64::MAX);
+    assert!(o.toasts.run_action(id));
+    assert_ne!(
+        *o.toast_raw.lock().unwrap(),
+        Some(u64::MAX),
+        "the refusal is shown in a fresh overlay, not into a closed one"
+    );
+}

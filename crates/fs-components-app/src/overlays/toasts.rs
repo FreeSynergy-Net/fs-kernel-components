@@ -2,16 +2,16 @@
 //!
 //! Pattern: Extension (a second `impl` of `BlincOverlays`, moved out of `overlays.rs` for its size; the toast stack stays in the one struct).
 
-use std::sync::PoisonError;
-
 use blinc_layout::div::div;
 use blinc_layout::overlay_state::overlay_stack;
 use blinc_layout::widgets::overlay::Corner;
 use blinc_layout::widgets::overlay_stack::{OverlayBuilder, OverlayHandle};
 use fs_components_form::form_view::said_or;
 use fs_components_widgets::states::Severity;
-use fs_components_widgets::toast::Toast;
+use fs_components_widgets::toast::{Toast, Toasts};
 use fs_components_words::Words;
+
+use std::sync::{Arc, Mutex, PoisonError};
 
 use super::{BlincOverlays, TOAST_HOLD_MS, TOAST_MS};
 
@@ -54,35 +54,40 @@ impl BlincOverlays {
             // A refused copy is said once, as a toast of its own (it has no copy line, so it cannot repeat itself).
             let refused = self.refused_copy_words();
             let stack = self.toasts.clone();
+            let raw = Arc::clone(&self.toast_raw);
             toast = toast.action(&said_or((self.say)(key), key, "Copy"), move || {
                 if clipboard
                     .put(&fs_components_commands::Clip::plain(words.as_str()))
                     .is_err()
                 {
                     stack.push(Toast::new(Severity::Error, &refused).lasts(TOAST_MS));
+                    // The overlay may have closed on its own meanwhile: the saying opens it again, the same step as any toast.
+                    keep_open(&stack, &raw);
                 }
             });
         }
         let id = self.toasts.push(toast);
-        let mut raw = self
-            .toast_raw
-            .lock()
-            .unwrap_or_else(PoisonError::into_inner);
-        if raw.is_none_or(|r| {
-            !overlay_stack()
-                .lock()
-                .is_ok_and(|s| s.contains(OverlayHandle::from_raw(r)))
-        }) {
-            let toasts = self.toasts.clone();
-            *raw = Some(
-                OverlayBuilder::toast()
-                    .corner(Corner::BottomRight)
-                    .auto_dismiss_after_ms(TOAST_HOLD_MS)
-                    .content(move || div().child(toasts.build()))
-                    .show()
-                    .raw(),
-            );
-        }
+        keep_open(&self.toasts, &self.toast_raw);
         id
+    }
+}
+
+/// The overlay of the toast stack is open: when it is not (never shown, or closed by itself), it is shown now.
+fn keep_open(toasts: &Toasts, raw: &Mutex<Option<u64>>) {
+    let mut raw = raw.lock().unwrap_or_else(PoisonError::into_inner);
+    if raw.is_none_or(|r| {
+        !overlay_stack()
+            .lock()
+            .is_ok_and(|s| s.contains(OverlayHandle::from_raw(r)))
+    }) {
+        let toasts = toasts.clone();
+        *raw = Some(
+            OverlayBuilder::toast()
+                .corner(Corner::BottomRight)
+                .auto_dismiss_after_ms(TOAST_HOLD_MS)
+                .content(move || div().child(toasts.build()))
+                .show()
+                .raw(),
+        );
     }
 }
