@@ -22,21 +22,21 @@ fs-kernel-types.workspace = true
 fs-kernel-registry.workspace = true
 fontdb = "0.22"
 ttf-parser = "0.24"
-fs-components-actions = { path = "../fs-components-actions", version = "0.16.1" }
-fs-components-commands = { path = "../fs-components-commands", version = "0.16.1" }
-fs-components-primitives = { path = "../fs-components-primitives", version = "0.16.1" }
-fs-components-form = { path = "../fs-components-form", version = "0.16.1" }
-fs-components-core = { path = "../fs-components-core", version = "0.16.1" }
-fs-components-lists = { path = "../fs-components-lists", version = "0.16.1" }
-fs-components-measures ={ path = "../fs-components-measures", version = "0.16.1" }
-fs-components-overlays ={ path = "../fs-components-overlays", version = "0.16.1" }
-fs-components-styles = { path = "../fs-components-styles", version = "0.16.1" }
-fs-components-words = { path = "../fs-components-words", version = "0.16.1" }
-fs-components-mf2 = { path = "../fs-components-mf2", version = "0.16.1" }
+fs-components-actions = { path = "../fs-components-actions", version = "0.18.0" }
+fs-components-commands = { path = "../fs-components-commands", version = "0.18.0" }
+fs-components-primitives = { path = "../fs-components-primitives", version = "0.18.0" }
+fs-components-form = { path = "../fs-components-form", version = "0.18.0" }
+fs-components-core = { path = "../fs-components-core", version = "0.18.0" }
+fs-components-lists = { path = "../fs-components-lists", version = "0.18.0" }
+fs-components-measures ={ path = "../fs-components-measures", version = "0.18.0" }
+fs-components-overlays ={ path = "../fs-components-overlays", version = "0.18.0" }
+fs-components-styles = { path = "../fs-components-styles", version = "0.18.0" }
+fs-components-words = { path = "../fs-components-words", version = "0.18.0" }
+fs-components-mf2 = { path = "../fs-components-mf2", version = "0.18.0" }
 base64 = "0.22"
 # `message-thread`: a message in markdown is drawn by the reading view of the rich-text component (its blocks are `fs-components-editor`'s).
-fs-components-rich = { path = "../fs-components-rich", version = "0.16.1" }
-fs-components-editor = { path = "../fs-components-editor", version = "0.16.1" }
+fs-components-rich = { path = "../fs-components-rich", version = "0.18.0" }
+fs-components-editor = { path = "../fs-components-editor", version = "0.18.0" }
 # `message-thread`: the day of a message (RFC 3339 `sent`) in the zone of the reader.
 chrono = { version = "0.4", default-features = false, features = ["alloc"] }
 # The limits of a picture are data (`data/picture-limits.toml`).
@@ -50,7 +50,7 @@ image = { version = "0.25", default-features = false, features = ["png", "jpeg",
 fs-kernel-types-conformance = { version = "0.2.5", registry = "freesynergy" }
 pollster = "0.4"
 fs-kernel-interfaces = { version = "0.8.6", registry = "freesynergy" }
-fs-components-render = { path = "../fs-components-render", version = "0.16.1" }
+fs-components-render = { path = "../fs-components-render", version = "0.18.0" }
 blinc_app.workspace = true
 wgpu = "26"
 blinc_animation.workspace = true
