@@ -38,6 +38,7 @@ impl BoardBench {
 
     fn render(&self, width: f32, height: f32) -> Div {
         let state = self.snapshot();
+        self.forget_gone_cards(&state);
         let detail = state.open_card().and_then(|k| {
             self.detail
                 .as_ref()
