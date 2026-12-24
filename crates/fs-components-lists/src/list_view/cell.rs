@@ -1,13 +1,12 @@
 //! A text that does not fit its cell.
 //!
 //! Pattern: none — a pure function over the framework's text measurer — Blinc has no ellipsis of its own, so
-//! a long text is cut with one here rather than at the cell's edge. Measured at the size a plain
-//! text has; a theme with another size only shifts where the cut falls.
+//! a long text is cut with one here rather than at the cell's edge. Measured at the size the cells draw their text at: `--text-sm` of
+//! the theme that is on (the style sheets say so), the default token when no theme is on; a theme with another size moves the cut with it.
 
 use blinc_layout::text_measure::{TextLayoutOptions, measure_text_with_options};
+use blinc_theme::{ThemeState, TypographyTokens};
 
-/// The size a cell's text is measured at.
-pub(crate) const FONT_SIZE: f32 = 14.0;
 /// Padding of a cell, generously.
 const CELL_PADDING: f32 = 36.0;
 /// The weight of a plain text.
@@ -19,7 +18,16 @@ const ELLIPSIS: char = '\u{2026}';
 
 /// `text` as it fits a cell `width` pixels wide: as it is, or cut with an ellipsis.
 pub fn fit_cell(text: &str, width: f32) -> String {
-    fit_text(text, width - CELL_PADDING, FONT_SIZE)
+    fit_text(text, width - CELL_PADDING, text_size())
+}
+
+/// The size the text of a cell is drawn at: `--text-sm` of the theme that is on (the style sheets of the lists say so), the default token
+/// when no theme is on. Measured at this size, a theme with another size moves no cut.
+pub(crate) fn text_size() -> f32 {
+    ThemeState::try_get().map_or_else(
+        || TypographyTokens::default().text_sm,
+        |theme| theme.typography().text_sm,
+    )
 }
 
 /// `text` as it fits `room` pixels when drawn at `size`: as it is, or cut with an ellipsis (never a cut letter).

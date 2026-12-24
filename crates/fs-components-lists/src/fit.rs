@@ -9,11 +9,11 @@
 //! would get less than `flex_least`, the last columns (never the first `keep_first`) are dropped, a table without them still has
 //! their values in the record. A word is cut only where no column can give width; a cut word ends in an ellipsis.
 
-use blinc_theme::{SpacingToken, SpacingTokens, ThemeState, TypographyTokens};
+use blinc_theme::{SpacingToken, SpacingTokens, ThemeState};
 
 use crate::fit_priority::{by_priority, wrapped};
 use crate::fit_rules::FitRules;
-use crate::list_view::{fit_weighted, width_of};
+use crate::list_view::{fit_weighted, text_size, width_of};
 
 /// The edge of the cursor of a grid cell (both sides, as its style sheet says it) and a little air.
 const EDGE_AND_AIR: f32 = 6.0;
@@ -147,15 +147,6 @@ impl Columns {
             .collect::<Vec<_>>()
             .join("\n")
     }
-}
-
-/// The size the text of a cell is drawn at: `--text-sm` of the theme that is on (the style sheets of `table` and `grid` say so), the
-/// default token when no theme is on. Measured at this size, a theme with another size moves no cut.
-fn text_size() -> f32 {
-    ThemeState::try_get().map_or_else(
-        || TypographyTokens::default().text_sm,
-        |t| t.typography().text_sm,
-    )
 }
 
 /// What a cell takes beside its words: its padding left and right (`--space-3` in the style sheets of `table` and `grid`, from the

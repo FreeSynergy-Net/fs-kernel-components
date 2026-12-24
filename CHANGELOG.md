@@ -5,6 +5,7 @@ Version = tag.
 ## Unreleased
 
 - **Changed (behaviour, accessibility; AI-assisted by Claude Sonnet 5.5): `Table` that drops a column for want of room sets `aria-colcount` to the number of ALL its columns** (a caller's `Table::of(rows, cols)` still wins), so a screen reader knows columns are hidden. The shown cells of such a table carry `aria-colindex` of their real column. Test: the toolkit's own wrap of the text after `wrapped()` is within `max_lines` at the same width (`fit_tests.rs`).
+- **Changed (behaviour, for the next breaking release; local head, card of 22.12.): `list_view::fit_cell` measures at the text size of the theme that is on.** The fixed 14 px `FONT_SIZE` is gone; `fit_cell(text, width)` (same signature) measures at `--text-sm` of the theme (the default token when no theme is on), the size the cells draw their text at, so a theme with another size moves the cut with it instead of cutting at the wrong place; `fit.rs` and `fit_cell` read the one `text_size()`. Test: `fs-components-lists/tests/fit_cell_theme.rs` (sizes 14, 22 and 10 on a theme that differs from the host theme in that one token). Written with AI help (Claude Sonnet 5.5, C8).
 
 ## 0.16.1
 
