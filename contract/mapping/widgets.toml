@@ -138,6 +138,7 @@
 "fs-when-withheld" = "when-input.root:withheld"
 "fs-list" = "grid.root"
 "fs-list-cell" = "grid.cell"
+"fs-list-cell-text" = "grid.cell"
 "fs-list-cell-sortable" = "grid/sortable"
 "fs-list-edge" = "grid.edge"
 "fs-list-empty" = "grid.empty"

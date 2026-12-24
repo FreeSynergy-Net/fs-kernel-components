@@ -4,7 +4,7 @@ Generated from `contract/mapping/*.toml` by `contract/render`. Do not edit. Stat
 
 | Origin | mapped | provisional | remove |
 |---|---|---|---|
-| here | 679 | 374 | 67 |
+| here | 680 | 374 | 67 |
 | coming | 0 | 0 | 0 |
 | external | 0 | 45 | 45 |
 
@@ -687,6 +687,7 @@ Test-only names (outside the contract): 58. Exceptions: 40.
 | `fs-grid-cell` | `grid.cell` | general | mapped |
 | `fs-grid-cell-text` | `grid.cell` | general | mapped |
 | `fs-list-cell` | `grid.cell` | general | mapped |
+| `fs-list-cell-text` | `grid.cell` | general | mapped |
 | `fs-grid-cell-current` | `grid.cell:current` | general | mapped |
 | `fs-grid-cell-open` | `grid.cell:open` | general | mapped |
 | `fs-list-edge` | `grid.edge` | general | mapped |
