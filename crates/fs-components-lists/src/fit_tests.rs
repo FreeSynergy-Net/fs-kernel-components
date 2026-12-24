@@ -239,13 +239,20 @@ fn toolkit_lines(text: &str, room: f32) -> u32 {
     let mut options = TextLayoutOptions::new();
     options.max_width = Some(room);
     options.font_weight = crate::fit::WEIGHT;
-    let size = blinc_theme::TypographyTokens::default().text_sm;
+    let size = crate::list_view::text_size();
     measure_text_with_options(text, size, &options).line_count
 }
 
 #[test]
 fn the_toolkits_own_wrap_of_the_text_after_wrapped_is_within_max_lines_at_the_same_width() {
     use crate::fit_priority::wrapped;
+    // The theme is process-wide state that other tests install (once, for good): install it FIRST, so `wrapped()` and the toolkit
+    // measure at the same size whatever the order of the tests (before, the toolkit side read the default size and failed when a
+    // test with the host theme had run first).
+    blinc_theme::ThemeState::init(
+        fs_components_render::host_theme_bundle(),
+        blinc_theme::ColorScheme::Light,
+    );
     let text = "alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau upsilon phi chi psi omega";
     for room in [120.0_f32, 180.0, 240.0, 320.0, 480.0] {
         for max_lines in [1_usize, 2, 3, 5] {
