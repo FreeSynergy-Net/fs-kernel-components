@@ -8,6 +8,7 @@ Version = tag.
 
 ## 0.16.1
 
+- **Fixed: a refused copy from the copy line of a warning or error toast is said, no longer silent.** The toast stack says the text `shell-copy-refused` (through the window's `say`, else the English text of the shell) once, as an error toast without a copy line. The toast code of `BlincOverlays` moved to `overlays/toasts.rs` (size rule). Written with AI help (Claude Sonnet 5.5, worker).
 - **Changed (behaviour): the divider of the splitter follows the pointer.** While the divider is dragged the panes are resized in place by signals; the contents are drawn once on release, or after a 120 ms pause, and at most every 250 ms (catch-up). The headless drag benchmark went from 15.5 ms to 0.69 ms median per move (test `tests/splitter_drag_perf.rs`). Written with AI help (Claude Sonnet 5.5, worker).
 - **Changed (behaviour): a self-closing toast stays at least `MIN_SHOW_MS` = 3000 ms so it can be read.** `Toasts::min_show(ms)` changes the time; 0 switches it off. Written with AI help (Claude Sonnet 5.5, worker).
 

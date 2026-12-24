@@ -12,17 +12,14 @@ mod ask;
 use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use blinc_layout::click_outside;
-use blinc_layout::div::div;
 use blinc_layout::overlay_state::overlay_stack;
 use blinc_layout::selector::query;
-use blinc_layout::widgets::overlay::Corner;
 use blinc_layout::widgets::overlay_stack::{OverlayBuilder, OverlayHandle};
-use fs_components_form::form_view::said_or;
 use fs_components_form::menu::MenuLine;
 use fs_components_form::overlays::{AskRequest, MenuRequest, Overlays};
 use fs_components_widgets::dropdown::place_at_point;
 use fs_components_widgets::states::Severity;
-use fs_components_widgets::toast::{Labels as ToastLabels, Toast, Toasts};
+use fs_components_widgets::toast::{Labels as ToastLabels, Toasts};
 
 use crate::command_dialog::{AskSlot, Env, open_ask};
 
@@ -246,52 +243,7 @@ impl Overlays for BlincOverlays {
     }
 }
 
-impl BlincOverlays {
-    /// The toast stack of this window, for a test to look at.
-    #[cfg(test)]
-    fn toast_count(&self) -> usize {
-        self.toasts.count()
-    }
-
-    fn show_toast(&self, severity: Severity, text: &str, undo: bool) -> u64 {
-        let mut toast = Toast::new(severity, text).lasts(TOAST_MS);
-        if let (true, Some(run)) = (undo, self.undo.clone()) {
-            let key = "toast.undo";
-            toast = toast.action(&said_or((self.say)(key), key, "Undo"), move || run());
-        } else if let (true, Some(clipboard)) = (
-            matches!(severity, Severity::Warn | Severity::Error),
-            self.clipboard.clone(),
-        ) {
-            // A message a person may want to keep (to report it, to search for it): one line puts the whole text on the clipboard.
-            let key = "common.copy";
-            let words = text.to_owned();
-            toast = toast.action(&said_or((self.say)(key), key, "Copy"), move || {
-                let _ = clipboard.put(&fs_components_commands::Clip::plain(words.as_str()));
-            });
-        }
-        let id = self.toasts.push(toast);
-        let mut raw = self
-            .toast_raw
-            .lock()
-            .unwrap_or_else(PoisonError::into_inner);
-        if raw.is_none_or(|r| {
-            !overlay_stack()
-                .lock()
-                .is_ok_and(|s| s.contains(OverlayHandle::from_raw(r)))
-        }) {
-            let toasts = self.toasts.clone();
-            *raw = Some(
-                OverlayBuilder::toast()
-                    .corner(Corner::BottomRight)
-                    .auto_dismiss_after_ms(TOAST_HOLD_MS)
-                    .content(move || div().child(toasts.build()))
-                    .show()
-                    .raw(),
-            );
-        }
-        id
-    }
-}
+mod toasts;
 
 #[cfg(test)]
 mod tests;

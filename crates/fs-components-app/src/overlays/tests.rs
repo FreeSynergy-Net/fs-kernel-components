@@ -112,3 +112,49 @@ fn a_toast_that_is_neither_warning_nor_error_and_a_window_without_clipboard_offe
     assert!(!bare.toasts.run_action(id), "no clipboard, no line");
     assert!(kept.0.lock().unwrap().is_empty());
 }
+
+/// A clipboard that refuses every copy.
+struct Refusing;
+
+impl fs_components_commands::Clipboard for Refusing {
+    fn put(
+        &self,
+        _clip: &fs_components_commands::Clip,
+    ) -> Result<(), fs_components_commands::ClipRefused> {
+        Err(fs_components_commands::ClipRefused::NoClipboard)
+    }
+    fn take(&self) -> Result<fs_components_commands::Clip, fs_components_commands::ClipRefused> {
+        Err(fs_components_commands::ClipRefused::Empty)
+    }
+}
+
+#[test]
+fn a_refused_copy_is_said_once_as_a_toast_without_a_copy_line() {
+    let o = overlays().with_clipboard(Arc::new(Refusing));
+    let id = o.show_toast(Severity::Error, "Import failed: line 3", false);
+    assert_eq!(o.toast_count(), 1);
+    assert!(o.toasts.run_action(id));
+    assert_eq!(
+        o.toast_count(),
+        1,
+        "the copy toast is gone, the refusal stands in its place"
+    );
+    assert!(
+        !o.toasts.run_action(id + 1),
+        "the saying has no copy line, so it cannot say itself again"
+    );
+    assert_eq!(o.toast_count(), 1);
+}
+
+#[test]
+fn the_words_of_a_refused_copy_are_the_text_of_the_shell_in_the_window_language_or_english() {
+    assert_eq!(overlays().refused_copy_words(), "Nothing could be copied.");
+    let german = BlincOverlays::new(Arc::new(|key: &str| match key {
+        "shell-copy-refused" => "Es konnte nichts kopiert werden.".to_owned(),
+        other => other.to_owned(),
+    }));
+    assert_eq!(
+        german.refused_copy_words(),
+        "Es konnte nichts kopiert werden."
+    );
+}
