@@ -4,7 +4,7 @@ Version = tag.
 
 ## Unreleased
 
-- **Changed (behaviour, accessibility; AI-assisted by Claude Sonnet 5.5): `Table` that drops a column for want of room sets `aria-colcount` to the number of ALL its columns** (a caller's `Table::of(rows, cols)` still wins), so a screen reader knows columns are hidden. Test: the line count after `wrapped()` is within the toolkit's own wrap of the same text at the same width (`fit_tests.rs`).
+- **Changed (behaviour, accessibility; AI-assisted by Claude Sonnet 5.5): `Table` that drops a column for want of room sets `aria-colcount` to the number of ALL its columns** (a caller's `Table::of(rows, cols)` still wins), so a screen reader knows columns are hidden. The shown cells of such a table carry `aria-colindex` of their real column. Test: the toolkit's own wrap of the text after `wrapped()` is within `max_lines` at the same width (`fit_tests.rs`).
 
 ## 0.16.1
 

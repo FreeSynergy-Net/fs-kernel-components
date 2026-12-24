@@ -244,7 +244,7 @@ fn toolkit_lines(text: &str, room: f32) -> u32 {
 }
 
 #[test]
-fn the_line_count_after_wrapped_is_the_toolkits_own_wrap_at_the_same_width() {
+fn the_toolkits_own_wrap_of_the_text_after_wrapped_is_within_max_lines_at_the_same_width() {
     use crate::fit_priority::wrapped;
     let text = "alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau upsilon phi chi psi omega";
     for room in [120.0_f32, 180.0, 240.0, 320.0, 480.0] {
@@ -255,11 +255,7 @@ fn the_line_count_after_wrapped_is_the_toolkits_own_wrap_at_the_same_width() {
                 lines as usize <= max_lines,
                 "room {room}, max {max_lines}: the toolkit makes {lines} lines of {shown:?}"
             );
-            if shown == text {
-                // untouched: the fit's own count and the toolkit's agree that it fits
-                assert!(lines as usize <= max_lines);
-            } else {
-                // cut: the cut text still fills the lines the rule allows (not fewer than the toolkit would need for its words)
+            if shown != text {
                 assert!(shown.ends_with('\u{2026}'), "{shown}");
             }
         }

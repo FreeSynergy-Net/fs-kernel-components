@@ -85,6 +85,17 @@ impl Columns {
         }
     }
 
+    /// Columns of exactly these widths (`0` = dropped), for tests of what a table makes of a dropped column.
+    #[cfg(test)]
+    pub(crate) fn fixed(widths: Vec<f32>) -> Self {
+        Self {
+            widths,
+            lead: 0.0,
+            edges: 0.0,
+            rules: FitRules::standard(),
+        }
+    }
+
     /// Column `c` is dropped (it has no width): its values are in the record, not in this table.
     pub(crate) fn dropped(&self, c: usize) -> bool {
         self.widths.get(c).is_some_and(|w| *w <= 0.0)
