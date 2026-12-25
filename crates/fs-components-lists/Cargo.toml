@@ -13,15 +13,15 @@ blinc_core.workspace = true
 blinc_layout.workspace = true
 blinc_cn.workspace = true
 blinc_theme.workspace = true
-fs-components-primitives = { path = "../fs-components-primitives", version = "0.19.0" }
-fs-components-core ={ path = "../fs-components-core", version = "0.19.0" }
-fs-components-styles = { path = "../fs-components-styles", version = "0.19.0" }
+fs-components-primitives = { path = "../fs-components-primitives", version = "0.20.0" }
+fs-components-core ={ path = "../fs-components-core", version = "0.20.0" }
+fs-components-styles = { path = "../fs-components-styles", version = "0.20.0" }
 fs-kernel-words = { version = "0.17.1", registry = "freesynergy" }
 fs-kernel-mf2 = { version = "0.17.1", registry = "freesynergy" }
 # The list base (H-1): the block entry, the capabilities and the shown values.
-fs-components-catalog = { path = "../fs-components-catalog", version = "0.19.0" }
-fs-components-commands = { path = "../fs-components-commands", version = "0.19.0" }
-fs-components-form = { path = "../fs-components-form", version = "0.19.0" }
+fs-components-catalog = { path = "../fs-components-catalog", version = "0.20.0" }
+fs-components-commands = { path = "../fs-components-commands", version = "0.20.0" }
+fs-components-form = { path = "../fs-components-form", version = "0.20.0" }
 fs-kernel-types.workspace = true
 # The default limits of a column are data (`data/columns.toml`).
 toml = "0.8"
@@ -29,6 +29,6 @@ fs-kernel-decision.workspace = true
 fs-kernel-registry.workspace = true
 
 [dev-dependencies]
-fs-components-themes = { path = "../fs-components-themes", version = "0.19.0" }
-fs-components-render = { path = "../fs-components-render", version = "0.19.0" }
+fs-components-themes = { path = "../fs-components-themes", version = "0.20.0" }
+fs-components-render = { path = "../fs-components-render", version = "0.20.0" }
 proptest = "1"

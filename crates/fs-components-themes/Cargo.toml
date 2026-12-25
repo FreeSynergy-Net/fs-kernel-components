@@ -13,7 +13,7 @@ publish = false
 conformance = ["fs-components-styles/conformance"]
 
 [dependencies]
-fs-components-styles = { path = "../fs-components-styles", version = "0.19.0" }
+fs-components-styles = { path = "../fs-components-styles", version = "0.20.0" }
 # The one reader of CSS text: Blinc's own parser (`Stylesheet::parse`, `get_variable`); no parser of ours.
 blinc_css.workspace = true
 # The descriptors of the theme defaults (`data/theme-defaults.toml`).
@@ -25,4 +25,4 @@ fs-kernel-mf2 = { version = "0.17.1", registry = "freesynergy" }
 
 [dev-dependencies]
 fs-kernel-types = { workspace = true }
-fs-components-catalog = { path = "../fs-components-catalog", version = "0.19.0" }
+fs-components-catalog = { path = "../fs-components-catalog", version = "0.20.0" }

@@ -10,9 +10,9 @@ publish = ["freesynergy"]
 
 [dependencies]
 fs-kernel-types.workspace = true
-fs-settings = { path = "../fs-settings", version = "0.19.0", registry = "freesynergy" }
+fs-settings = { path = "../fs-settings", version = "0.20.0", registry = "freesynergy" }
 # the names of the commands `notification.*` (one source: their description is there too)
-fs-components-commands = { path = "../fs-components-commands", version = "0.19.0", registry = "freesynergy" }
+fs-components-commands = { path = "../fs-components-commands", version = "0.20.0", registry = "freesynergy" }
 
 # the one interface of the sentences a person reads (the names in the line after a remembered answer)
 fs-kernel-words = { version = "0.17.1", registry = "freesynergy" }
