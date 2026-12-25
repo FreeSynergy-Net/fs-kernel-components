@@ -46,6 +46,8 @@ pub mod trigger {
     pub const REACT: &str = "react";
     /// Send a message again that did not arrive: the record is that message.
     pub const RETRY: &str = "retry";
+    /// Edit one value in place (a cell of a table or grid, slot `cell-edit`): the record, the field and the new value.
+    pub const EDIT: &str = "edit";
 
     /// Every trigger word, each once, in kebab case: the data file `contract/triggers.toml`, read once. The constants above name
     /// words of it; a test holds each of them in the file.

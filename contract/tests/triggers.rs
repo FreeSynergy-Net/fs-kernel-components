@@ -29,11 +29,12 @@ fn embedded_triggers_parse() {
         "reply",
         "react",
         "retry",
+        "edit",
     ] {
         let word = TriggerWord::parse(w).expect("kebab");
         assert!(words.contains(&word), "{w}");
     }
-    assert_eq!(words.len(), 19);
+    assert_eq!(words.len(), 20);
 }
 
 #[test]
