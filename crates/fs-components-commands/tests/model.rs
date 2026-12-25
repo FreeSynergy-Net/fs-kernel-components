@@ -42,8 +42,8 @@ fn locked_needs_a_reason() {
     assert_eq!(
         validate_commands(&bad),
         vec![
-            Problem::LockedWithoutReason(id("a")),
-            Problem::LockedWithoutReason(id("b"))
+            Problem::DisabledWithoutReason(id("a")),
+            Problem::DisabledWithoutReason(id("b"))
         ]
     );
     let state = Command::new("a", "a").disabled("why").state;

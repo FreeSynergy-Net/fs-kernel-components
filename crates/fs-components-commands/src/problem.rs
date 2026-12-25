@@ -14,8 +14,8 @@ pub enum Problem {
     EmptyCommandId,
     /// Two commands with the same id.
     DuplicateCommand(CommandId),
-    /// A locked command whose reason has no text key: "never greyed out silently".
-    LockedWithoutReason(CommandId),
+    /// A disabled command whose reason has no text key: "never greyed out silently".
+    DisabledWithoutReason(CommandId),
     /// A radio group where not exactly one line is on (`on` is how many are).
     RadioGroupOn {
         /// The group.
@@ -89,8 +89,8 @@ impl fmt::Display for Problem {
         match self {
             Self::EmptyCommandId => write!(f, "a command has no id"),
             Self::DuplicateCommand(id) => write!(f, "two commands have the id {:?}", id.as_str()),
-            Self::LockedWithoutReason(id) => {
-                write!(f, "command {:?} is locked without a reason", id.as_str())
+            Self::DisabledWithoutReason(id) => {
+                write!(f, "command {:?} is disabled without a reason", id.as_str())
             }
             Self::RadioGroupOn { group, on } => {
                 write!(f, "radio group {group:?} has {on} lines on, not one")

@@ -208,7 +208,7 @@ impl AppWidget {
                     }
                 }
             }
-            Choice::Locked { id, .. } => {
+            Choice::Disabled { id, .. } => {
                 let reason = runtime(&self.context)
                     .entries
                     .iter()

@@ -183,7 +183,7 @@ impl Command {
         self
     }
 
-    /// Locked for now, for this reason.
+    /// Disabled for now, for this reason.
     #[must_use]
     pub fn disabled(mut self, reason: impl Into<TextKey>) -> Self {
         self.state = State::Disabled {

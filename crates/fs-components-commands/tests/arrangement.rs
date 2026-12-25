@@ -199,7 +199,7 @@ fn resolution_reports_the_problems_of_both() {
     let tree = Arrangement::new("m", vec![MenuItem::Separator, c("a"), c("zzz")]);
     let problems = resolve(&tree, &list).unwrap_err();
     assert_eq!(problems.len(), 3);
-    assert!(problems.contains(&Problem::LockedWithoutReason(CommandId::new("a"))));
+    assert!(problems.contains(&Problem::DisabledWithoutReason(CommandId::new("a"))));
     assert!(problems.contains(&Problem::SeparatorAtEdge { path: vec![0] }));
     assert!(
         problems

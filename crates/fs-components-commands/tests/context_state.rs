@@ -88,7 +88,7 @@ fn a_locked_line_stays_and_says_why() {
     };
     menu.open(&t, file(&["a"]), &context());
     match menu.choose(&id("share")) {
-        Choice::Locked { id: who, reason } => {
+        Choice::Disabled { id: who, reason } => {
             assert_eq!(who, id("share"));
             assert_eq!(reason.as_str(), "share-why");
         }

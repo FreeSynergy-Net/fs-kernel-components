@@ -18,8 +18,8 @@ pub enum Choice {
         /// What it acts on.
         target: Target,
     },
-    /// The line is locked: nothing runs, the menu stays, the reason is shown.
-    Locked {
+    /// The line is disabled: nothing runs, the menu stays, the reason is shown.
+    Disabled {
         /// The command.
         id: CommandId,
         /// Why (key of the text).
@@ -128,7 +128,7 @@ impl ContextState {
             return Choice::Nothing;
         };
         if let Some(reason) = command.state.reason() {
-            return Choice::Locked {
+            return Choice::Disabled {
                 id: id.clone(),
                 reason: reason.clone(),
             };

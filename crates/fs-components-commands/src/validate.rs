@@ -29,7 +29,7 @@ pub fn validate_commands(commands: &Commands) -> Vec<Problem> {
             .reason()
             .is_some_and(|r| r.as_str().is_empty())
         {
-            problems.push(Problem::LockedWithoutReason(command.id.clone()));
+            problems.push(Problem::DisabledWithoutReason(command.id.clone()));
         }
         params(command, &mut problems);
         if let Toggle::Radio { group, .. } = &command.toggle
