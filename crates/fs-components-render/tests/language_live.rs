@@ -11,14 +11,14 @@ use fs_components_render::{LanguageFollows, SessionSurroundings, chosen_style, f
 use fs_components_styles::StyleId;
 use fs_kernel_types::variants::LanguageChain;
 use fs_kernel_types::{BasicValue, Language};
-use fs_settings::{
+use fs_kernel_settings::{
     Catalog, Declares, LANGUAGE, MemoryStore, NoSystem, Place, ProgramName, Raw, SCHEME, STYLE,
     Scope, Settings, SettingsStore, ShellSettings,
 };
 
-fn key((owner, name): (&str, &str)) -> fs_settings::SettingKey {
-    fs_settings::SettingKey::new(
-        &fs_settings::Owner::new(fs_settings::OwnerKind::Framework, owner).expect("owner"),
+fn key((owner, name): (&str, &str)) -> fs_kernel_settings::SettingKey {
+    fs_kernel_settings::SettingKey::new(
+        &fs_kernel_settings::Owner::new(fs_kernel_settings::OwnerKind::Framework, owner).expect("owner"),
         name,
     )
     .expect("key")
@@ -79,9 +79,9 @@ fn language_theme_and_scheme_follow_through_one_registration() {
     let follower = LanguageFollows::new(around.clone());
     assert!(!follower.apply(
         "fs.shell.language",
-        &fs_settings::Value::Text("zz zz!".into())
+        &fs_kernel_settings::Value::Text("zz zz!".into())
     ));
-    assert!(!follower.apply("fs.shell.language", &fs_settings::Value::Flag(true)));
+    assert!(!follower.apply("fs.shell.language", &fs_kernel_settings::Value::Flag(true)));
     assert_eq!(wanted(&around), ["de", "en"]);
 
     // the same registration moves the theme and the scheme

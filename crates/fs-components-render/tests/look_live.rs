@@ -17,14 +17,14 @@ use fs_components_render::{StyleFollows, chosen_style};
 use fs_components_styles::StyleId;
 use fs_components_styles::styles::block_tokens;
 use fs_components_themes::{current_style, style};
-use fs_settings::{
+use fs_kernel_settings::{
     Catalog, Declares, MemoryStore, NoSystem, Place, ProgramName, Raw, SCHEME, STYLE, Scope,
     Settings, SettingsStore, ShellSettings,
 };
 
-fn key((owner, name): (&str, &str)) -> fs_settings::SettingKey {
-    fs_settings::SettingKey::new(
-        &fs_settings::Owner::new(fs_settings::OwnerKind::Framework, owner).expect("owner"),
+fn key((owner, name): (&str, &str)) -> fs_kernel_settings::SettingKey {
+    fs_kernel_settings::SettingKey::new(
+        &fs_kernel_settings::Owner::new(fs_kernel_settings::OwnerKind::Framework, owner).expect("owner"),
         name,
     )
     .expect("key")
@@ -88,11 +88,11 @@ fn the_setting_changes_what_the_window_reads_for_every_style_and_both_schemes() 
     // the window starts on admin / light
     follows.apply(
         &format!("fs.{}.{}", STYLE.0, STYLE.1),
-        &fs_settings::Value::Choice("admin".into()),
+        &fs_kernel_settings::Value::Choice("admin".into()),
     );
     follows.apply(
         &format!("fs.{}.{}", SCHEME.0, SCHEME.1),
-        &fs_settings::Value::Choice("light".into()),
+        &fs_kernel_settings::Value::Choice("light".into()),
     );
     assert_eq!(chosen_style(), Some(StyleId::Admin));
 

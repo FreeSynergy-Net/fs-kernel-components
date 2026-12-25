@@ -68,7 +68,7 @@ pub use menu_model::{ModelTexts, menu_from_model};
 
 /// The command model the menus can be built from (`Command`, `Arrangement`, `resolve`, shortcuts, conflicts).
 pub use fs_components_commands as commands;
-pub use fs_settings::{SETTINGS_COMMAND, ScopedView, SettingsAnswer};
+pub use fs_kernel_settings::{SETTINGS_COMMAND, ScopedView, SettingsAnswer};
 pub use hosted::BlincRoots;
 pub use new_file::{write_new_file, write_new_private_file};
 pub use overlays::{BlincOverlays, OverlayStyle, PANEL_ID as OVERLAY_MENU_PANEL_ID};

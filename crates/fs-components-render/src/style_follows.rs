@@ -1,6 +1,6 @@
 //! The style of a running window follows the settings `fs.look.style` and `fs.look.scheme` (ADR 0074).
 //!
-//! Pattern: Observer — [`StyleFollows`] is an `fs_settings::OnChange` the shell hands to `Settings::observe`; a change of one of the
+//! Pattern: Observer — [`StyleFollows`] is an `fs_kernel_settings::OnChange` the shell hands to `Settings::observe`; a change of one of the
 //! two keys calls [`crate::set_style`]. The decision (`apply`) is a plain function of key and value, so a test needs no settings
 //! store. A value that is no style of ours (a style that is not installed) changes nothing: the window keeps the style it has.
 
@@ -10,7 +10,7 @@ use std::sync::PoisonError;
 use blinc_core::BlincContextState;
 use fs_components_styles::StyleId;
 use fs_components_themes::current_style;
-use fs_settings::{Change, OnChange, SCHEME, STYLE, Value};
+use fs_kernel_settings::{Change, OnChange, SCHEME, STYLE, Value};
 
 /// The full key (`fs.look.style`) of a `(block, name)` pair the settings crate declares; the names are defined there once.
 pub(crate) fn full_key((block, name): (&str, &str)) -> String {

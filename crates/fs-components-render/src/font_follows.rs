@@ -1,6 +1,6 @@
 //! The font of a running window follows the setting `fs.look.font`.
 //!
-//! Pattern: Observer ([`FontFollows`] is an `fs_settings::OnChange`, the shape of `StyleFollows` and `ScaleFollows`). The decision
+//! Pattern: Observer ([`FontFollows`] is an `fs_kernel_settings::OnChange`, the shape of `StyleFollows` and `ScaleFollows`). The decision
 //! (`apply`) is a plain function of key and value. A word that is none of the declared choices changes nothing. A family that cannot
 //! be loaded keeps the style's own fonts (never empty text) and is said once through the reader's `say` (stderr by default).
 
@@ -9,7 +9,7 @@ use std::sync::{Mutex, PoisonError};
 
 use blinc_core::BlincContextState;
 use fs_components_themes::current_style;
-use fs_settings::{Change, DeclaredKind, FONT, OnChange, Value};
+use fs_kernel_settings::{Change, DeclaredKind, FONT, OnChange, Value};
 
 use crate::font::{FontChoice, FontRules, InstalledFonts, SystemFonts, current_font, use_font};
 use crate::style_follows::full_key;

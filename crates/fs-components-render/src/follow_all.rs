@@ -1,11 +1,11 @@
 //! The ONE registration of everything a running window follows: style and scheme, language, scale, font.
 //!
-//! Pattern: Observer — every follower is an `fs_settings::OnChange` handed to `Settings::observe`; adding a follower is one more
+//! Pattern: Observer — every follower is an `fs_kernel_settings::OnChange` handed to `Settings::observe`; adding a follower is one more
 //! line here. `fs-components-app`'s `follow_settings` is this with the sheet and appearance of its window.
 
 use std::sync::Arc;
 
-use fs_settings::{COMPACT, FONT, LANGUAGE, Settings, ShellSettings, ZOOM};
+use fs_kernel_settings::{COMPACT, FONT, LANGUAGE, Settings, ShellSettings, ZOOM};
 
 use crate::{FontFollows, LanguageFollows, ScaleFollows, SessionSurroundings, StyleFollows};
 

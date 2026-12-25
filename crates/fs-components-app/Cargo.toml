@@ -25,12 +25,12 @@ fs-components-form = { path = "../fs-components-form", version = "0.19.0" }
 fs-kernel-mf2 = { version = "0.17.1", registry = "freesynergy" }
 fs-components-primitives = { path = "../fs-components-primitives", version = "0.19.0" }
 fs-components-render = { path = "../fs-components-render", version = "0.19.0" }
-fs-settings = { path = "../fs-settings", version = "0.19.0" }
+fs-kernel-settings = { version = "0.19.0", registry = "freesynergy" }
 fs-components-replay = { path = "../fs-components-replay", version = "0.19.0", features = ["headless"], optional = true }
 fs-components-widgets = { path = "../fs-components-widgets", version = "0.19.0" }
 fs-kernel-words = { version = "0.17.1", registry = "freesynergy" }
 fs-kernel-types.workspace = true
-# a ruling of fs-settings is told to the states of an element (`setting_states.rs`)
+# a ruling of fs-kernel-settings is told to the states of an element (`setting_states.rs`)
 fs-kernel-decision.workspace = true
 blinc_app = { workspace = true, features = ["windowed"] }
 blinc_cn.workspace = true

@@ -1,6 +1,6 @@
 //! The codes of the notification crate, with their parameter keys. Message key: `notification-error-` and the name.
 //!
-//! Pattern: none, an enum with total `match`es (as `fs-settings` `codes.rs`). A code is never renamed or reused once released; a
+//! Pattern: none, an enum with total `match`es (as `fs-kernel-settings` `codes.rs`). A code is never renamed or reused once released; a
 //! new one is appended to the enum AND to `ALL` (test: each variant exactly once, and each has its text in both languages).
 
 use fs_kernel_types::coded::ErrorCode;
@@ -33,7 +33,7 @@ pub enum NotificationCode {
     RememberInvalid,
     /// Remembering is not possible here: no settings are connected (parameter `key`). Also the yellow line `remember-unavailable`.
     RememberUnavailable,
-    /// The answer counted, but writing it failed (parameters `key`, `cause` = the code of `fs-settings`, e.g. `locked`).
+    /// The answer counted, but writing it failed (parameters `key`, `cause` = the code of `fs-kernel-settings`, e.g. `locked`).
     RememberFailed,
 }
 

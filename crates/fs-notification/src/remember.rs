@@ -2,7 +2,7 @@
 //! ([`Offer`]) and where the answer goes ([`Remembers`]).
 //!
 //! Pattern: Strategy + Command (the setting chooses the behaviour out of a closed list whose word `ask` defers the choice to the
-//! person; "remember" is a command, `value.set` over `fs-settings`, that writes the answer as the new value of the same setting).
+//! person; "remember" is a command, `value.set` over `fs-kernel-settings`, that writes the answer as the new value of the same setting).
 //! The name of the pattern elsewhere is "Don't ask again" (KDE `dontAskAgainName`, Win32 `TDF_VERIFICATION_FLAG_CHECKED`, W3C
 //! Permissions `prompt`); it is not in the table of `coding.md` section 2, so Strategy + Command stands here (reported to the strategy).
 //! The module writes, never the caller (macOS `suppressionButton` is the counter-example: every program writes itself).
@@ -11,7 +11,7 @@
 use std::sync::Arc;
 
 use fs_kernel_words::{Args, TextId, Words};
-use fs_settings::{Actor, Coded, SettingCode, SettingKey, Settings, Surface, Target, Value};
+use fs_kernel_settings::{Actor, Coded, SettingCode, SettingKey, Settings, Surface, Target, Value};
 
 /// The word of the choice that means "ask": it is never offered as an action and never remembered.
 pub const ASK_WORD: &str = "ask";
@@ -74,7 +74,7 @@ pub trait Remembers: Send + Sync {
     /// Writes `value` as the new value of `key`.
     ///
     /// # Errors
-    /// The codes of `fs-settings`, unchanged: `not-declared`, `locked`, the kind's own code, `write-failed`.
+    /// The codes of `fs-kernel-settings`, unchanged: `not-declared`, `locked`, the kind's own code, `write-failed`.
     fn remember(
         &self,
         key: &SettingKey,
@@ -98,7 +98,7 @@ impl Remembers for NoRemember {
         _value: &str,
         _target: Target,
     ) -> Result<(), Coded<SettingCode>> {
-        Err(Coded::new(SettingCode::NotDeclared).with_text(fs_settings::keys::KEY, key.as_str()))
+        Err(Coded::new(SettingCode::NotDeclared).with_text(fs_kernel_settings::keys::KEY, key.as_str()))
     }
 }
 

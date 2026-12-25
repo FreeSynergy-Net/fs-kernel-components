@@ -4,7 +4,7 @@
 use std::sync::Arc;
 
 use fs_notification::{ActionId, Notification, Notifications, Outlet, Policy, Remember, Remembers};
-use fs_settings::{
+use fs_kernel_settings::{
     Catalog, Declaration, GroupId, Kind, LockRights, MemoryStore, NoSystem, Owner, OwnerKind,
     ProgramName, SettingKey, Settings, Target, Value,
 };

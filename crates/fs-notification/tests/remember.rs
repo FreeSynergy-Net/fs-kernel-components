@@ -1,4 +1,4 @@
-//! Tests: asking and remembering (Q2, ENTWURF-einstellungen-als-daten section 9): the box, the write through `fs-settings`, the
+//! Tests: asking and remembering (Q2, ENTWURF-einstellungen-als-daten section 9): the box, the write through `fs-kernel-settings`, the
 //! lock, human-only, `NoRemember` and the lines after.
 //!
 //! Pattern: fake outlet (`support::Recorder`) + a real `Settings` over `MemoryStore` (the module writes, the test only reads).
@@ -23,7 +23,7 @@ use fs_notification::{
     Event, Form, Notification, NotificationCode, Notifications, Offer, Outlet, Policy, Remember,
     Remembers, SettingsRemember, Situation, Window,
 };
-use fs_settings::{
+use fs_kernel_settings::{
     Actor, Admin, MemoryStore, Owner, OwnerKind, SettingKey, SettingsStore, Target, Value,
 };
 use support::remembering::{Yes, ask_open, catalog, facade, id, key, settings, titles};
@@ -43,7 +43,7 @@ fn g_q1_the_box_on_writes_the_answer_as_the_setting() {
     assert_eq!(e.value, Value::Choice("window".into()));
     assert_eq!(
         e.from,
-        fs_settings::Layer::Person,
+        fs_kernel_settings::Layer::Person,
         "all programs = the person's layer"
     );
     let events = got.lock().unwrap().clone();
@@ -92,7 +92,7 @@ fn g_q3_a_lock_means_no_box_and_a_late_lock_is_a_visible_warning() {
         store: Arc::new(store.clone()),
         rights: Arc::new(Yes),
         by: fs_kernel_types::BasicValue::parse("https://example.org/people/admin").unwrap(),
-        clock: fs_settings::system_clock,
+        clock: fs_kernel_settings::system_clock,
         catalog: catalog(false),
     };
     let first = SettingsRemember::new(live.clone());

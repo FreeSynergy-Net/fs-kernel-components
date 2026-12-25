@@ -13,7 +13,7 @@ use fs_notification::{
     Expire, Form, ModalWhen, Notification, NotificationSettings, Policy, Situation, SystemWhen,
     Urgency, Window,
 };
-use fs_settings::{Declares, MemoryStore, NoSystem, ProgramName, Raw, Settings, Target, Value};
+use fs_kernel_settings::{Declares, MemoryStore, NoSystem, ProgramName, Raw, Settings, Target, Value};
 use support::{act, msg};
 
 fn at(window: Window, calm: bool) -> Situation {
@@ -192,7 +192,7 @@ fn a_value_out_of_range_is_refused_by_the_setting_not_taken() {
 
 #[test]
 fn the_expiry_is_kept_in_its_limits() {
-    use fs_settings::{Effective, Layer};
+    use fs_kernel_settings::{Effective, Layer};
     let eff = |ms| Effective {
         value: Value::Whole(ms),
         from: Layer::Person,

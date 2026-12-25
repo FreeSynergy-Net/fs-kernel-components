@@ -9,7 +9,7 @@ use std::sync::Arc;
 use blinc_theme::{SpacingToken, ThemeState};
 use fs_components_render::{Scale, ScaleFollows, current_scale, set_style, use_scale};
 use fs_components_styles::StyleId;
-use fs_settings::{
+use fs_kernel_settings::{
     COMPACT, Catalog, Declares, Kind, MemoryStore, NoSystem, Place, ProgramName, Raw, Scope,
     Settings, SettingsStore, ShellSettings, Value, ZOOM,
 };

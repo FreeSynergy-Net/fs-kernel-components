@@ -38,7 +38,7 @@ impl Notifications {
     /// # Errors
     /// `unknown-id` or `unknown-action` (both also in [`Notifications::rejected`]); then nothing counted. `remember-invalid`
     /// (`cause` = `not-offered`: the question offered no box; a mistake of the caller, no line) or `remember-failed` (`cause` = the
-    /// code of `fs-settings`, e.g. `locked`; a visible warning line says so): the answer counted once all the same, nothing was
+    /// code of `fs-kernel-settings`, e.g. `locked`; a visible warning line says so): the answer counted once all the same, nothing was
     /// written.
     pub fn answered_with(
         &self,

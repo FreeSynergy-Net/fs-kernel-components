@@ -1,6 +1,6 @@
 //! The language of a running window follows the setting `fs.shell.language`.
 //!
-//! Pattern: Observer — [`LanguageFollows`] is an `fs_settings::OnChange` beside `StyleFollows`, handed to `Settings::observe` by the
+//! Pattern: Observer — [`LanguageFollows`] is an `fs_kernel_settings::OnChange` beside `StyleFollows`, handed to `Settings::observe` by the
 //! same registration ([`crate::follow_all`]); no second mechanism. The value is parsed ONCE here, at the edge, into a
 //! `LanguageChain` (the wanted language, then English, the end of the ADR 0057 chain; the narrowing `de-AT` to `de` is the chain's
 //! own lookup). A value that is no language keeps the chain the window has. Region formats (dates, numbers, first weekday) are
@@ -8,7 +8,7 @@
 
 use fs_kernel_types::variants::LanguageChain;
 use fs_kernel_types::{BasicValue, Language};
-use fs_settings::{Change, LANGUAGE, OnChange, Value};
+use fs_kernel_settings::{Change, LANGUAGE, OnChange, Value};
 
 use crate::SessionSurroundings;
 use crate::style_follows::full_key;

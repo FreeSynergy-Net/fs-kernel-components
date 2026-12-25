@@ -12,7 +12,7 @@ publish = false
 fs-components-themes = { path = "../fs-components-themes", version = "0.19.0" }
 fs-components-styles = { path = "../fs-components-styles", version = "0.19.0" }
 # The settings `fs.look.style` and `fs.look.scheme` drive the style of a running window (`StyleFollows`).
-fs-settings = { path = "../fs-settings", version = "0.19.0" }
+fs-kernel-settings = { version = "0.19.0", registry = "freesynergy" }
 # The language setting becomes the `LanguageChain` of the session's `Surroundings` (`LanguageFollows`).
 fs-kernel-types.workspace = true
 # The numbers of the scale are data (`data/scale.toml`).

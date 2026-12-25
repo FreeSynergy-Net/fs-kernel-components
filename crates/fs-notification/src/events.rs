@@ -29,7 +29,7 @@ pub enum Event {
         /// Its id.
         id: NoteId,
         /// The setting.
-        key: fs_settings::SettingKey,
+        key: fs_kernel_settings::SettingKey,
         /// The value written (the id of the action).
         value: String,
     },

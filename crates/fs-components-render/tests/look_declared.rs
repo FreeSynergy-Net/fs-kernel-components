@@ -5,7 +5,7 @@
 
 use fs_components_render::{StyleFollows, set_style};
 use fs_components_styles::StyleId;
-use fs_settings::Value;
+use fs_kernel_settings::Value;
 
 fn choice(s: &str) -> Value {
     Value::Choice(s.to_owned())
@@ -14,7 +14,7 @@ fn choice(s: &str) -> Value {
 /// Every declared choice is taken by the reader, so no declared row is label-only. (`theme` and `color-scheme` are not declared: they were duplicates.)
 #[test]
 fn every_declared_look_choice_has_the_reader_that_applies_it() {
-    use fs_settings::{Declares, ShellSettings};
+    use fs_kernel_settings::{Declares, ShellSettings};
 
     let styles: Vec<String> = StyleId::ALL.iter().map(|s| s.name().to_owned()).collect();
     let shell = ShellSettings::new(

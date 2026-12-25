@@ -1,5 +1,4 @@
-# Small Windows gate: the Blinc-free command model (menus, shortcuts, dispatcher) and the settings library `fs-settings`
-# (file locks, atomic replace, XDG places: review L2) and the block catalogue `fs-components-catalog` (pure data, no Blinc) are built, linted and tested on the Windows
+# Small Windows gate: the Blinc-free command model (menus, shortcuts, dispatcher) and the block catalogue `fs-components-catalog` (pure data, no Blinc) are built, linted and tested on the Windows
 # runner, because it names Ctrl/Cmd/Alt keys per platform. The Blinc crates are not built here (no GPU on the runner).
 name: windows
 on:
@@ -42,15 +41,6 @@ jobs:
       - shell: bash
         run: |
           cargo nextest run --profile ${{ env.PROFILE }} --no-fail-fast --no-tests=pass -p fs-components-commands --all-features --locked
-        timeout-minutes: 15
-      - run: cargo clippy -p fs-settings --all-targets --all-features --locked -- -D warnings -A deprecated -W clippy::pedantic
-      - shell: bash
-        run: |
-          cargo nextest run --profile ${{ env.PROFILE }} --no-fail-fast --no-tests=pass -p fs-settings --all-features --locked
-          if [[ "$GITHUB_REF" != refs/tags/* ]]; then
-            cargo nextest run --profile security --no-fail-fast --no-tests=pass -p fs-settings --all-features --locked
-            cargo nextest run --profile platform --no-fail-fast --no-tests=pass -p fs-settings --all-features --locked
-          fi
         timeout-minutes: 15
       - run: cargo clippy -p fs-components-catalog --all-targets --all-features --locked -- -D warnings -A deprecated -W clippy::pedantic
       - shell: bash

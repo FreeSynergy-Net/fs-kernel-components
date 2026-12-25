@@ -1268,12 +1268,12 @@ Test-only names (outside the contract): 58. Exceptions: 40.
 | `fs-lightbox` | id of a widget handle (`id: ..`), not a class |
 | `fs-person` | scheme of an IRI (`urn:fs-person:<id>`) that names a person as an item key in the person picker, not an element |
 | `fs-pick` | id of a widget handle (`id: ..`), not a class |
-| `fs-settings` | crate name: file label of the shell catalog in fs-settings |
+| `fs-kernel-settings` | crate name: file label of the shell catalog in fs-kernel-settings |
 | `fs-share` | id of a widget handle (`id: ..`), not a class |
 | `fs-software` | name of a program in a message of fs-components-render |
 | `fs-sortable` | id of a widget handle (`id: ..`), not a class |
 | `fs-toolcall` | id of a widget handle (`id: ..`), not a class |
-| `fs-types` | crate name in a panic message of fs-settings |
+| `fs-types` | crate name in a panic message of fs-kernel-settings |
 | `tabindex=0` | BUG, not a class: `.class("tabindex=0")` in file_manager/view/actions.rs tries to set an attribute; to be replaced by a real focus API in step 4 |
 
 ### unmapped

@@ -10,7 +10,7 @@ use fs_notification::{
     ActionId, Category, Message, NoteId, NotificationCode, NotificationSettings, Scope, TEXT_DE,
     TEXT_EN,
 };
-use fs_settings::{Declares, SettingCode};
+use fs_kernel_settings::{Declares, SettingCode};
 
 fn has(text: &str, id: &str) -> bool {
     text.lines().any(|l| l.starts_with(&format!("{id} =")))

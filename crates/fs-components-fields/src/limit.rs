@@ -1,5 +1,5 @@
 //! How many field values a slot of a block takes (the facts of a card, the elements of a detail frame). The block does NOT read
-//! settings and does not depend on `fs-settings`: the limit comes in as a PARAMETER (a checked [`Limit`] handed to the
+//! settings and does not depend on `fs-kernel-settings`: the limit comes in as a PARAMETER (a checked [`Limit`] handed to the
 //! constructor), and the block brings a default as a CONSTANT. What the block also brings, as plain data, is the DECLARATION of
 //! the setting ([`LimitSetting`]: key, default, group, the keys of its words); the host (fs-forms-bind over the settings store)
 //! registers it and hands the effective value in (rule 57: a number a person or an admin could want to change is a default).

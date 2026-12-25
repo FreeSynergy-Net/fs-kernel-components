@@ -149,7 +149,7 @@ fn the_shell_words_have_a_german_twin_for_the_context_menu() {
     assert_eq!(shell_words(&Locale::english())(&unknown), "not-a-shell-key");
 }
 
-/// The literal of `fs-settings` (which may not depend on the commands crate) is the id of the standard command.
+/// The literal of `fs-kernel-settings` (which may not depend on the commands crate) is the id of the standard command.
 #[test]
 fn settings_command_is_the_standard_one() {
     assert_eq!(

@@ -13,7 +13,7 @@ use fs_components_render::{
 };
 use fs_components_styles::StyleId;
 use fs_components_themes::style;
-use fs_settings::{
+use fs_kernel_settings::{
     Catalog, DeclaredKind, Declares, FONT, Kind, MemoryStore, NoSystem, Place, ProgramName, Raw,
     Scope, Settings, SettingsStore, ShellSettings, Value,
 };
@@ -170,7 +170,7 @@ fn the_font_follows_its_setting_and_its_layers() {
 }
 
 /// Layers: the program's value beats the general one, deleting it falls back; the observer is told the effective value
-fn layers(declared: Vec<fs_settings::Declaration>, all: Arc<FontFollows>) {
+fn layers(declared: Vec<fs_kernel_settings::Declaration>, all: Arc<FontFollows>) {
     all.apply("fs.look.font", &choice(STYLE_OWN));
     let store = MemoryStore::default();
     let program = ProgramName::new("tasks").expect("program");

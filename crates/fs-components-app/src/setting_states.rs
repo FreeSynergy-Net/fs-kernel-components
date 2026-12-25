@@ -1,19 +1,19 @@
 //! The states of a setting's element, told from the ruling of its entry (CUT-settings-new-shape §3.1).
 //!
-//! Pattern: Adapter – a ruling of `fs-settings` told to `HasState` of the component base. It stands here because
-//! `fs-settings` is published to the registry and the component base is not; the element itself holds no `if`.
+//! Pattern: Adapter – a ruling of `fs-kernel-settings` told to `HasState` of the component base. It stands here because
+//! `fs-kernel-settings` is published to the registry and the component base is not; the element itself holds no `if`.
 
 use fs_components_commands::TextKey;
 use fs_components_form::capability::{Done, Told};
 use fs_components_form::state::{Allowed, Aspect, HasState, Reason};
 use fs_kernel_decision::{ReasonCode, Reasons, Ruling, Why};
 use fs_kernel_types::contract_name::CheckedName;
-use fs_settings::{
+use fs_kernel_settings::{
     DOES_NOT_FIT, EntryRuling, GLOBAL_ONLY, LOCKED, NO_RIGHT, RULES_NOT_KNOWN, SHIPPED,
     SettingEntry, SettingWhy,
 };
 
-/// §3.1 as data: every reason of `fs-settings` and the aspect it stands on. A code not listed (a rule from outside the
+/// §3.1 as data: every reason of `fs-kernel-settings` and the aspect it stands on. A code not listed (a rule from outside the
 /// crate) closes the writing. The instance lock is a 403 on `Use`, so it draws `locked`.
 const ASPECTS: [(ReasonCode, Aspect); 6] = [
     (LOCKED, Aspect::Use),

@@ -1,5 +1,5 @@
 //! The limit of the facts of a card, as a PARAMETER and a DEFAULT, not as a read setting (rule 57). The block does not read
-//! settings and does not depend on `fs-settings`: the host registers [`FACTS_SETTING`] (key `fs.kanban.card-facts`) with the
+//! settings and does not depend on `fs-kernel-settings`: the host registers [`FACTS_SETTING`] (key `fs.kanban.card-facts`) with the
 //! settings store and builds its cards with [`crate::Card::limited`] and the effective value.
 //!
 //! Why 4: the facts are ONE row in the card (one row for all facts, the card keeps its height); four short values fit the

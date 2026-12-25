@@ -2,7 +2,7 @@
 //! [`Scale`], which the style-to-tokens adapter applies at its seam (`StyleTheme::scaled`).
 //!
 //! Pattern: Decorator (the scale wraps the tokens of a style and changes only their sizes) + Observer ([`ScaleFollows`] is an
-//! `fs_settings::OnChange`, the shape of `StyleFollows`). Deviation: the zoom is a [`Percent`] value object here, not an
+//! `fs_kernel_settings::OnChange`, the shape of `StyleFollows`). Deviation: the zoom is a [`Percent`] value object here, not an
 //! `fs_kernel_types::Quantity` (its dimension registry is no weight for a render crate; the settings kind already holds the range).
 //! 100 percent and compact off are the style's own sizes: pictures stay as they were. A value out of the bounds or of another kind
 //! changes nothing. Layers (program over global, delete falls back) are those of `Settings`: the observer is told the effective value.
@@ -11,7 +11,7 @@ use std::sync::{Mutex, PoisonError, RwLock};
 
 use blinc_core::BlincContextState;
 use fs_components_themes::current_style;
-use fs_settings::{COMPACT, Change, DeclaredKind, OnChange, Value, ZOOM};
+use fs_kernel_settings::{COMPACT, Change, DeclaredKind, OnChange, Value, ZOOM};
 
 use crate::StyleTheme;
 use crate::style_follows::full_key;

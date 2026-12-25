@@ -7,7 +7,7 @@ use blinc_app::windowed::WindowedApp;
 use std::sync::Arc;
 
 use fs_components_render::{SessionSurroundings, StyleFollows, bundle, follow_all, register_fonts};
-use fs_settings::Settings;
+use fs_kernel_settings::Settings;
 
 mod more;
 pub use more::open_more;

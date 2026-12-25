@@ -58,7 +58,7 @@ accepts = [
   { slot = "activate", kind = "command", repeat = 8 },
 ]
 
-# ---- new block (fs-settings draft §6: lock component; built by lane 1). Shows the lock state; the button and the right come
+# ---- new block (fs-kernel-settings draft §6: lock component; built by lane 1). Shows the lock state; the button and the right come
 # from the program (`RecordView.lock`, `RecordView.may`), never from the description.
 [block.lock-toggle]
 accepts = [
