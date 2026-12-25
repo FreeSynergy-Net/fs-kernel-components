@@ -21,9 +21,6 @@ use super::form_create::{can_create, entries_of, open};
 use super::from_rows::{choice_of, wait_of};
 use super::{Labels, Props, Select, Wait};
 
-/// The widget this view is (`widget` of the block `select`).
-pub const WIDGET: &str = "Select";
-
 /// The view of the block `select`.
 #[derive(Clone, Debug, Default)]
 pub struct View {
@@ -40,7 +37,7 @@ impl View {
 
 impl FormView for View {
     fn widget(&self) -> &'static str {
-        WIDGET
+        fs_components_form::widget_names::SELECT
     }
 }
 

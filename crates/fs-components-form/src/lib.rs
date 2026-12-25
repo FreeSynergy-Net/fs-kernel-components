@@ -50,3 +50,4 @@ mod unit_view;
 pub mod view2d;
 pub mod view_choice;
 pub mod viewer;
+pub mod widget_names;

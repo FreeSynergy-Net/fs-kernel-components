@@ -16,7 +16,8 @@ use fs_components_form::form_view::FormView;
 use fs_components_form::form_write::{WriteArg, WriteValue};
 use fs_components_form::page_scope::PageScope;
 use fs_components_widgets::select::STYLES;
-use fs_components_widgets::select::form_view::{View, WIDGET};
+use fs_components_form::widget_names::SELECT as WIDGET;
+use fs_components_widgets::select::form_view::View;
 use select_form_rig::{input, places, rig};
 
 #[test]

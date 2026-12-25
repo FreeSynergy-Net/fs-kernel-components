@@ -2,6 +2,10 @@
 
 Version = tag.
 
+## Unreleased
+
+- **Changed (breaking; AI help, Claude Sonnet 5.5): the name of the widget `select` and the registry words leave `fs-components-widgets`.** `fs_components_widgets::select::form_view::WIDGET` is now `fs_components_form::widget_names::SELECT` (a crate that only asks whether a block is the select does not need the drawing crate), and `fs_components_widgets::named_children::{Keyed, Registry}` are gone without a re-export: import them from `fs_kernel_registry`.
+
 ## 0.19.0
 
 - **Added (additive): the block `grid-table` declares the command slot `cell-edit` (record, field, new value).** The slot is the trigger word `edit` read as `<part>-<word>` with the part `cell`; the real-contract test takes a part gesture as a command slot.
