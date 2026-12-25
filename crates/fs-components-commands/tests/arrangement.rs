@@ -206,5 +206,5 @@ fn resolution_reports_the_problems_of_both() {
             .iter()
             .any(|p| matches!(p, Problem::UnknownCommand { .. }))
     );
-    assert!(problems[0].to_string().contains("locked"));
+    assert!(problems[0].to_string().contains("disabled"));
 }
