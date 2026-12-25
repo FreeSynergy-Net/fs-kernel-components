@@ -70,8 +70,15 @@ fn every_command_slot_of_the_real_contract_is_a_trigger_word() {
     for block in cat.iter() {
         for slot in block.accepts.iter().filter(|s| s.kind == SlotKind::Command) {
             seen += 1;
+            // a trigger word, or `<part>-<word>` (the part is checked against the block's parts when the contract is read)
+            let is_word =
+                |text: &str| TriggerWord::parse(text).is_ok_and(|w| trigger_words().contains(&w));
+            let ends_in_word = slot
+                .name
+                .match_indices('-')
+                .any(|(at, _)| at > 0 && is_word(&slot.name[at + 1..]));
             assert!(
-                TriggerWord::parse(&slot.name).is_ok_and(|w| trigger_words().contains(&w)),
+                is_word(&slot.name) || ends_in_word,
                 "{}.{}",
                 block.name,
                 slot.name
