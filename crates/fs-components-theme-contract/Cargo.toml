@@ -1,0 +1,13 @@
+[package]
+name = "fs-components-theme-contract"
+description = "FreeSynergy theme contract (std only, no toolkit): ThemeRegistry, ThemeRef, ThemeKind, ThemeName and the layered and in-memory registries; unpublished"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+fs-kernel-types.workspace = true
+fs-kernel-registry.workspace = true

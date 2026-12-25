@@ -17,7 +17,7 @@ conformance = []
 csscolorparser = { version = "0.9", default-features = false, features = ["named-colors"] }
 # Where the data folders are (XDG on Linux, the known folders on Windows and macOS).
 dirs.workspace = true
-fs-kernel-catalogs.workspace = true
+fs-components-theme-contract = { path = "../fs-components-theme-contract", version = "0.20.0" }
 # The descriptors of the built-in styles (`themes/<name>/theme.toml`).
 toml = "0.8"
 # The names of the built-in styles are texts (`add_style_texts`); std only.

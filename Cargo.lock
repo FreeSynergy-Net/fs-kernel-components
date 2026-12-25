@@ -2373,10 +2373,18 @@ dependencies = [
  "csscolorparser",
  "dirs",
  "fs-components-catalog",
- "fs-kernel-catalogs",
+ "fs-components-theme-contract",
  "fs-kernel-types",
  "fs-kernel-words",
  "toml 0.8.23",
+]
+
+[[package]]
+name = "fs-components-theme-contract"
+version = "0.20.0"
+dependencies = [
+ "fs-kernel-registry",
+ "fs-kernel-types",
 ]
 
 [[package]]
@@ -2554,19 +2562,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "fs-kernel-catalogs"
-version = "0.9.0"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "feaaeaba0ddcadcd8992d23cdd43986b1af941a7a5a923f839211b0409aa2f24"
-dependencies = [
- "fs-kernel-decision",
- "fs-kernel-formats",
- "fs-kernel-registry",
- "fs-kernel-signing",
- "fs-kernel-types",
-]
-
-[[package]]
 name = "fs-kernel-components"
 version = "0.20.0"
 dependencies = [
@@ -2725,16 +2720,6 @@ dependencies = [
  "fs-kernel-fixture-kit",
  "fs-kernel-interfaces 0.9.0",
  "fs-kernel-registry",
-]
-
-[[package]]
-name = "fs-kernel-signing"
-version = "0.8.7"
-source = "registry+https://github.com/FreeSynergy-Net/fs-crates"
-checksum = "496f639c5a10c0ee0203e4f14d62127d2692782dad9af924c63906d80928a984"
-dependencies = [
- "fs-kernel-registry",
- "fs-kernel-types",
 ]
 
 [[package]]
