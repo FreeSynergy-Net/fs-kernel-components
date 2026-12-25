@@ -238,7 +238,7 @@ impl PeopleState {
             let runs = offered
                 .iter()
                 .find(|c| c.id.as_str() == command)
-                .is_some_and(|c| !c.state.is_locked());
+                .is_some_and(|c| !c.state.is_disabled());
             if !runs {
                 return Ran::Nothing;
             }

@@ -47,9 +47,9 @@ fn locked_needs_a_reason() {
         ]
     );
     let state = Command::new("a", "a").disabled("why").state;
-    assert!(state.is_locked());
+    assert!(state.is_disabled());
     assert_eq!(state.reason().unwrap().as_str(), "why");
-    assert!(!State::Enabled.is_locked());
+    assert!(!State::Enabled.is_disabled());
     assert!(State::Enabled.reason().is_none());
 }
 

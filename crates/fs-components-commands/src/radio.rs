@@ -25,7 +25,7 @@ impl Commands {
     pub fn choose_radio(&mut self, id: &CommandId) -> Result<(), RadioError> {
         let group = match self.get(id) {
             None => return Err(RadioError::Unknown(id.clone())),
-            Some(c) if c.state.is_locked() => return Err(RadioError::Locked(id.clone())),
+            Some(c) if c.state.is_disabled() => return Err(RadioError::Locked(id.clone())),
             Some(c) => match &c.toggle {
                 Toggle::Radio { group, .. } => group.clone(),
                 _ => return Err(RadioError::NotToggle(id.clone())),
@@ -48,7 +48,7 @@ impl Commands {
     pub fn set_check(&mut self, id: &CommandId, value: bool) -> Result<(), RadioError> {
         match self.list.iter_mut().find(|c| &c.id == id) {
             None => Err(RadioError::Unknown(id.clone())),
-            Some(c) if c.state.is_locked() => Err(RadioError::Locked(id.clone())),
+            Some(c) if c.state.is_disabled() => Err(RadioError::Locked(id.clone())),
             Some(c) => match &mut c.toggle {
                 Toggle::Check { on } => {
                     *on = value;

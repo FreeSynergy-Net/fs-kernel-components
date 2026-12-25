@@ -74,9 +74,9 @@ impl ActionButton {
         }
     }
 
-    /// Is it locked (drawn, but a press does nothing)?
+    /// Is it disabled with a reason (drawn, but a press does nothing)?
     #[must_use]
-    pub fn is_locked(&self) -> bool {
+    pub fn is_disabled(&self) -> bool {
         matches!(self.state, ButtonState::Locked(_))
     }
 }

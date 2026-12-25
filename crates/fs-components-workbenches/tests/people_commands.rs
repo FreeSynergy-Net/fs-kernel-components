@@ -80,7 +80,7 @@ fn merge_is_locked_with_a_reason_until_two_are_marked() {
     s.toggle_marking();
     s.toggle_mark("ada");
     let one = merge(&s).unwrap();
-    assert!(one.is_locked(), "one marked is not enough");
+    assert!(one.is_disabled(), "one marked is not enough");
     assert!(one.reason().is_some(), "a locked line always says why");
     s.toggle_mark("bob");
     assert_eq!(merge(&s), Some(State::Enabled));

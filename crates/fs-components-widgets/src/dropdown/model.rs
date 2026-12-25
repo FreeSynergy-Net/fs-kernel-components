@@ -61,7 +61,7 @@ fn line(
     run: &Arc<dyn Fn(&CommandId) + Send + Sync>,
 ) -> Entry {
     let label = say(&command.label);
-    if command.state.is_locked() {
+    if command.state.is_disabled() {
         return Entry::Line {
             label,
             action: None,

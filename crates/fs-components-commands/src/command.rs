@@ -71,9 +71,9 @@ pub enum State {
 }
 
 impl State {
-    /// Is the command locked (`Disabled` or `Unsupported`)?
+    /// Is the command disabled (a reason says why): `Disabled` or `Unsupported` ("not supported" is a reason). Not the same as locked (nobody changes the value).
     #[must_use]
-    pub fn is_locked(&self) -> bool {
+    pub fn is_disabled(&self) -> bool {
         !matches!(self, Self::Enabled)
     }
 
