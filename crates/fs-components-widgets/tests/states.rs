@@ -9,10 +9,11 @@ use std::sync::{Arc, Mutex};
 use blinc_layout::div::div;
 use blinc_layout::prelude::text;
 use common::{Input, layout, serial};
+use fs_components_form::empty_state::EmptyState;
 use fs_components_form::load_state::Load;
 use fs_components_widgets::icon::icon_names;
 use fs_components_widgets::states::{
-    Alert, EmptyState, Labels, PartialNotice, Severity, Skeleton, Surface, TEXTS,
+    Alert, BuildState, Labels, Severity, Skeleton, Surface, TEXTS,
 };
 use fs_kernel_mf2::check_pairs;
 use fs_kernel_words::{Locale, Localized};
@@ -115,7 +116,7 @@ fn without_a_retry_the_failed_surface_has_no_dead_button() {
 fn the_partial_notice_says_how_many_and_lists_what_is_missing() {
     let _g = serial();
     let miss = vec!["Work".to_owned(), "Holidays".to_owned()];
-    let n = PartialNotice::new(&Labels::default(), &miss, 9).id("pn");
+    let n = Labels::default().partial_notice(&miss, 9).id("pn");
     assert_eq!(n.lead(), "2 of 9 could not be shown");
     let tree = layout(n.build(), 480.0, 200.0);
     assert!(tree.query_by_id("pn-text").is_some());

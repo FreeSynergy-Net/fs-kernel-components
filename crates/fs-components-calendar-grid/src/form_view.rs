@@ -8,6 +8,7 @@
 //! the variant is the one the place asks for (`compact`: the small month of a side bar; nothing asked = the full grid).
 //! A click on an item is `activate`, a right click on it `menu`, a click on a free day or time `quick-add` (see `write_events`); the keys only walk the cursor.
 
+use fs_components_core::states::BuildState;
 use std::sync::{Arc, Mutex, PoisonError};
 
 pub use crate::calendar_core::partial_notice;

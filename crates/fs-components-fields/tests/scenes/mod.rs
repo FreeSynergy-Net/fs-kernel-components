@@ -6,15 +6,14 @@
 use blinc_layout::div::{Div, div};
 use blinc_layout::prelude::text;
 use fs_components_fields::controls::{STYLES as CONTROL_STYLES, Segmented, Switch, SwitchState};
+use fs_components_form::empty_state::EmptyState;
 use fs_components_styles::StyleId;
 use fs_components_styles::styles::block_tokens;
 use fs_components_widgets::dialogs::{
     ChoiceDialog, ChoiceOption, ConfirmDialog, Labels, LicenseDialog, modal,
 };
 use fs_components_widgets::icon::icon_names;
-use fs_components_widgets::states::{
-    Alert, EmptyState, Labels as StateLabels, PartialNotice, Severity, Skeleton,
-};
+use fs_components_widgets::states::{Alert, BuildState, Labels as StateLabels, Severity, Skeleton};
 use fs_components_widgets::toast::{Labels as ToastLabels, Toast, Toasts};
 
 /// The themes: every style light, every style but Craft (dark by nature) dark.
@@ -218,9 +217,9 @@ fn states_scene() -> Div {
                 .build(),
         )
         .child(
-            PartialNotice::new(&l, &missing, 9)
+            l.partial_notice(&missing, 9)
                 .id("pn")
-                .retry(&l, || {})
+                .retry(&l.retry, || {})
                 .build(),
         )
         .child(

@@ -9,9 +9,10 @@ mod common;
 use std::sync::{Arc, Mutex};
 
 use common::{Input, background, draw, ink, layout, serial};
+use fs_components_form::empty_state::EmptyState;
 use fs_components_form::page_scope::{MemoryScope, PageScope};
 use fs_components_widgets::icon::icon_names;
-use fs_components_widgets::states::EmptyState;
+use fs_components_widgets::states::BuildState;
 
 const W: u32 = 520;
 const H: u32 = 240;

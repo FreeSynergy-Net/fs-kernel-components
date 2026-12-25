@@ -4,9 +4,9 @@
 //!
 //! Intended mutant: a line `shell-undo` or `shell-redo` is missing in a language file or repeats its key.
 
-use fs_components_app::TEXTS;
 use fs_components_commands::standard::{REDO, UNDO};
 use fs_components_commands::standard_commands;
+use fs_components_form::shell::TEXTS;
 use fs_kernel_mf2::{Mf2Texts, Source, check_pairs};
 use fs_kernel_words::{Args, Locale, TextId, Words};
 

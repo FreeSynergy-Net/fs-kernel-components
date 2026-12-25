@@ -5,6 +5,7 @@
 //! Pattern: Abstract Factory (`View`) + Adapter (rows by channel in, a [`Timeline`] over a swappable source out). The timeline only
 //! shows the plan: the form's `move` is not used. The place gives no zoom yet (`DrawCtx.place`, C2-V1), so the standard zoom (weeks) holds.
 
+use fs_components_core::states::BuildState;
 use std::sync::{Arc, Mutex, PoisonError};
 
 use blinc_layout::div::{Div, div};

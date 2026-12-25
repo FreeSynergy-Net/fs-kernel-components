@@ -3,9 +3,9 @@
 //! Pattern: State (the enum) + Strategy (the caller's `ready` closure draws the content). One place decides which surface goes
 //! with which state, so every program shows empty, loading, failed and partial the same way:
 //! - `Loading`: the [`Skeleton`] (the content keeps its place, nothing jumps when it arrives);
-//! - `Empty`: the [`EmptyState`] the caller configured (words and action are the caller's);
+//! - `Empty`: the [`EmptyState`](fs_components_form::empty_state::EmptyState) the caller configured (words and action are the caller's);
 //! - `Failed(reason)`: an [`Alert`] with the reason and "Try again" (the retry is the caller's);
-//! - `Partial`: the content AND a [`PartialNotice`] above it (what is there is shown and usable);
+//! - `Partial`: the content AND a [`PartialNotice`](fs_components_form::partial_notice::PartialNotice) above it (what is there is shown and usable);
 //! - `Ready`: the content.
 
 use std::sync::Arc;
@@ -13,11 +13,11 @@ use std::sync::Arc;
 use blinc_layout::div::{Div, div};
 
 use super::alert::Alert;
-use super::empty::EmptyState;
+use super::build_state::BuildState;
 use super::labels::Labels;
-use super::partial::PartialNotice;
 use super::skeleton::Skeleton;
 
+use fs_components_form::empty_state::EmptyState;
 use fs_components_form::load_state::Load;
 
 /// The surfaces for one place (a list, a grid): its empty surface, its retry and its placeholder.
@@ -75,7 +75,7 @@ impl Surface {
             ),
             Load::Empty => div()
                 .id(id)
-                .child(self.empty.clone().id(&format!("{id}-empty")).render()),
+                .child(self.empty.clone().id(&format!("{id}-empty")).build()),
             Load::Failed(reason) => {
                 let retry = self.retry.clone();
                 let alert = Alert::new(super::Severity::Error, reason)
@@ -88,12 +88,14 @@ impl Surface {
                 div().id(id).child(alert.render())
             }
             Load::Partial { missing, total } => {
-                let mut notice =
-                    PartialNotice::new(&self.labels, missing, *total).id(&format!("{id}-partial"));
+                let mut notice = self
+                    .labels
+                    .partial_notice(missing, *total)
+                    .id(&format!("{id}-partial"));
                 if let Some(act) = self.retry.clone() {
-                    notice = notice.retry(&self.labels, move || act());
+                    notice = notice.retry(&self.labels.retry, move || act());
                 }
-                div().id(id).child(notice.render()).child(ready())
+                div().id(id).child(notice.build()).child(ready())
             }
             Load::Ready => div().id(id).child(ready()),
         }

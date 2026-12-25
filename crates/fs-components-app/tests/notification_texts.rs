@@ -5,8 +5,8 @@
 //! Intended mutant (drawn, see BERICHT-a1.md r1): a label of `notification_commands()` has no line in the text files, or an option of
 //! `urgency` has none (`every_text_of_the_notification_commands_exists_in_both_languages`).
 
-use fs_components_app::TEXTS;
 use fs_components_commands::{ParamType, notification_commands};
+use fs_components_form::shell::TEXTS;
 use fs_kernel_mf2::{Mf2Texts, Source};
 use fs_kernel_words::{Args, Locale, TextId, Words};
 

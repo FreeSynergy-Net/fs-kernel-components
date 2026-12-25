@@ -18,8 +18,8 @@ use fs_kernel_words::{Args, Locale, TextId, Words};
 
 use crate::error::AppError;
 use crate::language::{LanguageChoice, LanguageControl, Scope};
-use crate::texts::{language_name, shell_texts};
 use fs_components_form::hosted_menu::{Menu, MenuEntry};
+use fs_components_form::shell::{language_name, say, shell_texts};
 
 pub(crate) const QUIT: &str = "fs.quit";
 const HELP: &str = "fs.help";
@@ -175,10 +175,6 @@ pub(crate) struct Installed {
 
 /// The shell state for the standard menus.
 pub(crate) type Slot = Arc<Mutex<Option<Installed>>>;
-
-pub(crate) fn say(texts: &Mf2Texts, id: &str) -> String {
-    texts.say(&TextId::new(id), &Args::new()).text().to_owned()
-}
 
 fn language_menu(texts: &Mf2Texts, control: &dyn LanguageControl) -> MenuEntry {
     let now = control.current(Scope::Program);

@@ -21,8 +21,9 @@ use fs_components_app::commands::{
     Arrangement, Command, Commands, KeyNames, Keymap, MenuItem, Platform, TextKey, resolve,
     standard_menubar, with_standard,
 };
-use fs_components_app::{AppWidget, ModelTexts, shell_words};
+use fs_components_app::{AppWidget, ModelTexts};
 use fs_components_form::hosted_menu::Menu;
+use fs_components_form::shell::shell_words;
 use fs_kernel_words::Locale;
 use menu_common::Harness;
 use shortcuts_common::{key, log};

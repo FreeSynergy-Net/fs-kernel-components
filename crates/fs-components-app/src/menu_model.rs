@@ -5,11 +5,6 @@
 //! is shown for the platform and language. Programs that build [`MenuEntry`] by hand are unchanged; this is one more way in.
 
 use fs_components_commands::{Command, KeyNames, Platform, Resolved, TextKey, Toggle};
-
-use fs_kernel_words::Locale;
-
-use crate::standard::say;
-use crate::texts::shell_texts;
 use fs_components_form::hosted_menu::{Menu, MenuEntry};
 
 /// What turns the keys of the model into what a line shows.
@@ -93,39 +88,4 @@ fn command_entry(command: &Command, texts: &ModelTexts<'_>) -> MenuEntry {
         Some(reason) => entry.disabled_because((texts.say)(reason)),
         None => entry,
     }
-}
-
-/// The shell's own words (`shell-*` keys: the standard menus, "More options") in `locale`, as a function a program calls first in
-/// the `say` of its [`ModelTexts`]: `|key| if key.as_str().starts_with("shell-") { shell(key) } else { mine(key) }`. A key the
-/// shell does not know comes back as itself.
-pub fn shell_words(locale: &Locale) -> impl Fn(&TextKey) -> String + use<> {
-    let texts = shell_texts(locale);
-    move |key| {
-        let said = fs_kernel_words::Words::say(
-            &texts,
-            &key.as_str().into(),
-            &fs_kernel_words::Args::new(),
-        );
-        if said.is_found() {
-            said.text().to_owned()
-        } else {
-            key.as_str().to_owned()
-        }
-    }
-}
-
-/// The words of the modifier keys in `locale`, from the shell's MF2 texts (`shell-key-*`); a language without a file comes in
-/// English (ADR 0057).
-pub fn key_names(locale: &Locale) -> KeyNames {
-    let texts = shell_texts(locale);
-    KeyNames::new(
-        say(&texts, "shell-key-control"),
-        say(&texts, "shell-key-alt"),
-        say(&texts, "shell-key-shift"),
-        say(&texts, "shell-key-meta"),
-    )
-    .key("Delete", say(&texts, "shell-key-delete"))
-    .key("Backspace", say(&texts, "shell-key-backspace"))
-    .key("PageUp", say(&texts, "shell-key-pageup"))
-    .key("PageDown", say(&texts, "shell-key-pagedown"))
 }

@@ -11,9 +11,9 @@ use crate::error::AppError;
 use crate::menu_overlay;
 use crate::menu_view::{Callbacks, OnChoose, OnSub, OnTrigger};
 use crate::shell::Shell;
-use crate::texts::shell_texts;
 use crate::widget::{AppWidget, locked};
 use fs_components_form::hosted_menu::Menu;
+use fs_components_form::shell::shell_texts;
 use fs_components_form::status::Status;
 use fs_kernel_words::Locale;
 
@@ -80,7 +80,7 @@ impl AppWidget {
         let locale = self
             .with_standard(|s| s.locale.clone())
             .unwrap_or_else(Locale::english);
-        crate::standard::say(&shell_texts(&locale), "shell-head")
+        fs_components_form::shell::say(&shell_texts(&locale), "shell-head")
     }
 
     /// Reads the menu at the press, so a handler kept by an old element still opens what is current.

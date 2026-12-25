@@ -8,7 +8,8 @@ use blinc_core::Rect;
 use blinc_layout::canvas::{Canvas, canvas};
 use blinc_layout::div::{Div, div};
 use blinc_layout::text::text;
-use fs_components_core::states::EmptyState;
+use fs_components_core::states::BuildState;
+use fs_components_form::empty_state::EmptyState;
 
 use crate::SceneMount;
 use crate::board::State;

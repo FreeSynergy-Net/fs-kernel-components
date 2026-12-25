@@ -30,7 +30,7 @@ impl BlincOverlays {
         if said != key {
             return said;
         }
-        crate::texts::shell_texts(&fs_kernel_words::Locale::english())
+        fs_components_form::shell::shell_texts(&fs_kernel_words::Locale::english())
             .say(
                 &fs_kernel_words::TextId::new(key),
                 &fs_kernel_words::Args::new(),

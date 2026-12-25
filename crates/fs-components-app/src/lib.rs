@@ -44,7 +44,6 @@ mod status_panel;
 mod styles;
 mod surface;
 mod system_clipboard;
-mod texts;
 mod view;
 mod widget;
 mod widget_menu;
@@ -65,7 +64,7 @@ pub use fs_components_replay as replay;
 pub use fs_components_widgets::Element;
 pub use language::{FileLanguageControl, LanguageChoice, LanguageControl, Scope};
 
-pub use menu_model::{ModelTexts, key_names, menu_from_model, shell_words};
+pub use menu_model::{ModelTexts, menu_from_model};
 
 /// The command model the menus can be built from (`Command`, `Arrangement`, `resolve`, shortcuts, conflicts).
 pub use fs_components_commands as commands;
@@ -79,6 +78,5 @@ pub use standard::{FrontendItem, StandardCallbacks, StandardMenus};
 pub use styles::{MIN_WINDOW, min_surface};
 pub use surface::{Screen, Surface};
 pub use system_clipboard::SystemClipboard;
-pub use texts::TEXTS;
 pub use widget::{AppWidget, SharedClipboard};
 pub use window::{WindowOptions, follow_settings, launch, open_more};

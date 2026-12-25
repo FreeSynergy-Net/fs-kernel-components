@@ -8,6 +8,7 @@
 //! sources the same way. Limit: nothing here animates (the skeleton does not pulse).
 
 mod alert;
+mod build_state;
 mod empty;
 mod labels;
 mod load;
@@ -20,10 +21,9 @@ mod styles;
 pub const STROKE: f32 = 1.8;
 
 pub use alert::{Act, Alert};
-pub use empty::EmptyState;
+pub use build_state::BuildState;
 pub use labels::{Labels, TEXTS};
 pub use load::Surface;
-pub use partial::PartialNotice;
 pub use severity::Severity;
 pub use skeleton::Skeleton;
 pub use styles::STYLES;

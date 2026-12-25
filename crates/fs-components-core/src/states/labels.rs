@@ -2,6 +2,7 @@
 //!
 //! Pattern: Factory method (`Localized::for_locale`) over embedded `MessageFormat` 2 files (ADR 0057); `Default` is English.
 
+use fs_components_form::partial_notice::PartialNotice;
 use fs_kernel_mf2::{Mf2Texts, Source, language_files};
 use fs_kernel_words::{Args, Locale, Localized, TextId, Words};
 
@@ -48,6 +49,14 @@ impl Labels {
             )
             .text()
             .to_owned()
+    }
+}
+
+impl Labels {
+    /// A notice that `missing.len()` of `total` could not be shown; `missing` are their names (a calendar, a source). Add the
+    /// button with `.retry(&labels.retry, handler)`.
+    pub fn partial_notice(&self, missing: &[String], total: usize) -> PartialNotice {
+        PartialNotice::new(&self.partial(missing.len(), total), missing)
     }
 }
 

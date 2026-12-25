@@ -10,9 +10,9 @@ use crate::AppWidget;
 use crate::error::AppError;
 use crate::language::{LanguageChoice, LanguageControl, Scope};
 use crate::standard::{
-    FRONTEND, FrontendItem, Installed, LANGUAGE, QUIT, StandardCallbacks, StandardMenus, build, say,
+    FRONTEND, FrontendItem, Installed, LANGUAGE, QUIT, StandardCallbacks, StandardMenus, build,
 };
-use crate::texts::shell_texts;
+use fs_components_form::shell::{say, shell_texts};
 use fs_components_form::status::Status;
 
 impl AppWidget {
