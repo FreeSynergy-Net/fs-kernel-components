@@ -70,8 +70,11 @@ fn nineteen_blocks_name_their_form_and_the_rest_none() {
     );
     // contract 0.22: ONE picture from the optional channel `media` (a content reference the host resolves)
     assert_eq!(forms_of(&c, "picture-view"), ["single-record@^1.2.0"]);
-    // contract 0.24: the graph of nodes with named ports reads its own form
-    assert_eq!(forms_of(&c, "graph"), ["graph@^1.0.0"]);
+    // contract 0.25: the graph of nodes with named ports reads three forms, one row set each (nodes, edges, node kinds)
+    assert_eq!(
+        forms_of(&c, "graph"),
+        ["graph@^1.0.0", "graph-edges@^1.0.0", "graph-kinds@^1.0.0"]
+    );
     // contract 0.23: the messages of a conversation, from optional channels of `rows`
     assert_eq!(forms_of(&c, "message-thread"), ["rows@^1.0.0"]);
     // contract 0.19: the base of the list kinds reads rows like the table

@@ -398,7 +398,7 @@ states = ["selected", "hover", "focus", "busy", "empty", "refused", "blocked", "
 # every node KIND; the kinds are data (the `node-kinds` records: ports named by words, icon name, colour token, card sections), never code.
 # An edge joins (node, port) with (node, port); a port is named by a word of the kind (an arm word such as `yes`), never by its place, so a
 # reorder renames nothing. A lane is the value of the field bound to `node-lane` (one lane per distinct value, drawn as columns); a group
-# is a box over member nodes. The first slice is read only: `select`, `activate`, `menu`, `move`, `connect` and `view` are reported and the
+# is the box over the nodes with one value of `node-group`. THREE forms, one row set each (a form is one source): `graph` the nodes, `graph-edges` the edges, `graph-kinds` the node kinds. The first slice is read only: `select`, `activate`, `menu`, `move`, `connect` and `view` are reported and the
 # host may ignore them; the names stay fixed for the editing slices. The picture of the editing core is the foreign node editor (wrapped, never copied).
 accepts = [
   { slot = "nodes", kind = "records", required = true },
@@ -425,9 +425,6 @@ accepts = [
   { slot = "node-kind-output", kind = "value", basic = ["text"], role = "compact", cardinality = "multiple", within = "node-kinds" },
   { slot = "node-kind-icon", kind = "value", basic = ["text"], role = "compact", within = "node-kinds" },
   { slot = "node-kind-token", kind = "value", basic = ["text"], role = "compact", within = "node-kinds" },
-  { slot = "groups", kind = "records" },
-  { slot = "group-label", kind = "value", basic = ["text"], role = "display", within = "groups", required = true },
-  { slot = "group-badge", kind = "value", basic = ["text"], role = "compact", within = "groups" },
   { slot = "select", kind = "command", within = "nodes", args = ["node"] },
   { slot = "move", kind = "command", within = "nodes", args = ["node", "x", "y"] },
   { slot = "connect", kind = "command", within = "nodes", args = ["from-node", "from-port", "to-node", "to-port"] },
@@ -435,7 +432,7 @@ accepts = [
   { slot = "menu", kind = "command", within = "nodes", repeat = 8 },
   { slot = "view", kind = "command", args = ["x", "y", "zoom"] },
 ]
-forms = ["graph@^1.0.0"]
+forms = ["graph@^1.0.0", "graph-edges@^1.0.0", "graph-kinds@^1.0.0"]
 naming = "own"
 reason = "Nodes with named ports and edges between ports on one plane, one component for every node kind; neither ARIA nor Open UI has a component of this shape."
 scope = "block"
