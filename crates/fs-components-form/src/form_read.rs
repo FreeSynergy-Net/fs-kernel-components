@@ -13,6 +13,7 @@ use crate::referent::{Referent, ShownText};
 
 /// The type a reference field points to: the ONE word of the contract, re-exported so that a reader needs no own requirement.
 pub use fs_kernel_interfaces::module::TargetType;
+use fs_kernel_types::contract_name::KindName;
 
 mod field_info;
 mod lane_choice;
@@ -33,6 +34,9 @@ pub struct FormRow {
     pub values: Vec<(String, Vec<FieldValue>)>,
     /// What the module lets the asking person do with this record: the keys of its commands (`card.move`). No statement = nothing.
     pub may: Vec<String>,
+    /// The kind of the record as the object host resolved it from the store; `None` when the source did not say (a row of an old
+    /// sender). Never guessed from a name or a reference text.
+    pub kind: Option<KindName>,
 }
 
 impl FormRow {
@@ -46,6 +50,7 @@ impl FormRow {
                 .map(|(c, v)| ((*c).to_owned(), vec![FieldValue::new(c, v)]))
                 .collect(),
             may: Vec::new(),
+            kind: None,
         }
     }
 
@@ -91,7 +96,15 @@ impl FormRow {
             key: key.to_owned(),
             values: by_channel,
             may,
+            kind: None,
         }
+    }
+
+    /// The same row with the kind the object host resolved for its record.
+    #[must_use]
+    pub fn of_kind(mut self, kind: KindName) -> Self {
+        self.kind = Some(kind);
+        self
     }
 
     /// The same row with the commands the person may use on it.

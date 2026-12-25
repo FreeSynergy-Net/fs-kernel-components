@@ -4,6 +4,7 @@ Version = tag.
 
 ## Unreleased
 
+- **Added (additive; AI help, Claude Sonnet 5.5): `FormRow::kind: Option<KindName>`.** The kind of the record as the object host resolved it from the store (`FormRow::of_kind` sets it); `None` when the source did not say it, never guessed from a name or a reference text. Nothing reads it yet; the reader that refuses a row without a kind is the host's.
 - **Changed (breaking; AI help, Claude Sonnet 5.5): the name of the widget `select` and the registry words leave `fs-components-widgets`.** `fs_components_widgets::select::form_view::WIDGET` is now `fs_components_form::widget_names::SELECT` (a crate that only asks whether a block is the select does not need the drawing crate), and `fs_components_widgets::named_children::{Keyed, Registry}` are gone without a re-export: import them from `fs_kernel_registry`.
 
 ## 0.19.0
