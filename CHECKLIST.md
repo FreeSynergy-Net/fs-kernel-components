@@ -545,7 +545,7 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] 21.12. Look keys merged to two readers · Look keys style and scheme are the only survivors; theme and color-scheme are dropped; the starter must delete its copies of the dropped keys (started)
 - [ ] 21.12. Look settings readers: icon set, font, scale, motion · each look setting gets an observer reader over the existing settings change hook, with a declared key and test; four visible settings answer "settings is poor"
 - [ ] 21.12. Machine translation later (not in this cut) · Machine translation runs (ADR 0053) read the missing-translation list later; not built now
-- [ ] 21.12. Manual check of Enter, Space and yes-no buttons before release · Check Enter, Space, Shift plus Enter and the yes and no buttons by hand in a real Blinc window (picture or recording) before the release
+- [ ] 21.12. Manual check of Enter, Space and yes-no buttons before release · Check Enter, Space, Shift plus Enter and the yes and no buttons by hand in a real Blinc window (picture or recording) before the first release that a program shows to people (a person with a display does it and ticks this line with where the recording is); the library release 0.19.0 did not open a window and does not claim it
 - [ ] 21.12. Map and charts have no component block yet · The map needs a form and a binding; charts need a block (findings 17 and 18 of the component stock)
 - [ ] 21.12. Map component reads tiles through the tile source trait · the old tile-bytes port is replaced by the new source trait via a temporary adapter, and the mercator copy moves to the coverage type
 - [ ] 21.12. Map layer paint has its own standard · map styles follow the MapLibre style spec and belong to the maps cut, not here

@@ -2,8 +2,10 @@
 
 Version = tag.
 
-## Unreleased
+## 0.19.0
 
+- **Added (additive): the block `grid-table` declares the command slot `cell-edit` (record, field, new value).** The slot is the trigger word `edit` read as `<part>-<word>` with the part `cell`; the real-contract test takes a part gesture as a command slot.
+- **Known gap (not a change): the slot `cell-edit` of the block `grid-table` is declared in the contract (record, field, new value), but the `GridTable` view does not send it yet.** A host that wants a cell edit through this slot cannot have it from this release; the card to wire it (and then to add `edits` to the `has` of the block) is in the CHECKLIST.
 - **Changed (BREAKING for the block `graph`, contract 0.25.0; AI help, Claude Sonnet 5.5): the block `graph` reads THREE forms, one row set each.** `graph` (the nodes), `graph-edges` (the edges), `graph-kinds` (the node kinds); a form is one source, so the rows of 0.24.0 in one form could not be bound. The `groups` records slot and its two value slots are gone: a group is the box over the nodes with one value of `node-group`. Nothing drew the block yet.
 - **Added (additive; AI help, Claude Sonnet 5.5): block contract 0.24.0, the new block `graph`.** Nodes with named ports and edges between `(node, port)` pairs, node kinds as data (`node-kinds` records: input and output port words, icon name, colour token), cards with a title, a badge and sections, groups, lanes by the value of the field bound to `node-lane`, zoom and pan. One component for every kind of node (workflow steps, a media chain, the classes of a program); it reads the form `graph@^1.0.0`. The slots `select`, `move`, `connect`, `activate`, `menu` and `view` are reported (the first slice is read only and the host may ignore them). The block is declared; the drawing component is not built yet.
 - **Changed (BREAKING; AI help, Claude Sonnet 5.5): `ButtonState::Locked` is `ButtonState::Disabled` and `RadioError::Locked` is `RadioError::Disabled`.** The same word as `State::is_disabled` (locked now means only: nobody changes the value). Also `Choice::Locked` (context menu) is `Choice::Disabled` and `Problem::LockedWithoutReason` is `Problem::DisabledWithoutReason` (its message says "disabled without a reason"). Move: rename the variant at every match and construction; no alias.
