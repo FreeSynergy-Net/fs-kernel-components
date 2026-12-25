@@ -2,6 +2,7 @@
 
 These are the open items for this repo, moved here from the program checklist.
 
+- [ ] 25.12. A `diagram` block over the shared canvas crates (`fs-components-canvas`, `fs-components-canvas-blinc`), shared with the whiteboard: nodes with a title and a description, typed edges, layout as data, zoom and pan. First it shows a SOURCE VIEW (the crate graph read from the module source: workspace members and dependency edges); later the diagram objects of the module `diagram` (class, interface, relation, package, layout, view; an element references a source fact by id and never copies it). Also for the code program: the open-at-line link of the code editor and the split frame of the workbench (side, main, bottom panel).
 - [ ] 25.12. The block `grid-table` declares the slot `cell-edit` (record, field, new value), but the `GridTable` view does not send it yet: wire it (then add `edits` to the `has` of the block), or say in the release notes of 0.19.0 that it does not send it. Before the 0.19.0 release.
 - [ ] 25.12. Fold `State::Unsupported` into `Disabled` with a reason (one disabled state; the reason says why it is unsupported); then `is_disabled` has one case.
 - [ ] 25.12. `Mode::Locked` must carry the reason, who set it and when (a human sets and lifts it), otherwise rename it `ReadOnly`; it keeps its name until then (7 standard state words, no 8th).
