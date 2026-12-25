@@ -2,6 +2,7 @@
 
 These are the open items for this repo, moved here from the program checklist.
 
+- [ ] 25.12. The block `grid-table` declares the slot `cell-edit` (record, field, new value), but the `GridTable` view does not send it yet: wire it (then add `edits` to the `has` of the block), or say in the release notes of 0.19.0 that it does not send it. Before the 0.19.0 release.
 - [ ] 25.12. Fold `State::Unsupported` into `Disabled` with a reason (one disabled state; the reason says why it is unsupported); then `is_disabled` has one case.
 - [ ] 25.12. `Mode::Locked` must carry the reason, who set it and when (a human sets and lifts it), otherwise rename it `ReadOnly`; it keeps its name until then (7 standard state words, no 8th).
 - [ ] 24.12. /tmp rule (CLAUDE.md §6, Advisor1+2): 72 files of this repo write into std::env::temp_dir() (/tmp), for example crates/fs-components-app/tests/*_pictures.rs and src/new_file.rs, src/frame_log_tests.rs (find them with grep -rl 'std::env::temp_dir()' crates); move them all to the target dir (env!("CARGO_TARGET_TMPDIR") in tests, a test-only folder under the cargo target in unit tests) in one small commit.
