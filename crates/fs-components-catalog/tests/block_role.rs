@@ -34,7 +34,7 @@ fn the_sidebar_is_a_composition_and_a_normal_block_is_an_element() {
 fn a_word_the_contract_does_not_know_is_refused() {
     let files = [("x.toml", "[block.a]\naccepts = []\nrole = \"screen\"\n")];
     let read = BlockCatalog::read(
-        "[contract]\nversion = \"0.23.0\"\n[vocabulary]\nstates = [\"default\"]\n",
+        "[contract]\nversion = \"0.24.0\"\n[vocabulary]\nstates = [\"default\"]\n",
         &files,
     );
     assert!(read.is_err());

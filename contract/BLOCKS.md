@@ -2,7 +2,7 @@
 
 Generated from `contract/blocks/*.toml` by `contract/render`. Do not edit.
 
-Contract version: **0.23.0**
+Contract version: **0.24.0**
 
 ## General blocks (73)
 
@@ -82,7 +82,7 @@ Contract version: **0.23.0**
 | `treegrid` | aria `treegrid` | `root`, `mark` | `expanded`, `collapsed` | none | A grid whose rows open and close; the rows and cells are those of grid, a parent row carries a triangle. |
 | `workbench` | own name | `root`, `toolbar`, `side`, `work`, `main`, `body`, `status`, `preview`, `tree`, `panel`, `band`, `empty`, `partial` | `busy`, `empty`, `invalid` | none | The working surface of a program: toolbar, side, main area with its body, status. |
 
-## Block-specific blocks (one widget or crate) (53)
+## Block-specific blocks (one widget or crate) (54)
 
 | Block | Name from | Parts | States | Variants | Summary |
 |---|---|---|---|---|---|
@@ -117,6 +117,7 @@ Contract version: **0.23.0**
 | `file-chooser` | own name | `root`, `row`, `state`, `problem`, `provisional`, `prompt`, `title`, `buttons` | `waiting`, `failed` | none | The button that opens the file dialog and shows the choice, and the path field that stands in, marked provisional, where no dialog exists. |
 | `file-preview` | own name | `root`, `head`, `title`, `fact`, `label`, `value`, `mark`, `marks`, `note`, `text`, `refused` | `default`, `busy` | none | The preview of a file: title, facts, text, or the reason it is refused. |
 | `file-tile` | own name | `root`, `icon`, `name`, `line`, `badge`, `mark`, `marks`, `plain`, `grid`, `empty` | `selected`, `hover`, `focus`, `cursor` | none | One file or folder as a tile with icon, name and a line of facts. |
+| `graph` | own name | `root`, `viewport`, `lane`, `group`, `node`, `node-title`, `node-badge`, `node-section`, `port`, `edge`, `edge-label`, `empty` | `selected`, `hover`, `focus`, `busy`, `empty`, `refused`, `blocked`, `disabled`, `unsupported` | none | A graph: nodes drawn as cards (title, badge, sections) with named ports, curved edges between ports, groups, lanes by a field, zoom and pan; the kinds of nodes are data. |
 | `head-bar` | own name | `root`, `left`, `title`, `right`, `button` | `hover`, `focus`, `on` | none | The bar on top of an area: buttons at both ends and a title between them. |
 | `lightbox` | own name | `root`, `bar`, `body`, `stage`, `caption`, `count`, `note` | `open`, `busy` | none | Pictures full-window with a bar, caption and count. |
 | `map` | own name | `attribution`, `controls`, `control` | `default`, `busy`, `invalid` | none | The map: attribution line and the zoom controls (tiles are drawn, not styled). |

@@ -393,6 +393,57 @@ summary_de = "Die Zeichenfl\u00e4che: Elemente an ihren Pl\u00e4tzen, Verbindung
 parts = ["root", "viewport", "backdrop", "item", "item-title", "handle", "link", "link-label", "note", "band", "ghost", "line", "toolbox", "tool", "empty"]
 states = ["selected", "hover", "focus", "busy", "empty", "refused", "blocked", "disabled", "unsupported"]
 
+[block.graph]
+# A graph of nodes with named ports and edges between ports (workflow steps, a media chain, the classes of a program). ONE component for
+# every node KIND; the kinds are data (the `node-kinds` records: ports named by words, icon name, colour token, card sections), never code.
+# An edge joins (node, port) with (node, port); a port is named by a word of the kind (an arm word such as `yes`), never by its place, so a
+# reorder renames nothing. A lane is the value of the field bound to `node-lane` (one lane per distinct value, drawn as columns); a group
+# is a box over member nodes. The first slice is read only: `select`, `activate`, `menu`, `move`, `connect` and `view` are reported and the
+# host may ignore them; the names stay fixed for the editing slices. The picture of the editing core is the foreign node editor (wrapped, never copied).
+accepts = [
+  { slot = "nodes", kind = "records", required = true },
+  { slot = "node-kind", kind = "value", basic = ["text"], role = "compact", within = "nodes", required = true },
+  { slot = "node-label", kind = "value", basic = ["text"], role = "display", within = "nodes", required = true },
+  { slot = "node-subtitle", kind = "value", basic = ["text"], role = "compact", within = "nodes" },
+  { slot = "node-badge", kind = "value", basic = ["text"], role = "compact", within = "nodes" },
+  { slot = "node-lane", kind = "value", basic = ["text"], role = "compact", within = "nodes" },
+  { slot = "node-group", kind = "value", basic = ["text"], role = "compact", within = "nodes" },
+  { slot = "node-section", kind = "value", basic = ["text"], role = "compact", cardinality = "multiple", within = "nodes" },
+  { slot = "node-x", kind = "value", basic = ["any"], role = "compact", within = "nodes" },
+  { slot = "node-y", kind = "value", basic = ["any"], role = "compact", within = "nodes" },
+  { slot = "node-lock", kind = "lock", within = "nodes" },
+  { slot = "edges", kind = "records", required = true },
+  { slot = "edge-from-node", kind = "value", basic = ["text"], role = "compact", within = "edges", required = true },
+  { slot = "edge-from-port", kind = "value", basic = ["text"], role = "compact", within = "edges", required = true },
+  { slot = "edge-to-node", kind = "value", basic = ["text"], role = "compact", within = "edges", required = true },
+  { slot = "edge-to-port", kind = "value", basic = ["text"], role = "compact", within = "edges", required = true },
+  { slot = "edge-label", kind = "value", basic = ["text"], role = "display", within = "edges" },
+  { slot = "edge-state", kind = "value", basic = ["text"], role = "compact", within = "edges" },
+  { slot = "node-kinds", kind = "records", required = true },
+  { slot = "node-kind-name", kind = "value", basic = ["text"], role = "compact", within = "node-kinds", required = true },
+  { slot = "node-kind-input", kind = "value", basic = ["text"], role = "compact", cardinality = "multiple", within = "node-kinds" },
+  { slot = "node-kind-output", kind = "value", basic = ["text"], role = "compact", cardinality = "multiple", within = "node-kinds" },
+  { slot = "node-kind-icon", kind = "value", basic = ["text"], role = "compact", within = "node-kinds" },
+  { slot = "node-kind-token", kind = "value", basic = ["text"], role = "compact", within = "node-kinds" },
+  { slot = "groups", kind = "records" },
+  { slot = "group-label", kind = "value", basic = ["text"], role = "display", within = "groups", required = true },
+  { slot = "group-badge", kind = "value", basic = ["text"], role = "compact", within = "groups" },
+  { slot = "select", kind = "command", within = "nodes", args = ["node"] },
+  { slot = "move", kind = "command", within = "nodes", args = ["node", "x", "y"] },
+  { slot = "connect", kind = "command", within = "nodes", args = ["from-node", "from-port", "to-node", "to-port"] },
+  { slot = "activate", kind = "command", within = "nodes" },
+  { slot = "menu", kind = "command", within = "nodes", repeat = 8 },
+  { slot = "view", kind = "command", args = ["x", "y", "zoom"] },
+]
+forms = ["graph@^1.0.0"]
+naming = "own"
+reason = "Nodes with named ports and edges between ports on one plane, one component for every node kind; neither ARIA nor Open UI has a component of this shape."
+scope = "block"
+summary = "A graph: nodes drawn as cards (title, badge, sections) with named ports, curved edges between ports, groups, lanes by a field, zoom and pan; the kinds of nodes are data."
+summary_de = "Ein Graph: Knoten als Karten (Titel, Marke, Abschnitte) mit benannten Anschl\u00fcssen, geschwungene Kanten zwischen Anschl\u00fcssen, Gruppen, Bahnen nach einem Feld, Zoom und Verschieben; die Knotenarten sind Daten."
+parts = ["root", "viewport", "lane", "group", "node", "node-title", "node-badge", "node-section", "port", "edge", "edge-label", "empty"]
+states = ["selected", "hover", "focus", "busy", "empty", "refused", "blocked", "disabled", "unsupported"]
+
 [block.timeline]
 accepts = []
 forms = ["bars-in-time@^1.0.0"]

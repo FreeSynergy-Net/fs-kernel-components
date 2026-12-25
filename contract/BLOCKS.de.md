@@ -2,7 +2,7 @@
 
 Erzeugt aus `contract/blocks/*.toml` mit `contract/render`. Nicht von Hand ändern.
 
-Vertragsversion: **0.23.0**
+Vertragsversion: **0.24.0**
 
 ## Allgemeine Bausteine (73)
 
@@ -82,7 +82,7 @@ Vertragsversion: **0.23.0**
 | `treegrid` | aria `treegrid` | `root`, `mark` | `expanded`, `collapsed` | keine | Ein Raster, dessen Zeilen auf- und zuklappen; Zeilen und Zellen sind die des Rasters, eine Elternzeile trägt ein Dreieck. |
 | `workbench` | eigener Name | `root`, `toolbar`, `side`, `work`, `main`, `body`, `status`, `preview`, `tree`, `panel`, `band`, `empty`, `partial` | `busy`, `empty`, `invalid` | keine | Die Arbeitsfläche eines Programms: Werkzeugleiste, Seite, Hauptfläche mit Inhalt, Status. |
 
-## Baustein-spezifische Bausteine (ein Widget oder Crate) (53)
+## Baustein-spezifische Bausteine (ein Widget oder Crate) (54)
 
 | Baustein | Name nach | Teile | Zustände | Varianten | Kurzbeschreibung |
 |---|---|---|---|---|---|
@@ -117,6 +117,7 @@ Vertragsversion: **0.23.0**
 | `file-chooser` | eigener Name | `root`, `row`, `state`, `problem`, `provisional`, `prompt`, `title`, `buttons` | `waiting`, `failed` | keine | Der Knopf, der den Datei-Dialog oeffnet und die Wahl zeigt, und das Pfadfeld, das als vorlaeufig gekennzeichnet einspringt, wo es keinen Dialog gibt. |
 | `file-preview` | eigener Name | `root`, `head`, `title`, `fact`, `label`, `value`, `mark`, `marks`, `note`, `text`, `refused` | `default`, `busy` | keine | Die Vorschau einer Datei: Titel, Angaben, Text oder der Grund, warum sie abgelehnt wird. |
 | `file-tile` | eigener Name | `root`, `icon`, `name`, `line`, `badge`, `mark`, `marks`, `plain`, `grid`, `empty` | `selected`, `hover`, `focus`, `cursor` | keine | Eine Datei oder ein Ordner als Kachel mit Symbol, Name und einer Zeile Angaben. |
+| `graph` | eigener Name | `root`, `viewport`, `lane`, `group`, `node`, `node-title`, `node-badge`, `node-section`, `port`, `edge`, `edge-label`, `empty` | `selected`, `hover`, `focus`, `busy`, `empty`, `refused`, `blocked`, `disabled`, `unsupported` | keine | Ein Graph: Knoten als Karten (Titel, Marke, Abschnitte) mit benannten Anschlüssen, geschwungene Kanten zwischen Anschlüssen, Gruppen, Bahnen nach einem Feld, Zoom und Verschieben; die Knotenarten sind Daten. |
 | `head-bar` | eigener Name | `root`, `left`, `title`, `right`, `button` | `hover`, `focus`, `on` | keine | Die Leiste über einem Bereich: Knöpfe an beiden Enden und ein Titel dazwischen. |
 | `lightbox` | eigener Name | `root`, `bar`, `body`, `stage`, `caption`, `count`, `note` | `open`, `busy` | keine | Bilder im ganzen Fenster mit Leiste, Bildunterschrift und Zähler. |
 | `map` | eigener Name | `attribution`, `controls`, `control` | `default`, `busy`, `invalid` | keine | Die Karte: Quellenzeile und die Zoom-Bedienung (Kacheln werden gezeichnet, nicht gestaltet). |
