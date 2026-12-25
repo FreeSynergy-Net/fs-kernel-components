@@ -40,6 +40,24 @@ impl EmptyAction {
     }
 }
 
+/// What an empty surface shows, as plain displayed values (no handler, no scope): the entry of a drawer that is given values that are
+/// already bound, such as the scene of the compositor. [`EmptyState::values`] makes it from the model.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct EmptyValues {
+    /// The prefix of the ids of the parts.
+    pub id: String,
+    /// The glyph, when there is one.
+    pub glyph: Option<IconName>,
+    /// The title.
+    pub title: String,
+    /// The line of text, when there is one.
+    pub text: Option<String>,
+    /// The actions that are offered, in the order they were added: `(name, label)`.
+    pub actions: Vec<(String, String)>,
+    /// The name of the main action (the first one added, also when it is not offered now): its button has the id `<id>-action`.
+    pub main: Option<String>,
+}
+
 /// The empty surface.
 #[derive(Clone)]
 pub struct EmptyState {
@@ -116,6 +134,21 @@ impl EmptyState {
     pub fn scope(mut self, scope: Arc<dyn PageScope>) -> Self {
         self.scope = scope;
         self
+    }
+
+    /// The displayed values of the surface now: the actions that are offered (a scope that has no choice hides its action).
+    pub fn values(&self) -> EmptyValues {
+        EmptyValues {
+            id: self.id.clone(),
+            glyph: self.glyph,
+            title: self.title.clone(),
+            text: self.text.clone(),
+            actions: self
+                .offered()
+                .map(|a| (a.name().to_owned(), a.label().to_owned()))
+                .collect(),
+            main: self.main_action().map(str::to_owned),
+        }
     }
 
     /// The prefix of the ids of the parts.

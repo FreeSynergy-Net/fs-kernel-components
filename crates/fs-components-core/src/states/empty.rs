@@ -10,63 +10,78 @@ use std::sync::Arc;
 use blinc_cn::components::button::{ButtonBuilder, ButtonVariant};
 use blinc_layout::div::{Div, div};
 use blinc_layout::prelude::text;
-use fs_components_form::empty_state::EmptyState;
+use fs_components_form::empty_state::{EmptyState, EmptyValues};
 
 use super::build_state::BuildState;
 use crate::icon::Tone;
 use crate::icon::icon;
 
+/// Draws the surface from displayed values; a click on an action gives its NAME to `on_action` (the caller decides what runs). The
+/// first action is the main one (primary), the others are secondary. This is the one drawing code: the model builds through it.
+pub fn draw_values(values: &EmptyValues, on_action: Arc<dyn Fn(&str) + Send + Sync>) -> Div {
+    let id = values.id.as_str();
+    let mut root = div().id(id).class("fs-empty");
+    if let Some(glyph) = values.glyph {
+        root = root.child(
+            div()
+                .class("fs-empty-icon")
+                .child(icon(glyph, 32.0, Tone::Muted)),
+        );
+    }
+    root = root.child(
+        text(values.title.clone())
+            .id(format!("{id}-title"))
+            .class("fs-empty-title"),
+    );
+    if let Some(line) = &values.text {
+        root = root.child(
+            text(line.clone())
+                .id(format!("{id}-text"))
+                .class("fs-empty-text"),
+        );
+    }
+    let first = values.main.as_deref();
+    let mut row = div().class("fs-empty-actions");
+    for (n, (name, label)) in values.actions.iter().enumerate() {
+        let key = if Some(name.as_str()) == first {
+            format!("{id}-action")
+        } else {
+            format!("{id}-action-{name}")
+        };
+        let variant = if n == 0 {
+            ButtonVariant::Primary
+        } else {
+            ButtonVariant::Secondary
+        };
+        let (act, said) = (Arc::clone(&on_action), name.clone());
+        row = row.child(
+            ButtonBuilder::with_key(key.clone(), label.clone())
+                .variant(variant)
+                .on_click(move |_| act(&said))
+                .build_component()
+                .id(&key),
+        );
+    }
+    if values.actions.is_empty() {
+        root
+    } else {
+        root.child(row)
+    }
+}
+
 impl BuildState for EmptyState {
     fn build(&self) -> Div {
-        let id = self.id_prefix();
-        let mut root = div().id(id).class("fs-empty");
-        if let Some(glyph) = self.glyph_name() {
-            root = root.child(
-                div()
-                    .class("fs-empty-icon")
-                    .child(icon(glyph, 32.0, Tone::Muted)),
-            );
-        }
-        root = root.child(
-            text(self.title().to_owned())
-                .id(format!("{id}-title"))
-                .class("fs-empty-title"),
-        );
-        if let Some(line) = self.line() {
-            root = root.child(
-                text(line.to_owned())
-                    .id(format!("{id}-text"))
-                    .class("fs-empty-text"),
-            );
-        }
-        let first = self.main_action();
-        let mut row = div().class("fs-empty-actions");
-        let mut any = false;
-        for (n, action) in self.offered().enumerate() {
-            let act = Arc::clone(action.handler());
-            // the main action is the first one added, also when it is not offered; the id of the first stays `<id>-action`
-            let key = if Some(action.name()) == first {
-                format!("{id}-action")
-            } else {
-                format!("{id}-action-{}", action.name())
-            };
-            let variant = if n == 0 {
-                ButtonVariant::Primary
-            } else {
-                ButtonVariant::Secondary
-            };
-            row = row.child(
-                ButtonBuilder::with_key(key.clone(), action.label().to_owned())
-                    .variant(variant)
-                    .on_click(move |_| act())
-                    .build_component()
-                    .id(&key),
-            );
-            any = true;
-        }
-        if any {
-            root = root.child(row);
-        }
-        root
+        let handlers: Vec<(String, _)> = self
+            .offered()
+            .map(|a| (a.name().to_owned(), Arc::clone(a.handler())))
+            .collect();
+        draw_values(
+            &self.values(),
+            Arc::new(move |name| {
+                if let Some((_, act)) = handlers.iter().find(|(n, _)| n == name) {
+                    act();
+                }
+            }),
+        )
     }
 }
