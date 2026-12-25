@@ -208,9 +208,11 @@ states = ["hover", "selected", "focus", "busy", "sorted", "sortable"]
 [block.grid-table]
 mark = "drawn"
 # A table whose cell the keyboard stands on (a spreadsheet); extends `table` (H-2, CUT-table-kinds). It mounts the old `grid` view (Strangler Fig); the cell edit (the capability `edits`) is added to `has` when it is wired.
+# `cell-edit` (part `cell`, trigger word `edit`) = a cell edit: the component REPORTS the record, the field and the new value, the host asks and writes (a refused edit shows its reason).
 accepts = [
   { slot = "activate", kind = "command" },
   { slot = "menu", kind = "command", repeat = 8 },
+  { slot = "cell-edit", kind = "command", args = ["record", "field", "value"] },
 ]
 reports = ["choice"]
 forms = ["rows@^1.0.0"]
