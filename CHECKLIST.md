@@ -2,6 +2,8 @@
 
 These are the open items for this repo, moved here from the program checklist.
 
+- [ ] 25.12. Fold `State::Unsupported` into `Disabled` with a reason (one disabled state; the reason says why it is unsupported); then `is_disabled` has one case.
+- [ ] 25.12. `Mode::Locked` must carry the reason, who set it and when (a human sets and lifts it), otherwise rename it `ReadOnly`; it keeps its name until then (7 standard state words, no 8th).
 - [ ] 24.12. /tmp rule (CLAUDE.md §6, Advisor1+2): 72 files of this repo write into std::env::temp_dir() (/tmp), for example crates/fs-components-app/tests/*_pictures.rs and src/new_file.rs, src/frame_log_tests.rs (find them with grep -rl 'std::env::temp_dir()' crates); move them all to the target dir (env!("CARGO_TARGET_TMPDIR") in tests, a test-only folder under the cargo target in unit tests) in one small commit.
 - [ ] 24.12. Code editor, long text: the wheel through the router did not move the text of the editor in a headless tree (the hit is found, the offset stays 0; `tests/code_editor_long.rs` drives the scroll with the cursor instead); add a real wheel and mouse picture test, and a pixel check of the minimap slider (it draws on a canvas: the test only measures the time to build it).
 - [ ] 24.12. (A1) `sortable_list/view.rs` still binds with `bind_words`, which is safe only while the sortable list handles no object-action word: bind through one path with the mode guard (like the card's `key_handler`) before it ever handles one.

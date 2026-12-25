@@ -134,7 +134,7 @@ fn a_bad_choice_changes_nothing() {
     );
     assert_eq!(
         list.choose_radio(&id("locked")),
-        Err(RadioError::Locked(id("locked")))
+        Err(RadioError::Disabled(id("locked")))
     );
     assert_eq!(list, before);
 }
@@ -162,7 +162,7 @@ fn check_lines_switch_on_and_off() {
     );
     assert_eq!(
         list.set_check(&id("l"), true),
-        Err(RadioError::Locked(id("l")))
+        Err(RadioError::Disabled(id("l")))
     );
 }
 

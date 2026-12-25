@@ -7,7 +7,7 @@ The action buttons of a record or a kind as a pure model (no Blinc, no module cr
 | Where | Pattern | Why |
 |---|---|---|
 | `bar.rs` `ActionBar` | Result Object | built once from `Offers`; drawn from; `press(word, starter)` |
-| `button.rs` `ActionButton`, `ButtonState` | Value Object | word, label (shared text), icon name, free (workflow) or locked (reason name) |
+| `button.rs` `ActionButton`, `ButtonState` | Value Object | word, label (shared text), icon name, free (workflow) or disabled (reason name) |
 | `words.rs` `ActionWords` | Registry over data | `data/action-words.toml`: word -> shared label `common.*`, freedesktop icon; order = button order |
 | `starter.rs` `ActionStarter` | Strategy (port) | ASYNC (boxed local future); the host wires it to `fs-workflow-run` and its runtime drives it; `Done` / `Refused(door's reason)` / `Waiting` (only a pause for a person) |
 | `bar.rs` pending mark | State | open from the start to the end (or drop) of a run; a second press starts nothing |

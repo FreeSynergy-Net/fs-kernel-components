@@ -13,8 +13,8 @@ use fs_kernel_types::IconName;
 pub enum ButtonState {
     /// Yes: a press starts this workflow.
     Free(WorkflowName),
-    /// No, shown locked; the name of the text object that says why.
-    Locked(ObjectName),
+    /// No, shown disabled; the name of the text object that says why.
+    Disabled(ObjectName),
 }
 
 /// One button.
@@ -69,7 +69,7 @@ impl ActionButton {
     #[must_use]
     pub fn reason(&self) -> Option<Common> {
         match &self.state {
-            ButtonState::Locked(reason) => Some(Common::new(reason.clone())),
+            ButtonState::Disabled(reason) => Some(Common::new(reason.clone())),
             ButtonState::Free(_) => None,
         }
     }
@@ -77,6 +77,6 @@ impl ActionButton {
     /// Is it disabled with a reason (drawn, but a press does nothing)?
     #[must_use]
     pub fn is_disabled(&self) -> bool {
-        matches!(self.state, ButtonState::Locked(_))
+        matches!(self.state, ButtonState::Disabled(_))
     }
 }

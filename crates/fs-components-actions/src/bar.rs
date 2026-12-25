@@ -58,7 +58,7 @@ impl ActionBar {
                 offers.reason_of(known.word()),
             ) {
                 (Some(workflow), _) => ButtonState::Free(workflow.clone()),
-                (None, Some(reason)) => ButtonState::Locked(reason.clone()),
+                (None, Some(reason)) => ButtonState::Disabled(reason.clone()),
                 (None, None) => continue,
             };
             buttons.push(ActionButton::new(

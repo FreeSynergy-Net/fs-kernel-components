@@ -135,7 +135,7 @@ fn a_locked_word_is_drawn_with_its_reason_and_an_absent_word_is_not() {
     assert!(delete.is_disabled());
     assert_eq!(
         delete.state(),
-        &ButtonState::Locked(ObjectName::parse("rule.delete.in-use").expect("name"))
+        &ButtonState::Disabled(ObjectName::parse("rule.delete.in-use").expect("name"))
     );
     assert!(delete.reason().is_some());
     assert!(bar.buttons().iter().all(|b| b.word() != &word("archive")));
