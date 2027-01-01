@@ -130,7 +130,7 @@ impl Table {
     }
 
     /// Columns as wide as their words ask for, together `room` pixels (instead of one width for all).
-    pub(crate) fn fitted_to(mut self, room: f32) -> Self {
+    pub fn fitted_to(mut self, room: f32) -> Self {
         let marked = self.marks.iter().any(Option::is_some);
         let lead = if marked { FIRST_CELL_MARK_ROOM } else { 0.0 };
         let heads = self.cols.iter().map(|c| c.label.as_str());

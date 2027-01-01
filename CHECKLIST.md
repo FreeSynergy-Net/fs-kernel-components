@@ -843,3 +843,5 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] 21.12.2026 (LA-1 limits) No real-window or picture proof of the live language switch (headless tests only).
 - [ ] 21.12.2026 (advisor 1) The title of a program as a text object (today a plain string set through `AppWidget::set_title`).
 - [ ] 21.12.2026 SelectableText decorator after upstream `read_only` (drag-select) · the toolkit's `text_area` has only `disabled`, its `text` no selection; once Blinc has a read-only text area (draft: `ideas/UPSTREAM-blinc-readonly-selectable-text.md`), build `SelectableText` (Decorator over it) and use it for the status line, the status panel and the toasts instead of the copy symbol; a toast whose clipboard refuses is still silent (the toast line cannot say it)
+
+- [ ] WIP (C14, 01.01.2027): bold table-view probe (lists table/view.rs, replay zz_bold_* tests): investigation only, tests are probes, not landable; Cargo.lock/Cargo.toml build config left out
